@@ -56,5 +56,5 @@ jobs:
           password: ${{ secrets.FTP_CREDENZIALI }}
           protocol: ftp
           local-dir: ./
-          server-dir: /public
+          server-dir: /public/
           security: strict
