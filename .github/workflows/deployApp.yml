@@ -63,6 +63,6 @@ jobs:
           username: metheres
           password: ${{ secrets.FTP_CREDENZIALI }}
           protocol: ftp
-          local-dir: /test.metheresort.it                       # tutta la root del progetto Laravel
+          local-dir: ./                       # tutta la root del progetto Laravel
           server-dir: /                       # root del sito sul server
           security: strict
