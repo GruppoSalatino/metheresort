@@ -14,9 +14,12 @@ jobs:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ Install Node dependencies (per Vite)
+      # 2️⃣ Install Node dependencies e correggi permessi di vite
       - name: 📦 Install Node dependencies
-        run: npm install
+        run: |
+          npm install
+          chmod +x node_modules/.bin/vite  # Correggi i permessi del binario vite
+          npm run --silent vite --version  # Verifica che Vite sia installato correttamente
 
       # 3️⃣ Build Vite assets
       - name: 🔧 Build Vite assets
