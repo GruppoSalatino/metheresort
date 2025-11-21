@@ -25,8 +25,10 @@
             <p>hello world</p>
             <strong>Paragro</strong>
             <form action="">
-                <label for="username">username</label>
+                <label for="username">Username</label><br>
                 <input type="text" name="user" id="user" placeholder="inserisc username">
+                <label for="password">Password</label><br>
+                <input type="password" name="pwd" id="pwd" placeholder="Inserisci Password">
             </form>
         </div>
     </body>
