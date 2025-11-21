@@ -406,6 +406,7 @@
 #28 C:\\test.metheresort.it\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
 #29 {main}
 "} 
+<<<<<<< HEAD
 [2025-11-21 09:22:40] local.ERROR: SQLSTATE[HY000] [2002] Impossibile stabilire la connessione. Rifiuto persistente del computer di destinazione (Connection: mysql, SQL: delete from `cache`) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 2002): SQLSTATE[HY000] [2002] Impossibile stabilire la connessione. Rifiuto persistente del computer di destinazione (Connection: mysql, SQL: delete from `cache`) at C:\\test.metheresort.it\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:1649)
 [stacktrace]
 #0 C:\\test.metheresort.it\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(1557): Illuminate\\Database\\Connection->runQueryCallback('delete from `ca...', Array, Object(Closure))
@@ -464,3 +465,5 @@
 #28 C:\\test.metheresort.it\\artisan(13): Illuminate\\Foundation\\Application->handleCommand(Object(Symfony\\Component\\Console\\Input\\ArgvInput))
 #29 {main}
 "} 
+=======
+>>>>>>> add26776085180362ef1503f0b6677481ecd42ba

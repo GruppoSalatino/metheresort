@@ -27,6 +27,10 @@
             <form action="">
                 <label for="username">username</label>
                 <input type="text" name="user" id="user" placeholder="inserisc username">
+                <label for="username">Username</label><br>
+                <input type="text" name="user" id="user" placeholder="inserisc username">
+                <label for="password">Password</label><br>
+                <input type="password" name="pwd" id="pwd" placeholder="Inserisci Password">
                 <button type="submit">Invia</button>
             </form>
         </div>
