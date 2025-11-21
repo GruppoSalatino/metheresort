@@ -2,34 +2,32 @@ name: 🚀 Deploy Site to FTP
 
 on:
   push:
-    branches: [dev]      # trigger sul push del branch dev
-  workflow_dispatch:      # permette di far partire manualmente il workflow
+    branches: [dev]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      # 1️⃣ Checkout repository
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ Install Node dependencies (per Vite)
       - name: 📦 Install Node dependencies
         run: npm install
 
-      # 3️⃣ Build Vite assets
+      # Fix permessi e build Vite
       - name: 🔧 Build Vite assets
-        run: npm run build
+        run: |
+          chmod +x node_modules/.bin/vite
+          npx vite build
 
-      # 4️⃣ Install Composer dependencies
       - name: 📦 Install Composer deps
         uses: php-actions/composer@v6
         with:
           php_version: '8.2'
           version: '2'
 
-      # 5️⃣ Upload public/build come artefatto temporaneo
       - name: 📁 Upload build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -41,18 +39,15 @@ jobs:
     needs: build
 
     steps:
-      # 1️⃣ Checkout repository
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ Scarica l'artefatto di build
       - name: 📥 Download build artifact
         uses: actions/download-artifact@v4
         with:
           name: build
           path: public/build/
 
-      # 3️⃣ Deploy via FTP
       - name: 🚀 Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -60,6 +55,6 @@ jobs:
           username: metheres
           password: ${{ secrets.FTP_CREDENZIALI }}
           protocol: ftp
-          local-dir: ./                       # tutta la root del progetto Laravel
-          server-dir: /                       # root del sito sul server
+          local-dir: ./
+          server-dir: /
           security: strict
