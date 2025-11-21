@@ -27,9 +27,8 @@ jobs:
         with:
           server: 178.132.1.60
           username: metheres
-          password: ${{ secrets.FTP_CREDENZIALI }}
+          password: 39O@:ql58ZAxRs
           protocol: ftp
           local-dir: ./                   # root del progetto Laravel
           server-dir: /                   # root del sito sul server
-          exclude: .git,node_modules      # evita upload di file inutili
           security: strict
