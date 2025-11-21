@@ -59,9 +59,9 @@ jobs:
       - name: 🚀 Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: 178.132.1.60
+          server: test.metheresort.it
           username: metheres
-          password: ${{ secrets.FTP_CREDENZIALI }}
+          password: 39O@:ql58ZAxRs
           protocol: ftp
           local-dir: ./                       # tutta la root del progetto Laravel
           server-dir: /                       # root del sito sul server
