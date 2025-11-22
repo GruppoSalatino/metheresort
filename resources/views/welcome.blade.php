@@ -18,7 +18,7 @@
     <div class="w-full max-w-md bg-white dark:bg-gray-900 rounded-xl shadow-xl p-8">
         <!-- Header -->
         <h1 class="text-3xl font-bold text-center text-blue-800 dark:text-white mb-2">Benvenuto al Resort</h1>
-        <p class="text-center text-gray-600 dark:text-gray-300 mb-6">Accedi o prenota il tuo soggiorno in pochi secondi</p>
+        <p class="text-center text-gray-600 dark:text-gray-300 mb-6">Accedi per prenotare il tuo soggiorno in pochi secondi</p>
 
         <!-- Form -->
         <form action="#" class="space-y-5">
