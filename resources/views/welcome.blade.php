@@ -33,6 +33,10 @@
                 <input type="password" name="pwd" id="pwd" placeholder="Inserisci Password">
                 <button type="submit">Invia</button>
             </form>
+
+            <hr>
+
+            <h1>Ciaooooo</h1>
         </div>
     </body>
 </html>
