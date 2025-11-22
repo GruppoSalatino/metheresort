@@ -25,7 +25,7 @@ jobs:
       - name: 🚀 Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: 178.132.1.60
+          server: test.metheresort.it
           username: metheres
           password: 39O@:ql58ZAxRs
           protocol: ftp
