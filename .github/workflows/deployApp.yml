@@ -1,9 +1,9 @@
-name: 🚀 Deploy Laravel Site to FTP
+name: "🚀 Deploy Laravel + Vite to FTP"
 
 on:
   push:
-    branches: [dev]      # trigger sul push del branch dev
-  workflow_dispatch:      # permette di far partire manualmente il workflow
+    branches: [ "dev" ]     # Trigger su push del branch dev
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -14,21 +14,44 @@ jobs:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ Install Composer dependencies
+      # 2️⃣ Install Node dependencies + build con Vite
+      - name: 📦 Install Node & Build
+        run: |
+          npm install
+          chmod +x node_modules/.bin/vite
+          npm run build
+
+      # 3️⃣ Install Composer dependencies (senza dev)
       - name: 📦 Install Composer deps
         uses: php-actions/composer@v6
         with:
-          php_version: '8.2'
-          version: '2'
+          php_version: "8.2"
+          version: "2"
+          args: "--no-dev --optimize-autoloader"
 
-      # 3️⃣ Deploy via FTP
+      # 4️⃣ Pulizia cartelle NON da caricare
+      - name: 🧹 Cleanup before deploy
+        run: |
+          rm -rf node_modules
+          rm -rf tests
+          rm -rf storage/logs/*
+          rm -rf storage/framework/cache/data/*
+
+      # 5️⃣ Deploy via FTP
       - name: 🚀 Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: test.metheresort.it
           username: metheres
-          password: 39O@:ql58ZAxRs
+          password: ${{ secrets.FTP_PASSWORD }}     # 🔐 Usa un secret!
           protocol: ftp
-          local-dir: ./                   # root del progetto Laravel
-          server-dir: /                   # root del sito sul server
+          local-dir: ./                             # Tutto il progetto Laravel
+          server-dir: /                             # Root del sito sul server
+          exclude: |                                # ❗ Escludi file inutili
+            **/node_modules/**
+            **/tests/**
+            **/storage/logs/**
+            **/storage/framework/cache/data/**
+            **/vendor/bin/**
+            **/vendor/composer/installed.json
           security: strict
