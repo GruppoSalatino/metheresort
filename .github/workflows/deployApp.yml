@@ -14,12 +14,11 @@ jobs:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ Install Node dependencies + build Vite
+      # 2️⃣ Install Node dependencies + build con npx
       - name: 📦 Install Node & Build
         run: |
           npm install
-          chmod +x node_modules/.bin/vite
-          npm run build
+          npx vite build
 
       # 3️⃣ Install Composer dependencies
       - name: 📦 Install Composer deps
