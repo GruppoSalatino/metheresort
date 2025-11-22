@@ -36,5 +36,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           local-dir: ./
-          server-dir: /
+          server-dir: /test.metheresort.it/  # root del sito
           security: strict
