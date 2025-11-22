@@ -14,22 +14,21 @@ jobs:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ Install Node dependencies
-      - name: 📦 Install Node dependencies
-        run: npm install
+      # 2️⃣ Install Node dependencies + build Vite
+      - name: 📦 Install Node & Build
+        run: |
+          npm install
+          chmod +x node_modules/.bin/vite
+          npm run build
 
-      # 3️⃣ Build assets con Vite
-      - name: 🔧 Build Vite assets
-        run: npm run build
-
-      # 4️⃣ Install Composer dependencies (senza dev)
+      # 3️⃣ Install Composer dependencies
       - name: 📦 Install Composer deps
         uses: php-actions/composer@v6
         with:
           php_version: "8.2"
           version: "2"
 
-      # 5️⃣ Deploy tutta la root Laravel
+      # 4️⃣ Deploy tutta la root Laravel
       - name: 🚀 Deploy Laravel via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -37,6 +36,6 @@ jobs:
           username: metheres
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
-          local-dir: ./                      # Tutta la root Laravel
+          local-dir: ./
           server-dir: /test.metheresort.it/public
           security: strict
