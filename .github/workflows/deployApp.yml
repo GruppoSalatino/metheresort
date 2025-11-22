@@ -2,26 +2,23 @@ name: 🚀 Deploy Laravel Site to FTP
 
 on:
   push:
-    branches: [dev]      # trigger sul push del branch dev
-  workflow_dispatch:      # permette di far partire manualmente il workflow
+    branches: [dev]
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # 1️⃣ Checkout repository
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ Install Composer dependencies
       - name: 📦 Install Composer deps
         uses: php-actions/composer@v6
         with:
           php_version: '8.2'
           version: '2'
 
-      # 3️⃣ Deploy via FTP
       - name: 🚀 Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -29,7 +26,12 @@ jobs:
           username: metheres
           password: 39O@:ql58ZAxRs
           protocol: ftp
-          local-dir: ./                   # root del progetto Laravel
-          server-dir: /                   # root del sito sul server
-          exclude: .git,node_modules      # evita upload di file inutili
+          local-dir: ./
+          server-dir: /
+          exclude: |
+            **/.git*/
+            **/node_modules*/
+            **/tests*/
+            **/storage/logs*/
+            **/storage/framework/cache*/
           security: strict
