@@ -46,7 +46,5 @@
         <h2 class="text-2xl font-semibold text-center text-blue-800 dark:text-white">Sito di prova Resort</h2>
         <p class="text-center text-gray-600 dark:text-gray-400 mt-2">Scopri le nostre camere e servizi esclusivi</p>
     </div>
-
-    <h3>Prova</h3>
 </body>
 </html>
