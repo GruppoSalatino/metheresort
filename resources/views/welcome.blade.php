@@ -15,7 +15,7 @@
     <!-- Navbar -->
     <nav class="bg-gray-900 text-white">
         <div class="container mx-auto flex justify-between items-center py-4 px-6">
-            <a href="{{ url('/') }}" class="text-2xl font-bold">Deluxe</a>
+            <a href="{{ url('/') }}" class="text-2xl font-bold">Methe</a>
             <ul class="flex space-x-6">
                 <li><a href="{{ url('/') }}" class="hover:text-yellow-500">Home</a></li>
                 <li><a href="{{ url('/rooms') }}" class="hover:text-yellow-500">Rooms</a></li>
