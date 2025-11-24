@@ -41,6 +41,7 @@
         </form>
 
         <hr class="my-6 border-gray-300 dark:border-gray-700">
+        <hr class="my-6 border-gray-300 dark:border-gray-700">
 
         <!-- Sezione prova -->
         <h2 class="text-2xl font-semibold text-center text-blue-800 dark:text-white">Sito di prova Resort</h2>
