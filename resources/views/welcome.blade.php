@@ -12,7 +12,7 @@
 
     <div class="text-center px-6">
         <h1 class="text-5xl font-bold text-yellow-400 mb-4">
-            🚧 Site in Manutenzione
+            🚧 Sito in Manutenzione
         </h1>
 
         <p class="text-lg text-gray-300 max-w-lg mx-auto mb-6">
