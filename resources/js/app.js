@@ -1,4 +1,9 @@
 import './bootstrap';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import '../css/app.css'; // CSS personalizzato principale
+import '../css/Navbar.css';
+import '../css/Hero.css';
+import '../css/About.css';
 
 // resources/js/app.js
 document.addEventListener('DOMContentLoaded', function () {
