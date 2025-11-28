@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Foundation\Http\Middleware;
-
-class CheckForMaintenanceMode extends PreventRequestsDuringMaintenance
-{
-    //
-}
+<?php
+
+namespace Illuminate\Foundation\Http\Middleware;
+
+class CheckForMaintenanceMode extends PreventRequestsDuringMaintenance
+{
+    //
+}

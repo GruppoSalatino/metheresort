@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Queue;
-
-interface ShouldBeUnique
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Queue;
+
+interface ShouldBeUnique
+{
+    //
+}

@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Http\Client;
-
-class ConnectionException extends HttpClientException
-{
-    //
-}
+<?php
+
+namespace Illuminate\Http\Client;
+
+class ConnectionException extends HttpClientException
+{
+    //
+}

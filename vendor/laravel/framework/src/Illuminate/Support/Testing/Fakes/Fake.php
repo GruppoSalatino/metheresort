@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Support\Testing\Fakes;
-
-interface Fake
-{
-    //
-}
+<?php
+
+namespace Illuminate\Support\Testing\Fakes;
+
+interface Fake
+{
+    //
+}

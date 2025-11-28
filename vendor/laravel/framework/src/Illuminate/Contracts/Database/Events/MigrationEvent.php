@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Database\Events;
-
-interface MigrationEvent
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Database\Events;
+
+interface MigrationEvent
+{
+    //
+}

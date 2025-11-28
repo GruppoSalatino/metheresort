@@ -1,7 +1,7 @@
-<?php
-
-namespace Illuminate\Database;
-
-class UniqueConstraintViolationException extends QueryException
-{
-}
+<?php
+
+namespace Illuminate\Database;
+
+class UniqueConstraintViolationException extends QueryException
+{
+}

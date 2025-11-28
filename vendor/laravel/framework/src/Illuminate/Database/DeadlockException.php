@@ -1,10 +1,10 @@
-<?php
-
-namespace Illuminate\Database;
-
-use PDOException;
-
-class DeadlockException extends PDOException
-{
-    //
-}
+<?php
+
+namespace Illuminate\Database;
+
+use PDOException;
+
+class DeadlockException extends PDOException
+{
+    //
+}

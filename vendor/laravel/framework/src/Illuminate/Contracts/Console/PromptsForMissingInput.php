@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Console;
-
-interface PromptsForMissingInput
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Console;
+
+interface PromptsForMissingInput
+{
+    //
+}

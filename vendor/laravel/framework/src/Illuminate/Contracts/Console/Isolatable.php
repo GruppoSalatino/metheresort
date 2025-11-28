@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Console;
-
-interface Isolatable
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Console;
+
+interface Isolatable
+{
+    //
+}

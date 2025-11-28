@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Events;
-
-interface ShouldDispatchAfterCommit
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Events;
+
+interface ShouldDispatchAfterCommit
+{
+    //
+}

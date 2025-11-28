@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Session\Middleware;
-
-interface AuthenticatesSessions
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Session\Middleware;
+
+interface AuthenticatesSessions
+{
+    //
+}

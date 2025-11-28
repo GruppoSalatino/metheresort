@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Cache\Events;
-
-class RetrievingKey extends CacheEvent
-{
-    //
-}
+<?php
+
+namespace Illuminate\Cache\Events;
+
+class RetrievingKey extends CacheEvent
+{
+    //
+}

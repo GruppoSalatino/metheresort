@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Container;
-
-interface ContextualAttribute
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Container;
+
+interface ContextualAttribute
+{
+    //
+}

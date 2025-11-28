@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Foundation\Events;
-
-class MaintenanceModeEnabled
-{
-    //
-}
+<?php
+
+namespace Illuminate\Foundation\Events;
+
+class MaintenanceModeEnabled
+{
+    //
+}

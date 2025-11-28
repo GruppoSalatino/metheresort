@@ -1,10 +1,10 @@
-<?php
-
-namespace Illuminate\Database;
-
-use RuntimeException;
-
-class RecordNotFoundException extends RuntimeException
-{
-    //
-}
+<?php
+
+namespace Illuminate\Database;
+
+use RuntimeException;
+
+class RecordNotFoundException extends RuntimeException
+{
+    //
+}

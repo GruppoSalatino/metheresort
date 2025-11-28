@@ -1,14 +1,14 @@
-/** @type {import('vite').UserConfig} */
-export default {
-    plugins: [],
-    build: {
-        assetsDir: '',
-        rollupOptions: {
-            input: ['scripts.js', 'styles.css', 'dark-mode.css', 'light-mode.css'],
-            output: {
-                assetFileNames: '[name][extname]',
-                entryFileNames: '[name].js',
-            },
-        },
-    },
-};
+import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
+export default defineConfig({
+    plugins: [tailwindcss()],
+    build: {
+        rollupOptions: {
+            input: ['styles.css', 'scripts.js'],
+            output: {
+                assetFileNames: '[name][extname]',
+                entryFileNames: '[name].js',
+            },
+        },
+    },
+});

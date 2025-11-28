@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Broadcasting;
-
-interface ShouldBeUnique
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Broadcasting;
+
+interface ShouldBeUnique
+{
+    //
+}

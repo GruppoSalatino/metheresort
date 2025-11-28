@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Queue;
-
-interface ShouldBeEncrypted
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Queue;
+
+interface ShouldBeEncrypted
+{
+    //
+}

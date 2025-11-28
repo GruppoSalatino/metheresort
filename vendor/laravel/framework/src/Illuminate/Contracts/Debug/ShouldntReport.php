@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Debug;
-
-interface ShouldntReport
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Debug;
+
+interface ShouldntReport
+{
+    //
+}

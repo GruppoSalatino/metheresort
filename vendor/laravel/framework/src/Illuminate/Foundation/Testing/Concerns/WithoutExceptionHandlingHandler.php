@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Foundation\Testing\Concerns;
-
-interface WithoutExceptionHandlingHandler
-{
-    //
-}
+<?php
+
+namespace Illuminate\Foundation\Testing\Concerns;
+
+interface WithoutExceptionHandlingHandler
+{
+    //
+}

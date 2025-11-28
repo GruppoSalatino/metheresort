@@ -1,10 +1,10 @@
-<?php
-
-namespace Illuminate\Contracts\View;
-
-use Exception;
-
-class ViewCompilationException extends Exception
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\View;
+
+use Exception;
+
+class ViewCompilationException extends Exception
+{
+    //
+}

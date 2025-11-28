@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Database\Query;
-
-class JoinLateralClause extends JoinClause
-{
-    //
-}
+<?php
+
+namespace Illuminate\Database\Query;
+
+class JoinLateralClause extends JoinClause
+{
+    //
+}

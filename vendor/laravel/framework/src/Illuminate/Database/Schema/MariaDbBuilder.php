@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Database\Schema;
-
-class MariaDbBuilder extends MySqlBuilder
-{
-    //
-}
+<?php
+
+namespace Illuminate\Database\Schema;
+
+class MariaDbBuilder extends MySqlBuilder
+{
+    //
+}

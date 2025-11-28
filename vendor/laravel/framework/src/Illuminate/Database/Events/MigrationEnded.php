@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Database\Events;
-
-class MigrationEnded extends MigrationEvent
-{
-    //
-}
+<?php
+
+namespace Illuminate\Database\Events;
+
+class MigrationEnded extends MigrationEvent
+{
+    //
+}

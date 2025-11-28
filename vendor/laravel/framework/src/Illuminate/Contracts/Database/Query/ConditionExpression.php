@@ -1,7 +1,7 @@
-<?php
-
-namespace Illuminate\Contracts\Database\Query;
-
-interface ConditionExpression extends Expression
-{
-}
+<?php
+
+namespace Illuminate\Contracts\Database\Query;
+
+interface ConditionExpression extends Expression
+{
+}

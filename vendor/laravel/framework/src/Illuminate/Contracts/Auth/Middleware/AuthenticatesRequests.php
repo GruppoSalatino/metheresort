@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Auth\Middleware;
-
-interface AuthenticatesRequests
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Auth\Middleware;
+
+interface AuthenticatesRequests
+{
+    //
+}

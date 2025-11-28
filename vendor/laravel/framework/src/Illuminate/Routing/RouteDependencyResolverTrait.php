@@ -1,11 +1,11 @@
-<?php
-
-namespace Illuminate\Routing;
-
-/**
- * @deprecated
- */
-trait RouteDependencyResolverTrait
-{
-    use ResolvesRouteDependencies;
-}
+<?php
+
+namespace Illuminate\Routing;
+
+/**
+ * @deprecated
+ */
+trait RouteDependencyResolverTrait
+{
+    use ResolvesRouteDependencies;
+}

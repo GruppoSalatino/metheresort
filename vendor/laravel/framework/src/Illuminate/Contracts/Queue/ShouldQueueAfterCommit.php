@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Contracts\Queue;
-
-interface ShouldQueueAfterCommit extends ShouldQueue
-{
-    //
-}
+<?php
+
+namespace Illuminate\Contracts\Queue;
+
+interface ShouldQueueAfterCommit extends ShouldQueue
+{
+    //
+}

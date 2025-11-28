@@ -1,8 +1,8 @@
-<?php
-
-namespace Illuminate\Foundation\Events;
-
-class DiagnosingHealth
-{
-    //
-}
+<?php
+
+namespace Illuminate\Foundation\Events;
+
+class DiagnosingHealth
+{
+    //
+}

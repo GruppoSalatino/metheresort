@@ -1,10 +1,10 @@
-<?php
-
-namespace Illuminate\Mail\Mailables;
-
-use Illuminate\Mail\Attachment as BaseAttachment;
-
-class Attachment extends BaseAttachment
-{
-    // Here for namespace consistency...
-}
+<?php
+
+namespace Illuminate\Mail\Mailables;
+
+use Illuminate\Mail\Attachment as BaseAttachment;
+
+class Attachment extends BaseAttachment
+{
+    // Here for namespace consistency...
+}

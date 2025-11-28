@@ -1,11 +1,11 @@
-<?php
-
-namespace Illuminate\Foundation\Http\Middleware;
-
-/**
- * Alias of VerifyCsrfToken for consistency.
- */
-class ValidateCsrfToken extends VerifyCsrfToken
-{
-    //
-}
+<?php
+
+namespace Illuminate\Foundation\Http\Middleware;
+
+/**
+ * Alias of VerifyCsrfToken for consistency.
+ */
+class ValidateCsrfToken extends VerifyCsrfToken
+{
+    //
+}
