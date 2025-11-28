@@ -7,5 +7,5 @@ Route::get('/', function () {
 });
 
 Route::get('/prova', function () {
-    return view('welcome');
+    return "Ciao sono prova";
 });
