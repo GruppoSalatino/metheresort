@@ -12,6 +12,9 @@ Route::get('/locale/{lang}', function ($lang) {
     return redirect()->back();          // torna alla pagina dove eri
 })->name('locale.switch');
 
+Route::get('/faq', function () {
+    return view('faq');
+})->name('faq');
 
 Route::get('/malvasia', function () {
     return view('malvasia');

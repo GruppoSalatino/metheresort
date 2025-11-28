@@ -23,7 +23,7 @@
   <nav id="header" class="navbar navbar-expand-lg fixed-top navbar-dark header-transparent pt-lg-4 device-fix">
     <div class="container d-flex align-items-center justify-content-between">
       {{-- Logo --}}
-      <a class="navbar-brand" href="{{ route('home') }}">
+      <a class="navbar-brand" href="{{ url('/') }}">
         <img src="/public/images/logo-methe-resort.png" alt="Methe Resort" class="img-fluid logo-main" style="max-height:50px;" />
       </a>
 
@@ -39,20 +39,20 @@
       {{-- Menu Desktop --}}
       <div class="collapse navbar-collapse d-none d-lg-flex justify-content-end">
         <ul class="navbar-nav ms-auto fw-bold">
-          <li class="nav-item"><a class="nav-link" href="#">{{ __('HOME') }}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">{{ __('HOME') }}</a></li>
 
           <li class="nav-item dropdown" id="desktop-villette">
             <span class="nav-link dropdown-toggle" role="button">{{ __('LE VILLETTE') }}</span>
             <div class="dropdown-menu">
-              <a class="dropdown-item" href="/malvasia">{{ __('MALVASIA') }}</a>
-              <a class="dropdown-item" href="/minutolo">{{ __('MINUTOLO') }}</a>
-              <a class="dropdown-item" href="/verdeca">{{ __('VERDECA') }}</a>
-              <a class="dropdown-item" href="/negroamaro">{{ __('NEGROAMARO') }}</a>
-              <a class="dropdown-item" href="/primitivo">{{ __('PRIMITIVO') }}</a>
+              <a class="dropdown-item" href="{{ url('/malvasia') }}">{{ __('MALVASIA') }}</a>
+              <a class="dropdown-item" href="{{ url('/minutolo') }}">{{ __('MINUTOLO') }}</a>
+              <a class="dropdown-item" href="{{ url('/verdeca') }}">{{ __('VERDECA') }}</a>
+              <a class="dropdown-item" href="{{ url('/negroamaro') }}">{{ __('NEGROAMARO') }}</a>
+              <a class="dropdown-item" href="{{ url('/primitivo') }}">{{ __('PRIMITIVO') }}</a>
             </div>
           </li>
 
-          <li class="nav-item"><a class="nav-link" href="/faq">{{ __('F.A.Q.') }}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}">{{ __('F.A.Q.') }}</a></li>
         </ul>
       </div>
 
@@ -75,20 +75,20 @@
         </div>
 
         <ul class="navbar-nav fw-bold text-start px-3">
-          <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">{{ __('HOME') }}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">{{ __('HOME') }}</a></li>
 
           <li class="nav-item">
             <button id="mobile-villette-toggle" class="nav-link btn btn-link p-0">{{ __('LE VILLETTE') }}</button>
             <div id="mobile-villette-menu" class="dropdown-menu">
-              <a class="dropdown-item" href="/malvasia">{{ __('MALVASIA') }}</a>
-              <a class="dropdown-item" href="/minutolo">{{ __('MINUTOLO') }}</a>
-              <a class="dropdown-item" href="/verdeca">{{ __('VERDECA') }}</a>
-              <a class="dropdown-item" href="/negroamaro">{{ __('NEGROAMARO') }}</a>
-              <a class="dropdown-item" href="/primitivo">{{ __('PRIMITIVO') }}</a>
+              <a class="dropdown-item" href="{{ url('/malvasia') }}">{{ __('MALVASIA') }}</a>
+              <a class="dropdown-item" href="{{ url('/minutolo') }}">{{ __('MINUTOLO') }}</a>
+              <a class="dropdown-item" href="{{ url('/verdeca') }}">{{ __('VERDECA') }}</a>
+              <a class="dropdown-item" href="{{ url('/negroamaro') }}">{{ __('NEGROAMARO') }}</a>
+              <a class="dropdown-item" href="{{ url('/primitivo') }}">{{ __('PRIMITIVO') }}</a>
             </div>
           </li>
 
-          <li class="nav-item"><a class="nav-link" href="/faq">{{ __('F.A.Q.') }}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}">{{ __('F.A.Q.') }}</a></li>
         </ul>
       </div>
     </div>
