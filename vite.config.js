@@ -4,7 +4,12 @@ import laravel from 'laravel-vite-plugin';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: [
+                'resources/css/Navbar.css',
+                'resources/css/Hero.css',
+                'resources/css/About.css',
+                'resources/js/app.js'
+            ],
             refresh: true,
         }),
     ],
