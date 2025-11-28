@@ -122,7 +122,7 @@
     </div>
   </section>
 
-  {{-- Footer minimo }}
+  {{-- Footer minimo --}}
   <footer class="bg-dark text-white py-4">
     <div class="container text-center">
       <small>© {{ date('Y') }} {{ config('app.name', 'Methe Resort') }}</small>
