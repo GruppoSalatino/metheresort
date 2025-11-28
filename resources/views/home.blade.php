@@ -24,7 +24,7 @@
     <div class="container d-flex align-items-center justify-content-between">
       {{-- Logo --}}
       <a class="navbar-brand" href="{{ route('home') }}">
-        <img src="/images/logo-methe-resort.png" alt="Methe Resort" class="img-fluid logo-main" style="max-height:50px;" />
+        <img src="/public/images/logo-methe-resort.png" alt="Methe Resort" class="img-fluid logo-main" style="max-height:50px;" />
       </a>
 
       {{-- Hamburger mobile --}}
@@ -97,7 +97,7 @@
   {{-- HERO --}}
   <section id="hero" class="position-relative">
     <video class="w-100" autoplay muted loop playsinline>
-      <source src="/images/Methe-website-2024.mp4" type="video/mp4" />
+      <source src="/public/images/Methe-website-2024.mp4" type="video/mp4" />
       <source src="/video/342125205.ogg" type="video/ogg" />
       {{ __('Your browser does not support the video tag.') }}
     </video>
@@ -108,7 +108,7 @@
     <div class="container">
       <div class="about-row d-flex flex-wrap align-items-center">
         <div class="about-image position-relative col-12 col-lg-6 mb-3 mb-lg-0">
-          <img src="/images/gallery-8-thb.jpg" alt="{{ __('ABOUT_IMAGE_ALT') }}" class="img-fluid w-100" />
+          <img src="/public/images/gallery-8-thb.jpg" alt="{{ __('ABOUT_IMAGE_ALT') }}" class="img-fluid w-100" />
           <div class="image-overlay"></div>
         </div>
 
