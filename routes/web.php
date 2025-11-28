@@ -6,6 +6,13 @@ Route::get('/', function () {
     return view('home');
 });
 
+Route::get('/locale/{lang}', function ($lang) {
+    session(['app_locale' => $lang]);   // salva la lingua scelta
+    app()->setLocale($lang);            // imposta la lingua
+    return redirect()->back();          // torna alla pagina dove eri
+})->name('locale.switch');
+
+
 Route::get('/malvasia', function () {
     return view('malvasia');
 });
