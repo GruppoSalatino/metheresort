@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{ config('app.name', 'Methe Resort') }}</title>
-  <{{-- Importa CSS e JS con Vite --}}
+  {{-- Importa CSS e JS con Vite --}}
   @vite([
     'resources/css/Navbar.css',
     'resources/css/Hero.css',
