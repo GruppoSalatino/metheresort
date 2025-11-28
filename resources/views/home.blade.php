@@ -5,9 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{ config('app.name', 'Methe Resort') }}</title>
+  <link rel="stylesheet" href="{{ asset('css/Navbar.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/Hero.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/About.css') }}">
 
-  {{-- Vite: importa CSS e JS (compila da resources/) --}}
-  @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
   {{-- Barra lingua Desktop (fissa in alto) --}}
@@ -128,5 +129,7 @@
       <small>© {{ date('Y') }} {{ config('app.name', 'Methe Resort') }}</small>
     </div>
   </footer>
+
+  <script src="{{ asset('js/app.js') }}"></script>
 </body>
 </html>
