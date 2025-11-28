@@ -1,4 +1,8 @@
-@tailwind base;
+/* @tailwind base;
 @tailwind components;
 @tailwind utilities;
+ */
 
+@import "./Navbar.css";
+@import "./Hero.css";
+@import "./About.css";
