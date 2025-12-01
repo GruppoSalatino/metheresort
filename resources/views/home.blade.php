@@ -79,8 +79,8 @@
             <ul class="navbar-nav">
                 <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">HOME</a></li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="collapse"
-                        data-bs-target="#mobileDropdown1">
+                    <a class="nav-link dropdown-toggle" href="#mobileDropdown1" data-bs-toggle="collapse" role="button"
+                        aria-expanded="false">
                         LE VILLETTE
                     </a>
                     <ul class="collapse list-unstyled ps-3" id="mobileDropdown1">
@@ -95,8 +95,6 @@
             </ul>
         </div>
     </div>
-
-
 
 
     {{-- HERO --}}
@@ -123,76 +121,89 @@
                     <h2 class="about-title">Alloggi di lusso</h2>
                     <p>4 case singole con ampio bagno, giardino privato con jacuzzi, aria condizionata, Wi-Fi
                         superveloce e colazione in camera. Vi sentirete piacevolmente coccolati.</p>
-                    <a href="#" class="btn btn-primary">Scopri di più</a>
+                    <a href="#" class="btn-primary">Scopri di più</a>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- Footer minimo --}}
-    <footer class="bg-dark text-white pt-5">
+    {{-- Footer --}}
+    <footer class="footer-section">
         <div class="container">
 
-            {{-- Top Footer --}}
-            <div class="row">
+            {{-- TOP SECTION --}}
+            <div class="footer-top d-flex flex-wrap justify-content-center gap-4">
 
-                {{-- Logo e descrizione --}}
-                <div class="col-md-3 mb-4">
-                    <img src="/images/logo-methe-resort-footer.png" alt="Methe Resort" class="img-fluid mb-3">
-                    <p>Reception: Lun-Sab 9:00-19:00</p>
+                {{-- LOGO CARD E DESCRIZIONE --}}
+                <div class="footer-col footer-card text-center">
+                    <img src="{{ asset('images/logo-methe-resort-footer.png') }}" alt="Methe Resort"
+                        class="logo-footer img-fluid" />
+                    <p class="footer-description">
+                        Orario reception: Dalle 08:00 alle 20:00 (Estivo), dalle 08:00 alle 18:00 (Invernale). Check-out
+                        entro le ore 11:00, check-in dalle 15:00 alle 18:00.
+                    </p>
                 </div>
 
-                {{-- Link utili --}}
-                <div class="col-md-3 mb-4">
-                    <h5>Link Utili</h5>
+                {{-- LINK UTILI --}}
+                <div class="footer-col">
+                    <h3>Link Utili</h3>
                     <ul class="list-unstyled">
-                        <li><a href="/" class="text-white text-decoration-none">Home</a></li>
-                        <li><a href="/faq" class="text-white text-decoration-none">F.A.Q.</a></li>
-                        <li><a href="/terms" class="text-white text-decoration-none">Termini e Condizioni</a></li>
-                        <li><a href="/privacy" class="text-white text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="/">HOME</a></li>
+                        <li><a href="/faq">F.A.Q.</a></li>
+                        <li><a href="/terms">Termini e Condizioni</a></li>
+                        <li><a href="/privacy">Privacy Policy</a></li>
                     </ul>
                 </div>
 
-                {{-- Villette --}}
-                <div class="col-md-3 mb-4">
-                    <h5>Villette</h5>
+                {{-- VILLETTE --}}
+                <div class="footer-col">
+                    <h3>Villette</h3>
                     <ul class="list-unstyled">
-                        <li><a href="/verdeca" class="text-white text-decoration-none">Verdeca</a></li>
-                        <li><a href="/minutolo" class="text-white text-decoration-none">Minutolo</a></li>
-                        <li><a href="/malvasia" class="text-white text-decoration-none">Malvasia</a></li>
-                        <li><a href="/negroamaro" class="text-white text-decoration-none">Negroamaro</a></li>
-                        <li><a href="/primitivo" class="text-white text-decoration-none">Primitivo</a></li>
+                        <li><a href="/verdeca">Verdeca</a></li>
+                        <li><a href="/minutolo">Minutolo</a></li>
+                        <li><a href="/malvasia">Malvasia</a></li>
+                        <li><a href="/negroamaro">Negroamaro</a></li>
+                        <li><a href="/primitivo">Primitivo</a></li>
                     </ul>
                 </div>
 
-                {{-- Contatti --}}
-                <div class="col-md-3 mb-4">
-                    <h5>Contatti</h5>
-                    <ul class="list-unstyled">
-                        <li><span class="me-2">📍</span>Via Roma 123, Puglia</li>
-                        <li><span class="me-2">📞</span><a href="tel:+390801234567"
-                                class="text-white text-decoration-none">+39 080 1234567</a></li>
-                        <li><span class="me-2">✉️</span><a href="mailto:info@metheresort.it"
-                                class="text-white text-decoration-none">info@metheresort.it</a></li>
+                {{-- CONTATTI --}}
+                <div class="footer-col">
+                    <h3>Contatti</h3>
+                    <ul class="contact-list list-unstyled">
+                        <li class="d-flex align-items-center gap-2">
+                            <span class="icon">📍</span>
+                            <span>Via Enrico Galvaligi, 74020 Lizzano (TA)</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-2">
+                            <span class="icon">📞</span>
+                            <a href="tel:+39 327 375 2236">+39 327 375 2236</a>
+                        </li>
+                        <li class="d-flex align-items-center gap-2">
+                            <span class="icon">✉️</span>
+                            <a href="mailto:info@metheresort.it">info@metheresort.it</a>
+                        </li>
                     </ul>
                 </div>
 
             </div>
 
-            <hr class="border-light">
+            <hr class="footer-divider">
 
-            {{-- Bottom Footer --}}
-            <div class="d-flex flex-column flex-md-row justify-content-between py-3">
-                <div>&copy; {{ date('Y') }} Methe Resort. Tutti i diritti riservati.</div>
-                <div>Designed by YourCompany</div>
+            {{-- BOTTOM SECTION --}}
+            <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+                <div>© 2025 Methe Resort. All Rights Reserved.</div>
+                <div>Designed by Alessandro Rigido</div>
             </div>
 
         </div>
     </footer>
 
 
+
     {{-- JS --}}
     <script>
+        // --- HEADER SCROLL EFFECT ---
         window.addEventListener("scroll", function() {
             const header = document.getElementById("header");
             if (window.scrollY > 50) {
@@ -201,24 +212,57 @@
                 header.classList.remove("header-scrolled");
             }
         });
-        document.querySelectorAll('.offcanvas .dropdown-toggle').forEach(function(dropToggle) {
-            dropToggle.addEventListener('click', function(e) {
+
+        // --- MOBILE DROPDOWN TOGGLE ---
+        document.querySelectorAll('#mobileMenu .dropdown-toggle').forEach(function(toggle) {
+            toggle.addEventListener('click', function(e) {
                 e.preventDefault();
-                const parent = this.parentElement;
-                parent.classList.toggle('show');
+
+                const targetId = this.getAttribute('data-bs-target') || this.getAttribute('href');
+                const currentMenu = document.querySelector(targetId);
+
+                // Chiudi altri collapse
+                document.querySelectorAll('#mobileMenu .collapse.show').forEach(function(openMenu) {
+                    if (openMenu !== currentMenu) {
+                        bootstrap.Collapse.getInstance(openMenu)?.hide();
+                    }
+                });
+
+                // Toggle collapse corrente
+                const bsCollapse = bootstrap.Collapse.getOrCreateInstance(currentMenu);
+                bsCollapse.toggle();
             });
         });
 
+        // --- CHIUDI OFFCANVAS QUANDO CLICCHI UN LINK VERO (NON dropdown-toggle) ---
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', (e) => {
+
+                // Se è un dropdown-toggle → NON chiudere
+                if (link.classList.contains('dropdown-toggle')) return;
+
+                const offcanvas = document.getElementById('mobileMenu');
+                const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvas);
+                if (bsOffcanvas) bsOffcanvas.hide();
+            });
+        });
+
+        // --- CHIUDI OFFCANVAS QUANDO CLICCHI FUORI ---
         document.addEventListener('click', function(event) {
             const offcanvas = document.getElementById('mobileMenu');
             const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvas);
 
-            // Se l'elemento cliccato non è dentro la offcanvas e la offcanvas è aperta
-            if (bsOffcanvas && !offcanvas.contains(event.target) && offcanvas.classList.contains('show')) {
+            if (
+                bsOffcanvas &&
+                !offcanvas.contains(event.target) &&
+                offcanvas.classList.contains('show')
+            ) {
                 bsOffcanvas.hide();
             }
         });
     </script>
+
+
     @vite('resources/js/app.js')
     <!-- Scripts -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">

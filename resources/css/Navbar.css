@@ -49,6 +49,11 @@
     border-radius: 5px;
 }
 
+.dropdown-menu .dropdown-item:hover {
+    color: #bfad89;   /* colore sfondo */
+}
+
+
 /* Dropdown desktop hover */
 @media (min-width: 992px) {
     #header .nav-item.dropdown:hover .dropdown-menu {
@@ -227,4 +232,28 @@
 .offcanvas .collapse .dropdown-item:focus {
     color: #fff;
     background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Dropdown dentro offcanvas - stile identico al desktop */
+.offcanvas .dropdown-menu {
+    display: block;           /* necessario per animazione */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 5px;
+    margin-top: 0.5rem;
+    color: #2f4d5a;
+}
+
+.offcanvas .nav-item.show .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#mobileDropdown1.show {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 5px;
 }

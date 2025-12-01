@@ -3,7 +3,7 @@
   background: linear-gradient(135deg, #2c2a29, #3d3b38);
   color: #fdfaf6;
   padding: 100px 0 40px; /* più spazio in alto per le card fluttuanti */
-  font-family: "Playfair Display", serif;
+  font-family: "Playfair Display", serif !important;
   position: relative;
 }
 
