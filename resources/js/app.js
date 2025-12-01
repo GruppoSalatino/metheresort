@@ -1,4 +1,5 @@
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import 'bootstrap';
+import * as bootstrap from 'bootstrap';
 import '../css/app.css'; // CSS principale
 import '../css/Navbar.css';
 import '../css/Hero.css';
