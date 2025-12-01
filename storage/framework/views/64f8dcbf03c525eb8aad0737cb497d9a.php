@@ -5,10 +5,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Methe Resort</title>
-  
-  <link rel="stylesheet" href="<?php echo e(asset('css/Navbar.css')); ?>">
-  <link rel="stylesheet" href="<?php echo e(asset('css/Hero.css')); ?>">
-  <link rel="stylesheet" href="<?php echo e(asset('css/About.css')); ?>">
 
 
 </head>
@@ -136,7 +132,7 @@
   </footer>
 
   
-  <?php echo app('Illuminate\Foundation\Vite')(['resources/js/app.js']); ?>
+  <?php echo app('Illuminate\Foundation\Vite')('resources/js/app.js'); ?>
 </body>
 </html>
 <?php /**PATH /test.metheresort.it/resources/views/home.blade.php ENDPATH**/ ?>

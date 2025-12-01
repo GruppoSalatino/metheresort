@@ -5,10 +5,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Methe Resort</title>
-  {{-- CSS --}}
-  <link rel="stylesheet" href="{{ asset('css/Navbar.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/Hero.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/About.css') }}">
 
 
 </head>
