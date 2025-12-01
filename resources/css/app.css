@@ -3,7 +3,6 @@
 @tailwind utilities;
 
 
-/* CSS personalizzati */
 @import "./Navbar.css";
 @import "./Hero.css";
 @import "./About.css";
