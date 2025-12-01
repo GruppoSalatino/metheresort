@@ -5,8 +5,10 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
-                'resources/sass/app.scss',
-                'resources/js/app.js',
+                'resources/js/app.js',   // qui includi tutto
+                'resources/css/Navbar.css',
+                'resources/css/Hero.css',
+                'resources/css/About.css'
             ],
             refresh: true,
         }),

@@ -137,7 +137,6 @@
 
   
   <?php echo app('Illuminate\Foundation\Vite')(['resources/js/app.js']); ?>
-  <script src="<?php echo e(asset('js/app.js')); ?>"></script>
 </body>
 </html>
 <?php /**PATH /test.metheresort.it/resources/views/home.blade.php ENDPATH**/ ?>
