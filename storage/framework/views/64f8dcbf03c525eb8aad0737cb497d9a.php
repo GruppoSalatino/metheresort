@@ -120,6 +120,7 @@
   </footer>
 
   
+  <?php echo app('Illuminate\Foundation\Vite')('resources/js/app.js'); ?>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const openBtn = document.getElementById('hamburger-open');
