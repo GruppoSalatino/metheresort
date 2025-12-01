@@ -117,6 +117,7 @@
   </footer>
 
   {{-- JS --}}
+  @vite('resources/js/app.js')
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const openBtn = document.getElementById('hamburger-open');
