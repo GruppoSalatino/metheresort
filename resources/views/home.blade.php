@@ -5,12 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Methe Resort</title>
-  {{-- Importa CSS e JS con Vite --}}
-  @vite([
-    'resources/css/components/Navbar.css',
-    'resources/css/components/Hero.css',
-    'resources/css/components/About.css',
-  ])
+  {{-- CSS con Vite --}}
+  <link rel="stylesheet" href="{{ asset('css/Navbar.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/Hero.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/About.css') }}">
 
 
 </head>
@@ -134,7 +132,7 @@
     </div>
   </footer>
 
-  {{-- JS con Vite alla fine del body --}}
-  @vite('resources/js/app.js')
+  {{-- JS --}}
+  <script src="{{ asset('js/app.js') }}"></script>
 </body>
 </html>

@@ -7,10 +7,11 @@
   <title>Methe Resort</title>
   
   <?php echo app('Illuminate\Foundation\Vite')([
-    'resources/css/Navbar.css',
-    'resources/css/Hero.css',
-    'resources/css/About.css',
+    'resources/css/components/Navbar.css',
+    'resources/css/components/Hero.css',
+    'resources/css/components/About.css',
   ]); ?>
+
 
 </head>
 <body>
