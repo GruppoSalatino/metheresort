@@ -19,3 +19,6 @@ Route::get('/faq', function () {
 Route::get('/malvasia', function () {
     return view('malvasia');
 });
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
