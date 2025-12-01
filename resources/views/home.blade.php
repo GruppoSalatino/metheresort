@@ -1,133 +1,228 @@
 {{-- resources/views/home.blade.php --}}
 <!doctype html>
 <html lang="{{ session('app_locale', app()->getLocale()) }}">
+
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
-  <title>Methe Resort</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Methe Resort</title>
 </head>
+
 <body>
-  {{-- Barra lingua Desktop (fissa in alto) --}}
-  <div id="language-bar" class="language-bar d-none d-lg-flex fixed-top justify-content-end px-3 py-1 text-white header-transparent">
-    @foreach (['it','en','de','fr'] as $l)
-      <a href="{{ route('locale.switch', $l) }}" class="mx-2 text-white language-link {{ session('app_locale', app()->getLocale()) === $l ? 'active' : '' }}">
-        {{ strtoupper($l) }}
-      </a>
-    @endforeach
-  </div>
+    <nav id="header" class="navbar navbar-expand-lg navbar-dark header-transparent fixed-top">
+        <div class="container-fluid">
 
-  {{-- Navbar principale --}}
-  <nav id="header" class="navbar navbar-expand-lg fixed-top navbar-dark header-transparent pt-lg-4 device-fix">
-    <div class="container d-flex align-items-center justify-content-between">
-      {{-- Logo --}}
-      <a class="navbar-brand" href="{{ url('/') }}">
-        <img src="images/logo-methe-resort.png" alt="Methe Resort" class="img-fluid logo-main" style="max-height:50px;" />
-      </a>
-
-      {{-- Hamburger mobile --}}
-      <button id="hamburger-open" class="navbar-toggler border-0 d-lg-none" type="button" aria-label="Apri menu">
-        <svg class="icon-hamburger" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-          <rect y="4" width="24" height="2" />
-          <rect y="11" width="24" height="2" />
-          <rect y="18" width="24" height="2" />
-        </svg>
-      </button>
-
-      {{-- Menu Desktop --}}
-      <div class="collapse navbar-collapse d-none d-lg-flex justify-content-end">
-        <ul class="navbar-nav ms-auto fw-bold">
-          <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">{{ __('HOME') }}</a></li>
-
-          <li class="nav-item dropdown" id="desktop-villette">
-            <span class="nav-link dropdown-toggle" role="button">{{ __('LE VILLETTE') }}</span>
-            <div class="dropdown-menu">
-              <a class="dropdown-item" href="{{ url('/malvasia') }}">{{ __('MALVASIA') }}</a>
-              <a class="dropdown-item" href="{{ url('/minutolo') }}">{{ __('MINUTOLO') }}</a>
-              <a class="dropdown-item" href="{{ url('/verdeca') }}">{{ __('VERDECA') }}</a>
-              <a class="dropdown-item" href="{{ url('/negroamaro') }}">{{ __('NEGROAMARO') }}</a>
-              <a class="dropdown-item" href="{{ url('/primitivo') }}">{{ __('PRIMITIVO') }}</a>
-            </div>
-          </li>
-
-          <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}">{{ __('F.A.Q.') }}</a></li>
-        </ul>
-      </div>
-
-      {{-- Menu Mobile Offcanvas-like --}}
-      <div id="navbar-mobile" class="navbar-mobile d-lg-none" aria-hidden="true">
-        <button id="hamburger-close" class="close-offcanvas" aria-label="Chiudi menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-            <line x1="4" y1="4" x2="20" y2="20" stroke="#fff" stroke-width="2" />
-            <line x1="20" y1="4" x2="4" y2="20" stroke="#fff" stroke-width="2" />
-          </svg>
-        </button>
-
-        {{-- Lingua Mobile --}}
-        <div class="language-bar-mobile d-flex justify-content-start px-3 py-2 text-white mb-2 header-transparent">
-          @foreach (['it','en','de','fr'] as $l)
-            <a href="{{ route('locale.switch', $l) }}" class="mx-2 text-white language-link {{ session('app_locale', app()->getLocale()) === $l ? 'active' : '' }}">
-              {{ strtoupper($l) }}
+            <!-- Logo -->
+            <a class="navbar-brand mx-3" href="{{ url('/') }}">
+                <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 50px;">
             </a>
-          @endforeach
-        </div>
 
-        <ul class="navbar-nav fw-bold text-start px-3">
-          <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">{{ __('HOME') }}</a></li>
-
-          <li class="nav-item">
-            <button id="mobile-villette-toggle" class="nav-link btn btn-link p-0">{{ __('LE VILLETTE') }}</button>
-            <div id="mobile-villette-menu" class="dropdown-menu">
-              <a class="dropdown-item" href="{{ url('/malvasia') }}">{{ __('MALVASIA') }}</a>
-              <a class="dropdown-item" href="{{ url('/minutolo') }}">{{ __('MINUTOLO') }}</a>
-              <a class="dropdown-item" href="{{ url('/verdeca') }}">{{ __('VERDECA') }}</a>
-              <a class="dropdown-item" href="{{ url('/negroamaro') }}">{{ __('NEGROAMARO') }}</a>
-              <a class="dropdown-item" href="{{ url('/primitivo') }}">{{ __('PRIMITIVO') }}</a>
+            <!-- Barra lingua desktop -->
+            <div class="language-bar d-none d-lg-flex">
+                @foreach (['it', 'en', 'de', 'fr'] as $l)
+                    <a href="{{ route('locale.switch', $l) }}"
+                        class="{{ session('app_locale', app()->getLocale()) === $l ? 'active' : '' }}">
+                        {{ strtoupper($l) }}
+                    </a>
+                @endforeach
             </div>
-          </li>
 
-          <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}">{{ __('F.A.Q.') }}</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+            <!-- Hamburger mobile -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-  {{-- HERO --}}
-  <section id="hero" class="position-relative">
-    <video class="w-100" autoplay muted loop playsinline>
-      <source src="images/Methe-website-2024.mp4" type="video/mp4" />
-      <source src="/video/342125205.ogg" type="video/ogg" />
-      {{ __('Your browser does not support the video tag.') }}
-    </video>
-  </section>
-
-  {{-- ABOUT --}}
-  <section class="about-section py-5">
-    <div class="container">
-      <div class="about-row d-flex flex-wrap align-items-center">
-        <div class="about-image position-relative col-12 col-lg-6 mb-3 mb-lg-0">
-          <img src="images/gallery-8-thb.jpg" alt="{{ __('ABOUT_IMAGE_ALT') }}" class="img-fluid w-100" />
-          <div class="image-overlay"></div>
+            <!-- Menu desktop -->
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="{{ url('/') }}">HOME</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">LE
+                            VILLETTE</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{{ url('/malvasia') }}">MALVASIA</a></li>
+                            <li><a class="dropdown-item" href="{{ url('/minutolo') }}">MINUTOLO</a></li>
+                            <li><a class="dropdown-item" href="{{ url('/verdeca') }}">VERDECA</a></li>
+                            <li><a class="dropdown-item" href="{{ url('/negroamaro') }}">NEGROAMARO</a></li>
+                            <li><a class="dropdown-item" href="{{ url('/primitivo') }}">PRIMITIVO</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}">F.A.Q.</a></li>
+                </ul>
+            </div>
         </div>
+    </nav>
 
-        <div class="about-text col-12 col-lg-6 ps-lg-4">
-          <span class="subheading">{{ __('welcome') }}</span>
-          <h2 class="about-title">{{ __('luxury_housing') }}</h2>
-          <p>{{ __('description_about') }}</p>
-          <a href="#villas" class="btn btn-primary">{{ __('discover_more') }}</a>
+    <!-- Offcanvas mobile menu -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="mobileMenuLabel">
+                <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 50px;">
+            </h5>
+            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
-      </div>
-    </div>
-  </section>
+        <div class="offcanvas-body">
+            <!-- Lingua inside offcanvas -->
+            <div class="language-bar mb-3 d-flex justify-content-start">
+                @foreach (['it', 'en', 'de', 'fr'] as $l)
+                    <a href="{{ route('locale.switch', $l) }}"
+                        class="{{ session('app_locale', app()->getLocale()) === $l ? 'active' : '' }}">
+                        {{ strtoupper($l) }}
+                    </a>
+                @endforeach
+            </div>
 
-  {{-- Footer minimo --}}
-  <footer class="bg-dark text-white py-4">
-    <div class="container text-center">
-      <small>© {{ date('Y') }} {{ config('app.name', 'Methe Resort') }}</small>
+            <!-- Menu mobile -->
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">HOME</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="collapse"
+                        data-bs-target="#mobileDropdown1">
+                        LE VILLETTE
+                    </a>
+                    <ul class="collapse list-unstyled ps-3" id="mobileDropdown1">
+                        <li><a class="dropdown-item" href="{{ url('/malvasia') }}">MALVASIA</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/minutolo') }}">MINUTOLO</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/verdeca') }}">VERDECA</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/negroamaro') }}">NEGROAMARO</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/primitivo') }}">PRIMITIVO</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}">F.A.Q.</a></li>
+            </ul>
+        </div>
     </div>
-  </footer>
 
-  {{-- JS --}}
-  @vite('resources/js/app.js')
+
+
+
+    {{-- HERO --}}
+    <section id="hero">
+        <video autoplay muted loop playsinline>
+            <source src="images/Methe-website-2024.mp4" type="video/mp4" />
+            <source src="/video/342125205.ogg" type="video/ogg" />
+            Your browser does not support the video tag.
+        </video>
+    </section>
+
+
+    {{-- ABOUT --}}
+    <section class="about-section py-5">
+        <div class="container">
+            <div class="about-row d-flex flex-wrap align-items-center">
+                <div class="about-image position-relative col-12 col-lg-6 mb-3 mb-lg-0">
+                    <img src="images/gallery-8-thb.jpg" alt="about_image" class="img-fluid w-100" />
+                    <div class="image-overlay"></div>
+                </div>
+
+                <div class="about-text col-12 col-lg-6 ps-lg-4">
+                    <span class="subheading">Benvenuti a Methe Resort</span>
+                    <h2 class="about-title">Alloggi di lusso</h2>
+                    <p>4 case singole con ampio bagno, giardino privato con jacuzzi, aria condizionata, Wi-Fi
+                        superveloce e colazione in camera. Vi sentirete piacevolmente coccolati.</p>
+                    <a href="#" class="btn btn-primary">Scopri di più</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Footer minimo --}}
+    <footer class="bg-dark text-white pt-5">
+        <div class="container">
+
+            {{-- Top Footer --}}
+            <div class="row">
+
+                {{-- Logo e descrizione --}}
+                <div class="col-md-3 mb-4">
+                    <img src="/images/logo-methe-resort-footer.png" alt="Methe Resort" class="img-fluid mb-3">
+                    <p>Reception: Lun-Sab 9:00-19:00</p>
+                </div>
+
+                {{-- Link utili --}}
+                <div class="col-md-3 mb-4">
+                    <h5>Link Utili</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="/faq" class="text-white text-decoration-none">F.A.Q.</a></li>
+                        <li><a href="/terms" class="text-white text-decoration-none">Termini e Condizioni</a></li>
+                        <li><a href="/privacy" class="text-white text-decoration-none">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                {{-- Villette --}}
+                <div class="col-md-3 mb-4">
+                    <h5>Villette</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/verdeca" class="text-white text-decoration-none">Verdeca</a></li>
+                        <li><a href="/minutolo" class="text-white text-decoration-none">Minutolo</a></li>
+                        <li><a href="/malvasia" class="text-white text-decoration-none">Malvasia</a></li>
+                        <li><a href="/negroamaro" class="text-white text-decoration-none">Negroamaro</a></li>
+                        <li><a href="/primitivo" class="text-white text-decoration-none">Primitivo</a></li>
+                    </ul>
+                </div>
+
+                {{-- Contatti --}}
+                <div class="col-md-3 mb-4">
+                    <h5>Contatti</h5>
+                    <ul class="list-unstyled">
+                        <li><span class="me-2">📍</span>Via Roma 123, Puglia</li>
+                        <li><span class="me-2">📞</span><a href="tel:+390801234567"
+                                class="text-white text-decoration-none">+39 080 1234567</a></li>
+                        <li><span class="me-2">✉️</span><a href="mailto:info@metheresort.it"
+                                class="text-white text-decoration-none">info@metheresort.it</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <hr class="border-light">
+
+            {{-- Bottom Footer --}}
+            <div class="d-flex flex-column flex-md-row justify-content-between py-3">
+                <div>&copy; {{ date('Y') }} Methe Resort. Tutti i diritti riservati.</div>
+                <div>Designed by YourCompany</div>
+            </div>
+
+        </div>
+    </footer>
+
+
+    {{-- JS --}}
+    <script>
+        window.addEventListener("scroll", function() {
+            const header = document.getElementById("header");
+            if (window.scrollY > 50) {
+                header.classList.add("header-scrolled");
+            } else {
+                header.classList.remove("header-scrolled");
+            }
+        });
+        document.querySelectorAll('.offcanvas .dropdown-toggle').forEach(function(dropToggle) {
+            dropToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const parent = this.parentElement;
+                parent.classList.toggle('show');
+            });
+        });
+
+        document.addEventListener('click', function(event) {
+            const offcanvas = document.getElementById('mobileMenu');
+            const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvas);
+
+            // Se l'elemento cliccato non è dentro la offcanvas e la offcanvas è aperta
+            if (bsOffcanvas && !offcanvas.contains(event.target) && offcanvas.classList.contains('show')) {
+                bsOffcanvas.hide();
+            }
+        });
+    </script>
+    @vite('resources/js/app.js')
+    <!-- Scripts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

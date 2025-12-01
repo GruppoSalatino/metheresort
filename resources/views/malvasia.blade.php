@@ -1,5 +1,4 @@
-@extends('layouts.app')
-@section('content')
+
   <section id="malvasia-hero" class="hero-section d-flex align-items-center justify-content-center text-center text-white">
     <div class="container">
       <h1 class="display-4 fw-bold">{{ __('MALVASIA') }}</h1>
@@ -11,8 +10,8 @@
     <div class="container">
       <div class="row">
         <div class="col-md-6">
-          <h2 class="fw-bold">{{ __('Benvenuti a Malvasia') }}</h2>
-          <p>{{ __('La villa Malvasia offre un\'esperienza unica con i suoi spazi eleganti e servizi moderni. Godetevi il relax in un ambiente accogliente e raffinato, ideale per famiglie e gruppi di amici.') }}</p>
+          <h2 class="fw-bold">Benvenuti a Malvasia</h2>
+          <p>La villa Malvasia offre un\'esperienza unica con i suoi spazi eleganti e servizi moderni. Godetevi il relax in un ambiente accogliente e raffinato, ideale per famiglie e gruppi di amici.'</p>
         </div>
         <div class="col-md-6">
           <img src="{{ asset('images/malvasia_villa.jpg') }}" alt="{{ __('Villa Malvasia') }}" class="img-fluid rounded">
@@ -20,4 +19,3 @@
       </div>
     </div>
   </section>
-@endsection
