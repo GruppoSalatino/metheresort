@@ -7,10 +7,11 @@
   <title>Methe Resort</title>
   {{-- Importa CSS e JS con Vite --}}
   @vite([
-    'resources/css/Navbar.css',
-    'resources/css/Hero.css',
-    'resources/css/About.css',
+    'resources/css/components/Navbar.css',
+    'resources/css/components/Hero.css',
+    'resources/css/components/About.css',
   ])
+
 
 </head>
 <body>
