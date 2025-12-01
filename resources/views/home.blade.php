@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Methe Resort</title>
-  {{-- CSS con Vite --}}
+  {{-- CSS --}}
   <link rel="stylesheet" href="{{ asset('css/Navbar.css') }}">
   <link rel="stylesheet" href="{{ asset('css/Hero.css') }}">
   <link rel="stylesheet" href="{{ asset('css/About.css') }}">
@@ -133,6 +133,7 @@
   </footer>
 
   {{-- JS --}}
+  @vite(['resources/js/app.js'])
   <script src="{{ asset('js/app.js') }}"></script>
 </body>
 </html>
