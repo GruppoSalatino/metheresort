@@ -6,13 +6,12 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Session;
-use Symfony\Component\HttpFoundation\Response;
 
 class LocalizationMiddleware
 {
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next)
     {
-        $locale = Session::get('locale', 'it'); // default 'it'
+        $locale = Session::get('locale', 'it'); // default it
         App::setLocale($locale);
 
         return $next($request);

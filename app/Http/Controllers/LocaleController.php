@@ -10,11 +10,14 @@ class LocaleController extends Controller
 {
     public function setLocale($lang)
     {
-        if (in_array($lang, ['en', 'it', 'fr', 'de'])) {
+        // Lista lingue supportate
+        $availableLocales = ['it', 'en', 'de', 'fr'];
+
+        if (in_array($lang, $availableLocales)) {
             App::setLocale($lang);
             Session::put('locale', $lang);
         }
 
-        return back();
+        return redirect()->back(); // torna alla pagina precedente
     }
 }

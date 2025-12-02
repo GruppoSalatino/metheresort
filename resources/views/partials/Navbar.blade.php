@@ -8,11 +8,14 @@
 
         <!-- Barra lingua desktop -->
         <div class="language-bar d-none d-lg-flex">
-            <a href="/locale/it" class="{{ session('locale', app()->getLocale()) === 'it' ? 'active' : '' }}">IT</a>
-            <a href="/locale/en" class="{{ session('locale', app()->getLocale()) === 'en' ? 'active' : '' }}">EN</a>
-            <a href="/locale/de" class="{{ session('locale', app()->getLocale()) === 'de' ? 'active' : '' }}">DE</a>
-            <a href="/locale/fr" class="{{ session('locale', app()->getLocale()) === 'fr' ? 'active' : '' }}">FR</a>
+            @foreach (['it', 'en', 'de', 'fr'] as $l)
+                <a href="{{ route('locale.switch', $l) }}"
+                    class="{{ session('locale', app()->getLocale()) === $l ? 'active' : '' }}">
+                    {{ strtoupper($l) }}
+                </a>
+            @endforeach
         </div>
+
 
 
 
@@ -58,11 +61,14 @@
     <div class="offcanvas-body">
         <!-- Lingua inside offcanvas -->
         <div class="language-bar d-none d-lg-flex">
-            <a href="/locale/it" class="{{ session('locale', app()->getLocale()) === 'it' ? 'active' : '' }}">IT</a>
-            <a href="/locale/en" class="{{ session('locale', app()->getLocale()) === 'en' ? 'active' : '' }}">EN</a>
-            <a href="/locale/de" class="{{ session('locale', app()->getLocale()) === 'de' ? 'active' : '' }}">DE</a>
-            <a href="/locale/fr" class="{{ session('locale', app()->getLocale()) === 'fr' ? 'active' : '' }}">FR</a>
+            @foreach (['it', 'en', 'de', 'fr'] as $l)
+                <a href="{{ route('locale.switch', $l) }}"
+                    class="{{ session('locale', app()->getLocale()) === $l ? 'active' : '' }}">
+                    {{ strtoupper($l) }}
+                </a>
+            @endforeach
         </div>
+
 
 
         <!-- Menu mobile -->
