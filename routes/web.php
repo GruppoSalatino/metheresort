@@ -17,7 +17,6 @@ Route::get('/locale/{lang}', function ($lang) {
 })->name('locale.switch');
 
 
-
 // Route::get('/faq', function () {
 //     return view('faq');
 // })->name('faq');
