@@ -9,9 +9,8 @@
         <!-- Barra lingua desktop -->
         <div class="language-bar d-none d-lg-flex">
             @foreach (['it', 'en', 'de', 'fr'] as $l)
-                <a href="javascript:void(0);"
-                   class="lang-switch {{ app()->getLocale() === $l ? 'active' : '' }}"
-                   data-lang="{{ $l }}">
+                <a href="{{ route('locale.switch', $l) }}"
+                    class="{{ session('app_locale', app()->getLocale()) === $l ? 'active' : '' }}">
                     {{ strtoupper($l) }}
                 </a>
             @endforeach
@@ -26,9 +25,10 @@
         <!-- Menu desktop -->
         <div class="collapse navbar-collapse justify-content-end">
             <ul class="navbar-nav mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link active" href="{{ url('/') }}" data-translate="HOME">HOME</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{{ url('/') }}">HOME</a></li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-translate="LE VILLETTE">LE VILLETTE</a>
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">LE
+                        VILLETTE</a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="{{ url('/malvasia') }}">MALVASIA</a></li>
                         <li><a class="dropdown-item" href="{{ url('/minutolo') }}">MINUTOLO</a></li>
@@ -37,7 +37,7 @@
                         <li><a class="dropdown-item" href="{{ url('/primitivo') }}">PRIMITIVO</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}" data-translate="F.A.Q.">F.A.Q.</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}">F.A.Q.</a></li>
             </ul>
         </div>
     </div>
@@ -52,13 +52,11 @@
         <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
-
         <!-- Lingua inside offcanvas -->
         <div class="language-bar mb-3 d-flex justify-content-start">
             @foreach (['it', 'en', 'de', 'fr'] as $l)
-                <a href="javascript:void(0);"
-                   class="lang-switch {{ app()->getLocale() === $l ? 'active' : '' }}"
-                   data-lang="{{ $l }}">
+                <a href="{{ route('locale.switch', $l) }}"
+                    class="{{ session('app_locale', app()->getLocale()) === $l ? 'active' : '' }}">
                     {{ strtoupper($l) }}
                 </a>
             @endforeach
@@ -66,10 +64,11 @@
 
         <!-- Menu mobile -->
         <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link" href="{{ url('/') }}" data-translate="HOME">HOME</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">HOME</a></li>
             <li class="nav-item">
-                <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);" data-translate="LE VILLETTE">
-                    LE VILLETTE <span class="dropdown-arrow">▼</span>
+                <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);">
+                    LE VILLETTE
+                    <span class="dropdown-arrow">▼</span>
                 </a>
                 <div class="mobile-dropdown-container" id="mobileDropdownContainer">
                     <ul class="mobile-dropdown-menu" id="mobileDropdown1">
@@ -81,65 +80,98 @@
                     </ul>
                 </div>
             </li>
-            <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}" data-translate="F.A.Q.">F.A.Q.</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}">F.A.Q.</a></li>
         </ul>
     </div>
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Dropdown mobile
+    // Trova il trigger del dropdown
     const dropdownTrigger = document.querySelector('.mobile-dropdown-trigger');
     const container = document.getElementById('mobileDropdownContainer');
     const dropdown = document.getElementById('mobileDropdown1');
     const arrow = document.querySelector('.dropdown-arrow');
-
+    
     if (dropdownTrigger) {
         dropdownTrigger.addEventListener('click', function(e) {
             e.preventDefault();
+            
             if (container.classList.contains('open')) {
-                container.style.height = container.offsetHeight + 'px';
+                // Chiudi
+                const currentHeight = container.offsetHeight;
+                container.style.height = currentHeight + 'px';
                 container.style.overflow = 'hidden';
+                
                 if (arrow) arrow.style.transform = 'rotate(0deg)';
-                setTimeout(() => container.style.height = '0px', 10);
+                
+                setTimeout(() => {
+                    container.style.transition = 'height 0.3s ease';
+                    container.style.height = '0px';
+                }, 10);
+                
                 setTimeout(() => {
                     container.classList.remove('open');
                     container.style.display = 'none';
                     container.style.height = '';
+                    container.style.transition = '';
                     container.style.overflow = '';
                 }, 350);
             } else {
+                // Apri
                 container.style.display = 'block';
                 container.classList.add('open');
+                
                 const contentHeight = dropdown.offsetHeight;
                 container.style.height = '0px';
                 container.style.overflow = 'hidden';
+                
                 if (arrow) arrow.style.transform = 'rotate(180deg)';
-                setTimeout(() => container.style.height = contentHeight + 'px', 10);
-                setTimeout(() => { container.style.height = 'auto'; container.style.overflow = 'visible'; }, 350);
+                
+                setTimeout(() => {
+                    container.style.transition = 'height 0.3s ease';
+                    container.style.height = contentHeight + 'px';
+                }, 10);
+                
+                setTimeout(() => {
+                    container.style.height = 'auto';
+                    container.style.overflow = 'visible';
+                }, 350);
             }
         });
     }
-
-    // Close dropdown if click outside
+    
+    // Chiudi dropdown se si clicca fuori
     document.addEventListener('click', function(e) {
         if (container && container.classList.contains('open')) {
-            if (!container.contains(e.target) && !dropdownTrigger.contains(e.target)) {
-                container.style.height = container.offsetHeight + 'px';
+            const clickedInsideDropdown = container.contains(e.target);
+            const clickedOnTrigger = dropdownTrigger && dropdownTrigger.contains(e.target);
+            
+            if (!clickedInsideDropdown && !clickedOnTrigger) {
+                // Chiudi il dropdown
+                const currentHeight = container.offsetHeight;
+                container.style.height = currentHeight + 'px';
                 container.style.overflow = 'hidden';
+                
                 if (arrow) arrow.style.transform = 'rotate(0deg)';
-                setTimeout(() => container.style.height = '0px', 10);
+                
+                setTimeout(() => {
+                    container.style.transition = 'height 0.3s ease';
+                    container.style.height = '0px';
+                }, 10);
+                
                 setTimeout(() => {
                     container.classList.remove('open');
                     container.style.display = 'none';
                     container.style.height = '';
+                    container.style.transition = '';
                     container.style.overflow = '';
                 }, 350);
             }
         }
     });
-
-    // Close dropdown on offcanvas close
+    
+    // Chiudi dropdown quando si chiude l'offcanvas
     const offcanvas = document.getElementById('mobileMenu');
     if (offcanvas) {
         offcanvas.addEventListener('hidden.bs.offcanvas', function() {
@@ -147,32 +179,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 container.classList.remove('open');
                 container.style.display = 'none';
                 container.style.height = '';
+                container.style.transition = '';
                 container.style.overflow = '';
-                if (arrow) arrow.style.transform = 'rotate(0deg)';
+                
+                if (arrow) {
+                    arrow.style.transform = 'rotate(0deg)';
+                }
             }
         });
     }
-
-    // Gestione cambio lingua lato frontend
-    const langSwitches = document.querySelectorAll('.lang-switch');
-    langSwitches.forEach(el => {
-        el.addEventListener('click', function() {
-            const lang = this.dataset.lang;
-
-            // Aggiorna active
-            langSwitches.forEach(s => s.classList.remove('active'));
-            this.classList.add('active');
-
-            // Carica file JSON della lingua
-            fetch(`/lang/${lang}.json`)
-                .then(res => res.json())
-                .then(translations => {
-                    document.querySelectorAll('[data-translate]').forEach(el => {
-                        const key = el.getAttribute('data-translate');
-                        if (translations[key]) el.textContent = translations[key];
-                    });
-                });
-        });
-    });
 });
 </script>
