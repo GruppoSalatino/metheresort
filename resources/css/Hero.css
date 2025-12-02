@@ -4,25 +4,70 @@
 #hero {
     position: relative;
     width: 100%;
-    height: 100vh; /* occuperà tutta l'altezza della finestra */
+    height: 100vh; /* tutta l'altezza della finestra */
     overflow: hidden;
 }
 
 /* Video */
 #hero video {
     position: absolute;
-    top: 0; /* parte esattamente dall'inizio della sezione */
-    left: 0;
-    width: 100%;
+    top: 50%;
+    left: 50%;
+    width: auto;
     height: 100%;
-    object-fit: cover; /* copre tutta l'area senza deformare */
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
     z-index: 1;
 }
 
-/* Responsive */
+/* Contenuto sopra il video */
+#hero .hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    color: #fff;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    padding: 0 15px;
+}
+
+/* Titolo e sottotitolo */
+.hero-title {
+    font-size: 4rem;
+    font-weight: 700;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+}
+
+/* ==============================
+   Responsive
+   ============================== */
+@media (max-width: 1024px) {
+    .hero-title {
+        font-size: 3rem;
+    }
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+}
+
 @media (max-width: 768px) {
-    #hero .hero-title {
+    #hero video {
+        height: auto; /* meglio adattare all'altezza variabile */
+        width: 100%;
+    }
+
+    .hero-title {
         font-size: 2rem;
-        padding: 0 15px;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
     }
 }
