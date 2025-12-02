@@ -6,10 +6,6 @@
             <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 40px;">
         </a>
 
-        <span style="color: white; font-weight:bold; margin-left:10px;">
-            {{ app()->getLocale() }}
-        </span>
-
         <!-- Barra lingua desktop -->
         <div class="language-bar d-none d-lg-flex">
             @foreach (['it', 'en', 'de', 'fr'] as $l)
