@@ -157,7 +157,7 @@
     .quote-icon {
         width: 55px;
         height: 55px;
-        font-size: 1.5rem;
+        font-size: 3.5rem;
         transform: translateY(12px);
     }
     .testimonial-text {
@@ -182,7 +182,7 @@
     .quote-icon {
         width: 50px;
         height: 50px;
-        font-size: 1.3rem;
+        font-size: 3rem;
     }
     .testimonial-text {
         font-size: 0.97rem;

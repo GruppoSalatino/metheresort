@@ -2,8 +2,8 @@
     <div class="container-fluid">
 
         <!-- Logo -->
-        <a class="navbar-brand mx-3" href="{{ url('/') }}">
-            <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 50px;">
+        <a class="navbar-brand" href="{{ url('/') }}">
+            <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 40px;">
         </a>
 
         <!-- Barra lingua desktop -->
