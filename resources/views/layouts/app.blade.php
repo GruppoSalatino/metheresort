@@ -42,16 +42,20 @@
 
             // --- DYNAMIC TRANSLATION ---
             function loadLang(lang) {
-                fetch(`/lang/${lang}.json`)
+                const path = `${window.location.origin}/lang/${lang}.json`;
+                fetch(path)
                     .then(res => res.json())
                     .then(translations => {
-                        document.querySelectorAll('[data-translate]').forEach(el => {
-                            const key = el.getAttribute('data-translate');
-                            if (translations[key]) el.textContent = translations[key];
+                        document.querySelectorAll('[data-key]').forEach(el => {
+                            const key = el.getAttribute('data-key');
+                            if (translations[key]) {
+                                el.textContent = translations[key];
+                            }
                         });
                     })
                     .catch(err => console.error("Errore caricamento lingua:", err));
             }
+
 
             // Lingua iniziale dal server
             const currentLang = '{{ app()->getLocale() }}';

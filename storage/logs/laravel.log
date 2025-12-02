@@ -5879,3 +5879,12 @@
 #59 /test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php(23): require_once('...')
 #60 {main}
 "} 
+[2025-12-02 11:16:01] local.ERROR: Command "pail" is not defined. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"pail\" is not defined. at /test.metheresort.it/vendor/symfony/console/Application.php:1485)
+[stacktrace]
+#0 /test.metheresort.it/vendor/symfony/console/Application.php(601): Symfony\\Component\\Console\\Application->find()
+#1 /test.metheresort.it/vendor/symfony/console/Application.php(387): Symfony\\Component\\Console\\Application->doRun()
+#2 /test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony\\Component\\Console\\Application->run()
+#3 /test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle()
+#4 /test.metheresort.it/artisan(13): Illuminate\\Foundation\\Application->handleCommand()
+#5 {main}
+"} 

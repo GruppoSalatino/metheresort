@@ -8,10 +8,10 @@
             </div>
 
             <div class="about-text col-12 col-lg-6 ps-lg-4">
-                <span class="subheading" data-translate="welcome">{{ __('welcome') }}</span>
-                <h2 class="about-title" data-translate="luxury_housing">{{ __('luxury_housing') }}</h2>
-                <p data-translate="description_about">{{ __('description_about') }}</p>
-                <a href="#" class="btn-primary" data-translate="discover_more">{{ __('discover_more') }}</a>
+                <span class="subheading" data-translate="welcome">Benvenuti a Methe Resort</span>
+                <h2 class="about-title" data-translate="luxury_housing">Alloggi di lusso</h2>
+                <p data-translate="description_about">4 case singole con ampio bagno, giardino privato con jacuzzi, aria condizionata, Wi-Fi superveloce e colazione in camera. Vi sentirete piacevolmente coccolati.</p>
+                <a href="#" class="btn-primary" data-translate="discover_more">Scopri di più</a>
             </div>
         </div>
     </div>

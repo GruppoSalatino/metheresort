@@ -26,9 +26,9 @@
         <!-- Menu desktop -->
         <div class="collapse navbar-collapse justify-content-end">
             <ul class="navbar-nav mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link active" href="{{ url('/') }}" data-translate="HOME">{{ __('HOME') }}</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{{ url('/') }}" data-translate="HOME">HOME</a></li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-translate="LE VILLETTE">{{ __('LE VILLETTE') }}</a>
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-translate="LE VILLETTE">LE VILLETTE</a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="{{ url('/malvasia') }}">MALVASIA</a></li>
                         <li><a class="dropdown-item" href="{{ url('/minutolo') }}">MINUTOLO</a></li>
@@ -37,7 +37,7 @@
                         <li><a class="dropdown-item" href="{{ url('/primitivo') }}">PRIMITIVO</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}" data-translate="F.A.Q.">{{ __('F.A.Q.') }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}" data-translate="F.A.Q.">F.A.Q.</a></li>
             </ul>
         </div>
     </div>
@@ -66,10 +66,10 @@
 
         <!-- Menu mobile -->
         <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link" href="{{ url('/') }}" data-translate="HOME">{{ __('HOME') }}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url('/') }}" data-translate="HOME">HOME</a></li>
             <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);" data-translate="LE VILLETTE">
-                    {{ __('LE VILLETTE') }} <span class="dropdown-arrow">▼</span>
+                    LE VILLETTE <span class="dropdown-arrow">▼</span>
                 </a>
                 <div class="mobile-dropdown-container" id="mobileDropdownContainer">
                     <ul class="mobile-dropdown-menu" id="mobileDropdown1">
@@ -81,7 +81,7 @@
                     </ul>
                 </div>
             </li>
-            <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}" data-translate="F.A.Q.">{{ __('F.A.Q.') }}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}" data-translate="F.A.Q.">F.A.Q.</a></li>
         </ul>
     </div>
 </div>
