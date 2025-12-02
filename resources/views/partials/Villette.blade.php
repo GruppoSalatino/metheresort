@@ -4,8 +4,7 @@
             'name' => 'Villetta Malvasia',
             'image' => '/images/malvasia.jpg',
             'component' => '/malvasia',
-            'description' =>
-                'Goditi una colazione pugliese e la vista sulla natura.',
+            'description' => 'Goditi una colazione pugliese e la vista sulla natura.',
         ],
         [
             'name' => 'Villetta Minutolo',
@@ -50,7 +49,8 @@
                 <div class="col-sm-6 col-lg-4 mb-4">
                     <div class="villette-card">
                         <a href="{{ url($v['component']) }}" class="villette-img"
-                            style="background-image: url('{{ $v['image'] }}');">
+                            style="background-image: url('{{ asset('images/' . basename($v['image'])) }}');">
+
                             <div class="villette-overlay">
                                 <span class="icon-search2"></span>
                             </div>
