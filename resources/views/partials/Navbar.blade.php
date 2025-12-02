@@ -14,6 +14,7 @@
                     {{ strtoupper($l) }}
                 </a>
             @endforeach
+
         </div>
 
         <!-- Hamburger mobile -->
