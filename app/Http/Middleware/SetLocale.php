@@ -8,9 +8,6 @@ use Illuminate\Support\Facades\Session;
 
 class SetLocale
 {
-    /**
-     * Handle an incoming request.
-     */
     public function handle($request, Closure $next)
     {
         $locale = Session::get('app_locale', config('app.locale'));
@@ -19,3 +16,4 @@ class SetLocale
         return $next($request);
     }
 }
+

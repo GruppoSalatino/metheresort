@@ -12,8 +12,10 @@ Route::get('/malvasia', function () {
 
 Route::get('/locale/{lang}', function ($lang) {
     session(['app_locale' => $lang]);
-    return redirect()->back(); // torna alla pagina precedente
+    app()->setLocale($lang);
+    return redirect()->back();
 })->name('locale.switch');
+
 
 
 // Route::get('/faq', function () {
