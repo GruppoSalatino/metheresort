@@ -6,8 +6,8 @@ Route::get('/', function () {
     return view('home');
 });
 
-Route::get('/login', function () {
-    return view('login');
+Route::get('/malvasia', function () {
+    return view('pages.Villette.malvasia');
 });
 
 Route::get('/locale/{lang}', function ($lang) {

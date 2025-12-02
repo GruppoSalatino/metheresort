@@ -1,0 +1,239 @@
+.villette-section {
+  padding: 80px 0;
+  background-color: #fdfaf6;
+  font-family: "Playfair Display", serif;
+}
+
+.villette-title {
+  font-size: 2.8rem;
+  font-weight: 500;
+  color: #2c2a29;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.villette-lines {
+  display: flex;
+  flex-direction: column; /* linee verticali */
+  align-items: center;
+  gap: 6px; /* distanza tra le linee */
+  margin-bottom: 50px;
+}
+
+.villette-lines span:first-child {
+  width: 150px;
+  height: 4px;
+  background: linear-gradient(90deg, #bfad89, #877a58);
+  border-radius: 2px;
+}
+
+.villette-lines span:last-child {
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #bfad89, #877a58);
+  border-radius: 2px;
+}
+
+.villette-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.villette-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+}
+
+.villette-img {
+  display: block;
+  width: 100%;
+  padding-top: 65%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  transition: transform 0.4s ease;
+}
+
+.villette-img:hover {
+  transform: scale(1.05);
+}
+
+.villette-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(191, 173, 137, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 10px;
+}
+
+.villette-img:hover .villette-overlay {
+  opacity: 1;
+}
+
+.villette-overlay span {
+  font-size: 2.2rem;
+  color: #fff;
+}
+
+.villette-text {
+  padding: 25px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.villette-text h3 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #2c2a29;
+}
+
+.villette-text h3 a {
+  text-decoration: none;
+  color: #2c2a29;
+  transition: color 0.3s;
+}
+
+.villette-text h3 a:hover {
+  color: #bfad89;
+}
+
+.villette-text p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+/* Centrare il link sotto la descrizione */
+.villette-link-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.villette-hr {
+  width: 300px; /* lunghezza linea */
+  height: 2px; /* spessore linea */
+  border: none;
+  background: linear-gradient(90deg, #a7a7a7, #34312a); /* dorato degradé */
+  margin: 0 auto 10px auto; /* centra e aggiunge spazio sotto */
+  border-radius: 1px; /* bordi leggermente arrotondati */
+  transition: transform 0.3s ease;
+}
+
+.villette-hr:hover {
+  transform: scaleX(1.2); /* effetto hover */
+}
+
+.villette-link {
+  display: inline-block;
+  text-decoration: none;
+  color: #bfad89;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.villette-link:hover {
+  color: #877a63;
+}
+
+.arrow {
+  margin-left: 5px;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.villette-link:hover .arrow {
+  transform: translateX(3px);
+}
+
+.villette-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.95rem;
+  color: #bfad89;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  gap: 5px;
+}
+
+.villette-link:hover {
+  color: #877a58;
+}
+
+.villette-link .arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.villette-link:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Responsive Villette Section */
+@media (max-width: 1200px) {
+  .villette-title {
+    font-size: 2.5rem;
+  }
+  .villette-text h3 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .villette-title {
+    font-size: 2.2rem;
+  }
+  .villette-text h3 {
+    font-size: 1.3rem;
+  }
+  .villette-text p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .villette-title {
+    font-size: 2rem;
+  }
+  .villette-text h3 {
+    font-size: 1.2rem;
+  }
+  .villette-text p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .villette-title {
+    font-size: 1.8rem;
+  }
+  .villette-text h3 {
+    font-size: 1.1rem;
+  }
+  .villette-text p {
+    font-size: 0.85rem;
+  }
+  .villette-link {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,240 @@
+/* ===================== Testimonianze Section ===================== */
+.testimony-section {
+    padding: 80px 20px;
+    background-color: #fdfaf6;
+    font-family: "Playfair Display", serif;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.8rem;
+    font-weight: 500;
+    color: #2c2a29;
+    margin-bottom: 10px;
+}
+
+.testimonials-lines {
+    display: flex;
+    flex-direction: column; /* linee verticali */
+    align-items: center;
+    gap: 6px; /* distanza tra le linee */
+    margin-bottom: 50px;
+}
+
+.testimonials-lines span:first-child {
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(90deg, #bfad89, #877a58);
+    border-radius: 2px;
+}
+
+.testimonials-lines span:last-child {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #bfad89, #877a58);
+    border-radius: 2px;
+}
+
+/* Slider container */
+.testimonials-slider {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Card solo per nome, paese e quote */
+.testimonial-card {
+    position: relative;
+    width: 280px; /* larghezza ridotta */
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 15px 10px 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Header: nome e paese */
+.testimonial-header {
+    position: relative;
+    padding-bottom: 30px;
+}
+
+.testimonial-header h3 {
+    font-size: 1.5rem;
+    color: #2c2a29;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.testimonial-header .country {
+    display: block;
+    font-size: 0.95rem;
+    color: #6b6b6b;
+}
+
+/* Quote circle (metà dentro e metà fuori) */
+.quote-circle {
+    position: absolute;
+    bottom: -50px; /* metà dentro/metà fuori card */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: #bfad89;
+    border-radius: 50%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+/* Virgolette: spostabili separatamente solo su desktop */
+.quote-icon {
+    font-size: 3.5rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+    /* Solo desktop: sposta la virgoletta verticalmente */
+    transform: translateY(15px); /* es. verso il basso */
+}
+
+/* Testo testimonianza separato */
+.testimonial-text {
+    margin-top: 40px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #4a5a65;
+    text-align: center;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Slick slider dots */
+.slick-dots {
+    bottom: -25px;
+}
+
+.slick-dots li button:before {
+    font-size: 10px;
+    color: #bfad89;
+}
+
+.slick-dots li.slick-active button:before {
+    color: #877a58;
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 992px) {
+    .section-header h2 {
+        font-size: 2.6rem;
+    }
+    .testimonial-card {
+        width: 280px; /* aumentata rispetto a prima */
+        padding: 15px 10px 35px;
+    }
+    .testimonial-header h3 {
+        font-size: 1.5rem;
+    }
+    .testimonial-header .country {
+        font-size: 0.95rem;
+    }
+    .quote-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+        transform: translateY(12px);
+    }
+    .testimonial-text {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-header h2 {
+        font-size: 2.2rem;
+    }
+    .testimonial-card {
+        width: 240px; /* leggermente più grande */
+        padding: 12px 8px 32px;
+    }
+    .testimonial-header h3 {
+        font-size: 1.4rem;
+    }
+    .testimonial-header .country {
+        font-size: 0.9rem;
+    }
+    .quote-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+    .testimonial-text {
+        font-size: 0.97rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .section-header h2 {
+        font-size: 2rem;
+    }
+    .testimonial-card {
+        width: 220px; /* aumentata rispetto a prima */
+        padding: 10px 6px 30px;
+    }
+    .testimonial-header h3 {
+        font-size: 1.3rem;
+    }
+    .testimonial-header .country {
+        font-size: 0.85rem;
+    }
+    .quote-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 2.5rem;
+    }
+    .testimonial-text {
+        font-size: 0.95rem;
+        line-height: 1.65;
+    }
+}
+
+@media (max-width: 400px) {
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+    .testimonial-card {
+        width: 170px; /* leggermente più grande */
+        padding: 8px 5px 28px;
+    }
+    .testimonial-header h3 {
+        font-size: 1.5rem;
+    }
+    .testimonial-header .country {
+        font-size: 1.2rem;
+    }
+    .quote-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 3.5rem;
+    }
+    .testimonial-text {
+        font-size: 0.9rem;
+        line-height: 1.55;
+    }
+}

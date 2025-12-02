@@ -1,0 +1,58 @@
+.services-section {
+  padding: 100px 0;
+  background-color: #f9f7f3;
+  font-family: "Playfair Display", serif;
+  color: #2f4d5a;
+  text-align: center;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 60px;
+  align-items: start;
+  justify-items: center;
+}
+
+.service-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+  transition: transform 0.3s;
+}
+
+.service-item:hover .service-icon {
+  transform: scale(1.2);
+  fill: #d4c49d; /* leggero effetto gradient simulato */
+}
+
+.service-icon {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #f6f2ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.service-item:hover .service-icon {
+  transform: scale(1.2);
+}
+
+.service-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #020202a1;
+  margin-bottom: 12px;
+}
+
+.service-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4a5a65;
+}
