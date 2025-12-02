@@ -9,11 +9,12 @@
         <!-- Barra lingua desktop -->
         <div class="language-bar d-none d-lg-flex">
             @foreach (['it', 'en', 'de', 'fr'] as $l)
-                <a href="{{ route('locale.switch', $l) }}"
-                    class="{{ session('app_locale', app()->getLocale()) === $l ? 'active' : '' }}">
+                <a href="{{ url($l . '/' . request()->path()) }}"
+                    class="{{ app()->getLocale() === $l ? 'active' : '' }}">
                     {{ strtoupper($l) }}
                 </a>
             @endforeach
+
         </div>
 
         <!-- Hamburger mobile -->
@@ -55,11 +56,12 @@
         <!-- Lingua inside offcanvas -->
         <div class="language-bar mb-3 d-flex justify-content-start">
             @foreach (['it', 'en', 'de', 'fr'] as $l)
-                <a href="{{ route('locale.switch', $l) }}"
-                    class="{{ session('app_locale', app()->getLocale()) === $l ? 'active' : '' }}">
+                <a href="{{ url($l . '/' . request()->path()) }}"
+                    class="{{ app()->getLocale() === $l ? 'active' : '' }}">
                     {{ strtoupper($l) }}
                 </a>
             @endforeach
+
         </div>
 
         <!-- Menu mobile -->
