@@ -11,7 +11,7 @@ class LocalizationMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        $locale = Session::get('locale', 'it'); // default it
+        $locale = Session::get('locale', 'en'); // default 'en'
         App::setLocale($locale);
 
         return $next($request);
