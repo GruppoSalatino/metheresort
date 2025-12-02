@@ -19,3 +19,25 @@
         </div>
     </div>
 </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Aggiornamento dinamico About e Services tramite AJAX
+    document.querySelectorAll('.language-bar a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const langUrl = this.href;
+
+            fetch(langUrl)
+                .then(response => response.json())
+                .then(data => {
+                    // ABOUT
+                    if(document.getElementById('about-welcome')) document.getElementById('about-welcome').textContent = data.welcome;
+                    if(document.getElementById('about-luxury')) document.getElementById('about-luxury').textContent = data.luxury_housing;
+                    if(document.getElementById('about-desc')) document.getElementById('about-desc').textContent = data.description_about;
+                    if(document.getElementById('about-discover')) document.getElementById('about-discover').textContent = data.discover_more;
+                });
+        });
+    });
+});
+</script>
