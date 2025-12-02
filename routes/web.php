@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('home');
-})
+});
 
 // Gruppo di rotte con prefisso lingua
 Route::group(['prefix' => '{lang}', 'middleware' => 'setlocale'], function () {
