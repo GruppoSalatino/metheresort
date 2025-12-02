@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ session('app_locale', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="utf-8" />

@@ -25,10 +25,13 @@
         <!-- Menu desktop -->
         <div class="collapse navbar-collapse justify-content-end">
             <ul class="navbar-nav mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link active" href="{{ url('/') }}">HOME</a></li>
+                <li class="nav-item"><a class="nav-link active" id="nav-home"
+                        href="{{ url('/') }}">{{ __('HOME') }}</a></li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">LE
-                        VILLETTE</a>
+                    <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
+                        data-bs-toggle="dropdown">
+                        {{ __('LE VILLETTE') }}
+                    </a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="{{ url('/malvasia') }}">MALVASIA</a></li>
                         <li><a class="dropdown-item" href="{{ url('/minutolo') }}">MINUTOLO</a></li>
@@ -37,7 +40,8 @@
                         <li><a class="dropdown-item" href="{{ url('/primitivo') }}">PRIMITIVO</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}">F.A.Q.</a></li>
+                <li class="nav-item"><a class="nav-link" id="nav-faq"
+                        href="{{ url('/faq') }}">{{ __('F.A.Q.') }}</a></li>
             </ul>
         </div>
     </div>
@@ -64,10 +68,11 @@
 
         <!-- Menu mobile -->
         <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">HOME</a></li>
+            <li class="nav-item"><a class="nav-link" id="mobile-home"
+                    href="{{ url('/') }}">{{ __('HOME') }}</a></li>
             <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);">
-                    LE VILLETTE
+                    <span id="mobile-villette">{{ __('LE VILLETTE') }}</span>
                     <span class="dropdown-arrow">▼</span>
                 </a>
                 <div class="mobile-dropdown-container" id="mobileDropdownContainer">
@@ -80,113 +85,139 @@
                     </ul>
                 </div>
             </li>
-            <li class="nav-item"><a class="nav-link" href="{{ url('/faq') }}">F.A.Q.</a></li>
+            <li class="nav-item"><a class="nav-link" id="mobile-faq"
+                    href="{{ url('/faq') }}">{{ __('F.A.Q.') }}</a></li>
         </ul>
     </div>
 </div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Trova il trigger del dropdown
-    const dropdownTrigger = document.querySelector('.mobile-dropdown-trigger');
-    const container = document.getElementById('mobileDropdownContainer');
-    const dropdown = document.getElementById('mobileDropdown1');
-    const arrow = document.querySelector('.dropdown-arrow');
-    
-    if (dropdownTrigger) {
-        dropdownTrigger.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            if (container.classList.contains('open')) {
-                // Chiudi
-                const currentHeight = container.offsetHeight;
-                container.style.height = currentHeight + 'px';
-                container.style.overflow = 'hidden';
-                
-                if (arrow) arrow.style.transform = 'rotate(0deg)';
-                
-                setTimeout(() => {
-                    container.style.transition = 'height 0.3s ease';
+    document.addEventListener('DOMContentLoaded', function() {
+        // ===========================
+        // Dropdown mobile toggle
+        // ===========================
+        const dropdownTrigger = document.querySelector('.mobile-dropdown-trigger');
+        const container = document.getElementById('mobileDropdownContainer');
+        const dropdown = document.getElementById('mobileDropdown1');
+        const arrow = document.querySelector('.dropdown-arrow');
+
+        if (dropdownTrigger) {
+            dropdownTrigger.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (container.classList.contains('open')) {
+                    container.style.height = container.offsetHeight + 'px';
+                    container.style.overflow = 'hidden';
+                    if (arrow) arrow.style.transform = 'rotate(0deg)';
+                    setTimeout(() => {
+                        container.style.transition = 'height 0.3s ease';
+                        container.style.height = '0px';
+                    }, 10);
+                    setTimeout(() => {
+                        container.classList.remove('open');
+                        container.style.display = 'none';
+                        container.style.height = '';
+                        container.style.transition = '';
+                        container.style.overflow = '';
+                    }, 350);
+                } else {
+                    container.style.display = 'block';
+                    container.classList.add('open');
+                    const contentHeight = dropdown.offsetHeight;
                     container.style.height = '0px';
-                }, 10);
-                
-                setTimeout(() => {
-                    container.classList.remove('open');
-                    container.style.display = 'none';
-                    container.style.height = '';
-                    container.style.transition = '';
-                    container.style.overflow = '';
-                }, 350);
-            } else {
-                // Apri
-                container.style.display = 'block';
-                container.classList.add('open');
-                
-                const contentHeight = dropdown.offsetHeight;
-                container.style.height = '0px';
-                container.style.overflow = 'hidden';
-                
-                if (arrow) arrow.style.transform = 'rotate(180deg)';
-                
-                setTimeout(() => {
-                    container.style.transition = 'height 0.3s ease';
-                    container.style.height = contentHeight + 'px';
-                }, 10);
-                
-                setTimeout(() => {
-                    container.style.height = 'auto';
-                    container.style.overflow = 'visible';
-                }, 350);
-            }
-        });
-    }
-    
-    // Chiudi dropdown se si clicca fuori
-    document.addEventListener('click', function(e) {
-        if (container && container.classList.contains('open')) {
-            const clickedInsideDropdown = container.contains(e.target);
-            const clickedOnTrigger = dropdownTrigger && dropdownTrigger.contains(e.target);
-            
-            if (!clickedInsideDropdown && !clickedOnTrigger) {
-                // Chiudi il dropdown
-                const currentHeight = container.offsetHeight;
-                container.style.height = currentHeight + 'px';
-                container.style.overflow = 'hidden';
-                
-                if (arrow) arrow.style.transform = 'rotate(0deg)';
-                
-                setTimeout(() => {
-                    container.style.transition = 'height 0.3s ease';
-                    container.style.height = '0px';
-                }, 10);
-                
-                setTimeout(() => {
-                    container.classList.remove('open');
-                    container.style.display = 'none';
-                    container.style.height = '';
-                    container.style.transition = '';
-                    container.style.overflow = '';
-                }, 350);
-            }
+                    container.style.overflow = 'hidden';
+                    if (arrow) arrow.style.transform = 'rotate(180deg)';
+                    setTimeout(() => {
+                        container.style.transition = 'height 0.3s ease';
+                        container.style.height = contentHeight + 'px';
+                    }, 10);
+                    setTimeout(() => {
+                        container.style.height = 'auto';
+                        container.style.overflow = 'visible';
+                    }, 350);
+                }
+            });
         }
-    });
-    
-    // Chiudi dropdown quando si chiude l'offcanvas
-    const offcanvas = document.getElementById('mobileMenu');
-    if (offcanvas) {
-        offcanvas.addEventListener('hidden.bs.offcanvas', function() {
+
+        // Chiudi dropdown se clic fuori
+        document.addEventListener('click', function(e) {
             if (container && container.classList.contains('open')) {
-                container.classList.remove('open');
-                container.style.display = 'none';
-                container.style.height = '';
-                container.style.transition = '';
-                container.style.overflow = '';
-                
-                if (arrow) {
-                    arrow.style.transform = 'rotate(0deg)';
+                const clickedInsideDropdown = container.contains(e.target);
+                const clickedOnTrigger = dropdownTrigger && dropdownTrigger.contains(e.target);
+                if (!clickedInsideDropdown && !clickedOnTrigger) {
+                    container.style.height = container.offsetHeight + 'px';
+                    container.style.overflow = 'hidden';
+                    if (arrow) arrow.style.transform = 'rotate(0deg)';
+                    setTimeout(() => {
+                        container.style.transition = 'height 0.3s ease';
+                        container.style.height = '0px';
+                    }, 10);
+                    setTimeout(() => {
+                        container.classList.remove('open');
+                        container.style.display = 'none';
+                        container.style.height = '';
+                        container.style.transition = '';
+                        container.style.overflow = '';
+                    }, 350);
                 }
             }
         });
-    }
-});
+
+        // Chiudi dropdown quando offcanvas si chiude
+        const offcanvas = document.getElementById('mobileMenu');
+        if (offcanvas) {
+            offcanvas.addEventListener('hidden.bs.offcanvas', function() {
+                if (container && container.classList.contains('open')) {
+                    container.classList.remove('open');
+                    container.style.display = 'none';
+                    container.style.height = '';
+                    container.style.transition = '';
+                    container.style.overflow = '';
+                    if (arrow) arrow.style.transform = 'rotate(0deg)';
+                }
+            });
+        }
+
+        // ===========================
+        // Switch lingua dinamico
+        // ===========================
+        document.querySelectorAll('.language-bar a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const langUrl = this.href;
+
+                fetch(langUrl)
+                    .then(response => response.json())
+                    .then(data => {
+                        // Desktop navbar
+                        document.getElementById('nav-home').textContent = data.HOME;
+                        document.getElementById('nav-villette').textContent = data
+                            .LE_VILLETTE;
+                        document.getElementById('nav-faq').textContent = data.FAQ;
+
+                        // Mobile navbar
+                        document.getElementById('mobile-home').textContent = data.HOME;
+                        document.getElementById('mobile-villette').textContent = data
+                            .LE_VILLETTE;
+                        document.getElementById('mobile-faq').textContent = data.FAQ;
+
+                        // About
+                        if (document.getElementById('about-welcome')) document
+                            .getElementById('about-welcome').textContent = data.welcome;
+                        if (document.getElementById('about-luxury')) document
+                            .getElementById('about-luxury').textContent = data
+                            .luxury_housing;
+                        if (document.getElementById('about-desc')) document.getElementById(
+                            'about-desc').textContent = data.description_about;
+                        if (document.getElementById('about-discover')) document
+                            .getElementById('about-discover').textContent = data
+                            .discover_more;
+
+                        // Aggiorna active
+                        document.querySelectorAll('.language-bar a').forEach(a => a
+                            .classList.remove('active'));
+                        this.classList.add('active');
+                    });
+            });
+        });
+    });
 </script>
