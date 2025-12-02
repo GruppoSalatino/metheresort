@@ -12,7 +12,7 @@ Route::get('/malvasia', function () {
     return view('pages.Villette.malvasia');
 });
 
-
+Route::get('locale/{lang}', [LocaleController::class, 'setLocale']);
 
 
 
