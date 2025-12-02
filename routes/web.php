@@ -41,5 +41,3 @@ Route::group(['prefix' => '{lang}', 'middleware' => 'setlocale'], function () {
 // Route::get('/malvasia', function () {
 //     return view('malvasia');
 // });
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
