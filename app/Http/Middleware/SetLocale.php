@@ -10,10 +10,12 @@ class SetLocale
 {
     public function handle($request, Closure $next)
     {
-        $locale = Session::get('app_locale', config('app.locale'));
-        App::setLocale($locale);
+        if (session()->has('app_locale')) {
+            app()->setLocale(session('app_locale'));
+        }
 
         return $next($request);
     }
+
 }
 
