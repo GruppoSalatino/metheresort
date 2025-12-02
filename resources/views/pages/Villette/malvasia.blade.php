@@ -4,7 +4,7 @@
 
 @section('content')
     {{-- HERO SECTION --}}
-    <section class="malvasia-hero">
+    <section class="malvasia-hero" style="background-image: url('{{ asset('images/malvasia.jpg') }}');">
         <div class="malvasia-hero-overlay"></div>
         <div class="malvasia-hero-content text-center">
             <h1>Villetta Malvasia</h1>
