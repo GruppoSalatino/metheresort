@@ -24,4 +24,4 @@ Route::get('/locale/{lang}', function ($lang) {
 //     return view('malvasia');
 // });
 
-// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
