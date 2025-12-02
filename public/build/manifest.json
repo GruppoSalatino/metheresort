@@ -1,29 +1,16 @@
 {
-  "resources/css/About.css": {
-    "file": "assets/About-BgJdyyGl.css",
-    "src": "resources/css/About.css",
-    "isEntry": true
-  },
-  "resources/css/Hero.css": {
-    "file": "assets/Hero-BVgJgGba.css",
-    "src": "resources/css/Hero.css",
-    "isEntry": true
-  },
-  "resources/css/Navbar.css": {
-    "file": "assets/Navbar-C8N5OMqz.css",
-    "src": "resources/css/Navbar.css",
+  "resources/css/app.css": {
+    "file": "assets/app-DOLbqqM6.css",
+    "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BKdJETWW.js",
+    "file": "assets/app-BTc_M3FG.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-_qhTyY9d.css",
-      "assets/Navbar-C8N5OMqz.css",
-      "assets/Hero-BVgJgGba.css",
-      "assets/About-BgJdyyGl.css"
+      "assets/app-B0Ti_0jH.css"
     ]
   }
 }
