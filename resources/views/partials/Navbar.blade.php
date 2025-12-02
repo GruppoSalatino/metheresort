@@ -8,13 +8,12 @@
 
         <!-- Barra lingua desktop -->
         <div class="language-bar d-none d-lg-flex">
-            @foreach (['it', 'en', 'de', 'fr'] as $l)
-                <a href="{{ url('locale/' . $l) }}"
-                    class="{{ session('locale', app()->getLocale()) === $l ? 'active' : '' }}">
-                    {{ strtoupper($l) }}
-                </a>
-            @endforeach
+            <a href="/locale/it" class="{{ session('locale', app()->getLocale()) === 'it' ? 'active' : '' }}">IT</a>
+            <a href="/locale/en" class="{{ session('locale', app()->getLocale()) === 'en' ? 'active' : '' }}">EN</a>
+            <a href="/locale/de" class="{{ session('locale', app()->getLocale()) === 'de' ? 'active' : '' }}">DE</a>
+            <a href="/locale/fr" class="{{ session('locale', app()->getLocale()) === 'fr' ? 'active' : '' }}">FR</a>
         </div>
+
 
 
         <!-- Hamburger mobile -->
@@ -59,12 +58,10 @@
     <div class="offcanvas-body">
         <!-- Lingua inside offcanvas -->
         <div class="language-bar d-none d-lg-flex">
-            @foreach (['it', 'en', 'de', 'fr'] as $l)
-                <a href="{{ url('locale/' . $l) }}"
-                    class="{{ session('locale', app()->getLocale()) === $l ? 'active' : '' }}">
-                    {{ strtoupper($l) }}
-                </a>
-            @endforeach
+            <a href="/locale/it" class="{{ session('locale', app()->getLocale()) === 'it' ? 'active' : '' }}">IT</a>
+            <a href="/locale/en" class="{{ session('locale', app()->getLocale()) === 'en' ? 'active' : '' }}">EN</a>
+            <a href="/locale/de" class="{{ session('locale', app()->getLocale()) === 'de' ? 'active' : '' }}">DE</a>
+            <a href="/locale/fr" class="{{ session('locale', app()->getLocale()) === 'fr' ? 'active' : '' }}">FR</a>
         </div>
 
 
@@ -87,7 +84,8 @@
                     </ul>
                 </div>
             </li>
-            <li class="nav-item"><a class="nav-link" id="mobile-faq" href="{{ url('/faq') }}">@lang('messages.F.A.Q.')</a>
+            <li class="nav-item">
+                <a class="nav-link" id="mobile-faq" href="{{ url('/faq') }}">@lang('messages.F.A.Q.')</a>
             </li>
         </ul>
     </div>

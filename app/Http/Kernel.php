@@ -38,7 +38,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
 
-            // **Qui inserisci il tuo middleware di localizzazione**
+            // Qui inserisci il tuo middleware di localizzazione
             \App\Http\Middleware\LocalizationMiddleware::class,
         ],
 
