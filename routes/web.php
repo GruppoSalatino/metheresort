@@ -2,10 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 
+Route::get('/', function () {
+    return view('home');
+})
+
 // Gruppo di rotte con prefisso lingua
 Route::group(['prefix' => '{lang}', 'middleware' => 'setlocale'], function () {
-
-    Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
     Route::get('/malvasia', function () {
         return view('pages.Villette.malvasia');
@@ -32,7 +34,7 @@ Route::group(['prefix' => '{lang}', 'middleware' => 'setlocale'], function () {
     });
 });
 
-
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 // Route::get('/faq', function () {
 //     return view('faq');
