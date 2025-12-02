@@ -8,10 +8,10 @@
             </div>
 
             <div class="about-text col-12 col-lg-6 ps-lg-4">
-                <span class="subheading">{{ __('welcome') }}</span>
-                <h2 class="about-title">{{ __('luxury_housing') }}</h2>
-                <p>{{ __('description_about') }}</p>
-                <a href="#" class="btn-primary">{{ __('discover_more') }}</a>
+                <span class="subheading" data-translate="welcome">{{ __('welcome') }}</span>
+                <h2 class="about-title" data-translate="luxury_housing">{{ __('luxury_housing') }}</h2>
+                <p data-translate="description_about">{{ __('description_about') }}</p>
+                <a href="#" class="btn-primary" data-translate="discover_more">{{ __('discover_more') }}</a>
             </div>
         </div>
     </div>

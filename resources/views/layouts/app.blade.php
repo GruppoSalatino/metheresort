@@ -28,16 +28,54 @@
 
     {{-- JS --}}
     <script>
-        // --- HEADER SCROLL EFFECT ---
-        window.addEventListener("scroll", function() {
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- HEADER SCROLL EFFECT ---
             const header = document.getElementById("header");
-            if (window.scrollY > 50) {
-                header.classList.add("header-scrolled");
-            } else {
-                header.classList.remove("header-scrolled");
+            window.addEventListener("scroll", function() {
+                if (window.scrollY > 50) {
+                    header.classList.add("header-scrolled");
+                } else {
+                    header.classList.remove("header-scrolled");
+                }
+            });
+
+            // --- DYNAMIC TRANSLATION ---
+            function loadLang(lang) {
+                fetch(`/lang/${lang}.json`)
+                    .then(res => res.json())
+                    .then(translations => {
+                        document.querySelectorAll('[data-translate]').forEach(el => {
+                            const key = el.getAttribute('data-translate');
+                            if (translations[key]) el.textContent = translations[key];
+                        });
+                    })
+                    .catch(err => console.error("Errore caricamento lingua:", err));
             }
+
+            // Lingua iniziale dal server
+            const currentLang = '{{ app()->getLocale() }}';
+            loadLang(currentLang);
+
+            // Event listener per i link lingua
+            document.querySelectorAll('.language-bar a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const lang = this.textContent.toLowerCase();
+
+                    // Cambia active sui link
+                    document.querySelectorAll('.language-bar a').forEach(l => l.classList.remove(
+                        'active'));
+                    this.classList.add('active');
+
+                    // Carica le traduzioni
+                    loadLang(lang);
+                });
+            });
+
         });
     </script>
+
 
     @vite('resources/js/app.js')
 
