@@ -182,48 +182,5 @@
                 }
             });
         }
-
-        // ===========================
-        // Switch lingua dinamico
-        // ===========================
-        document.querySelectorAll('.language-bar a').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const langUrl = this.href;
-
-                fetch(langUrl)
-                    .then(response => response.json())
-                    .then(data => {
-                        // Desktop navbar
-                        document.getElementById('nav-home').textContent = data.HOME;
-                        document.getElementById('nav-villette').textContent = data
-                            .LE_VILLETTE;
-                        document.getElementById('nav-faq').textContent = data.FAQ;
-
-                        // Mobile navbar
-                        document.getElementById('mobile-home').textContent = data.HOME;
-                        document.getElementById('mobile-villette').textContent = data
-                            .LE_VILLETTE;
-                        document.getElementById('mobile-faq').textContent = data.FAQ;
-
-                        // About
-                        if (document.getElementById('about-welcome')) document
-                            .getElementById('about-welcome').textContent = data.welcome;
-                        if (document.getElementById('about-luxury')) document
-                            .getElementById('about-luxury').textContent = data
-                            .luxury_housing;
-                        if (document.getElementById('about-desc')) document.getElementById(
-                            'about-desc').textContent = data.description_about;
-                        if (document.getElementById('about-discover')) document
-                            .getElementById('about-discover').textContent = data
-                            .discover_more;
-
-                        // Aggiorna active
-                        document.querySelectorAll('.language-bar a').forEach(a => a
-                            .classList.remove('active'));
-                        this.classList.add('active');
-                    });
-            });
-        });
     });
 </script>
