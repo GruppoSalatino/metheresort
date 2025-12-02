@@ -120,7 +120,7 @@
                     this.classList.add('active');
 
                     // Carica il file JSON corretto
-                    fetch(`/lang/${lang}.json`)
+                    fetch(`../../../public/lang/${lang}.json`)
                         .then(res => {
                             if (!res.ok) throw new Error("File lingua non trovato");
                             return res.json();
