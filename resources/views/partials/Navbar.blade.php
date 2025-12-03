@@ -7,12 +7,19 @@
         </a>
 
         <!-- Barra lingua desktop -->
-        <div class="language-bar d-none d-lg-flex ms-3">
-            <a href="/it/home" class="active">IT</a>
-            <a href="/en/home">EN</a>
-            <a href="/de/home">DE</a>
-            <a href="/fr/home">FR</a>
+        @php
+            $locales = ['it' => 'IT', 'en' => 'EN', 'de' => 'DE', 'fr' => 'FR'];
+            $currentLocale = App::getLocale();
+        @endphp
+
+        <div class="language-bar">
+            @foreach ($locales as $code => $label)
+                <a href="{{ url($code . '/') }}" class="{{ $currentLocale === $code ? 'active' : '' }}">
+                    {{ $label }}
+                </a>
+            @endforeach
         </div>
+
 
         <!-- Hamburger mobile -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
