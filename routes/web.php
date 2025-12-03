@@ -5,9 +5,9 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Route;
 // use App\Http\Controllers\LocaleController;
 
-// Route::get('/', function () {
-//     return view('home');
-// });
+Route::get('/', function () {
+    return view('home');
+});
 
 // Route::get('/malvasia', function () {
 //     return view('pages.Villette.malvasia');
@@ -32,10 +32,6 @@ $locales = ['it', 'en', 'de', 'fr'];
 
 foreach ($locales as $locale) {
     Route::prefix($locale)->group(function () use ($locale) {
-        Route::get('/', function () {
-            return view('home');
-        })->name($locale . '.home');
-
         Route::get('/malvasia', function () {
             return view('pages.Villette.malvasia');
         })->name($locale . '.malvasia');
