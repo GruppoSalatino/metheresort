@@ -19,6 +19,7 @@
         </div>
 
 
+
         <!-- Hamburger mobile -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
             aria-controls="mobileMenu" aria-label="Toggle navigation">
@@ -29,11 +30,11 @@
         <div class="collapse navbar-collapse justify-content-end">
             <ul class="navbar-nav mb-2 mb-lg-0">
                 <li class="nav-item"><a class="nav-link active" id="nav-home"
-                        href="{{ url('/') }}">@lang('HOME')</a></li>
+                        href="{{ url('/') }}">{{ trans('HOME') }}</a></li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
                         data-bs-toggle="dropdown">
-                        @lang('LE_VILLETTE')
+                        {{ trans('LE_VILLETTE') }}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="{{ url('/malvasia') }}">MALVASIA</a></li>
@@ -44,7 +45,7 @@
                     </ul>
                 </li>
                 <li class="nav-item"><a class="nav-link" id="nav-faq"
-                        href="{{ url('/faq') }}">@lang('F.A.Q.')</a></li>
+                        href="{{ url('/faq') }}">{{ trans('F.A.Q.') }}</a></li>
             </ul>
         </div>
     </div>
@@ -71,13 +72,15 @@
 
 
 
+
         <!-- Menu mobile -->
         <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link" id="mobile-home" href="{{ url('/') }}">@lang('HOME')</a>
+            <li class="nav-item"><a class="nav-link" id="mobile-home"
+                    href="{{ url('/') }}">{{ trans('HOME') }}</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);">
-                    <span id="mobile-villette">@lang('LE_VILLETTE')</span>
+                    <span id="mobile-villette">{{ trans('LE_VILLETTE') }}</span>
                     <span class="dropdown-arrow">▼</span>
                 </a>
                 <div class="mobile-dropdown-container" id="mobileDropdownContainer">
@@ -91,7 +94,7 @@
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" id="mobile-faq" href="{{ url('/faq') }}">@lang('F.A.Q.')</a>
+                <a class="nav-link" id="mobile-faq" href="{{ url('/faq') }}">{{ trans('F.A.Q.') }}</a>
             </li>
         </ul>
     </div>
