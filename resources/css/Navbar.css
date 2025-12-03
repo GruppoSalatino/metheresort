@@ -120,179 +120,48 @@
 }
 
 /* ==============================
-   Offcanvas Mobile
+   Offcanvas Mobile Compatta
 ============================== */
 .offcanvas {
     background: rgba(191, 173, 137, 0.95);
     backdrop-filter: blur(12px);
     font-family: "Playfair Display", serif;
     color: #fff;
+    width: 80%; /* invece di 100%, lascia spazio ai bordi */
+    max-width: 300px; /* larghezza massima */
+    height: auto; /* altezza dinamica in base ai contenuti */
+    top: 1rem; /* distanza dal top */
+    bottom: 1rem; /* distanza dal bottom */
+    border-radius: 15px; /* angoli arrotondati */
+    padding-bottom: 1rem;
+    overflow-y: auto; /* scroll solo se necessario */
 }
 
+/* Offcanvas header compatto */
 .offcanvas-header {
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 1rem 1.5rem;
-}
-
-.offcanvas-header .btn-close {
-    filter: invert(1);
-    opacity: 0.8;
-}
-
-.offcanvas-header .btn-close:hover {
-    opacity: 1;
-}
-
-.offcanvas-body {
-    padding: 1rem 1.5rem;
-}
-
-/* Lingua dentro offcanvas */
-.offcanvas .language-dropdown-mobile {
-    margin-bottom: 1.5rem;
-}
-
-.offcanvas .language-dropdown-mobile .dropdown-toggle {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-weight: 700;
-    color: #fff;
-    cursor: pointer;
-}
-
-.offcanvas .language-dropdown-mobile .dropdown-toggle .dropdown-arrow {
-    font-size: 0.7rem;
-    margin-left: 0.5rem;
-    transition: transform 0.3s ease;
-}
-
-.offcanvas .language-dropdown-mobile .dropdown-menu {
-    display: none;
-    flex-direction: column;
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 10px;
-    margin-top: 0.3rem;
-    padding: 0.5rem 0;
-    list-style: none;
-    overflow: hidden;
-}
-
-.offcanvas .language-dropdown-mobile .dropdown-menu.show {
-    display: flex;
-}
-
-.offcanvas .language-dropdown-mobile .dropdown-item {
-    padding: 0.8rem 1.5rem;
-    color: #2f4d5a;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.offcanvas .language-dropdown-mobile .dropdown-item:hover {
-    color: #fff;
-    background-color: rgba(191, 173, 137, 0.95);
-}
-
-/* Menu nav dentro offcanvas */
-.offcanvas .navbar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.offcanvas .nav-link {
-    font-size: 1.15rem;
-    color: #fff;
     padding: 0.8rem 1rem;
-    border-radius: 6px;
-    transition: all 0.3s ease;
 }
 
-.offcanvas .nav-link:hover,
-.offcanvas .nav-link:focus {
-    background-color: rgba(255, 255, 255, 0.2);
-    color: #fff;
+/* Offcanvas body compatto */
+.offcanvas-body {
+    padding: 0.8rem 1rem;
 }
 
-/* Dropdown mobile Villette */
-.mobile-dropdown-container {
-    display: none;
-    overflow: hidden;
-    transition: height 0.3s ease;
+/* Mantieni stile lingua mobile */
+.offcanvas .language-dropdown-mobile {
+    margin-bottom: 1rem;
 }
 
-.mobile-dropdown-container.open {
-    display: block;
-}
-
-.mobile-dropdown-menu {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 10px;
-    margin-top: 0.5rem;
-    padding: 0.5rem 0;
-    list-style: none;
-}
-
-.mobile-dropdown-menu .dropdown-item {
-    padding: 0.8rem 1.5rem;
-    color: #2f4d5a;
-    display: block;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.mobile-dropdown-menu .dropdown-item:hover {
-    color: #fff;
-    background-color: rgba(191, 173, 137, 0.95);
-}
-
-.dropdown-arrow {
-    transition: transform 0.3s ease;
-    display: inline-block;
-}
-
-.offcanvas .dropdown-toggle {
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.offcanvas .dropdown-toggle::after {
-    display: none;
-}
-
-.offcanvas .dropdown-toggle[aria-expanded="true"] .dropdown-arrow {
-    transform: rotate(180deg);
-}
-
-/* Animazioni aggiuntive */
+/* Mobile dropdown menu più compatto */
+.offcanvas .mobile-dropdown-menu,
 .offcanvas .collapse {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 10px;
-    margin-top: 0.3rem;
-    margin-bottom: 0.5rem;
-    overflow: hidden;
+    max-height: 70vh; /* massimo 70% dell'altezza viewport */
+    overflow-y: auto;
 }
 
-.offcanvas .collapse ul {
-    padding: 0.5rem 0;
-}
-
-.offcanvas .collapse .dropdown-item {
-    padding: 0.7rem 1.5rem;
-    color: #2f4d5a;
+/* Riduci padding nav-link mobile */
+.offcanvas .nav-link {
+    padding: 0.6rem 0.8rem;
     font-size: 1rem;
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    transition: all 0.3s ease;
-}
-
-.offcanvas .collapse .dropdown-item:hover {
-    color: #fff;
-    background-color: rgba(191, 173, 137, 0.95);
 }
