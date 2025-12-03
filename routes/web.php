@@ -164,27 +164,4 @@ Route::get('/fr/faq', function () {
     return view('pages.faq');
 });
 
-// ============================
-// ABOUT
-// ============================
-Route::get('/it/about', function () {
-    App::setLocale('it');
-    return view('pages.about');
-});
-
-Route::get('/en/about', function () {
-    App::setLocale('en');
-    return view('pages.about');
-});
-
-Route::get('/de/about', function () {
-    App::setLocale('de');
-    return view('pages.about');
-});
-
-Route::get('/fr/about', function () {
-    App::setLocale('fr');
-    return view('pages.about');
-});
-
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
