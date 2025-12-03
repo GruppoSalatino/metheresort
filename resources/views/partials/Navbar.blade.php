@@ -63,6 +63,10 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url('/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('/booking') }}"
+                        data-i18n="PRENOTA">{{ __('welcome.PRENOTA') }}</a>
+                </li>
             </ul>
         </div>
     </div>
@@ -122,6 +126,10 @@
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ url('/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url('/booking') }}"
+                    data-i18n="PRENOTA">{{ __('welcome.PRENOTA') }}</a>
             </li>
         </ul>
     </div>
@@ -287,7 +295,7 @@
                 // Aggiorna visibilità delle lingue nel dropdown
                 document.querySelectorAll(
                         '.language-dropdown .dropdown-item, .language-dropdown-mobile .dropdown-item'
-                        )
+                    )
                     .forEach(item => {
                         item.style.display = (item.dataset.locale === locale) ? 'none' :
                             'flex';

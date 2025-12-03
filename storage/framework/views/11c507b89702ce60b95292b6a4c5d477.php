@@ -47,7 +47,7 @@
         <div class="collapse navbar-collapse justify-content-end">
             <ul class="navbar-nav mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link active" href="/home" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
+                    <a class="nav-link active" href="<?php echo e(url('/')); ?>" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
@@ -56,15 +56,19 @@
 
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="/malvasia">MALVASIA</a></li>
-                        <li><a class="dropdown-item" href="/minutolo">MINUTOLO</a></li>
-                        <li><a class="dropdown-item" href="/verdeca">VERDECA</a></li>
-                        <li><a class="dropdown-item" href="/negroamaro">NEGROAMARO</a></li>
-                        <li><a class="dropdown-item" href="/primitivo">PRIMITIVO</a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/malvasia')); ?>">MALVASIA</a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/minutolo')); ?>">MINUTOLO</a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/verdeca')); ?>">VERDECA</a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/negroamaro')); ?>">NEGROAMARO</a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/primitivo')); ?>">PRIMITIVO</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/faq" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
+                    <a class="nav-link" href="<?php echo e(url('/faq')); ?>" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?php echo e(url('/booking')); ?>"
+                        data-i18n="PRENOTA"><?php echo e(__('welcome.PRENOTA')); ?></a>
                 </li>
             </ul>
         </div>
@@ -107,7 +111,7 @@
         <!-- Menu mobile -->
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link active" href="/home" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
+                <a class="nav-link active" href="<?php echo e(url('/')); ?>" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
             </li>
             <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"
@@ -117,16 +121,20 @@
                 </a>
                 <div class="mobile-dropdown-container">
                     <ul class="mobile-dropdown-menu">
-                        <li><a class="dropdown-item" href="/malvasia">MALVASIA</a></li>
-                        <li><a class="dropdown-item" href="/minutolo">MINUTOLO</a></li>
-                        <li><a class="dropdown-item" href="/verdeca">VERDECA</a></li>
-                        <li><a class="dropdown-item" href="/negroamaro">NEGROAMARO</a></li>
-                        <li><a class="dropdown-item" href="/primitivo">PRIMITIVO</a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/malvasia')); ?>">MALVASIA</a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/minutolo')); ?>">MINUTOLO</a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/verdeca')); ?>">VERDECA</a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/negroamaro')); ?>">NEGROAMARO</a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/primitivo')); ?>">PRIMITIVO</a></li>
                     </ul>
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/faq" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
+                <a class="nav-link" href="<?php echo e(url('/faq')); ?>" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="<?php echo e(url('/booking')); ?>"
+                    data-i18n="PRENOTA"><?php echo e(__('welcome.PRENOTA')); ?></a>
             </li>
         </ul>
     </div>
@@ -292,7 +300,7 @@
                 // Aggiorna visibilità delle lingue nel dropdown
                 document.querySelectorAll(
                         '.language-dropdown .dropdown-item, .language-dropdown-mobile .dropdown-item'
-                        )
+                    )
                     .forEach(item => {
                         item.style.display = (item.dataset.locale === locale) ? 'none' :
                             'flex';
