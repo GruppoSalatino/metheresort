@@ -6,6 +6,8 @@
             <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 40px;">
         </a>
 
+        <span class="text-white ml-5">{{ app()->getLocale() }}</span>
+
         <!-- Barra lingua desktop -->
         <div class="language-bar d-none d-lg-flex">
             @foreach (['it', 'en', 'de', 'fr'] as $l)
@@ -16,7 +18,7 @@
             @endforeach
         </div>
 
-        
+
         <!-- Hamburger mobile -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
             aria-controls="mobileMenu" aria-label="Toggle navigation">
