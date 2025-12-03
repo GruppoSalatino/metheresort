@@ -45,7 +45,7 @@
         <div class="collapse navbar-collapse justify-content-end">
             <ul class="navbar-nav mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link active" href="/it/home" data-i18n="HOME">{{ __('welcome.HOME') }}</a>
+                    <a class="nav-link active" href="{{ url($currentLocale.'/') }}" data-i18n="HOME">{{ __('welcome.HOME') }}</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
@@ -53,15 +53,15 @@
                         {{ __('welcome.LE_VILLETTE') }}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="/it/malvasia">MALVASIA</a></li>
-                        <li><a class="dropdown-item" href="/it/minutolo">MINUTOLO</a></li>
-                        <li><a class="dropdown-item" href="/it/verdeca">VERDECA</a></li>
-                        <li><a class="dropdown-item" href="/it/negroamaro">NEGROAMARO</a></li>
-                        <li><a class="dropdown-item" href="/it/primitivo">PRIMITIVO</a></li>
+                        <li><a class="dropdown-item" href="{{ url($currentLocale.'/malvasia') }}">MALVASIA</a></li>
+                        <li><a class="dropdown-item" href="{{ url($currentLocale.'/minutolo') }}">MINUTOLO</a></li>
+                        <li><a class="dropdown-item" href="{{ url($currentLocale.'/verdeca') }}">VERDECA</a></li>
+                        <li><a class="dropdown-item" href="{{ url($currentLocale.'/negroamaro') }}">NEGROAMARO</a></li>
+                        <li><a class="dropdown-item" href="{{ url($currentLocale.'/primitivo') }}">PRIMITIVO</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/it/faq" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
+                    <a class="nav-link" href="{{ url($currentLocale.'/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
                 </li>
             </ul>
         </div>
@@ -102,7 +102,7 @@
         <!-- Menu mobile -->
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link active" href="/it/home" data-i18n="HOME">{{ __('welcome.HOME') }}</a>
+                <a class="nav-link active" href="{{ url($currentLocale.'/') }}" data-i18n="HOME">{{ __('welcome.HOME') }}</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"
@@ -112,16 +112,16 @@
                 </a>
                 <div class="mobile-dropdown-container">
                     <ul class="mobile-dropdown-menu">
-                        <li><a class="dropdown-item" href="/it/malvasia">MALVASIA</a></li>
-                        <li><a class="dropdown-item" href="/it/minutolo">MINUTOLO</a></li>
-                        <li><a class="dropdown-item" href="/it/verdeca">VERDECA</a></li>
-                        <li><a class="dropdown-item" href="/it/negroamaro">NEGROAMARO</a></li>
-                        <li><a class="dropdown-item" href="/it/primitivo">PRIMITIVO</a></li>
+                        <li><a class="dropdown-item" href="{{ url($currentLocale.'/malvasia') }}">MALVASIA</a></li>
+                        <li><a class="dropdown-item" href="{{ url($currentLocale.'/minutolo') }}">MINUTOLO</a></li>
+                        <li><a class="dropdown-item" href="{{ url($currentLocale.'/verdeca') }}">VERDECA</a></li>
+                        <li><a class="dropdown-item" href="{{ url($currentLocale.'/negroamaro') }}">NEGROAMARO</a></li>
+                        <li><a class="dropdown-item" href="{{ url($currentLocale.'/primitivo') }}">PRIMITIVO</a></li>
                     </ul>
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/it/faq" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
+                <a class="nav-link" href="{{ url($currentLocale.'/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
             </li>
         </ul>
     </div>

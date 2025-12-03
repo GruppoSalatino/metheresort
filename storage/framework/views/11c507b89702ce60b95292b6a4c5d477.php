@@ -47,7 +47,7 @@
         <div class="collapse navbar-collapse justify-content-end">
             <ul class="navbar-nav mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link active" href="/it/home" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
+                    <a class="nav-link active" href="/home" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
@@ -56,15 +56,15 @@
 
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="/it/malvasia">MALVASIA</a></li>
-                        <li><a class="dropdown-item" href="/it/minutolo">MINUTOLO</a></li>
-                        <li><a class="dropdown-item" href="/it/verdeca">VERDECA</a></li>
-                        <li><a class="dropdown-item" href="/it/negroamaro">NEGROAMARO</a></li>
-                        <li><a class="dropdown-item" href="/it/primitivo">PRIMITIVO</a></li>
+                        <li><a class="dropdown-item" href="/malvasia">MALVASIA</a></li>
+                        <li><a class="dropdown-item" href="/minutolo">MINUTOLO</a></li>
+                        <li><a class="dropdown-item" href="/verdeca">VERDECA</a></li>
+                        <li><a class="dropdown-item" href="/negroamaro">NEGROAMARO</a></li>
+                        <li><a class="dropdown-item" href="/primitivo">PRIMITIVO</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/it/faq" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
+                    <a class="nav-link" href="/faq" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
                 </li>
             </ul>
         </div>
@@ -107,7 +107,7 @@
         <!-- Menu mobile -->
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link active" href="/it/home" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
+                <a class="nav-link active" href="/home" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
             </li>
             <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"
@@ -117,16 +117,16 @@
                 </a>
                 <div class="mobile-dropdown-container">
                     <ul class="mobile-dropdown-menu">
-                        <li><a class="dropdown-item" href="/it/malvasia">MALVASIA</a></li>
-                        <li><a class="dropdown-item" href="/it/minutolo">MINUTOLO</a></li>
-                        <li><a class="dropdown-item" href="/it/verdeca">VERDECA</a></li>
-                        <li><a class="dropdown-item" href="/it/negroamaro">NEGROAMARO</a></li>
-                        <li><a class="dropdown-item" href="/it/primitivo">PRIMITIVO</a></li>
+                        <li><a class="dropdown-item" href="/malvasia">MALVASIA</a></li>
+                        <li><a class="dropdown-item" href="/minutolo">MINUTOLO</a></li>
+                        <li><a class="dropdown-item" href="/verdeca">VERDECA</a></li>
+                        <li><a class="dropdown-item" href="/negroamaro">NEGROAMARO</a></li>
+                        <li><a class="dropdown-item" href="/primitivo">PRIMITIVO</a></li>
                     </ul>
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/it/faq" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
+                <a class="nav-link" href="/faq" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
             </li>
         </ul>
     </div>
@@ -155,6 +155,8 @@
             }
         };
 
+        const baseUrl = "<?php echo e(url('/')); ?>"; // Laravel base URL (gestisce eventuale /public)
+
         // --- Dropdown Villette mobile ---
         const triggers = document.querySelectorAll('.mobile-dropdown-trigger');
         triggers.forEach(trigger => {
@@ -171,10 +173,9 @@
                             openContainer.style.height = openContainer.offsetHeight + 'px';
                             openContainer.style.overflow = 'hidden';
                             if (openArrow) openArrow.style.transform = 'rotate(0deg)';
-                            setTimeout(() => {
-                                openContainer.style.transition = 'height 0.3s ease';
-                                openContainer.style.height = '0px';
-                            }, 10);
+                            setTimeout(() => openContainer.style.transition =
+                                'height 0.3s ease', 10);
+                            setTimeout(() => openContainer.style.height = '0px', 20);
                             setTimeout(() => {
                                 openContainer.classList.remove('open');
                                 openContainer.style.display = 'none';
@@ -184,14 +185,13 @@
                             }, 350);
                         }
                     });
+
                 if (isOpen) {
                     container.style.height = container.offsetHeight + 'px';
                     container.style.overflow = 'hidden';
                     if (arrow) arrow.style.transform = 'rotate(0deg)';
-                    setTimeout(() => {
-                        container.style.transition = 'height 0.3s ease';
-                        container.style.height = '0px';
-                    }, 10);
+                    setTimeout(() => container.style.transition = 'height 0.3s ease', 10);
+                    setTimeout(() => container.style.height = '0px', 20);
                     setTimeout(() => {
                         container.classList.remove('open');
                         container.style.display = 'none';
@@ -206,10 +206,8 @@
                     container.style.height = '0px';
                     container.style.overflow = 'hidden';
                     if (arrow) arrow.style.transform = 'rotate(180deg)';
-                    setTimeout(() => {
-                        container.style.transition = 'height 0.3s ease';
-                        container.style.height = contentHeight + 'px';
-                    }, 10);
+                    setTimeout(() => container.style.transition = 'height 0.3s ease', 10);
+                    setTimeout(() => container.style.height = contentHeight + 'px', 20);
                     setTimeout(() => {
                         container.style.height = 'auto';
                         container.style.overflow = 'visible';
@@ -240,7 +238,7 @@
 
         // --- Chiudi dropdown cliccando fuori ---
         document.addEventListener('click', function(e) {
-            // Villette
+            // Villette mobile
             triggers.forEach(trigger => {
                 const container = trigger.nextElementSibling;
                 const arrow = trigger.querySelector('.dropdown-arrow');
@@ -249,10 +247,8 @@
                     container.style.height = container.offsetHeight + 'px';
                     container.style.overflow = 'hidden';
                     if (arrow) arrow.style.transform = 'rotate(0deg)';
-                    setTimeout(() => {
-                        container.style.transition = 'height 0.3s ease';
-                        container.style.height = '0px';
-                    }, 10);
+                    setTimeout(() => container.style.transition = 'height 0.3s ease', 10);
+                    setTimeout(() => container.style.height = '0px', 20);
                     setTimeout(() => {
                         container.classList.remove('open');
                         container.style.display = 'none';
@@ -263,7 +259,7 @@
                 }
             });
 
-            // Lingua
+            // Lingua mobile
             if (langTrigger) {
                 const langMenu = langTrigger.nextElementSibling;
                 const arrow = langTrigger.querySelector('.dropdown-arrow');
@@ -293,8 +289,17 @@
                 document.querySelector('#mobileLanguageDropdown').innerHTML =
                     `<span class="me-1">${localesData[locale].emoji}</span>${localesData[locale].label} <span class="dropdown-arrow">▼</span>`;
 
-                // Aggiorna testi pagina
-                fetch(`/lang/${locale}/welcome`)
+                // Aggiorna visibilità delle lingue nel dropdown
+                document.querySelectorAll(
+                        '.language-dropdown .dropdown-item, .language-dropdown-mobile .dropdown-item'
+                        )
+                    .forEach(item => {
+                        item.style.display = (item.dataset.locale === locale) ? 'none' :
+                            'flex';
+                    });
+
+                // Aggiorna testi della pagina
+                fetch(`${baseUrl}/lang/${locale}/welcome`)
                     .then(res => res.json())
                     .then(translations => {
                         document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -303,16 +308,9 @@
                                 key];
                         });
                     });
-
-                // Aggiorna visibilità delle lingue nel dropdown
-                document.querySelectorAll(
-                    '.language-dropdown .dropdown-item, .language-dropdown-mobile .dropdown-item'
-                    ).forEach(item => {
-                    item.style.display = (item.dataset.locale === locale) ? 'none' :
-                        'flex';
-                });
             });
         });
+
     });
 </script>
 <?php /**PATH /test.metheresort.it/resources/views/partials/Navbar.blade.php ENDPATH**/ ?>
