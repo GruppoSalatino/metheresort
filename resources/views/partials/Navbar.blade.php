@@ -150,6 +150,8 @@
             }
         };
 
+        const baseUrl = "{{ url('/') }}"; // Laravel base URL (gestisce eventuale /public)
+
         // --- Dropdown Villette mobile ---
         const triggers = document.querySelectorAll('.mobile-dropdown-trigger');
         triggers.forEach(trigger => {
@@ -166,10 +168,9 @@
                             openContainer.style.height = openContainer.offsetHeight + 'px';
                             openContainer.style.overflow = 'hidden';
                             if (openArrow) openArrow.style.transform = 'rotate(0deg)';
-                            setTimeout(() => {
-                                openContainer.style.transition = 'height 0.3s ease';
-                                openContainer.style.height = '0px';
-                            }, 10);
+                            setTimeout(() => openContainer.style.transition =
+                                'height 0.3s ease', 10);
+                            setTimeout(() => openContainer.style.height = '0px', 20);
                             setTimeout(() => {
                                 openContainer.classList.remove('open');
                                 openContainer.style.display = 'none';
@@ -179,14 +180,13 @@
                             }, 350);
                         }
                     });
+
                 if (isOpen) {
                     container.style.height = container.offsetHeight + 'px';
                     container.style.overflow = 'hidden';
                     if (arrow) arrow.style.transform = 'rotate(0deg)';
-                    setTimeout(() => {
-                        container.style.transition = 'height 0.3s ease';
-                        container.style.height = '0px';
-                    }, 10);
+                    setTimeout(() => container.style.transition = 'height 0.3s ease', 10);
+                    setTimeout(() => container.style.height = '0px', 20);
                     setTimeout(() => {
                         container.classList.remove('open');
                         container.style.display = 'none';
@@ -201,10 +201,8 @@
                     container.style.height = '0px';
                     container.style.overflow = 'hidden';
                     if (arrow) arrow.style.transform = 'rotate(180deg)';
-                    setTimeout(() => {
-                        container.style.transition = 'height 0.3s ease';
-                        container.style.height = contentHeight + 'px';
-                    }, 10);
+                    setTimeout(() => container.style.transition = 'height 0.3s ease', 10);
+                    setTimeout(() => container.style.height = contentHeight + 'px', 20);
                     setTimeout(() => {
                         container.style.height = 'auto';
                         container.style.overflow = 'visible';
@@ -235,7 +233,7 @@
 
         // --- Chiudi dropdown cliccando fuori ---
         document.addEventListener('click', function(e) {
-            // Villette
+            // Villette mobile
             triggers.forEach(trigger => {
                 const container = trigger.nextElementSibling;
                 const arrow = trigger.querySelector('.dropdown-arrow');
@@ -244,10 +242,8 @@
                     container.style.height = container.offsetHeight + 'px';
                     container.style.overflow = 'hidden';
                     if (arrow) arrow.style.transform = 'rotate(0deg)';
-                    setTimeout(() => {
-                        container.style.transition = 'height 0.3s ease';
-                        container.style.height = '0px';
-                    }, 10);
+                    setTimeout(() => container.style.transition = 'height 0.3s ease', 10);
+                    setTimeout(() => container.style.height = '0px', 20);
                     setTimeout(() => {
                         container.classList.remove('open');
                         container.style.display = 'none';
@@ -258,7 +254,7 @@
                 }
             });
 
-            // Lingua
+            // Lingua mobile
             if (langTrigger) {
                 const langMenu = langTrigger.nextElementSibling;
                 const arrow = langTrigger.querySelector('.dropdown-arrow');
@@ -288,8 +284,17 @@
                 document.querySelector('#mobileLanguageDropdown').innerHTML =
                     `<span class="me-1">${localesData[locale].emoji}</span>${localesData[locale].label} <span class="dropdown-arrow">▼</span>`;
 
-                // Aggiorna testi pagina
-                fetch(`/lang/${locale}/welcome`)
+                // Aggiorna visibilità delle lingue nel dropdown
+                document.querySelectorAll(
+                        '.language-dropdown .dropdown-item, .language-dropdown-mobile .dropdown-item'
+                        )
+                    .forEach(item => {
+                        item.style.display = (item.dataset.locale === locale) ? 'none' :
+                            'flex';
+                    });
+
+                // Aggiorna testi della pagina
+                fetch(`${baseUrl}/lang/${locale}/welcome`)
                     .then(res => res.json())
                     .then(translations => {
                         document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -298,15 +303,8 @@
                                 key];
                         });
                     });
-
-                // Aggiorna visibilità delle lingue nel dropdown
-                document.querySelectorAll(
-                    '.language-dropdown .dropdown-item, .language-dropdown-mobile .dropdown-item'
-                    ).forEach(item => {
-                    item.style.display = (item.dataset.locale === locale) ? 'none' :
-                        'flex';
-                });
             });
         });
+
     });
 </script>
