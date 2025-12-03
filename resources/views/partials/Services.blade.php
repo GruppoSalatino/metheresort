@@ -20,7 +20,7 @@
                     </svg>
                 </div>
                 <h3 class="service-title" data-i18n="service2_title">{{ __('welcome.service2_title') }}</h3>
-                <p class="service-description" data-i18n="service2_desc">{{ __('welcome.service32_desc') }}</p>
+                <p class="service-description" data-i18n="service2_desc">{{ __('welcome.service2_desc') }}</p>
             </div>
 
             <div class="service-item">
