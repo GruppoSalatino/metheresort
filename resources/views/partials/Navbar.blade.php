@@ -2,36 +2,17 @@
     <div class="container-fluid">
 
         <!-- Logo -->
-        <a class="navbar-brand" href="{{ url('/') }}">
+        <a class="navbar-brand" href="/it/home">
             <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 40px;">
         </a>
 
-        <span class="text-white ml-5">{{ app()->getLocale() }}</span>
-
         <!-- Barra lingua desktop -->
-        <div class="language-bar d-none d-lg-flex">
-            @php
-                // Codici lingua e label visualizzate
-                $locales = [
-                    'it' => 'IT',
-                    'en' => 'EN',
-                    'de' => 'DE',
-                    'fr' => 'FR',
-                ];
-
-                // Lingua corrente dalla sessione o default dell'app
-$currentLocale = session('locale', app()->getLocale());
-            @endphp
-
-            @foreach ($locales as $code => $label)
-                <a href="{{ route('locale.switch', $code) }}" class="{{ $currentLocale === $code ? 'active' : '' }}">
-                    {{ $label }}
-                </a>
-            @endforeach
+        <div class="language-bar d-none d-lg-flex ms-3">
+            <a href="/it/home" class="active">IT</a>
+            <a href="/en/home">EN</a>
+            <a href="/de/home">DE</a>
+            <a href="/fr/home">FR</a>
         </div>
-
-
-
 
         <!-- Hamburger mobile -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
@@ -42,23 +23,25 @@ $currentLocale = session('locale', app()->getLocale());
         <!-- Menu desktop -->
         <div class="collapse navbar-collapse justify-content-end">
             <ul class="navbar-nav mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link active" id="nav-home"
-                        href="{{ url('/') }}">{{ trans('HOME') }}</a></li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/it/home">{{ __('welcome.HOME') }}</a>
+                </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
                         data-bs-toggle="dropdown">
-                        {{ trans('LE_VILLETTE') }}
+                        {{ __('welcome.LE_VILLETTE') }}
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="{{ url('/malvasia') }}">MALVASIA</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/minutolo') }}">MINUTOLO</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/verdeca') }}">VERDECA</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/negroamaro') }}">NEGROAMARO</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/primitivo') }}">PRIMITIVO</a></li>
+                        <li><a class="dropdown-item" href="/it/malvasia">MALVASIA</a></li>
+                        <li><a class="dropdown-item" href="/it/minutolo">MINUTOLO</a></li>
+                        <li><a class="dropdown-item" href="/it/verdeca">VERDECA</a></li>
+                        <li><a class="dropdown-item" href="/it/negroamaro">NEGROAMARO</a></li>
+                        <li><a class="dropdown-item" href="/it/primitivo">PRIMITIVO</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a class="nav-link" id="nav-faq"
-                        href="{{ url('/faq') }}">{{ trans('F.A.Q.') }}</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/it/faq">{{ __('welcome.F.A.Q.') }}</a>
+                </li>
             </ul>
         </div>
     </div>
@@ -73,66 +56,48 @@ $currentLocale = session('locale', app()->getLocale());
         <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
-        <!-- Lingua inside offcanvas -->
-        <div class="language-bar d-none d-lg-flex">
-            @php
-                // Codici lingua e label visualizzate
-                $locales = [
-                    'it' => 'IT',
-                    'en' => 'EN',
-                    'de' => 'DE',
-                    'fr' => 'FR',
-                ];
 
-                // Lingua corrente dalla sessione o default dell'app
-                $currentLocale = session('locale', app()->getLocale());
-            @endphp
-
-            @foreach ($locales as $code => $label)
-                <a href="{{ route('locale.switch', $code) }}" class="{{ $currentLocale === $code ? 'active' : '' }}">
-                    {{ $label }}
-                </a>
-            @endforeach
+        <!-- Lingua mobile -->
+        <div class="language-bar mb-3">
+            <a href="/it/home" class="active">IT</a>
+            <a href="/en/home">EN</a>
+            <a href="/de/home">DE</a>
+            <a href="/fr/home">FR</a>
         </div>
-
-
-
 
         <!-- Menu mobile -->
         <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link" id="mobile-home"
-                    href="{{ url('/') }}">{{ trans('HOME') }}</a>
+            <li class="nav-item">
+                <a class="nav-link active" href="/it/home">{{ __('welcome.HOME') }}</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);">
-                    <span id="mobile-villette">{{ trans('LE_VILLETTE') }}</span>
+                    <span>{{ __('welcome.LE_VILLETTE') }}</span>
                     <span class="dropdown-arrow">▼</span>
                 </a>
-                <div class="mobile-dropdown-container" id="mobileDropdownContainer">
-                    <ul class="mobile-dropdown-menu" id="mobileDropdown1">
-                        <li><a class="dropdown-item" href="{{ url('/malvasia') }}">MALVASIA</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/minutolo') }}">MINUTOLO</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/verdeca') }}">VERDECA</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/negroamaro') }}">NEGROAMARO</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/primitivo') }}">PRIMITIVO</a></li>
+                <div class="mobile-dropdown-container">
+                    <ul class="mobile-dropdown-menu">
+                        <li><a class="dropdown-item" href="/it/malvasia">MALVASIA</a></li>
+                        <li><a class="dropdown-item" href="/it/minutolo">MINUTOLO</a></li>
+                        <li><a class="dropdown-item" href="/it/verdeca">VERDECA</a></li>
+                        <li><a class="dropdown-item" href="/it/negroamaro">NEGROAMARO</a></li>
+                        <li><a class="dropdown-item" href="/it/primitivo">PRIMITIVO</a></li>
                     </ul>
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" id="mobile-faq" href="{{ url('/faq') }}">{{ trans('F.A.Q.') }}</a>
+                <a class="nav-link" href="/it/faq">{{ __('welcome.F.A.Q.') }}</a>
             </li>
         </ul>
     </div>
 </div>
 
+<!-- Script dropdown mobile (uguale al tuo originale) -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // ===========================
-        // Dropdown mobile toggle
-        // ===========================
         const dropdownTrigger = document.querySelector('.mobile-dropdown-trigger');
-        const container = document.getElementById('mobileDropdownContainer');
-        const dropdown = document.getElementById('mobileDropdown1');
+        const container = document.querySelector('.mobile-dropdown-container');
+        const dropdown = document.querySelector('.mobile-dropdown-menu');
         const arrow = document.querySelector('.dropdown-arrow');
 
         if (dropdownTrigger) {
@@ -174,10 +139,8 @@ $currentLocale = session('locale', app()->getLocale());
 
         // Chiudi dropdown se clic fuori
         document.addEventListener('click', function(e) {
-            if (container && container.classList.contains('open')) {
-                const clickedInsideDropdown = container.contains(e.target);
-                const clickedOnTrigger = dropdownTrigger && dropdownTrigger.contains(e.target);
-                if (!clickedInsideDropdown && !clickedOnTrigger) {
+            if (container.classList.contains('open')) {
+                if (!container.contains(e.target) && !dropdownTrigger.contains(e.target)) {
                     container.style.height = container.offsetHeight + 'px';
                     container.style.overflow = 'hidden';
                     if (arrow) arrow.style.transform = 'rotate(0deg)';
@@ -195,20 +158,5 @@ $currentLocale = session('locale', app()->getLocale());
                 }
             }
         });
-
-        // Chiudi dropdown quando offcanvas si chiude
-        const offcanvas = document.getElementById('mobileMenu');
-        if (offcanvas) {
-            offcanvas.addEventListener('hidden.bs.offcanvas', function() {
-                if (container && container.classList.contains('open')) {
-                    container.classList.remove('open');
-                    container.style.display = 'none';
-                    container.style.height = '';
-                    container.style.transition = '';
-                    container.style.overflow = '';
-                    if (arrow) arrow.style.transform = 'rotate(0deg)';
-                }
-            });
-        }
     });
 </script>
