@@ -13,6 +13,12 @@ Route::get('/malvasia', function () {
     return view('pages.Villette.malvasia');
 });
 
+Route::get('/locale/{lang}', function ($lang) {
+    session(['locale' => $lang]);
+    return redirect()->back();
+})->name('locale.switch');
+
+
 // Route::get('/faq', function () {
 //     return view('faq');
 // })->name('faq');
