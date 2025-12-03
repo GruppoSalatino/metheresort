@@ -12,4 +12,5 @@ import '../css/Malvasia.css'
 import '../css/Services.css'
 import '../css/Villette.css'
 import '../css/Testimonies.css'
+import '../css/FotoSlider.css'
 
