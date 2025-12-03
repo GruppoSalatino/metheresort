@@ -10,13 +10,26 @@
 
         <!-- Barra lingua desktop -->
         <div class="language-bar d-none d-lg-flex">
-            @foreach (['it', 'en', 'de', 'fr'] as $l)
-                <a href="{{ route('locale.switch', $l) }}"
-                    class="{{ session('locale', app()->getLocale()) === $l ? 'active' : '' }}">
-                    {{ strtoupper($l) }}
+            @php
+                // Codici lingua e label visualizzate
+                $locales = [
+                    'it' => 'IT',
+                    'en' => 'EN',
+                    'de' => 'DE',
+                    'fr' => 'FR',
+                ];
+
+                // Lingua corrente dalla sessione o default dell'app
+$currentLocale = session('locale', app()->getLocale());
+            @endphp
+
+            @foreach ($locales as $code => $label)
+                <a href="{{ route('locale.switch', $code) }}" class="{{ $currentLocale === $code ? 'active' : '' }}">
+                    {{ $label }}
                 </a>
             @endforeach
         </div>
+
 
 
 
@@ -62,10 +75,22 @@
     <div class="offcanvas-body">
         <!-- Lingua inside offcanvas -->
         <div class="language-bar d-none d-lg-flex">
-            @foreach (['it', 'en', 'de', 'fr'] as $l)
-                <a href="{{ route('locale.switch', $l) }}"
-                    class="{{ session('locale', app()->getLocale()) === $l ? 'active' : '' }}">
-                    {{ strtoupper($l) }}
+            @php
+                // Codici lingua e label visualizzate
+                $locales = [
+                    'it' => 'IT',
+                    'en' => 'EN',
+                    'de' => 'DE',
+                    'fr' => 'FR',
+                ];
+
+                // Lingua corrente dalla sessione o default dell'app
+                $currentLocale = session('locale', app()->getLocale());
+            @endphp
+
+            @foreach ($locales as $code => $label)
+                <a href="{{ route('locale.switch', $code) }}" class="{{ $currentLocale === $code ? 'active' : '' }}">
+                    {{ $label }}
                 </a>
             @endforeach
         </div>
