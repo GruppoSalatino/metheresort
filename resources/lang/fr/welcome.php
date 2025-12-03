@@ -5,6 +5,7 @@ return [
     "HOME" => "ACCUEIL",
     "LE_VILLETTE" => "LES VILLAS",
     "F.A.Q." => "F.A.Q.",
+    "PRENOTA" => "RÉSERVEZ",
 
     "welcome" => "Bienvenue au Methe Resort",
     "luxury_housing" => "Logements de luxe",

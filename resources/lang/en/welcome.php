@@ -5,6 +5,7 @@ return [
     "HOME" => "HOME",
     "LE_VILLETTE" => "THE VILLAS",
     "F.A.Q." => "F.A.Q.",
+    "PRENOTA" => "BOOKING",
 
     "welcome" => "Welcome to Methe Resort",
     "luxury_housing" => "Luxury accommodations",
