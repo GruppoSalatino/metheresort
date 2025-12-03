@@ -87,7 +87,7 @@
 }
 
 /* ==============================
-   Lingua desktop
+   Lingua desktop (NUOVO STILE)
 ============================== */
 #header .language-dropdown {
     position: absolute;
@@ -110,13 +110,23 @@
     align-items: center;
     font-weight: 700;
     color: #2f4d5a;
-    padding: 4px 10px;
-    transition: all 0.3s ease;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.25s ease;
 }
 
+/* Hover più elegante */
 #header .language-dropdown .dropdown-item:hover {
-    background-color: rgba(191, 173, 137, 0.2);
-    color: #fff;
+    background-color: #bfae89;
+    color: #fff !important;
+    transform: translateX(2px);
+}
+
+/* Active molto visibile */
+#header .language-dropdown .dropdown-item.active {
+    background-color: #8e7c55;
+    color: #fff !important;
+    font-weight: 800;
 }
 
 /* ==============================
@@ -150,7 +160,7 @@
     padding: 1rem 1.5rem;
 }
 
-/* Lingua dentro offcanvas */
+/* Lingua dentro offcanvas (NUOVO STILE) */
 .offcanvas .language-dropdown-mobile {
     margin-bottom: 1.5rem;
 }
@@ -188,13 +198,24 @@
 .offcanvas .language-dropdown-mobile .dropdown-item {
     padding: 0.8rem 1.5rem;
     color: #2f4d5a;
-    text-decoration: none;
-    transition: all 0.3s ease;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: all 0.25s ease;
 }
 
+/* Hover mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item:hover {
-    color: #fff;
-    background-color: rgba(191, 173, 137, 0.95);
+    background-color: #bfae89;
+    color: #fff !important;
+    transform: translateX(3px);
+}
+
+/* Active mobile */
+.offcanvas .language-dropdown-mobile .dropdown-item.active {
+    background-color: #8e7c55;
+    color: #fff !important;
+    font-weight: 800;
+    transform: none;
 }
 
 /* Menu nav dentro offcanvas */
@@ -240,7 +261,6 @@
 .mobile-dropdown-menu .dropdown-item {
     padding: 0.8rem 1.5rem;
     color: #2f4d5a;
-    display: block;
     text-decoration: none;
     transition: all 0.3s ease;
 }
@@ -304,36 +324,32 @@
    Voce attiva navbar
 ============================== */
 
-/* Desktop nav-link attiva */
 #header .nav-link.active {
     background: rgba(255, 255, 255, 0.1);
     border-radius: 5px;
 }
 
-/* Dropdown Villette attiva (desktop) */
 #header .nav-item.dropdown .dropdown-menu .dropdown-item.active {
     background: rgba(255, 255, 255, 0.1);
     border-radius: 5px;
 }
 
-/* Lingua attiva desktop */
 #header .language-dropdown .dropdown-item.active {
-    background: rgba(255, 255, 255, 0.1);
+    background-color: #8e7c55;
+    color: #fff !important;
 }
 
-/* Mobile nav-link attiva */
 .offcanvas .nav-link.active {
     background: rgba(255, 255, 255, 0.1);
     border-radius: 5px;
 }
 
-/* Dropdown mobile Villette attiva */
 .offcanvas .mobile-dropdown-menu .dropdown-item.active {
     background: rgba(255, 255, 255, 0.1);
     border-radius: 5px;
 }
 
-/* Lingua attiva mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item.active {
-    background: rgba(255, 255, 255, 0.1);
+    background-color: #8e7c55;
+    color: #fff !important;
 }
