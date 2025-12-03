@@ -319,7 +319,6 @@
 /* Lingua attiva desktop */
 #header .language-dropdown .dropdown-item.active {
     background-color: rgb(206, 204, 199);
-    color: #fff;
 }
 
 /* Mobile nav-link attiva */
@@ -337,5 +336,4 @@
 /* Lingua attiva mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item.active {
     background-color: rgb(206, 204, 199);
-    color: #fff;
 }
