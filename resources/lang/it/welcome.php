@@ -71,6 +71,8 @@ return [
     "testimonial9_country" => "Italia",
     "testimonial9_text" => "Il resort è molto molto bello. Per cominciare è immerso in un verde curatissimo e le villette a vista sul vigneto sono il top per chi cerca relax e natura. Come se non bastasse ognuna ha una vasca idromassaggio privata e in più una bellissima piscina a filo che si affaccia sul vigneto per godersi un tramonto mozzafiato. La proprietaria è stata gentilissima a servirci la colazione direttamente a casa. Da ritornarci",
 
+    "foto_title" => "FOTO",
+    
     "footer_logo_alt" => "Methe Resort",
     "footer_reception_hours" => "Orario reception: Dalle 08:00 alle 20:00 (Estivo), dalle 08:00 alle 18:00 (Invernale). Check-out entro le ore 11:00, check-in dalle 15:00 alle 18:00.",
     "footer_links_title" => "Links",

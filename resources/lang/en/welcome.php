@@ -71,6 +71,8 @@ return [
     "testimonial9_country" => "Italy",
     "testimonial9_text" => "The resort is very very beautiful. The villas overlooking the vineyard are perfect for those seeking relaxation and nature. Each has a private jacuzzi and a beautiful infinity pool overlooking the vineyard to enjoy a breathtaking sunset. The owner was very kind serving breakfast directly to the villa. Will return",
 
+    "foto_title" => "PHOTOS",
+    
     "footer_logo_alt" => "Methe Resort",
     "footer_reception_hours" => "Reception hours: From 08:00 to 20:00 (Summer), from 08:00 to 18:00 (Winter). Check-out by 11:00, check-in from 15:00 to 18:00.",
     "footer_links_title" => "Links",

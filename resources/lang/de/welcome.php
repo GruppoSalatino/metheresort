@@ -70,7 +70,9 @@ return [
     "testimonial9_name" => "Alessandro",
     "testimonial9_country" => "Italien",
     "testimonial9_text" => "Das Resort ist sehr, sehr schön. Die Villen mit Blick auf den Weinberg sind perfekt für alle, die Entspannung und Natur suchen. Jede verfügt über einen privaten Jacuzzi und einen wunderschönen Infinity-Pool mit Blick auf den Weinberg, um einen atemberaubenden Sonnenuntergang zu genießen. Die Besitzerin war sehr freundlich und servierte das Frühstück direkt in der Villa. Wird zurückkehren",
-    
+   
+    "foto_title" => "FOTOS",
+   
     "footer_links_title" => "Links",
     "footer_home" => "Startseite",
     "footer_faq" => "FAQ",

@@ -70,6 +70,8 @@ return [
     "testimonial9_name" => "Alessandro",
     "testimonial9_country" => "Italie",
     "testimonial9_text" => "Le resort est très très beau. Les villas avec vue sur le vignoble sont parfaites pour ceux qui recherchent détente et nature. Chacune dispose d'un jacuzzi privé et d'une magnifique piscine à débordement avec vue sur le vignoble pour profiter d'un coucher de soleil époustouflant. La propriétaire a été très gentille en servant le petit-déjeuner directement dans la villa. À revenir",
+
+    "foto_title" => "PHOTOS",
     
     "footer_links_title" => "Liens",
     "footer_home" => "Accueil",
