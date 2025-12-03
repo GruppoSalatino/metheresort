@@ -5,9 +5,9 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Route;
 // use App\Http\Controllers\LocaleController;
 
-Route::get('/', function () {
-    return view('home');
-});
+// Route::get('/', function () {
+//     return view('home');
+// });
 
 // Route::get('/malvasia', function () {
 //     return view('pages.Villette.malvasia');
