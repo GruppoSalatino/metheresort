@@ -296,7 +296,7 @@
 }
 
 .offcanvas .collapse .dropdown-item:hover {
-    color: #fff;
+    color: #2f4d5a;
     background-color: rgba(191, 173, 137, 0.95);
 }
 
@@ -318,7 +318,7 @@
 
 /* Lingua attiva desktop */
 #header .language-dropdown .dropdown-item.active {
-    background: rgba(255, 255, 255, 0.642);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* Mobile nav-link attiva */
@@ -335,5 +335,5 @@
 
 /* Lingua attiva mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item.active {
-    background: rgba(255, 255, 255, 0.642);
+    background: rgba(255, 255, 255, 0.1);
 }
