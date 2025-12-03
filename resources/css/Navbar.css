@@ -334,11 +334,6 @@
     border-radius: 5px;
 }
 
-#header .language-dropdown .dropdown-item.active {
-    background-color: #8e7c55;
-    color: #2f4d5a !important;
-}
-
 .offcanvas .nav-link.active {
     background: rgba(255, 255, 255, 0.1);
     border-radius: 5px;
