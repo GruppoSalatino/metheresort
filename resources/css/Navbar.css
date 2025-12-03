@@ -306,36 +306,36 @@
 
 /* Desktop nav-link attiva */
 #header .nav-link.active {
-    background-color: rgba(191, 173, 137, 1);
-    color: #2f4d5a !important;
+    background-color: rgb(206, 204, 199);
+    color: #fff !important;
 }
 
 /* Dropdown Villette attiva (desktop) */
 #header .nav-item.dropdown .dropdown-menu .dropdown-item.active {
-    background-color: rgba(191, 173, 137, 1);
+    background-color: rgb(216, 213, 208);
     color: #2f4d5a;
 }
 
 /* Lingua attiva desktop */
 #header .language-dropdown .dropdown-item.active {
-    background-color: rgba(191, 173, 137, 1);
+    background-color: rgb(206, 204, 199);
     color: #fff;
 }
 
 /* Mobile nav-link attiva */
 .offcanvas .nav-link.active {
-    background-color: rgba(191, 173, 137, 1);
+    background-color: rgb(206, 204, 199);
     color: #2f4d5a;
 }
 
 /* Dropdown mobile Villette attiva */
 .offcanvas .mobile-dropdown-menu .dropdown-item.active {
-    background-color: rgba(191, 173, 137, 1);
+    background-color: rgb(206, 204, 199);
     color: #2f4d5a;
 }
 
 /* Lingua attiva mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item.active {
-    background-color: rgba(191, 173, 137, 1);
+    background-color: rgb(206, 204, 199);
     color: #fff;
 }
