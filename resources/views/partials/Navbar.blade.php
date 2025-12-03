@@ -12,14 +12,13 @@
             $currentLocale = App::getLocale();
         @endphp
 
-        <div class="language-bar">
+        <div class="language-bar d-none d-lg-flex ms-3">
             @foreach ($locales as $code => $label)
                 <a href="{{ url($code . '/') }}" class="{{ $currentLocale === $code ? 'active' : '' }}">
                     {{ $label }}
                 </a>
             @endforeach
         </div>
-
 
         <!-- Hamburger mobile -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
