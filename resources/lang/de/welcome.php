@@ -10,6 +10,7 @@ return [
     "luxury_housing" => "Luxusunterkünfte",
     "description_about" => "4 Einzelhäuser mit großen Badezimmern, privatem Garten mit Jacuzzi, Klimaanlage, superschnellem WLAN und Frühstück im Zimmer. Sie werden sich rundum verwöhnt fühlen.",
     "discover_more" => "Mehr entdecken",
+    
     "service1_title" => "Voll ausgestattete Apartments",
     "service1_desc" => "Zimmer voll ausgestattet mit WLAN, TV, Klimaanlage und privatem Jacuzzi",
     "service2_title" => "Geschmack Apuliens",

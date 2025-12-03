@@ -10,6 +10,7 @@ return [
     "luxury_housing" => "Logements de luxe",
     "description_about" => "4 maisons individuelles avec grande salle de bain, jardin privé avec jacuzzi, climatisation, Wi-Fi ultra-rapide et petit-déjeuner en chambre. Vous vous sentirez choyés.",
     "discover_more" => "Découvrir plus",
+    
     "service1_title" => "Appartements entièrement équipés",
     "service1_desc" => "Chambres super équipées avec Wi-Fi, TV, climatisation et jacuzzi privé",
     "service2_title" => "Saveur des Pouilles",
