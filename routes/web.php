@@ -6,22 +6,22 @@ use Illuminate\Support\Facades\Route;
 // ============================
 // HOME
 // ============================
-Route::get('/it/home', function () {
+Route::get('/it', function () {
     App::setLocale('it');
     return view('home');
 });
 
-Route::get('/en/home', function () {
+Route::get('/en', function () {
     App::setLocale('en');
     return view('home');
 });
 
-Route::get('/de/home', function () {
+Route::get('/de', function () {
     App::setLocale('de');
     return view('home');
 });
 
-Route::get('/fr/home', function () {
+Route::get('/fr', function () {
     App::setLocale('fr');
     return view('home');
 });
