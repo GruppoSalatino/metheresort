@@ -8,4 +8,5 @@
     @include('partials.Services')
     @include('partials.Villette')
     @include('partials.Testimonies')
+    @include('partials.FotoSlider')
 @endsection
