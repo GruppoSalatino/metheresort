@@ -124,7 +124,7 @@
 
 /* Active molto visibile */
 #header .language-dropdown .dropdown-item.active {
-    background-color: #8e7c55;
+    background-color: #8e7c55 !important;
     color: #fff !important;
     font-weight: 800;
 }
