@@ -28,19 +28,24 @@ Route::get('/', function () {
 //     return view('malvasia');
 // });
 
-$locales = ['it', 'en', 'de', 'fr'];
+Route::middleware(function ($request, $next) {
+        $locale = session('locale', config('app.locale'));
+        app()->setLocale($locale);
+        return $next($request);
+    })->group(function () {
 
-foreach ($locales as $locale) {
-    Route::prefix($locale)->group(function () use ($locale) {
-        Route::get('/malvasia', function () {
-            return view('pages.Villette.malvasia');
-        })->name($locale . '.malvasia');
-
-        Route::get('/faq', function () {
-            return view('pages.faq');
-        })->name($locale . '.faq');
+    Route::get('/', function () {
+        return view('home');
     });
-}
+
+    Route::get('/malvasia', function () {
+        return view('pages.Villette.malvasia');
+    });
+
+    Route::get('/faq', function () {
+        return view('pages.faq');
+    });
+});
 
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
