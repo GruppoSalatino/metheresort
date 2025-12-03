@@ -11,10 +11,10 @@
 
             {{-- Testo --}}
             <div class="about-text col-12 col-lg-6 ps-lg-4">
-                <span class="subheading" id="about-welcome">@lang('messages.welcome')</span>
-                <h2 class="about-title" id="about-luxury">@lang('messages.luxury_housing')</h2>
-                <p id="about-desc">@lang('messages.description_about')</p>
-                <a href="#" class="btn-primary" id="about-discover">@lang('messages.discover_more')</a>
+                <span class="subheading" id="about-welcome">@lang('welcome')</span>
+                <h2 class="about-title" id="about-luxury">@lang('luxury_housing')</h2>
+                <p id="about-desc">@lang('description_about')</p>
+                <a href="#" class="btn-primary" id="about-discover">@lang('discover_more')</a>
             </div>
         </div>
     </div>
