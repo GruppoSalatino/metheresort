@@ -13,14 +13,6 @@ Route::get('/malvasia', function () {
     return view('pages.Villette.malvasia');
 });
 
-Route::get('locale/{lang}', [LocaleController::class, 'setLocale'])->name('locale.switch');
-
-Route::get('/test-lang', function() {
-    $lines = trans('messages');
-    dd($lines);
-});
-
-
 // Route::get('/faq', function () {
 //     return view('faq');
 // })->name('faq');
