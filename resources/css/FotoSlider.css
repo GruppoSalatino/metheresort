@@ -113,11 +113,21 @@
 
 /* Responsive */
 @media (max-width: 992px) {
+  .section-header h2 { font-size: 2.6rem; }
   .foto-slide { width: 220px; }
   .foto-slide img { height: 150px; }
 }
 
+@media (max-width: 768px) {
+  .section-header h2 { font-size: 2.2rem; }
+}
+
 @media (max-width: 576px) {
+  .section-header h2 { font-size: 2rem; }
   .foto-slide { width: 160px; }
   .foto-slide img { height: 120px; }
+}
+
+@media (max-width: 400px) {
+  .section-header h2 { font-size: 1.8rem; }
 }
