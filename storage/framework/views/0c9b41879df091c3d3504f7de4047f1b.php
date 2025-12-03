@@ -11,12 +11,11 @@
 
             
             <div class="about-text col-12 col-lg-6 ps-lg-4">
-                <span class="subheading"><?php echo e(__('welcome.welcome')); ?></span>
-                <h2 class="about-title"><?php echo e(__('welcome.luxury_housing')); ?></h2>
-                <p><?php echo e(__('welcome.description_about')); ?></p>
-                <a href="#" class="btn-primary"><?php echo e(__('welcome.discover_more')); ?></a>
+                <span class="subheading" data-i18n="welcome"><?php echo e(__('welcome.welcome')); ?></span>
+                <h2 class="about-title" data-i18n="luxury_housing"><?php echo e(__('welcome.luxury_housing')); ?></h2>
+                <p data-i18n="description_about"><?php echo e(__('welcome.description_about')); ?></p>
+                <a href="#" class="btn-primary" data-i18n="discover_more"><?php echo e(__('welcome.discover_more')); ?></a>
             </div>
-
         </div>
     </div>
 </section>

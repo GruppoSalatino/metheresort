@@ -11,12 +11,11 @@
 
             {{-- Testo --}}
             <div class="about-text col-12 col-lg-6 ps-lg-4">
-                <span class="subheading">{{ __('welcome.welcome') }}</span>
-                <h2 class="about-title">{{ __('welcome.luxury_housing') }}</h2>
-                <p>{{ __('welcome.description_about') }}</p>
-                <a href="#" class="btn-primary">{{ __('welcome.discover_more') }}</a>
+                <span class="subheading" data-i18n="welcome">{{ __('welcome.welcome') }}</span>
+                <h2 class="about-title" data-i18n="luxury_housing">{{ __('welcome.luxury_housing') }}</h2>
+                <p data-i18n="description_about">{{ __('welcome.description_about') }}</p>
+                <a href="#" class="btn-primary" data-i18n="discover_more">{{ __('welcome.discover_more') }}</a>
             </div>
-
         </div>
     </div>
 </section>
