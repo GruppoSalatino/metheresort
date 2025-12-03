@@ -22,8 +22,34 @@
         @yield('content')
     </main>
 
+
     {{-- FOOTER --}}
     @include('partials.Footer')
+
+    {{-- MODAL BOOKING --}}
+    <div class="modal fade" id="prenotaModal" tabindex="-1" aria-labelledby="prenotaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="prenotaModalLabel" data-i18n="PRENOTA_TITOLO">Prenota il tuo soggiorno
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p data-i18n="PRENOTA_TESTO">
+                        Scegli la tua villetta e verifica la disponibilità.
+                    </p>
+
+                    <a href="{{ url('/booking') }}" class="btn btn-primary w-100" data-i18n="VAI_ALLA_PRENOTAZIONE">
+                        Vai alla prenotazione
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
 
 
     {{-- JS --}}

@@ -81,10 +81,6 @@ return [
     "footer_privacy" => "Politique de confidentialité",
     "footer_villette_title" => "Les Villas",
     "footer_contact_title" => "Contacts",
-    "footer_address" => "Via Enrico Galvaligi, 74020 Lizzano (TA)",
-    "footer_phone" => "+39 327 375 2236",
-    "footer_email" => "info@metheresort.it",
-    "footer_logo_alt" => "Methe Resort",
     "footer_reception_hours" => "Heures de réception: De 08:00 à 20:00 (été), de 08:00 à 18:00 (hiver). Check-out avant 11:00, check-in de 15:00 à 18:00.",
     "footer_copyright" => "© 2025 Methe Resort. Tous droits réservés.",
     "footer_designed_by" => "Conçu par Alessandro Rigido"

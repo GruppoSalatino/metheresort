@@ -74,7 +74,6 @@ return [
 
     "foto_title" => "PHOTOS",
     
-    "footer_logo_alt" => "Methe Resort",
     "footer_reception_hours" => "Reception hours: From 08:00 to 20:00 (Summer), from 08:00 to 18:00 (Winter). Check-out by 11:00, check-in from 15:00 to 18:00.",
     "footer_links_title" => "Links",
     "footer_home" => "Home",
@@ -83,9 +82,6 @@ return [
     "footer_privacy" => "Privacy Policy",
     "footer_villette_title" => "The Villas",
     "footer_contact_title" => "Contacts",
-    "footer_address" => "Via Enrico Galvaligi, 74020 Lizzano (TA)",
-    "footer_phone" => "+39 327 375 2236",
-    "footer_email" => "info@metheresort.it",
     "footer_copyright" => "© 2025 Methe Resort. All Rights Reserved.",
     "footer_designed_by" => "Designed by Alessandro Rigido"
 ];
