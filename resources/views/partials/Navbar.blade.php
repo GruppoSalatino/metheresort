@@ -45,7 +45,7 @@
         <div class="collapse navbar-collapse justify-content-end">
             <ul class="navbar-nav mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link active" href="{{ url('/') }}" data-i18n="HOME">{{ __('welcome.HOME') }}</a>
+                    <a class="nav-link" href="{{ url('/') }}" data-i18n="HOME">{{ __('welcome.HOME') }}</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
