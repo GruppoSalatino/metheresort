@@ -7,7 +7,7 @@
 
             {{-- LOGO CARD E DESCRIZIONE --}}
             <div class="footer-col footer-card text-center">
-                <img src="{{ asset('images/logo-methe-resort-png') }}" alt="Methe Resort"
+                <img src="{{ asset('images/logo-methe-resort-footer.png') }}" alt="Methe Resort"
                     class="logo-footer img-fluid" />
                 <p class="footer-description" data-i18n="footer_reception_hours">
                     {{ __('welcome.footer_reception_hours') }}
