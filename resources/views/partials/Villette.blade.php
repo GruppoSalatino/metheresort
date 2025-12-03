@@ -77,11 +77,11 @@
                         </div>
                     </a>
                     <div class="villette-text">
-                        <h3 data-i18n="villette_negroamaro_name"><a href="{{ url('/negroamaro') }}">{{ __('villette_negroamaro_name') }}</a></h3>
+                        <h3 data-i18n="villette_negroamaro_name"><a href="{{ url('/negroamaro') }}">{{ __('welcome.villette_negroamaro_name') }}</a></h3>
                         <p data-i18n="villette_negroamaro_desc">{{ __('welcome.villette_negroamaro_desc') }}</p>
                         <hr class="villette-hr" />
                         <div class="villette-link-wrapper">
-                            <a href="{{ url('/negroamaro') }}" class="villette-link" data-i18n="villette_view_details">{{ __('villette_view_details') }} <span class="arrow">→</span></a>
+                            <a href="{{ url('/negroamaro') }}" class="villette-link" data-i18n="villette_view_details">{{ __('welcome.villette_view_details') }} <span class="arrow">→</span></a>
                         </div>
                     </div>
                 </div>
