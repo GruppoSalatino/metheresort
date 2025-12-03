@@ -311,8 +311,6 @@
                                 key];
                         });
                     });
-                    console.log(document.querySelectorAll('[data-i18n]'));
-
             });
         });
 
