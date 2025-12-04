@@ -22,11 +22,13 @@
         @yield('content')
     </main>
 
-
     {{-- FOOTER --}}
     @include('partials.Footer')
 
-    {{-- MODAL BOOKING --}}
+
+    {{-- ========================= --}}
+    {{-- MODAL PRENOTAZIONE       --}}
+    {{-- ========================= --}}
     <div class="modal fade" id="prenotaModal" tabindex="-1" aria-labelledby="prenotaModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
@@ -42,11 +44,11 @@
 
                     {{-- WIDGET OCTORATE --}}
                     <section id="cta" class="octorate-form">
-                        <div class="container" data-aos="zoom-in">
+                        <div class="container">
                             <div class="row justify-content-center">
 
                                 <div class="col-12 col-lg-8" id="octorate-form-container">
-                                    <div class="widget-loading text-center py-3">
+                                    <div class="widget-loading text-center py-4">
                                         Caricamento modulo...
                                     </div>
                                 </div>
@@ -62,11 +64,12 @@
     </div>
 
 
-
-    {{-- JS --}}
+    {{-- ========================= --}}
+    {{-- JAVASCRIPT               --}}
+    {{-- ========================= --}}
     <script>
         // --- HEADER SCROLL EFFECT ---
-        window.addEventListener("scroll", function() {
+        window.addEventListener("scroll", function () {
             const header = document.getElementById("header");
             if (window.scrollY > 50) {
                 header.classList.add("header-scrolled");
@@ -74,23 +77,39 @@
                 header.classList.remove("header-scrolled");
             }
         });
-        document.addEventListener("DOMContentLoaded", function() {
-            const script = document.createElement("script");
-            script.src = "https://resx.octorate.com/octobook/resources/widget/js/form.js";
-            script.type = "text/javascript";
-            script.setAttribute("data-sitekey", "eb5e0deecc06fa3dcb9b5ea487af2ebd");
-            script.async = true;
 
-            const container = document.getElementById("octorate-form-container");
 
-            if (container) {
+        // ==========================
+        // WIDGET OCTORATE NEL MODAL
+        // ==========================
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const modal = document.getElementById('prenotaModal');
+
+            modal.addEventListener('shown.bs.modal', function () {
+
+                const container = document.getElementById("octorate-form-container");
+
+                // Reset container ad ogni apertura
+                container.innerHTML = '<div class="widget-loading text-center py-4">Caricamento modulo...</div>';
+
+                // Carica script Octorate
+                const script = document.createElement("script");
+                script.src = "https://resx.octorate.com/octobook/resources/widget/js/form.js";
+                script.type = "text/javascript";
+                script.setAttribute("data-sitekey", "eb5e0deecc06fa3dcb9b5ea487af2ebd");
+                script.async = true;
+
                 container.appendChild(script);
-            }
+            });
+
         });
     </script>
 
+    {{-- Laravel Vite --}}
     @vite('resources/js/app.js')
 
+    {{-- Bootstrap --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
