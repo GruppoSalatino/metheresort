@@ -1,3 +1,14 @@
+:root {
+    /* Palette aggiornata moderna */
+    --color-primary: #ffffff;        /* testi principali */
+    --color-secondary: #2f4d5a;      /* testi secondari / dropdown */
+    --color-accent: #f4b400;         /* bottone prenota */
+    --color-accent-hover: #e09b00;   /* hover bottone prenota */
+    --color-bg-navbar: rgba(47, 77, 90, 0.85); /* navbar scura trasparente */
+    --color-bg-dropdown: rgba(255, 255, 255, 0.95); /* dropdown chiaro */
+    --color-bg-offcanvas: rgba(47, 77, 90, 0.95);  /* offcanvas scura */
+}
+
 /* ==============================
    Navbar Base
 ============================== */
@@ -18,11 +29,11 @@
 }
 
 #header.header-transparent {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(47, 77, 90, 0.5);
 }
 
 #header.header-scrolled {
-    background: rgba(191, 173, 137, 0.9) !important;
+    background: var(--color-bg-navbar) !important;
     padding: 0.8rem 2rem;
 }
 
@@ -33,7 +44,7 @@
 
 #header .nav-link {
     font-size: 20px;
-    color: #fff !important;
+    color: var(--color-primary) !important;
     margin-left: 15px;
     transition: color 0.3s, background 0.3s;
 }
@@ -41,7 +52,7 @@
 #header .nav-link:hover,
 #header .nav-link:focus {
     text-decoration: none;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(244, 180, 0, 0.1);
     border-radius: 5px;
 }
 
@@ -60,13 +71,14 @@
         visibility: hidden;
         transition: all 0.3s ease;
         margin-top: 0.5rem;
-        background: rgba(255, 255, 255, 0.95);
+        background: var(--color-bg-dropdown);
+        color: var(--color-secondary);
         border-radius: 5px;
-        color: #2f4d5a;
         min-width: 200px;
     }
 
     #header .language-dropdown .dropdown-menu {
+        color: var(--color-secondary);
         min-width: 120px;
     }
 }
@@ -117,15 +129,15 @@
 
 /* Hover più elegante */
 #header .language-dropdown .dropdown-item:hover {
-    background-color: #bfae89;
-    color: #fff !important;
+    background-color: var(--color-accent);
+    color: var(--color-primary) !important;
     transform: translateX(2px);
 }
 
 /* Active molto visibile */
 #header .language-dropdown .dropdown-item.active {
-    background-color: #8e7c55 !important;
-    color: #fff !important;
+    background-color: #cfa03d !important;
+    color: var(--color-primary) !important;
     font-weight: 800;
 }
 
@@ -133,10 +145,10 @@
    Offcanvas Mobile
 ============================== */
 .offcanvas {
-    background: rgba(191, 173, 137, 0.95);
+    background: var(--color-bg-offcanvas);
+    color: var(--color-primary);
     backdrop-filter: blur(12px);
     font-family: "Playfair Display", serif;
-    color: #fff;
     width: 80%;
     max-width: 300px;
     height: auto;
@@ -197,7 +209,7 @@
 
 .offcanvas .language-dropdown-mobile .dropdown-item {
     padding: 0.8rem 1.5rem;
-    color: #2f4d5a;
+    color: var(--color-secondary);
     font-weight: 700;
     border-radius: 6px;
     transition: all 0.25s ease;
@@ -205,14 +217,14 @@
 
 /* Hover mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item:hover {
-    background-color: #bfae89;
-    color: #fff !important;
+    background-color: var(--color-accent);
+    color: var(--color-primary) !important;
     transform: translateX(3px);
 }
 
 /* Active mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item.active {
-    background-color: #8e7c55;
+    background-color: #cfa03d;
     color: #fff !important;
     font-weight: 800;
     transform: none;
@@ -251,7 +263,7 @@
 }
 
 .mobile-dropdown-menu {
-    background: rgba(255, 255, 255, 0.95);
+    background: var(--color-bg-dropdown);
     border-radius: 10px;
     margin-top: 0.5rem;
     padding: 0.5rem 0;
@@ -260,14 +272,14 @@
 
 .mobile-dropdown-menu .dropdown-item {
     padding: 0.8rem 1.5rem;
-    color: #2f4d5a;
+    color: var(--color-secondary);
     text-decoration: none;
     transition: all 0.3s ease;
 }
 
 .mobile-dropdown-menu .dropdown-item:hover {
-    color: #fff;
-    background-color: rgba(191, 173, 137, 0.95);
+    color: var(--color-primary);
+    background-color: var(--color-accent);
 }
 
 .dropdown-arrow {
@@ -320,10 +332,37 @@
     background-color: rgba(191, 173, 137, 0.95);
 }
 
+
+/* ==============================
+   Bottone Prenota
+============================== */
+.btn-accent {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-accent:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* Pulsante mobile full width */
+.offcanvas .btn-accent {
+    width: 100%;
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
 /* ==============================
    Voce attiva navbar
 ============================== */
-
+/* 
 #header .nav-link.active {
     background: rgba(255, 255, 255, 0.1);
     border-radius: 5px;
@@ -347,4 +386,4 @@
 .offcanvas .language-dropdown-mobile .dropdown-item.active {
     background-color: #8e7c55;
     color: #fff !important;
-}
+} */

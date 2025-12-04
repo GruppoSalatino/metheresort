@@ -71,6 +71,11 @@
                     <a class="nav-link" href="{{ url('/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
                 </li>
             </ul>
+            <!-- Bottone Prenota visibile e separato -->
+            <a class="btn btn-accent ms-3" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
+                data-i18n="PRENOTA">
+                {{ __('welcome.PRENOTA') }}
+            </a>
         </div>
     </div>
 </nav>
@@ -137,6 +142,11 @@
                 <a class="nav-link" href="{{ url('/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
             </li>
         </ul>
+        <!-- Bottone Prenota mobile -->
+        <a class="btn btn-accent mt-4" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
+            data-i18n="PRENOTA">
+            {{ __('welcome.PRENOTA') }}
+        </a>
     </div>
 </div>
 
