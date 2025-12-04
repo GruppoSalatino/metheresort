@@ -28,28 +28,39 @@
 
     {{-- MODAL BOOKING --}}
     <div class="modal fade" id="prenotaModal" tabindex="-1" aria-labelledby="prenotaModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
 
                 <div class="modal-header">
-                    <h5 class="modal-title" id="prenotaModalLabel" data-i18n="PRENOTA_TITOLO">Prenota il tuo soggiorno
+                    <h5 class="modal-title" id="prenotaModalLabel" data-i18n="PRENOTA_TITOLO">
+                        Prenota il tuo soggiorno
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
                 <div class="modal-body">
-                    <p data-i18n="PRENOTA_TESTO">
-                        Scegli la tua villetta e verifica la disponibilità.
-                    </p>
 
-                    <a href="{{ url('/booking') }}" class="btn btn-primary w-100" data-i18n="VAI_ALLA_PRENOTAZIONE">
-                        Vai alla prenotazione
-                    </a>
+                    {{-- WIDGET OCTORATE --}}
+                    <section id="cta" class="octorate-form">
+                        <div class="container" data-aos="zoom-in">
+                            <div class="row justify-content-center">
+
+                                <div class="col-12 col-lg-8" id="octorate-form-container">
+                                    <div class="widget-loading text-center py-3">
+                                        Caricamento modulo...
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+
                 </div>
 
             </div>
         </div>
     </div>
+
 
 
     {{-- JS --}}
@@ -61,6 +72,19 @@
                 header.classList.add("header-scrolled");
             } else {
                 header.classList.remove("header-scrolled");
+            }
+        });
+        document.addEventListener("DOMContentLoaded", function() {
+            const script = document.createElement("script");
+            script.src = "https://resx.octorate.com/octobook/resources/widget/js/form.js";
+            script.type = "text/javascript";
+            script.setAttribute("data-sitekey", "eb5e0deecc06fa3dcb9b5ea487af2ebd");
+            script.async = true;
+
+            const container = document.getElementById("octorate-form-container");
+
+            if (container) {
+                container.appendChild(script);
             }
         });
     </script>
