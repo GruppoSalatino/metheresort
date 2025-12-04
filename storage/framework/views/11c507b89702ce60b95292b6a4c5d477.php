@@ -47,7 +47,15 @@
         <div class="collapse navbar-collapse justify-content-end">
             <ul class="navbar-nav mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link active" href="<?php echo e(url('/')); ?>" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
+                    <a class="nav-link" href="<?php echo e(url('/')); ?>" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
+                        data-i18n="PRENOTA">
+                        <?php echo e(__('welcome.PRENOTA')); ?>
+
+                    </a>
+
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
@@ -65,10 +73,6 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="<?php echo e(url('/faq')); ?>" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<?php echo e(url('/booking')); ?>"
-                        data-i18n="PRENOTA"><?php echo e(__('welcome.PRENOTA')); ?></a>
                 </li>
             </ul>
         </div>
@@ -114,6 +118,13 @@
                 <a class="nav-link active" href="<?php echo e(url('/')); ?>" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
             </li>
             <li class="nav-item">
+                <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
+                    data-i18n="PRENOTA">
+                    <?php echo e(__('welcome.PRENOTA')); ?>
+
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"
                     data-i18n="LE_VILLETTE">
                     <span><?php echo e(__('welcome.LE_VILLETTE')); ?></span>
@@ -131,10 +142,6 @@
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="<?php echo e(url('/faq')); ?>" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="<?php echo e(url('/booking')); ?>"
-                    data-i18n="PRENOTA"><?php echo e(__('welcome.PRENOTA')); ?></a>
             </li>
         </ul>
     </div>
