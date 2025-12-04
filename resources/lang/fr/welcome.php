@@ -4,6 +4,7 @@
 return [
     "HOME" => "ACCUEIL",
     "LE_VILLETTE" => "LES VILLAS",
+    "RISTORANTE" => "RESTAURANT",
     "RESORT&SPA" => "RESORT & SPA",
     "EVENTI" => "EVENTS",
     "CONTATTI" => "CONTACTS",
