@@ -1,39 +1,34 @@
 <nav id="header" class="navbar navbar-expand-lg navbar-dark header-transparent fixed-top">
     <div class="container-fluid">
 
-        <!-- Logo -->
-        <a class="navbar-brand" href="/it/home">
-            <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 40px;">
-        </a>
-
-        <!-- Lingua desktop -->
-        @php
-            $locales = [
-                'it' => ['label' => 'IT', 'emoji' => '🇮🇹'],
-                'en' => ['label' => 'EN', 'emoji' => '🇬🇧'],
-                'de' => ['label' => 'DE', 'emoji' => '🇩🇪'],
-                'fr' => ['label' => 'FR', 'emoji' => '🇫🇷'],
-            ];
-            $currentLocale = App::getLocale();
-        @endphp
-        <div class="nav-item dropdown language-dropdown d-none d-lg-block me-3">
-            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
-                id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="me-1">{{ $locales[$currentLocale]['emoji'] }}</span>
-                {{ strtoupper($currentLocale) }}
+        <!-- Logo + Lingua affiancata -->
+        <div class="d-flex align-items-center">
+            <!-- Logo -->
+            <a class="navbar-brand" href="/it/home">
+                <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 40px;">
             </a>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
-                @foreach ($locales as $code => $locale)
-                    <li>
-                        <a class="dropdown-item d-flex align-items-center change-language @if ($code == $currentLocale) active @endif"
-                            href="#" data-locale="{{ $code }}">
-                            <span class="me-2">{{ $locale['emoji'] }}</span>
-                            {{ $locale['label'] }}
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
+
+            <!-- Lingua desktop accanto al logo -->
+            <div class="nav-item dropdown language-dropdown d-none d-lg-block ms-2">
+                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
+                    id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span class="me-1">{{ $locales[$currentLocale]['emoji'] }}</span>
+                    {{ strtoupper($currentLocale) }}
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                    @foreach ($locales as $code => $locale)
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center change-language @if ($code == $currentLocale) active @endif"
+                                href="#" data-locale="{{ $code }}">
+                                <span class="me-2">{{ $locale['emoji'] }}</span>
+                                {{ $locale['label'] }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
         </div>
+
 
         <!-- Hamburger mobile -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"

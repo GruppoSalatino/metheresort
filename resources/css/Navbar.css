@@ -99,13 +99,10 @@
 }
 
 /* ==============================
-   Lingua desktop (NUOVO STILE)
+   Lingua desktop accanto al logo
 ============================== */
 #header .language-dropdown {
-    position: absolute;
-    top: 0.25rem;
-    right: 1rem;
-    z-index: 1050;
+    position: relative; /* spostata accanto al logo */
 }
 
 #header .language-dropdown .dropdown-toggle {
@@ -114,27 +111,26 @@
     gap: 4px;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--color-primary);
+    cursor: pointer;
 }
 
 #header .language-dropdown .dropdown-item {
     display: flex;
     align-items: center;
     font-weight: 700;
-    color: #2f4d5a;
+    color: var(--color-secondary);
     padding: 6px 12px;
     border-radius: 6px;
     transition: all 0.25s ease;
 }
 
-/* Hover più elegante */
 #header .language-dropdown .dropdown-item:hover {
     background-color: var(--color-accent);
     color: var(--color-primary) !important;
     transform: translateX(2px);
 }
 
-/* Active molto visibile */
 #header .language-dropdown .dropdown-item.active {
     background-color: #cfa03d !important;
     color: var(--color-primary) !important;
@@ -337,7 +333,7 @@
    Bottone Prenota
 ============================== */
 .btn-accent {
-    background-color: var(--color-accent);
+    background-color: #bfad89;
     color: var(--color-primary);
     font-weight: 700;
     border-radius: 8px;
@@ -347,7 +343,7 @@
 }
 
 .btn-accent:hover {
-    background-color: var(--color-accent-hover);
+    background-color: #9b8c6e;
     color: var(--color-primary);
     transform: translateY(-2px);
 }
@@ -358,32 +354,3 @@
     text-align: center;
     margin-top: 1.5rem;
 }
-
-/* ==============================
-   Voce attiva navbar
-============================== */
-/* 
-#header .nav-link.active {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
-}
-
-#header .nav-item.dropdown .dropdown-menu .dropdown-item.active {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
-}
-
-.offcanvas .nav-link.active {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
-}
-
-.offcanvas .mobile-dropdown-menu .dropdown-item.active {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 5px;
-}
-
-.offcanvas .language-dropdown-mobile .dropdown-item.active {
-    background-color: #8e7c55;
-    color: #fff !important;
-} */
