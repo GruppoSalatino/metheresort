@@ -1,12 +1,12 @@
 :root {
     /* Palette aggiornata moderna */
-    --color-primary: #ffffff;        /* testi principali */
-    --color-secondary: #2f4d5a;      /* testi secondari / dropdown */
-    --color-accent: #f4b400;         /* bottone prenota */
-    --color-accent-hover: #e09b00;   /* hover bottone prenota */
+    --color-primary: #ffffff; /* testi principali */
+    --color-secondary: #2f4d5a; /* testi secondari / dropdown */
+    --color-accent: #bfad89; /* bottone prenota */
+    --color-accent-hover: #9b8c6e;; /* hover bottone prenota */
     --color-bg-navbar: rgba(47, 77, 90, 0.85); /* navbar scura trasparente */
     --color-bg-dropdown: rgba(255, 255, 255, 0.95); /* dropdown chiaro */
-    --color-bg-offcanvas: rgba(47, 77, 90, 0.95);  /* offcanvas scura */
+    --color-bg-offcanvas: rgba(47, 77, 90, 0.95); /* offcanvas scura */
 }
 
 /* ==============================
@@ -328,12 +328,11 @@
     background-color: rgba(191, 173, 137, 0.95);
 }
 
-
 /* ==============================
    Bottone Prenota
 ============================== */
 .btn-accent {
-    background-color: #bfad89;
+    background-color: var(--color-accent);
     color: var(--color-primary);
     font-weight: 700;
     border-radius: 8px;
@@ -343,7 +342,7 @@
 }
 
 .btn-accent:hover {
-    background-color: #9b8c6e;
+    background-color: var(--color-accent-hover);
     color: var(--color-primary);
     transform: translateY(-2px);
 }
