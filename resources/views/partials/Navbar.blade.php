@@ -8,6 +8,16 @@
                 <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 40px;">
             </a>
 
+            @php
+                $locales = [
+                    'it' => ['label' => 'IT', 'emoji' => '🇮🇹'],
+                    'en' => ['label' => 'EN', 'emoji' => '🇬🇧'],
+                    'de' => ['label' => 'DE', 'emoji' => '🇩🇪'],
+                    'fr' => ['label' => 'FR', 'emoji' => '🇫🇷'],
+                ];
+                $currentLocale = App::getLocale();
+            @endphp
+
             <!-- Lingua desktop accanto al logo -->
             <div class="nav-item dropdown language-dropdown d-none d-lg-block ms-2">
                 <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
