@@ -70,7 +70,7 @@
                 </li>
             </ul>
             <!-- Bottone Prenota visibile e separato -->
-            <a class="btn btn-accent ms-3" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
+            <a class="btn btn-accent ms-auto" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
                 data-i18n="PRENOTA">
                 {{ __('welcome.PRENOTA') }}
             </a>
