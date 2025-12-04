@@ -1,280 +1,77 @@
 /* ==============================
-   Palette Colori Moderna
-============================== */
-:root {
-    --color-primary: #0F172A;        /* Blu notte - sfondo navbar */
-    --color-secondary: #1E293B;      /* Blu scuro - dropdown e offcanvas */
-    --color-accent: #FACC15;         /* Giallo brillante - pulsante Prenota */
-    --color-accent-hover: #FCD34D;   /* Hover pulsante */
-    --color-text: #E2E8F0;           /* Testo principale */
-    --color-bg: #F8FAFC;             /* Neutro chiaro - testi su scuro */
-}
-
-/* ==============================
    Navbar Base
 ============================== */
 #header {
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
     z-index: 999;
     font-family: "Playfair Display", serif;
     font-weight: 800;
+    transition: all 0.5s;
     padding: 1rem 2rem;
-    background-color: var(--color-primary);
+    backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    transition: all 0.3s ease;
+}
+
+#header.header-transparent {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+#header.header-scrolled {
+    background: rgba(191, 173, 137, 0.9) !important;
+    padding: 0.8rem 2rem;
 }
 
 #header .navbar-brand img {
     max-height: 50px;
-    transition: all 0.3s ease;
+    transition: all 0.3s;
 }
 
 #header .nav-link {
-    color: var(--color-text) !important;
+    font-size: 20px;
+    color: #fff !important;
     margin-left: 15px;
-    font-size: 18px;
-    transition: color 0.3s ease, background 0.3s ease;
+    transition: color 0.3s, background 0.3s;
 }
 
-#header .nav-link:hover {
-    color: var(--color-accent);
+#header .nav-link:hover,
+#header .nav-link:focus {
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
 }
 
-/* Bottone Prenota desktop */
-/* Bottone Prenota */
-.btn-accent {
-    background-color: var(--color-accent);
-    color: var(--color-primary);
-    font-weight: 700;
-    border-radius: 8px;
-    padding: 0.6rem 1.2rem;
-    font-size: 1rem;
-    transition: all 0.3s ease;
+/* Dropdown desktop hover */
+@media (min-width: 992px) {
+    #header .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    #header .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        margin-top: 0.5rem;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 5px;
+        color: #2f4d5a;
+        min-width: 200px;
+    }
+
+    #header .language-dropdown .dropdown-menu {
+        min-width: 120px;
+    }
 }
 
-.btn-accent:hover {
-    background-color: var(--color-accent-hover);
-    color: var(--color-primary);
-    transform: translateY(-2px);
-}
-
-/* Pulsante mobile full width */
-.offcanvas .btn-accent {
-    width: 100%;
-    text-align: center;
-}
-
-
-/* Dropdown desktop */
-#header .dropdown-menu {
-    background-color: var(--color-secondary);
-    border-radius: 6px;
-    padding: 0.5rem 0;
-    min-width: 200px;
-}
-
-#header .dropdown-item {
-    color: var(--color-text);
-    font-weight: 600;
-    padding: 0.5rem 1.2rem;
-    transition: background 0.3s ease, color 0.3s ease;
-}
-
-#header .dropdown-item:hover {
-    background-color: var(--color-accent);
-    color: var(--color-primary);
-}
-
-/* Lingua desktop */
-#header .language-dropdown {
-    position: absolute;
-    top: 0.5rem;
-    right: 1rem;
-}
-
-#header .language-dropdown .dropdown-toggle {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--color-text);
-}
-
-#header .language-dropdown .dropdown-item.active {
-    background-color: var(--color-accent);
-    color: var(--color-primary);
-}
-
-/* ==============================
-   Offcanvas Mobile
-============================== */
-.offcanvas {
-    background-color: var(--color-secondary);
-    color: var(--color-text);
-    width: 80%;
-    max-width: 320px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    transition: all 0.3s ease;
-}
-
-.offcanvas-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 1rem 1.5rem;
-}
-
-.offcanvas-header .btn-close {
-    filter: invert(1);
-    opacity: 0.8;
-    transition: opacity 0.2s ease;
-}
-
-.offcanvas-header .btn-close:hover {
-    opacity: 1;
-}
-
-.offcanvas-body {
-    padding: 1rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-/* Lingua mobile */
-.language-dropdown-mobile {
-    margin-bottom: 1.5rem;
-}
-
-.language-dropdown-mobile .dropdown-toggle {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-weight: 700;
-    color: var(--color-text);
-    cursor: pointer;
-}
-
-.language-dropdown-mobile .dropdown-toggle .dropdown-arrow {
-    font-size: 0.7rem;
-    margin-left: 0.5rem;
-    transition: transform 0.3s ease;
-}
-
-.language-dropdown-mobile .dropdown-menu {
-    display: none;
-    flex-direction: column;
-    background-color: var(--color-primary);
-    border-radius: 8px;
-    margin-top: 0.3rem;
-    padding: 0.5rem 0;
-    overflow: hidden;
-}
-
-.language-dropdown-mobile .dropdown-menu.show {
-    display: flex;
-}
-
-.language-dropdown-mobile .dropdown-item {
-    padding: 0.8rem 1.5rem;
-    color: var(--color-text);
-    font-weight: 700;
-    border-radius: 6px;
-    transition: all 0.25s ease;
-}
-
-.language-dropdown-mobile .dropdown-item:hover {
-    background-color: var(--color-accent);
-    color: var(--color-primary);
-}
-
-.language-dropdown-mobile .dropdown-item.active {
-    background-color: var(--color-accent);
-    color: var(--color-primary);
-}
-
-/* Menu nav mobile */
-.offcanvas .navbar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.offcanvas .nav-link {
-    font-size: 1.15rem;
-    color: var(--color-text);
-    padding: 0.8rem 1rem;
-    border-radius: 6px;
-    transition: all 0.3s ease;
-}
-
-.offcanvas .nav-link:hover {
-    color: var(--color-accent);
-}
-
-/* Dropdown Villette mobile */
-.mobile-dropdown-container {
-    display: none;
-    overflow: hidden;
-    transition: height 0.3s ease;
-}
-
-.mobile-dropdown-container.open {
-    display: block;
-}
-
-.mobile-dropdown-menu {
-    background-color: var(--color-primary);
-    border-radius: 6px;
-    margin-top: 0.5rem;
-    padding: 0.5rem 0;
-    list-style: none;
-}
-
-.mobile-dropdown-menu .dropdown-item {
-    padding: 0.7rem 1rem;
-    color: var(--color-text);
-    transition: all 0.3s ease;
-}
-
-.mobile-dropdown-menu .dropdown-item:hover {
-    color: var(--color-primary);
-    background-color: var(--color-accent);
-}
-
-/* Bottone Prenota mobile */
-.offcanvas .btn-accent {
-    margin-top: auto;
-    width: 100%;
-    padding: 0.8rem;
-    font-size: 1.1rem;
-}
-
-/* Dropdown arrow animation */
-.dropdown-arrow {
-    transition: transform 0.3s ease;
-    display: inline-block;
-}
-
-/* ==============================
-   Attiva nav e dropdown
-============================== */
-.nav-link.active,
-.mobile-dropdown-menu .dropdown-item.active,
-.language-dropdown .dropdown-item.active,
-.language-dropdown-mobile .dropdown-item.active {
-    background-color: var(--color-accent);
-    color: var(--color-primary);
-}
-
-/* ==============================
-   Hamburger mobile
-============================== */
+/* Hamburger mobile */
 .navbar-toggler {
     background: transparent;
     width: 40px;
@@ -287,4 +84,267 @@
     display: inline-block;
     width: 24px;
     height: 24px;
+}
+
+/* ==============================
+   Lingua desktop (NUOVO STILE)
+============================== */
+#header .language-dropdown {
+    position: absolute;
+    top: 0.25rem;
+    right: 1rem;
+    z-index: 1050;
+}
+
+#header .language-dropdown .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+#header .language-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    color: #2f4d5a;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+}
+
+/* Hover più elegante */
+#header .language-dropdown .dropdown-item:hover {
+    background-color: #bfae89;
+    color: #fff !important;
+    transform: translateX(2px);
+}
+
+/* Active molto visibile */
+#header .language-dropdown .dropdown-item.active {
+    background-color: #8e7c55 !important;
+    color: #fff !important;
+    font-weight: 800;
+}
+
+/* ==============================
+   Offcanvas Mobile
+============================== */
+.offcanvas {
+    background: rgba(191, 173, 137, 0.95);
+    backdrop-filter: blur(12px);
+    font-family: "Playfair Display", serif;
+    color: #fff;
+    width: 80%;
+    max-width: 300px;
+    height: auto;
+}
+
+.offcanvas-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1rem 1.5rem;
+}
+
+.offcanvas-header .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+.offcanvas-header .btn-close:hover {
+    opacity: 1;
+}
+
+.offcanvas-body {
+    padding: 1rem 1.5rem;
+}
+
+/* Lingua dentro offcanvas (NUOVO STILE) */
+.offcanvas .language-dropdown-mobile {
+    margin-bottom: 1.5rem;
+}
+
+.offcanvas .language-dropdown-mobile .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+}
+
+.offcanvas .language-dropdown-mobile .dropdown-toggle .dropdown-arrow {
+    font-size: 0.7rem;
+    margin-left: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.offcanvas .language-dropdown-mobile .dropdown-menu {
+    display: none;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    margin-top: 0.3rem;
+    padding: 0.5rem 0;
+    list-style: none;
+    overflow: hidden;
+}
+
+.offcanvas .language-dropdown-mobile .dropdown-menu.show {
+    display: flex;
+}
+
+.offcanvas .language-dropdown-mobile .dropdown-item {
+    padding: 0.8rem 1.5rem;
+    color: #2f4d5a;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+}
+
+/* Hover mobile */
+.offcanvas .language-dropdown-mobile .dropdown-item:hover {
+    background-color: #bfae89;
+    color: #fff !important;
+    transform: translateX(3px);
+}
+
+/* Active mobile */
+.offcanvas .language-dropdown-mobile .dropdown-item.active {
+    background-color: #8e7c55;
+    color: #fff !important;
+    font-weight: 800;
+    transform: none;
+}
+
+/* Menu nav dentro offcanvas */
+.offcanvas .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.offcanvas .nav-link {
+    font-size: 1.15rem;
+    color: #fff;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.offcanvas .nav-link:hover,
+.offcanvas .nav-link:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* Dropdown mobile Villette */
+.mobile-dropdown-container {
+    display: none;
+    overflow: hidden;
+    transition: height 0.3s ease;
+}
+
+.mobile-dropdown-container.open {
+    display: block;
+}
+
+.mobile-dropdown-menu {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+    list-style: none;
+}
+
+.mobile-dropdown-menu .dropdown-item {
+    padding: 0.8rem 1.5rem;
+    color: #2f4d5a;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.mobile-dropdown-menu .dropdown-item:hover {
+    color: #fff;
+    background-color: rgba(191, 173, 137, 0.95);
+}
+
+.dropdown-arrow {
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.offcanvas .dropdown-toggle {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.offcanvas .dropdown-toggle::after {
+    display: none;
+}
+
+.offcanvas .dropdown-toggle[aria-expanded="true"] .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* Animazioni aggiuntive */
+.offcanvas .collapse {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    margin-top: 0.3rem;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.offcanvas .collapse ul {
+    padding: 0.5rem 0;
+}
+
+.offcanvas .collapse .dropdown-item {
+    padding: 0.7rem 1.5rem;
+    color: #2f4d5a;
+    font-size: 1rem;
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.offcanvas .collapse .dropdown-item:hover {
+    color: #2f4d5a;
+    background-color: rgba(191, 173, 137, 0.95);
+}
+
+/* ==============================
+   Voce attiva navbar
+============================== */
+
+#header .nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+#header .nav-item.dropdown .dropdown-menu .dropdown-item.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.offcanvas .nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.offcanvas .mobile-dropdown-menu .dropdown-item.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+.offcanvas .language-dropdown-mobile .dropdown-item.active {
+    background-color: #8e7c55;
+    color: #fff !important;
 }

@@ -1,4 +1,4 @@
-<nav id="header" class="navbar navbar-expand-lg fixed-top">
+<nav id="header" class="navbar navbar-expand-lg navbar-dark header-transparent fixed-top">
     <div class="container-fluid">
 
         <!-- Logo -->
@@ -43,9 +43,16 @@
 
         <!-- Menu desktop -->
         <div class="collapse navbar-collapse justify-content-end">
-            <ul class="navbar-nav mb-2 mb-lg-0 align-items-center">
+            <ul class="navbar-nav mb-2 mb-lg-0">
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url('/') }}" data-i18n="HOME">{{ __('welcome.HOME') }}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
+                        data-i18n="PRENOTA">
+                        {{ __('welcome.PRENOTA') }}
+                    </a>
+
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
@@ -64,11 +71,6 @@
                     <a class="nav-link" href="{{ url('/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
                 </li>
             </ul>
-            <!-- Bottone Prenota visibile e separato -->
-            <a class="btn btn-accent ms-3" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
-                data-i18n="PRENOTA">
-                {{ __('welcome.PRENOTA') }}
-            </a>
         </div>
     </div>
 </nav>
@@ -105,11 +107,17 @@
         </div>
 
         <!-- Menu mobile -->
-        <ul class="navbar-nav mb-3">
+        <ul class="navbar-nav">
             <li class="nav-item">
                 <a class="nav-link active" href="{{ url('/') }}" data-i18n="HOME">{{ __('welcome.HOME') }}</a>
             </li>
-            <li class="nav-item dropdown">
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
+                    data-i18n="PRENOTA">
+                    {{ __('welcome.PRENOTA') }}
+                </a>
+            </li>
+            <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"
                     data-i18n="LE_VILLETTE">
                     <span>{{ __('welcome.LE_VILLETTE') }}</span>
@@ -129,15 +137,8 @@
                 <a class="nav-link" href="{{ url('/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
             </li>
         </ul>
-
-        <!-- Bottone Prenota in fondo offcanvas -->
-        <div class="mt-auto text-center">
-            <a class="btn btn-accent w-100 py-2" href="#" data-bs-toggle="modal"
-                data-bs-target="#prenotaModal" data-i18n="PRENOTA">{{ __('welcome.PRENOTA') }}</a>
-        </div>
     </div>
 </div>
-
 
 <!-- Script dropdown + cambio lingua -->
 <script>
