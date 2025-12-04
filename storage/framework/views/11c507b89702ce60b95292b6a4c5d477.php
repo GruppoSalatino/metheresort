@@ -49,14 +49,6 @@
                 <li class="nav-item">
                     <a class="nav-link" href="<?php echo e(url('/')); ?>" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
-                        data-i18n="PRENOTA">
-                        <?php echo e(__('welcome.PRENOTA')); ?>
-
-                    </a>
-
-                </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
                         data-bs-toggle="dropdown" data-i18n="LE_VILLETTE">
@@ -75,6 +67,12 @@
                     <a class="nav-link" href="<?php echo e(url('/faq')); ?>" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
                 </li>
             </ul>
+            <!-- Bottone Prenota visibile e separato -->
+            <a class="btn btn-accent ms-3" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
+                data-i18n="PRENOTA">
+                <?php echo e(__('welcome.PRENOTA')); ?>
+
+            </a>
         </div>
     </div>
 </nav>
@@ -118,13 +116,6 @@
                 <a class="nav-link active" href="<?php echo e(url('/')); ?>" data-i18n="HOME"><?php echo e(__('welcome.HOME')); ?></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
-                    data-i18n="PRENOTA">
-                    <?php echo e(__('welcome.PRENOTA')); ?>
-
-                </a>
-            </li>
-            <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"
                     data-i18n="LE_VILLETTE">
                     <span><?php echo e(__('welcome.LE_VILLETTE')); ?></span>
@@ -144,6 +135,12 @@
                 <a class="nav-link" href="<?php echo e(url('/faq')); ?>" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
             </li>
         </ul>
+        <!-- Bottone Prenota mobile -->
+        <a class="btn btn-accent mt-4" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
+            data-i18n="PRENOTA">
+            <?php echo e(__('welcome.PRENOTA')); ?>
+
+        </a>
     </div>
 </div>
 
