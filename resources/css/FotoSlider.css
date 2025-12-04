@@ -4,19 +4,21 @@
   background: linear-gradient(120deg, #fdfaf6, #f7f3ec);
   overflow: hidden;
   font-family: "Playfair Display", serif;
+  position: relative;
 }
 
 .slider-header h2 {
   font-size: 2.5rem;
   color: #2c2a29;
   margin-bottom: 10px;
+  text-align: center;
 }
 
 .foto-lines {
   display: flex;
-  flex-direction: column; /* linee verticali */
+  flex-direction: column;
   align-items: center;
-  gap: 6px; /* distanza tra le linee */
+  gap: 6px;
   margin-bottom: 50px;
 }
 
@@ -34,17 +36,25 @@
   border-radius: 2px;
 }
 
-.slider-wrapper {
-  display: flex;
-  gap: 20px;
-  overflow-x: hidden;
-  cursor: grab;
-  user-select: none;
-  padding-bottom: 10px;
+.slider-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
 }
 
-.slider-wrapper:active {
-  cursor: grabbing;
+.slider-wrapper-infinite {
+  display: flex;
+  gap: 20px;
+  user-select: none;
+  will-change: transform;
+  transition: transform 0.1s linear; /* Transizione per drag */
+}
+
+.slider-wrapper-infinite.clone {
+  position: absolute;
+  top: 20px;
+  left: 100%;
 }
 
 .foto-slide {
@@ -55,6 +65,7 @@
   overflow: hidden;
   box-shadow: 0 15px 35px rgba(0,0,0,0.2);
   transition: transform 0.3s ease;
+  cursor: pointer;
 }
 
 .foto-slide img {
@@ -62,6 +73,7 @@
   height: 180px;
   object-fit: cover;
   transition: transform 0.4s ease;
+  display: block;
 }
 
 .foto-slide:hover img {
@@ -80,6 +92,7 @@
   opacity: 0;
   transition: opacity 0.3s ease;
   background: rgba(0,0,0,0.25);
+  pointer-events: none;
 }
 
 .foto-slide:hover .overlay {
@@ -91,6 +104,7 @@
   color: #fff;
 }
 
+/* Lightbox */
 .lightbox {
   position: fixed;
   top: 0;
@@ -102,6 +116,8 @@
   justify-content: center;
   align-items: center;
   z-index: 9999;
+  opacity: 0;
+  animation: fadeIn 0.3s ease forwards;
 }
 
 .lightbox img {
@@ -109,25 +125,91 @@
   max-height: 90%;
   border-radius: 12px;
   object-fit: contain;
+  transform: scale(0.9);
+  animation: scaleIn 0.3s ease 0.1s forwards;
 }
 
-/* Responsive */
-@media (max-width: 992px) {
-  .section-header h2 { font-size: 2.6rem; }
-  .foto-slide { width: 220px; }
-  .foto-slide img { height: 150px; }
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  z-index: 10000;
+}
+
+.lightbox-close:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* Navigazione */
+.slider-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(191, 173, 137, 0.8);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+  font-size: 1.5rem;
+  color: white;
+  font-weight: bold;
+}
+
+.slider-nav:hover {
+  background: rgba(191, 173, 137, 1);
+  opacity: 1;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slider-nav.prev {
+  left: 10px;
+}
+
+.slider-nav.next {
+  right: 10px;
+}
+
+/* Animazioni */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); }
+  to { transform: scale(1); }
+}
+
+/* Responsive - Mantieni le regole del CSS precedente */
+@media (min-width: 2560px) {
+  .foto-slider { padding: 80px 0; }
+  .slider-header h2 { font-size: 3.5rem; }
+  .foto-slide { width: 320px; }
+  .foto-slide img { height: 220px; }
+  .slider-wrapper-infinite { gap: 30px; }
 }
 
 @media (max-width: 768px) {
-  .section-header h2 { font-size: 2.2rem; }
-}
-
-@media (max-width: 576px) {
-  .section-header h2 { font-size: 2rem; }
-  .foto-slide { width: 160px; }
-  .foto-slide img { height: 120px; }
-}
-
-@media (max-width: 400px) {
-  .section-header h2 { font-size: 1.8rem; }
+  .slider-nav { display: none; }
+  .foto-slider { padding: 40px 0; }
+  .slider-header h2 { font-size: 2rem; }
+  .foto-slide { width: 180px; }
+  .foto-slide img { height: 130px; }
+  .slider-wrapper-infinite { gap: 15px; }
 }

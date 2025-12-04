@@ -1,41 +1,46 @@
 <nav id="header" class="navbar navbar-expand-lg navbar-dark header-transparent fixed-top">
     <div class="container-fluid">
 
-        <!-- Logo -->
-        <a class="navbar-brand" href="/it/home">
-            <img src="<?php echo e(asset('images/logo-methe-resort.png')); ?>" alt="Methe Resort" style="height: 40px;">
-        </a>
-
-        <!-- Lingua desktop -->
-        <?php
-            $locales = [
-                'it' => ['label' => 'IT', 'emoji' => '🇮🇹'],
-                'en' => ['label' => 'EN', 'emoji' => '🇬🇧'],
-                'de' => ['label' => 'DE', 'emoji' => '🇩🇪'],
-                'fr' => ['label' => 'FR', 'emoji' => '🇫🇷'],
-            ];
-            $currentLocale = App::getLocale();
-        ?>
-        <div class="nav-item dropdown language-dropdown d-none d-lg-block me-3">
-            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
-                id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="me-1"><?php echo e($locales[$currentLocale]['emoji']); ?></span>
-                <?php echo e(strtoupper($currentLocale)); ?>
-
+        <!-- Logo + Lingua affiancata -->
+        <div class="d-flex align-items-center">
+            <!-- Logo -->
+            <a class="navbar-brand" href="/it/home">
+                <img src="<?php echo e(asset('images/logo-methe-resort.png')); ?>" alt="Methe Resort" style="height: 40px;">
             </a>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
-                <?php $__currentLoopData = $locales; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $code => $locale): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <li>
-                        <a class="dropdown-item d-flex align-items-center change-language <?php if($code == $currentLocale): ?> active <?php endif; ?>"
-                            href="#" data-locale="<?php echo e($code); ?>">
-                            <span class="me-2"><?php echo e($locale['emoji']); ?></span>
-                            <?php echo e($locale['label']); ?>
 
-                        </a>
-                    </li>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-            </ul>
+            <?php
+                $locales = [
+                    'it' => ['label' => 'IT', 'emoji' => '🇮🇹'],
+                    'en' => ['label' => 'EN', 'emoji' => '🇬🇧'],
+                    'de' => ['label' => 'DE', 'emoji' => '🇩🇪'],
+                    'fr' => ['label' => 'FR', 'emoji' => '🇫🇷'],
+                ];
+                $currentLocale = App::getLocale();
+            ?>
+
+            <!-- Lingua desktop accanto al logo -->
+            <div class="nav-item dropdown language-dropdown d-none d-lg-block ms-2">
+                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
+                    id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span class="me-1"><?php echo e($locales[$currentLocale]['emoji']); ?></span>
+                    <?php echo e(strtoupper($currentLocale)); ?>
+
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                    <?php $__currentLoopData = $locales; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $code => $locale): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center change-language <?php if($code == $currentLocale): ?> active <?php endif; ?>"
+                                href="#" data-locale="<?php echo e($code); ?>">
+                                <span class="me-2"><?php echo e($locale['emoji']); ?></span>
+                                <?php echo e($locale['label']); ?>
+
+                            </a>
+                        </li>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                </ul>
+            </div>
         </div>
+
 
         <!-- Hamburger mobile -->
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
@@ -63,6 +68,25 @@
                         <li><a class="dropdown-item" href="<?php echo e(url('/primitivo')); ?>">PRIMITIVO</a></li>
                     </ul>
                 </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="nav-servizi" href="#" role="button"
+                        data-bs-toggle="dropdown" data-i18n="SERVIZI">
+                        <?php echo e(__('welcome.SERVIZI')); ?>
+
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="<?php echo e(url('/ristorante')); ?>"
+                                data-i18n="RISTORANTE"><?php echo e(__('welcome.RISTORANTE')); ?></a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/eventi')); ?>"
+                                data-i18n="EVENTI"><?php echo e(__('welcome.EVENTI')); ?></a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/resort&spa')); ?>"
+                                data-i18n="RESORT&SPA"><?php echo e(__('welcome.RESORT&SPA')); ?></a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?php echo e(url('/contatti')); ?>"
+                        data-i18n="CONTATTI"><?php echo e(__('welcome.CONTATTI')); ?></a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link" href="<?php echo e(url('/faq')); ?>" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>
                 </li>
@@ -81,7 +105,7 @@
 <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
     <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="mobileMenuLabel">
-            <img src="<?php echo e(asset('images/logo-methe-resort.png')); ?>" alt="Methe Resort" style="height: 50px;">
+            <img src="<?php echo e(asset('images/logo-methe-resort.png')); ?>" alt="Methe Resort" style="height: 30px;">
         </h5>
         <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
@@ -130,6 +154,39 @@
                         <li><a class="dropdown-item" href="<?php echo e(url('/primitivo')); ?>">PRIMITIVO</a></li>
                     </ul>
                 </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"
+                    data-i18n="SERVIZI">
+                    <span><?php echo e(__('welcome.SERVIZI')); ?></span>
+                    <span class="dropdown-arrow" style="font-size: 0.7rem;">▼</span>
+                </a>
+                <div class="mobile-dropdown-container">
+                    <ul class="mobile-dropdown-menu">
+                        <li><a class="dropdown-item" href="<?php echo e(url('/ristorante')); ?>" data-i18n="RISTORANTE"><?php echo e(__('welcome.RISTORANTE')); ?></a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/minutolo')); ?>" data-i18n="EVENTI"><?php echo e(__('welcome.EVENTI')); ?></a></li>
+                        <li><a class="dropdown-item" href="<?php echo e(url('/verdeca')); ?>" data-i18n="RESORT&SPA"><?php echo e(__('welcome.RESORT&SPA')); ?></a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link dropdown-toggle" id="nav-servizi" href="#" role="button"
+                    data-bs-toggle="dropdown" data-i18n="SERVIZI">
+                    <?php echo e(__('welcome.SERVIZI')); ?>
+
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="<?php echo e(url('/ristorante')); ?>"
+                            data-i18n="RISTORANTE"><?php echo e(__('welcome.RISTORANTE')); ?></a></li>
+                    <li><a class="dropdown-item" href="<?php echo e(url('/eventi')); ?>"
+                            data-i18n="EVENTI"><?php echo e(__('welcome.EVENTI')); ?></a></li>
+                    <li><a class="dropdown-item" href="<?php echo e(url('/resort&spa')); ?>"
+                            data-i18n="RESORT&SPA"><?php echo e(__('welcome.RESORT&SPA')); ?></a></li>
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="<?php echo e(url('/contatti')); ?>"
+                    data-i18n="CONTATTI"><?php echo e(__('welcome.CONTATTI')); ?></a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="<?php echo e(url('/faq')); ?>" data-i18n="F.A.Q."><?php echo e(__('welcome.F.A.Q.')); ?></a>

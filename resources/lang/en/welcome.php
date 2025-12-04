@@ -5,6 +5,7 @@
 return [
     'HOME' => 'HOME',
     'LE_VILLETTE' => 'THE VILLAS',
+    "SERVIZI" => "SERVICES",
     "RISTORANTE" => "RESTAURANT",
     'RESORT&SPA' => 'RESORT & SPA',
     'EVENTI' => 'EVENTS',

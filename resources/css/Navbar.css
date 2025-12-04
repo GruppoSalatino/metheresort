@@ -52,8 +52,36 @@
 #header .nav-link:hover,
 #header .nav-link:focus {
     text-decoration: none;
-    background: rgba(244, 180, 0, 0.1);
+    background: rgba(191, 173, 137, 0.1);
     border-radius: 5px;
+}
+
+/* Dropdown desktop hover */
+@media (min-width: 992px) {
+    #header .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    #header .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        margin-top: 0.5rem;
+        background: var(--color-bg-dropdown);
+        color: var(--color-secondary);
+        border-radius: 5px;
+        min-width: 200px;
+    }
+
+    #header .language-dropdown .dropdown-menu {
+        background-color: var(--color-bg-dropdown);
+        color: var(--color-secondary);
+        min-width: 120px;
+    }
 }
 
 /* Hamburger mobile */
@@ -141,7 +169,7 @@
     padding: 1rem 1.5rem;
 }
 
-/* Lingua dentro offcanvas (NUOVO STILE) */
+/* Lingua dentro offcanvas */
 .offcanvas .language-dropdown-mobile {
     margin-bottom: 1.5rem;
 }
@@ -186,14 +214,14 @@
 
 /* Hover mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item:hover {
-    background-color: var(--color-bg-dropdown);
+    background-color: var(--color-accent);
     color: var(--color-primary) !important;
     transform: translateX(3px);
 }
 
 /* Active mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item.active {
-    background-color: #cfa03d;
+    background-color: var(--color-accent-hover);
     color: #fff !important;
     font-weight: 800;
     transform: none;
@@ -302,7 +330,7 @@
 }
 
 /* ==============================
-   Bottone Prenota piccolo con animazione salto
+   Bottone Prenota con animazione salto
 ============================== */
 @keyframes jump {
     0%,
@@ -319,16 +347,16 @@
     color: var(--color-primary);
     font-weight: 700;
     border-radius: 6px;
-    padding: 0.4rem 0.9rem; /* bottone più piccolo */
-    font-size: 0.95rem; /* dimensione ridotta */
+    padding: 0.4rem 0.9rem;
+    font-size: 0.95rem;
     transition: all 0.3s ease;
-    animation: jump 2s infinite; /* animazione salto ogni 2 secondi */
+    animation: jump 2s infinite;
 }
 
 .btn-accent:hover {
     background-color: var(--color-accent-hover);
     color: var(--color-primary);
-    transform: translateY(-2px); /* effetto hover */
+    transform: translateY(-2px);
 }
 
 /* Bottone mobile dentro offcanvas: full width */
@@ -336,88 +364,375 @@
     width: 100%;
     text-align: center;
     margin-top: 1.5rem;
-    animation: jump 2s infinite; /* stesso salto anche su mobile */
+    animation: jump 2s infinite;
 }
-
 
 /* ==============================
-   Responsive Font e Spazi
+   RESPONSIVE BREAKPOINTS
 ============================== */
-/* Dropdown desktop hover */
-@media (min-width: 992px) {
-    #header .nav-item.dropdown:hover .dropdown-menu {
-        display: block;
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-        flex-wrap: nowrap;
-        padding: 0.6rem 1.5rem; /* leggermente più compatto */
-    }
 
-    #header .navbar-nav {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-        margin-left: auto; /* spinge i link verso destra del logo */
+/* 1440px - Desktop XL */
+@media (max-width: 1440px) {
+    #header {
+        padding: 1rem 1.5rem;
     }
-
+    
     #header .nav-link {
-        font-size: 0.85rem; /* leggermente più piccolo se necessario */
-        white-space: nowrap; /* evita rottura del testo */
-        padding: 0.35rem 0.6rem;  /* margini ridotti */
-        transition: all 0.2s ease;
+        font-size: 18px;
+        margin-left: 12px;
     }
-
-    #header .nav-link:hover,
-    #header .nav-link:focus {
-        background: rgba(244, 180, 0, 0.15); /* hover leggero */
-        border-radius: 4px;
+    
+    #header .navbar-brand img {
+        max-height: 45px;
     }
-
-    /* Bottone Prenota sempre visibile a destra */
-    #header .btn-accent {
-        margin-left: 10px; /* margine ridotto */
-        padding: 0.35rem 0.8rem; /* più compatto */
-        font-size: 0.85rem; /* più piccolo per adattarsi */
-        flex-shrink: 0; /* mai ridotto */
-        animation: jump 2s infinite; /* mantiene animazione salto */
+    
+    .btn-accent {
+        padding: 0.35rem 0.8rem;
+        font-size: 0.9rem;
     }
+}
 
-    /* Lingua accanto al logo */
-    #header .language-dropdown {
-        margin-left: 0.5rem;
-        flex-shrink: 0;
+/* 1024px - Tablet Landscape / Small Desktop */
+@media (max-width: 1024px) {
+    #header {
+        padding: 1rem;
     }
-
+    
+    #header .nav-link {
+        font-size: 16px;
+        margin-left: 10px;
+    }
+    
+    #header .navbar-brand img {
+        max-height: 40px;
+    }
+    
+    .btn-accent {
+        padding: 0.3rem 0.7rem;
+        font-size: 0.85rem;
+    }
+    
+    /* Adjust dropdowns */
     #header .dropdown-menu {
-        display: block;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s ease;
-        margin-top: 0.5rem;
-        background: var(--color-bg-dropdown);
-        color: var(--color-secondary);
-        border-radius: 5px;
-        min-width: 200px;
+        min-width: 180px;
     }
-
-    #header .language-dropdown .dropdown-menu {
-        background-color: var(--color-bg-dropdown);
-        color: var(--color-secondary);
-        min-width: 120px;
+    
+    /* Language dropdown */
+    #header .language-dropdown .dropdown-toggle {
+        font-size: 0.7rem;
     }
 }
 
-/* Tablet */
-@media (max-width: 991.98px) {
-    #header .nav-link { font-size: 0.95rem; margin-left: 10px; }
-    #header .language-dropdown .dropdown-toggle { font-size: 0.7rem; }
-    .btn-accent { font-size: 0.9rem; padding: 0.35rem 0.8rem; }
+/* 992px - Bootstrap lg breakpoint (Mobile menu toggle) */
+@media (max-width: 992px) {
+    #header .navbar-collapse {
+        display: none !important;
+    }
+    
+    #header .language-dropdown.d-none.d-lg-block {
+        display: none !important;
+    }
+    
+    .navbar-toggler {
+        display: block !important;
+    }
+    
+    /* Mobile offcanvas adjustments */
+    .offcanvas {
+        width: 85%;
+        max-width: 280px;
+    }
 }
 
-/* Smartphone */
-@media (max-width: 767.98px) {
-    #header .nav-link { font-size: 0.85rem; margin-left: 8px; }
-    #header .language-dropdown .dropdown-toggle { font-size: 0.65rem; }
-    .btn-accent { font-size: 0.85rem; padding: 0.3rem 0.7rem; }
+/* 768px - Tablet Portrait */
+@media (max-width: 768px) {
+    #header {
+        padding: 0.8rem 1rem;
+    }
+    
+    #header.header-scrolled {
+        padding: 0.6rem 1rem;
+    }
+    
+    #header .navbar-brand img {
+        max-height: 35px;
+    }
+    
+    .navbar-toggler {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .navbar-toggler-icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    /* Offcanvas adjustments */
+    .offcanvas {
+        width: 90%;
+        max-width: 260px;
+    }
+    
+    .offcanvas-header {
+        padding: 0.8rem 1.2rem;
+    }
+    
+    .offcanvas-body {
+        padding: 0.8rem 1.2rem;
+    }
+    
+    .offcanvas .nav-link {
+        font-size: 1.1rem;
+        padding: 0.7rem 0.9rem;
+    }
+    
+    .offcanvas .language-dropdown-mobile .dropdown-item {
+        padding: 0.7rem 1.2rem;
+    }
+    
+    .mobile-dropdown-menu .dropdown-item {
+        padding: 0.7rem 1.2rem;
+    }
+}
+
+/* 425px - Mobile Large */
+@media (max-width: 425px) {
+    #header {
+        padding: 0.7rem 0.8rem;
+    }
+    
+    #header.header-scrolled {
+        padding: 0.5rem 0.8rem;
+    }
+    
+    #header .navbar-brand img {
+        max-height: 30px;
+    }
+    
+    .navbar-toggler {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .navbar-toggler-icon {
+        width: 18px;
+        height: 18px;
+    }
+    
+    /* Offcanvas adjustments */
+    .offcanvas {
+        width: 95%;
+        max-width: 240px;
+    }
+    
+    .offcanvas-header {
+        padding: 0.7rem 1rem;
+    }
+    
+    .offcanvas-body {
+        padding: 0.7rem 1rem;
+    }
+    
+    .offcanvas-header h5 img {
+        height: 40px !important;
+    }
+    
+    .offcanvas .nav-link {
+        font-size: 1.05rem;
+        padding: 0.6rem 0.8rem;
+    }
+    
+    .offcanvas .language-dropdown-mobile {
+        margin-bottom: 1rem;
+    }
+    
+    .offcanvas .language-dropdown-mobile .dropdown-item {
+        padding: 0.6rem 1rem;
+    }
+    
+    .mobile-dropdown-menu .dropdown-item {
+        padding: 0.6rem 1rem;
+    }
+    
+    /* Button */
+    .offcanvas .btn-accent {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+        margin-top: 1.2rem;
+    }
+}
+
+/* 375px - Mobile Medium */
+@media (max-width: 375px) {
+    #header {
+        padding: 0.6rem 0.7rem;
+    }
+    
+    #header.header-scrolled {
+        padding: 0.4rem 0.7rem;
+    }
+    
+    #header .navbar-brand img {
+        max-height: 28px;
+    }
+    
+    .navbar-toggler {
+        width: 30px;
+        height: 30px;
+        padding: 0.25rem;
+    }
+    
+    .navbar-toggler-icon {
+        width: 16px;
+        height: 16px;
+    }
+    
+    /* Offcanvas adjustments */
+    .offcanvas {
+        width: 100%;
+        max-width: 220px;
+    }
+    
+    .offcanvas-header {
+        padding: 0.6rem 0.9rem;
+    }
+    
+    .offcanvas-body {
+        padding: 0.6rem 0.9rem;
+    }
+    
+    .offcanvas-header h5 img {
+        height: 35px !important;
+    }
+    
+    .offcanvas .nav-link {
+        font-size: 1rem;
+        padding: 0.5rem 0.7rem;
+    }
+    
+    .offcanvas .language-dropdown-mobile .dropdown-toggle {
+        font-size: 0.9rem;
+    }
+    
+    .offcanvas .language-dropdown-mobile .dropdown-item {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.9rem;
+    }
+    
+    .mobile-dropdown-menu .dropdown-item {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Button */
+    .offcanvas .btn-accent {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.85rem;
+        margin-top: 1rem;
+    }
+}
+
+/* 320px - Mobile Small */
+@media (max-width: 320px) {
+    #header {
+        padding: 0.5rem 0.6rem;
+    }
+    
+    #header.header-scrolled {
+        padding: 0.3rem 0.6rem;
+    }
+    
+    #header .navbar-brand img {
+        max-height: 25px;
+    }
+    
+    .navbar-toggler {
+        width: 28px;
+        height: 28px;
+        padding: 0.2rem;
+    }
+    
+    .navbar-toggler-icon {
+        width: 15px;
+        height: 15px;
+    }
+    
+    /* Offcanvas adjustments */
+    .offcanvas {
+        width: 100%;
+        max-width: 200px;
+    }
+    
+    .offcanvas-header {
+        padding: 0.5rem 0.8rem;
+    }
+    
+    .offcanvas-body {
+        padding: 0.5rem 0.8rem;
+    }
+    
+    .offcanvas-header h5 img {
+        height: 30px !important;
+    }
+    
+    .offcanvas .nav-link {
+        font-size: 0.95rem;
+        padding: 0.45rem 0.6rem;
+    }
+    
+    .offcanvas .language-dropdown-mobile {
+        margin-bottom: 0.8rem;
+    }
+    
+    .offcanvas .language-dropdown-mobile .dropdown-toggle {
+        font-size: 0.85rem;
+    }
+    
+    .offcanvas .language-dropdown-mobile .dropdown-item {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.85rem;
+    }
+    
+    .mobile-dropdown-menu .dropdown-item {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.85rem;
+    }
+    
+    /* Button */
+    .offcanvas .btn-accent {
+        padding: 0.45rem 0.6rem;
+        font-size: 0.8rem;
+        margin-top: 0.8rem;
+    }
+    
+    /* Jump animation reduction */
+    @keyframes jump {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-4px);
+        }
+    }
+}
+
+/* ==============================
+   Utility Classes for Better Responsiveness
+============================== */
+@media (max-width: 768px) {
+    .d-mobile-none {
+        display: none !important;
+    }
+    
+    .d-mobile-block {
+        display: block !important;
+    }
+}
+
+@media (min-width: 993px) {
+    .d-desktop-none {
+        display: none !important;
+    }
 }

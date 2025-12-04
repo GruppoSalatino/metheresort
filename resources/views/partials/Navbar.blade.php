@@ -65,12 +65,19 @@
                         <li><a class="dropdown-item" href="{{ url('/primitivo') }}">PRIMITIVO</a></li>
                     </ul>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/ristorante') }}"
-                        data-i18n="RISTORANTE">{{ __('welcome.RISTORANTE') }}</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/eventi') }}" data-i18n="EVENTI">{{ __('welcome.EVENTI') }}</a>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="nav-servizi" href="#" role="button"
+                        data-bs-toggle="dropdown" data-i18n="SERVIZI">
+                        {{ __('welcome.SERVIZI') }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{{ url('/ristorante') }}"
+                                data-i18n="RISTORANTE">{{ __('welcome.RISTORANTE') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/eventi') }}"
+                                data-i18n="EVENTI">{{ __('welcome.EVENTI') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/resort&spa') }}"
+                                data-i18n="RESORT&SPA">{{ __('welcome.RESORT&SPA') }}</a></li>
+                    </ul>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url('/contatti') }}"
@@ -93,7 +100,7 @@
 <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
     <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="mobileMenuLabel">
-            <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 50px;">
+            <img src="{{ asset('images/logo-methe-resort.png') }}" alt="Methe Resort" style="height: 30px;">
         </h5>
         <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
@@ -142,11 +149,32 @@
                 </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="{{ url('/ristorante') }}"
-                    data-i18n="RISTORANTE">{{ __('welcome.RISTORANTE') }}</a>
+                <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"
+                    data-i18n="SERVIZI">
+                    <span>{{ __('welcome.SERVIZI') }}</span>
+                    <span class="dropdown-arrow" style="font-size: 0.7rem;">▼</span>
+                </a>
+                <div class="mobile-dropdown-container">
+                    <ul class="mobile-dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url('/ristorante') }}" data-i18n="RISTORANTE">{{ __('welcome.RISTORANTE') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/minutolo') }}" data-i18n="EVENTI">{{ __('welcome.EVENTI') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/verdeca') }}" data-i18n="RESORT&SPA">{{ __('welcome.RESORT&SPA') }}</a></li>
+                    </ul>
+                </div>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="{{ url('/eventi') }}" data-i18n="EVENTI">{{ __('welcome.EVENTI') }}</a>
+                <a class="nav-link dropdown-toggle" id="nav-servizi" href="#" role="button"
+                    data-bs-toggle="dropdown" data-i18n="SERVIZI">
+                    {{ __('welcome.SERVIZI') }}
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="{{ url('/ristorante') }}"
+                            data-i18n="RISTORANTE">{{ __('welcome.RISTORANTE') }}</a></li>
+                    <li><a class="dropdown-item" href="{{ url('/eventi') }}"
+                            data-i18n="EVENTI">{{ __('welcome.EVENTI') }}</a></li>
+                    <li><a class="dropdown-item" href="{{ url('/resort&spa') }}"
+                            data-i18n="RESORT&SPA">{{ __('welcome.RESORT&SPA') }}</a></li>
+                </ul>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ url('/contatti') }}"

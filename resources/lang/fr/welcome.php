@@ -3,6 +3,7 @@
 
 return [
     "HOME" => "ACCUEIL",
+    "SERVIZI" => "SERVICES",
     "LE_VILLETTE" => "LES VILLAS",
     "RISTORANTE" => "RESTAURANT",
     "RESORT&SPA" => "RESORT & SPA",
