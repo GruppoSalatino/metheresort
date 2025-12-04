@@ -66,16 +66,19 @@
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/resort&spa') }}" data-i18n="F.A.Q.">{{ __('welcome.RESORT&SPA') }}</a>
+                    <a class="nav-link" href="{{ url('/resort&spa') }}"
+                        data-i18n="F.A.Q.">{{ __('welcome.RESORT&SPA') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/ristorante') }}" data-i18n="F.A.Q.">{{ __('welcome.RISTORANTE') }}</a>
+                    <a class="nav-link" href="{{ url('/ristorante') }}"
+                        data-i18n="F.A.Q.">{{ __('welcome.RISTORANTE') }}</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url('/eventi') }}" data-i18n="F.A.Q.">{{ __('welcome.EVENTI') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/contatti') }}" data-i18n="F.A.Q.">{{ __('welcome.CONTATTI') }}</a>
+                    <a class="nav-link" href="{{ url('/contatti') }}"
+                        data-i18n="F.A.Q.">{{ __('welcome.CONTATTI') }}</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url('/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
@@ -141,6 +144,17 @@
                         <li><a class="dropdown-item" href="{{ url('/primitivo') }}">PRIMITIVO</a></li>
                     </ul>
                 </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url('/ristorante') }}"
+                    data-i18n="F.A.Q.">{{ __('welcome.RISTORANTE') }}</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url('/eventi') }}" data-i18n="F.A.Q.">{{ __('welcome.EVENTI') }}</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url('/contatti') }}"
+                    data-i18n="F.A.Q.">{{ __('welcome.CONTATTI') }}</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ url('/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
