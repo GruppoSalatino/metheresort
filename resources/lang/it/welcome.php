@@ -3,6 +3,9 @@
 return [
     "HOME" => "HOME",
     "LE_VILLETTE" => "LE VILLETTE",
+    "RESORT&SPA" => "RESORT & SPA",
+    "EVENTI" => "EVENTI",
+    "CONTATTI" => "CONTATTI",
     "F.A.Q." => "F.A.Q.",
     "PRENOTA" => "PRENOTA",
 

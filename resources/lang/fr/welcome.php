@@ -4,6 +4,9 @@
 return [
     "HOME" => "ACCUEIL",
     "LE_VILLETTE" => "LES VILLAS",
+    "RESORT&SPA" => "RESORT & SPA",
+    "EVENTI" => "EVENTS",
+    "CONTATTI" => "CONTACTS",
     "F.A.Q." => "F.A.Q.",
     "PRENOTA" => "RÉSERVEZ",
 
