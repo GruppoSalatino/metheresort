@@ -47,13 +47,6 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url('/') }}" data-i18n="HOME">{{ __('welcome.HOME') }}</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
-                        data-i18n="PRENOTA">
-                        {{ __('welcome.PRENOTA') }}
-                    </a>
-
-                </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
                         data-bs-toggle="dropdown" data-i18n="LE_VILLETTE">
@@ -115,12 +108,6 @@
         <ul class="navbar-nav">
             <li class="nav-item">
                 <a class="nav-link active" href="{{ url('/') }}" data-i18n="HOME">{{ __('welcome.HOME') }}</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
-                    data-i18n="PRENOTA">
-                    {{ __('welcome.PRENOTA') }}
-                </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"

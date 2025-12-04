@@ -69,7 +69,7 @@
     {{-- ========================= --}}
     <script>
         // --- HEADER SCROLL EFFECT ---
-        window.addEventListener("scroll", function () {
+        window.addEventListener("scroll", function() {
             const header = document.getElementById("header");
             if (window.scrollY > 50) {
                 header.classList.add("header-scrolled");
@@ -82,27 +82,25 @@
         // ==========================
         // WIDGET OCTORATE NEL MODAL
         // ==========================
-        document.addEventListener("DOMContentLoaded", function () {
-
+        document.addEventListener("DOMContentLoaded", function() {
             const modal = document.getElementById('prenotaModal');
+            let scriptLoaded = false;
 
-            modal.addEventListener('shown.bs.modal', function () {
-
+            modal.addEventListener('shown.bs.modal', function() {
                 const container = document.getElementById("octorate-form-container");
 
-                // Reset container ad ogni apertura
-                container.innerHTML = '<div class="widget-loading text-center py-4">Caricamento modulo...</div>';
-
-                // Carica script Octorate
-                const script = document.createElement("script");
-                script.src = "https://resx.octorate.com/octobook/resources/widget/js/form.js";
-                script.type = "text/javascript";
-                script.setAttribute("data-sitekey", "eb5e0deecc06fa3dcb9b5ea487af2ebd");
-                script.async = true;
-
-                container.appendChild(script);
+                if (!scriptLoaded) {
+                    const script = document.createElement("script");
+                    script.src = "https://resx.octorate.com/octobook/resources/widget/js/form.js";
+                    script.type = "text/javascript";
+                    script.setAttribute("data-sitekey", "eb5e0deecc06fa3dcb9b5ea487af2ebd");
+                    script.onload = function() {
+                        // Dopo il caricamento script, inizializza il widget se necessario
+                    };
+                    container.appendChild(script);
+                    scriptLoaded = true;
+                }
             });
-
         });
     </script>
 
