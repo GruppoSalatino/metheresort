@@ -1,12 +1,12 @@
 :root {
-    /* Palette aggiornata moderna */
-    --color-primary: #ffffff; /* testi principali */
-    --color-secondary: #2f4d5a; /* testi secondari / dropdown */
-    --color-accent: #bfad89; /* bottone prenota */
-    --color-accent-hover: #9b8c6e; /* hover bottone prenota */
+    /* Palette moderna */
+    --color-primary: #ffffff;        /* testi principali */
+    --color-secondary: #2f4d5a;      /* testi secondari / dropdown */
+    --color-accent: #bfad89;         /* bottone prenota */
+    --color-accent-hover: #9b8c6e;   /* hover bottone prenota */
     --color-bg-navbar: rgba(47, 77, 90, 0.85); /* navbar scura trasparente */
     --color-bg-dropdown: rgba(255, 255, 255, 0.95); /* dropdown chiaro */
-    --color-bg-offcanvas: rgba(47, 77, 90, 0.95); /* offcanvas scura */
+    --color-bg-offcanvas: rgba(47, 77, 90, 0.95);  /* offcanvas scura */
 }
 
 /* ==============================
@@ -26,6 +26,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap; /* consente ai link di andare a capo se necessario */
 }
 
 #header.header-transparent {
@@ -37,15 +38,19 @@
     padding: 0.8rem 2rem;
 }
 
+/* Logo */
 #header .navbar-brand img {
     max-height: 50px;
     transition: all 0.3s;
 }
 
+/* ==============================
+   Link Navbar
+============================== */
 #header .nav-link {
-    font-size: 20px;
+    font-size: 1rem; /* leggermente ridotto */
     color: var(--color-primary) !important;
-    margin-left: 15px;
+    margin-left: 12px;
     transition: color 0.3s, background 0.3s;
 }
 
@@ -84,7 +89,9 @@
     }
 }
 
-/* Hamburger mobile */
+/* ==============================
+   Hamburger mobile
+============================== */
 .navbar-toggler {
     background: transparent;
     width: 40px;
@@ -103,7 +110,9 @@
    Lingua desktop accanto al logo
 ============================== */
 #header .language-dropdown {
-    position: relative; /* spostata accanto al logo */
+    margin-left: 0.5rem;
+    flex-shrink: 0; /* non ridurre la lingua */
+    position: relative;
 }
 
 #header .language-dropdown .dropdown-toggle {
@@ -139,6 +148,33 @@
 }
 
 /* ==============================
+   Bottone Prenota piccolo con animazione salto
+============================== */
+@keyframes jump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.btn-accent {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    animation: jump 2s infinite;
+    margin-left: auto; /* spinge il bottone a destra */
+    flex-shrink: 0;
+}
+
+.btn-accent:hover {
+    background-color: var(--color-accent-hover);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+/* ==============================
    Offcanvas Mobile
 ============================== */
 .offcanvas {
@@ -169,7 +205,7 @@
     padding: 1rem 1.5rem;
 }
 
-/* Lingua dentro offcanvas (NUOVO STILE) */
+/* Lingua dentro offcanvas */
 .offcanvas .language-dropdown-mobile {
     margin-bottom: 1.5rem;
 }
@@ -181,12 +217,6 @@
     font-weight: 700;
     color: #fff;
     cursor: pointer;
-}
-
-.offcanvas .language-dropdown-mobile .dropdown-toggle .dropdown-arrow {
-    font-size: 0.7rem;
-    margin-left: 0.5rem;
-    transition: transform 0.3s ease;
 }
 
 .offcanvas .language-dropdown-mobile .dropdown-menu {
@@ -212,19 +242,16 @@
     transition: all 0.25s ease;
 }
 
-/* Hover mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item:hover {
-    background-color: var(--color-accent);
+    background-color: var(--color-bg-dropdown);
     color: var(--color-primary) !important;
     transform: translateX(3px);
 }
 
-/* Active mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item.active {
     background-color: #cfa03d;
     color: #fff !important;
     font-weight: 800;
-    transform: none;
 }
 
 /* Menu nav dentro offcanvas */
@@ -235,9 +262,9 @@
 }
 
 .offcanvas .nav-link {
-    font-size: 1.15rem;
+    font-size: 1rem;
     color: #fff;
-    padding: 0.8rem 1rem;
+    padding: 0.6rem 1rem;
     border-radius: 6px;
     transition: all 0.3s ease;
 }
@@ -248,121 +275,27 @@
     color: #fff;
 }
 
-/* Dropdown mobile Villette */
-.mobile-dropdown-container {
-    display: none;
-    overflow: hidden;
-    transition: height 0.3s ease;
-}
-
-.mobile-dropdown-container.open {
-    display: block;
-}
-
-.mobile-dropdown-menu {
-    background: var(--color-bg-dropdown);
-    border-radius: 10px;
-    margin-top: 0.5rem;
-    padding: 0.5rem 0;
-    list-style: none;
-}
-
-.mobile-dropdown-menu .dropdown-item {
-    padding: 0.8rem 1.5rem;
-    color: var(--color-secondary);
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.mobile-dropdown-menu .dropdown-item:hover {
-    color: var(--color-primary);
-    background-color: var(--color-accent);
-}
-
-.dropdown-arrow {
-    transition: transform 0.3s ease;
-    display: inline-block;
-}
-
-.offcanvas .dropdown-toggle {
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.offcanvas .dropdown-toggle::after {
-    display: none;
-}
-
-.offcanvas .dropdown-toggle[aria-expanded="true"] .dropdown-arrow {
-    transform: rotate(180deg);
-}
-
-/* Animazioni aggiuntive */
-.offcanvas .collapse {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 10px;
-    margin-top: 0.3rem;
-    margin-bottom: 0.5rem;
-    overflow: hidden;
-}
-
-.offcanvas .collapse ul {
-    padding: 0.5rem 0;
-}
-
-.offcanvas .collapse .dropdown-item {
-    padding: 0.7rem 1.5rem;
-    color: #2f4d5a;
-    font-size: 1rem;
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    transition: all 0.3s ease;
-}
-
-.offcanvas .collapse .dropdown-item:hover {
-    color: #2f4d5a;
-    background-color: rgba(191, 173, 137, 0.95);
-}
-
-/* ==============================
-   Bottone Prenota piccolo con animazione salto
-============================== */
-@keyframes jump {
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-6px);
-    }
-}
-
-.btn-accent {
-    background-color: var(--color-accent);
-    color: var(--color-primary);
-    font-weight: 700;
-    border-radius: 6px;
-    padding: 0.4rem 0.9rem; /* bottone più piccolo */
-    font-size: 0.95rem; /* dimensione ridotta */
-    transition: all 0.3s ease;
-    animation: jump 2s infinite; /* animazione salto ogni 2 secondi */
-}
-
-.btn-accent:hover {
-    background-color: var(--color-accent-hover);
-    color: var(--color-primary);
-    transform: translateY(-2px); /* effetto hover */
-}
-
-/* Bottone mobile dentro offcanvas: full width */
+/* Bottone Prenota offcanvas */
 .offcanvas .btn-accent {
     width: 100%;
     text-align: center;
-    margin-top: 1.5rem;
-    animation: jump 2s infinite; /* stesso salto anche su mobile */
+    margin-top: 1rem;
+    animation: jump 2s infinite;
+}
+
+/* ==============================
+   Responsive Font e Spazi
+============================== */
+/* Tablet */
+@media (max-width: 991.98px) {
+    #header .nav-link { font-size: 0.95rem; margin-left: 10px; }
+    #header .language-dropdown .dropdown-toggle { font-size: 0.7rem; }
+    .btn-accent { font-size: 0.9rem; padding: 0.35rem 0.8rem; }
+}
+
+/* Smartphone */
+@media (max-width: 767.98px) {
+    #header .nav-link { font-size: 0.85rem; margin-left: 8px; }
+    #header .language-dropdown .dropdown-toggle { font-size: 0.65rem; }
+    .btn-accent { font-size: 0.85rem; padding: 0.3rem 0.7rem; }
 }
