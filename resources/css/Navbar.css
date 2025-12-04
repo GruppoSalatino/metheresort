@@ -351,24 +351,42 @@
         visibility: visible;
         transform: translateY(0);
         flex-wrap: nowrap;
+        padding: 0.6rem 1.5rem; /* leggermente più compatto */
     }
 
     #header .navbar-nav {
         display: flex;
-        gap: 15px;
+        gap: 8px;
         align-items: center;
         margin-left: auto; /* spinge i link verso destra del logo */
     }
 
     #header .nav-link {
-        font-size: 0.95rem; /* leggermente più piccolo se necessario */
+        font-size: 0.85rem; /* leggermente più piccolo se necessario */
         white-space: nowrap; /* evita rottura del testo */
+        padding: 0.35rem 0.6rem;  /* margini ridotti */
+        transition: all 0.2s ease;
+    }
+
+    #header .nav-link:hover,
+    #header .nav-link:focus {
+        background: rgba(244, 180, 0, 0.15); /* hover leggero */
+        border-radius: 4px;
     }
 
     /* Bottone Prenota sempre visibile a destra */
     #header .btn-accent {
-        margin-left: 15px;
-        flex-shrink: 0; /* non ridurre il bottone */
+        margin-left: 10px; /* margine ridotto */
+        padding: 0.35rem 0.8rem; /* più compatto */
+        font-size: 0.85rem; /* più piccolo per adattarsi */
+        flex-shrink: 0; /* mai ridotto */
+        animation: jump 2s infinite; /* mantiene animazione salto */
+    }
+
+    /* Lingua accanto al logo */
+    #header .language-dropdown {
+        margin-left: 0.5rem;
+        flex-shrink: 0;
     }
 
     #header .dropdown-menu {
@@ -387,12 +405,6 @@
         background-color: var(--color-bg-dropdown);
         color: var(--color-secondary);
         min-width: 120px;
-    }
-
-    /* Lingua accanto al logo */
-    #header .language-dropdown {
-        margin-left: 0.5rem;
-        flex-shrink: 0;
     }
 }
 
