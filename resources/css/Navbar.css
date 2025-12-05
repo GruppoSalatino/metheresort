@@ -119,6 +119,13 @@
     height: 24px;
 }
 
+.navbar-toggler:focus,
+.navbar-toggler.active {
+    outline: none !important;
+    box-shadow: none !important;
+    border: 0 !important; /* rimuove il bordo quando attivo */
+}
+
 /* ==============================
    Lingua desktop accanto al logo
 ============================== */
