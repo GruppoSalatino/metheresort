@@ -21,15 +21,14 @@
                 'images/home/home-8-thb.jpg',
                 'images/home/home-9-thb.jpg',
             ];
-            // Duplica le immagini per l'effetto infinito su schermi grandi
+            // Duplica per effetto infinito
             $imagesDuplicated = array_merge($images, $images, $images);
         @endphp
 
         <!-- Slider principale -->
         <div class="slider-wrapper-infinite" id="mainSlider">
             @foreach ($imagesDuplicated as $index => $src)
-                <div class="foto-slide"
-                    onclick="openLightbox('{{ asset(str_replace('images/home/', 'images/home/full/', $src)) }}')">
+                <div class="foto-slide" onclick="openLightbox('{{ asset($src) }}')">
                     <img src="{{ asset($src) }}" alt="Foto {{ ($index % count($images)) + 1 }}" loading="lazy">
                     <div class="overlay">
                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fff"
@@ -46,8 +45,7 @@
         <!-- Clone per effetto infinito smooth -->
         <div class="slider-wrapper-infinite clone" id="cloneSlider">
             @foreach ($imagesDuplicated as $index => $src)
-                <div class="foto-slide"
-                    onclick="openLightbox('{{ asset(str_replace('images/home/', 'images/home/full/', $src)) }}')">
+                <div class="foto-slide" onclick="openLightbox('{{ asset($src) }}')">
                     <img src="{{ asset($src) }}" alt="Foto {{ ($index % count($images)) + 1 }}" loading="lazy">
                     <div class="overlay">
                         <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
@@ -71,6 +69,7 @@
     <div class="lightbox" id="lightbox" onclick="closeLightbox(event)" style="display:none;">
         <button class="lightbox-close" onclick="closeLightbox(event)">×</button>
         <img id="lightboxImage" src="" alt="Lightbox" onclick="event.stopPropagation()">
+        <div class="lightbox-loader" id="lightboxLoader" style="display:none;">Caricamento...</div>
     </div>
 </section>
 
