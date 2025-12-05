@@ -1,239 +1,424 @@
 .villette-section {
-  padding: 80px 0;
-  background-color: #fdfaf6;
-  font-family: "Playfair Display", serif;
+    padding: 80px 0;
+    background: linear-gradient(135deg, #fdfaf6 0%, #f9f6f1 100%);
+    font-family: "Playfair Display", serif;
 }
 
 .villette-title {
-  font-size: 2.8rem;
-  font-weight: 500;
-  color: #2c2a29;
-  margin-bottom: 20px;
-  letter-spacing: 1px;
+    font-size: 2.8rem;
+    font-weight: 700; /* Aumentato per consistenza */
+    color: var(--color-secondary);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
 }
 
 .villette-lines {
-  display: flex;
-  flex-direction: column; /* linee verticali */
-  align-items: center;
-  gap: 6px; /* distanza tra le linee */
-  margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 50px;
 }
 
 .villette-lines span:first-child {
-  width: 150px;
-  height: 4px;
-  background: linear-gradient(90deg, #bfad89, #877a58);
-  border-radius: 2px;
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--color-accent),
+        var(--color-accent-hover)
+    );
+    border-radius: 2px;
 }
 
 .villette-lines span:last-child {
-  width: 100px;
-  height: 4px;
-  background: linear-gradient(90deg, #bfad89, #877a58);
-  border-radius: 2px;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--color-accent),
+        var(--color-accent-hover)
+    );
+    border-radius: 2px;
 }
 
 .villette-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: #fff;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0 12px 30px rgba(26, 60, 79, 0.08);
+    border: 1px solid rgba(197, 165, 114, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease,
+        border-color 0.4s ease;
 }
 
 .villette-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(-10px);
+    box-shadow: 0 18px 40px rgba(26, 60, 79, 0.15);
+    border-color: rgba(197, 165, 114, 0.2);
 }
 
 .villette-img {
-  display: block;
-  width: 100%;
-  padding-top: 65%;
-  background-size: cover;
-  background-position: center;
-  position: relative;
-  transition: transform 0.4s ease;
+    display: block;
+    width: 100%;
+    padding-top: 65%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    transition: transform 0.4s ease;
 }
 
 .villette-img:hover {
-  transform: scale(1.05);
+    transform: scale(1.05);
 }
 
 .villette-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(191, 173, 137, 0.25);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  border-radius: 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(197, 165, 114, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 12px;
 }
 
 .villette-img:hover .villette-overlay {
-  opacity: 1;
+    opacity: 1;
 }
 
 .villette-overlay span {
-  font-size: 2.2rem;
-  color: #fff;
+    font-size: 2.2rem;
+    color: #fff;
 }
 
 .villette-text {
-  padding: 25px 20px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  flex-grow: 1;
+    padding: 25px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
 }
 
 .villette-text h3 {
-  font-size: 1.5rem;
-  margin-bottom: 12px;
-  font-weight: 600;
-  color: #2c2a29;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--color-secondary);
 }
 
 .villette-text h3 a {
-  text-decoration: none;
-  color: #2c2a29;
-  transition: color 0.3s;
+    text-decoration: none;
+    color: var(--color-secondary);
+    transition: color 0.3s;
 }
 
 .villette-text h3 a:hover {
-  color: #bfad89;
+    color: var(--color-accent);
 }
 
 .villette-text p {
-  font-size: 1rem;
-  color: #555;
-  margin-bottom: 20px;
-  flex-grow: 1;
+    font-size: 1rem;
+    color: var(--color-secondary);
+    opacity: 0.85;
+    margin-bottom: 20px;
+    flex-grow: 1;
+    line-height: 1.6;
 }
 
 /* Centrare il link sotto la descrizione */
 .villette-link-wrapper {
-  display: flex;
-  justify-content: center;
-  margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
 }
 
 .villette-hr {
-  width: 300px; /* lunghezza linea */
-  height: 2px; /* spessore linea */
-  border: none;
-  background: linear-gradient(90deg, #a7a7a7, #34312a); /* dorato degradé */
-  margin: 0 auto 10px auto; /* centra e aggiunge spazio sotto */
-  border-radius: 1px; /* bordi leggermente arrotondati */
-  transition: transform 0.3s ease;
+    width: 300px;
+    height: 2px;
+    border: none;
+    background: linear-gradient(
+        90deg,
+        var(--color-accent),
+        var(--color-accent-hover)
+    );
+    margin: 0 auto 10px auto;
+    border-radius: 1px;
+    transition: transform 0.3s ease, width 0.3s ease;
 }
 
-.villette-hr:hover {
-  transform: scaleX(1.2); /* effetto hover */
-}
-
-.villette-link {
-  display: inline-block;
-  text-decoration: none;
-  color: #bfad89;
-  font-weight: 600;
-  transition: color 0.3s ease;
-}
-
-.villette-link:hover {
-  color: #877a63;
-}
-
-.arrow {
-  margin-left: 5px;
-  font-weight: bold;
-  transition: transform 0.3s ease;
-}
-
-.villette-link:hover .arrow {
-  transform: translateX(3px);
+.villette-card:hover .villette-hr {
+    transform: scaleX(1.1);
+    width: 320px;
 }
 
 .villette-link {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.95rem;
-  color: #bfad89;
-  text-decoration: none;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  gap: 5px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.95rem;
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    gap: 5px;
 }
 
 .villette-link:hover {
-  color: #877a58;
+    color: var(--color-accent-hover);
 }
 
 .villette-link .arrow {
-  display: inline-block;
-  transition: transform 0.3s ease;
+    display: inline-block;
+    transition: transform 0.3s ease;
 }
 
 .villette-link:hover .arrow {
-  transform: translateX(4px);
+    transform: translateX(4px);
 }
 
 /* Responsive Villette Section */
 @media (max-width: 1200px) {
-  .villette-title {
-    font-size: 2.5rem;
-  }
-  .villette-text h3 {
-    font-size: 1.4rem;
-  }
+    .villette-section {
+        padding: 70px 0;
+    }
+
+    .villette-title {
+        font-size: 2.5rem;
+    }
+
+    .villette-text h3 {
+        font-size: 1.4rem;
+    }
+
+    .villette-text {
+        padding: 22px 18px;
+    }
+
+    .villette-hr {
+        width: 280px;
+    }
+
+    .villette-card:hover .villette-hr {
+        width: 300px;
+    }
 }
 
 @media (max-width: 992px) {
-  .villette-title {
-    font-size: 2.2rem;
-  }
-  .villette-text h3 {
-    font-size: 1.3rem;
-  }
-  .villette-text p {
-    font-size: 0.95rem;
-  }
+    .villette-section {
+        padding: 60px 0;
+    }
+
+    .villette-title {
+        font-size: 2.2rem;
+    }
+
+    .villette-text h3 {
+        font-size: 1.3rem;
+    }
+
+    .villette-text p {
+        font-size: 0.95rem;
+    }
+
+    .villette-text {
+        padding: 20px 16px;
+    }
+
+    .villette-hr {
+        width: 250px;
+    }
+
+    .villette-card:hover .villette-hr {
+        width: 270px;
+    }
+
+    .villette-link {
+        font-size: 0.9rem;
+    }
 }
 
 @media (max-width: 768px) {
-  .villette-title {
-    font-size: 2rem;
-  }
-  .villette-text h3 {
-    font-size: 1.2rem;
-  }
-  .villette-text p {
-    font-size: 0.9rem;
-  }
+    .villette-section {
+        padding: 50px 0;
+    }
+
+    .villette-title {
+        font-size: 2rem;
+    }
+
+    .villette-lines {
+        margin-bottom: 40px;
+    }
+
+    .villette-lines span:first-child {
+        width: 130px;
+    }
+
+    .villette-lines span:last-child {
+        width: 90px;
+    }
+
+    .villette-text h3 {
+        font-size: 1.2rem;
+    }
+
+    .villette-text p {
+        font-size: 0.9rem;
+    }
+
+    .villette-text {
+        padding: 18px 14px;
+    }
+
+    .villette-hr {
+        width: 220px;
+    }
+
+    .villette-card:hover .villette-hr {
+        width: 240px;
+    }
+
+    .villette-link {
+        font-size: 0.85rem;
+    }
 }
 
 @media (max-width: 576px) {
-  .villette-title {
-    font-size: 1.8rem;
-  }
-  .villette-text h3 {
-    font-size: 1.1rem;
-  }
-  .villette-text p {
-    font-size: 0.85rem;
-  }
-  .villette-link {
-    font-size: 0.85rem;
-  }
+    .villette-section {
+        padding: 40px 0;
+    }
+
+    .villette-title {
+        font-size: 1.8rem;
+    }
+
+    .villette-lines {
+        margin-bottom: 35px;
+    }
+
+    .villette-lines span:first-child {
+        width: 120px;
+    }
+
+    .villette-lines span:last-child {
+        width: 80px;
+    }
+
+    .villette-text h3 {
+        font-size: 1.1rem;
+    }
+
+    .villette-text p {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    .villette-text {
+        padding: 16px 12px;
+    }
+
+    .villette-hr {
+        width: 200px;
+    }
+
+    .villette-card:hover .villette-hr {
+        width: 220px;
+    }
+
+    .villette-link {
+        font-size: 0.8rem;
+    }
+
+    .villette-overlay span {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .villette-section {
+        padding: 35px 0;
+    }
+
+    .villette-title {
+        font-size: 1.6rem;
+    }
+
+    .villette-lines {
+        gap: 5px;
+    }
+
+    .villette-lines span:first-child {
+        width: 110px;
+        height: 3px;
+    }
+
+    .villette-lines span:last-child {
+        width: 75px;
+        height: 3px;
+    }
+
+    .villette-text h3 {
+        font-size: 1rem;
+    }
+
+    .villette-text p {
+        font-size: 0.8rem;
+    }
+
+    .villette-text {
+        padding: 14px 10px;
+    }
+
+    .villette-hr {
+        width: 180px;
+    }
+
+    .villette-card:hover .villette-hr {
+        width: 200px;
+    }
+
+    .villette-link {
+        font-size: 0.75rem;
+    }
+}
+
+/* Variante opzionale per sfondi scuri */
+.villette-section.dark-variant {
+    background: linear-gradient(
+        135deg,
+        var(--color-bg-offcanvas) 0%,
+        rgba(32, 50, 65, 0.95) 100%
+    );
+}
+
+.villette-section.dark-variant .villette-title,
+.villette-section.dark-variant .villette-text h3 a,
+.villette-section.dark-variant .villette-text p {
+    color: var(--color-primary);
+}
+
+.villette-section.dark-variant .villette-text p {
+    opacity: 0.9;
+}
+
+.villette-section.dark-variant .villette-card {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.villette-section.dark-variant .villette-hr {
+    background: linear-gradient(
+        90deg,
+        var(--color-accent),
+        var(--color-accent-hover)
+    );
 }

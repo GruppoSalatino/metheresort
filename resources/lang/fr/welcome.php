@@ -66,7 +66,7 @@ return [
     "testimonial5_text" => "Un week-end charmant. Bien que la structure soit complètement immergée dans la verdure, il n'y a aucun problème avec les insectes ou autres animaux. Petit-déjeuner bien servi. Nettoyage top. Disponibilité et courtoisie de Simona qui nous a accueillis et choyés pendant tout le séjour. Fortement recommandé !",
     "testimonial6_name" => "Giacomo",
     "testimonial6_country" => "Italie",
-    "testimonial6_text" => "<b>Exceptionnel</b> Tout parfait, villa très propre, petit-déjeuner excellent et toujours varié <br /><br />Simona très gentille !",
+    "testimonial6_text" => "Exceptionnel Tout parfait, villa très propre, petit-déjeuner excellent et toujours varié. Simona très gentille !",
     "testimonial7_name" => "Stella",
     "testimonial7_country" => "Italie",
     "testimonial7_text" => "Structure très belle et soignée dans les moindres détails, idéale pour ceux qui veulent se détendre et rechercher uniquement le relax. Jacuzzi chauffée et intimité des chambres fantastique. Personnel très attentif à satisfaire toutes les demandes des clients, bravo !",
@@ -77,7 +77,7 @@ return [
     "testimonial9_country" => "Italie",
     "testimonial9_text" => "Le resort est très très beau. Les villas avec vue sur le vignoble sont parfaites pour ceux qui recherchent détente et nature. Chacune dispose d'un jacuzzi privé et d'une magnifique piscine à débordement avec vue sur le vignoble pour profiter d'un coucher de soleil époustouflant. La propriétaire a été très gentille en servant le petit-déjeuner directement dans la villa. À revenir",
 
-    "foto_title" => "PHOTOS",
+    "foto_title" => "Photos",
     
     "footer_links_title" => "Liens",
     "footer_home" => "Accueil",

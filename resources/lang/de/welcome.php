@@ -66,7 +66,7 @@ return [
     "testimonial5_text" => "Ein wunderschönes Wochenende. Obwohl die Struktur komplett im Grünen liegt, gibt es keine Probleme mit Insekten oder anderen Tieren. Gut serviertes Frühstück. Top Reinigung. Freundlichkeit und Höflichkeit von Simona, die uns während des gesamten Aufenthalts verwöhnt hat. Sehr empfehlenswert!",
     "testimonial6_name" => "Giacomo",
     "testimonial6_country" => "Italien",
-    "testimonial6_text" => "<b>Außergewöhnlich</b> Alles perfekt, Villa sehr sauber, Frühstück ausgezeichnet und immer abwechslungsreich <br /><br />Simona sehr freundlich!",
+    "testimonial6_text" => "Außergewöhnlich Alles perfekt, Villa sehr sauber, Frühstück ausgezeichnet und immer abwechslungsreich. Simona sehr freundlich!",
     "testimonial7_name" => "Stella",
     "testimonial7_country" => "Italien",
     "testimonial7_text" => "Sehr schöne und bis ins kleinste Detail gepflegte Struktur, ideal für alle, die nur Entspannung suchen. Beheizter Jacuzzi und Privatsphäre der Zimmer fantastisch. Personal sehr aufmerksam, um alle Kundenwünsche zu erfüllen, gut gemacht!",
@@ -77,7 +77,7 @@ return [
     "testimonial9_country" => "Italien",
     "testimonial9_text" => "Das Resort ist sehr, sehr schön. Die Villen mit Blick auf den Weinberg sind perfekt für alle, die Entspannung und Natur suchen. Jede verfügt über einen privaten Jacuzzi und einen wunderschönen Infinity-Pool mit Blick auf den Weinberg, um einen atemberaubenden Sonnenuntergang zu genießen. Die Besitzerin war sehr freundlich und servierte das Frühstück direkt in der Villa. Wird zurückkehren",
    
-    "foto_title" => "FOTOS",
+    "foto_title" => "Fotos",
    
     "footer_links_title" => "Links",
     "footer_home" => "Startseite",

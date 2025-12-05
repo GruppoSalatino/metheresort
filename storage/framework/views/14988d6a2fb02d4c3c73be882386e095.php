@@ -102,7 +102,8 @@
             <div class="row align-items-center flex-lg-row-reverse">
                 <div class="col-lg-6 mb-4 mb-lg-0">
                     <div class="image-wrapper rounded-4 overflow-hidden shadow-lg">
-                        <img src="<?php echo e(asset('images/malvasia/05-thb.jpg')); ?>" alt="Villetta Malvasia interno" class="img-fluid w-100">
+                        <img src="<?php echo e(asset('images/malvasia/05-thb.jpg')); ?>" alt="Villetta Malvasia interno"
+                            class="img-fluid w-100">
                     </div>
                 </div>
                 <div class="col-lg-6">
@@ -147,7 +148,7 @@
                     'images/malvasia/08-thb.jpg',
                     'images/malvasia/09-thb.jpg',
                 ];
-                // Duplica per effetto infinito - ABBASTANZA PER COPRIRE LO SCHERMO
+                // Duplica per effetto infinito
                 $imagesDuplicated = array_merge($images, $images, $images);
             ?>
 
@@ -195,12 +196,6 @@
             let currentPosition = 0;
             let animationId = null;
             let isPaused = false;
-            let isDragging = false;
-            let dragStartX = 0;
-            let dragStartPosition = 0;
-            let velocity = 0;
-            let lastTime = 0;
-            let lastPosition = 0;
 
             // Velocità in base alla dimensione dello schermo
             const getSpeed = () => {
@@ -221,33 +216,21 @@
 
             // Funzione principale di animazione
             function animateSlider(timestamp) {
-                if (!lastTime) lastTime = timestamp;
-                const deltaTime = timestamp - lastTime;
-                lastTime = timestamp;
-
-                if (!isPaused && !isDragging) {
+                if (!isPaused) {
                     currentPosition -= speed;
 
-                    // QUANDO il primo set di slide è completamente fuori dallo schermo,
-                    // resetta la posizione SENZA interruzioni visibili
+                    // Reset della posizione quando il primo set è fuori dallo schermo
                     if (Math.abs(currentPosition) >= totalWidth) {
                         currentPosition = 0;
                     }
 
                     updateSliderPosition();
-                } else if (isDragging) {
-                    // Inerzia dopo il drag
-                    if (Math.abs(velocity) > 0.01) {
-                        currentPosition += velocity;
-                        velocity *= 0.95;
-                        updateSliderPosition();
-                    }
                 }
 
                 animationId = requestAnimationFrame(animateSlider);
             }
 
-            // Funzione per aggiornare la posizione di entrambi gli slider
+            // Funzione per aggiornare la posizione degli slider
             function updateSliderPosition() {
                 mainSlider.style.transform = `translateX(${currentPosition}px)`;
                 if (clone) {
@@ -258,7 +241,7 @@
             // Avvia l'animazione
             requestAnimationFrame(animateSlider);
 
-            // Pausa al mouseover
+            // Pausa al mouseover (opzionale)
             sliderContainer.addEventListener('mouseenter', () => {
                 isPaused = true;
             });
@@ -267,70 +250,7 @@
                 isPaused = false;
             });
 
-            // Drag per mobile (touch)
-            sliderContainer.addEventListener('touchstart', (e) => {
-                isDragging = true;
-                dragStartX = e.touches[0].clientX;
-                dragStartPosition = currentPosition;
-                velocity = 0;
-                lastTime = Date.now();
-                lastPosition = currentPosition;
-                e.preventDefault();
-            });
-
-            sliderContainer.addEventListener('touchmove', (e) => {
-                if (!isDragging) return;
-
-                const touchX = e.touches[0].clientX;
-                const deltaX = touchX - dragStartX;
-                currentPosition = dragStartPosition + deltaX;
-
-                // Calcola velocità per inerzia
-                const now = Date.now();
-                const deltaTime = now - lastTime || 1;
-                velocity = (currentPosition - lastPosition) / deltaTime * 16;
-                lastPosition = currentPosition;
-                lastTime = now;
-
-                updateSliderPosition();
-                e.preventDefault();
-            });
-
-            sliderContainer.addEventListener('touchend', () => {
-                isDragging = false;
-            });
-
-            // Drag per desktop (mouse)
-            sliderContainer.addEventListener('mousedown', (e) => {
-                isDragging = true;
-                dragStartX = e.clientX;
-                dragStartPosition = currentPosition;
-                velocity = 0;
-                lastTime = Date.now();
-                lastPosition = currentPosition;
-                e.preventDefault();
-            });
-
-            document.addEventListener('mousemove', (e) => {
-                if (!isDragging) return;
-
-                const deltaX = e.clientX - dragStartX;
-                currentPosition = dragStartPosition + deltaX;
-
-                const now = Date.now();
-                const deltaTime = now - lastTime || 1;
-                velocity = (currentPosition - lastPosition) / deltaTime * 16;
-                lastPosition = currentPosition;
-                lastTime = now;
-
-                updateSliderPosition();
-            });
-
-            document.addEventListener('mouseup', () => {
-                isDragging = false;
-            });
-
-            // Lightbox functions (rimangono uguali)
+            // Lightbox functions
             window.openLightbox = function(src) {
                 document.getElementById('lightboxImage').src = src;
                 document.getElementById('lightbox').style.display = 'flex';
@@ -351,23 +271,6 @@
                 }
             }
 
-            // Navigazione con frecce
-            window.moveSlider = function(direction) {
-                const moveAmount = slideWidth * 3; // Muovi 3 slide alla volta
-                currentPosition -= direction * moveAmount;
-
-                // Smooth transition
-                mainSlider.style.transition = 'transform 0.5s ease';
-                if (clone) clone.style.transition = 'transform 0.5s ease';
-
-                updateSliderPosition();
-
-                setTimeout(() => {
-                    mainSlider.style.transition = '';
-                    if (clone) clone.style.transition = '';
-                }, 500);
-            }
-
             // Chiudi lightbox con ESC
             document.addEventListener('keydown', function(e) {
                 if (e.key === 'Escape') {
@@ -375,18 +278,8 @@
                 }
             });
 
-            // Previeni scroll durante il drag
-            sliderContainer.addEventListener('wheel', function(e) {
-                if (isDragging) {
-                    e.preventDefault();
-                }
-            }, {
-                passive: false
-            });
-
-            // Reset della posizione se la finestra viene ridimensionata
+            // Reset della posizione al resize
             window.addEventListener('resize', function() {
-                // Se siamo in una posizione "impossibile", resetta
                 if (Math.abs(currentPosition) >= totalWidth * 2) {
                     currentPosition = 0;
                     updateSliderPosition();
@@ -394,7 +287,6 @@
             });
         });
     </script>
-
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH /test.metheresort.it/resources/views/pages/Villette/malvasia.blade.php ENDPATH**/ ?>

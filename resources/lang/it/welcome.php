@@ -65,7 +65,7 @@ return [
     "testimonial5_text" => "Un incantevole weekend. Nonostante la struttura sia completamente immersa nel verde, non si ha alcun disagio per insetti o altri animali. Colazione ben servita. Pulizia top. Disponibilità e cortesia di Simona che ci ha accolti e coccolati per tutto il tempo del soggiorno. Super consigliato!",
     "testimonial6_name" => "Giacomo",
     "testimonial6_country" => "Italia",
-    "testimonial6_text" => "<b>Eccezionale</b> Tutto perfetto, villetta pulitissima, colazione ottima e sempre varia <br /><br />Simona gentilissima!",
+    "testimonial6_text" => "Eccezionale Tutto perfetto, villetta pulitissima, colazione ottima e sempre varia. Simona gentilissima!",
     "testimonial7_name" => "Stella",
     "testimonial7_country" => "Italia",
     "testimonial7_text" => "Struttura molto bella e curata nei minimi particolari ideale per chi vuole staccare e cercare solo relax. Fantastica la jacuzzi riscaldata e la privacy delle stanze. Personale molto attento a soddisfare tutte le richieste dei clienti complimenti alla prossima",
@@ -76,7 +76,7 @@ return [
     "testimonial9_country" => "Italia",
     "testimonial9_text" => "Il resort è molto molto bello. Per cominciare è immerso in un verde curatissimo e le villette a vista sul vigneto sono il top per chi cerca relax e natura. Come se non bastasse ognuna ha una vasca idromassaggio privata e in più una bellissima piscina a filo che si affaccia sul vigneto per godersi un tramonto mozzafiato. La proprietaria è stata gentilissima a servirci la colazione direttamente a casa. Da ritornarci",
 
-    "foto_title" => "FOTO",
+    "foto_title" => "Foto",
     
     "footer_reception_hours" => "Orario reception: Dalle 08:00 alle 20:00 (Estivo), dalle 08:00 alle 18:00 (Invernale). Check-out entro le ore 11:00, check-in dalle 15:00 alle 18:00.",
     "footer_links_title" => "Links",

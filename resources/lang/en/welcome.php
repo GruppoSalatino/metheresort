@@ -67,7 +67,7 @@ return [
     'testimonial5_text' => 'A lovely weekend. Even though the structure is completely immersed in greenery, there are no issues with insects or other animals. Well-served breakfast. Top cleaning. Availability and courtesy of Simona who welcomed and pampered us during the entire stay. Highly recommended!',
     'testimonial6_name' => 'Giacomo',
     'testimonial6_country' => 'Italy',
-    'testimonial6_text' => '<b>Exceptional</b> Everything perfect, villa very clean, excellent breakfast and always varied <br /><br />Simona very kind!',
+    'testimonial6_text' => 'Exceptional Everything perfect, villa very clean, excellent breakfast and always varied. Simona very kind!',
     'testimonial7_name' => 'Stella',
     'testimonial7_country' => 'Italy',
     'testimonial7_text' => 'Very beautiful and well-kept structure, ideal for those seeking only relaxation. Heated jacuzzi and room privacy are fantastic. Staff very attentive to satisfy all customer requests, well done!',
@@ -78,7 +78,7 @@ return [
     'testimonial9_country' => 'Italy',
     'testimonial9_text' => 'The resort is very very beautiful. The villas overlooking the vineyard are perfect for those seeking relaxation and nature. Each has a private jacuzzi and a beautiful infinity pool overlooking the vineyard to enjoy a breathtaking sunset. The owner was very kind serving breakfast directly to the villa. Will return',
 
-    'foto_title' => 'PHOTOS',
+    'foto_title' => 'Photos',
 
     'footer_reception_hours' => 'Reception hours: From 08:00 to 20:00 (Summer), from 08:00 to 18:00 (Winter). Check-out by 11:00, check-in from 15:00 to 18:00.',
     'footer_links_title' => 'Links',

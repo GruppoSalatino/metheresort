@@ -1,219 +1,437 @@
 /* FotoSlider.css - VERSIONE CORRETTA */
 .foto-slider {
-  padding: 60px 0;
-  background: linear-gradient(120deg, #fdfaf6, #f7f3ec);
-  overflow: hidden;
-  font-family: "Playfair Display", serif;
-  position: relative;
+    padding: 60px 0;
+    background: linear-gradient(135deg, #fdfaf6 0%, #f9f6f1 100%);
+    overflow: hidden;
+    font-family: "Playfair Display", serif;
+    position: relative;
 }
 
 .slider-header h2 {
-  font-size: 2.5rem;
-  color: #2c2a29;
-  margin-bottom: 10px;
-  text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700; /* Aggiunto per consistenza */
+    color: var(--color-secondary);
+    margin-bottom: 10px;
+    text-align: center;
 }
 
 .foto-lines {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 50px;
 }
 
 .foto-lines span:first-child {
-  width: 150px;
-  height: 4px;
-  background: linear-gradient(90deg, #bfad89, #877a58);
-  border-radius: 2px;
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--color-accent),
+        var(--color-accent-hover)
+    );
+    border-radius: 2px;
 }
 
 .foto-lines span:last-child {
-  width: 100px;
-  height: 4px;
-  background: linear-gradient(90deg, #bfad89, #877a58);
-  border-radius: 2px;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--color-accent),
+        var(--color-accent-hover)
+    );
+    border-radius: 2px;
 }
 
 .slider-container {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  padding: 20px 0;
-  height: 220px; /* Altezza fissa per prevenire sovrapposizioni */
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+    height: 220px; /* Altezza fissa per prevenire sovrapposizioni */
 }
 
 .slider-wrapper-infinite {
-  display: flex;
-  gap: 20px;
-  user-select: none;
-  will-change: transform;
-  position: absolute;
-  top: 20px;
-  left: 0;
-  /* Rimuovi transizione di default per l'animazione JS */
+    display: flex;
+    gap: 20px;
+    user-select: none;
+    will-change: transform;
+    position: absolute;
+    top: 20px;
+    left: 0;
+    /* Rimuovi transizione di default per l'animazione JS */
 }
 
 .slider-wrapper-infinite.clone {
-  left: 100%; /* Posizione iniziale del clone */
+    left: 100%; /* Posizione iniziale del clone */
 }
 
 .foto-slide {
-  position: relative;
-  flex: 0 0 auto;
-  width: 260px;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-  cursor: pointer;
-  /* Rimuovi transizione qui per performance */
+    position: relative;
+    flex: 0 0 auto;
+    width: 260px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(26, 60, 79, 0.15);
+    cursor: pointer;
+    border: 1px solid rgba(197, 165, 114, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.foto-slide:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(26, 60, 79, 0.25);
+    border-color: rgba(197, 165, 114, 0.3);
 }
 
 .foto-slide img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease; /* Solo per hover */
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
 }
 
 .foto-slide:hover img {
-  transform: scale(1.05);
+    transform: scale(1.05);
 }
 
 .foto-slide .overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: rgba(0,0,0,0.25);
-  pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: rgba(26, 60, 79, 0.3); /* Usa color-secondary con opacità */
+    pointer-events: none;
 }
 
 .foto-slide:hover .overlay {
-  opacity: 1;
+    opacity: 1;
 }
 
 .icon-foto {
-  font-size: 2rem;
-  color: #fff;
+    font-size: 2rem;
+    color: #fff;
 }
 
 /* Lightbox - rimane uguale */
 .lightbox {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.85);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  opacity: 0;
-  animation: fadeIn 0.3s ease forwards;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    animation: fadeIn 0.3s ease forwards;
 }
 
 .lightbox img {
-  max-width: 90%;
-  max-height: 90%;
-  border-radius: 12px;
-  object-fit: contain;
-  transform: scale(0.9);
-  animation: scaleIn 0.3s ease 0.1s forwards;
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+    object-fit: contain;
+    transform: scale(0.9);
+    animation: scaleIn 0.3s ease 0.1s forwards;
 }
 
 .lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background: rgba(255,255,255,0.1);
-  border: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  color: white;
-  font-size: 1.5rem;
-  cursor: pointer;
-  transition: background 0.3s ease;
-  z-index: 10000;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(197, 165, 114, 0.2); /* Usa color-accent */
+    border: 1px solid rgba(197, 165, 114, 0.3);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .lightbox-close:hover {
-  background: rgba(255,255,255,0.2);
+    background: rgba(197, 165, 114, 0.4);
+    border-color: rgba(197, 165, 114, 0.5);
+    transform: scale(1.1);
 }
 
 /* Navigazione */
 .slider-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(191, 173, 137, 0.8);
-  border: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 10;
-  transition: all 0.3s ease;
-  opacity: 0.7;
-  font-size: 1.5rem;
-  color: white;
-  font-weight: bold;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(197, 165, 114, 0.8); /* Usa color-accent */
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+    font-size: 1.5rem;
+    color: white;
+    font-weight: bold;
 }
 
 .slider-nav:hover {
-  background: rgba(191, 173, 137, 1);
-  opacity: 1;
-  transform: translateY(-50%) scale(1.1);
+    background: var(--color-accent-hover);
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
 }
 
 .slider-nav.prev {
-  left: 10px;
+    left: 10px;
 }
 
 .slider-nav.next {
-  right: 10px;
+    right: 10px;
 }
 
 /* Animazioni */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes scaleIn {
-  from { transform: scale(0.9); }
-  to { transform: scale(1); }
+    from {
+        transform: scale(0.9);
+    }
+    to {
+        transform: scale(1);
+    }
 }
 
 /* Responsive */
 @media (min-width: 2560px) {
-  .foto-slider { padding: 80px 0; }
-  .slider-header h2 { font-size: 3.5rem; }
-  .foto-slide { width: 320px; }
-  .foto-slide img { height: 220px; }
-  .slider-wrapper-infinite { gap: 30px; }
-  .slider-container { height: 260px; }
+    .foto-slider {
+        padding: 80px 0;
+    }
+
+    .slider-header h2 {
+        font-size: 3.5rem;
+    }
+
+    .foto-slide {
+        width: 320px;
+    }
+
+    .foto-slide img {
+        height: 220px;
+    }
+
+    .slider-wrapper-infinite {
+        gap: 30px;
+    }
+
+    .slider-container {
+        height: 260px;
+    }
+
+    .slider-nav {
+        width: 50px;
+        height: 50px;
+        font-size: 1.8rem;
+    }
+
+    .slider-nav.prev {
+        left: 20px;
+    }
+
+    .slider-nav.next {
+        right: 20px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .foto-slider {
+        padding: 50px 0;
+    }
+
+    .slider-header h2 {
+        font-size: 2.2rem;
+    }
+
+    .foto-lines {
+        margin-bottom: 40px;
+    }
+
+    .foto-lines span:first-child {
+        width: 130px;
+    }
+
+    .foto-lines span:last-child {
+        width: 90px;
+    }
+}
+
+@media (max-width: 992px) {
+    .slider-header h2 {
+        font-size: 2rem;
+    }
+
+    .slider-container {
+        height: 200px;
+        padding: 15px 0;
+    }
+
+    .foto-slide {
+        width: 220px;
+    }
+
+    .foto-slide img {
+        height: 150px;
+    }
+
+    .slider-wrapper-infinite {
+        gap: 15px;
+        top: 15px;
+    }
 }
 
 @media (max-width: 768px) {
-  .slider-nav { display: none; }
-  .foto-slider { padding: 40px 0; }
-  .slider-header h2 { font-size: 2rem; }
-  .foto-slide { width: 180px; }
-  .foto-slide img { height: 130px; }
-  .slider-wrapper-infinite { gap: 15px; }
-  .slider-container { height: 170px; }
+    .slider-nav {
+        display: none;
+    }
+
+    .foto-slider {
+        padding: 40px 0;
+    }
+
+    .slider-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .foto-slide {
+        width: 180px;
+    }
+
+    .foto-slide img {
+        height: 130px;
+    }
+
+    .slider-wrapper-infinite {
+        gap: 15px;
+    }
+
+    .slider-container {
+        height: 170px;
+    }
+
+    .foto-lines {
+        margin-bottom: 35px;
+    }
+
+    .foto-lines span:first-child {
+        width: 120px;
+    }
+
+    .foto-lines span:last-child {
+        width: 80px;
+    }
+}
+
+@media (max-width: 576px) {
+    .foto-slider {
+        padding: 35px 0;
+    }
+
+    .slider-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .foto-slide {
+        width: 160px;
+    }
+
+    .foto-slide img {
+        height: 110px;
+    }
+
+    .slider-wrapper-infinite {
+        gap: 12px;
+    }
+
+    .slider-container {
+        height: 140px;
+    }
+
+    .foto-lines {
+        margin-bottom: 30px;
+    }
+
+    .foto-lines span:first-child {
+        width: 110px;
+        height: 3px;
+    }
+
+    .foto-lines span:last-child {
+        width: 75px;
+        height: 3px;
+    }
+}
+
+@media (max-width: 400px) {
+    .foto-slider {
+        padding: 30px 0;
+    }
+
+    .slider-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .foto-slide {
+        width: 140px;
+    }
+
+    .foto-slide img {
+        height: 95px;
+    }
+
+    .slider-wrapper-infinite {
+        gap: 10px;
+    }
+
+    .slider-container {
+        height: 125px;
+    }
+}
+
+/* Variante opzionale per sfondi scuri */
+.foto-slider.dark-variant {
+    background: linear-gradient(
+        135deg,
+        var(--color-bg-offcanvas) 0%,
+        rgba(32, 50, 65, 0.95) 100%
+    );
+}
+
+.foto-slider.dark-variant .slider-header h2 {
+    color: var(--color-primary);
 }
