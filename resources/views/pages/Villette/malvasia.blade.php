@@ -289,6 +289,4 @@
             });
         });
     </script>
-
-
 @endsection
