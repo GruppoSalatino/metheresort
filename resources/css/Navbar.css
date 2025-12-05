@@ -1076,22 +1076,22 @@
     }
 
     .offcanvas .language-dropdown-mobile .dropdown-toggle {
-        font-size: 0.68rem !important; /* MODIFICATO: aumentato da 0.6rem */
+        font-size: 0.70rem !important; /* MODIFICATO: aumentato da 0.6rem */
     }
 
     .offcanvas .language-dropdown-mobile .dropdown-item {
-        font-size: 0.66rem !important; /* MODIFICATO: aumentato da 0.56rem */
+        font-size: 0.70rem !important; /* MODIFICATO: aumentato da 0.56rem */
         padding: 0.35rem 0.6rem;
     }
 
     .mobile-dropdown-menu .dropdown-item {
-        font-size: 0.66rem !important; /* MODIFICATO: aumentato da 0.56rem */
+        font-size: 0.70rem !important; /* MODIFICATO: aumentato da 0.56rem */
         padding: 0.35rem 0.6rem;
     }
 
     /* Button */
     .offcanvas .btn-accent {
-        font-size: 0.68rem !important; /* MODIFICATO: aumentato da 0.6rem */
+        font-size: 0.70rem !important; /* MODIFICATO: aumentato da 0.6rem */
         padding: 0.25rem 0.4rem;
         margin-top: 0.8rem;
     }
