@@ -24,6 +24,13 @@
                     id="languageDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                     <span class="me-1">{{ $locales[$currentLocale]['emoji'] }}</span>
                     {{ strtoupper($currentLocale) }}
+                    <span class="dropdown-arrow ms-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-chevron-down" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+                        </svg>
+                    </span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
                     @foreach ($locales as $code => $locale)
@@ -56,6 +63,13 @@
                     <a class="nav-link dropdown-toggle" id="nav-villette" href="#" role="button"
                         data-bs-toggle="dropdown" data-i18n="LE_VILLETTE">
                         {{ __('welcome.LE_VILLETTE') }}
+                        <span class="dropdown-arrow ms-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-chevron-down" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                    d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+                            </svg>
+                        </span>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="{{ url('/malvasia') }}">MALVASIA</a></li>
@@ -69,6 +83,13 @@
                     <a class="nav-link dropdown-toggle" id="nav-servizi" href="#" role="button"
                         data-bs-toggle="dropdown" data-i18n="SERVIZI">
                         {{ __('welcome.SERVIZI') }}
+                        <span class="dropdown-arrow ms-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-chevron-down" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                    d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+                            </svg>
+                        </span>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="{{ url('/ristorante') }}"
@@ -84,12 +105,19 @@
                         data-i18n="CONTATTI">{{ __('welcome.CONTATTI') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url('/faq') }}" data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
+                    <a class="nav-link" href="{{ url('/faq') }}"
+                        data-i18n="F.A.Q.">{{ __('welcome.F.A.Q.') }}</a>
                 </li>
             </ul>
-            <!-- Bottone Prenota visibile e separato -->
-            <a class="btn btn-accent ms-3" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal"
-                data-i18n="PRENOTA">
+            <!-- Bottone Prenota normale per schermi grandi (>= 1200px) -->
+            <a class="btn btn-accent ms-3 d-none d-xl-inline-block" href="#" data-bs-toggle="modal"
+                data-bs-target="#prenotaModal" data-i18n="PRENOTA">
+                {{ __('welcome.PRENOTA') }}
+            </a>
+
+            <!-- Bottone Prenota compatto per schermi medi (992px - 1199px) -->
+            <a class="btn btn-accent btn-accent-compact ms-2 d-none d-lg-inline-block d-xl-none" href="#"
+                data-bs-toggle="modal" data-bs-target="#prenotaModal" data-i18n="PRENOTA">
                 {{ __('welcome.PRENOTA') }}
             </a>
         </div>
@@ -112,7 +140,13 @@
                 id="mobileLanguageDropdown">
                 <span class="me-1">{{ $locales[$currentLocale]['emoji'] }}</span>
                 {{ strtoupper($currentLocale) }}
-                <span class="dropdown-arrow">▼</span>
+                <span class="dropdown-arrow ms-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                        class="bi bi-chevron-down" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+                    </svg>
+                </span>
             </a>
             <ul class="dropdown-menu" aria-labelledby="mobileLanguageDropdown">
                 @foreach ($locales as $code => $locale)
@@ -136,7 +170,13 @@
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"
                     data-i18n="LE_VILLETTE">
                     <span>{{ __('welcome.LE_VILLETTE') }}</span>
-                    <span class="dropdown-arrow" style="font-size: 0.7rem;">▼</span>
+                    <span class="dropdown-arrow ms-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-chevron-down" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+                        </svg>
+                    </span>
                 </a>
                 <div class="mobile-dropdown-container">
                     <ul class="mobile-dropdown-menu">
@@ -152,29 +192,24 @@
                 <a class="nav-link dropdown-toggle mobile-dropdown-trigger" href="javascript:void(0);"
                     data-i18n="SERVIZI">
                     <span>{{ __('welcome.SERVIZI') }}</span>
-                    <span class="dropdown-arrow" style="font-size: 0.7rem;">▼</span>
+                    <span class="dropdown-arrow ms-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-chevron-down" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708" />
+                        </svg>
+                    </span>
                 </a>
                 <div class="mobile-dropdown-container">
                     <ul class="mobile-dropdown-menu">
-                        <li><a class="dropdown-item" href="{{ url('/ristorante') }}" data-i18n="RISTORANTE">{{ __('welcome.RISTORANTE') }}</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/minutolo') }}" data-i18n="EVENTI">{{ __('welcome.EVENTI') }}</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/verdeca') }}" data-i18n="RESORT&SPA">{{ __('welcome.RESORT&SPA') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/ristorante') }}"
+                                data-i18n="RISTORANTE">{{ __('welcome.RISTORANTE') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/eventi') }}"
+                                data-i18n="EVENTI">{{ __('welcome.EVENTI') }}</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/resort&spa') }}"
+                                data-i18n="RESORT&SPA">{{ __('welcome.RESORT&SPA') }}</a></li>
                     </ul>
                 </div>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link dropdown-toggle" id="nav-servizi" href="#" role="button"
-                    data-bs-toggle="dropdown" data-i18n="SERVIZI">
-                    {{ __('welcome.SERVIZI') }}
-                </a>
-                <ul class="dropdown-menu dropdown-menu-end">
-                    <li><a class="dropdown-item" href="{{ url('/ristorante') }}"
-                            data-i18n="RISTORANTE">{{ __('welcome.RISTORANTE') }}</a></li>
-                    <li><a class="dropdown-item" href="{{ url('/eventi') }}"
-                            data-i18n="EVENTI">{{ __('welcome.EVENTI') }}</a></li>
-                    <li><a class="dropdown-item" href="{{ url('/resort&spa') }}"
-                            data-i18n="RESORT&SPA">{{ __('welcome.RESORT&SPA') }}</a></li>
-                </ul>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="{{ url('/contatti') }}"
@@ -217,6 +252,118 @@
 
         const baseUrl = "{{ url('/') }}"; // Laravel base URL (gestisce eventuale /public)
 
+        // Funzione per cambiare l'icona
+        function updateDropdownIcon(arrowElement, isOpen) {
+            if (arrowElement) {
+                if (isOpen) {
+                    arrowElement.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-up" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z"/>
+                        </svg>
+                    `;
+                } else {
+                    arrowElement.innerHTML = `
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+                        </svg>
+                    `;
+                }
+            }
+        }
+
+        // --- Rimuovi frecce Bootstrap native ---
+        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+            // Rimuovi la freccia Bootstrap
+            toggle.classList.add('no-bootstrap-arrow');
+        });
+
+        // --- Gestione rotazione icone dropdown desktop ---
+        const desktopDropdowns = document.querySelectorAll('#header .nav-item.dropdown, .language-dropdown');
+
+        desktopDropdowns.forEach(dropdown => {
+            const toggle = dropdown.querySelector('.dropdown-toggle');
+            const arrow = dropdown.querySelector('.dropdown-arrow');
+
+            if (toggle && arrow) {
+                // Gestione eventi Bootstrap per desktop
+                dropdown.addEventListener('show.bs.dropdown', function() {
+                    updateDropdownIcon(arrow, true);
+                });
+
+                dropdown.addEventListener('hide.bs.dropdown', function() {
+                    updateDropdownIcon(arrow, false);
+                });
+            }
+        });
+
+        // Gestione hover per desktop (solo per menu principale)
+        if (window.innerWidth >= 992) {
+            const mainMenuDropdowns = document.querySelectorAll('#header .navbar-nav .nav-item.dropdown');
+
+            mainMenuDropdowns.forEach(dropdown => {
+                const arrow = dropdown.querySelector('.dropdown-arrow');
+
+                dropdown.addEventListener('mouseenter', function() {
+                    if (arrow) {
+                        updateDropdownIcon(arrow, true);
+                    }
+                });
+
+                dropdown.addEventListener('mouseleave', function() {
+                    // Controlla se il dropdown è effettivamente aperto (show)
+                    if (!dropdown.classList.contains('show') && arrow) {
+                        updateDropdownIcon(arrow, false);
+                    }
+                });
+            });
+
+            // Per il dropdown lingua (hover)
+            const langDropdown = document.querySelector('.language-dropdown');
+            if (langDropdown) {
+                const langArrow = langDropdown.querySelector('.dropdown-arrow');
+
+                langDropdown.addEventListener('mouseenter', function() {
+                    if (langArrow) {
+                        updateDropdownIcon(langArrow, true);
+                    }
+                });
+
+                langDropdown.addEventListener('mouseleave', function() {
+                    if (!langDropdown.classList.contains('show') && langArrow) {
+                        updateDropdownIcon(langArrow, false);
+                    }
+                });
+            }
+        }
+
+        // Gestione resize per togglare comportamento hover
+        window.addEventListener('resize', function() {
+            const allDropdowns = document.querySelectorAll(
+                '#header .nav-item.dropdown, .language-dropdown');
+
+            allDropdowns.forEach(dropdown => {
+                const arrow = dropdown.querySelector('.dropdown-arrow');
+                if (arrow) {
+                    if (window.innerWidth >= 992) {
+                        // Desktop: rotazione su hover per menu principale
+                        if (dropdown.classList.contains('show') ||
+                            dropdown.matches(':hover')) {
+                            updateDropdownIcon(arrow, true);
+                        } else {
+                            updateDropdownIcon(arrow, false);
+                        }
+                    } else {
+                        // Mobile: rotazione solo se show
+                        if (dropdown.classList.contains('show')) {
+                            updateDropdownIcon(arrow, true);
+                        } else {
+                            updateDropdownIcon(arrow, false);
+                        }
+                    }
+                }
+            });
+        });
+
         // --- Dropdown Villette mobile ---
         const triggers = document.querySelectorAll('.mobile-dropdown-trigger');
         triggers.forEach(trigger => {
@@ -232,7 +379,7 @@
                                 .querySelector('.dropdown-arrow');
                             openContainer.style.height = openContainer.offsetHeight + 'px';
                             openContainer.style.overflow = 'hidden';
-                            if (openArrow) openArrow.style.transform = 'rotate(0deg)';
+                            updateDropdownIcon(openArrow, false);
                             setTimeout(() => openContainer.style.transition =
                                 'height 0.3s ease', 10);
                             setTimeout(() => openContainer.style.height = '0px', 20);
@@ -249,7 +396,7 @@
                 if (isOpen) {
                     container.style.height = container.offsetHeight + 'px';
                     container.style.overflow = 'hidden';
-                    if (arrow) arrow.style.transform = 'rotate(0deg)';
+                    updateDropdownIcon(arrow, false);
                     setTimeout(() => container.style.transition = 'height 0.3s ease', 10);
                     setTimeout(() => container.style.height = '0px', 20);
                     setTimeout(() => {
@@ -265,7 +412,7 @@
                     const contentHeight = container.scrollHeight;
                     container.style.height = '0px';
                     container.style.overflow = 'hidden';
-                    if (arrow) arrow.style.transform = 'rotate(180deg)';
+                    updateDropdownIcon(arrow, true);
                     setTimeout(() => container.style.transition = 'height 0.3s ease', 10);
                     setTimeout(() => container.style.height = contentHeight + 'px', 20);
                     setTimeout(() => {
@@ -287,11 +434,11 @@
                 if (isOpen) {
                     langMenu.classList.remove('show');
                     langMenu.style.height = '0px';
-                    if (arrow) arrow.style.transform = 'rotate(0deg)';
+                    updateDropdownIcon(arrow, false);
                 } else {
                     langMenu.classList.add('show');
                     langMenu.style.height = langMenu.scrollHeight + 'px';
-                    if (arrow) arrow.style.transform = 'rotate(180deg)';
+                    updateDropdownIcon(arrow, true);
                 }
             });
         }
@@ -306,7 +453,7 @@
                     trigger.contains(e.target)) {
                     container.style.height = container.offsetHeight + 'px';
                     container.style.overflow = 'hidden';
-                    if (arrow) arrow.style.transform = 'rotate(0deg)';
+                    updateDropdownIcon(arrow, false);
                     setTimeout(() => container.style.transition = 'height 0.3s ease', 10);
                     setTimeout(() => container.style.height = '0px', 20);
                     setTimeout(() => {
@@ -327,7 +474,7 @@
                     .contains(e.target)) {
                     langMenu.classList.remove('show');
                     langMenu.style.height = '0px';
-                    if (arrow) arrow.style.transform = 'rotate(0deg)';
+                    updateDropdownIcon(arrow, false);
                 }
             }
         });
@@ -344,10 +491,34 @@
                 this.classList.add('active');
 
                 // Aggiorna dropdown corrente (desktop e mobile)
+                const desktopLangArrow = document.querySelector(
+                    '#languageDropdown .dropdown-arrow');
+                const mobileLangArrow = document.querySelector(
+                    '#mobileLanguageDropdown .dropdown-arrow');
+
+                if (desktopLangArrow) {
+                    updateDropdownIcon(desktopLangArrow, false); // Reset icon
+                }
+
                 document.querySelector('#languageDropdown').innerHTML =
-                    `<span class="me-1">${localesData[locale].emoji}</span>${localesData[locale].label}`;
+                    `<span class="me-1">${localesData[locale].emoji}</span>${localesData[locale].label} 
+                    <span class="dropdown-arrow ms-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+                        </svg>
+                    </span>`;
+
+                if (mobileLangArrow) {
+                    updateDropdownIcon(mobileLangArrow, false); // Reset icon
+                }
+
                 document.querySelector('#mobileLanguageDropdown').innerHTML =
-                    `<span class="me-1">${localesData[locale].emoji}</span>${localesData[locale].label} <span class="dropdown-arrow">▼</span>`;
+                    `<span class="me-1">${localesData[locale].emoji}</span>${localesData[locale].label} 
+                    <span class="dropdown-arrow ms-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-down" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708"/>
+                        </svg>
+                    </span>`;
 
                 // Aggiorna visibilità delle lingue nel dropdown
                 document.querySelectorAll(
