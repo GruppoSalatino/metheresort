@@ -49,7 +49,7 @@
         </div>
 
         <!-- Hamburger mobile -->
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
+        <button class="navbar-toggler border-0 fs-5" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
             aria-controls="mobileMenu" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
