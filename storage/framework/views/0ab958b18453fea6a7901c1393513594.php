@@ -8,7 +8,7 @@
         </div>
     </div>
 
-    <div class="slider-container">
+    <div class="slider-container" id="sliderContainer">
         <?php
             $images = [
                 'images/home/home-1-thb.jpg',
@@ -21,7 +21,7 @@
                 'images/home/home-8-thb.jpg',
                 'images/home/home-9-thb.jpg',
             ];
-            // Duplica per effetto infinito
+            // Duplica per effetto infinito - ABBASTANZA PER COPRIRE LO SCHERMO
             $imagesDuplicated = array_merge($images, $images, $images);
         ?>
 
@@ -41,72 +41,59 @@
                 </div>
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
         </div>
-
-        <!-- Clone per effetto infinito smooth -->
-        <div class="slider-wrapper-infinite clone" id="cloneSlider">
-            <?php $__currentLoopData = $imagesDuplicated; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $src): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                <div class="foto-slide" onclick="openLightbox('<?php echo e(asset($src)); ?>')">
-                    <img src="<?php echo e(asset($src)); ?>" alt="Foto <?php echo e(($index % count($images)) + 1); ?>" loading="lazy">
-                    <div class="overlay">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
-                            class="bi bi-camera icon-foto" viewBox="0 0 16 16">
-                            <path
-                                d="M15 12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h1.172a3 3 0 0 0 2.12-.879l.83-.828A1 1 0 0 1 6.827 3h2.344a1 1 0 0 1 .707.293l.828.828A3 3 0 0 0 12.828 5H14a1 1 0 0 1 1 1zM2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4z" />
-                            <path
-                                d="M8 11a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m0 1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 6.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0" />
-                        </svg>
-                    </div>
-                </div>
-            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-        </div>
-
-        <!-- Navigazione (opzionale) -->
-        <button class="slider-nav prev" onclick="moveSlider(-1)">‹</button>
-        <button class="slider-nav next" onclick="moveSlider(1)">›</button>
     </div>
 
     <!-- Lightbox -->
     <div class="lightbox" id="lightbox" onclick="closeLightbox(event)" style="display:none;">
         <button class="lightbox-close" onclick="closeLightbox(event)">×</button>
         <img id="lightboxImage" src="" alt="Lightbox" onclick="event.stopPropagation()">
-        <div class="lightbox-loader" id="lightboxLoader" style="display:none;">Caricamento...</div>
     </div>
 </section>
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        const sliderContainer = document.getElementById('sliderContainer');
         const mainSlider = document.getElementById('mainSlider');
-        const cloneSlider = document.getElementById('cloneSlider');
-        const sliderContainer = document.querySelector('.slider-container');
-
-        let isAnimating = false;
+        
+        // Misura la larghezza di una slide
+        const slideWidth = 260 + 20; // width + gap
+        const totalSlides = 9; // numero di immagini originali
+        const totalWidth = slideWidth * totalSlides;
+        
+        // Crea il clone per l'effetto infinito
+        const clone = mainSlider.cloneNode(true);
+        clone.id = 'cloneSlider';
+        clone.classList.add('clone');
+        sliderContainer.appendChild(clone);
+        
         let currentPosition = 0;
         let animationId = null;
         let isPaused = false;
-        let dragStartX = 0;
         let isDragging = false;
+        let dragStartX = 0;
+        let dragStartPosition = 0;
         let velocity = 0;
         let lastTime = 0;
         let lastPosition = 0;
 
-        // Configurazione velocità in base alla dimensione dello schermo
+        // Velocità in base alla dimensione dello schermo
         const getSpeed = () => {
             const width = window.innerWidth;
-            if (width >= 2560) return 0.3; // Più lento per 4K
+            if (width >= 2560) return 0.3;
             if (width >= 1920) return 0.4;
             if (width >= 1440) return 0.5;
             if (width >= 1024) return 0.6;
-            return 0.8; // Più veloce per mobile
+            return 0.8;
         };
 
         let speed = getSpeed();
 
-        // Aggiorna velocità quando la finestra viene ridimensionata
+        // Aggiorna velocità al resize
         window.addEventListener('resize', () => {
             speed = getSpeed();
         });
 
-        // Funzione per animare lo slider infinito
+        // Funzione principale di animazione
         function animateSlider(timestamp) {
             if (!lastTime) lastTime = timestamp;
             const deltaTime = timestamp - lastTime;
@@ -114,32 +101,38 @@
 
             if (!isPaused && !isDragging) {
                 currentPosition -= speed;
-
-                // Resetta quando il primo slider è completamente fuori vista
-                if (-currentPosition >= mainSlider.offsetWidth) {
+                
+                // QUANDO il primo set di slide è completamente fuori dallo schermo,
+                // resetta la posizione SENZA interruzioni visibili
+                if (Math.abs(currentPosition) >= totalWidth) {
                     currentPosition = 0;
                 }
-
-                mainSlider.style.transform = `translateX(${currentPosition}px)`;
-                cloneSlider.style.transform = `translateX(${currentPosition + mainSlider.offsetWidth}px)`;
+                
+                updateSliderPosition();
             } else if (isDragging) {
-                // Applica l'inerzia dopo il drag
+                // Inerzia dopo il drag
                 if (Math.abs(velocity) > 0.01) {
                     currentPosition += velocity;
-                    velocity *= 0.95; // Attrito
-
-                    mainSlider.style.transform = `translateX(${currentPosition}px)`;
-                    cloneSlider.style.transform = `translateX(${currentPosition + mainSlider.offsetWidth}px)`;
+                    velocity *= 0.95;
+                    updateSliderPosition();
                 }
             }
 
             animationId = requestAnimationFrame(animateSlider);
         }
 
-        // Inizia l'animazione
+        // Funzione per aggiornare la posizione di entrambi gli slider
+        function updateSliderPosition() {
+            mainSlider.style.transform = `translateX(${currentPosition}px)`;
+            if (clone) {
+                clone.style.transform = `translateX(${currentPosition + totalWidth}px)`;
+            }
+        }
+
+        // Avvia l'animazione
         requestAnimationFrame(animateSlider);
 
-        // Controlli mouse per pausa
+        // Pausa al mouseover
         sliderContainer.addEventListener('mouseenter', () => {
             isPaused = true;
         });
@@ -148,34 +141,32 @@
             isPaused = false;
         });
 
-        // Touch e drag per mobile
-        let touchStartX = 0;
-        let touchStartPosition = 0;
-
+        // Drag per mobile (touch)
         sliderContainer.addEventListener('touchstart', (e) => {
             isDragging = true;
-            touchStartX = e.touches[0].clientX;
-            touchStartPosition = currentPosition;
+            dragStartX = e.touches[0].clientX;
+            dragStartPosition = currentPosition;
             velocity = 0;
+            lastTime = Date.now();
+            lastPosition = currentPosition;
+            e.preventDefault();
         });
 
         sliderContainer.addEventListener('touchmove', (e) => {
             if (!isDragging) return;
-
+            
             const touchX = e.touches[0].clientX;
-            const deltaX = touchX - touchStartX;
-            currentPosition = touchStartPosition + deltaX;
-
+            const deltaX = touchX - dragStartX;
+            currentPosition = dragStartPosition + deltaX;
+            
             // Calcola velocità per inerzia
             const now = Date.now();
             const deltaTime = now - lastTime || 1;
             velocity = (currentPosition - lastPosition) / deltaTime * 16;
             lastPosition = currentPosition;
             lastTime = now;
-
-            mainSlider.style.transform = `translateX(${currentPosition}px)`;
-            cloneSlider.style.transform = `translateX(${currentPosition + mainSlider.offsetWidth}px)`;
-
+            
+            updateSliderPosition();
             e.preventDefault();
         });
 
@@ -183,46 +174,46 @@
             isDragging = false;
         });
 
-        // Mouse drag per desktop
+        // Drag per desktop (mouse)
         sliderContainer.addEventListener('mousedown', (e) => {
             isDragging = true;
             dragStartX = e.clientX;
-            touchStartPosition = currentPosition;
+            dragStartPosition = currentPosition;
             velocity = 0;
+            lastTime = Date.now();
+            lastPosition = currentPosition;
             e.preventDefault();
         });
 
         document.addEventListener('mousemove', (e) => {
             if (!isDragging) return;
-
+            
             const deltaX = e.clientX - dragStartX;
-            currentPosition = touchStartPosition + deltaX;
-
+            currentPosition = dragStartPosition + deltaX;
+            
             const now = Date.now();
             const deltaTime = now - lastTime || 1;
             velocity = (currentPosition - lastPosition) / deltaTime * 16;
             lastPosition = currentPosition;
             lastTime = now;
-
-            mainSlider.style.transform = `translateX(${currentPosition}px)`;
-            cloneSlider.style.transform = `translateX(${currentPosition + mainSlider.offsetWidth}px)`;
+            
+            updateSliderPosition();
         });
 
         document.addEventListener('mouseup', () => {
             isDragging = false;
         });
 
-        // Funzioni lightbox
+        // Lightbox functions (rimangono uguali)
         window.openLightbox = function(src) {
             document.getElementById('lightboxImage').src = src;
             document.getElementById('lightbox').style.display = 'flex';
-            document.body.style.overflow = 'hidden'; // Previene scroll body
+            document.body.style.overflow = 'hidden';
         }
 
         window.closeLightbox = function(event) {
             if (event) {
                 event.stopPropagation();
-                // Chiudi solo se clicchi sul backdrop o sul bottone close
                 if (event.target.classList.contains('lightbox') ||
                     event.target.classList.contains('lightbox-close')) {
                     document.getElementById('lightbox').style.display = 'none';
@@ -236,20 +227,18 @@
 
         // Navigazione con frecce
         window.moveSlider = function(direction) {
-            const slideWidth = document.querySelector('.foto-slide').offsetWidth + 20; // width + gap
-            currentPosition -= direction * slideWidth * 3; // Muovi 3 slide alla volta
-
-            // Smooth transition per la navigazione manuale
+            const moveAmount = slideWidth * 3; // Muovi 3 slide alla volta
+            currentPosition -= direction * moveAmount;
+            
+            // Smooth transition
             mainSlider.style.transition = 'transform 0.5s ease';
-            cloneSlider.style.transition = 'transform 0.5s ease';
-
-            mainSlider.style.transform = `translateX(${currentPosition}px)`;
-            cloneSlider.style.transform = `translateX(${currentPosition + mainSlider.offsetWidth}px)`;
-
-            // Rimuovi la transizione dopo l'animazione
+            if (clone) clone.style.transition = 'transform 0.5s ease';
+            
+            updateSliderPosition();
+            
             setTimeout(() => {
                 mainSlider.style.transition = '';
-                cloneSlider.style.transition = '';
+                if (clone) clone.style.transition = '';
             }, 500);
         }
 
@@ -260,14 +249,20 @@
             }
         });
 
-        // Previeni scroll con wheel quando si draggano
+        // Previeni scroll durante il drag
         sliderContainer.addEventListener('wheel', function(e) {
             if (isDragging) {
                 e.preventDefault();
             }
-        }, {
-            passive: false
+        }, { passive: false });
+
+        // Reset della posizione se la finestra viene ridimensionata
+        window.addEventListener('resize', function() {
+            // Se siamo in una posizione "impossibile", resetta
+            if (Math.abs(currentPosition) >= totalWidth * 2) {
+                currentPosition = 0;
+                updateSliderPosition();
+            }
         });
     });
-</script>
-<?php /**PATH /test.metheresort.it/resources/views/partials/FotoSlider.blade.php ENDPATH**/ ?>
+</script><?php /**PATH /test.metheresort.it/resources/views/partials/FotoSlider.blade.php ENDPATH**/ ?>

@@ -108,7 +108,63 @@ body {
     line-height: 1.6;
 }
 
+/* ============================
+   NUOVA SEZIONE IMMAGINI + TESTO
+============================ */
+.malvasia-image-text {
+    background: #f9f7f3;
+}
+
+.malvasia-image-text .image-wrapper {
+    transition: transform 0.5s ease;
+}
+
+.malvasia-image-text .image-wrapper:hover {
+    transform: scale(1.02);
+}
+
+.malvasia-image-text .image-wrapper img {
+    height: 400px;
+    object-fit: cover;
+}
+
+.malvasia-image-text h3 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2b2b2b;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.malvasia-image-text h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: #bfad89;
+}
+
+.malvasia-image-text p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #555;
+}
+
 /* Responsive */
+@media (max-width: 992px) {
+    .malvasia-image-text .text-content {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        margin-top: 30px;
+    }
+
+    .malvasia-image-text h3 {
+        font-size: 1.8rem;
+    }
+}
+
 @media (max-width: 768px) {
     .malvasia-hero {
         height: 75vh;
@@ -119,5 +175,9 @@ body {
     }
     .malvasia-hero-content .subtitle {
         font-size: 1.2rem;
+    }
+
+    .malvasia-image-text .image-wrapper img {
+        height: 300px;
     }
 }

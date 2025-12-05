@@ -1,4 +1,4 @@
-/* FotoSlider.css */
+/* FotoSlider.css - VERSIONE CORRETTA */
 .foto-slider {
   padding: 60px 0;
   background: linear-gradient(120deg, #fdfaf6, #f7f3ec);
@@ -41,6 +41,7 @@
   width: 100%;
   overflow: hidden;
   padding: 20px 0;
+  height: 220px; /* Altezza fissa per prevenire sovrapposizioni */
 }
 
 .slider-wrapper-infinite {
@@ -48,13 +49,14 @@
   gap: 20px;
   user-select: none;
   will-change: transform;
-  transition: transform 0.1s linear; /* Transizione per drag */
+  position: absolute;
+  top: 20px;
+  left: 0;
+  /* Rimuovi transizione di default per l'animazione JS */
 }
 
 .slider-wrapper-infinite.clone {
-  position: absolute;
-  top: 20px;
-  left: 100%;
+  left: 100%; /* Posizione iniziale del clone */
 }
 
 .foto-slide {
@@ -64,16 +66,16 @@
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
   cursor: pointer;
+  /* Rimuovi transizione qui per performance */
 }
 
 .foto-slide img {
   width: 100%;
   height: 180px;
   object-fit: cover;
-  transition: transform 0.4s ease;
   display: block;
+  transition: transform 0.4s ease; /* Solo per hover */
 }
 
 .foto-slide:hover img {
@@ -104,7 +106,7 @@
   color: #fff;
 }
 
-/* Lightbox */
+/* Lightbox - rimane uguale */
 .lightbox {
   position: fixed;
   top: 0;
@@ -196,13 +198,14 @@
   to { transform: scale(1); }
 }
 
-/* Responsive - Mantieni le regole del CSS precedente */
+/* Responsive */
 @media (min-width: 2560px) {
   .foto-slider { padding: 80px 0; }
   .slider-header h2 { font-size: 3.5rem; }
   .foto-slide { width: 320px; }
   .foto-slide img { height: 220px; }
   .slider-wrapper-infinite { gap: 30px; }
+  .slider-container { height: 260px; }
 }
 
 @media (max-width: 768px) {
@@ -212,4 +215,5 @@
   .foto-slide { width: 180px; }
   .foto-slide img { height: 130px; }
   .slider-wrapper-infinite { gap: 15px; }
+  .slider-container { height: 170px; }
 }
