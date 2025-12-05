@@ -157,7 +157,7 @@
             <!-- Slider principale -->
             <div class="slider-wrapper-infinite" id="mainSlider">
                 @foreach ($imagesDuplicated as $index => $src)
-                    <div class="foto-slide" data-image-src="{{ asset($src) }}">
+                    <div class="foto-slide" onclick="openLightbox('{{ asset($src) }}')">
                         <img src="{{ asset($src) }}" alt="Foto {{ ($index % count($images)) + 1 }}" loading="lazy">
                         <div class="overlay">
                             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fff"
@@ -195,23 +195,9 @@
             clone.classList.add('clone');
             sliderContainer.appendChild(clone);
 
-            // Variabili per l'animazione
             let currentPosition = 0;
             let animationId = null;
             let isPaused = false;
-            let isDragging = false;
-            let dragStartX = 0;
-            let dragStartPosition = 0;
-            let velocity = 0;
-            let lastTime = 0;
-            let lastPosition = 0;
-
-            // Variabili per gestire il tap su mobile
-            let touchStartX = 0;
-            let touchStartY = 0;
-            let touchStartTime = 0;
-            let isTap = true;
-            let touchMoved = false;
 
             // Velocità in base alla dimensione dello schermo
             const getSpeed = () => {
@@ -232,11 +218,7 @@
 
             // Funzione principale di animazione
             function animateSlider(timestamp) {
-                if (!lastTime) lastTime = timestamp;
-                const deltaTime = timestamp - lastTime;
-                lastTime = timestamp;
-
-                if (!isPaused && !isDragging) {
+                if (!isPaused) {
                     currentPosition -= speed;
 
                     // Reset della posizione quando il primo set è fuori dallo schermo
@@ -245,13 +227,6 @@
                     }
 
                     updateSliderPosition();
-                } else if (isDragging) {
-                    // Inerzia dopo il drag
-                    if (Math.abs(velocity) > 0.01) {
-                        currentPosition += velocity;
-                        velocity *= 0.95;
-                        updateSliderPosition();
-                    }
                 }
 
                 animationId = requestAnimationFrame(animateSlider);
@@ -268,7 +243,7 @@
             // Avvia l'animazione
             requestAnimationFrame(animateSlider);
 
-            // Pausa al mouseover
+            // Pausa al mouseover (opzionale)
             sliderContainer.addEventListener('mouseenter', () => {
                 isPaused = true;
             });
@@ -277,160 +252,7 @@
                 isPaused = false;
             });
 
-            // =============================================
-            // LOGICA MIGLIORATA PER MOBILE
-            // =============================================
-
-            // Evento touchstart
-            sliderContainer.addEventListener('touchstart', (e) => {
-                touchStartTime = Date.now();
-                touchStartX = e.touches[0].clientX;
-                touchStartY = e.touches[0].clientY;
-                isTap = true;
-                touchMoved = false;
-
-                // Preparazione per possibile drag
-                dragStartX = touchStartX;
-                dragStartPosition = currentPosition;
-                velocity = 0;
-                lastTime = Date.now();
-                lastPosition = currentPosition;
-            }, {
-                passive: true
-            });
-
-            // Evento touchmove
-            sliderContainer.addEventListener('touchmove', (e) => {
-                const touchX = e.touches[0].clientX;
-                const touchY = e.touches[0].clientY;
-                const deltaX = Math.abs(touchX - touchStartX);
-                const deltaY = Math.abs(touchY - touchStartY);
-
-                // Se il movimento è abbastanza grande, considera come drag
-                if (deltaX > 10 || deltaY > 10) {
-                    touchMoved = true;
-                    isTap = false;
-
-                    if (!isDragging && deltaX > deltaY) {
-                        isDragging = true;
-                    }
-                }
-
-                if (isDragging) {
-                    const deltaX = touchX - dragStartX;
-                    currentPosition = dragStartPosition + deltaX;
-
-                    // Calcola velocità per inerzia
-                    const now = Date.now();
-                    const deltaTime = now - lastTime || 1;
-                    velocity = (currentPosition - lastPosition) / deltaTime * 16;
-                    lastPosition = currentPosition;
-                    lastTime = now;
-
-                    updateSliderPosition();
-                }
-            }, {
-                passive: true
-            });
-
-            // Evento touchend
-            sliderContainer.addEventListener('touchend', (e) => {
-                const touchEndTime = Date.now();
-                const touchDuration = touchEndTime - touchStartTime;
-
-                // Se è stato un tap (breve, senza movimento) e non un drag
-                if (isTap && !touchMoved && touchDuration < 300) {
-                    // Trova l'elemento cliccato
-                    const touch = e.changedTouches[0];
-                    const clickedElement = document.elementFromPoint(touch.clientX, touch.clientY);
-
-                    if (clickedElement) {
-                        const slideElement = clickedElement.closest('.foto-slide');
-                        if (slideElement) {
-                            const imageSrc = slideElement.getAttribute('data-image-src');
-                            if (imageSrc) {
-                                openLightbox(imageSrc);
-                            }
-                        }
-                    }
-                }
-
-                // Reset delle variabili
-                isDragging = false;
-                isTap = true;
-                touchMoved = false;
-            }, {
-                passive: true
-            });
-
-            // =============================================
-            // LOGICA PER DESKTOP (CLICK E DRAG)
-            // =============================================
-
-            // Click diretto sulle slide per desktop
-            const fotoSlides = document.querySelectorAll('.foto-slide');
-            fotoSlides.forEach(slide => {
-                slide.addEventListener('click', function(e) {
-                    // Controlla se non è stato un drag
-                    if (!isDragging) {
-                        const imageSrc = this.getAttribute('data-image-src');
-                        if (imageSrc) {
-                            openLightbox(imageSrc);
-                        }
-                    }
-                });
-            });
-
-            // Drag per desktop (mouse)
-            sliderContainer.addEventListener('mousedown', (e) => {
-                touchStartTime = Date.now();
-                touchStartX = e.clientX;
-                touchStartY = e.clientY;
-                isTap = true;
-
-                // Preparazione per drag
-                dragStartX = touchStartX;
-                dragStartPosition = currentPosition;
-                velocity = 0;
-                lastTime = Date.now();
-                lastPosition = currentPosition;
-            });
-
-            document.addEventListener('mousemove', (e) => {
-                if (isTap) {
-                    const deltaX = Math.abs(e.clientX - touchStartX);
-                    const deltaY = Math.abs(e.clientY - touchStartY);
-
-                    // Se il movimento è abbastanza grande, attiva il drag
-                    if (deltaX > 5) {
-                        isTap = false;
-                        isDragging = true;
-                    }
-                }
-
-                if (isDragging) {
-                    const deltaX = e.clientX - dragStartX;
-                    currentPosition = dragStartPosition + deltaX;
-
-                    const now = Date.now();
-                    const deltaTime = now - lastTime || 1;
-                    velocity = (currentPosition - lastPosition) / deltaTime * 16;
-                    lastPosition = currentPosition;
-                    lastTime = now;
-
-                    updateSliderPosition();
-                }
-            });
-
-            document.addEventListener('mouseup', () => {
-                isDragging = false;
-                isTap = true;
-            });
-
-            // =============================================
-            // FUNZIONI LIGHTBOX
-            // =============================================
-
+            // Lightbox functions
             window.openLightbox = function(src) {
                 document.getElementById('lightboxImage').src = src;
                 document.getElementById('lightbox').style.display = 'flex';
@@ -449,22 +271,6 @@
                     document.getElementById('lightbox').style.display = 'none';
                     document.body.style.overflow = 'auto';
                 }
-            }
-
-            // Navigazione con frecce
-            window.moveSlider = function(direction) {
-                const moveAmount = slideWidth * 3;
-                currentPosition -= direction * moveAmount;
-
-                mainSlider.style.transition = 'transform 0.5s ease';
-                if (clone) clone.style.transition = 'transform 0.5s ease';
-
-                updateSliderPosition();
-
-                setTimeout(() => {
-                    mainSlider.style.transition = '';
-                    if (clone) clone.style.transition = '';
-                }, 500);
             }
 
             // Chiudi lightbox con ESC
