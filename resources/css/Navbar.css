@@ -895,7 +895,7 @@
     }
 
     .mobile-dropdown-menu .dropdown-item {
-        font-size: 1rem !important; /* Ridotto */
+        font-size: 2rem !important; /* Ridotto */
         padding: 0.5rem 0.8rem;
     }
 
