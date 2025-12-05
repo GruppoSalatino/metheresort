@@ -1,41 +1,26 @@
 :root {
-    /* Palette aggiornata moderna */
+    /* Palette colori principale */
     --color-primary: #ffffff; /* testi principali */
     --color-secondary: #2f4d5a; /* testi secondari / dropdown */
     --color-accent: #bfad89; /* bottone prenota */
     --color-accent-hover: #9b8c6e; /* hover bottone prenota */
-    --color-bg-navbar: rgba(47, 77, 90, 0.85); /* navbar scura trasparente */
-    --color-bg-dropdown: rgba(255, 255, 255, 0.95); /* dropdown chiaro */
-    --color-bg-offcanvas: rgba(47, 77, 90, 0.95); /* offcanvas scura */
+    --color-bg-navbar: rgba(47, 77, 90, 0.85);
+    --color-bg-dropdown: rgba(255, 255, 255, 0.95);
+    --color-bg-offcanvas: rgba(47, 77, 90, 0.95);
 }
 
 /* ==============================
-   Stili per le nuove icone SVG
+   Icone SVG e frecce
 ============================== */
 .dropdown-arrow svg {
     transition: transform 0.3s ease;
     vertical-align: middle;
 }
 
-/* Per mobile offcanvas */
-.offcanvas .dropdown-arrow svg {
-    color: var(--color-primary);
-}
-
-/* Per gli elementi aperti nel mobile */
-.mobile-dropdown-container.open + .mobile-dropdown-trigger .dropdown-arrow svg,
-.dropdown-menu.show + .dropdown-toggle .dropdown-arrow svg {
+.dropdown-arrow.open svg {
     transform: rotate(180deg);
 }
 
-/* Aggiungi transizione per rotazione */
-.dropdown-arrow svg {
-    transition: transform 0.3s ease;
-}
-
-/* ==============================
-   Rimozione frecce Bootstrap native
-============================== */
 .no-bootstrap-arrow::after {
     display: none !important;
     content: "" !important;
@@ -44,23 +29,8 @@
     padding: 0 !important;
 }
 
-.dropdown-arrow {
-    display: inline-flex !important;
-    align-items: center;
-    margin-left: 4px;
-}
-
-/* Nascondi frecce Bootstrap di default */
-.navbar .nav-item.dropdown .dropdown-toggle::after,
-#header .nav-item.dropdown .dropdown-toggle::after,
-#header .language-dropdown .dropdown-toggle::after {
-    display: none !important;
-    content: none !important;
-    border: none !important;
-}
-
 /* ==============================
-   Navbar Base
+   Navbar base
 ============================== */
 #header {
     position: fixed;
@@ -153,7 +123,7 @@
    Lingua desktop accanto al logo
 ============================== */
 #header .language-dropdown {
-    position: relative; /* spostata accanto al logo */
+    position: relative;
 }
 
 #header .language-dropdown .dropdown-toggle {
@@ -238,7 +208,6 @@
 .offcanvas .language-dropdown-mobile .dropdown-toggle .dropdown-arrow {
     font-size: 0.7rem;
     margin-left: 0.5rem;
-    transition: transform 0.3s ease;
 }
 
 .offcanvas .language-dropdown-mobile .dropdown-menu {
@@ -264,19 +233,16 @@
     transition: all 0.25s ease;
 }
 
-/* Hover mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item:hover {
     background-color: var(--color-accent);
     color: var(--color-primary) !important;
     transform: translateX(3px);
 }
 
-/* Active mobile */
 .offcanvas .language-dropdown-mobile .dropdown-item.active {
     background-color: var(--color-accent-hover);
     color: #fff !important;
     font-weight: 800;
-    transform: none;
 }
 
 /* Menu nav dentro offcanvas */
@@ -287,7 +253,7 @@
 }
 
 .offcanvas .nav-link {
-    font-size: 1rem; /* MODIFICATO: aumentato da 0.9rem */
+    font-size: 1rem;
     color: #fff;
     padding: 0.8rem 1rem;
     border-radius: 6px;
@@ -324,7 +290,7 @@
     color: var(--color-secondary);
     text-decoration: none;
     transition: all 0.3s ease;
-    font-size: 0.9rem !important; /* MODIFICATO: aumentato da 0.8rem */
+    font-size: 0.9rem !important;
 }
 
 .mobile-dropdown-menu .dropdown-item:hover {
@@ -332,59 +298,7 @@
     background-color: var(--color-accent);
 }
 
-.dropdown-arrow {
-    transition: transform 0.3s ease;
-    display: inline-block;
-}
-
-.offcanvas .dropdown-toggle {
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.offcanvas .dropdown-toggle::after {
-    display: none;
-}
-
-.offcanvas .dropdown-toggle[aria-expanded="true"] .dropdown-arrow {
-    transform: rotate(180deg);
-}
-
-/* Animazioni aggiuntive */
-.offcanvas .collapse {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 10px;
-    margin-top: 0.3rem;
-    margin-bottom: 0.5rem;
-    overflow: hidden;
-}
-
-.offcanvas .collapse ul {
-    padding: 0.5rem 0;
-}
-
-.offcanvas .collapse .dropdown-item {
-    padding: 0.7rem 1.5rem;
-    color: #2f4d5a;
-    font-size: 0.9rem; /* MODIFICATO: aumentato da 0.85rem */
-    display: block;
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    transition: all 0.3s ease;
-}
-
-.offcanvas .collapse .dropdown-item:hover {
-    color: #2f4d5a;
-    background-color: rgba(191, 173, 137, 0.95);
-}
-
-/* ==============================
-   Bottone Prenota con animazione salto
-============================== */
+/* Bottone Prenota con animazione */
 @keyframes jump {
     0%,
     100% {
@@ -401,11 +315,11 @@
     font-weight: 700;
     border-radius: 6px;
     padding: 0.4rem 0.9rem;
-    font-size: 0.85rem; /* RIDOTTO da 0.95rem */
+    font-size: 0.85rem;
     transition: all 0.3s ease;
     animation: jump 2s infinite;
-    white-space: nowrap; /* Importante: evita che il testo vada a capo */
-    min-width: max-content; /* Garantisce larghezza minima */
+    white-space: nowrap;
+    min-width: max-content;
 }
 
 .btn-accent:hover {
@@ -414,7 +328,6 @@
     transform: translateY(-2px);
 }
 
-/* Bottone mobile dentro offcanvas: full width */
 .offcanvas .btn-accent {
     width: 100%;
     text-align: center;
@@ -423,789 +336,170 @@
 }
 
 /* ==============================
-   RESPONSIVE BREAKPOINTS
+   BREAKPOINTS COMPLETI
 ============================== */
-
-/* 1440px - Desktop XL */
 @media (max-width: 1440px) {
     #header {
         padding: 1rem 1.5rem;
     }
-
     #header .nav-link {
         font-size: 18px;
         margin-left: 12px;
     }
-
     #header .navbar-brand img {
         max-height: 45px;
     }
-
     .btn-accent {
         padding: 0.35rem 0.8rem;
-        font-size: 0.85rem; /* RIDOTTO da 0.9rem */
-        margin-left: 1rem;
+        font-size: 0.85rem;
     }
 }
 
-/* 1200px - Desktop Standard */
 @media (max-width: 1200px) {
     #header {
         padding: 1rem 1.2rem;
     }
-
     #header .nav-link {
-        font-size: 16px; /* RIDOTTO da 17px */
+        font-size: 16px;
         margin-left: 10px;
         padding: 0.4rem 0.6rem;
     }
-
     #header .navbar-brand img {
         max-height: 42px;
     }
-
     .btn-accent {
         padding: 0.32rem 0.75rem;
-        font-size: 0.82rem; /* RIDOTTO da 0.88rem */
-        margin-left: 0.8rem;
+        font-size: 0.82rem;
     }
-
     #header .dropdown-menu {
         min-width: 190px;
     }
-
     #header .language-dropdown .dropdown-toggle {
         font-size: 0.72rem;
         padding: 0.3rem 0.5rem;
     }
 }
 
-/* 1100px - Desktop Narrow */
 @media (max-width: 1100px) {
     #header {
         padding: 0.9rem 1rem;
     }
-
     #header .nav-link {
-        font-size: 15px; /* RIDOTTO da 16px */
+        font-size: 15px;
         margin-left: 8px;
         padding: 0.35rem 0.5rem;
     }
-
     #header .navbar-brand img {
         max-height: 40px;
     }
-
     .btn-accent {
         padding: 0.3rem 0.65rem;
-        font-size: 0.8rem; /* RIDOTTO da 0.85rem */
-        margin-left: 0.6rem;
+        font-size: 0.8rem;
     }
-
     #header .dropdown-menu {
         min-width: 180px;
-        font-size: 0.9rem; /* RIDOTTO da 0.95rem */
+        font-size: 0.9rem;
     }
-
     #header .language-dropdown .dropdown-toggle {
         font-size: 0.7rem;
         padding: 0.25rem 0.4rem;
     }
 }
 
-/* 1060px - Range critico superiore */
-@media (max-width: 1060px) and (min-width: 1025px) {
-    #header {
-        padding: 0.8rem 0.9rem !important;
-    }
-
-    #header .nav-link {
-        font-size: 14px !important; /* RIDOTTO da 15px */
-        margin-left: 6px !important;
-        padding: 0.3rem 0.4rem !important;
-    }
-
-    #header .navbar-brand img {
-        max-height: 38px !important;
-    }
-
-    .btn-accent {
-        padding: 0.25rem 0.55rem !important;
-        font-size: 0.78rem !important; /* RIDOTTO da 0.8rem */
-        margin-left: 0.4rem !important;
-        min-width: 75px;
-    }
-
-    #header .dropdown-arrow svg {
-        width: 14px !important;
-        height: 14px !important;
-    }
-
-    #header .language-dropdown .dropdown-toggle {
-        font-size: 0.65rem !important;
-        padding: 0.2rem 0.35rem !important;
-    }
-
-    /* Riduci animazione per risparmiare spazio */
-    @keyframes jump-compact {
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-4px);
-        }
-    }
-
-    .btn-accent {
-        animation: jump-compact 2s infinite;
-    }
-}
-
-/* 1040px - Range critico medio */
-@media (max-width: 1040px) and (min-width: 1025px) {
-    #header .nav-link {
-        font-size: 13px !important; /* RIDOTTO da 14px */
-        margin-left: 5px !important;
-        padding: 0.25rem 0.35rem !important;
-    }
-
-    #header .navbar-brand img {
-        max-height: 36px !important;
-    }
-
-    .btn-accent {
-        padding: 0.22rem 0.5rem !important;
-        font-size: 0.76rem !important; /* RIDOTTO da 0.78rem */
-        margin-left: 0.3rem !important;
-        min-width: 70px;
-    }
-}
-
-/* 1025px - Range critico inferiore */
-@media (max-width: 1025px) and (min-width: 992px) {
-    #header {
-        padding: 0.7rem 0.8rem !important;
-    }
-
-    #header .nav-link {
-        font-size: 12px !important; /* RIDOTTO da 13px */
-        margin-left: 4px !important;
-        padding: 0.2rem 0.3rem !important;
-    }
-
-    #header .navbar-brand img {
-        max-height: 34px !important;
-    }
-
-    .btn-accent {
-        padding: 0.2rem 0.45rem !important;
-        font-size: 0.74rem !important; /* RIDOTTO da 0.75rem */
-        margin-left: 0.2rem !important;
-        min-width: 65px;
-    }
-
-    #header .dropdown-arrow svg {
-        width: 12px !important;
-        height: 12px !important;
-    }
-
-    #header .language-dropdown .dropdown-toggle {
-        font-size: 0.6rem !important;
-        padding: 0.18rem 0.3rem !important;
-    }
-}
-
-/* 1024px - Tablet Landscape / Small Desktop */
-@media (max-width: 1024px) {
-    #header {
-        padding: 0.8rem 1rem;
-    }
-
-    #header .nav-link {
-        font-size: 14px; /* RIDOTTO da 16px */
-        margin-left: 10px;
-    }
-
-    #header .navbar-brand img {
-        max-height: 40px;
-    }
-
-    .btn-accent {
-        padding: 0.3rem 0.7rem;
-        font-size: 0.8rem; /* RIDOTTO da 0.85rem */
-        margin-left: 0.5rem;
-    }
-
-    /* Adjust dropdowns */
-    #header .dropdown-menu {
-        min-width: 180px;
-    }
-
-    /* Language dropdown */
-    #header .language-dropdown .dropdown-toggle {
-        font-size: 0.68rem; /* RIDOTTO da 0.7rem */
-    }
-}
-
-/* 992px - Bootstrap lg breakpoint (Mobile menu toggle) */
 @media (max-width: 992px) {
     #header .navbar-collapse {
         display: none !important;
     }
-
     #header .language-dropdown.d-none.d-lg-block {
         display: none !important;
     }
-
-    #header .nav-link {
-        font-size: 18px; /* Mobile menu principale */
-    }
-
     .navbar-toggler {
         display: block !important;
     }
-
-    /* Mobile offcanvas adjustments */
     .offcanvas {
         width: 85%;
         max-width: 280px;
     }
-
-    /* Riduci font offcanvas */
     .offcanvas .nav-link {
-        font-size: 0.9rem !important; /* MODIFICATO: aumentato da 0.85rem */
+        font-size: 0.9rem !important;
         padding: 0.7rem 0.9rem;
     }
-
-    .offcanvas .language-dropdown-mobile .dropdown-toggle {
-        font-size: 0.9rem !important; /* MODIFICATO: aumentato da 0.85rem */
-    }
-
-    .offcanvas .dropdown-arrow svg {
-        width: 12px !important; /* RIDOTTO da 14px */
-        height: 12px !important;
-    }
-
-    /* Nascondi bottone desktop, mostra solo in offcanvas */
     #header .btn-accent {
         display: none !important;
     }
-
-    #header .navbar-brand img {
-        max-height: 40px; /* Tablet / Mobile */
-    }
 }
 
-/* 900px - Transizione intermedia */
-@media (max-width: 900px) {
-    .offcanvas .nav-link {
-        font-size: 0.88rem !important; /* MODIFICATO: aumentato da 0.8rem */
-        padding: 0.65rem 0.85rem;
-    }
-
-    .offcanvas .language-dropdown-mobile .dropdown-toggle {
-        font-size: 0.88rem !important; /* MODIFICATO: aumentato da 0.8rem */
-    }
-}
-
-/* 850px - Altra riduzione */
-@media (max-width: 850px) {
-    .offcanvas {
-        width: 90%;
-        max-width: 260px;
-    }
-
-    .offcanvas .nav-link {
-        font-size: 0.85rem !important; /* MODIFICATO: aumentato da 0.78rem */
-        padding: 0.6rem 0.8rem;
-    }
-
-    .offcanvas .mobile-dropdown-menu .dropdown-item {
-        font-size: 0.82rem !important; /* MODIFICATO: aumentato da 0.75rem */
-        padding: 0.6rem 1rem;
-    }
-}
-
-/* 768px - Tablet Portrait */
 @media (max-width: 768px) {
-    #header {
-        padding: 0.8rem 1rem;
+    #header .nav-link {
+        font-size: 14px;
     }
-
-    #header.header-scrolled {
-        padding: 0.6rem 1rem;
-    }
-
-    #header .navbar-brand img {
-        max-height: 35px;
-    }
-
-    .navbar-toggler {
-        width: 20px;
-        height: 20px;
-    }
-
-    .navbar-toggler-icon {
-        width: 20px;
-        height: 20px;
-    }
-
-    /* Offcanvas adjustments - Font ulteriormente ridotto */
-    .offcanvas {
-        width: 90%;
-        max-width: 260px;
-    }
-
-    .offcanvas-header {
-        padding: 0.8rem 1.2rem;
-    }
-
-    .offcanvas-body {
-        padding: 0.8rem 1.2rem;
-    }
-
-    .offcanvas .nav-link {
-        font-size: 0.85rem !important; /* MODIFICATO: aumentato da 0.75rem */
-        padding: 0.6rem 0.8rem;
-    }
-
-    .offcanvas .dropdown-arrow svg {
-        width: 10px !important; /* RIDOTTO da 12px */
-        height: 10px !important;
-    }
-
-    .offcanvas .language-dropdown-mobile .dropdown-item {
-        font-size: 0.82rem !important; /* MODIFICATO: aumentato da 0.72rem */
-        padding: 0.7rem 1.2rem;
-    }
-
-    .offcanvas-header .btn-close {
-        width: 28px;
-        height: 28px;
-    }
-
-    .mobile-dropdown-menu .dropdown-item {
-        font-size: 0.82rem !important; /* MODIFICATO: aumentato da 0.72rem */
-        padding: 0.7rem 1.2rem;
+    .btn-accent {
+        font-size: 0.78rem;
+        padding: 0.3rem 0.6rem;
     }
 }
 
-/* 700px - Riduzione ulteriore */
-@media (max-width: 700px) {
-    .offcanvas .nav-link {
-        font-size: 0.82rem !important; /* MODIFICATO: aumentato da 0.72rem */
-        padding: 0.55rem 0.7rem;
-    }
-
-    .offcanvas .btn-accent {
-        font-size: 0.82rem !important; /* MODIFICATO: aumentato da 0.78rem */
-        padding: 0.5rem 0.7rem;
-    }
-}
-
-/* 600px - Per tablet piccoli */
-@media (max-width: 600px) {
-    .offcanvas {
-        width: 95%;
-        max-width: 240px;
-    }
-
-    .offcanvas .nav-link {
-        font-size: 0.8rem !important; /* MODIFICATO: aumentato da 0.7rem */
-        padding: 0.5rem 0.65rem;
-    }
-
-    .offcanvas .dropdown-arrow svg {
-        width: 9px !important; /* RIDOTTO da 10px */
-        height: 9px !important;
-    }
-}
-
-/* 500px - Transizione verso mobile */
-@media (max-width: 500px) {
-    .offcanvas {
-        width: 95%;
-        max-width: 220px;
-    }
-
-    .offcanvas .nav-link {
-        font-size: 0.78rem !important; /* MODIFICATO: aumentato da 0.68rem */
-        padding: 0.45rem 0.6rem;
-    }
-
-    .offcanvas .btn-accent {
-        font-size: 0.78rem !important; /* MODIFICATO: aumentato da 0.72rem */
-        padding: 0.45rem 0.6rem;
-    }
-
-    .mobile-dropdown-menu .dropdown-item {
-        font-size: 0.75rem !important; /* MODIFICATO: aumentato da 0.68rem */
-        padding: 0.45rem 0.8rem;
-    }
-}
-
-/* 425px - Mobile Large */
-@media (max-width: 425px) {
+@media (max-width: 576px) {
     #header {
         padding: 0.7rem 0.8rem;
     }
-
-    #header.header-scrolled {
-        padding: 0.5rem 0.8rem;
+    #header .nav-link {
+        font-size: 13px;
+        margin-left: 6px;
     }
-
-    #header .navbar-brand img {
-        max-height: 30px;
+    .btn-accent {
+        font-size: 0.75rem;
+        padding: 0.28rem 0.55rem;
+        animation: none;
     }
-
-    .navbar-toggler {
-        width: 32px;
-        height: 32px;
-    }
-
-    .navbar-toggler-icon {
-        width: 18px;
-        height: 18px;
-    }
-
-    /* Offcanvas adjustments */
     .offcanvas {
-        width: 95%;
-        max-width: 240px;
-    }
-
-    .offcanvas-header {
-        padding: 0.7rem 1rem;
-    }
-
-    .offcanvas-body {
-        padding: 0.7rem 1rem;
-    }
-
-    .offcanvas-header h5 img {
-        height: 40px !important;
-    }
-
-    .offcanvas .nav-link {
-        font-size: 0.76rem !important; /* MODIFICATO: aumentato da 0.65rem */
-        padding: 0.4rem 0.55rem;
-    }
-
-    .offcanvas .dropdown-arrow svg {
-        width: 8px !important; /* RIDOTTO da 9px */
-        height: 8px !important;
-    }
-
-    .offcanvas .language-dropdown-mobile {
-        margin-bottom: 1rem;
-    }
-
-    .offcanvas .language-dropdown-mobile .dropdown-toggle {
-        font-size: 0.76rem !important; /* MODIFICATO: aumentato da 0.68rem */
-    }
-
-    .offcanvas .language-dropdown-mobile .dropdown-item {
-        font-size: 0.74rem !important; /* MODIFICATO: aumentato da 0.64rem */
-        padding: 0.5rem 0.8rem;
-    }
-
-    .offcanvas-header .btn-close {
-        width: 25px;
-        height: 25px;
-    }
-
-    .mobile-dropdown-menu .dropdown-item {
-        font-size: 0.74rem !important; /* MODIFICATO: aumentato da 0.64rem */
-        padding: 0.5rem 0.8rem;
-    }
-
-    /* Button */
-    .offcanvas .btn-accent {
-        font-size: 0.76rem !important; /* MODIFICATO: aumentato da 0.68rem */
-        padding: 0.4rem 0.6rem;
-        margin-top: 1.2rem;
+        width: 90%;
+        max-width: 260px;
     }
 }
 
-/* 400px - Mobile medio-piccolo */
-@media (max-width: 400px) {
-    .offcanvas {
-        width: 100%;
-        max-width: 210px;
+@media (max-width: 480px) {
+    #header .nav-link {
+        font-size: 12px;
     }
-
-    .offcanvas .nav-link {
-        font-size: 0.74rem !important; /* MODIFICATO: aumentato da 0.64rem */
-        padding: 0.38rem 0.5rem;
-    }
-
-    .offcanvas .btn-accent {
-        font-size: 0.74rem !important; /* MODIFICATO: aumentato da 0.66rem */
-        padding: 0.38rem 0.55rem;
+    .btn-accent {
+        font-size: 0.72rem;
+        padding: 0.25rem 0.5rem;
     }
 }
 
-/* 375px - Mobile Medium */
 @media (max-width: 375px) {
-    #header {
-        padding: 0.6rem 0.7rem;
+    #header .nav-link {
+        font-size: 11px;
     }
-
-    #header.header-scrolled {
-        padding: 0.4rem 0.7rem;
-    }
-
-    #header .navbar-brand img {
-        max-height: 28px;
-    }
-
-    .navbar-toggler {
-        width: 30px;
-        height: 30px;
-        padding: 0.25rem;
-    }
-
-    .navbar-toggler-icon {
-        width: 16px;
-        height: 16px;
-    }
-
-    /* Offcanvas adjustments - Font minimo leggibile */
-    .offcanvas {
-        width: 100%;
-        max-width: 200px;
-    }
-
-    .offcanvas-header {
-        padding: 0.6rem 0.9rem;
-    }
-
-    .offcanvas-body {
-        padding: 0.6rem 0.9rem;
-    }
-
-    .offcanvas-header h5 img {
-        height: 35px !important;
-    }
-
-    .offcanvas .nav-link {
-        font-size: 0.72rem !important; /* MODIFICATO: aumentato da 0.62rem */
-        padding: 0.35rem 0.45rem;
-    }
-
-    .offcanvas .dropdown-arrow svg {
-        width: 7px !important; /* RIDOTTO da 8px */
-        height: 7px !important;
-    }
-
-    .offcanvas .language-dropdown-mobile .dropdown-toggle {
-        font-size: 0.72rem !important; /* MODIFICATO: aumentato da 0.64rem */
-    }
-
-    .offcanvas .language-dropdown-mobile .dropdown-item {
-        font-size: 0.7rem !important; /* MODIFICATO: aumentato da 0.6rem */
-        padding: 0.4rem 0.7rem;
-    }
-
-    .mobile-dropdown-menu .dropdown-item {
-        font-size: 0.7rem !important; /* MODIFICATO: aumentato da 0.6rem */
-        padding: 0.4rem 0.7rem;
-    }
-
-    /* Button */
-    .offcanvas .btn-accent {
-        font-size: 0.72rem !important; /* MODIFICATO: aumentato da 0.64rem */
-        padding: 0.35rem 0.5rem;
-        margin-top: 1rem;
+    .btn-accent {
+        font-size: 0.7rem;
+        padding: 0.22rem 0.45rem;
     }
 }
 
-/* 350px - Mobile molto piccolo */
-@media (max-width: 350px) {
-    .offcanvas {
-        max-width: 190px;
-    }
-
-    .offcanvas .nav-link {
-        font-size: 0.7rem !important; /* MODIFICATO: aumentato da 0.6rem */
-        padding: 0.3rem 0.4rem;
-    }
-
-    .offcanvas .btn-accent {
-        font-size: 0.7rem !important; /* MODIFICATO: aumentato da 0.62rem */
-        padding: 0.3rem 0.45rem;
-    }
-}
-
-/* 320px - Mobile Small */
 @media (max-width: 320px) {
-    #header {
-        padding: 0.5rem 0.6rem;
+    #header .nav-link {
+        font-size: 10px;
     }
-
-    #header.header-scrolled {
-        padding: 0.3rem 0.6rem;
-    }
-
-    #header .navbar-brand img {
-        max-height: 25px;
-    }
-
-    .navbar-toggler {
-        width: 28px;
-        height: 28px;
-        padding: 0.2rem;
-    }
-
-    .navbar-toggler-icon {
-        width: 15px;
-        height: 15px;
-    }
-
-    /* Offcanvas adjustments - Font minimo ma leggibile */
-    .offcanvas {
-        width: 100%;
-        max-width: 180px;
-    }
-
-    .offcanvas-header {
-        padding: 0.5rem 0.8rem;
-    }
-
-    .offcanvas-body {
-        padding: 0.5rem 0.8rem;
-    }
-
-    .offcanvas-header h5 img {
-        height: 30px !important;
-    }
-
-    .offcanvas .nav-link {
-        font-size: 0.68rem !important; /* MODIFICATO: aumentato da 0.58rem */
-        padding: 0.25rem 0.35rem;
-    }
-
-    .offcanvas .dropdown-arrow svg {
-        width: 6px !important; /* RIDOTTO da 7px */
-        height: 6px !important;
-    }
-
-    .offcanvas .language-dropdown-mobile {
-        margin-bottom: 0.8rem;
-    }
-
-    .offcanvas .language-dropdown-mobile .dropdown-toggle {
-        font-size: 0.7rem !important; /* MODIFICATO: aumentato da 0.6rem */
-    }
-
-    .offcanvas .language-dropdown-mobile .dropdown-item {
-        font-size: 0.7rem !important; /* MODIFICATO: aumentato da 0.56rem */
-        padding: 0.35rem 0.6rem;
-    }
-
-    .mobile-dropdown-menu .dropdown-item {
-        font-size: 0.7rem !important; /* MODIFICATO: aumentato da 0.56rem */
-        padding: 0.35rem 0.6rem;
-    }
-
-    /* Button */
-    .offcanvas .btn-accent {
-        font-size: 0.7rem !important; /* MODIFICATO: aumentato da 0.6rem */
-        padding: 0.25rem 0.4rem;
-        margin-top: 0.8rem;
-    }
-
-    /* Jump animation reduction */
-    @keyframes jump-small {
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-4px);
-        }
-    }
-
-    .offcanvas .btn-accent {
-        animation: jump-small 2s infinite;
+    .btn-accent {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.4rem;
     }
 }
 
 /* ==============================
-   Utility Classes for Better Responsiveness
+   Utility Classes
 ============================== */
-@media (max-width: 768px) {
-    .d-mobile-none {
-        display: none !important;
-    }
-
-    .d-mobile-block {
-        display: block !important;
-    }
+.d-mobile-none {
+    display: none !important;
+}
+.d-mobile-block {
+    display: block !important;
 }
 
 @media (min-width: 993px) {
     .d-desktop-none {
         display: none !important;
-    }
-}
-
-/* ==============================
-   Classi per testo responsive nei link
-============================== */
-.nav-link-text-full {
-    display: inline;
-}
-
-.nav-link-text-short {
-    display: none;
-}
-
-@media (max-width: 1100px) and (min-width: 992px) {
-    .nav-link-text-full {
-        display: none;
-    }
-
-    .nav-link-text-short {
-        display: inline;
-    }
-
-    /* Testi abbreviati specifici */
-    .nav-link[data-i18n="LE_VILLETTE"] .nav-link-text-short {
-        content: "VILLETTE";
-    }
-
-    .nav-link[data-i18n="SERVIZI"] .nav-link-text-short {
-        content: "SERVIZI";
-    }
-
-    .nav-link[data-i18n="CONTATTI"] .nav-link-text-short {
-        content: "CONTATTI";
-    }
-
-    .nav-link[data-i18n="F.A.Q."] .nav-link-text-short {
-        content: "FAQ";
-    }
-}
-
-/* ==============================
-   Assicura che i testi abbreviati funzionino
-============================== */
-@media (max-width: 1100px) and (min-width: 992px) {
-    .nav-link[data-i18n="LE_VILLETTE"] .nav-link-text-short::before {
-        content: "VILLETTE";
-    }
-
-    .nav-link[data-i18n="SERVIZI"] .nav-link-text-short::before {
-        content: "SERVIZI";
-    }
-
-    .nav-link[data-i18n="CONTATTI"] .nav-link-text-short::before {
-        content: "CONTATTI";
-    }
-
-    .nav-link[data-i18n="F.A.Q."] .nav-link-text-short::before {
-        content: "FAQ";
     }
 }

@@ -46,11 +46,18 @@
             </div>
         </div>
 
-        <!-- Hamburger mobile -->
-        <button class="navbar-toggler border-0 fs-5" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
+        <!-- Hamburger mobile con SVG personalizzato -->
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu"
             aria-controls="mobileMenu" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+
+            <!-- SVG personalizzato -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-list"
+                viewBox="0 0 16 16">
+                <path fill-rule="evenodd"
+                    d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
+            </svg>
         </button>
+
 
         <!-- Menu desktop -->
         <div class="collapse navbar-collapse justify-content-end">
