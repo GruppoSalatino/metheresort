@@ -150,14 +150,14 @@
                     'images/malvasia/08-thb.jpg',
                     'images/malvasia/09-thb.jpg',
                 ];
-                // Duplica per effetto infinito - ABBASTANZA PER COPRIRE LO SCHERMO
+                // Duplica per effetto infinito
                 $imagesDuplicated = array_merge($images, $images, $images);
             @endphp
 
             <!-- Slider principale -->
             <div class="slider-wrapper-infinite" id="mainSlider">
                 @foreach ($imagesDuplicated as $index => $src)
-                    <div class="foto-slide" onclick="openLightbox('{{ asset($src) }}')">
+                    <div class="foto-slide" data-image-src="{{ asset($src) }}">
                         <img src="{{ asset($src) }}" alt="Foto {{ ($index % count($images)) + 1 }}" loading="lazy">
                         <div class="overlay">
                             <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fff"
@@ -183,7 +183,6 @@
         document.addEventListener('DOMContentLoaded', function() {
             const sliderContainer = document.getElementById('sliderContainer');
             const mainSlider = document.getElementById('mainSlider');
-            const fotoSlides = document.querySelectorAll('.foto-slide');
 
             // Misura la larghezza di una slide
             const slideWidth = 260 + 20; // width + gap
@@ -207,11 +206,12 @@
             let lastTime = 0;
             let lastPosition = 0;
 
-            // Variabili per gestire il click su mobile
+            // Variabili per gestire il tap su mobile
             let touchStartX = 0;
             let touchStartY = 0;
             let touchStartTime = 0;
-            let isClick = true;
+            let isTap = true;
+            let touchMoved = false;
 
             // Velocità in base alla dimensione dello schermo
             const getSpeed = () => {
@@ -278,45 +278,45 @@
             });
 
             // =============================================
-            // LOGICA MIGLIORATA PER MOBILE E DESKTOP
+            // LOGICA MIGLIORATA PER MOBILE
             // =============================================
 
-            // EVENTI TOUCH (MOBILE)
+            // Evento touchstart
             sliderContainer.addEventListener('touchstart', (e) => {
                 touchStartTime = Date.now();
                 touchStartX = e.touches[0].clientX;
                 touchStartY = e.touches[0].clientY;
-                isClick = true;
+                isTap = true;
+                touchMoved = false;
 
-                // Imposta isDragging come false all'inizio
-                isDragging = false;
+                // Preparazione per possibile drag
                 dragStartX = touchStartX;
                 dragStartPosition = currentPosition;
                 velocity = 0;
                 lastTime = Date.now();
                 lastPosition = currentPosition;
-
-                e.preventDefault();
             }, {
-                passive: false
+                passive: true
             });
 
+            // Evento touchmove
             sliderContainer.addEventListener('touchmove', (e) => {
-                if (!isDragging) {
-                    const touchX = e.touches[0].clientX;
-                    const touchY = e.touches[0].clientY;
-                    const deltaX = Math.abs(touchX - touchStartX);
-                    const deltaY = Math.abs(touchY - touchStartY);
+                const touchX = e.touches[0].clientX;
+                const touchY = e.touches[0].clientY;
+                const deltaX = Math.abs(touchX - touchStartX);
+                const deltaY = Math.abs(touchY - touchStartY);
 
-                    // Se il movimento è orizzontale e supera una soglia, attiva il drag
-                    if (deltaX > 10 && deltaX > deltaY) {
+                // Se il movimento è abbastanza grande, considera come drag
+                if (deltaX > 10 || deltaY > 10) {
+                    touchMoved = true;
+                    isTap = false;
+
+                    if (!isDragging && deltaX > deltaY) {
                         isDragging = true;
-                        isClick = false;
                     }
                 }
 
                 if (isDragging) {
-                    const touchX = e.touches[0].clientX;
                     const deltaX = touchX - dragStartX;
                     currentPosition = dragStartPosition + deltaX;
 
@@ -328,23 +328,22 @@
                     lastTime = now;
 
                     updateSliderPosition();
-                    e.preventDefault();
                 }
             }, {
-                passive: false
+                passive: true
             });
 
+            // Evento touchend
             sliderContainer.addEventListener('touchend', (e) => {
                 const touchEndTime = Date.now();
                 const touchDuration = touchEndTime - touchStartTime;
 
-                if (isClick && touchDuration < 300) {
-                    // È stato un tap, non un drag
-                    const touchX = e.changedTouches[0].clientX;
-                    const touchY = e.changedTouches[0].clientY;
-
+                // Se è stato un tap (breve, senza movimento) e non un drag
+                if (isTap && !touchMoved && touchDuration < 300) {
                     // Trova l'elemento cliccato
-                    const clickedElement = document.elementFromPoint(touchX, touchY);
+                    const touch = e.changedTouches[0];
+                    const clickedElement = document.elementFromPoint(touch.clientX, touch.clientY);
+
                     if (clickedElement) {
                         const slideElement = clickedElement.closest('.foto-slide');
                         if (slideElement) {
@@ -356,35 +355,56 @@
                     }
                 }
 
+                // Reset delle variabili
                 isDragging = false;
-                isClick = true;
+                isTap = true;
+                touchMoved = false;
+            }, {
+                passive: true
             });
 
-            // EVENTI MOUSE (DESKTOP)
+            // =============================================
+            // LOGICA PER DESKTOP (CLICK E DRAG)
+            // =============================================
+
+            // Click diretto sulle slide per desktop
+            const fotoSlides = document.querySelectorAll('.foto-slide');
+            fotoSlides.forEach(slide => {
+                slide.addEventListener('click', function(e) {
+                    // Controlla se non è stato un drag
+                    if (!isDragging) {
+                        const imageSrc = this.getAttribute('data-image-src');
+                        if (imageSrc) {
+                            openLightbox(imageSrc);
+                        }
+                    }
+                });
+            });
+
+            // Drag per desktop (mouse)
             sliderContainer.addEventListener('mousedown', (e) => {
                 touchStartTime = Date.now();
                 touchStartX = e.clientX;
                 touchStartY = e.clientY;
-                isClick = true;
+                isTap = true;
 
-                isDragging = false;
+                // Preparazione per drag
                 dragStartX = touchStartX;
                 dragStartPosition = currentPosition;
                 velocity = 0;
                 lastTime = Date.now();
                 lastPosition = currentPosition;
-
-                e.preventDefault();
             });
 
             document.addEventListener('mousemove', (e) => {
-                if (!isDragging && (e.buttons & 1)) {
+                if (isTap) {
                     const deltaX = Math.abs(e.clientX - touchStartX);
                     const deltaY = Math.abs(e.clientY - touchStartY);
 
-                    if (deltaX > 5 && deltaX > deltaY) {
+                    // Se il movimento è abbastanza grande, attiva il drag
+                    if (deltaX > 5) {
+                        isTap = false;
                         isDragging = true;
-                        isClick = false;
                     }
                 }
 
@@ -402,36 +422,9 @@
                 }
             });
 
-            document.addEventListener('mouseup', (e) => {
-                const touchEndTime = Date.now();
-                const touchDuration = touchEndTime - touchStartTime;
-
-                if (isClick && touchDuration < 300) {
-                    // Click semplice, apri lightbox
-                    const clickedElement = e.target.closest('.foto-slide');
-                    if (clickedElement) {
-                        const imageSrc = clickedElement.getAttribute('data-image-src');
-                        if (imageSrc) {
-                            openLightbox(imageSrc);
-                        }
-                    }
-                }
-
+            document.addEventListener('mouseup', () => {
                 isDragging = false;
-                isClick = true;
-            });
-
-            // Click diretto sulle slide (backup per desktop)
-            fotoSlides.forEach(slide => {
-                slide.addEventListener('click', function(e) {
-                    // Solo se non è stato un drag
-                    if (!isDragging) {
-                        const imageSrc = this.getAttribute('data-image-src');
-                        if (imageSrc) {
-                            openLightbox(imageSrc);
-                        }
-                    }
-                });
+                isTap = true;
             });
 
             // =============================================
