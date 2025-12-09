@@ -74,7 +74,7 @@ function Villette({ translations: initialTranslations, baseUrl = "" }) {
                                     <hr className="villette-hr" />
                                     <div className="villette-link-wrapper">
                                         <a
-                                            href={`${baseUrl}${v.url}`}
+                                            href={`${baseUrl}/villette/${v.key}`}
                                             className="villette-link"
                                         >
                                             {translations.villette_view_details ||
