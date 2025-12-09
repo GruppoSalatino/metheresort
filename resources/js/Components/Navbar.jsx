@@ -94,7 +94,7 @@ const Navbar = () => {
                     {/* Logo */}
                     <a className="navbar-brand" href={`/${currentLocale}/home`}>
                         <img
-                            src="/images/logo-methe-resort.png"
+                            src="images/logo-methe-resort.png"
                             alt="Methe Resort"
                             style={{ height: "40px" }}
                         />

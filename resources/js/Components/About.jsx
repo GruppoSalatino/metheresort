@@ -23,7 +23,7 @@ export default function About() {
                     {/* Immagine */}
                     <div className="about-image position-relative col-12 col-lg-6 mb-3 mb-lg-0">
                         <img
-                            src="/images/gallery-8-thb.jpg"
+                            src="images/gallery-8-thb.jpg"
                             alt="about_image"
                             className="img-fluid w-100"
                         />

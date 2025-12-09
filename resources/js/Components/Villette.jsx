@@ -48,7 +48,7 @@ function Villette({ translations: initialTranslations, baseUrl = "" }) {
                                     href={`${baseUrl}${v.url}`}
                                     className="villette-img"
                                     style={{
-                                        backgroundImage: `url('${baseUrl}/images/${v.img}')`,
+                                        backgroundImage: `url('${baseUrl}images/${v.img}')`,
                                     }}
                                 >
                                     e{" "}

@@ -25,7 +25,7 @@ const Footer = () => {
                     {/* LOGO CARD E DESCRIZIONE */}
                     <div className="footer-col footer-card text-center">
                         <img
-                            src="/images/logo-methe-resort-footer.png"
+                            src="images/logo-methe-resort-footer.png"
                             alt="Methe Resort"
                             className="logo-footer img-fluid"
                         />
