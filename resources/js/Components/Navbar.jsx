@@ -163,7 +163,7 @@ const Navbar = () => {
                             <li className="nav-item">
                                 <Link
                                     className="nav-link"
-                                    href={`/${currentLocale}/home`}
+                                    href="/"
                                 >
                                     {translations.HOME || "HOME"}
                                 </Link>
