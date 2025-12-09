@@ -5,11 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
     plugins: [
         laravel({
-            input: [
-                'resources/js/app.jsx',
-                'resources/js/Pages/Welcome.jsx', // aggiungi tutte le pagine principali
-                // oppure usa glob import se Vite lo supporta
-            ],
+            input: 'resources/js/app.jsx', // basta il singolo entrypoint
             refresh: true,
         }),
         react(),
