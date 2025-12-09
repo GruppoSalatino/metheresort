@@ -25,7 +25,7 @@ export default defineConfig({
       },
     },
   },
-  base: '/',                           // Assicura che tutti i percorsi siano dalla root del dominio
+  base: '/build',                           // Assicura che tutti i percorsi siano dalla root del dominio
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'resources/js'),
