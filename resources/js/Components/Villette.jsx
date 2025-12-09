@@ -50,7 +50,7 @@ function Villette({ translations: initialTranslations, baseUrl = "" }) {
                                     href={v.url} // "/malvasia", "/minutolo", ecc.
                                     className="villette-img"
                                     style={{
-                                        backgroundImage: `url('/images/${v.img}')`,
+                                        backgroundImage: `url('images/${v.img}')`,
                                     }}
                                 >
                                     <div className="villette-overlay">
