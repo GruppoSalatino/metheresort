@@ -3,18 +3,18 @@
     "file": "./assets/Footer-D7Em_q63.js",
     "name": "Footer",
     "imports": [
-      "../../../../../../resources/js/app.jsx"
+      "../../resources/js/app.jsx"
     ],
     "dynamicImports": [
-      "../../../resources/i18n/de/welcome.json",
-      "../../../resources/i18n/en/welcome.json",
-      "../../../resources/i18n/fr/welcome.json",
-      "../../../resources/i18n/it/welcome.json"
+      "../../resources/i18n/de/welcome.json",
+      "../../resources/i18n/en/welcome.json",
+      "../../resources/i18n/fr/welcome.json",
+      "../../resources/i18n/it/welcome.json"
     ],
     "css": [
       "./assets/Footer-DQoamKuv.css"
     ],
-    "./assets": [
+    "assets": [
       "./assets/ajax-loader-BcnMEykj.gif",
       "./assets/slick-Bi9J8BMx.eot",
       "./assets/slick-BlUtDIuC.woff",
@@ -57,37 +57,37 @@
   "resources/i18n/de/villette.json": {
     "file": "./assets/villette-BQe619yi.js",
     "name": "villette",
-    "src": "../../../resources/i18n/de/villette.json",
+    "src": "../../resources/i18n/de/villette.json",
     "isDynamicEntry": true
   },
   "resources/i18n/de/welcome.json": {
     "file": "./assets/welcome-Bw_CHSM-.js",
     "name": "welcome",
-    "src": "../../../resources/i18n/de/welcome.json",
+    "src": "../../resources/i18n/de/welcome.json",
     "isDynamicEntry": true
   },
   "resources/i18n/en/villette.json": {
     "file": "./assets/villette-yItaNM-y.js",
     "name": "villette",
-    "src": "../../../resources/i18n/en/villette.json",
+    "src": "../../resources/i18n/en/villette.json",
     "isDynamicEntry": true
   },
   "resources/i18n/en/welcome.json": {
     "file": "./assets/welcome-UfuLVngC.js",
     "name": "welcome",
-    "src": "../../../resources/i18n/en/welcome.json",
+    "src": "../../resources/i18n/en/welcome.json",
     "isDynamicEntry": true
   },
   "resources/i18n/fr/villette.json": {
     "file": "./assets/villette-C3m1xJzt.js",
     "name": "villette",
-    "src": "../../../resources/i18n/fr/villette.json",
+    "src": "../../resources/i18n/fr/villette.json",
     "isDynamicEntry": true
   },
   "resources/i18n/fr/welcome.json": {
     "file": "./assets/welcome-CSQ9-h-d.js",
     "name": "welcome",
-    "src": "../../../resources/i18n/fr/welcome.json",
+    "src": "../../resources/i18n/fr/welcome.json",
     "isDynamicEntry": true
   },
   "resources/i18n/it/villette.json": {
@@ -99,23 +99,23 @@
   "resources/i18n/it/welcome.json": {
     "file": "./assets/welcome-BPoxDzAx.js",
     "name": "welcome",
-    "src": "../../../resources/i18n/it/welcome.json",
+    "src": "../../resources/i18n/it/welcome.json",
     "isDynamicEntry": true
   },
   "resources/js/Pages/Villette/Malvasia.jsx": {
     "file": "./assets/Malvasia-evE8LNmu.js",
     "name": "Malvasia",
-    "src": "../../../resources/js/Pages/Villette/Malvasia.jsx",
+    "src": "../../resources/js/Pages/Villette/Malvasia.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.jsx",
+      "../../resources/js/app.jsx",
       "_Footer-D7Em_q63.js"
     ],
     "dynamicImports": [
       "../../resources/i18n/de/villette.json",
-      "../../../resources/i18n/en/villette.json",
-      "../../../resources/i18n/fr/villette.json",
-      "../../../resources/i18n/it/villette.json"
+      "../../resources/i18n/en/villette.json",
+      "../../resources/i18n/fr/villette.json",
+      "../../resources/i18n/it/villette.json"
     ],
     "css": [
       "./assets/Malvasia-DvveKAUl.css"
@@ -124,10 +124,10 @@
   "resources/js/Pages/Welcome.jsx": {
     "file": "./assets/Welcome-B64MqXmo.js",
     "name": "Welcome",
-    "src": "../../../resources/js/Pages/Welcome.jsx",
+    "src": "../../resources/js/Pages/Welcome.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "../../../resources/js/app.jsx",
+      "../../resources/js/app.jsx",
       "_Footer-D7Em_q63.js"
     ],
     "css": [
@@ -137,16 +137,16 @@
   "resources/js/app.jsx": {
     "file": "./assets/app-B9rYzsYC.js",
     "name": "app",
-    "src": "../../../resources/js/app.jsx",
+    "src": "../../resources/js/app.jsx",
     "isEntry": true,
     "dynamicImports": [
-      "../../../resources/js/Pages/Villette/Malvasia.jsx",
-      "../../../resources/js/Pages/Welcome.jsx"
+      "../../resources/js/Pages/Villette/Malvasia.jsx",
+      "../../resources/js/Pages/Welcome.jsx"
     ],
     "css": [
       "./assets/app-Bj7HZTW7.css"
     ],
-    "../assets": [
+    "assets": [
       "./assets/bootstrap-icons-mSm7cUeB.woff2",
       "./assets/bootstrap-icons-BeopsB42.woff"
     ]
