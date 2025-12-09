@@ -14,5 +14,5 @@ return [
     |--------------------------------------------------------------------------
     | Indica il percorso reale del manifest creato da Vite
     */
-    'manifest_path' => 'build/.vite/manifest.json',
+    'manifest_path' => 'build/manifest.json',
 ];

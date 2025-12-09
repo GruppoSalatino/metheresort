@@ -8,15 +8,17 @@ export default defineConfig({
         laravel({
             input: ["resources/js/app.jsx"],
             refresh: true,
-            manifest: true, // crea il manifest
-            publicDirectory: "public", // assicura che sia nella cartella giusta
+            manifest: true,
+            publicDirectory: "public",
+            // ✅ Specifica il manifest
+            manifestFileName: "manifest.json",
         }),
         react(),
     ],
     build: {
         outDir: "public/build",
         emptyOutDir: true,
-        manifest: true, // essenziale!
+        manifest: true,
     },
     resolve: {
         alias: {
