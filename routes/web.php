@@ -9,6 +9,4 @@ Route::get('/', function () {
     return Inertia::render('Welcome');
 });
 
-Route::get('/malvasia', function () {
-    return Inertia::render('Villette/Malvasia');
-});
+Route::get('/villette/{villa}', [VilletteController::class, 'show'])->name('villette.show');
