@@ -1,6 +1,6 @@
 {
-  "_Footer-D7Em_q63.js": {
-    "file": "assets/Footer-D7Em_q63.js",
+  "_Footer-BTb2VU9M.js": {
+    "file": "assets/Footer-BTb2VU9M.js",
     "name": "Footer",
     "imports": [
       "resources/js/app.jsx"
@@ -12,7 +12,7 @@
       "resources/i18n/it/welcome.json"
     ],
     "css": [
-      "assets/Footer-DQoamKuv.css"
+      "assets/Footer-CqCQHvuT.css"
     ],
     "assets": [
       "assets/ajax-loader-BcnMEykj.gif",
@@ -22,9 +22,9 @@
       "assets/slick-BlzDm7g2.svg"
     ]
   },
-  "_Footer-DQoamKuv.css": {
-    "file": "assets/Footer-DQoamKuv.css",
-    "src": "_Footer-DQoamKuv.css"
+  "_Footer-CqCQHvuT.css": {
+    "file": "assets/Footer-CqCQHvuT.css",
+    "src": "_Footer-CqCQHvuT.css"
   },
   "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff": {
     "file": "assets/bootstrap-icons-BeopsB42.woff",
@@ -103,13 +103,13 @@
     "isDynamicEntry": true
   },
   "resources/js/Pages/Villette/Malvasia.jsx": {
-    "file": "assets/Malvasia-evE8LNmu.js",
+    "file": "assets/Malvasia-HlcDfLmK.js",
     "name": "Malvasia",
     "src": "resources/js/Pages/Villette/Malvasia.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_Footer-D7Em_q63.js"
+      "_Footer-BTb2VU9M.js"
     ],
     "dynamicImports": [
       "resources/i18n/de/villette.json",
@@ -122,20 +122,20 @@
     ]
   },
   "resources/js/Pages/Welcome.jsx": {
-    "file": "assets/Welcome-B64MqXmo.js",
+    "file": "assets/Welcome-jKOF25br.js",
     "name": "Welcome",
     "src": "resources/js/Pages/Welcome.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_Footer-D7Em_q63.js"
+      "_Footer-BTb2VU9M.js"
     ],
     "css": [
       "assets/Welcome-Bi8MrNAg.css"
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-B9rYzsYC.js",
+    "file": "assets/app-C6rkva5o.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
@@ -144,7 +144,7 @@
       "resources/js/Pages/Welcome.jsx"
     ],
     "css": [
-      "assets/app-Bj7HZTW7.css"
+      "assets/app-Dt5dspJ1.css"
     ],
     "assets": [
       "assets/bootstrap-icons-mSm7cUeB.woff2",
