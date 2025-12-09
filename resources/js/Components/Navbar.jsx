@@ -10,12 +10,13 @@ const localesData = {
 };
 
 const villetteList = [
-    { key: "malvasia", url: "../Pages/Villette/Malvasia.jsx" },
-    { key: "minutolo", url: "../Pages/Villette/Minutolo" },
-    { key: "verdeca", url: "../Pages/Villette/Verdeca" },
-    { key: "negroamaro", url: "../Pages/Villette/Negroamaro" },
-    { key: "primitivo", url: "../Pages/Villette/Primitivo" },
+    { key: "malvasia", url: "/villette/malvasia" },
+    { key: "minutolo", url: "/villette/minutolo" },
+    { key: "verdeca", url: "/villette/verdeca" },
+    { key: "negroamaro", url: "/villette/negroamaro" },
+    { key: "primitivo", url: "/villette/primitivo" },
 ];
+
 
 const serviziList = ["RISTORANTE", "EVENTI", "RESORT&SPA"];
 
@@ -184,11 +185,7 @@ const Navbar = () => {
                                                 href={villa.url}
                                                 className="dropdown-item"
                                             >
-                                                {(
-                                                    translations[
-                                                        `vill_${villa.key}`
-                                                    ] || villa.key
-                                                ).toUpperCase()}
+                                                {(translations[`vill_${villa.key}`] || villa.key).toUpperCase()}
                                             </Link>
                                         </li>
                                     ))}
