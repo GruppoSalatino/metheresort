@@ -3,8 +3,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "vite",
-        "build": "vite build && cp public/build/.vite/manifest.json public/build/manifest.json"
+        "build": "vite build",
+        "dev": "vite"
     },
     "devDependencies": {
         "@headlessui/react": "^2.0.0",
