@@ -10,7 +10,7 @@ const localesData = {
 };
 
 const villetteList = [
-    { key: "malvasia", url: "/villette/malvasia" },
+    { key: "malvasia", url: "/Villette/Malvasia" },
     { key: "minutolo", url: "/villette/minutolo" },
     { key: "verdeca", url: "/villette/verdeca" },
     { key: "negroamaro", url: "/villette/negroamaro" },
