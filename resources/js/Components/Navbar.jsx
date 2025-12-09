@@ -10,11 +10,11 @@ const localesData = {
 };
 
 const villetteList = [
-    "malvasia",
-    "minutolo",
-    "verdeca",
-    "negroamaro",
-    "primitivo",
+    { key: "malvasia", url: "../Pages/Villette/Malvasia.jsx" },
+    { key: "minutolo", url: "../Pages/Villette/Minutolo" },
+    { key: "verdeca", url: "../Pages/Villette/Verdeca" },
+    { key: "negroamaro", url: "../Pages/Villette/Negroamaro" },
+    { key: "primitivo", url: "../Pages/Villette/Primitivo" },
 ];
 
 const serviziList = ["RISTORANTE", "EVENTI", "RESORT&SPA"];
@@ -161,10 +161,7 @@ const Navbar = () => {
                     <div className="collapse navbar-collapse justify-content-end">
                         <ul className="navbar-nav mb-2 mb-lg-0">
                             <li className="nav-item">
-                                <Link
-                                    className="nav-link"
-                                    href="/"
-                                >
+                                <Link className="nav-link" href="/">
                                     {translations.HOME || "HOME"}
                                 </Link>
                             </li>
@@ -181,15 +178,16 @@ const Navbar = () => {
                                     {chevron}
                                 </a>
                                 <ul className="dropdown-menu dropdown-menu-end">
-                                    {villetteList.map((v) => (
-                                        <li key={v}>
+                                    {villetteList.map((villa) => (
+                                        <li key={villa.key}>
                                             <Link
-                                                href={`/${v}`} // MODIFICA QUI: da /villette/${v} a /${v}
+                                                href={villa.url}
                                                 className="dropdown-item"
                                             >
                                                 {(
-                                                    translations[`vill_${v}`] ||
-                                                    v
+                                                    translations[
+                                                        `vill_${villa.key}`
+                                                    ] || villa.key
                                                 ).toUpperCase()}
                                             </Link>
                                         </li>
@@ -309,10 +307,7 @@ const Navbar = () => {
                     {/* Menu mobile */}
                     <ul className="navbar-nav">
                         <li className="nav-item">
-                            <Link
-                                className="nav-link"
-                                href="/"
-                            >
+                            <Link className="nav-link" href="/">
                                 {translations.HOME || "HOME"}
                             </Link>
                         </li>
