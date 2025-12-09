@@ -184,7 +184,7 @@ const Navbar = () => {
                                     {villetteList.map((v) => (
                                         <li key={v}>
                                             <Link
-                                                href={`/villette/${v}`}
+                                                href={`/${v}`} // MODIFICA QUI: da /villette/${v} a /${v}
                                                 className="dropdown-item"
                                             >
                                                 {(
@@ -331,7 +331,7 @@ const Navbar = () => {
                                 {villetteList.map((v) => (
                                     <li key={v}>
                                         <Link
-                                            href={`/villette/${v}`}
+                                            href={`/${v}`}
                                             className="dropdown-item"
                                         >
                                             {(
