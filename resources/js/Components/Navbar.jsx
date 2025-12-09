@@ -83,7 +83,10 @@ const Navbar = () => {
             >
                 <div className="container-fluid">
                     {/* Logo */}
-                    <Link className="navbar-brand" href={`/${currentLocale}/home`}>
+                    <Link
+                        className="navbar-brand"
+                        href={`/${currentLocale}/home`}
+                    >
                         <img
                             src="images/logo-methe-resort.png"
                             alt="Methe Resort"
@@ -99,24 +102,34 @@ const Navbar = () => {
                             role="button"
                             data-bs-toggle="dropdown"
                         >
-                            <span className="me-1">{localesData[currentLocale].emoji}</span>
+                            <span className="me-1">
+                                {localesData[currentLocale].emoji}
+                            </span>
                             {currentLocale.toUpperCase()}
                             {chevron}
                         </a>
                         <ul className="dropdown-menu dropdown-menu-end">
-                            {Object.entries(localesData).map(([code, locale]) => (
-                                <li key={code}>
-                                    <button
-                                        className={`dropdown-item ${
-                                            code === currentLocale ? "active" : ""
-                                        }`}
-                                        onClick={() => handleChangeLocale(code)}
-                                    >
-                                        <span className="me-2">{locale.emoji}</span>
-                                        {locale.label}
-                                    </button>
-                                </li>
-                            ))}
+                            {Object.entries(localesData).map(
+                                ([code, locale]) => (
+                                    <li key={code}>
+                                        <button
+                                            className={`dropdown-item ${
+                                                code === currentLocale
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                            onClick={() =>
+                                                handleChangeLocale(code)
+                                            }
+                                        >
+                                            <span className="me-2">
+                                                {locale.emoji}
+                                            </span>
+                                            {locale.label}
+                                        </button>
+                                    </li>
+                                )
+                            )}
                         </ul>
                     </div>
 
@@ -129,14 +142,29 @@ const Navbar = () => {
                         aria-controls="mobileMenu"
                         aria-label="Toggle navigation"
                     >
-                        <i className="bi bi-list" style={{ fontSize: "1.5rem" }}></i>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            fill="currentColor"
+                            className="bi bi-list"
+                            viewBox="0 0 16 16"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
+                            />
+                        </svg>
                     </button>
 
                     {/* Menu desktop */}
                     <div className="collapse navbar-collapse justify-content-end">
                         <ul className="navbar-nav mb-2 mb-lg-0">
                             <li className="nav-item">
-                                <Link className="nav-link" href={`/${currentLocale}/home`}>
+                                <Link
+                                    className="nav-link"
+                                    href={`/${currentLocale}/home`}
+                                >
                                     {translations.HOME || "HOME"}
                                 </Link>
                             </li>
@@ -159,7 +187,10 @@ const Navbar = () => {
                                                 href={`/villette/${v}`}
                                                 className="dropdown-item"
                                             >
-                                                {(translations[`vill_${v}`] || v).toUpperCase()}
+                                                {(
+                                                    translations[`vill_${v}`] ||
+                                                    v
+                                                ).toUpperCase()}
                                             </Link>
                                         </li>
                                     ))}
@@ -216,7 +247,11 @@ const Navbar = () => {
             </nav>
 
             {/* Offcanvas mobile */}
-            <div className="offcanvas offcanvas-end" tabIndex="-1" id="mobileMenu">
+            <div
+                className="offcanvas offcanvas-end"
+                tabIndex="-1"
+                id="mobileMenu"
+            >
                 <div className="offcanvas-header">
                     <h5 className="offcanvas-title">
                         <img
@@ -240,31 +275,44 @@ const Navbar = () => {
                             role="button"
                             data-bs-toggle="dropdown"
                         >
-                            <span className="me-1">{localesData[currentLocale].emoji}</span>
+                            <span className="me-1">
+                                {localesData[currentLocale].emoji}
+                            </span>
                             {currentLocale.toUpperCase()}
                             {chevron}
                         </a>
                         <ul className="dropdown-menu">
-                            {Object.entries(localesData).map(([code, locale]) => (
-                                <li key={code}>
-                                    <button
-                                        className={`dropdown-item ${
-                                            code === currentLocale ? "active" : ""
-                                        }`}
-                                        onClick={() => handleChangeLocale(code)}
-                                    >
-                                        <span className="me-2">{locale.emoji}</span>
-                                        {locale.label}
-                                    </button>
-                                </li>
-                            ))}
+                            {Object.entries(localesData).map(
+                                ([code, locale]) => (
+                                    <li key={code}>
+                                        <button
+                                            className={`dropdown-item ${
+                                                code === currentLocale
+                                                    ? "active"
+                                                    : ""
+                                            }`}
+                                            onClick={() =>
+                                                handleChangeLocale(code)
+                                            }
+                                        >
+                                            <span className="me-2">
+                                                {locale.emoji}
+                                            </span>
+                                            {locale.label}
+                                        </button>
+                                    </li>
+                                )
+                            )}
                         </ul>
                     </div>
 
                     {/* Menu mobile */}
                     <ul className="navbar-nav">
                         <li className="nav-item">
-                            <Link className="nav-link" href={`/${currentLocale}/home`}>
+                            <Link
+                                className="nav-link"
+                                href={`/${currentLocale}/home`}
+                            >
                                 {translations.HOME || "HOME"}
                             </Link>
                         </li>
@@ -286,7 +334,9 @@ const Navbar = () => {
                                             href={`/villette/${v}`}
                                             className="dropdown-item"
                                         >
-                                            {(translations[`vill_${v}`] || v).toUpperCase()}
+                                            {(
+                                                translations[`vill_${v}`] || v
+                                            ).toUpperCase()}
                                         </Link>
                                     </li>
                                 ))}
@@ -306,7 +356,10 @@ const Navbar = () => {
                             <ul className="dropdown-menu">
                                 {serviziList.map((s) => (
                                     <li key={s}>
-                                        <Link href={`/${s.toLowerCase()}`} className="dropdown-item">
+                                        <Link
+                                            href={`/${s.toLowerCase()}`}
+                                            className="dropdown-item"
+                                        >
                                             {translations[s] || s}
                                         </Link>
                                     </li>
