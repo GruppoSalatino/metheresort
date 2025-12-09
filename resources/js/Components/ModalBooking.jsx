@@ -2,16 +2,24 @@ import React, { useEffect } from "react";
 
 export default function ModalBooking() {
   useEffect(() => {
-    // Caricamento widget Octorate
-    const container = document.getElementById("octorate-form-container");
-    if (container && !container.hasChildNodes()) {
-      const script = document.createElement("script");
-      script.src =
-        "https://resx.octorate.com/octobook/resources/widget/js/form.js";
-      script.type = "text/javascript";
-      script.setAttribute("data-sitekey", "eb5e0deecc06fa3dcb9b5ea487af2ebd");
-      container.appendChild(script);
-    }
+    const modal = document.getElementById("prenotaModal");
+
+    const onModalShown = () => {
+      const container = document.getElementById("octorate-form-container");
+
+      if (container && !container.hasChildNodes()) {
+        const script = document.createElement("script");
+        script.src =
+          "https://resx.octorate.com/octobook/resources/widget/js/form.js";
+        script.type = "text/javascript";
+        script.setAttribute("data-sitekey", "eb5e0deecc06fa3dcb9b5ea487af2ebd");
+        container.appendChild(script);
+      }
+    };
+
+    modal.addEventListener("shown.bs.modal", onModalShown);
+
+    return () => modal.removeEventListener("shown.bs.modal", onModalShown);
   }, []);
 
   return (
@@ -39,7 +47,10 @@ export default function ModalBooking() {
             <section id="cta" className="octorate-form">
               <div className="container">
                 <div className="row justify-content-center">
-                  <div className="col-12 col-lg-8" id="octorate-form-container"></div>
+                  <div
+                    className="col-12 col-lg-8"
+                    id="octorate-form-container"
+                  ></div>
                 </div>
               </div>
             </section>
