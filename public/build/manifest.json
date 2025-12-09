@@ -112,7 +112,7 @@
       "_Footer-D7Em_q63.js"
     ],
     "dynamicImports": [
-      "../../../resources/i18n/de/villette.json",
+      "../../resources/i18n/de/villette.json",
       "../../../resources/i18n/en/villette.json",
       "../../../resources/i18n/fr/villette.json",
       "../../../resources/i18n/it/villette.json"
