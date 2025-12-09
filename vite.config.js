@@ -9,9 +9,7 @@ export default defineConfig({
             input: ["resources/js/app.jsx"],
             refresh: true,
             manifest: true,
-            publicDirectory: "public",
-            // ✅ Specifica il manifest
-            manifestFileName: "manifest.json",
+            publicDirectory: "public", // qui è la root pubblica
         }),
         react(),
     ],

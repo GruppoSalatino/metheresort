@@ -3,16 +3,13 @@
 return [
     /*
     |--------------------------------------------------------------------------
-    | Build Path
+    | Percorso del Vite Manifest
     |--------------------------------------------------------------------------
+    |
+    | Laravel userà questo percorso per trovare il manifest Vite. Di default
+    | Laravel cerca in "public/build/manifest.json", ma con le versioni recenti
+    | di laravel-vite-plugin, il manifest viene generato in ".vite/manifest.json".
+    |
     */
-    'build_path' => 'build',
-
-    /*
-    |--------------------------------------------------------------------------
-    | Manifest Path
-    |--------------------------------------------------------------------------
-    | Indica il percorso reale del manifest creato da Vite
-    */
-    'manifest_path' => 'build/manifest.json',
+    'manifest_path' => public_path('build/.vite/manifest.json'),
 ];
