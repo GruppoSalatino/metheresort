@@ -161,10 +161,7 @@ const Navbar = () => {
                     <div className="collapse navbar-collapse justify-content-end">
                         <ul className="navbar-nav mb-2 mb-lg-0">
                             <li className="nav-item">
-                                <Link
-                                    className="nav-link"
-                                    href="/"
-                                >
+                                <Link className="nav-link" href="/">
                                     {translations.HOME || "HOME"}
                                 </Link>
                             </li>
@@ -184,7 +181,7 @@ const Navbar = () => {
                                     {villetteList.map((v) => (
                                         <li key={v}>
                                             <Link
-                                                href={`/${v}`} // MODIFICA QUI: da /villette/${v} a /${v}
+                                                href={`/${v}`}
                                                 className="dropdown-item"
                                             >
                                                 {(
@@ -309,10 +306,7 @@ const Navbar = () => {
                     {/* Menu mobile */}
                     <ul className="navbar-nav">
                         <li className="nav-item">
-                            <Link
-                                className="nav-link"
-                                href="/"
-                            >
+                            <Link className="nav-link" href="/">
                                 {translations.HOME || "HOME"}
                             </Link>
                         </li>
