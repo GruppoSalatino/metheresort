@@ -17,7 +17,6 @@ const villetteList = [
     { key: "primitivo", url: "/villette/primitivo" },
 ];
 
-
 const serviziList = ["RISTORANTE", "EVENTI", "RESORT&SPA"];
 
 const Navbar = () => {
@@ -185,12 +184,15 @@ const Navbar = () => {
                                                 href={villa.url}
                                                 className="dropdown-item"
                                             >
-                                                {(translations[`vill_${villa.key}`] || villa.key).toUpperCase()}
+                                                {(
+                                                    translations[
+                                                        `vill_${villa.key}`
+                                                    ] || villa.key
+                                                ).toUpperCase()}
                                             </Link>
                                         </li>
                                     ))}
                                 </ul>
-
                             </li>
 
                             {/* Dropdown Servizi */}
@@ -321,14 +323,16 @@ const Navbar = () => {
                                 {chevron}
                             </a>
                             <ul className="dropdown-menu">
-                                {villetteList.map((v) => (
-                                    <li key={v}>
+                                {villetteList.map((villa) => (
+                                    <li key={villa.key}>
                                         <Link
-                                            href={`/${v}`}
+                                            href={villa.url}
                                             className="dropdown-item"
                                         >
                                             {(
-                                                translations[`vill_${v}`] || v
+                                                translations[
+                                                    `vill_${villa.key}`
+                                                ] || villa.key
                                             ).toUpperCase()}
                                         </Link>
                                     </li>
