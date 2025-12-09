@@ -1,7 +1,4 @@
 import '../css/app.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-import 'bootstrap-icons/font/bootstrap-icons.css';
 
 import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
@@ -10,6 +7,10 @@ import { createRoot } from 'react-dom/client';
 import Welcome from './Pages/Welcome';
 import Malvasia from './Pages/Villette/Malvasia';
 // ... altre pagine
+
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
 const pages = { Welcome, Malvasia /* ... */ };
 
