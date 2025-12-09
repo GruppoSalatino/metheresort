@@ -15,8 +15,8 @@
       "../assets/Footer-DQoamKuv.css"
     ],
     "../assets": [
-      "../../assets/ajax-loader-BcnMEykj.gif",
-      "../../assets/slick-Bi9J8BMx.eot",
+      "../assets/ajax-loader-BcnMEykj.gif",
+      "../assets/slick-Bi9J8BMx.eot",
       "../assets/slick-BlUtDIuC.woff",
       "../assets/slick-DWzRxEMf.ttf",
       "../assets/slick-BlzDm7g2.svg"
