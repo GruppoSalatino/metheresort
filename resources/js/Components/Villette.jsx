@@ -51,7 +51,7 @@ function Villette({ translations: initialTranslations, baseUrl = "" }) {
                                         backgroundImage: `url('${baseUrl}images/${v.img}')`,
                                     }}
                                 >
-                                    e{" "}
+                                    {" "}
                                     <div className="villette-overlay">
                                         <span className="icon-search2"></span>
                                     </div>
