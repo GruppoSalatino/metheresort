@@ -27,7 +27,7 @@ const Testimonials = () => {
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: 3000,
-    arrows: true,
+    arrows: false,
     pauseOnHover: true,
     fade: true,
   };
