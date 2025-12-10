@@ -23,7 +23,7 @@ const villetteList = [
     "primitivo",
 ];
 
-const serviziList = ['ristorante', 'eventi', 'resortspa'];
+const serviziList = ["ristorante", "eventi", "resortspa"];
 
 const Navbar = () => {
     const [currentLocale, setCurrentLocale] = useState("it");
@@ -31,13 +31,29 @@ const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
 
     // Carica traduzioni per la homepage (welcome)
+    // const loadWelcomeTranslations = async (locale) => {
+    //     try {
+    //         const data = await import(`../../i18n/${locale}/welcome.json`);
+    //         const translations = data.default || data;
+    //         setTranslations(translations);
+
+    //         // Eventi custom per altri componenti se serve
+    //         window.dispatchEvent(
+    //             new CustomEvent("languageChanged", {
+    //                 detail: { locale, welcomeTranslations: translations },
+    //             })
+    //         );
+    //     } catch (err) {
+    //         console.error(`Errore caricamento welcome (${locale}):`, err);
+    //     }
+    // };
+
     const loadWelcomeTranslations = async (locale) => {
         try {
-            const data = await import(`../../i18n/${locale}/welcome.json`);
-            const translations = data.default || data;
+            const data = await fetch(`../../i18n/${locale}/welcome.json`);
+            const translations = await data.default || data;
             setTranslations(translations);
 
-            // Eventi custom per altri componenti se serve
             window.dispatchEvent(
                 new CustomEvent("languageChanged", {
                     detail: { locale, welcomeTranslations: translations },
