@@ -26,29 +26,29 @@ class PageController extends Controller
     }
 
     // Pagina servizi dinamica
-    public function servizio($servizio)
-    {
-        $mapping = [
-            'ristorante' => 'Ristorante',
-            'eventi' => 'Eventi',
-            'resortspa' => 'ResortSpa',
-        ];
+    // public function servizio($servizio)
+    // {
+    //     $mapping = [
+    //         'ristorante' => 'Ristorante',
+    //         'eventi' => 'Eventi',
+    //         'resortspa' => 'ResortSpa',
+    //     ];
 
-        if (! array_key_exists($servizio, $mapping)) {
-            abort(404);
-        }
+    //     if (! array_key_exists($servizio, $mapping)) {
+    //         abort(404);
+    //     }
 
-        return Inertia::render('Servizi/'.$mapping[$servizio]);
-    }
+    //     return Inertia::render('Servizi/'.$mapping[$servizio]);
+    // }
 
     // Contatti e FAQ
-    public function contatti()
-    {
-        return Inertia::render('Contatti');
-    }
+    // public function contatti()
+    // {
+    //     return Inertia::render('Contatti');
+    // }
 
-    public function faq()
-    {
-        return Inertia::render('FAQ');
-    }
+    // public function faq()
+    // {
+    //     return Inertia::render('FAQ');
+    // }
 }

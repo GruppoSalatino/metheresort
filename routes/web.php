@@ -12,10 +12,10 @@ Route::get('/{villa}', [PageController::class, 'villa'])
     ->name('villa.show');
 
 // Servizi
-Route::get('/{servizio}', [PageController::class, 'servizio'])
-    ->whereIn('servizio', ['ristorante','eventi','resortspa'])
-    ->name('servizio.show');
+// Route::get('/{servizio}', [PageController::class, 'servizio'])
+//     ->whereIn('servizio', ['ristorante','eventi','resortspa'])
+//     ->name('servizio.show');
 
 // Altre pagine
-Route::get('/contatti', [PageController::class, 'contatti'])->name('contatti');
-Route::get('/faq', [PageController::class, 'faq'])->name('faq');
+// Route::get('/contatti', [PageController::class, 'contatti'])->name('contatti');
+// Route::get('/faq', [PageController::class, 'faq'])->name('faq');
