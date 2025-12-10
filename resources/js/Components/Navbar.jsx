@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "@inertiajs/react";
+// IMPORT ZIGGY
 import route from "ziggy-js";
+import { Ziggy } from "../ziggy";
+
+window.Ziggy = Ziggy;
+
 import "./css/Navbar.css";
 
 const localesData = {
