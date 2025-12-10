@@ -17,6 +17,13 @@ import Malvasia from './Pages/Villette/Malvasia';
 
 const pages = { Welcome, Malvasia /* ... */ };
 
+// Aggiungi questo se ancora usi Link da qualche parte
+const Link = ({ href, children, ...props }) => {
+    return <a href={href} {...props}>{children}</a>;
+};
+
+export { Link };
+
 createInertiaApp({
     title: (title) => (title ? `${title}` : 'Methe Resort'),
     resolve: (name) => pages[name],
