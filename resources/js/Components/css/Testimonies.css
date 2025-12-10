@@ -155,26 +155,6 @@
     margin-right: auto;
 }
 
-/* Slick slider dots */
-.slick-dots {
-    bottom: -40px;
-}
-
-.slick-dots li button:before {
-    font-size: 12px;
-    color: var(--color-accent);
-    opacity: 0.5;
-}
-
-.slick-dots li.slick-active button:before {
-    color: var(--color-accent-hover);
-    opacity: 1;
-}
-
-.slick-dots li button:hover:before {
-    color: var(--color-accent);
-}
-
 /* ===================== Responsive ===================== */
 @media (max-width: 1200px) {
     .testimony-section {
