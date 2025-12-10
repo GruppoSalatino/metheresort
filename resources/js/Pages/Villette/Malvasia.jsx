@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Head } from "@inertiajs/react";
 import Navbar from "../../Components/Navbar";
 import ModalBooking from "../../Components/ModalBooking";
@@ -13,11 +13,9 @@ const Malvasia = () => {
 
     const loadTranslations = async (locale) => {
         try {
-            const data = await import(
-                `/resources/i18n/${locale}/villette.json`,
-                { assert: { type: "json" } }
-            );
-            setTranslations(data.default);
+            const response = await fetch(`../../i18n/${locale}/villette.json`);
+            const data = await response.json();
+            setTranslations(data);
         } catch (err) {
             console.error("Errore caricamento villette.json:", err);
         }
