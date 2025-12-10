@@ -9,16 +9,17 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 
 import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
-import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+
+// importa tutte le pagine React qui
+import Welcome from './Pages/Welcome';
+import Malvasia from './Pages/Villette/Malvasia';
+// ... altre pagine
+
+const pages = { Welcome, Malvasia /* ... */ };
 
 createInertiaApp({
     title: (title) => (title ? `${title}` : 'Methe Resort'),
-    // Carica automaticamente ogni pagina presente in resources/js/Pages
-    resolve: (name) =>
-        resolvePageComponent(
-            `./Pages/${name}.jsx`,
-            import.meta.glob('./Pages/**/*.jsx')
-        ),
+    resolve: (name) => pages[name],
     setup({ el, App, props }) {
         createRoot(el).render(<App {...props} />);
     },
