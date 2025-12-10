@@ -13421,3 +13421,19 @@
 #5 /test.metheresort.it/artisan(13): Illuminate\\Foundation\\Application->handleCommand()
 #6 {main}
 "} 
+[2025-12-10 09:08:47] local.ERROR: The "--name-only" option does not exist. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\RuntimeException(code: 0): The \"--name-only\" option does not exist. at /test.metheresort.it/vendor/symfony/console/Input/ArgvInput.php:226)
+[stacktrace]
+#0 /test.metheresort.it/vendor/symfony/console/Input/ArgvInput.php(155): Symfony\\Component\\Console\\Input\\ArgvInput->addLongOption()
+#1 /test.metheresort.it/vendor/symfony/console/Input/ArgvInput.php(88): Symfony\\Component\\Console\\Input\\ArgvInput->parseLongOption()
+#2 /test.metheresort.it/vendor/symfony/console/Input/ArgvInput.php(77): Symfony\\Component\\Console\\Input\\ArgvInput->parseToken()
+#3 /test.metheresort.it/vendor/symfony/console/Input/Input.php(53): Symfony\\Component\\Console\\Input\\ArgvInput->parse()
+#4 /test.metheresort.it/vendor/symfony/console/Command/Command.php(295): Symfony\\Component\\Console\\Input\\Input->bind()
+#5 /test.metheresort.it/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony\\Component\\Console\\Command\\Command->run()
+#6 /test.metheresort.it/vendor/symfony/console/Application.php(1102): Illuminate\\Console\\Command->run()
+#7 /test.metheresort.it/vendor/symfony/console/Application.php(356): Symfony\\Component\\Console\\Application->doRunCommand()
+#8 /test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony\\Component\\Console\\Application->doRun()
+#9 /test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony\\Component\\Console\\Application->run()
+#10 /test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate\\Foundation\\Console\\Kernel->handle()
+#11 /test.metheresort.it/artisan(13): Illuminate\\Foundation\\Application->handleCommand()
+#12 {main}
+"} 
