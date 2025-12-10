@@ -85,7 +85,7 @@ const Navbar = () => {
                     {/* Logo */}
                     <Link
                         className="navbar-brand"
-                        href={`/${currentLocale}/home`}
+                        href="/"
                     >
                         <img
                             src="images/logo-methe-resort.png"
