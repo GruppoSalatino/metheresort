@@ -27,84 +27,84 @@
     "file": "assets/slick-BlUtDIuC.woff",
     "src": "node_modules/slick-carousel/slick/fonts/slick.woff"
   },
-  "resources/i18n/de/villette.json": {
+  "../../resources/i18n/de/villette.json": {
     "file": "assets/villette-BQe619yi.js",
     "name": "villette",
-    "src": "resources/i18n/de/villette.json",
+    "src": "../../resources/i18n/de/villette.json",
     "isDynamicEntry": true
   },
-  "resources/i18n/de/welcome.json": {
+  "../../resources/i18n/de/welcome.json": {
     "file": "assets/welcome-Bw_CHSM-.js",
     "name": "welcome",
-    "src": "resources/i18n/de/welcome.json",
+    "src": "../../resources/i18n/de/welcome.json",
     "isDynamicEntry": true
   },
-  "resources/i18n/en/villette.json": {
+  "../../resources/i18n/en/villette.json": {
     "file": "assets/villette-yItaNM-y.js",
     "name": "villette",
-    "src": "resources/i18n/en/villette.json",
+    "src": "../../resources/i18n/en/villette.json",
     "isDynamicEntry": true
   },
-  "resources/i18n/en/welcome.json": {
+  "../../resources/i18n/en/welcome.json": {
     "file": "assets/welcome-UfuLVngC.js",
     "name": "welcome",
-    "src": "resources/i18n/en/welcome.json",
+    "src": "../../resources/i18n/en/welcome.json",
     "isDynamicEntry": true
   },
-  "resources/i18n/fr/villette.json": {
+  "../../resources/i18n/fr/villette.json": {
     "file": "assets/villette-C3m1xJzt.js",
     "name": "villette",
-    "src": "resources/i18n/fr/villette.json",
+    "src": "../../resources/i18n/fr/villette.json",
     "isDynamicEntry": true
   },
-  "resources/i18n/fr/welcome.json": {
+  "../../resources/i18n/fr/welcome.json": {
     "file": "assets/welcome-CSQ9-h-d.js",
     "name": "welcome",
-    "src": "resources/i18n/fr/welcome.json",
+    "src": "../../resources/i18n/fr/welcome.json",
     "isDynamicEntry": true
   },
-  "resources/i18n/it/villette.json": {
+  "../../resources/i18n/it/villette.json": {
     "file": "assets/villette-DPeYZBON.js",
     "name": "villette",
-    "src": "resources/i18n/it/villette.json",
+    "src": "../../resources/i18n/it/villette.json",
     "isDynamicEntry": true
   },
-  "resources/i18n/it/welcome.json": {
+  "../../resources/i18n/it/welcome.json": {
     "file": "assets/welcome-BPoxDzAx.js",
     "name": "welcome",
-    "src": "resources/i18n/it/welcome.json",
+    "src": "../../resources/i18n/it/welcome.json",
     "isDynamicEntry": true
   },
-  "resources/js/app.jsx": {
+  "../../resources/js/app.jsx": {
     "file": "assets/app-DVVe5Kbg.js",
     "name": "app",
-    "src": "resources/js/app.jsx",
+    "src": "../../resources/js/app.jsx",
     "isEntry": true,
     "dynamicImports": [
-      "resources/i18n/de/welcome.json",
-      "resources/i18n/en/welcome.json",
-      "resources/i18n/fr/welcome.json",
-      "resources/i18n/it/welcome.json",
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json",
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json",
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json",
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json",
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json"
+      "../../resources/i18n/de/welcome.json",
+      "../../resources/i18n/en/welcome.json",
+      "../../resources/i18n/fr/welcome.json",
+      "../../resources/i18n/it/welcome.json",
+      "../../resources/i18n/de/villette.json",
+      "../../resources/i18n/en/villette.json",
+      "../../resources/i18n/fr/villette.json",
+      "../../resources/i18n/it/villette.json",
+      "../../resources/i18n/de/villette.json",
+      "../../resources/i18n/en/villette.json",
+      "../../resources/i18n/fr/villette.json",
+      "../../resources/i18n/it/villette.json",
+      "../../resources/i18n/de/villette.json",
+      "../../resources/i18n/en/villette.json",
+      "../../resources/i18n/fr/villette.json",
+      "../../resources/i18n/it/villette.json",
+      "../../resources/i18n/de/villette.json",
+      "../../resources/i18n/en/villette.json",
+      "../../resources/i18n/fr/villette.json",
+      "../../resources/i18n/it/villette.json",
+      "../../resources/i18n/de/villette.json",
+      "../../resources/i18n/en/villette.json",
+      "../../resources/i18n/fr/villette.json",
+      "../../resources/i18n/it/villette.json"
     ],
     "css": [
       "assets/app-xeOwZ6Pb.css"
