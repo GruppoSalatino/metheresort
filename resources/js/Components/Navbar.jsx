@@ -166,7 +166,7 @@ const Navbar = () => {
                                 <ul className="dropdown-menu dropdown-menu-end">
                                     <li>
                                         <Link
-                                            href="/public/malvasia"
+                                            href="/malvasia"
                                             className="dropdown-item"
                                         >
                                             MALVASIA
@@ -174,7 +174,7 @@ const Navbar = () => {
                                     </li>
                                     <li>
                                         <Link
-                                            href="/public/minutolo"
+                                            href="/minutolo"
                                             className="dropdown-item"
                                         >
                                             MINUTOLO
@@ -182,7 +182,7 @@ const Navbar = () => {
                                     </li>
                                     <li>
                                         <Link
-                                            href="/public/verdeca"
+                                            href="/verdeca"
                                             className="dropdown-item"
                                         >
                                             VERDECA
@@ -190,7 +190,7 @@ const Navbar = () => {
                                     </li>
                                     <li>
                                         <Link
-                                            href="/public/negroamaro"
+                                            href="/negroamaro"
                                             className="dropdown-item"
                                         >
                                             NEGROAMARO
@@ -198,7 +198,7 @@ const Navbar = () => {
                                     </li>
                                     <li>
                                         <Link
-                                            href="/public/primitivo"
+                                            href="/primitivo"
                                             className="dropdown-item"
                                         >
                                             PRIMITIVO
@@ -220,7 +220,7 @@ const Navbar = () => {
                                 <ul className="dropdown-menu dropdown-menu-end">
                                     <li>
                                         <Link
-                                            href="/public/ristorante"
+                                            href="/ristorante"
                                             className="dropdown-item"
                                         >
                                             {translations.RISTORANTE ||
@@ -229,7 +229,7 @@ const Navbar = () => {
                                     </li>
                                     <li>
                                         <Link
-                                            href="/public/eventi"
+                                            href="/eventi"
                                             className="dropdown-item"
                                         >
                                             {translations.EVENTI || "EVENTI"}
@@ -237,7 +237,7 @@ const Navbar = () => {
                                     </li>
                                     <li>
                                         <Link
-                                            href="/public/resort&spa"
+                                            href="/resort&spa"
                                             className="dropdown-item"
                                         >
                                             {translations["RESORT&SPA"] ||
@@ -247,12 +247,12 @@ const Navbar = () => {
                                 </ul>
                             </li>
                             <li className="nav-item">
-                                <Link className="nav-link" href="/public/contatti">
+                                <Link className="nav-link" href="/contatti">
                                     {translations.CONTATTI || "CONTATTI"}
                                 </Link>
                             </li>
                             <li className="nav-item">
-                                <Link className="nav-link" href="/public/faq">
+                                <Link className="nav-link" href="/faq">
                                     {translations["F.A.Q."] || "F.A.Q."}
                                 </Link>
                             </li>
@@ -351,7 +351,7 @@ const Navbar = () => {
                             <ul className="dropdown-menu">
                                 <li>
                                     <Link
-                                        href="/public/malvasia"
+                                        href="/malvasia"
                                         className="dropdown-item"
                                     >
                                         MALVASIA
@@ -359,7 +359,7 @@ const Navbar = () => {
                                 </li>
                                 <li>
                                     <Link
-                                        href="/public/minutolo"
+                                        href="/minutolo"
                                         className="dropdown-item"
                                     >
                                         MINUTOLO
@@ -367,7 +367,7 @@ const Navbar = () => {
                                 </li>
                                 <li>
                                     <Link
-                                        href="/public/verdeca"
+                                        href="/verdeca"
                                         className="dropdown-item"
                                     >
                                         VERDECA
@@ -375,7 +375,7 @@ const Navbar = () => {
                                 </li>
                                 <li>
                                     <Link
-                                        href="/public/negroamaro"
+                                        href="/negroamaro"
                                         className="dropdown-item"
                                     >
                                         NEGROAMARO
@@ -383,7 +383,7 @@ const Navbar = () => {
                                 </li>
                                 <li>
                                     <Link
-                                        href="/public/primitivo"
+                                        href="/primitivo"
                                         className="dropdown-item"
                                     >
                                         PRIMITIVO
@@ -405,7 +405,7 @@ const Navbar = () => {
                             <ul className="dropdown-menu">
                                 <li>
                                     <Link
-                                        href="/public/ristorante"
+                                        href="/ristorante"
                                         className="dropdown-item"
                                     >
                                         {translations.RISTORANTE ||
@@ -414,7 +414,7 @@ const Navbar = () => {
                                 </li>
                                 <li>
                                     <Link
-                                        href="/public/eventi"
+                                        href="/eventi"
                                         className="dropdown-item"
                                     >
                                         {translations.EVENTI || "EVENTI"}
@@ -422,7 +422,7 @@ const Navbar = () => {
                                 </li>
                                 <li>
                                     <Link
-                                        href="/public/resort&spa"
+                                        href="/resort&spa"
                                         className="dropdown-item"
                                     >
                                         {translations["RESORT&SPA"] ||
@@ -433,12 +433,12 @@ const Navbar = () => {
                         </li>
 
                         <li className="nav-item">
-                            <Link className="nav-link" href="/public/contatti">
+                            <Link className="nav-link" href="/contatti">
                                 {translations.CONTATTI || "CONTATTI"}
                             </Link>
                         </li>
                         <li className="nav-item">
-                            <Link className="nav-link" href="/public/faq">
+                            <Link className="nav-link" href="/faq">
                                 {translations["F.A.Q."] || "F.A.Q."}
                             </Link>
                         </li>
