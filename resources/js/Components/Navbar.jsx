@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
+import route from "ziggy-js";
 import "./css/Navbar.css";
 
 const localesData = {
@@ -83,10 +84,7 @@ const Navbar = () => {
             >
                 <div className="container-fluid">
                     {/* Logo */}
-                    <Link
-                        className="navbar-brand"
-                        href="/"
-                    >
+                    <Link className="navbar-brand" href="/">
                         <img
                             src="images/logo-methe-resort.png"
                             alt="Methe Resort"
@@ -181,7 +179,7 @@ const Navbar = () => {
                                     {villetteList.map((v) => (
                                         <li key={v}>
                                             <Link
-                                                href={`/${v}`}
+                                                href={route(v)}
                                                 className="dropdown-item"
                                             >
                                                 {(
@@ -325,7 +323,7 @@ const Navbar = () => {
                                 {villetteList.map((v) => (
                                     <li key={v}>
                                         <Link
-                                            href={`/${v}`}
+                                            href={route(v)}
                                             className="dropdown-item"
                                         >
                                             {(
