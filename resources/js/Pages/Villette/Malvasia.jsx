@@ -1,9 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 import { Head } from "@inertiajs/react";
-import Navbar from "../../Components/Navbar";
-import ModalBooking from "../../Components/ModalBooking";
-import Testimonials from "../../Components/Testimonies";
-import Footer from "../../Components/Footer";
+import Navbar from "../../Components/Navbar"; // Ensure this path is correct
+import ModalBooking from "../../Components/ModalBooking"; // Ensure this path is correct
+import Testimonials from "../../Components/Testimonials"; // Corrected from Testimonies to Testimonials
+import Footer from "../../Components/Footer"; // Ensure this path is correct
 import "./css/Malvasia.css";
 
 const Malvasia = () => {
