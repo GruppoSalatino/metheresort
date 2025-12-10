@@ -462,7 +462,7 @@
 
 // export default Navbar;
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@inertiajs/react";
 import "./css/Navbar.css";
 
@@ -481,7 +481,7 @@ const Navbar = () => {
     // Carica traduzioni per la homepage (welcome)
     const loadWelcomeTranslations = async (locale) => {
         try {
-            const response = await fetch(`../../i18n/${locale}/welcome.json`);
+            const response = await fetch(`/i18n/${locale}/welcome.json`);
             const data = await response.json(); // JSON già parsato, niente .default
             setTranslations(data);
 
