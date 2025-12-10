@@ -36,9 +36,9 @@ Route::get('/eventi', function () {
     return Inertia::render('Servizi/Eventi');
 })->name('eventi');
 
-Route::get('/resortspa', function () {
+Route::get('/resort&spa', function () {
     return Inertia::render('Servizi/ResortSpa');
-})->name('resortspa');
+})->name('resort&spa');
 
 // Altre pagine
 Route::get('/contatti', function () {
