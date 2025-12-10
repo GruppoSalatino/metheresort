@@ -1,52 +1,21 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
+use App\Http\Controllers\PageController;
 
 // Homepage
-Route::get('/', function () {
-    return Inertia::render('Welcome');
-})->name('home');
+Route::get('/', [PageController::class, 'home'])->name('home');
 
-// Pagine Villette
-Route::get('/malvasia', function () {
-    return Inertia::render('Villette/Malvasia');
-})->name('malvasia');
-
-Route::get('/minutolo', function () {
-    return Inertia::render('Villette/Minutolo');
-})->name('minutolo');
-
-Route::get('/verdeca', function () {
-    return Inertia::render('Villette/Verdeca');
-})->name('verdeca');
-
-Route::get('/negroamaro', function () {
-    return Inertia::render('Villette/Negroamaro');
-})->name('negroamaro');
-
-Route::get('/primitivo', function () {
-    return Inertia::render('Villette/Primitivo');
-})->name('primitivo');
+// Villette
+Route::get('/{villa}', [PageController::class, 'villa'])
+    ->whereIn('villa', ['malvasia','minutolo','verdeca','negroamaro','primitivo'])
+    ->name('villa.show');
 
 // Servizi
-Route::get('/ristorante', function () {
-    return Inertia::render('Servizi/Ristorante');
-})->name('ristorante');
-
-Route::get('/eventi', function () {
-    return Inertia::render('Servizi/Eventi');
-})->name('eventi');
-
-Route::get('/resortspa', function () {
-    return Inertia::render('Servizi/ResortSpa');
-})->name('resortspa');
+Route::get('/{servizio}', [PageController::class, 'servizio'])
+    ->whereIn('servizio', ['ristorante','eventi','resortspa'])
+    ->name('servizio.show');
 
 // Altre pagine
-Route::get('/contatti', function () {
-    return Inertia::render('Contatti');
-})->name('contatti');
-
-Route::get('/faq', function () {
-    return Inertia::render('FAQ');
-})->name('faq');
+Route::get('/contatti', [PageController::class, 'contatti'])->name('contatti');
+Route::get('/faq', [PageController::class, 'faq'])->name('faq');
