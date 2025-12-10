@@ -1,5 +1,0 @@
-const Ziggy = {"url":"http:\/\/test.metheresort.it","port":null,"defaults":{},"routes":{"sanctum.csrf-cookie":{"uri":"sanctum\/csrf-cookie","methods":["GET","HEAD"]},"home":{"uri":"\/","methods":["GET","HEAD"]},"malvasia":{"uri":"malvasia","methods":["GET","HEAD"]},"minutolo":{"uri":"minutolo","methods":["GET","HEAD"]},"verdeca":{"uri":"verdeca","methods":["GET","HEAD"]},"negroamaro":{"uri":"negroamaro","methods":["GET","HEAD"]},"primitivo":{"uri":"primitivo","methods":["GET","HEAD"]},"ristorante":{"uri":"ristorante","methods":["GET","HEAD"]},"eventi":{"uri":"eventi","methods":["GET","HEAD"]},"resortspa":{"uri":"resortspa","methods":["GET","HEAD"]},"contatti":{"uri":"contatti","methods":["GET","HEAD"]},"faq":{"uri":"faq","methods":["GET","HEAD"]},"storage.local":{"uri":"storage\/{path}","methods":["GET","HEAD"],"wheres":{"path":".*"},"parameters":["path"]}}};
-if (typeof window !== 'undefined' && typeof window.Ziggy !== 'undefined') {
-  Object.assign(Ziggy.routes, window.Ziggy.routes);
-}
-export { Ziggy };
