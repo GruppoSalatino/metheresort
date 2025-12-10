@@ -13,7 +13,7 @@ const Malvasia = () => {
 
     const loadTranslations = async (locale) => {
         try {
-            const module = await import(`../../i18n/${locale}/villette.json`, {
+            const module = await import(`/i18n/${locale}/villette.json`, {
                 assert: { type: "json" },
             });
             setTranslations(module.default); // qui serve .default
