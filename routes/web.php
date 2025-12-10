@@ -6,12 +6,12 @@ use Inertia\Inertia;
 // Homepage
 Route::get('/', function () {
     return Inertia::render('Welcome');
-})->name('home');
+});
 
 // Pagine Villette
 Route::get('/malvasia', function () {
     return Inertia::render('Villette/Malvasia');
-})->name('malvasia');
+});
 
 Route::get('/minutolo', function () {
     return Inertia::render('Villette/Minutolo');
