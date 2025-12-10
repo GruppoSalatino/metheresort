@@ -148,7 +148,7 @@ const Navbar = () => {
                     <div className="collapse navbar-collapse justify-content-end">
                         <ul className="navbar-nav mb-2 mb-lg-0">
                             <li className="nav-item">
-                                <Link className="nav-link" href="/">
+                                <Link className="nav-link" href={route('/')}>
                                     {translations.HOME || "HOME"}
                                 </Link>
                             </li>
