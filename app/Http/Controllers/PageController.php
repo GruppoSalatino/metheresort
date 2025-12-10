@@ -3,30 +3,37 @@
 namespace App\Http\Controllers;
 
 use Inertia\Inertia;
+use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
     // Homepage
-    public function home()
+    public function home($locale = 'it')
     {
-        return Inertia::render('Welcome');
+        app()->setLocale($locale);
+        return Inertia::render('Welcome', [
+            'locale' => $locale
+        ]);
     }
 
     // Pagina villette dinamica
-    public function villa($villa)
+    public function villa($locale, $villa)
     {
         $allowed = ['malvasia', 'minutolo', 'verdeca', 'negroamaro', 'primitivo'];
 
-        if (! in_array($villa, $allowed)) {
+        if (!in_array($villa, $allowed)) {
             abort(404);
         }
 
-        // Il nome deve corrispondere esattamente al path del componente
-        return Inertia::render('Villette/'.ucfirst($villa));
+        app()->setLocale($locale);
+        return Inertia::render('Villette/' . ucfirst($villa), [
+            'locale' => $locale,
+            'villa' => $villa
+        ]);
     }
 
     // Pagina servizi dinamica
-    // public function servizio($servizio)
+    // public function servizio($locale, $servizio)
     // {
     //     $mapping = [
     //         'ristorante' => 'Ristorante',
@@ -34,21 +41,27 @@ class PageController extends Controller
     //         'resortspa' => 'ResortSpa',
     //     ];
 
-    //     if (! array_key_exists($servizio, $mapping)) {
+    //     if (!array_key_exists($servizio, $mapping)) {
     //         abort(404);
     //     }
 
-    //     return Inertia::render('Servizi/'.$mapping[$servizio]);
+    //     app()->setLocale($locale);
+    //     return Inertia::render('Servizi/' . $mapping[$servizio], [
+    //         'locale' => $locale,
+    //         'servizio' => $servizio
+    //     ]);
     // }
 
-    // Contatti e FAQ
-    // public function contatti()
+    // // Contatti e FAQ
+    // public function contatti($locale = 'it')
     // {
-    //     return Inertia::render('Contatti');
+    //     app()->setLocale($locale);
+    //     return Inertia::render('Contatti', ['locale' => $locale]);
     // }
 
-    // public function faq()
+    // public function faq($locale = 'it')
     // {
-    //     return Inertia::render('FAQ');
+    //     app()->setLocale($locale);
+    //     return Inertia::render('FAQ', ['locale' => $locale]);
     // }
 }
