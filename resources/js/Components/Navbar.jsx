@@ -462,7 +462,6 @@
 
 // export default Navbar;
 
-
 import React, { useEffect, useState } from "react";
 import { Link } from "@inertiajs/react";
 import "./css/Navbar.css";
@@ -482,14 +481,14 @@ const Navbar = () => {
     // Carica traduzioni per la homepage (welcome)
     const loadWelcomeTranslations = async (locale) => {
         try {
-            const data = await import(`../../i18n/${locale}/welcome.json`);
-            const translations = data.default || data;
-            setTranslations(translations);
+            const response = await fetch(`../../i18n/${locale}/welcome.json`);
+            const data = await response.json(); // JSON già parsato, niente .default
+            setTranslations(data);
 
             // Eventi custom per altri componenti se serve
             window.dispatchEvent(
                 new CustomEvent("languageChanged", {
-                    detail: { locale, welcomeTranslations: translations },
+                    detail: { locale, welcomeTranslations: data },
                 })
             );
         } catch (err) {
@@ -552,7 +551,9 @@ const Navbar = () => {
                         role="button"
                         data-bs-toggle="dropdown"
                     >
-                        <span className="me-1">{localesData[currentLocale].emoji}</span>
+                        <span className="me-1">
+                            {localesData[currentLocale].emoji}
+                        </span>
                         {currentLocale.toUpperCase()}
                         {chevron}
                     </a>
@@ -560,7 +561,9 @@ const Navbar = () => {
                         {Object.entries(localesData).map(([code, locale]) => (
                             <li key={code}>
                                 <button
-                                    className={`dropdown-item ${code === currentLocale ? "active" : ""}`}
+                                    className={`dropdown-item ${
+                                        code === currentLocale ? "active" : ""
+                                    }`}
                                     onClick={() => handleChangeLocale(code)}
                                 >
                                     <span className="me-2">{locale.emoji}</span>
@@ -606,14 +609,30 @@ const Navbar = () => {
 
                         {/* Dropdown Villette */}
                         <li className="nav-item dropdown">
-                            <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <a
+                                className="nav-link dropdown-toggle d-flex align-items-center"
+                                href="#"
+                                role="button"
+                                data-bs-toggle="dropdown"
+                            >
                                 {translations.LE_VILLETTE || "LE VILLETTE"}
                                 {chevron}
                             </a>
                             <ul className="dropdown-menu dropdown-menu-end">
-                                {["malvasia","minutolo","verdeca","negroamaro","primitivo"].map((v) => (
+                                {[
+                                    "malvasia",
+                                    "minutolo",
+                                    "verdeca",
+                                    "negroamaro",
+                                    "primitivo",
+                                ].map((v) => (
                                     <li key={v}>
-                                        <Link href={`/${v}`} className="dropdown-item">{v.toUpperCase()}</Link>
+                                        <Link
+                                            href={`/${v}`}
+                                            className="dropdown-item"
+                                        >
+                                            {v.toUpperCase()}
+                                        </Link>
                                     </li>
                                 ))}
                             </ul>
@@ -621,18 +640,30 @@ const Navbar = () => {
 
                         {/* Dropdown Servizi */}
                         <li className="nav-item dropdown">
-                            <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <a
+                                className="nav-link dropdown-toggle d-flex align-items-center"
+                                href="#"
+                                role="button"
+                                data-bs-toggle="dropdown"
+                            >
                                 {translations.SERVIZI || "SERVIZI"}
                                 {chevron}
                             </a>
                             <ul className="dropdown-menu dropdown-menu-end">
-                                {["ristorante","eventi","resort&spa"].map((s) => (
-                                    <li key={s}>
-                                        <Link href={`/${s}`} className="dropdown-item">
-                                            {translations[s.toUpperCase()] || s.toUpperCase()}
-                                        </Link>
-                                    </li>
-                                ))}
+                                {["ristorante", "eventi", "resort&spa"].map(
+                                    (s) => (
+                                        <li key={s}>
+                                            <Link
+                                                href={`/${s}`}
+                                                className="dropdown-item"
+                                            >
+                                                {translations[
+                                                    s.toUpperCase()
+                                                ] || s.toUpperCase()}
+                                            </Link>
+                                        </li>
+                                    )
+                                )}
                             </ul>
                         </li>
 

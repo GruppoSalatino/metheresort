@@ -13,11 +13,12 @@ const Malvasia = () => {
 
     const loadTranslations = async (locale) => {
         try {
-            const response = await fetch(`../../i18n/${locale}/villette.json`);
-            const data = await response.json();
-            setTranslations(data);
+            const module = await import(`../../i18n/${locale}/villette.json`, {
+                assert: { type: "json" },
+            });
+            setTranslations(module.default); // qui serve .default
         } catch (err) {
-            console.error("Errore caricamento villette.json:", err);
+            console.error("Errore import JSON:", err);
         }
     };
 
@@ -31,7 +32,8 @@ const Malvasia = () => {
         };
 
         window.addEventListener("languageChanged", handleLangChange);
-        return () => window.removeEventListener("languageChanged", handleLangChange);
+        return () =>
+            window.removeEventListener("languageChanged", handleLangChange);
     }, []);
 
     const images = [
@@ -88,11 +90,20 @@ const Malvasia = () => {
             <ModalBooking />
 
             {/* HERO */}
-            <section className="malvasia-hero" style={{ backgroundImage: "url('/images/malvasia.jpg')" }}>
+            <section
+                className="malvasia-hero"
+                style={{ backgroundImage: "url('/images/malvasia.jpg')" }}
+            >
                 <div className="malvasia-hero-overlay"></div>
                 <div className="malvasia-hero-content text-center">
-                    <h1>{translations.malvasia_hero_title || "Villetta Malvasia"}</h1>
-                    <p className="subtitle">{translations.malvasia_hero_subtitle || "Un’oasi immersa nella natura pugliese"}</p>
+                    <h1>
+                        {translations.malvasia_hero_title ||
+                            "Villetta Malvasia"}
+                    </h1>
+                    <p className="subtitle">
+                        {translations.malvasia_hero_subtitle ||
+                            "Un’oasi immersa nella natura pugliese"}
+                    </p>
                 </div>
             </section>
 
@@ -100,33 +111,65 @@ const Malvasia = () => {
             <section className="malvasia-services py-5">
                 <div className="container">
                     <div className="text-center mb-5">
-                        <h2 className="section-title">{translations.malvasia_caratteristiche_title || "Caratteristiche"}</h2>
-                        <p className="section-subtitle">{translations.malvasia_caratteristiche_desc || ""}</p>
+                        <h2 className="section-title">
+                            {translations.malvasia_caratteristiche_title ||
+                                "Caratteristiche"}
+                        </h2>
+                        <p className="section-subtitle">
+                            {translations.malvasia_caratteristiche_desc || ""}
+                        </p>
                     </div>
                     <div className="row g-4 justify-content-center">
                         <div className="col-md-6 col-lg-4">
                             <div className="malvasia-card text-center h-100">
                                 <div className="card-icon mb-3">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="#bfad89" className="bi bi-brightness-high" viewBox="0 0 16 16">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="50"
+                                        height="50"
+                                        fill="#bfad89"
+                                        className="bi bi-brightness-high"
+                                        viewBox="0 0 16 16"
+                                    >
                                         <path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708" />
                                     </svg>
                                 </div>
-                                <h4 className="card-title">{translations.malvasia_card1_title || ""}</h4>
-                                <p className="card-text">{translations.malvasia_card1_text || ""}</p>
+                                <h4 className="card-title">
+                                    {translations.malvasia_card1_title || ""}
+                                </h4>
+                                <p className="card-text">
+                                    {translations.malvasia_card1_text || ""}
+                                </p>
                             </div>
                         </div>
                         {/* Card 2 */}
                         <div className="col-md-6 col-lg-4">
                             <div className="malvasia-card text-center h-100">
                                 <div className="card-icon mb-3">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="#bfad89" className="bi bi-lamp" viewBox="0 0 16 16">
-                                        <path fillRule="evenodd" d="M5.04.303A.5.5 0 0 1 5.5 0h5c.2 0 .38.12.46.303l3 7a.5.5 0 0 1-.363.687h-.002q-.225.044-.45.081a33 33 0 0 1-4.645.425V13.5a.5.5 0 1 1-1 0V8.495a33 33 0 0 1-4.645-.425q-.225-.036-.45-.08h-.003a.5.5 0 0 1-.362-.688l3-7ZM3.21 7.116A31 31 0 0 0 8 7.5a31 31 0 0 0 4.791-.384L10.171 1H5.83z"/>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="50"
+                                        height="50"
+                                        fill="#bfad89"
+                                        className="bi bi-lamp"
+                                        viewBox="0 0 16 16"
+                                    >
+                                        <path
+                                            fillRule="evenodd"
+                                            d="M5.04.303A.5.5 0 0 1 5.5 0h5c.2 0 .38.12.46.303l3 7a.5.5 0 0 1-.363.687h-.002q-.225.044-.45.081a33 33 0 0 1-4.645.425V13.5a.5.5 0 1 1-1 0V8.495a33 33 0 0 1-4.645-.425q-.225-.036-.45-.08h-.003a.5.5 0 0 1-.362-.688l3-7ZM3.21 7.116A31 31 0 0 0 8 7.5a31 31 0 0 0 4.791-.384L10.171 1H5.83z"
+                                        />
                                     </svg>
                                 </div>
-                                <h4 className="card-title">{translations.malvasia_card2_title || ""}</h4>
+                                <h4 className="card-title">
+                                    {translations.malvasia_card2_title || ""}
+                                </h4>
                                 <ul className="card-text list-unstyled mb-0">
                                     {Array.from({ length: 7 }, (_, i) => (
-                                        <li key={i}>{translations[`malvasia_card2_item${i + 1}`] || ""}</li>
+                                        <li key={i}>
+                                            {translations[
+                                                `malvasia_card2_item${i + 1}`
+                                            ] || ""}
+                                        </li>
                                     ))}
                                 </ul>
                             </div>
@@ -141,13 +184,23 @@ const Malvasia = () => {
                     <div className="row align-items-center mb-5">
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
-                                <img src="/images/malvasia.jpg" alt="Villetta Malvasia esterno" className="img-fluid w-100" />
+                                <img
+                                    src="/images/malvasia.jpg"
+                                    alt="Villetta Malvasia esterno"
+                                    className="img-fluid w-100"
+                                />
                             </div>
                         </div>
                         <div className="col-lg-6">
                             <div className="text-content ps-lg-5">
-                                <h3 className="mb-4">{translations.malvasia_title_esterni || "Villetta Malvasia - Esterno"}</h3>
-                                <p className="mb-0">{translations.malvasia_subtitle_esterni || "Una vista panoramica della Villetta Malvasia immersa nel verde."}</p>
+                                <h3 className="mb-4">
+                                    {translations.malvasia_title_esterni ||
+                                        "Villetta Malvasia - Esterno"}
+                                </h3>
+                                <p className="mb-0">
+                                    {translations.malvasia_subtitle_esterni ||
+                                        "Una vista panoramica della Villetta Malvasia immersa nel verde."}
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -155,13 +208,23 @@ const Malvasia = () => {
                     <div className="row align-items-center flex-lg-row-reverse">
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
-                                <img src="/images/malvasia/05-thb.jpg" alt="Villetta Malvasia interno" className="img-fluid w-100" />
+                                <img
+                                    src="/images/malvasia/05-thb.jpg"
+                                    alt="Villetta Malvasia interno"
+                                    className="img-fluid w-100"
+                                />
                             </div>
                         </div>
                         <div className="col-lg-6">
                             <div className="text-content pe-lg-5">
-                                <h3 className="mb-4">{translations.malvasia_title_interni || "Interni e Comfort"}</h3>
-                                <p className="mb-0">{translations.malvasia_subtitle_interni || "Interni arredati con stile e comfort moderni."}</p>
+                                <h3 className="mb-4">
+                                    {translations.malvasia_title_interni ||
+                                        "Interni e Comfort"}
+                                </h3>
+                                <p className="mb-0">
+                                    {translations.malvasia_subtitle_interni ||
+                                        "Interni arredati con stile e comfort moderni."}
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -174,15 +237,43 @@ const Malvasia = () => {
             <section className="foto-slider py-5">
                 <div className="slider-header text-center">
                     <h2>{translations.foto_title || "Foto"}</h2>
-                    <div className="foto-lines"><span></span><span></span></div>
-                    <div className="slider-container d-flex overflow-hidden" ref={sliderRef} style={{ gap: "20px" }}>
+                    <div className="foto-lines">
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div
+                        className="slider-container d-flex overflow-hidden"
+                        ref={sliderRef}
+                        style={{ gap: "20px" }}
+                    >
                         {[...images, ...images, ...images].map((src, i) => (
-                            <div key={i} className="foto-slide" style={{ minWidth: "260px", cursor: "pointer", position: "relative" }} onClick={() => openLightbox(src)}>
-                                <img src={src} alt={`Malvasia ${i + 1}`} className="img-fluid" loading="lazy" />
+                            <div
+                                key={i}
+                                className="foto-slide"
+                                style={{
+                                    minWidth: "260px",
+                                    cursor: "pointer",
+                                    position: "relative",
+                                }}
+                                onClick={() => openLightbox(src)}
+                            >
+                                <img
+                                    src={src}
+                                    alt={`Malvasia ${i + 1}`}
+                                    className="img-fluid"
+                                    loading="lazy"
+                                />
                                 <div className="overlay">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fff" className="bi bi-card-image" viewBox="0 0 16 16">
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="40"
+                                        height="40"
+                                        fill="#fff"
+                                        className="bi bi-card-image"
+                                        viewBox="0 0 16 16"
+                                    >
                                         <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
-                                        <path d="M1.5 2A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2zm13 1a.5.5 0 0 1 .5.5v6l-3.775-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12v.54L1 12.5v-9a.5.5 0 0 1 .5-.5z"/>
+                                        <path d="M1.5 2A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2zm13 1a.5.5 0 0 1 .5.5v6l-3.775-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12v.54L1 12.5v-9a.5.5 0 0 1 .5-.5z" />
                                     </svg>
                                 </div>
                             </div>
@@ -193,7 +284,12 @@ const Malvasia = () => {
                 {lightbox.open && (
                     <div className="lightbox" onClick={closeLightbox}>
                         <img src={lightbox.src} alt="Lightbox" />
-                        <button className="lightbox-close" onClick={closeLightbox}>×</button>
+                        <button
+                            className="lightbox-close"
+                            onClick={closeLightbox}
+                        >
+                            ×
+                        </button>
                     </div>
                 )}
             </section>
