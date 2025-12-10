@@ -10,12 +10,27 @@ const Malvasia = () => {
     const [translations, setTranslations] = useState({});
     const sliderRef = useRef(null);
     const [lightbox, setLightbox] = useState({ open: false, src: "" });
-    
+
+    // Funzione per caricare traduzioni da villette.json
+    const loadTranslations = async (locale) => {
+        try {
+            const data = await import(`../../../i18n/${locale}/villette.json`);
+            setTranslations(data.default || data);
+        } catch (err) {
+            console.error("Errore caricamento villette.json:", err);
+        }
+    };
+
+    // Carica inizialmente italiano e ascolta cambio lingua globale
     useEffect(() => {
+        // Carica iniziale in ITA
+        loadTranslations("it");
+
         const handleLangChange = (e) => {
-            if (e.detail?.welcomeTranslations) {
-                setTranslations(e.detail.welcomeTranslations);
-            }
+            const locale = e.detail?.locale;
+            if (!locale) return;
+
+            loadTranslations(locale);
         };
 
         window.addEventListener("languageChanged", handleLangChange);
