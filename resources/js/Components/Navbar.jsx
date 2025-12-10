@@ -109,7 +109,13 @@ const Navbar = () => {
                                 <ul className="dropdown-menu dropdown-menu-end">
                                     {villetteList.map(v => (
                                         <li key={v}>
-                                            <Link href={route('villa.show', v)} className="dropdown-item">
+                                            <Link 
+                                                href={route('villa.show', { 
+                                                    villa: v, 
+                                                    locale: currentLocale  // Aggiungi questo
+                                                })} 
+                                                className="dropdown-item"
+                                            >
                                                 {(translations[`vill_${v}`] || v).toUpperCase()}
                                             </Link>
                                         </li>
