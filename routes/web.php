@@ -7,7 +7,7 @@ Route::get('/', function () {
     return Inertia::render('Welcome');
 })->name('home');
 
-Route::get('/malvasia', function () {
+Route::get('public//malvasia', function () {
     return Inertia::render('Villette/Malvasia');
 })->name('malvasia');
 
