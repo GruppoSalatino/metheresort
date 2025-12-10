@@ -3,7 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::inertia('/', 'Welcome');
+Route::get('/', function () {
+    return Inertia::render('Welcome');
+})->name('home');
 
 Route::get('/malvasia', function () {
     return Inertia::render('Villette/Malvasia');
