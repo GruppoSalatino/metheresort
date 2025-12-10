@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "@inertiajs/react";
 // IMPORT ZIGGY
-import route from "ziggy-js";
+import { route } from "ziggy-js";
 import { Ziggy } from "../ziggy";
 
 window.Ziggy = Ziggy;
@@ -23,7 +23,7 @@ const villetteList = [
     "primitivo",
 ];
 
-const serviziList = ["RISTORANTE", "EVENTI", "RESORT&SPA"];
+const serviziList = ['ristorante', 'eventi', 'resortspa'];
 
 const Navbar = () => {
     const [currentLocale, setCurrentLocale] = useState("it");
@@ -212,10 +212,12 @@ const Navbar = () => {
                                     {serviziList.map((s) => (
                                         <li key={s}>
                                             <Link
-                                                href={`/${s.toLowerCase()}`}
+                                                href={route(s)}
                                                 className="dropdown-item"
                                             >
-                                                {translations[s] || s}
+                                                {translations[
+                                                    s.toUpperCase()
+                                                ] || s.toUpperCase()}
                                             </Link>
                                         </li>
                                     ))}
