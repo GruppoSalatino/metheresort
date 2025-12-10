@@ -181,7 +181,7 @@ const Navbar = () => {
                                     {villetteList.map((v) => (
                                         <li key={v}>
                                             <Link
-                                                href={`/public/${v}`}
+                                                href={`/${v}`}
                                                 className="dropdown-item"
                                             >
                                                 {(

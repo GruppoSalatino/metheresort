@@ -11,7 +11,7 @@ const villetteData = [
     { key: "primitivo", img: "primitivo.jpg", url: "/primitivo" },
 ];
 
-function Villette({ translations: initialTranslations, baseUrl = "" }) {
+function Villette() {
     const [translations, setTranslations] = useState({});
 
     useEffect(() => {
@@ -59,7 +59,6 @@ function Villette({ translations: initialTranslations, baseUrl = "" }) {
                                 </Link>
                                 <div className="villette-text">
                                     <h3>
-                                        {/* MODIFICA QUI: usa Link di Inertia */}
                                         <Link href={v.url}>
                                             {translations[
                                                 `villette_${v.key}_name`
@@ -75,7 +74,6 @@ function Villette({ translations: initialTranslations, baseUrl = "" }) {
                                     </p>
                                     <hr className="villette-hr" />
                                     <div className="villette-link-wrapper">
-                                        {/* MODIFICA QUI: usa Link di Inertia */}
                                         <Link
                                             href={v.url}
                                             className="villette-link"
