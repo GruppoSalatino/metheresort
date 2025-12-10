@@ -18,7 +18,7 @@ const Navbar = () => {
     const loadWelcomeTranslations = async (locale) => {
         try {
             const data = await import(
-                `../../i18n/${locale}/welcome.json`,
+                `/resources/i18n/${locale}/welcome.json`,
                 { assert: { type: "json" } }
             );
             setTranslations(data.default);

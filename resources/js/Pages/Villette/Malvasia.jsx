@@ -14,7 +14,7 @@ const Malvasia = () => {
     const loadTranslations = async (locale) => {
         try {
             const data = await import(
-                `../../../i18n/${locale}/villette.json`,
+                `/resources/i18n/${locale}/villette.json`,
                 { assert: { type: "json" } }
             );
             setTranslations(data.default);
