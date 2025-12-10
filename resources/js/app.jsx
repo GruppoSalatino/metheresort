@@ -45,11 +45,11 @@ import Minutolo from './Pages/Villette/Minutolo';
 import Verdeca from './Pages/Villette/Verdeca';
 import Negroamaro from './Pages/Villette/Negroamaro';
 import Primitivo from './Pages/Villette/Primitivo';
-import Ristorante from './Pages/Servizi/Ristorante';
-import Eventi from './Pages/Servizi/Eventi';
-import ResortSpa from './Pages/Servizi/ResortSpa';
-import Contatti from './Pages/Contatti';
-import FAQ from './Pages/FAQ';
+// import Ristorante from './Pages/Servizi/Ristorante';
+// import Eventi from './Pages/Servizi/Eventi';
+// import ResortSpa from './Pages/Servizi/ResortSpa';
+// import Contatti from './Pages/Contatti';
+// import FAQ from './Pages/FAQ';
 
 const pages = {
     Welcome,
@@ -60,12 +60,12 @@ const pages = {
     'Villette/Negroamaro': Negroamaro,
     'Villette/Primitivo': Primitivo,
     // Servizi
-    'Servizi/Ristorante': Ristorante,
-    'Servizi/Eventi': Eventi,
-    'Servizi/ResortSpa': ResortSpa,
+    // 'Servizi/Ristorante': Ristorante,
+    // 'Servizi/Eventi': Eventi,
+    // 'Servizi/ResortSpa': ResortSpa,
     // Altre pagine
-    Contatti,
-    FAQ,
+    // Contatti,
+    // FAQ,
 };
 
 createInertiaApp({
