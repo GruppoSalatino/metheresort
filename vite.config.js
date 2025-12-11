@@ -21,6 +21,7 @@ export default defineConfig({
         laravel({
             input: 'resources/js/app.jsx',
             refresh: true,
+            assetUrl: '/public',
         }),
         react(),
     ],
