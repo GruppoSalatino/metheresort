@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
-import * as bootstrap from 'bootstrap';
+import * as bootstrap from "bootstrap";
 import "./css/Navbar.css";
 
-// Dati lingue
 const localesData = {
     it: { emoji: "🇮🇹", label: "IT" },
     en: { emoji: "🇬🇧", label: "EN" },
@@ -17,14 +16,13 @@ const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const { url } = usePage(); // URL corrente InertiaJS
 
-    // Funzione per caricare traduzioni
+    // Carica traduzioni
     const loadTranslations = async (locale) => {
         try {
             const data = await import(`../../i18n/${locale}/welcome.json`);
             const translations = data.default || data;
             setTranslations(translations);
 
-            // Eventi custom per altri componenti se serve
             window.dispatchEvent(
                 new CustomEvent("languageChanged", {
                     detail: { locale, welcomeTranslations: translations },
@@ -35,7 +33,6 @@ const Navbar = () => {
         }
     };
 
-    // Carica traduzioni all’avvio e quando cambia la lingua
     useEffect(() => {
         loadTranslations(currentLocale);
     }, [currentLocale]);
@@ -47,22 +44,30 @@ const Navbar = () => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    // Chiude offcanvas su cambio pagina
+    // Chiude offcanvas e rimuove overlay su cambio pagina
     useEffect(() => {
         const offcanvasEl = document.getElementById("mobileMenu");
-        const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
-        if (bsOffcanvas) {
-            bsOffcanvas.hide();
+        if (offcanvasEl) {
+            const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+            if (bsOffcanvas) bsOffcanvas.hide();
+            document.body.classList.remove("offcanvas-open");
+            const backdrop = document.querySelector(".offcanvas-backdrop");
+            if (backdrop) backdrop.remove();
         }
-        // Rimuove overlay residui
-        document.body.classList.remove("offcanvas-open");
-        const backdrop = document.querySelector(".offcanvas-backdrop");
-        if (backdrop) backdrop.remove();
     }, [url]);
+
+    // Inizializza dropdown (desktop e mobile)
+    useEffect(() => {
+        const dropdowns = document.querySelectorAll(".dropdown-toggle");
+        dropdowns.forEach((el) => {
+            if (!bootstrap.Dropdown.getInstance(el)) {
+                new bootstrap.Dropdown(el);
+            }
+        });
+    }, [translations]); // ricarica quando cambiano le traduzioni
 
     const handleChangeLocale = (locale) => setCurrentLocale(locale);
 
-    // Icona freccia dropdown
     const chevron = (
         <span className="dropdown-chevron ms-1">
             <svg
@@ -81,33 +86,29 @@ const Navbar = () => {
         </span>
     );
 
+    // Funzione per generare menu dropdown (Villette e Servizi)
+    const villette = ["malvasia","minutolo","verdeca","negroamaro","primitivo"];
+    const servizi = [
+        { url: "/ristorante", label: translations.RISTORANTE || "RISTORANTE" },
+        { url: "/eventi", label: translations.EVENTI || "EVENTI" },
+        { url: "/resort&spa", label: translations["RESORT&SPA"] || "RESORT&SPA" }
+    ];
+
     return (
         <>
-            {/* Navbar principale */}
             <nav
                 id="header"
-                className={`navbar navbar-expand-lg navbar-dark header-transparent fixed-top ${
-                    scrolled ? "header-scrolled" : ""
-                }`}
+                className={`navbar navbar-expand-lg navbar-dark header-transparent fixed-top ${scrolled ? "header-scrolled" : ""}`}
             >
                 <div className="container-fluid">
                     {/* Logo */}
                     <Link className="navbar-brand" href="/">
-                        <img
-                            src="images/logo-methe-resort.png"
-                            alt="Methe Resort"
-                            style={{ height: "40px" }}
-                        />
+                        <img src="images/logo-methe-resort.png" alt="Methe Resort" style={{ height: "40px" }} />
                     </Link>
 
                     {/* Dropdown lingua desktop */}
                     <div className="nav-item dropdown d-none d-lg-block ms-2 language-dropdown">
-                        <a
-                            className="nav-link dropdown-toggle"
-                            href="#"
-                            role="button"
-                            data-bs-toggle="dropdown"
-                        >
+                        <a className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
                             <span className="me-1">{localesData[currentLocale].emoji}</span>
                             {currentLocale.toUpperCase()}
                             {chevron}
@@ -136,14 +137,7 @@ const Navbar = () => {
                         aria-controls="mobileMenu"
                         aria-label="Toggle navigation"
                     >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="27"
-                            height="27"
-                            fill="currentColor"
-                            className="bi bi-list"
-                            viewBox="0 0 16 16"
-                        >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="currentColor" className="bi bi-list" viewBox="0 0 16 16">
                             <path
                                 fillRule="evenodd"
                                 d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
@@ -155,55 +149,33 @@ const Navbar = () => {
                     <div className="collapse navbar-collapse justify-content-end">
                         <ul className="navbar-nav mb-2 mb-lg-0">
                             <li className="nav-item">
-                                <Link className="nav-link" href="/">
-                                    {translations.HOME || "HOME"}
-                                </Link>
+                                <Link className="nav-link" href="/">{translations.HOME || "HOME"}</Link>
                             </li>
 
-                            {/* Dropdown Villette */}
                             <li className="nav-item dropdown">
                                 <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
-                                    {translations.LE_VILLETTE || "LE VILLETTE"}
-                                    {chevron}
+                                    {translations.LE_VILLETTE || "LE VILLETTE"} {chevron}
                                 </a>
                                 <ul className="dropdown-menu dropdown-menu-end">
-                                    {["malvasia","minutolo","verdeca","negroamaro","primitivo"].map(v => (
-                                        <li key={v}>
-                                            <Link href={`/${v}`} className="dropdown-item">{v.toUpperCase()}</Link>
-                                        </li>
+                                    {villette.map(v => (
+                                        <li key={v}><Link href={`/${v}`} className="dropdown-item">{v.toUpperCase()}</Link></li>
                                     ))}
                                 </ul>
                             </li>
 
-                            {/* Dropdown Servizi */}
                             <li className="nav-item dropdown">
                                 <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
-                                    {translations.SERVIZI || "SERVIZI"}
-                                    {chevron}
+                                    {translations.SERVIZI || "SERVIZI"} {chevron}
                                 </a>
                                 <ul className="dropdown-menu dropdown-menu-end">
-                                    {[
-                                        {url:"/ristorante", label: translations.RISTORANTE || "RISTORANTE"},
-                                        {url:"/eventi", label: translations.EVENTI || "EVENTI"},
-                                        {url:"/resort&spa", label: translations["RESORT&SPA"] || "RESORT&SPA"}
-                                    ].map(s => (
-                                        <li key={s.url}>
-                                            <Link href={s.url} className="dropdown-item">{s.label}</Link>
-                                        </li>
+                                    {servizi.map(s => (
+                                        <li key={s.url}><Link href={s.url} className="dropdown-item">{s.label}</Link></li>
                                     ))}
                                 </ul>
                             </li>
 
-                            <li className="nav-item">
-                                <Link className="nav-link" href="/contatti">
-                                    {translations.CONTATTI || "CONTATTI"}
-                                </Link>
-                            </li>
-                            <li className="nav-item">
-                                <Link className="nav-link" href="/faq">
-                                    {translations["F.A.Q."] || "F.A.Q."}
-                                </Link>
-                            </li>
+                            <li className="nav-item"><Link className="nav-link" href="/contatti">{translations.CONTATTI || "CONTATTI"}</Link></li>
+                            <li className="nav-item"><Link className="nav-link" href="/faq">{translations["F.A.Q."] || "F.A.Q."}</Link></li>
                         </ul>
 
                         <a className="btn btn-accent ms-3 d-none d-xl-inline-block" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal">
@@ -226,8 +198,7 @@ const Navbar = () => {
                     <div className="nav-item dropdown mb-3">
                         <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
                             <span className="me-1">{localesData[currentLocale].emoji}</span>
-                            {currentLocale.toUpperCase()}
-                            {chevron}
+                            {currentLocale.toUpperCase()} {chevron}
                         </a>
                         <ul className="dropdown-menu">
                             {Object.entries(localesData).map(([code, locale]) => (
@@ -249,11 +220,10 @@ const Navbar = () => {
 
                         <li className="nav-item dropdown">
                             <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
-                                {translations.LE_VILLETTE || "LE VILLETTE"}
-                                {chevron}
+                                {translations.LE_VILLETTE || "LE VILLETTE"} {chevron}
                             </a>
                             <ul className="dropdown-menu">
-                                {["malvasia","minutolo","verdeca","negroamaro","primitivo"].map(v => (
+                                {villette.map(v => (
                                     <li key={v}><Link href={`/${v}`} className="dropdown-item">{v.toUpperCase()}</Link></li>
                                 ))}
                             </ul>
@@ -261,15 +231,10 @@ const Navbar = () => {
 
                         <li className="nav-item dropdown">
                             <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
-                                {translations.SERVIZI || "SERVIZI"}
-                                {chevron}
+                                {translations.SERVIZI || "SERVIZI"} {chevron}
                             </a>
                             <ul className="dropdown-menu">
-                                {[
-                                    {url:"/ristorante", label: translations.RISTORANTE || "RISTORANTE"},
-                                    {url:"/eventi", label: translations.EVENTI || "EVENTI"},
-                                    {url:"/resort&spa", label: translations["RESORT&SPA"] || "RESORT&SPA"}
-                                ].map(s => (
+                                {servizi.map(s => (
                                     <li key={s.url}><Link href={s.url} className="dropdown-item">{s.label}</Link></li>
                                 ))}
                             </ul>
