@@ -43,6 +43,29 @@ const Navbar = () => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    useEffect(() => {
+        const offcanvasLinks = document.querySelectorAll(
+            ".offcanvas .nav-link, .offcanvas .dropdown-item, .offcanvas .btn-accent"
+        );
+
+        offcanvasLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                const offcanvasEl = document.querySelector(".offcanvas.show");
+                if (offcanvasEl) {
+                    const bsOffcanvas =
+                        bootstrap.Offcanvas.getInstance(offcanvasEl);
+                    if (bsOffcanvas) bsOffcanvas.hide();
+                }
+            });
+        });
+
+        return () => {
+            offcanvasLinks.forEach((link) => {
+                link.removeEventListener("click", () => {});
+            });
+        };
+    }, []);
+
     const handleChangeLocale = (locale) => setCurrentLocale(locale);
 
     const chevron = (
