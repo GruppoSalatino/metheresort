@@ -25338,17 +25338,17 @@ xb({
         (
             await kv(
                 Object.assign({
-                    "/resources/js/Pages/Contatti.jsx": () =>
+                    "../../../resources/js/Pages/Contatti.jsx": () =>
                         pf(() => Promise.resolve().then(() => Mb), void 0),
-                    "/resources/js/Pages/FAQ.jsx": () =>
+                    "../../../resources/js/Pages/FAQ.jsx": () =>
                         pf(() => Promise.resolve().then(() => $b), void 0),
-                    "/resources/js/Pages/Welcome.jsx": () =>
+                    "../../../resources/js/Pages/Welcome.jsx": () =>
                         pf(
                             () => import("./Welcome-D_t-k6__.js"),
                             __vite__mapDeps([0, 1])
                         ),
                 }),
-                `/resources/js/Pages/${r}.jsx`,
+                `../../../resources/js/Pages/${r}.jsx`,
                 3
             )
         ).default,
