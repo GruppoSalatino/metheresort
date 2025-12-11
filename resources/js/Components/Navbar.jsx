@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-// import { Link } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 import "./css/Navbar.css";
 
 const localesData = {
@@ -73,13 +73,13 @@ const Navbar = () => {
             >
                 <div className="container-fluid">
                     {/* Logo */}
-                    <a className="navbar-brand" href="/">
+                    <Link className="navbar-brand" href="/">
                         <img
                             src="images/logo-methe-resort.png"
                             alt="Methe Resort"
                             style={{ height: "40px" }}
                         />
-                    </a>
+                    </Link>
 
                     {/* Dropdown lingua desktop */}
                     <div className="nav-item dropdown d-none d-lg-block ms-2 language-dropdown">
@@ -165,44 +165,44 @@ const Navbar = () => {
                                 </a>
                                 <ul className="dropdown-menu dropdown-menu-end">
                                     <li>
-                                        <a
+                                        <Link
                                             href="/malvasia"
                                             className="dropdown-item"
                                         >
                                             MALVASIA
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
-                                        <a
+                                        <Link
                                             href="/minutolo"
                                             className="dropdown-item"
                                         >
                                             MINUTOLO
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
-                                        <a
+                                        <Link
                                             href="/verdeca"
                                             className="dropdown-item"
                                         >
                                             VERDECA
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
-                                        <a
+                                        <Link
                                             href="/negroamaro"
                                             className="dropdown-item"
                                         >
                                             NEGROAMARO
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
-                                        <a
+                                        <Link
                                             href="/primitivo"
                                             className="dropdown-item"
                                         >
                                             PRIMITIVO
-                                        </a>
+                                        </Link>
                                     </li>
                                 </ul>
                             </li>
@@ -219,42 +219,42 @@ const Navbar = () => {
                                 </a>
                                 <ul className="dropdown-menu dropdown-menu-end">
                                     <li>
-                                        <a
+                                        <Link
                                             href="/ristorante"
                                             className="dropdown-item"
                                         >
                                             {translations.RISTORANTE ||
                                                 "RISTORANTE"}
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
-                                        <a
+                                        <Link
                                             href="/eventi"
                                             className="dropdown-item"
                                         >
                                             {translations.EVENTI || "EVENTI"}
-                                        </a>
+                                        </Link>
                                     </li>
                                     <li>
-                                        <a
+                                        <Link
                                             href="/resort&spa"
                                             className="dropdown-item"
                                         >
                                             {translations["RESORT&SPA"] ||
                                                 "RESORT&SPA"}
-                                        </a>
+                                        </Link>
                                     </li>
                                 </ul>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="/contatti">
+                                <Link className="nav-link" href="/contatti">
                                     {translations.CONTATTI || "CONTATTI"}
-                                </a>
+                                </Link>
                             </li>
                             <li className="nav-item">
-                                <a className="nav-link" href="/faq">
+                                <Link className="nav-link" href="/faq">
                                     {translations["F.A.Q."] || "F.A.Q."}
-                                </a>
+                                </Link>
                             </li>
                         </ul>
 
