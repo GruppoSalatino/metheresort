@@ -40,7 +40,7 @@ createInertiaApp({
     title: (title) => (title ? `${title}` : 'Methe Resort'),
     resolve: async (name) => {
         // importa dinamicamente la pagina richiesta
-        const page = await import(`./Pages/${name}`);
+        const page = await import(`./Pages/${name}.jsx`);
         return page.default;
     },
     setup({ el, App, props }) {
