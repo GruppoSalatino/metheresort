@@ -102,7 +102,7 @@ const Malvasia = () => {
             {/* HERO */}
             <section
                 className="malvasia-hero"
-                style={{ backgroundImage: "url('/images/malvasia.jpg')" }}
+                style={{ backgroundImage: "url('images/malvasia.jpg')" }}
             >
                 <div className="malvasia-hero-overlay"></div>
                 <div className="malvasia-hero-content text-center">
@@ -197,7 +197,7 @@ const Malvasia = () => {
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
                                 <img
-                                    src="/images/malvasia.jpg"
+                                    src="images/malvasia.jpg"
                                     alt="Villetta Malvasia esterno"
                                     className="img-fluid w-100"
                                 />
@@ -221,7 +221,7 @@ const Malvasia = () => {
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
                                 <img
-                                    src="/images/malvasia/05-thb.jpg"
+                                    src="images/malvasia/05-thb.jpg"
                                     alt="Villetta Malvasia interno"
                                     className="img-fluid w-100"
                                 />
