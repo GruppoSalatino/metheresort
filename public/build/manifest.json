@@ -1,31 +1,4 @@
 {
-  "_Footer-D7Em_q63.js": {
-    "file": "assets/Footer-D7Em_q63.js",
-    "name": "Footer",
-    "imports": [
-      "resources/js/app.jsx"
-    ],
-    "dynamicImports": [
-      "resources/i18n/de/welcome.json",
-      "resources/i18n/en/welcome.json",
-      "resources/i18n/fr/welcome.json",
-      "resources/i18n/it/welcome.json"
-    ],
-    "css": [
-      "assets/Footer-DQoamKuv.css"
-    ],
-    "assets": [
-      "assets/ajax-loader-BcnMEykj.gif",
-      "assets/slick-Bi9J8BMx.eot",
-      "assets/slick-BlUtDIuC.woff",
-      "assets/slick-DWzRxEMf.ttf",
-      "assets/slick-BlzDm7g2.svg"
-    ]
-  },
-  "_Footer-DQoamKuv.css": {
-    "file": "assets/Footer-DQoamKuv.css",
-    "src": "_Footer-DQoamKuv.css"
-  },
   "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff": {
     "file": "assets/bootstrap-icons-BeopsB42.woff",
     "src": "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff"
@@ -102,53 +75,36 @@
     "src": "resources/i18n/it/welcome.json",
     "isDynamicEntry": true
   },
-  "resources/js/Pages/Villette/Malvasia.jsx": {
-    "file": "assets/Malvasia-evE8LNmu.js",
-    "name": "Malvasia",
-    "src": "resources/js/Pages/Villette/Malvasia.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_Footer-D7Em_q63.js"
-    ],
+  "resources/js/app.jsx": {
+    "file": "assets/app-ML0UssOQ.js",
+    "name": "app",
+    "src": "resources/js/app.jsx",
+    "isEntry": true,
     "dynamicImports": [
+      "resources/i18n/de/welcome.json",
+      "resources/i18n/en/welcome.json",
+      "resources/i18n/fr/welcome.json",
+      "resources/i18n/it/welcome.json",
+      "resources/i18n/de/villette.json",
+      "resources/i18n/en/villette.json",
+      "resources/i18n/fr/villette.json",
+      "resources/i18n/it/villette.json",
       "resources/i18n/de/villette.json",
       "resources/i18n/en/villette.json",
       "resources/i18n/fr/villette.json",
       "resources/i18n/it/villette.json"
     ],
     "css": [
-      "assets/Malvasia-DvveKAUl.css"
-    ]
-  },
-  "resources/js/Pages/Welcome.jsx": {
-    "file": "assets/Welcome-B64MqXmo.js",
-    "name": "Welcome",
-    "src": "resources/js/Pages/Welcome.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_Footer-D7Em_q63.js"
-    ],
-    "css": [
-      "assets/Welcome-Bi8MrNAg.css"
-    ]
-  },
-  "resources/js/app.jsx": {
-    "file": "assets/app-B9rYzsYC.js",
-    "name": "app",
-    "src": "resources/js/app.jsx",
-    "isEntry": true,
-    "dynamicImports": [
-      "resources/js/Pages/Villette/Malvasia.jsx",
-      "resources/js/Pages/Welcome.jsx"
-    ],
-    "css": [
-      "assets/app-Bj7HZTW7.css"
+      "assets/app-xeOwZ6Pb.css"
     ],
     "assets": [
       "assets/bootstrap-icons-mSm7cUeB.woff2",
-      "assets/bootstrap-icons-BeopsB42.woff"
+      "assets/bootstrap-icons-BeopsB42.woff",
+      "assets/ajax-loader-BcnMEykj.gif",
+      "assets/slick-Bi9J8BMx.eot",
+      "assets/slick-BlUtDIuC.woff",
+      "assets/slick-DWzRxEMf.ttf",
+      "assets/slick-BlzDm7g2.svg"
     ]
   }
 }
