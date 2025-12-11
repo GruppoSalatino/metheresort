@@ -7,6 +7,7 @@ export default defineConfig({
         laravel({
             input: 'resources/js/app.jsx', // basta il singolo entrypoint
             refresh: true,
+            inertia: true,
         }),
         react(),
     ],
