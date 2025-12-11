@@ -1,10 +1,6 @@
 {
-  "_Footer-C4qIdMcY.css": {
-    "file": "assets/Footer-C4qIdMcY.css",
-    "src": "_Footer-C4qIdMcY.css"
-  },
-  "_Footer-D1D8EHa3.js": {
-    "file": "assets/Footer-D1D8EHa3.js",
+  "_Footer-D7Em_q63.js": {
+    "file": "assets/Footer-D7Em_q63.js",
     "name": "Footer",
     "imports": [
       "resources/js/app.jsx"
@@ -16,7 +12,7 @@
       "resources/i18n/it/welcome.json"
     ],
     "css": [
-      "assets/Footer-C4qIdMcY.css"
+      "assets/Footer-DQoamKuv.css"
     ],
     "assets": [
       "assets/ajax-loader-BcnMEykj.gif",
@@ -26,9 +22,9 @@
       "assets/slick-BlzDm7g2.svg"
     ]
   },
-  "_Malvasia-DvveKAUl.css": {
-    "file": "assets/Malvasia-DvveKAUl.css",
-    "src": "_Malvasia-DvveKAUl.css"
+  "_Footer-DQoamKuv.css": {
+    "file": "assets/Footer-DQoamKuv.css",
+    "src": "_Footer-DQoamKuv.css"
   },
   "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff": {
     "file": "assets/bootstrap-icons-BeopsB42.woff",
@@ -107,89 +103,13 @@
     "isDynamicEntry": true
   },
   "resources/js/Pages/Villette/Malvasia.jsx": {
-    "file": "assets/Malvasia-DB-NYGFI.js",
+    "file": "assets/Malvasia-evE8LNmu.js",
     "name": "Malvasia",
     "src": "resources/js/Pages/Villette/Malvasia.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_Footer-D1D8EHa3.js"
-    ],
-    "dynamicImports": [
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json"
-    ],
-    "css": [
-      "assets/Malvasia-DvveKAUl.css"
-    ]
-  },
-  "resources/js/Pages/Villette/Minutolo.jsx": {
-    "file": "assets/Minutolo-k9J47Et1.js",
-    "name": "Minutolo",
-    "src": "resources/js/Pages/Villette/Minutolo.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_Footer-D1D8EHa3.js"
-    ],
-    "dynamicImports": [
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json"
-    ],
-    "css": [
-      "assets/Malvasia-DvveKAUl.css"
-    ]
-  },
-  "resources/js/Pages/Villette/Negroamaro.jsx": {
-    "file": "assets/Negroamaro-k9J47Et1.js",
-    "name": "Negroamaro",
-    "src": "resources/js/Pages/Villette/Negroamaro.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_Footer-D1D8EHa3.js"
-    ],
-    "dynamicImports": [
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json"
-    ],
-    "css": [
-      "assets/Malvasia-DvveKAUl.css"
-    ]
-  },
-  "resources/js/Pages/Villette/Primitivo.jsx": {
-    "file": "assets/Primitivo-k9J47Et1.js",
-    "name": "Primitivo",
-    "src": "resources/js/Pages/Villette/Primitivo.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_Footer-D1D8EHa3.js"
-    ],
-    "dynamicImports": [
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json"
-    ],
-    "css": [
-      "assets/Malvasia-DvveKAUl.css"
-    ]
-  },
-  "resources/js/Pages/Villette/Verdeca.jsx": {
-    "file": "assets/Verdeca-k9J47Et1.js",
-    "name": "Verdeca",
-    "src": "resources/js/Pages/Villette/Verdeca.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_Footer-D1D8EHa3.js"
+      "_Footer-D7Em_q63.js"
     ],
     "dynamicImports": [
       "resources/i18n/de/villette.json",
@@ -202,29 +122,25 @@
     ]
   },
   "resources/js/Pages/Welcome.jsx": {
-    "file": "assets/Welcome-DBCkbaYe.js",
+    "file": "assets/Welcome-B64MqXmo.js",
     "name": "Welcome",
     "src": "resources/js/Pages/Welcome.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_Footer-D1D8EHa3.js"
+      "_Footer-D7Em_q63.js"
     ],
     "css": [
       "assets/Welcome-Bi8MrNAg.css"
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-p1pb1J7h.js",
+    "file": "assets/app-B9rYzsYC.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
     "dynamicImports": [
       "resources/js/Pages/Villette/Malvasia.jsx",
-      "resources/js/Pages/Villette/Minutolo.jsx",
-      "resources/js/Pages/Villette/Negroamaro.jsx",
-      "resources/js/Pages/Villette/Primitivo.jsx",
-      "resources/js/Pages/Villette/Verdeca.jsx",
       "resources/js/Pages/Welcome.jsx"
     ],
     "css": [
