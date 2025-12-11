@@ -37,11 +37,11 @@
 // });
 
 // CSS globali prima di tutto
+import '../css/app.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
-// JS Bootstrap
+// JS Bootstrap (Popper incluso)
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import 'bootstrap-icons/font/bootstrap-icons.css';
-import '../css/app.css';
 
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
