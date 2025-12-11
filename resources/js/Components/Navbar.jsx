@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import "./css/Navbar.css";
 
+// Dati lingue
 const localesData = {
     it: { emoji: "🇮🇹", label: "IT" },
     en: { emoji: "🇬🇧", label: "EN" },
@@ -13,9 +14,10 @@ const Navbar = () => {
     const [currentLocale, setCurrentLocale] = useState("it");
     const [translations, setTranslations] = useState({});
     const [scrolled, setScrolled] = useState(false);
+    const { url } = usePage(); // URL corrente InertiaJS
 
-    // Carica traduzioni per la homepage (welcome)
-    const loadWelcomeTranslations = async (locale) => {
+    // Funzione per caricare traduzioni
+    const loadTranslations = async (locale) => {
         try {
             const data = await import(`../../i18n/${locale}/welcome.json`);
             const translations = data.default || data;
@@ -28,12 +30,13 @@ const Navbar = () => {
                 })
             );
         } catch (err) {
-            console.error(`Errore caricamento welcome (${locale}):`, err);
+            console.error(`Errore caricamento traduzioni (${locale}):`, err);
         }
     };
 
+    // Carica traduzioni all’avvio e quando cambia la lingua
     useEffect(() => {
-        loadWelcomeTranslations(currentLocale);
+        loadTranslations(currentLocale);
     }, [currentLocale]);
 
     // Scroll navbar
@@ -43,8 +46,22 @@ const Navbar = () => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    // Chiude offcanvas su cambio pagina
+    useEffect(() => {
+        const offcanvasEl = document.getElementById("mobileMenu");
+        const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+        if (bsOffcanvas) {
+            bsOffcanvas.hide();
+        }
+        // Rimuove overlay residui
+        document.body.classList.remove("offcanvas-open");
+        const backdrop = document.querySelector(".offcanvas-backdrop");
+        if (backdrop) backdrop.remove();
+    }, [url]);
+
     const handleChangeLocale = (locale) => setCurrentLocale(locale);
 
+    // Icona freccia dropdown
     const chevron = (
         <span className="dropdown-chevron ms-1">
             <svg
@@ -65,6 +82,7 @@ const Navbar = () => {
 
     return (
         <>
+            {/* Navbar principale */}
             <nav
                 id="header"
                 className={`navbar navbar-expand-lg navbar-dark header-transparent fixed-top ${
@@ -89,34 +107,22 @@ const Navbar = () => {
                             role="button"
                             data-bs-toggle="dropdown"
                         >
-                            <span className="me-1">
-                                {localesData[currentLocale].emoji}
-                            </span>
+                            <span className="me-1">{localesData[currentLocale].emoji}</span>
                             {currentLocale.toUpperCase()}
                             {chevron}
                         </a>
                         <ul className="dropdown-menu dropdown-menu-end">
-                            {Object.entries(localesData).map(
-                                ([code, locale]) => (
-                                    <li key={code}>
-                                        <button
-                                            className={`dropdown-item ${
-                                                code === currentLocale
-                                                    ? "active"
-                                                    : ""
-                                            }`}
-                                            onClick={() =>
-                                                handleChangeLocale(code)
-                                            }
-                                        >
-                                            <span className="me-2">
-                                                {locale.emoji}
-                                            </span>
-                                            {locale.label}
-                                        </button>
-                                    </li>
-                                )
-                            )}
+                            {Object.entries(localesData).map(([code, locale]) => (
+                                <li key={code}>
+                                    <button
+                                        className={`dropdown-item ${code === currentLocale ? "active" : ""}`}
+                                        onClick={() => handleChangeLocale(code)}
+                                    >
+                                        <span className="me-2">{locale.emoji}</span>
+                                        {locale.label}
+                                    </button>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
@@ -152,100 +158,41 @@ const Navbar = () => {
                                     {translations.HOME || "HOME"}
                                 </Link>
                             </li>
+
                             {/* Dropdown Villette */}
                             <li className="nav-item dropdown">
-                                <a
-                                    className="nav-link dropdown-toggle d-flex align-items-center"
-                                    href="#"
-                                    role="button"
-                                    data-bs-toggle="dropdown"
-                                >
+                                <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
                                     {translations.LE_VILLETTE || "LE VILLETTE"}
                                     {chevron}
                                 </a>
                                 <ul className="dropdown-menu dropdown-menu-end">
-                                    <li>
-                                        <Link
-                                            href="/malvasia"
-                                            className="dropdown-item"
-                                        >
-                                            MALVASIA
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link
-                                            href="/minutolo"
-                                            className="dropdown-item"
-                                        >
-                                            MINUTOLO
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link
-                                            href="/verdeca"
-                                            className="dropdown-item"
-                                        >
-                                            VERDECA
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link
-                                            href="/negroamaro"
-                                            className="dropdown-item"
-                                        >
-                                            NEGROAMARO
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link
-                                            href="/primitivo"
-                                            className="dropdown-item"
-                                        >
-                                            PRIMITIVO
-                                        </Link>
-                                    </li>
+                                    {["malvasia","minutolo","verdeca","negroamaro","primitivo"].map(v => (
+                                        <li key={v}>
+                                            <Link href={`/${v}`} className="dropdown-item">{v.toUpperCase()}</Link>
+                                        </li>
+                                    ))}
                                 </ul>
                             </li>
+
                             {/* Dropdown Servizi */}
                             <li className="nav-item dropdown">
-                                <a
-                                    className="nav-link dropdown-toggle d-flex align-items-center"
-                                    href="#"
-                                    role="button"
-                                    data-bs-toggle="dropdown"
-                                >
+                                <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
                                     {translations.SERVIZI || "SERVIZI"}
                                     {chevron}
                                 </a>
                                 <ul className="dropdown-menu dropdown-menu-end">
-                                    <li>
-                                        <Link
-                                            href="/ristorante"
-                                            className="dropdown-item"
-                                        >
-                                            {translations.RISTORANTE ||
-                                                "RISTORANTE"}
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link
-                                            href="/eventi"
-                                            className="dropdown-item"
-                                        >
-                                            {translations.EVENTI || "EVENTI"}
-                                        </Link>
-                                    </li>
-                                    <li>
-                                        <Link
-                                            href="/resort&spa"
-                                            className="dropdown-item"
-                                        >
-                                            {translations["RESORT&SPA"] ||
-                                                "RESORT&SPA"}
-                                        </Link>
-                                    </li>
+                                    {[
+                                        {url:"/ristorante", label: translations.RISTORANTE || "RISTORANTE"},
+                                        {url:"/eventi", label: translations.EVENTI || "EVENTI"},
+                                        {url:"/resort&spa", label: translations["RESORT&SPA"] || "RESORT&SPA"}
+                                    ].map(s => (
+                                        <li key={s.url}>
+                                            <Link href={s.url} className="dropdown-item">{s.label}</Link>
+                                        </li>
+                                    ))}
                                 </ul>
                             </li>
+
                             <li className="nav-item">
                                 <Link className="nav-link" href="/contatti">
                                     {translations.CONTATTI || "CONTATTI"}
@@ -258,12 +205,7 @@ const Navbar = () => {
                             </li>
                         </ul>
 
-                        <a
-                            className="btn btn-accent ms-3 d-none d-xl-inline-block"
-                            href="#"
-                            data-bs-toggle="modal"
-                            data-bs-target="#prenotaModal"
-                        >
+                        <a className="btn btn-accent ms-3 d-none d-xl-inline-block" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal">
                             {translations.PRENOTA || "PRENOTA"}
                         </a>
                     </div>
@@ -271,185 +213,72 @@ const Navbar = () => {
             </nav>
 
             {/* Offcanvas mobile */}
-            <div
-                className="offcanvas offcanvas-end"
-                tabIndex="-1"
-                id="mobileMenu"
-            >
+            <div className="offcanvas offcanvas-end" tabIndex="-1" id="mobileMenu">
                 <div className="offcanvas-header">
                     <h5 className="offcanvas-title">
-                        <img
-                            src="images/logo-methe-resort.png"
-                            alt="Methe Resort"
-                            style={{ height: "30px" }}
-                        />
+                        <img src="images/logo-methe-resort.png" alt="Methe Resort" style={{ height: "30px" }} />
                     </h5>
-                    <button
-                        type="button"
-                        className="btn-close text-reset"
-                        data-bs-dismiss="offcanvas"
-                    ></button>
+                    <button type="button" className="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
                 </div>
                 <div className="offcanvas-body">
                     {/* Lingua mobile */}
                     <div className="nav-item dropdown mb-3">
-                        <a
-                            className="nav-link dropdown-toggle d-flex align-items-center"
-                            href="#"
-                            role="button"
-                            data-bs-toggle="dropdown"
-                        >
-                            <span className="me-1">
-                                {localesData[currentLocale].emoji}
-                            </span>
+                        <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <span className="me-1">{localesData[currentLocale].emoji}</span>
                             {currentLocale.toUpperCase()}
                             {chevron}
                         </a>
                         <ul className="dropdown-menu">
-                            {Object.entries(localesData).map(
-                                ([code, locale]) => (
-                                    <li key={code}>
-                                        <button
-                                            className={`dropdown-item ${
-                                                code === currentLocale
-                                                    ? "active"
-                                                    : ""
-                                            }`}
-                                            onClick={() =>
-                                                handleChangeLocale(code)
-                                            }
-                                        >
-                                            <span className="me-2">
-                                                {locale.emoji}
-                                            </span>
-                                            {locale.label}
-                                        </button>
-                                    </li>
-                                )
-                            )}
+                            {Object.entries(localesData).map(([code, locale]) => (
+                                <li key={code}>
+                                    <button className={`dropdown-item ${code === currentLocale ? "active" : ""}`} onClick={() => handleChangeLocale(code)}>
+                                        <span className="me-2">{locale.emoji}</span>
+                                        {locale.label}
+                                    </button>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
                     {/* Menu mobile */}
                     <ul className="navbar-nav">
                         <li className="nav-item">
-                            <Link className="nav-link" href="/">
-                                {translations.HOME || "HOME"}
-                            </Link>
+                            <Link className="nav-link" href="/">{translations.HOME || "HOME"}</Link>
                         </li>
 
                         <li className="nav-item dropdown">
-                            <a
-                                className="nav-link dropdown-toggle d-flex align-items-center"
-                                href="#"
-                                role="button"
-                                data-bs-toggle="dropdown"
-                            >
+                            <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
                                 {translations.LE_VILLETTE || "LE VILLETTE"}
                                 {chevron}
                             </a>
                             <ul className="dropdown-menu">
-                                <li>
-                                    <Link
-                                        href="/malvasia"
-                                        className="dropdown-item"
-                                    >
-                                        MALVASIA
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        href="/minutolo"
-                                        className="dropdown-item"
-                                    >
-                                        MINUTOLO
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        href="/verdeca"
-                                        className="dropdown-item"
-                                    >
-                                        VERDECA
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        href="/negroamaro"
-                                        className="dropdown-item"
-                                    >
-                                        NEGROAMARO
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        href="/primitivo"
-                                        className="dropdown-item"
-                                    >
-                                        PRIMITIVO
-                                    </Link>
-                                </li>
+                                {["malvasia","minutolo","verdeca","negroamaro","primitivo"].map(v => (
+                                    <li key={v}><Link href={`/${v}`} className="dropdown-item">{v.toUpperCase()}</Link></li>
+                                ))}
                             </ul>
                         </li>
 
                         <li className="nav-item dropdown">
-                            <a
-                                className="nav-link dropdown-toggle d-flex align-items-center"
-                                href="#"
-                                role="button"
-                                data-bs-toggle="dropdown"
-                            >
+                            <a className="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
                                 {translations.SERVIZI || "SERVIZI"}
                                 {chevron}
                             </a>
                             <ul className="dropdown-menu">
-                                <li>
-                                    <Link
-                                        href="/ristorante"
-                                        className="dropdown-item"
-                                    >
-                                        {translations.RISTORANTE ||
-                                            "RISTORANTE"}
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        href="/eventi"
-                                        className="dropdown-item"
-                                    >
-                                        {translations.EVENTI || "EVENTI"}
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link
-                                        href="/resort&spa"
-                                        className="dropdown-item"
-                                    >
-                                        {translations["RESORT&SPA"] ||
-                                            "RESORT&SPA"}
-                                    </Link>
-                                </li>
+                                {[
+                                    {url:"/ristorante", label: translations.RISTORANTE || "RISTORANTE"},
+                                    {url:"/eventi", label: translations.EVENTI || "EVENTI"},
+                                    {url:"/resort&spa", label: translations["RESORT&SPA"] || "RESORT&SPA"}
+                                ].map(s => (
+                                    <li key={s.url}><Link href={s.url} className="dropdown-item">{s.label}</Link></li>
+                                ))}
                             </ul>
                         </li>
 
-                        <li className="nav-item">
-                            <Link className="nav-link" href="/contatti">
-                                {translations.CONTATTI || "CONTATTI"}
-                            </Link>
-                        </li>
-                        <li className="nav-item">
-                            <Link className="nav-link" href="/faq">
-                                {translations["F.A.Q."] || "F.A.Q."}
-                            </Link>
-                        </li>
+                        <li className="nav-item"><Link className="nav-link" href="/contatti">{translations.CONTATTI || "CONTATTI"}</Link></li>
+                        <li className="nav-item"><Link className="nav-link" href="/faq">{translations["F.A.Q."] || "F.A.Q."}</Link></li>
 
                         <li className="nav-item mt-3">
-                            <a
-                                className="btn btn-accent w-100"
-                                href="#"
-                                data-bs-toggle="modal"
-                                data-bs-target="#prenotaModal"
-                            >
+                            <a className="btn btn-accent w-100" href="#" data-bs-toggle="modal" data-bs-target="#prenotaModal">
                                 {translations.PRENOTA || "PRENOTA"}
                             </a>
                         </li>
