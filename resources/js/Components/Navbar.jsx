@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
+import * as bootstrap from 'bootstrap';
 import "./css/Navbar.css";
 
 // Dati lingue
