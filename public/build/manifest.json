@@ -30,7 +30,7 @@
   "resources/i18n/de/welcome.json": {
     "file": "./assets/welcome-Bw_CHSM-.js",
     "name": "welcome",
-    "src": "../../resources/i18n/de/welcome.json",
+    "src": "/../resources/i18n/de/welcome.json",
     "isDynamicEntry": true
   },
   "resources/i18n/en/welcome.json": {
@@ -42,28 +42,28 @@
   "resources/i18n/fr/welcome.json": {
     "file": "./assets/welcome-CSQ9-h-d.js",
     "name": "welcome",
-    "src": "../../resources/i18n/fr/welcome.json",
+    "src": "/../resources/i18n/fr/welcome.json",
     "isDynamicEntry": true
   },
   "resources/i18n/it/welcome.json": {
     "file": "./assets/welcome-BPoxDzAx.js",
     "name": "welcome",
-    "src": "../../resources/i18n/it/welcome.json",
+    "src": "/../resources/i18n/it/welcome.json",
     "isDynamicEntry": true
   },
   "resources/js/Pages/Welcome.jsx": {
     "file": "./assets/Welcome-D_t-k6__.js",
     "name": "Welcome",
-    "src": "../../resources/js/Pages/Welcome.jsx",
+    "src": "/../resources/js/Pages/Welcome.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "../../resources/js/app.jsx"
+      "/../resources/js/app.jsx"
     ],
     "dynamicImports": [
-      "../../resources/i18n/de/welcome.json",
-      "../../resources/i18n/en/welcome.json",
-      "../../resources/i18n/fr/welcome.json",
-      "../../resources/i18n/it/welcome.json"
+      "/../resources/i18n/de/welcome.json",
+      "/../resources/i18n/en/welcome.json",
+      "/../resources/i18n/fr/welcome.json",
+      "/../resources/i18n/it/welcome.json"
     ],
     "css": [
       "./assets/Welcome-D6I6XN_u.css"
@@ -79,10 +79,10 @@
   "resources/js/app.jsx": {
     "file": "./assets/app-BxVxwfPP.js",
     "name": "app",
-    "src": "../../resources/js/app.jsx",
+    "src": "/../resources/js/app.jsx",
     "isEntry": true,
     "dynamicImports": [
-      "../../resources/js/Pages/Welcome.jsx"
+      "/../resources/js/Pages/Welcome.jsx"
     ],
     "css": [
       "./assets/app-Bj7HZTW7.css"
