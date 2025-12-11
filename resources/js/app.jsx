@@ -28,8 +28,6 @@
 
 
 // app.jsx
-// app.jsx
-
 // CSS personalizzato
 import '../css/app.css';
 
@@ -46,21 +44,20 @@ import { createInertiaApp } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 
 // ----------------------------------------------------
-// Funzione di risoluzione dinamica sicura
+// Import dinamico di tutte le pagine usando import.meta.glob
 // ----------------------------------------------------
-// NOTA: importa solo il componente React, senza toccare
-// i file hashati generati da Vite. Vite gestisce la build.
+const pages = import.meta.glob('./Pages/**/*.jsx'); // prende tutte le pagine
+
 async function resolvePage(name) {
-    try {
-        const page = await import(`./Pages/${name}.jsx`);
-        if (!page || !page.default) {
-            throw new Error(`Il componente ${name} non ha un default export!`);
-        }
-        return page.default;
-    } catch (e) {
-        console.error(`Errore caricando la pagina ${name}:`, e);
-        throw e;
+    const path = `./Pages/${name}.jsx`;
+    const loader = pages[path];
+
+    if (!loader) {
+        throw new Error(`Pagina ${name} non trovata. Controlla il percorso e il nome.`);
     }
+
+    const module = await loader();
+    return module.default;
 }
 
 // ----------------------------------------------------
@@ -72,8 +69,7 @@ createInertiaApp({
     setup({ el, App, props }) {
         createRoot(el).render(<App {...props} />);
     },
-    progress: {
-        color: '#4B5563',
-    },
+    progress: { color: '#4B5563' },
 });
+
 
