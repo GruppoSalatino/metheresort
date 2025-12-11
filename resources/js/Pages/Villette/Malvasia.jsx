@@ -17,6 +17,7 @@ const Malvasia = () => {
         try {
             const data = await import(`../../../i18n/${locale}/villette.json`);
             setTranslations(data.default || data);
+            console.log("Translations loaded:", data.default || data);
         } catch (err) {
             console.error("Errore caricamento villette.json:", err);
         }
