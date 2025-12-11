@@ -6,42 +6,47 @@ import Testimonials from "../../Components/Testimonies";
 import Footer from "../../Components/Footer";
 import "./css/Malvasia.css";
 
-const Malvasia = () => {
-    const [translations, setTranslations] = useState({});
-    const sliderRef = useRef(null);
-    const [lightbox, setLightbox] = useState({ open: false, src: "" });
-    const [currentLocale, setCurrentLocale] = useState("it");
+// Import statico traduzioni per evitare dynamic import problematici in build
+import itVillette from "../../../i18n/it/villette.json";
+import enVillette from "../../../i18n/en/villette.json";
+import frVillette from "../../../i18n/fr/villette.json";
+import deVillette from "../../../i18n/de/villette.json";
 
-    // Funzione per caricare traduzioni da villette.json
-    const loadTranslations = async (locale) => {
-        try {
-            const data = await import(`../../../i18n/${locale}/villette.json`);
-            setTranslations(data.default || data);
-        } catch (err) {
-            console.error("Errore caricamento villette.json:", err);
-        }
+const translationsMap = {
+  it: itVillette,
+  en: enVillette,
+  fr: frVillette,
+  de: deVillette,
+};
+
+const Malvasia = () => {
+  const [translations, setTranslations] = useState(translationsMap.it || {});
+  const [lightbox, setLightbox] = useState({ open: false, src: "" });
+  const [currentLocale, setCurrentLocale] = useState("it");
+  const sliderRef = useRef(null);
+
+  // Carica traduzioni in base alla lingua
+  const loadTranslations = (locale) => {
+    setTranslations(translationsMap[locale] || {});
+    setCurrentLocale(locale);
+  };
+
+  // Ascolta evento cambio lingua globale
+  useEffect(() => {
+    const handleLangChange = (e) => {
+      const locale = e.detail?.locale;
+      if (!locale) return;
+      loadTranslations(locale);
     };
 
-    // Carica inizialmente italiano e ascolta cambio lingua globale
-    useEffect(() => {
-        // Carica iniziale in ITA
-        loadTranslations("it");
-
-        const handleLangChange = (e) => {
-            const locale = e.detail?.locale;
-            if (!locale) return;
-
-            loadTranslations(locale);
-        };
-
-        window.addEventListener("languageChanged", handleLangChange);
-        return () =>
-            window.removeEventListener("languageChanged", handleLangChange);
-    }, []);
+    window.addEventListener("languageChanged", handleLangChange);
+    return () =>
+      window.removeEventListener("languageChanged", handleLangChange);
+  }, []);
 
     // Immagini slider
     const images = [
-        "images/malvasia/01-thb.jpg",
+        "/images/malvasia/01-thb.jpg",
         "/images/malvasia/02-thb.jpg",
         "/images/malvasia/03-thb.jpg",
         "/images/malvasia/04-thb.jpg",
