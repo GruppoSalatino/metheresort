@@ -46,15 +46,15 @@ const Malvasia = () => {
 
     // Immagini slider
     const images = [
-        "/images/malvasia/01-thb.jpg",
-        "/images/malvasia/02-thb.jpg",
-        "/images/malvasia/03-thb.jpg",
-        "/images/malvasia/04-thb.jpg",
-        "/images/malvasia/05-thb.jpg",
-        "/images/malvasia/06-thb.jpg",
-        "/images/malvasia/07-thb.jpg",
-        "/images/malvasia/08-thb.jpg",
-        "/images/malvasia/09-thb.jpg",
+        "images/malvasia/01-thb.jpg",
+        "images/malvasia/02-thb.jpg",
+        "images/malvasia/03-thb.jpg",
+        "images/malvasia/04-thb.jpg",
+        "images/malvasia/05-thb.jpg",
+        "images/malvasia/06-thb.jpg",
+        "images/malvasia/07-thb.jpg",
+        "images/malvasia/08-thb.jpg",
+        "images/malvasia/09-thb.jpg",
     ];
 
     // Slider infinito
