@@ -41,15 +41,15 @@ const Malvasia = () => {
 
     // Immagini slider
     const images = [
-        "images/malvasia/01-thb.jpg",
-        "/images/malvasia/02-thb.jpg",
-        "/images/malvasia/03-thb.jpg",
-        "/images/malvasia/04-thb.jpg",
-        "/images/malvasia/05-thb.jpg",
-        "/images/malvasia/06-thb.jpg",
-        "/images/malvasia/07-thb.jpg",
-        "/images/malvasia/08-thb.jpg",
-        "/images/malvasia/09-thb.jpg",
+        "images/negroamaro/01-thb.jpg",
+        "/images/negroamaro/02-thb.jpg",
+        "/images/negroamaro/03-thb.jpg",
+        "/images/negroamaro/04-thb.jpg",
+        "/images/negroamaro/05-thb.jpg",
+        "/images/negroamaro/06-thb.jpg",
+        "/images/negroamaro/07-thb.jpg",
+        "/images/negroamaro/08-thb.jpg",
+        "/images/negroamaro/09-thb.jpg",
     ];
 
     // Slider infinito
@@ -90,17 +90,17 @@ const Malvasia = () => {
 
     return (
         <>
-            <Head title="Methe Resort - Malvasia" />
+            <Head title="Methe Resort - Negroamaro" />
             <Navbar />
             <ModalBooking />
 
             {/* HERO */}
             <section
-                className="malvasia-hero"
-                style={{ backgroundImage: "url('/images/malvasia.jpg')" }}
+                className="Negroamaro-hero"
+                style={{ backgroundImage: "url('/images/Negroamaro.jpg')" }}
             >
-                <div className="malvasia-hero-overlay"></div>
-                <div className="malvasia-hero-content text-center">
+                <div className="Negroamaro-hero-overlay"></div>
+                <div className="Negroamaro-hero-content text-center">
                     <h1>
                         {translations.malvasia_hero_title ||
                             "Villetta Malvasia"}
@@ -113,7 +113,7 @@ const Malvasia = () => {
             </section>
 
             {/* CARDS */}
-            <section className="malvasia-services py-5">
+            <section className="Negroamaro-services py-5">
                 <div className="container">
                     <div className="text-center mb-5">
                         <h2 className="section-title">
@@ -127,7 +127,7 @@ const Malvasia = () => {
 
                     <div className="row g-4 justify-content-center">
                         <div className="col-md-6 col-lg-4">
-                            <div className="malvasia-card text-center h-100">
+                            <div className="Negroamaro-card text-center h-100">
                                 <div className="card-icon mb-3">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -150,7 +150,7 @@ const Malvasia = () => {
                         </div>
 
                         <div className="col-md-6 col-lg-4">
-                            <div className="malvasia-card text-center h-100">
+                            <div className="Negroamaro-card text-center h-100">
                                 <div className="card-icon mb-3">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -186,13 +186,13 @@ const Malvasia = () => {
             </section>
 
             {/* INTERNI / ESTERNI */}
-            <section className="malvasia-image-text py-5">
+            <section className="Negroamaro-image-text py-5">
                 <div className="container">
                     <div className="row align-items-center mb-5">
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
                                 <img
-                                    src="/images/malvasia.jpg"
+                                    src="/images/Negroamaro.jpg"
                                     alt="Villetta Malvasia esterno"
                                     className="img-fluid w-100"
                                 />
@@ -216,7 +216,7 @@ const Malvasia = () => {
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
                                 <img
-                                    src="/images/malvasia/05-thb.jpg"
+                                    src="/images/Negroamaro/05-thb.jpg"
                                     alt="Villetta Malvasia interno"
                                     className="img-fluid w-100"
                                 />
