@@ -9,7 +9,7 @@ Route::get('/', function () {
 
 Route::get('/malvasia', function () {
     return Inertia::render('Villette/Malvasia');
-})->name('malvasia');
+});
 
 Route::get('/minutolo', function () {
     return Inertia::render('Villette/Minutolo');
