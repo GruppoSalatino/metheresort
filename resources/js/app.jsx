@@ -13,9 +13,19 @@ import { createRoot } from 'react-dom/client';
 // importa tutte le pagine React qui
 import Welcome from './Pages/Welcome';
 import Malvasia from './Pages/Villette/Malvasia';
-import Minutolo from './Pages/Villette/Minutolo'; // Example of adding another page
+import Minutolo from './Pages/Villette/Minutolo';
+import Verdeca from './Pages/Villette/Verdeca';
+import Negroamaro from './Pages/Villette/Negroamaro';
+import Primitivo from './Pages/Villette/Primitivo';
 
-const pages = { Welcome, Malvasia, Minutolo /* ... */ };
+const pages = {
+    Welcome,
+    Malvasia,
+    Minutolo,
+    Verdeca,
+    Negroamaro,
+    Primitivo,
+};
 
 createInertiaApp({
     title: (title) => (title ? `${title}` : 'Methe Resort'),

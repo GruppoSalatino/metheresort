@@ -9,23 +9,19 @@ Route::get('/', function () {
 
 // Villette
 Route::get('/malvasia', function () {
-    return Inertia::render('Malvasia');
+    return Inertia::render('Malvasia'); // corrisponde alla chiave app.jsx
 });
-
 Route::get('/minutolo', function () {
-    return Inertia::render('Villette/Minutolo');
+    return Inertia::render('Minutolo');
 });
-
 Route::get('/verdeca', function () {
-    return Inertia::render('Villette/Verdeca');
+    return Inertia::render('Verdeca');
 });
-
 Route::get('/negroamaro', function () {
-    return Inertia::render('Villette/Negroamaro');
+    return Inertia::render('Negroamaro');
 });
-
 Route::get('/primitivo', function () {
-    return Inertia::render('Villette/Primitivo');
+    return Inertia::render('Primitivo');
 });
 
 // Servizi
