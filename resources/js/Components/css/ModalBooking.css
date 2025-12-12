@@ -1,100 +1,107 @@
-/* --- BASE PALETTE (ripetuta per sicurezza) --- */
+/* --- NUOVA PALETTE --- */
 :root {
-  --color-primary: #ffffff;
-  --color-secondary: #112630;
-
-  --color-accent: #d7b982;
-  --color-accent-hover: #c7a269;
-  --color-accent-soft: rgba(215, 185, 130, 0.35);
-
-  --glass-bg: rgba(16, 36, 48, 0.65);
-  --glass-border: rgba(255, 255, 255, 0.14);
+  --color1: #ffffff; /* testi principali chiari */
+  --color2: #d4cab0; /* testi secondari / dettagli */
+  --color3: #304c67; /* blu scuro */
+  --color4: #466992; /* blu intermedio / accent */
+  --color5: #c8d7e0; /* sfondi chiari / bordi */
 }
 
-/* --- MODALE EFFETTO GLASS --- */
+/* --- MODALE --- */
 .custom-modal {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(14px);
+  background: var(--color5);
+  border: 1px solid var(--color4);
   border-radius: 20px;
-  padding: 10px 25px 25px;
-  color: var(--color-primary);
-  box-shadow: 
-    0 10px 25px rgba(0, 0, 0, 0.5),
-    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  padding: 25px 30px 30px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
 /* --- HEADER MODALE --- */
+.modal-header {
+  border-bottom: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0;
+}
+
 .modal-title {
-  font-weight: 600;
-  letter-spacing: 0.7px;
-  background: linear-gradient(90deg, var(--color-accent), #ffffff80);
-  -webkit-background-clip: text;
-  color: transparent;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color3);
 }
 
 .btn-close-white {
-  filter: brightness(10);
+  filter: brightness(1.2);
 }
 
-/* --- LABEL FLOTTANTI LUXURY --- */
+/* --- FORM --- */
+.booking-form {
+  margin-top: 15px;
+}
+
+/* --- LABEL --- */
 .form-label {
-  color: var(--color-accent);
+  color: var(--color4);
   font-size: 0.9rem;
   font-weight: 500;
   margin-bottom: 6px;
-  letter-spacing: 0.4px;
 }
 
-/* --- INPUT MODERNI (effetto vetro) --- */
+/* --- INPUT --- */
 .booking-input {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--color-primary);
-  border: 1px solid var(--glass-border);
-  border-radius: 14px;
+  background: #ffffff;
+  color: var(--color3);
+  border: 1px solid var(--color5);
+  border-radius: 12px;
   padding: 12px 16px;
   font-size: 1rem;
   transition: all 0.3s ease;
-  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.25);
 }
 
 .booking-input:hover {
-  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color4);
 }
 
-/* --- INPUT FOCUS GLOW ORO --- */
 .booking-input:focus {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--color-accent);
-  box-shadow: 0 0 10px var(--color-accent-soft);
-  color: var(--color-primary);
+  border-color: var(--color4);
+  box-shadow: 0 0 10px var(--color4);
+  outline: none;
 }
 
-/* --- BOTTONE ULTRA PREMIUM --- */
+/* --- BOTTONE PRENOTA --- */
 .booking-btn {
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-hover));
-  color: var(--color-secondary);
+  width: 100%;
+  background: linear-gradient(90deg, var(--color4), var(--color2));
+  color: var(--color1);
   padding: 14px 30px;
   border-radius: 35px;
   border: none;
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: 0.5px;
-  transition: 0.3s ease;
-  box-shadow: 
-    0 6px 20px rgba(215, 185, 130, 0.35),
-    inset 0 0 10px rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 6px 18px rgba(70, 105, 146, 0.35);
+  position: relative;
+  overflow: hidden;
 }
 
+/* Hover bottone */
 .booking-btn:hover {
-  transform: translateY(-3px) scale(1.03);
-  background: linear-gradient(135deg, var(--color-accent-hover), var(--color-accent));
-  box-shadow: 
-    0 8px 25px rgba(215, 185, 130, 0.5),
-    inset 0 0 15px rgba(255,255,255,0.55);
+  background: linear-gradient(90deg, var(--color2), var(--color4));
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 28px rgba(70, 105, 146, 0.6);
+  color: var(--color1);
 }
 
-/* --- RESONSIVE TOUCH --- */
+/* Focus bottone */
+.booking-btn:focus {
+  outline: none;
+  box-shadow: 0 0 12px var(--color4);
+}
+
+/* --- RESPONSIVE --- */
 @media (max-width: 576px) {
   .booking-btn {
     width: 100%;
