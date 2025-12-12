@@ -1,5 +1,7 @@
 {
     "PRENOTA_ORA": "Réservez maintenant",
+    "LOGIN": "Connexion",
+    "REGISTER": "Inscription",
 
     "HOME": "ACCUEIL",
     "SERVIZI": "SERVICES",
@@ -37,8 +39,6 @@
     "search_availability": "Réservez maintenant",
     
     "LOGIN_REGISTER": "Connexion / Inscription",
-    "LOGIN": "Connexion",
-    "REGISTER": "Inscription",
     "EMAIL": "Email",
     "PASSWORD": "Password",
     "CONFIRM_PASSWORD": "Confirmer Password",

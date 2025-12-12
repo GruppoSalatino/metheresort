@@ -1,5 +1,7 @@
 {
     "PRENOTA_ORA": "Jetzt buchen",
+    "LOGIN": "Anmelden",
+    "REGISTER": "Registrieren",
 
     "HOME": "STARTSEITE",
     "LE_VILLETTE": "DIE VILLEN",
@@ -37,8 +39,6 @@
     "search_availability": "Jetzt buchen",
 
     "LOGIN_REGISTER": "Anmelden / Registrieren",
-    "LOGIN": "Anmelden",
-    "REGISTER": "Registrieren",
     "EMAIL": "Email",
     "PASSWORD": "Password",
     "CONFIRM_PASSWORD": "Passwort bestätigen",

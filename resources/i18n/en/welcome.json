@@ -1,5 +1,7 @@
 {
     "PRENOTA_ORA": "Book Now",
+    "LOGIN": "Login",
+    "REGISTER": "Register",
 
     "HOME": "HOME",
     "LE_VILLETTE": "THE VILLAS",
@@ -50,8 +52,6 @@
     "search_availability": "Book now",
 
     "LOGIN_REGISTER": "Login / Register",
-    "LOGIN": "Login",
-    "REGISTER": "Register",
     "EMAIL": "Email",
     "PASSWORD": "Password",
     "CONFIRM_PASSWORD": "Confirm Password",

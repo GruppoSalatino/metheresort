@@ -1,5 +1,7 @@
 {
     "PRENOTA_ORA": "Prenota Ora",
+    "LOGIN": "Accedi",
+    "REGISTER": "Registrati",
 
     "HOME": "HOME",
     "LE_VILLETTE": "LE VILLETTE",
@@ -37,8 +39,6 @@
     "search_availability": "Prenota ora",
 
     "LOGIN_REGISTER": "Accedi / Registrati",
-    "LOGIN": "Accedi",
-    "REGISTER": "Registrati",
     "EMAIL": "Email",
     "PASSWORD": "Password",
     "CONFIRM_PASSWORD": "Conferma Password",
