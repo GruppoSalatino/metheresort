@@ -11,7 +11,7 @@ use Inertia\Inertia;
 */
 
 // --- PAGINE PUBBLICHE ---
-Route::get('/', fn() => Inertia::render('Welcome'))->name('home');
+Route::get('/', fn() => Inertia::render('Welcome'));
 
 // Villette
 Route::get('/malvasia', fn() => Inertia::render('Malvasia'));
