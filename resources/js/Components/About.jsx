@@ -45,7 +45,7 @@ export default function About() {
                                 "Methe Resort offers luxury housing with top-class amenities and stunning views."}
                         </p>
 
-                        <a href="#" className="btn-primary">
+                        <a href="#villette" className="btn-primary">
                             {translations.discover_more || "Discover More"}
                         </a>
                     </div>

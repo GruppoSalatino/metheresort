@@ -27,7 +27,7 @@ function Villette({ translations: initialTranslations, baseUrl = "" }) {
     }, []);
 
     return (
-        <section className="villette-section">
+        <section id="villette" className="villette-section">
             <div className="container">
                 <div className="row justify-content-center mb-5">
                     <div className="col-md-7 text-center">
