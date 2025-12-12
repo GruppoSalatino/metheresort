@@ -1,3 +1,10 @@
+:root {
+  --color1: #ffffff; /* testi principali chiari */
+  --color2: #304c67; /* blu scuro */
+  --color3: #466992; /* blu intermedio / accent */
+  --color4: #c8d7e0; /* sfondi chiari / bordi */
+}
+
 .auth-wrapper {
   position: fixed;
   bottom: 40px;
@@ -14,13 +21,28 @@
   border-radius: 50%;
   border: none;
   background: #304c67;
-  color: #fff;
+  color: var(--color1);
   font-size: 24px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 6px 20px rgba(70, 105, 146, 0.4);
+  transition: all 0.35s ease;
+  animation: floatBtn 2s ease-in-out infinite;
+}
+
+/* Hover */
+.auth-floating:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 28px rgba(54, 82, 114, 0.6);
+    color: var(--color1);
+}
+
+/* Focus */
+.auth-floating:focus {
+    outline: none;
+    box-shadow: 0 0 12px var(--color3);
 }
 
 /* Bottoni accesso / registrati */
@@ -34,8 +56,8 @@
   padding: 8px 14px;
   border-radius: 25px;
   border: none;
-  background: #466992;
-  color: #fff;
+  background: var(--color3);
+  color: var(--color1);
   transition: all 0.3s ease;
   font-weight: 600;
   white-space: nowrap;
