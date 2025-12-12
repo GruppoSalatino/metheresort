@@ -11,9 +11,6 @@ Require all denied
 </IfModule>
 </Files>
 
-# <IfModule mod_alias.c>
-# RedirectMatch 301 ^/$ http://test.metheresort.it/
-# </IfModule>
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
