@@ -1,4 +1,6 @@
 {
+    "PRENOTA_ORA": "Book Now",
+
     "HOME": "HOME",
     "LE_VILLETTE": "THE VILLAS",
     "vill_malvasia": "Malvasia",
@@ -12,7 +14,6 @@
     "EVENTI": "EVENTS",
     "CONTATTI": "CONTACTS",
     "F.A.Q.": "F.A.Q.",
-    "PRENOTA": "BOOKING",
 
     "welcome": "Methe Resort",
     "luxury_housing": "Luxury accommodations",
@@ -41,14 +42,12 @@
     "villette_primitivo_desc": "Discreet luxury, modern spaces, and exclusive comfort.",
     "villette_view_details": "View room details",
 
-    "booking_title": "Online Booking",
-    "arrival": "Arrival",
-    "departure": "Departure",
+    "booking title": "Online booking",
+    "check in": "Arrival",
+    "checkout": "Departure",
     "adults": "Adults",
     "children": "Children",
-    "booking_button": "Book Now",
-    "booking_alert_dates": "Please enter arrival and departure dates.",
-    "booking_confirmed": "Booking confirmed",
+    "search_availability": "Book now",
 
     "testimonies_title": "Testimonials",
     "testimonial1_name": "Claudia",
@@ -78,9 +77,9 @@
     "testimonial9_name": "Alessandro",
     "testimonial9_country": "Italy",
     "testimonial9_text": "The resort is very very beautiful. The villas overlooking the vineyard are perfect for those seeking relaxation and nature. Each has a private jacuzzi and a beautiful infinity pool overlooking the vineyard to enjoy a breathtaking sunset. The owner was very kind serving breakfast directly to the villa. Will return",
-    
+
     "foto_title": "Photos",
-    
+
     "footer_reception_hours": "Reception hours: From 08:00 to 20:00 (Summer), from 08:00 to 18:00 (Winter). Check-out by 11:00, check-in from 15:00 to 18:00.",
     "footer_links_title": "Links",
     "footer_home": "Home",

@@ -1,4 +1,6 @@
 {
+    "PRENOTA_ORA": "Jetzt buchen",
+
     "HOME": "STARTSEITE",
     "LE_VILLETTE": "DIE VILLEN",
     "vill_malvasia": "Malvasia",
@@ -12,7 +14,6 @@
     "EVENTI": "VERANSTALTUNGEN",
     "CONTATTI": "KONTAKT",
     "F.A.Q.": "F.A.Q.",
-    "PRENOTA": "BUCHEN",
 
     "welcome": "Methe Resort",
     "luxury_housing": "Luxusunterkünfte",
@@ -29,13 +30,11 @@
     "service4_desc": "Das Methe Resort liegt in der Nähe der schönsten Strände Apuliens",
 
     "booking_title": "Online-Buchung",
-    "arrival": "Anreise",
-    "departure": "Abreise",
+    "checkin": "Ankunft",
+    "checkout": "Abreise",
     "adults": "Erwachsene",
     "children": "Kinder",
-    "booking_button": "Jetzt buchen",
-    "booking_alert_dates": "Bitte An- und Abreisedaten eingeben.",
-    "booking_confirmed": "Buchung erfolgreich",
+    "search_availability": "Jetzt buchen",
 
     "villette_title": "Die Villen",
     "villette_malvasia_name": "Villetta Malvasia",
@@ -78,9 +77,9 @@
     "testimonial9_name": "Alessandro",
     "testimonial9_country": "Italien",
     "testimonial9_text": "Das Resort ist sehr, sehr schön. Die Villen mit Blick auf den Weinberg sind perfekt für alle, die Entspannung und Natur suchen. Jede verfügt über einen privaten Jacuzzi und einen wunderschönen Infinity-Pool mit Blick auf den Weinberg, um einen atemberaubenden Sonnenuntergang zu genießen. Die Besitzerin war sehr freundlich und servierte das Frühstück direkt in der Villa. Wird zurückkehren",
-   
+
     "foto_title": "Fotos",
-   
+
     "footer_links_title": "Links",
     "footer_home": "Startseite",
     "footer_faq": "FAQ",

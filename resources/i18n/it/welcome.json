@@ -1,4 +1,6 @@
 {
+    "PRENOTA_ORA": "Prenota Ora",
+
     "HOME": "HOME",
     "LE_VILLETTE": "LE VILLETTE",
     "vill_malvasia": "Malvasia",
@@ -12,7 +14,6 @@
     "EVENTI": "EVENTI",
     "CONTATTI": "CONTATTI",
     "F.A.Q.": "F.A.Q.",
-    "PRENOTA": "PRENOTA",
 
     "welcome": "Methe Resort",
     "luxury_housing": "Alloggi di lusso",
@@ -28,14 +29,12 @@
     "service4_title": "Esperienza in riva al mare",
     "service4_desc": "Il resort Methe è vicino alle più belle spiagge pugliesi",
 
-    "booking_title": "Prenotazione Online",
-    "arrival": "Arrivo",
-    "departure": "Partenza",
+    "booking_title": "Prenotazione online",
+    "checkin": "Arrivo",
+    "checkout": "Partenza",
     "adults": "Adulti",
     "children": "Bambini",
-    "booking_button": "Prenota ora",
-    "booking_alert_dates": "Inserisci le date di arrivo e partenza.",
-    "booking_confirmed": "Prenotazione effettuata",
+    "search_availability": "Prenota ora",
 
     "villette_title": "Le Villette",
     "villette_malvasia_name": "Villetta Malvasia",
@@ -49,7 +48,7 @@
     "villette_primitivo_name": "Villetta Primitivo",
     "villette_primitivo_desc": "Lusso discreto, ambienti moderni e comfort esclusivi.",
     "villette_view_details": "Visualizza i dettagli della camera",
-    
+
     "testimonies_title": "Testimonianze",
     "testimonial1_name": "Claudia",
     "testimonial1_country": "Italia",
@@ -78,9 +77,9 @@
     "testimonial9_name": "Alessandro",
     "testimonial9_country": "Italia",
     "testimonial9_text": "Il resort è molto molto bello. Per cominciare è immerso in un verde curatissimo e le villette a vista sul vigneto sono il top per chi cerca relax e natura. Come se non bastasse ognuna ha una vasca idromassaggio privata e in più una bellissima piscina a filo che si affaccia sul vigneto per godersi un tramonto mozzafiato. La proprietaria è stata gentilissima a servirci la colazione direttamente a casa. Da ritornarvi",
-    
+
     "foto_title": "Foto",
-    
+
     "footer_reception_hours": "Orario reception: Dalle 08:00 alle 20:00 (Estivo), dalle 08:00 alle 18:00 (Invernale). Check-out entro le ore 11:00, check-in dalle 15:00 alle 18:00.",
     "footer_links_title": "Links",
     "footer_home": "Home",

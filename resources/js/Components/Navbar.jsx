@@ -10,18 +10,18 @@ const localesData = {
 };
 
 const Navbar = () => {
-    const [currentLocale, setCurrentLocale] = useState("it");
+    const [currentLocale, setCurrentLocale] = useState("it"); // default provvisorio
     const [translations, setTranslations] = useState({});
     const [scrolled, setScrolled] = useState(false);
 
-    // Carica traduzioni per la homepage (welcome)
+    // --- Funzione per caricare traduzioni ---
     const loadWelcomeTranslations = async (locale) => {
         try {
             const data = await import(`../../i18n/${locale}/welcome.json`);
             const translations = data.default || data;
             setTranslations(translations);
 
-            // Eventi custom per altri componenti se serve
+            // Eventi custom per aggiornare altri componenti (es. Modal)
             window.dispatchEvent(
                 new CustomEvent("languageChanged", {
                     detail: { locale, welcomeTranslations: translations },
@@ -32,11 +32,23 @@ const Navbar = () => {
         }
     };
 
+    // --- Rileva lingua browser al primo caricamento ---
+    useEffect(() => {
+        const browserLang = navigator.language || navigator.userLanguage; // es: "fr-FR"
+        const locale = browserLang.split("-")[0]; // prende "fr"
+        const supportedLocales = Object.keys(localesData);
+
+        setCurrentLocale(
+            supportedLocales.includes(locale) ? locale : "it"
+        );
+    }, []);
+
+    // --- Carica traduzioni ogni volta che cambia la lingua ---
     useEffect(() => {
         loadWelcomeTranslations(currentLocale);
     }, [currentLocale]);
 
-    // Scroll navbar
+    // --- Gestione scroll ---
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 50);
         window.addEventListener("scroll", handleScroll);

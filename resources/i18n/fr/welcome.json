@@ -1,4 +1,6 @@
 {
+    "PRENOTA_ORA": "Réservez maintenant",
+
     "HOME": "ACCUEIL",
     "SERVIZI": "SERVICES",
     "LE_VILLETTE": "LES VILLAS",
@@ -12,7 +14,6 @@
     "EVENTI": "EVENTS",
     "CONTATTI": "CONTACTS",
     "F.A.Q.": "F.A.Q.",
-    "PRENOTA": "RÉSERVEZ",
 
     "welcome": "Methe Resort",
     "luxury_housing": "Logements de luxe",
@@ -29,13 +30,11 @@
     "service4_desc": "Le Methe Resort est proche des plus belles plages des Pouilles",
 
     "booking_title": "Réservation en ligne",
-    "arrival": "Arrivée",
-    "departure": "Départ",
-    "adults": "Adultes",
-    "children": "Enfants",
-    "booking_button": "Réservez maintenant",
-    "booking_alert_dates": "Veuillez saisir les dates d'arrivée et de départ.",
-    "booking_confirmed": "Réservation confirmée",
+    "checkin": "Arrivée",
+    "checkout": "Départ",
+    "adultes": "Adultes",
+    "enfants": "Enfants",
+    "search_availability": "Réservez maintenant",
 
     "villette_title": "Les Villas",
     "villette_malvasia_name": "Villetta Malvasia",
@@ -78,7 +77,7 @@
     "testimonial9_name": "Alessandro",
     "testimonial9_country": "Italie",
     "testimonial9_text": "Le resort est très très beau. Les villas avec vue sur le vignoble sont parfaites pour ceux qui recherchent détente et nature. Chacune dispose d'un jacuzzi privé et d'une magnifique piscine à débordement avec vue sur le vignoble pour profiter d'un coucher de soleil époustouflant. La propriétaire a été très gentille en servant le petit-déjeuner directement dans la villa. À revenir",
-    
+
     "foto_title": "Photos",
 
     "footer_links_title": "Liens",
