@@ -247,7 +247,7 @@ const Navbar = () => {
                                     </li>
                                     <li>
                                         <Link
-                                            href="/resort&spa"
+                                            href="/resort-spa"
                                             className="dropdown-item"
                                         >
                                             {translations["RESORT&SPA"] ||
@@ -423,7 +423,7 @@ const Navbar = () => {
                                 </li>
                                 <li>
                                     <Link
-                                        href="/resort&spa"
+                                        href="/resort-spa"
                                         className="dropdown-item"
                                     >
                                         {translations["RESORT&SPA"] ||

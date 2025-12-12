@@ -1,47 +1,59 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
 use Inertia\Inertia;
 
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+*/
+
+// --- PAGINE PUBBLICHE ---
 Route::get('/', function () {
     return Inertia::render('Welcome');
-});
+})->name("home");
 
 // Villette
-Route::get('/malvasia', function () {
-    return Inertia::render('Malvasia'); 
-});
-Route::get('/minutolo', function () {
-    return Inertia::render('Minutolo');
-});
-Route::get('/verdeca', function () {
-    return Inertia::render('Verdeca');
-});
-Route::get('/negroamaro', function () {
-    return Inertia::render('Negroamaro');
-});
-Route::get('/primitivo', function () {
-    return Inertia::render('Primitivo');
-});
+Route::get('/malvasia', fn() => Inertia::render('Malvasia'));
+Route::get('/minutolo', fn() => Inertia::render('Minutolo'));
+Route::get('/verdeca', fn() => Inertia::render('Verdeca'));
+Route::get('/negroamaro', fn() => Inertia::render('Negroamaro'));
+Route::get('/primitivo', fn() => Inertia::render('Primitivo'));
 
 // Servizi
-Route::get('/ristorante', function () {
-    return Inertia::render('Servizi/Ristorante');
+Route::get('/ristorante', fn() => Inertia::render('Servizi/Ristorante'));
+Route::get('/eventi', fn() => Inertia::render('Servizi/Eventi'));
+Route::get('/resort-spa', fn() => Inertia::render('Servizi/ResortSpa'));
+
+// Contatti e FAQ
+Route::get('/contatti', fn() => Inertia::render('Contatti'));
+Route::get('/faq', fn() => Inertia::render('FAQ'));
+
+// --- AUTENTICAZIONE (Senza middleware guest per permettere test all'admin) ---
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/register', [AuthController::class, 'register']);
+
+// --- AREA UTENTI AUTENTICATI ---
+Route::middleware('auth')->group(function () {
+    
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/area-privata', function () {
+        return Inertia::render('Auth/AreaPrivata');
+    })->name('area-privata');
+
+    Route::get('/profilo', function () {
+        return Inertia::render('User/Profile');
+    })->name('profilo');
 });
 
-Route::get('/eventi', function () {
-    return Inertia::render('Servizi/Eventi');
-});
-
-Route::get('/resort&spa', function () {
-    return Inertia::render('Servizi/ResortSpa');
-});
-
-// Altre pagine
-Route::get('/contatti', function () {
-    return Inertia::render('Contatti');
-});
-
-Route::get('/faq', function () {
-    return Inertia::render('FAQ');
+// --- AREA ADMIN (Solo is_admin = 1) ---
+Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/', function () {
+        return Inertia::render('Admin/DashboardAdmin');
+    })->name('admin.dashboard');
 });
