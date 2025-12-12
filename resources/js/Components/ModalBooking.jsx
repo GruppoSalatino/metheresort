@@ -52,7 +52,7 @@
 
 
 import React, { useState } from "react";
-import "./ModalBooking.css";
+import "./css/ModalBooking.css"
 
 export default function ModalBooking() {
   const [checkin, setCheckin] = useState("");
