@@ -11,12 +11,9 @@ Require all denied
 </IfModule>
 </Files>
 
-
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteCond %{REQUEST_URI} !^/public/
-    RewriteRule ^(.*)$ public/$1 [L]
-</IfModule>
+<IfModule mod_alias.c>
+RedirectMatch 301 ^/$ http://test.metheresort.it/
+</IfModule> -->
 
 # Protezione file sensibili
 <Files .*>
@@ -24,8 +21,15 @@ Require all denied
         Order deny,allow
         Deny from all
     </IfModule>
+
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
 </Files>
 
+# Redirect root → public
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
