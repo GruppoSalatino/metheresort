@@ -13,7 +13,7 @@ use Inertia\Inertia;
 // --- PAGINE PUBBLICHE ---
 Route::get('/', function () {
     return Inertia::render('Welcome');
-})->name("home");
+});
 
 // Villette
 Route::get('/malvasia', fn() => Inertia::render('Malvasia'));
