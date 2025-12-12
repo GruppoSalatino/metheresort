@@ -49,6 +49,16 @@
     "children": "Children",
     "search_availability": "Book now",
 
+    "LOGIN_REGISTER": "Login / Register",
+    "LOGIN": "Login",
+    "REGISTER": "Register",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "CONFIRM_PASSWORD": "Confirm Password",
+    "NAME": "Name",
+    "SUBMIT_LOGIN": "Login",
+    "SUBMIT_REGISTER": "Register",
+
     "testimonies_title": "Testimonials",
     "testimonial1_name": "Claudia",
     "testimonial1_country": "Italy",

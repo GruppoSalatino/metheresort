@@ -35,6 +35,16 @@
     "adultes": "Adultes",
     "enfants": "Enfants",
     "search_availability": "Réservez maintenant",
+    "LOGIN_REGISTER": "Connexion / Inscription",
+
+    "LOGIN": "Connexion",
+    "REGISTER": "Inscription",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "CONFIRM_PASSWORD": "Confirmer Password",
+    "NAME": "Nom",
+    "SUBMIT_LOGIN": "Connexion",
+    "SUBMIT_REGISTER": "Inscription",
 
     "villette_title": "Les Villas",
     "villette_malvasia_name": "Villetta Malvasia",

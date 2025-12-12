@@ -38,9 +38,7 @@ const Navbar = () => {
         const locale = browserLang.split("-")[0]; // prende "fr"
         const supportedLocales = Object.keys(localesData);
 
-        setCurrentLocale(
-            supportedLocales.includes(locale) ? locale : "it"
-        );
+        setCurrentLocale(supportedLocales.includes(locale) ? locale : "it");
     }, []);
 
     // --- Carica traduzioni ogni volta che cambia la lingua ---

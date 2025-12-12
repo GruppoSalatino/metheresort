@@ -36,6 +36,16 @@
     "children": "Bambini",
     "search_availability": "Prenota ora",
 
+    "LOGIN_REGISTER": "Accedi / Registrati",
+    "LOGIN": "Accedi",
+    "REGISTER": "Registrati",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "CONFIRM_PASSWORD": "Conferma Password",
+    "NAME": "Nome",
+    "SUBMIT_LOGIN": "Accedi",
+    "SUBMIT_REGISTER": "Registrati",
+
     "villette_title": "Le Villette",
     "villette_malvasia_name": "Villetta Malvasia",
     "villette_malvasia_desc": "Camere confortevoli con tutti i comfort e arredamento raffinato.",

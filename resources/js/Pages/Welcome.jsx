@@ -10,6 +10,7 @@ import Testimonials from "../Components/Testimonies";
 import FotoSlider from "../Components/FotoSlider";
 import Footer from "../Components/Footer";
 import CtaBookingBtn from "../Components/CtaBookingBtn";
+import AuthBtn from "../Components/AuthBtn";
 
 export default function Welcome() {
     return (
@@ -25,6 +26,7 @@ export default function Welcome() {
             <FotoSlider />
             <Footer />
             <CtaBookingBtn />
+            <AuthBtn />
         </>
     );
 }

@@ -1,0 +1,56 @@
+.auth-wrapper {
+  position: fixed;
+  bottom: 40px;
+  left: 30px;
+  z-index: 999;
+}
+
+/* Pulsante principale */
+.auth-floating {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: #304c67;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(70, 105, 146, 0.4);
+}
+
+/* Bottoni accesso / registrati */
+.auth-option {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 25px;
+  border: none;
+  background: #466992;
+  color: #fff;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+/* Visibile */
+.auth-option.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Posizionamento specifico */
+.auth-option.top {
+  bottom: 70px; /* sopra pulsante principale */
+  left: 0;
+}
+
+.auth-option.right {
+  bottom: 0;
+  left: 70px; /* a destra pulsante principale */
+}
