@@ -32,11 +32,11 @@
     "booking_title": "Réservez votre séjour",
     "checkin": "Entée",
     "checkout": "Départ",
-    "adultes": "Adultes",
-    "enfants": "Enfants",
+    "adults": "Adultes",
+    "children": "Enfants",
     "search_availability": "Réservez maintenant",
+    
     "LOGIN_REGISTER": "Connexion / Inscription",
-
     "LOGIN": "Connexion",
     "REGISTER": "Inscription",
     "EMAIL": "Email",
