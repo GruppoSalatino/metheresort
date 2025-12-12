@@ -23,6 +23,7 @@
   background: #304c67;
   color: var(--color1);
   font-size: 24px;
+  font-family: "Playfair Display", serif;
   cursor: pointer;
   display: flex;
   align-items: center;
