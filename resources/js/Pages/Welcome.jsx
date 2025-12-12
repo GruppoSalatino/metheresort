@@ -9,6 +9,7 @@ import Villette from "../Components/Villette";
 import Testimonials from "../Components/Testimonies";
 import FotoSlider from "../Components/FotoSlider";
 import Footer from "../Components/Footer";
+import CtaBookingBtn from "../Components/CtaBookingBtn";
 
 export default function Welcome() {
     return (
@@ -23,6 +24,7 @@ export default function Welcome() {
             <Testimonials />
             <FotoSlider />
             <Footer />
+            <CtaBookingBtn />
         </>
     );
 }

@@ -257,15 +257,6 @@ const Navbar = () => {
                                 </Link>
                             </li>
                         </ul>
-
-                        <a
-                            className="btn btn-accent ms-3 d-none d-xl-inline-block"
-                            href="#"
-                            data-bs-toggle="modal"
-                            data-bs-target="#prenotaModal"
-                        >
-                            {translations.PRENOTA || "PRENOTA"}
-                        </a>
                     </div>
                 </div>
             </nav>
@@ -441,17 +432,6 @@ const Navbar = () => {
                             <Link className="nav-link" href="/faq">
                                 {translations["F.A.Q."] || "F.A.Q."}
                             </Link>
-                        </li>
-
-                        <li className="nav-item mt-3">
-                            <a
-                                className="btn btn-accent w-100"
-                                href="#"
-                                data-bs-toggle="modal"
-                                data-bs-target="#prenotaModal"
-                            >
-                                {translations.PRENOTA || "PRENOTA"}
-                            </a>
                         </li>
                     </ul>
                 </div>

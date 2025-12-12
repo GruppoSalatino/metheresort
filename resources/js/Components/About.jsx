@@ -33,7 +33,7 @@ export default function About() {
                     {/* Testo */}
                     <div className="about-text col-12 col-lg-6 ps-lg-4">
                         <span className="subheading">
-                            {translations.welcome || "Welcome to Methe Resort"}
+                            {translations.welcome || "Methe Resort"}
                         </span>
 
                         <h2 className="about-title">

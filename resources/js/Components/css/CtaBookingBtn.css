@@ -1,0 +1,68 @@
+/* --- PALETTE CSS --- */
+:root {
+  --color1: #ffffff; /* testi principali chiari */
+  --color2: #304c67; /* blu scuro */
+  --color3: #466992; /* blu intermedio / accent */
+  --color4: #c8d7e0; /* sfondi chiari / bordi */
+}
+
+/* ==============================
+   Pulsante flottante prenotazione
+   ============================== */
+.booking-floating {
+    position: fixed;
+    bottom: 40px;
+    right: 30px;
+    z-index: 999;
+
+    background: linear-gradient(90deg, var(--color3), var(--color2));
+    color: var(--color1);
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: none;
+
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+
+    box-shadow: 0 6px 20px rgba(70, 105, 146, 0.4);
+    transition: all 0.35s ease;
+    animation: floatBtn 2s ease-in-out infinite;
+}
+
+/* Hover */
+.booking-floating:hover {
+    background: linear-gradient(90deg, var(--color2), var(--color3));
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 28px rgba(70, 105, 146, 0.6);
+    color: var(--color1);
+}
+
+/* Focus */
+.booking-floating:focus {
+    outline: none;
+    box-shadow: 0 0 12px var(--color3);
+}
+
+/* Animazione su e giù infinita */
+@keyframes floatBtn {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ==============================
+   Responsive
+   ============================== */
+@media (max-width: 768px) {
+    .booking-floating {
+        bottom: 25px;
+        right: 20px;
+        font-size: 1rem;
+        padding: 12px 22px;
+    }
+}

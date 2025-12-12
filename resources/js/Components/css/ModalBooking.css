@@ -1,16 +1,15 @@
-/* --- NUOVA PALETTE --- */
+/* --- PALETTE CSS --- */
 :root {
   --color1: #ffffff; /* testi principali chiari */
-  --color2: #d4cab0; /* testi secondari / dettagli */
-  --color3: #304c67; /* blu scuro */
-  --color4: #466992; /* blu intermedio / accent */
-  --color5: #c8d7e0; /* sfondi chiari / bordi */
+  --color2: #304c67; /* blu scuro */
+  --color3: #466992; /* blu intermedio / accent */
+  --color4: #c8d7e0; /* sfondi chiari / bordi */
 }
 
 /* --- MODALE --- */
 .custom-modal {
-  background: var(--color5);
-  border: 1px solid var(--color4);
+  background: var(--color4);
+  border: 1px solid var(--color3);
   border-radius: 20px;
   padding: 25px 30px 30px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
@@ -28,7 +27,7 @@
 .modal-title {
   font-weight: 700;
   font-size: 1.5rem;
-  color: var(--color3);
+  color: var(--color2);
 }
 
 .btn-close-white {
@@ -42,7 +41,7 @@
 
 /* --- LABEL --- */
 .form-label {
-  color: var(--color4);
+  color: var(--color3);
   font-size: 0.9rem;
   font-weight: 500;
   margin-bottom: 6px;
@@ -50,9 +49,9 @@
 
 /* --- INPUT --- */
 .booking-input {
-  background: #ffffff;
-  color: var(--color3);
-  border: 1px solid var(--color5);
+  background: var(--color1);
+  color: var(--color2);
+  border: 1px solid var(--color4);
   border-radius: 12px;
   padding: 12px 16px;
   font-size: 1rem;
@@ -60,45 +59,45 @@
 }
 
 .booking-input:hover {
-  border-color: var(--color4);
+  border-color: var(--color3);
 }
 
 .booking-input:focus {
-  border-color: var(--color4);
-  box-shadow: 0 0 10px var(--color4);
+  border-color: var(--color3);
+  box-shadow: 0 0 10px var(--color3);
   outline: none;
 }
 
 /* --- BOTTONE PRENOTA --- */
 .booking-btn {
-  width: 100%;
-  background: linear-gradient(90deg, var(--color4), var(--color2));
-  color: var(--color1);
-  padding: 14px 30px;
-  border-radius: 35px;
-  border: none;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition: all 0.35s ease;
-  box-shadow: 0 6px 18px rgba(70, 105, 146, 0.35);
-  position: relative;
-  overflow: hidden;
+    width: 100%;
+    background: linear-gradient(90deg, var(--color2), var(--color3));
+    color: var(--color1);
+    padding: 14px 30px;
+    border-radius: 35px;
+    border: none;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    box-shadow: 0 6px 18px rgba(48, 76, 103, 0.35);
+    position: relative;
+    overflow: hidden;
 }
 
 /* Hover bottone */
 .booking-btn:hover {
-  background: linear-gradient(90deg, var(--color2), var(--color4));
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 10px 28px rgba(70, 105, 146, 0.6);
-  color: var(--color1);
+    background: linear-gradient(90deg, var(--color3), var(--color2));
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 28px rgba(48, 76, 103, 0.6);
+    color: var(--color1);
 }
 
 /* Focus bottone */
 .booking-btn:focus {
   outline: none;
-  box-shadow: 0 0 12px var(--color4);
+  box-shadow: 0 0 12px var(--color3);
 }
 
 /* --- RESPONSIVE --- */
