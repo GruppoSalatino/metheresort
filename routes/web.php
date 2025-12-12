@@ -8,9 +8,9 @@ Route::get('/', function () {
 });
 
 // Villette
-Route::get('/malvasia', function () {
-    return Inertia::render('Malvasia'); // corrisponde alla chiave app.jsx
-});
+// Route::get('/malvasia', function () {
+//     return Inertia::render('Malvasia'); // corrisponde alla chiave app.jsx
+// });
 Route::get('/minutolo', function () {
     return Inertia::render('Minutolo');
 });
