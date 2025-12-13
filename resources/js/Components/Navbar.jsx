@@ -55,6 +55,45 @@ const Navbar = () => {
 
     const handleChangeLocale = (locale) => setCurrentLocale(locale);
 
+    useEffect(() => {
+        // Funzione per chiudere il menu mobile quando si naviga
+        const handleInertiaNavigate = () => {
+            // Chiudi l'offcanvas mobile se aperto
+            const mobileMenu = document.getElementById("mobileMenu");
+            if (mobileMenu && mobileMenu.classList.contains("show")) {
+                const bsOffcanvas = bootstrap.Offcanvas.getInstance(mobileMenu);
+                if (bsOffcanvas) {
+                    bsOffcanvas.hide();
+                }
+            }
+
+            // Chiudi tutti i dropdown aperti
+            const dropdowns = document.querySelectorAll(".dropdown-menu.show");
+            dropdowns.forEach((dropdown) => dropdown.classList.remove("show"));
+        };
+
+        // Ascolta la navigazione di Inertia
+        window.addEventListener("inertia:navigate", handleInertiaNavigate);
+
+        return () => {
+            window.removeEventListener(
+                "inertia:navigate",
+                handleInertiaNavigate
+            );
+        };
+    }, []);
+
+    // Crea una funzione helper
+    const closeMobileMenu = () => {
+        const mobileMenu = document.getElementById("mobileMenu");
+        if (mobileMenu && mobileMenu.classList.contains("show")) {
+            const bsOffcanvas = bootstrap.Offcanvas.getInstance(mobileMenu);
+            if (bsOffcanvas) {
+                bsOffcanvas.hide();
+            }
+        }
+    };
+
     const chevron = (
         <span className="dropdown-chevron ms-1">
             <svg
@@ -334,7 +373,7 @@ const Navbar = () => {
                     {/* Menu mobile */}
                     <ul className="navbar-nav">
                         <li className="nav-item">
-                            <Link className="nav-link" href="/">
+                            <Link className="nav-link" href="/" onClick={closeMobileMenu}>
                                 {translations.HOME || "HOME"}
                             </Link>
                         </li>
@@ -354,6 +393,7 @@ const Navbar = () => {
                                     <Link
                                         href="/malvasia"
                                         className="dropdown-item"
+                                        onClick={closeMobileMenu}
                                     >
                                         MALVASIA
                                     </Link>
@@ -362,6 +402,7 @@ const Navbar = () => {
                                     <Link
                                         href="/minutolo"
                                         className="dropdown-item"
+                                        onClick={closeMobileMenu}
                                     >
                                         MINUTOLO
                                     </Link>
@@ -370,6 +411,7 @@ const Navbar = () => {
                                     <Link
                                         href="/verdeca"
                                         className="dropdown-item"
+                                        onClick={closeMobileMenu}
                                     >
                                         VERDECA
                                     </Link>
@@ -378,6 +420,7 @@ const Navbar = () => {
                                     <Link
                                         href="/negroamaro"
                                         className="dropdown-item"
+                                        onClick={closeMobileMenu}
                                     >
                                         NEGROAMARO
                                     </Link>
@@ -386,6 +429,7 @@ const Navbar = () => {
                                     <Link
                                         href="/primitivo"
                                         className="dropdown-item"
+                                        onClick={closeMobileMenu}
                                     >
                                         PRIMITIVO
                                     </Link>
@@ -408,6 +452,7 @@ const Navbar = () => {
                                     <Link
                                         href="/ristorante"
                                         className="dropdown-item"
+                                        onClick={closeMobileMenu}
                                     >
                                         {translations.RISTORANTE ||
                                             "RISTORANTE"}
@@ -417,6 +462,7 @@ const Navbar = () => {
                                     <Link
                                         href="/eventi"
                                         className="dropdown-item"
+                                        onClick={closeMobileMenu}
                                     >
                                         {translations.EVENTI || "EVENTI"}
                                     </Link>
@@ -425,6 +471,7 @@ const Navbar = () => {
                                     <Link
                                         href="/resort-spa"
                                         className="dropdown-item"
+                                        onClick={closeMobileMenu}
                                     >
                                         {translations["RESORT&SPA"] ||
                                             "RESORT&SPA"}
