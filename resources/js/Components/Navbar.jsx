@@ -201,12 +201,6 @@ const Navbar = () => {
                                     {translations.HOME || "HOME"}
                                 </Link>
                             </li>
-
-                            <li className="nav-item">
-                                <Link className="nav-link" href="/">
-                                   ciaooo
-                                </Link>
-                            </li>
                             {/* Dropdown Villette */}
                             <li className="nav-item dropdown">
                                 <a
