@@ -61,19 +61,24 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp, router } from '@inertiajs/react';
-import { createContext, useContext } from 'react';
 
-// 🔴 CONTEXT per gestire usePage() in modo sicuro
-const PageContext = createContext();
+// 🔴 IMPORTANTE: Configura CSRF per Laravel
+window.csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
 
-// Hook personalizzato sicuro per usePage
-export function useSafePage() {
-  const context = useContext(PageContext);
-  if (!context) {
-    console.warn('useSafePage chiamato fuori da PageContext');
-    return { props: { errors: {}, auth: {} } };
-  }
-  return context;
+// Se non esiste, crealo dinamicamente
+if (!window.csrfToken) {
+  console.warn('⚠️  CSRF Token non trovato, creo uno dinamico');
+  const meta = document.createElement('meta');
+  meta.name = 'csrf-token';
+  meta.content = window.Laravel?.csrfToken || 'csrf-token-missing';
+  document.head.appendChild(meta);
+  window.csrfToken = meta.content;
+}
+
+// 🔴 Configura Axios/Inertia per usare il CSRF token
+if (window.axios) {
+  window.axios.defaults.headers.common['X-CSRF-TOKEN'] = window.csrfToken;
+  window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 }
 
 // 🔴 FIX DEFINITIVO per iOS Safari + Inertia + Bootstrap
@@ -103,15 +108,6 @@ router.on('finish', () => {
     dropdowns.forEach(dropdown => dropdown.classList.remove('show'));
 });
 
-// Debug router
-router.on('start', (event) => {
-  console.log('🚀 Inertia start:', event.detail.visit.url);
-});
-
-router.on('progress', (event) => {
-  console.log('📊 Inertia progress:', event.detail.progress.percentage + '%');
-});
-
 // Import dinamico di tutte le pagine
 const pages = import.meta.glob('./Pages/**/*.jsx');
 
@@ -124,7 +120,9 @@ const resolvePage = async (name) => {
     
     if (!path) {
         console.error(`❌ Pagina "${name}" non trovata!`);
-        throw new Error(`Pagina "${name}" non trovata!`);
+        // Fallback a pagina di errore
+        const module = await pages['./Pages/Error/404.jsx']();
+        return module.default;
     }
     
     try {
@@ -133,80 +131,75 @@ const resolvePage = async (name) => {
         return module.default;
     } catch (error) {
         console.error(`❌ Errore caricamento pagina "${name}":`, error);
-        throw error;
+        // Fallback
+        const module = await pages['./Pages/Auth/Login.jsx']();
+        return module.default;
     }
 };
 
 createInertiaApp({
     title: (title) => {
         const fullTitle = title ? `${title} - Methe Resort` : 'Methe Resort';
-        console.log('📝 Title update:', fullTitle);
         return fullTitle;
     },
     resolve: (name) => resolvePage(name),
     setup({ el, App, props }) {
-        console.log('🎬 Setup Inertia App:', {
+        console.log('🎬 Setup Inertia App con props:', {
             component: props.component,
             url: props.url,
             version: props.version,
-            props: Object.keys(props.props || {})
+            props: props.props ? Object.keys(props.props) : 'no props'
         });
         
-        // Verifica se ci sono errori nei props
-        if (props.props && props.props.errors) {
-            console.log('⚠️  Errors in initial props:', props.props.errors);
+        // 🔴 FORZA il CSRF token nei props se mancante
+        if (!props.props) {
+            props.props = {};
         }
         
-        // Wrapper per il componente App per fornire il context
-        const AppWrapper = (appProps) => (
-            <PageContext.Provider value={appProps}>
-                <App {...appProps} />
-            </PageContext.Provider>
-        );
+        if (!props.props.csrfToken) {
+            props.props.csrfToken = window.csrfToken;
+        }
         
-        createRoot(el).render(<AppWrapper {...props} />);
+        // 🔴 Aggiungi dati di debug
+        props.props._debug = {
+            url: window.location.href,
+            csrfFound: !!window.csrfToken,
+            timestamp: new Date().toISOString()
+        };
+        
+        createRoot(el).render(<App {...props} />);
     },
     progress: { 
         color: '#4B5563',
         showSpinner: true,
-        includeCSS: true,
     },
 });
 
 // Log iniziale per debug
-console.log('🟢 Inertia App inizializzata');
-console.log('🌐 URL corrente:', window.location.href);
-console.log('🔐 CSRF Token:', document.querySelector('meta[name="csrf-token"]')?.content || 'Non trovato');
-console.log('🍪 Cookies:', document.cookie || 'Nessun cookie');
+console.log('🟢 Inertia App inizializzata con CSRF:', window.csrfToken?.substring(0, 20) + '...');
 
 // Utility per debug in console
 window.debugAuth = () => {
     fetch('/api/user')
         .then(res => res.json())
-        .then(data => console.log('🔍 Auth debug:', data))
-        .catch(err => console.log('🔍 Auth debug - Not logged:', err));
+        .then(data => {
+            console.log('🔍 Auth debug:', data);
+            return data;
+        })
+        .catch(err => {
+            console.log('🔍 Auth debug - Error:', err);
+            return { error: err.message };
+        });
 };
 
-window.debugSession = () => {
-    console.log('🔍 Session debug:', {
-        pathname: window.location.pathname,
-        cookies: document.cookie,
-        inertiaProps: window.inertiaProps || 'Not available'
+window.debugCSRF = () => {
+    const token = document.querySelector('meta[name="csrf-token"]')?.content;
+    console.log('🔐 CSRF Debug:', {
+        metaTag: token ? 'Presente' : 'Mancante',
+        tokenLength: token?.length || 0,
+        windowCsrf: window.csrfToken || 'Mancante',
+        laravelCsrf: window.Laravel?.csrfToken || 'Mancante',
+        axiosHeader: window.axios?.defaults?.headers?.common['X-CSRF-TOKEN'] || 'Non impostato'
     });
-};
-
-// Aggiungi ai componenti React (opzionale)
-window.inertiaDebug = {
-    getProps: () => {
-        const script = document.querySelector('script[data-page]');
-        if (script) {
-            try {
-                return JSON.parse(script.dataset.page);
-            } catch (e) {
-                console.error('Errore parsing data-page:', e);
-                return null;
-            }
-        }
-        return null;
-    }
+    return token;
 };
