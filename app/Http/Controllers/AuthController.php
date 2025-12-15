@@ -23,11 +23,18 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email'    => ['required', 'email'],
+            'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
         if (Auth::attempt($credentials)) {
+            // DEBUG: verifica se l'utente è autenticato
+            dd([
+                'authenticated' => Auth::check(),
+                'user_id' => Auth::id(),
+                'is_admin' => Auth::user()->is_admin ?? null,
+            ]);
+
             $request->session()->regenerate();
 
             // 🔐 ADMIN
@@ -35,10 +42,14 @@ class AuthController extends Controller
             //     return redirect()->intended(route('admin.dashboard'));
             // }
 
-            return redirect('/admin');
+            // // 👤 UTENTE NORMALE
+            // return redirect()->intended('/');
 
-            // 👤 UTENTE NORMALE
-            return redirect()->intended('/');
+            if (Auth::user()->is_admin == 1) {
+                return redirect('/admin');
+            }
+
+            return redirect('/');
         }
 
         return back()->withErrors([
@@ -49,14 +60,14 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $data = $request->validate([
-            'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'email', 'unique:users'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'unique:users'],
             'password' => ['required', 'min:6'],
         ]);
 
         $user = User::create([
-            'name'     => $data['name'],
-            'email'    => $data['email'],
+            'name' => $data['name'],
+            'email' => $data['email'],
             'password' => Hash::make($data['password']),
             'is_admin' => 0,
         ]);
