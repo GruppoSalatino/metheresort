@@ -1,46 +1,213 @@
-.auth-page {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #d7e1ec, #ffffff);
-  padding: 20px;
+/* =========================================================
+   🌊 PALETTE BLU / NATURE ELEGANTE
+   ========================================================= */
+:root {
+  --color-primary: #000000;          /* Testi principali */
+  --color-secondary: #1a3c4f;        /* Blu elegante */
+  --color-accent: #c5a572;           /* Oro sabbia */
+  --color-accent-hover: #b29463;     /* Oro profondo */
+
+  --bg-page: #ffffff;
+  --bg-dark: #15222f;                /* Header logo */
+  --bg-form: linear-gradient(135deg, #f9f7f3 0%, #f4f1eb 100%);;                /* Card */
+
+  --line-soft: rgba(255, 255, 255, 0.35);
+  --line-focus: var(--color-accent);
+
+  --radius-card: 16px;
+  --radius-input: 6px;
+
+  --shadow-card: 0 20px 40px rgba(0,0,0,0.25);
+  --shadow-soft: 0 8px 20px rgba(0,0,0,0.15);
+
+  --transition: all 0.3s ease;
 }
 
-.auth-card {
+/* =========================================================
+   🌍 BASE
+   ========================================================= */
+html, body {
+  margin: 0;
+  padding: 0;
   width: 100%;
-  max-width: 400px;
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 30px;
-  transition: all 0.3s ease;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-page);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.auth-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+/* =========================================================
+   🧾 LOGIN CARD
+   ========================================================= */
+.login-card {
+  width: clamp(320px, 90vw, 600px);
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.05),
+    rgba(0,0,0,0.05)
+  ), var(--bg-form);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
 }
 
-.auth-card h2 {
-  font-weight: 700;
-  color: #304c67;
+.login-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
 }
 
-.auth-card .btn {
+/* =========================================================
+   🏨 LOGO SECTION
+   ========================================================= */
+.login-logo-section {
+  background: linear-gradient(
+    135deg,
+    #0f1b26,
+    #1f3446
+  );
+  padding: 42px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-large {
+  width: 200px;
+  filter: brightness(0) invert(1);
+}
+
+/* =========================================================
+   ✨ FORM SECTION
+   ========================================================= */
+.login-form-section {
+  padding: 42px 34px 38px;
+}
+
+.login-title {
+  color: var(--color-primary);
   font-weight: 600;
-  padding: 10px;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
 }
 
-.auth-card .btn:hover {
+/* =========================================================
+   ✍️ FLOATING INPUTS
+   ========================================================= */
+.form-floating {
+  position: relative;
+  margin-bottom: 34px;
+}
+
+.form-floating input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #c5a572;
+  color: var(--color-primary);
+  padding: 14px 0 10px;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-floating input::placeholder {
+  color: transparent;
+}
+
+.form-floating input:focus {
+  outline: none;
+  border-bottom-color: var(--line-focus);
+  box-shadow: none;
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.form-floating label {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  color: rgb(143, 143, 143);
+  font-size: 1rem;
+  pointer-events: none;
+  transition: var(--transition);
+}
+
+.form-floating input:focus + label,
+.form-floating input:not(:placeholder-shown) + label {
+  top: -12px;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+  color: var(--color-accent);
+}
+
+/* =========================================================
+   👁 PASSWORD FIELD
+   ========================================================= */
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  fill: #b29463;
+  opacity: 0.75;
+  transition: var(--transition);
+}
+
+.password-toggle:hover {
+  opacity: 1;
+  color: var(--color-accent);
+}
+
+/* =========================================================
+   🟡 LOGIN BUTTON (ORO LUXURY)
+   ========================================================= */
+.btn-login {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent),
+    var(--color-accent-hover)
+  );
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border-radius: 14px;
+  border: none;
+  width: 100%;
+  padding: 15px 0;
+  margin-top: 30px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-login:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-soft);
 }
 
-.auth-card a {
-  color: #466992;
-  font-weight: 500;
+/* =========================================================
+   🔗 FORGOT PASSWORD
+   ========================================================= */
+.forgot-link {
+  font-size: 0.85rem;
+  color: rgb(143, 143, 143);
   text-decoration: none;
+  transition: var(--transition);
 }
 
-.auth-card a:hover {
-  text-decoration: underline;
+.forgot-link:hover {
+  color: var(--color-accent);
 }

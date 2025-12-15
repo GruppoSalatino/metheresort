@@ -1,43 +1,80 @@
 import React, { useState } from "react";
-import { Inertia } from "@inertiajs/inertia";
+import logo from '../../../../public/images/logo-methe-resort.png'
+import '../css/AuthPages.css';
+
+const EyeIcon = ({ visible }) => (
+  visible ? (
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#b29463" viewBox="0 0 16 16">
+      <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+      <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+    </svg>
+  ) : (
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#b29463" viewBox="0 0 16 16">
+      <path d="m10.79 12.912-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7 7 0 0 0 2.79-.588M5.21 3.088A7 7 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474z"/>
+      <path d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829zm4.95.708-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829zm3.171 6-12-12 .708-.708 12 12z"/>
+    </svg>
+  )
+);
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    Inertia.post("/login", { email, password });
+    console.log({ email, password });
   };
 
   return (
-    <div className="container mt-5">
-      <h2>Accedi</h2>
-      <form onSubmit={handleSubmit}>
-        <div className="mb-3">
-          <label className="form-label">Email</label>
-          <input
-            type="email"
-            className="form-control"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
-        <div className="mb-3">
-          <label className="form-label">Password</label>
-          <input
-            type="password"
-            className="form-control"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
-        <button type="submit" className="btn btn-primary w-100">
-          Accedi
-        </button>
-      </form>
+    <div className="login-card">
+      {/* Sezione Logo */}
+      <div className="login-logo-section">
+        <img src={logo} alt="Logo" className="logo-large" />
+      </div>
+
+      {/* Sezione Form */}
+      <div className="login-form-section">
+        <h2 className="text-center mb-4 login-title">Accedi</h2>
+        <form onSubmit={handleSubmit}>
+          <div className="form-floating">
+            <input
+              type="email"
+              className="form-control"
+              id="loginEmail"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <label htmlFor="loginEmail">Email</label>
+          </div>
+
+          <div className="form-floating password-field">
+            <input
+              type={showPassword ? "text" : "password"}
+              className="form-control"
+              id="loginPassword"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            <label htmlFor="loginPassword">Password</label>
+            <span
+              className="password-toggle"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              <EyeIcon visible={showPassword} />
+            </span>
+          </div>
+
+          <button type="submit" className="btn-login">Accedi</button>
+          <div className="text-center mt-2">
+            <a href="#" className="forgot-link">Hai dimenticato la password?</a>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
