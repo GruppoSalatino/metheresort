@@ -51,6 +51,31 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
         ->name('admin.dashboard');
 });
 
+// Route di debug per testare l'autenticazione
+Route::get('/api/user', function() {
+    return response()->json([
+        'authenticated' => Auth::check(),
+        'user' => Auth::user() ? [
+            'id' => Auth::user()->id,
+            'email' => Auth::user()->email,
+            'is_admin' => Auth::user()->is_admin,
+            'created_at' => Auth::user()->created_at
+        ] : null,
+        'session_id' => session()->getId(),
+        'session_data' => session()->all(),
+        'headers' => [
+            'x-inertia' => request()->header('X-Inertia'),
+            'x-requested-with' => request()->header('X-Requested-With')
+        ]
+    ]);
+});
+
+// Route di debug per forzare login
+Route::get('/debug-login', function() {
+    Auth::loginUsingId(1); // Assumi che l'admin sia ID 1
+    return redirect('/admin');
+});
+
 
 // --- AREA UTENTI AUTENTICATI ---
 // Route::middleware('auth')->group(function () {
