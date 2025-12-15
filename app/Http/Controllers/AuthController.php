@@ -46,46 +46,51 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        \Log::info('Tentativo login:', [
-            'email' => $request->email,
-            'ip' => $request->ip(),
-            'user_agent' => $request->header('User-Agent')
-        ]);
+        \Log::info('========== LOGIN ATTEMPT ==========');
+        \Log::info('IP: ' . $request->ip());
+        \Log::info('Email: ' . $request->email);
+        \Log::info('Session ID prima: ' . session()->getId());
 
         $credentials = $request->validate([
             'email'    => ['required', 'email'],
             'password' => ['required'],
         ]);
 
-        \Log::info('Credenziali validate:', $credentials);
+        \Log::info('Credenziali validate');
 
         if (Auth::attempt($credentials)) {
-            \Log::info('Login SUCCESS per user:', [
-                'id' => Auth::id(),
-                'email' => Auth::user()->email,
-                'is_admin' => Auth::user()->is_admin
+            $user = Auth::user();
+            \Log::info('✅ AUTH SUCCESS', [
+                'user_id' => $user->id,
+                'email' => $user->email,
+                'is_admin' => $user->is_admin
             ]);
-            
+
             $request->session()->regenerate();
-            \Log::info('Sessione rigenerata:', ['session_id' => session()->getId()]);
+            \Log::info('Session rigenerata', [
+                'new_session_id' => session()->getId(),
+                'session_data' => session()->all()
+            ]);
+
+            // DEBUG: controlla subito dopo il login
+            \Log::info('Check immediato Auth::check(): ' . (Auth::check() ? 'TRUE' : 'FALSE'));
 
             // 🔐 ADMIN
-            if (Auth::user()->is_admin == 1) {
-                \Log::info('Redirect a admin.dashboard');
+            if ($user->is_admin == 1) {
+                \Log::info('👉 Redirect a admin.dashboard');
                 return redirect()->intended(route('admin.dashboard'));
             }
 
             // 👤 UTENTE NORMALE
-            \Log::info('Redirect a home');
+            \Log::info('👉 Redirect a home');
             return redirect()->intended('/');
         }
 
-        \Log::warning('Login FAILED per email: ' . $request->email);
+        \Log::warning('❌ AUTH FAILED per email: ' . $request->email);
         return back()->withErrors([
             'email' => 'Credenziali non valide.',
         ])->onlyInput('email');
     }
-
     public function register(Request $request)
     {
         $data = $request->validate([
