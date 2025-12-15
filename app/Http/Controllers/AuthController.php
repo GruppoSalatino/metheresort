@@ -23,57 +23,54 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'email'    => ['required', 'email'],
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            // Reindirizzamento basato sul ruolo
-            if (Auth::user()->is_admin) {
-                return redirect()->intended('/admin');
+            // 🔐 ADMIN
+            if (Auth::user()->is_admin == 1) {
+                return redirect()->intended(route('admin.dashboard'));
             }
 
-            return redirect()->intended('/area-privata');
+            // 👤 UTENTE NORMALE
+            return redirect()->intended('/');
         }
 
         return back()->withErrors([
-            'email' => 'Le credenziali fornite non corrispondono ai nostri record.',
+            'email' => 'Credenziali non valide.',
         ])->onlyInput('email');
     }
 
     public function register(Request $request)
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'name'     => ['required', 'string', 'max:255'],
+            'email'    => ['required', 'email', 'unique:users'],
             'password' => ['required', 'min:6'],
         ]);
 
         $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
+            'name'     => $data['name'],
+            'email'    => $data['email'],
             'password' => Hash::make($data['password']),
-            'is_admin' => false, // Assicurati che is_admin sia nei $fillable del modello User
+            'is_admin' => 0,
         ]);
 
         Auth::login($user);
 
-        return redirect('/area-privata');
+        return redirect('/');
     }
 
-    /**
-     * Gestisce il logout dell'utente.
-     */
     public function logout(Request $request)
     {
         Auth::logout();
 
-        // Fondamentale: invalida la sessione dell'utente e rigenera il token CSRF
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect('/login');
     }
 }

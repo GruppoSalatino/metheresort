@@ -31,34 +31,14 @@ Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
 Route::get('/contatti', fn () => Inertia::render('Contatti'));
 Route::get('/faq', fn () => Inertia::render('FAQ'));
 
-// // --- AUTENTICAZIONE ---
-// Route::middleware('guest')->group(function () {
-//     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-//     Route::post('/login', [AuthController::class, 'login']);
-
-//     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-//     Route::post('/register', [AuthController::class, 'register']);
-// });
-
-// // --- LOGOUT ---
-// Route::post('/logout', [AuthController::class, 'logout'])
-//     ->middleware('auth')
-//     ->name('logout');
-
-// // --- AREA ADMIN (SOLO ADMIN AUTENTICATO) ---
-// Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-//     Route::get('/', fn () => Inertia::render('Admin/DashboardAdmin'))
-//         ->name('admin.dashboard');
-// });
-
-
 // --- AUTENTICAZIONE ---
-// Rimosso il middleware 'guest' per testing
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
 
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+});
 
 // --- LOGOUT ---
 Route::post('/logout', [AuthController::class, 'logout'])
@@ -70,6 +50,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/', fn () => Inertia::render('Admin/DashboardAdmin'))
         ->name('admin.dashboard');
 });
+
 
 // --- AREA UTENTI AUTENTICATI ---
 // Route::middleware('auth')->group(function () {
