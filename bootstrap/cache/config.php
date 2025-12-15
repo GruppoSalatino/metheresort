@@ -254,7 +254,7 @@
   ),
   'cache' => 
   array (
-    'default' => 'database',
+    'default' => 'file',
     'stores' => 
     array (
       'array' => 
@@ -357,8 +357,8 @@
         'host' => '127.0.0.1',
         'port' => '3306',
         'database' => 'metheres_laravel',
-        'username' => 'root',
-        'password' => '',
+        'username' => 'metheres',
+        'password' => 'jJ!FmA.wcS-n5u[3',
         'unix_socket' => '',
         'charset' => 'utf8mb4',
         'collation' => 'utf8mb4_unicode_ci',
@@ -377,8 +377,8 @@
         'host' => '127.0.0.1',
         'port' => '3306',
         'database' => 'metheres_laravel',
-        'username' => 'root',
-        'password' => '',
+        'username' => 'metheres',
+        'password' => 'jJ!FmA.wcS-n5u[3',
         'unix_socket' => '',
         'charset' => 'utf8mb4',
         'collation' => 'utf8mb4_unicode_ci',
@@ -397,8 +397,8 @@
         'host' => '127.0.0.1',
         'port' => '3306',
         'database' => 'metheres_laravel',
-        'username' => 'root',
-        'password' => '',
+        'username' => 'metheres',
+        'password' => 'jJ!FmA.wcS-n5u[3',
         'charset' => 'utf8',
         'prefix' => '',
         'prefix_indexes' => true,
@@ -412,8 +412,8 @@
         'host' => '127.0.0.1',
         'port' => '3306',
         'database' => 'metheres_laravel',
-        'username' => 'root',
-        'password' => '',
+        'username' => 'metheres',
+        'password' => 'jJ!FmA.wcS-n5u[3',
         'charset' => 'utf8',
         'prefix' => '',
         'prefix_indexes' => true,
@@ -669,7 +669,7 @@
   ),
   'queue' => 
   array (
-    'default' => 'database',
+    'default' => 'sync',
     'connections' => 
     array (
       'sync' => 
