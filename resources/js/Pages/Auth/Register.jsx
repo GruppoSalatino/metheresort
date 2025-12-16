@@ -98,7 +98,7 @@ const Register = () => {
 
             <div className="form-floating">
               <input
-                type={showPassword ? "text" : "password"}
+                type={showPasswordConfirm ? "text" : "password"}
                 id="registerPasswordConfirm"
                 className="form-control"
                 placeholder="Conferma Password"
