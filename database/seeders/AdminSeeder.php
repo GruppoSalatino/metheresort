@@ -4,16 +4,18 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 class AdminSeeder extends Seeder
 {
-    public function run(): void
+    public function run()
     {
-        User::create([
+        DB::table('users')->insert([
             'name' => 'Admin',
             'email' => 'admin@site.com',
-            'password' => Hash::make('password123'), // cambia con una password sicura
+            'password' => Hash::make('password123'), // scegli una password sicura
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
     }
 }
