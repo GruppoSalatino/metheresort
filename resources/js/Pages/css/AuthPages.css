@@ -2,14 +2,14 @@
    🌊 PALETTE BLU / NATURE ELEGANTE
    ========================================================= */
 :root {
-  --color-primary: #000000;          /* Testi principali */
-  --color-secondary: #1a3c4f;        /* Blu elegante */
-  --color-accent: #c5a572;           /* Oro sabbia */
-  --color-accent-hover: #b29463;     /* Oro profondo */
+  --color-primary: #000000;
+  --color-secondary: #1a3c4f;
+  --color-accent: #c5a572;
+  --color-accent-hover: #b29463;
 
   --bg-page: #ffffff;
-  --bg-dark: #15222f;                /* Header logo */
-  --bg-form: linear-gradient(135deg, #f9f7f3 0%, #f4f1eb 100%);;                /* Card */
+  --bg-dark: #15222f;
+  --bg-form: linear-gradient(135deg, #f9f7f3 0%, #f4f1eb 100%);
 
   --line-soft: rgba(255, 255, 255, 0.35);
   --line-focus: var(--color-accent);
@@ -39,7 +39,7 @@ html, body {
 }
 
 /* =========================================================
-   🧾 LOGIN CARD
+   🧾 CARD LOGIN / REGISTER
    ========================================================= */
 .login-card {
   width: clamp(320px, 90vw, 600px);
@@ -65,11 +65,7 @@ html, body {
    🏨 LOGO SECTION
    ========================================================= */
 .login-logo-section {
-  background: linear-gradient(
-    135deg,
-    #0f1b26,
-    #1f3446
-  );
+  background: linear-gradient(135deg, #0f1b26, #1f3446);
   padding: 42px 0;
   display: flex;
   justify-content: center;
@@ -106,7 +102,7 @@ html, body {
   width: 100%;
   background: transparent;
   border: none;
-  border-bottom: 2px solid #c5a572;
+  border-bottom: 2px solid var(--color-accent);
   color: var(--color-primary);
   padding: 14px 0 10px;
   font-size: 1rem;
@@ -122,7 +118,6 @@ html, body {
   border-bottom-color: var(--line-focus);
   box-shadow: none;
   background: transparent;
-  color: var(--color-primary);
 }
 
 .form-floating label {
@@ -160,18 +155,32 @@ html, body {
   top: 50%;
   transform: translateY(-50%);
   cursor: pointer;
-  fill: #b29463;
   opacity: 0.75;
   transition: var(--transition);
 }
 
 .password-toggle:hover {
   opacity: 1;
-  color: var(--color-accent);
 }
 
 /* =========================================================
-   🟡 LOGIN BUTTON (ORO LUXURY)
+   🧩 REGISTER GRID (2x2)
+   ========================================================= */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 28px;
+}
+
+/* Mobile → una colonna */
+@media (max-width: 576px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   🟡 BUTTON LOGIN / REGISTER
    ========================================================= */
 .btn-login {
   background: linear-gradient(
@@ -199,7 +208,7 @@ html, body {
 }
 
 /* =========================================================
-   🔗 FORGOT PASSWORD
+   🔗 LINK SECONDARI
    ========================================================= */
 .forgot-link {
   font-size: 0.85rem;
