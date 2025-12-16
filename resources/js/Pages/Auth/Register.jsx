@@ -43,7 +43,7 @@ const Register = () => {
 
       {/* Form */}
       <div className="login-form-section">
-        <h2 className="text-center mb-4 login-title">Registrati</h2>
+        <h2 className="text-center mb-4 login-title">SignUp</h2>
 
         <form onSubmit={handleSubmit}>
 
@@ -105,11 +105,17 @@ const Register = () => {
                 required
               />
               <label htmlFor="registerPasswordConfirm">Conferma Password</label>
+              <span
+                className="password-toggle"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                <EyeIcon visible={showPassword} />
+              </span>
             </div>
           </div>
 
           <button type="submit" className="btn-login">
-            Registrati
+            SignUp
           </button>
 
         </form>

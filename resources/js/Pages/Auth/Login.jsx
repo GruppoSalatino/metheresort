@@ -35,7 +35,7 @@ const Login = () => {
 
       {/* Sezione Form */}
       <div className="login-form-section">
-        <h2 className="text-center mb-4 login-title">Accedi</h2>
+        <h2 className="text-center mb-4 login-title">Login</h2>
         <form onSubmit={handleSubmit}>
           <div className="form-floating">
             <input
@@ -69,7 +69,7 @@ const Login = () => {
             </span>
           </div>
 
-          <button type="submit" className="btn-login">Accedi</button>
+          <button type="submit" className="btn-login">Login</button>
           <div className="text-center mt-2">
             <a href="#" className="forgot-link">Hai dimenticato la password?</a>
           </div>
