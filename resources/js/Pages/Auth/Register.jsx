@@ -22,7 +22,9 @@ const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirmation, setPasswordConfirmation] = useState("");
+
   const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -107,9 +109,9 @@ const Register = () => {
               <label htmlFor="registerPasswordConfirm">Conferma Password</label>
               <span
                 className="password-toggle"
-                onClick={() => setShowPassword(!showPassword)}
+                onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
               >
-                <EyeIcon visible={showPassword} />
+                <EyeIcon visible={showPasswordConfirm} />
               </span>
             </div>
           </div>
