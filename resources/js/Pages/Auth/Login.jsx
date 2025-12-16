@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import logo from '../../../../public/images/logo-methe-resort.png'
+import { useForm } from "@inertiajs/react";
 import '../css/AuthPages.css';
 
 const EyeIcon = ({ visible }) => (
@@ -17,13 +18,15 @@ const EyeIcon = ({ visible }) => (
 );
 
 const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const { data, setData, post, processing, errors } = useForm({
+    email: "",
+    password: "",
+  });
   const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log({ email, password });
+    post("/login");
   };
 
   return (
@@ -43,11 +46,16 @@ const Login = () => {
               className="form-control"
               id="loginEmail"
               placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={data.email}
+              onChange={(e) => setData("email", e.target.value)}
               required
             />
             <label htmlFor="loginEmail">Email</label>
+            {errors.email && (
+              <div className="text-danger small mt-1">
+                {errors.email}
+              </div>
+            )}
           </div>
 
           <div className="form-floating password-field">
@@ -56,8 +64,8 @@ const Login = () => {
               className="form-control"
               id="loginPassword"
               placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              value={data.password}
+              onChange={(e) => setData("password", e.target.value)}
               required
             />
             <label htmlFor="loginPassword">Password</label>
