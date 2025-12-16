@@ -8,13 +8,13 @@ use Inertia\Inertia;
 
 class AuthController extends Controller
 {
-    // Mostra il form di login
-    public function showLogin()
+    // Mostra form login
+    public function showLoginForm()
     {
         return Inertia::render('Auth/Login');
     }
 
-    // Gestisce il login
+    // Effettua login
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -24,7 +24,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended('/admin'); // o altra rotta post-login
+            return redirect()->intended('/admin');
         }
 
         return back()->withErrors([

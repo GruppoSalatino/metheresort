@@ -4,16 +4,8 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-*/
-
 // --- PAGINE PUBBLICHE ---
-Route::get('/', function () {
-    return Inertia::render('Welcome');
-})->name('home');
+Route::get('/', fn () => Inertia::render('Welcome'))->name('home');
 
 // Villette
 Route::get('/malvasia', fn () => Inertia::render('Malvasia'));
@@ -31,18 +23,16 @@ Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
 Route::get('/contatti', fn () => Inertia::render('Contatti'));
 Route::get('/faq', fn () => Inertia::render('FAQ'));
 
-// Pagina login
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-
-// Azione login
+// --- LOGIN / LOGOUT ---
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
-
-// Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::middleware(['auth'])->group(function () {
-    Route::get('/admin', fn () => Inertia::render('Admin/DashboardAdmin'));
+// --- ADMIN (protetto da middleware auth) ---
+Route::middleware('auth')->group(function () {
+    Route::get('/admin', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
 });
+
 
 
 // // --- AUTENTICAZIONE ---
