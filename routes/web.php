@@ -47,6 +47,10 @@ Route::post('/admin/login', [AuthAdminController::class, 'login']);
 Route::post('/admin/logout', [AuthAdminController::class, 'logout'])->name('admin.logout');
 
 // Area admin
+// Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+//     Route::get('/', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
+// });
+
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/', [DashboardAdminController::class, 'index'])
         ->name('admin.dashboard');
