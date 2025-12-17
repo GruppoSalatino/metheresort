@@ -122,7 +122,7 @@ const Register = () => {
           </button>
           <div className="text-center mt-2">
             <Link href="/login" className="auth-link">
-              Hai un account?
+              Hai un account? Hai un account? Effettua il login
             </Link>
           </div>
         </form>
