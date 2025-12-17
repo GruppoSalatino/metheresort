@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use Inertia\Inertia;
+
 
 class AuthController extends Controller
 {
