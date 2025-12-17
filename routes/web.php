@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuthAdminController;
+use App\Http\Controllers\Admin\DashboardAdminController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -47,5 +48,6 @@ Route::post('/admin/logout', [AuthAdminController::class, 'logout'])->name('admi
 
 // Area admin
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-    Route::get('/', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
+    Route::get('/', [DashboardAdminController::class, 'index'])
+        ->name('admin.dashboard');
 });
