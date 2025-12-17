@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "@inertiajs/react";
+import '../css/UserArea.css';
 
 const AreaPrivata = () => {
   const [activeTab, setActiveTab] = useState("profilo");
