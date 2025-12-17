@@ -24,6 +24,7 @@ const LoginAdmin = () => {
             className={`form-control ${errors.email ? "is-invalid" : ""}`}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            required
           />
           {errors.email && <div className="invalid-feedback">{errors.email}</div>}
         </div>
@@ -35,6 +36,7 @@ const LoginAdmin = () => {
             className={`form-control ${errors.password ? "is-invalid" : ""}`}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            required
           />
           {errors.password && <div className="invalid-feedback">{errors.password}</div>}
         </div>
