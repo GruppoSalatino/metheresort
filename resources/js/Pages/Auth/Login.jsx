@@ -84,9 +84,11 @@ const Login = () => {
           </div>
 
           <button type="submit" className="btn-login">Login</button>
-          <Link href="/register" className="text-center mt-3 auth-link">
-            Non hai un account? Registrati
-          </Link>
+          <div className="text-center mt-3 ">
+            <Link href="/register" className="auth-link">
+              Non hai un account? Registrati
+            </Link>
+          </div>
         </form>
       </div>
     </div>
