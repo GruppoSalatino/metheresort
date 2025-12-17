@@ -5,7 +5,7 @@ import "./css/Navbar.css";
 const localesData = {
     it: { img: "/images/flags/it.jpg", label: "IT" },
     en: { img: "/images/flags/en.jpg", label: "EN" },
-    de: { img: "/images/flags/de.jpg", label: "DE" },
+    de: { img: "/images/flags/de.png", label: "DE" },
     fr: { img: "/images/flags/fr.png", label: "FR" },
 };
 
