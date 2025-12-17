@@ -1,42 +1,75 @@
+/* Container principale */
 #user-dashboard {
   min-height: 100vh;
+  font-family: "Open Sans", sans-serif;
+  background-color: #f5f6fa; /* sfondo chiaro e soft */
+  color: #333;
+  transition: background 0.3s ease;
+  overflow-x: hidden;
 }
 
 /* Sidebar */
 .sidebar {
   width: 250px;
   min-height: 100vh;
-  transition: transform 0.3s ease;
+  background: linear-gradient(to bottom, #2c2c2c, #1c1c1c);
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1000;
+  padding-bottom: 2rem;
 }
+
+/* Sidebar header */
+.sidebar .sidebar-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+
+/* Pulsanti sidebar */
 .sidebar button.nav-link {
   color: #fff;
   text-align: left;
   border: none;
   background: none;
   width: 100%;
-  padding: 0.5rem 1rem;
-  margin-bottom: 0.25rem;
-  border-radius: 0.25rem;
-  transition: background 0.2s ease;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.3rem;
+  border-radius: 0.35rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
+
+/* Stato attivo o hover */
 .sidebar button.nav-link.active,
 .sidebar button.nav-link:hover {
-  background-color: #b29463;
+  background-color: #b29463; /* colore principale */
   color: #fff;
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
-.sidebar .sidebar-header {
-  border-bottom: 1px solid rgba(255,255,255,0.2);
-}
+
+/* Sidebar mobile */
 .sidebar.open {
   transform: translateX(0);
 }
+
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
     top: 0;
     left: 0;
     transform: translateX(-100%);
-    z-index: 999;
+    height: 100%;
+    padding-top: 2rem;
   }
   .flex-grow-1 {
     padding-left: 1rem;
@@ -44,13 +77,57 @@
   }
 }
 
-/* Pulsante menu mobile */
+/* Bottone menu mobile */
 button.btn-dark {
-  border-radius: 0.25rem;
+  border-radius: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+button.btn-dark:hover {
+  background-color: #1a1a1a;
+  color: #fff;
 }
 
 /* Lista contenuti */
 .list-group-item {
-  border-radius: 0.25rem;
+  border-radius: 0.5rem;
   margin-bottom: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: #fff;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+.list-group-item:hover {
+  background-color: #f0e6d2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Titoli */
+h2 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #2c2c2c;
+}
+
+/* Pulsanti generici */
+.btn-secondary,
+.btn-outline-light {
+  border-radius: 50px;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  transition: all 0.3s ease;
+}
+.btn-secondary:hover,
+.btn-outline-light:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Animazioni generali */
+* {
+  transition: all 0.3s ease;
 }
