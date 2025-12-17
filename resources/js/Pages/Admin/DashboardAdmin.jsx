@@ -1,112 +1,163 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "@inertiajs/react";
 import '../css/DashboardAdmin.css';
 
 const DashboardAdmin = () => {
-  // Stato per notifiche/eventi
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [notifications, setNotifications] = useState([
     { id: 1, message: "Nuova prenotazione camera deluxe!", seen: false },
     { id: 2, message: "Offerta weekend SPA pubblicata", seen: false },
   ]);
 
-  // Mostra alert se ci sono notifiche non viste
+  // Mostra alert per nuove notifiche
   useEffect(() => {
     const unseen = notifications.filter(n => !n.seen);
     if (unseen.length > 0) {
-      alert(`Hai ${unseen.length} nuove notifiche:\n` + unseen.map(n => n.message).join("\n"));
-      // Segna notifiche come viste
+      alert(
+        `Hai ${unseen.length} nuove notifiche:\n` +
+          unseen.map(n => n.message).join("\n")
+      );
       setNotifications(notifications.map(n => ({ ...n, seen: true })));
     }
   }, []);
 
   return (
-    <div className="container mt-5">
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h1 className="text-dark">Admin Dashboard - Resort</h1>
-        <Link 
-          href="/logout" 
-          method="post" 
-          as="button" 
-          className="btn btn-outline-danger"
-        >
-          Logout
-        </Link>
+    <div className="dashboard-container d-flex">
+      {/* Sidebar */}
+      <div className={`sidebar bg-dark text-white p-3 ${sidebarOpen ? "open" : ""}`}>
+        <h3 className="mb-4">Resort Admin</h3>
+        <ul className="nav flex-column">
+          <li className="nav-item mb-2">
+            <a href="#notifiche" className="nav-link text-white">
+              <i className="bi bi-bell-fill me-2"></i>Notifiche
+            </a>
+          </li>
+          <li className="nav-item mb-2">
+            <a href="#prenotazioni" className="nav-link text-white">
+              <i className="bi bi-calendar-check-fill me-2"></i>Prenotazioni
+            </a>
+          </li>
+          <li className="nav-item mb-2">
+            <a href="#clienti" className="nav-link text-white">
+              <i className="bi bi-people-fill me-2"></i>Clienti
+            </a>
+          </li>
+          <li className="nav-item mb-2">
+            <a href="#camere" className="nav-link text-white">
+              <i className="bi bi-house-fill me-2"></i>Camere & Servizi
+            </a>
+          </li>
+          <li className="nav-item mb-2">
+            <a href="#statistiche" className="nav-link text-white">
+              <i className="bi bi-bar-chart-fill me-2"></i>Statistiche
+            </a>
+          </li>
+          <li className="nav-item mb-2">
+            <a href="#eventi" className="nav-link text-white">
+              <i className="bi bi-gift-fill me-2"></i>Eventi & Offerte
+            </a>
+          </li>
+        </ul>
+        <button className="btn btn-outline-light mt-3 d-md-none" onClick={() => setSidebarOpen(false)}>
+          Chiudi
+        </button>
       </div>
 
-      <div className="row g-4">
-        {/* Notifiche */}
-        <div className="col-md-4">
-          <div className="card shadow-sm border-0 hover-card position-relative">
-            <div className="card-body text-center">
-              <i className="bi bi-bell-fill text-warning mb-3" style={{ fontSize: "2.5rem" }}></i>
-              <h5 className="card-title">Notifiche</h5>
-              <p className="card-text">Eventi, nuove prenotazioni, offerte e messaggi importanti.</p>
-              {notifications.filter(n => !n.seen).length > 0 && (
-                <span className="badge bg-danger position-absolute top-0 end-0 m-2">
-                  {notifications.filter(n => !n.seen).length}
-                </span>
-              )}
-              <button className="btn btn-warning mt-2">Visualizza</button>
+      {/* Contenuto principale */}
+      <div className="content flex-grow-1 p-4">
+        <button
+          className="btn btn-dark mb-3 d-md-none"
+          onClick={() => setSidebarOpen(true)}
+        >
+          <i className="bi bi-list"></i> Menu
+        </button>
+
+        <div id="notifiche" className="mb-5">
+          <h2>Notifiche</h2>
+          {notifications.length === 0 ? (
+            <p>Nessuna notifica</p>
+          ) : (
+            <ul className="list-group">
+              {notifications.map((n) => (
+                <li key={n.id} className="list-group-item d-flex justify-content-between align-items-center">
+                  {n.message}
+                  {!n.seen && <span className="badge bg-danger">Nuova</span>}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div id="prenotazioni" className="mb-5">
+          <h2>Prenotazioni</h2>
+          <div className="row g-4">
+            <div className="col-md-6 col-lg-4">
+              <div className="card hover-card p-3 text-center">
+                <i className="bi bi-calendar-check-fill text-primary mb-3" style={{ fontSize: "2.5rem" }}></i>
+                <h5 className="card-title">Visualizza Prenotazioni</h5>
+                <p className="card-text">Controlla tutte le prenotazioni attive.</p>
+                <button className="btn btn-primary">Vai</button>
+              </div>
+            </div>
+            <div className="col-md-6 col-lg-4">
+              <div className="card hover-card p-3 text-center">
+                <i className="bi bi-calendar-minus-fill text-danger mb-3" style={{ fontSize: "2.5rem" }}></i>
+                <h5 className="card-title">Cancella Prenotazioni</h5>
+                <p className="card-text">Rimuovi prenotazioni non confermate.</p>
+                <button className="btn btn-danger">Vai</button>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Prenotazioni */}
-        <div className="col-md-4">
-          <div className="card shadow-sm border-0 hover-card">
-            <div className="card-body text-center">
-              <i className="bi bi-calendar-check-fill text-primary mb-3" style={{ fontSize: "2.5rem" }}></i>
-              <h5 className="card-title">Prenotazioni</h5>
-              <p className="card-text">Visualizza, approva o cancella prenotazioni.</p>
-              <button className="btn btn-primary">Vai</button>
+        <div id="clienti" className="mb-5">
+          <h2>Clienti</h2>
+          <div className="row g-4">
+            <div className="col-md-6 col-lg-4">
+              <div className="card hover-card p-3 text-center">
+                <i className="bi bi-people-fill text-success mb-3" style={{ fontSize: "2.5rem" }}></i>
+                <h5 className="card-title">Gestisci Clienti</h5>
+                <p className="card-text">Aggiungi, modifica o elimina profili clienti.</p>
+                <button className="btn btn-success">Vai</button>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Clienti */}
-        <div className="col-md-4">
-          <div className="card shadow-sm border-0 hover-card">
-            <div className="card-body text-center">
-              <i className="bi bi-people-fill text-success mb-3" style={{ fontSize: "2.5rem" }}></i>
-              <h5 className="card-title">Clienti</h5>
-              <p className="card-text">Aggiungi, modifica o elimina clienti.</p>
-              <button className="btn btn-success">Vai</button>
+        <div id="camere" className="mb-5">
+          <h2>Camere & Servizi</h2>
+          <div className="row g-4">
+            <div className="col-md-6 col-lg-4">
+              <div className="card hover-card p-3 text-center">
+                <i className="bi bi-house-fill text-warning mb-3" style={{ fontSize: "2.5rem" }}></i>
+                <h5 className="card-title">Gestisci Camere</h5>
+                <p className="card-text">Modifica camere, prezzi e disponibilità.</p>
+                <button className="btn btn-warning">Vai</button>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Camere */}
-        <div className="col-md-4">
-          <div className="card shadow-sm border-0 hover-card">
-            <div className="card-body text-center">
-              <i className="bi bi-house-fill text-warning mb-3" style={{ fontSize: "2.5rem" }}></i>
-              <h5 className="card-title">Camere & Servizi</h5>
-              <p className="card-text">Gestisci camere, prezzi e servizi.</p>
-              <button className="btn btn-warning">Vai</button>
-            </div>
+        <div id="statistiche" className="mb-5">
+          <h2>Statistiche</h2>
+          <div className="card hover-card p-3 text-center">
+            <i className="bi bi-bar-chart-fill text-info mb-3" style={{ fontSize: "2.5rem" }}></i>
+            <h5 className="card-title">Grafici & Report</h5>
+            <p className="card-text">Visualizza occupazione, guadagni e recensioni.</p>
+            <button className="btn btn-info text-white">Vai</button>
           </div>
         </div>
 
-        {/* Statistiche */}
-        <div className="col-md-4">
-          <div className="card shadow-sm border-0 hover-card">
-            <div className="card-body text-center">
-              <i className="bi bi-bar-chart-fill text-info mb-3" style={{ fontSize: "2.5rem" }}></i>
-              <h5 className="card-title">Statistiche</h5>
-              <p className="card-text">Visualizza occupazione, guadagni e recensioni.</p>
-              <button className="btn btn-info text-white">Vai</button>
-            </div>
-          </div>
-        </div>
-
-        {/* Eventi e Offerte */}
-        <div className="col-md-4">
-          <div className="card shadow-sm border-0 hover-card">
-            <div className="card-body text-center">
-              <i className="bi bi-gift-fill text-danger mb-3" style={{ fontSize: "2.5rem" }}></i>
-              <h5 className="card-title">Eventi & Offerte</h5>
-              <p className="card-text">Gestisci promozioni, pacchetti e offerte speciali.</p>
-              <button className="btn btn-danger">Vai</button>
+        <div id="eventi" className="mb-5">
+          <h2>Eventi & Offerte</h2>
+          <div className="row g-4">
+            <div className="col-md-6 col-lg-4">
+              <div className="card hover-card p-3 text-center">
+                <i className="bi bi-gift-fill text-danger mb-3" style={{ fontSize: "2.5rem" }}></i>
+                <h5 className="card-title">Gestisci Eventi</h5>
+                <p className="card-text">Crea e modifica promozioni e pacchetti speciali.</p>
+                <button className="btn btn-danger">Vai</button>
+              </div>
             </div>
           </div>
         </div>
