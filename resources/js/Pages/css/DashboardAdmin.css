@@ -1,0 +1,96 @@
+/* --- Card generali --- */
+.hover-card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  background: linear-gradient(145deg, #ffffff, #f8f9fa);
+}
+
+.hover-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Titoli e testi --- */
+h1, .card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+}
+
+.card-text {
+  font-family: 'Open Sans', sans-serif;
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* --- Pulsanti eleganti --- */
+.btn {
+  border-radius: 50px;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #0d6efd, #6610f2);
+  border-color: #6610f2;
+  transform: translateY(-2px);
+}
+
+.btn-success:hover {
+  background: linear-gradient(90deg, #198754, #0f5132);
+  transform: translateY(-2px);
+}
+
+.btn-warning:hover {
+  background: linear-gradient(90deg, #ffc107, #e0a800);
+  transform: translateY(-2px);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(90deg, #dc3545, #a71d2a);
+  transform: translateY(-2px);
+}
+
+.btn-info:hover {
+  background: linear-gradient(90deg, #0dcaf0, #0a9396);
+  transform: translateY(-2px);
+}
+
+/* --- Icone --- */
+i.bi {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.hover-card:hover i.bi {
+  transform: scale(1.2);
+}
+
+/* --- Badge notifiche --- */
+.badge {
+  border-radius: 50%;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* --- Container generale --- */
+.container {
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* --- Header --- */
+h1 {
+  background: linear-gradient(90deg, #0d6efd, #6610f2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "@inertiajs/react";
-import { FaUsers, FaBed, FaCalendarCheck, FaChartLine, FaGift, FaBell } from "react-icons/fa";
+import '../css/DashboardAdmin.css';
 
 const DashboardAdmin = () => {
   // Stato per notifiche/eventi
@@ -38,7 +38,7 @@ const DashboardAdmin = () => {
         <div className="col-md-4">
           <div className="card shadow-sm border-0 hover-card position-relative">
             <div className="card-body text-center">
-              <FaBell size={50} className="mb-3 text-warning"/>
+              <i className="bi bi-bell-fill text-warning mb-3" style={{ fontSize: "2.5rem" }}></i>
               <h5 className="card-title">Notifiche</h5>
               <p className="card-text">Eventi, nuove prenotazioni, offerte e messaggi importanti.</p>
               {notifications.filter(n => !n.seen).length > 0 && (
@@ -55,7 +55,7 @@ const DashboardAdmin = () => {
         <div className="col-md-4">
           <div className="card shadow-sm border-0 hover-card">
             <div className="card-body text-center">
-              <FaCalendarCheck size={50} className="mb-3 text-primary"/>
+              <i className="bi bi-calendar-check-fill text-primary mb-3" style={{ fontSize: "2.5rem" }}></i>
               <h5 className="card-title">Prenotazioni</h5>
               <p className="card-text">Visualizza, approva o cancella prenotazioni.</p>
               <button className="btn btn-primary">Vai</button>
@@ -67,7 +67,7 @@ const DashboardAdmin = () => {
         <div className="col-md-4">
           <div className="card shadow-sm border-0 hover-card">
             <div className="card-body text-center">
-              <FaUsers size={50} className="mb-3 text-success"/>
+              <i className="bi bi-people-fill text-success mb-3" style={{ fontSize: "2.5rem" }}></i>
               <h5 className="card-title">Clienti</h5>
               <p className="card-text">Aggiungi, modifica o elimina clienti.</p>
               <button className="btn btn-success">Vai</button>
@@ -79,7 +79,7 @@ const DashboardAdmin = () => {
         <div className="col-md-4">
           <div className="card shadow-sm border-0 hover-card">
             <div className="card-body text-center">
-              <FaBed size={50} className="mb-3 text-warning"/>
+              <i className="bi bi-house-fill text-warning mb-3" style={{ fontSize: "2.5rem" }}></i>
               <h5 className="card-title">Camere & Servizi</h5>
               <p className="card-text">Gestisci camere, prezzi e servizi.</p>
               <button className="btn btn-warning">Vai</button>
@@ -91,7 +91,7 @@ const DashboardAdmin = () => {
         <div className="col-md-4">
           <div className="card shadow-sm border-0 hover-card">
             <div className="card-body text-center">
-              <FaChartLine size={50} className="mb-3 text-info"/>
+              <i className="bi bi-bar-chart-fill text-info mb-3" style={{ fontSize: "2.5rem" }}></i>
               <h5 className="card-title">Statistiche</h5>
               <p className="card-text">Visualizza occupazione, guadagni e recensioni.</p>
               <button className="btn btn-info text-white">Vai</button>
@@ -103,7 +103,7 @@ const DashboardAdmin = () => {
         <div className="col-md-4">
           <div className="card shadow-sm border-0 hover-card">
             <div className="card-body text-center">
-              <FaGift size={50} className="mb-3 text-danger"/>
+              <i className="bi bi-gift-fill text-danger mb-3" style={{ fontSize: "2.5rem" }}></i>
               <h5 className="card-title">Eventi & Offerte</h5>
               <p className="card-text">Gestisci promozioni, pacchetti e offerte speciali.</p>
               <button className="btn btn-danger">Vai</button>
@@ -111,19 +111,6 @@ const DashboardAdmin = () => {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .hover-card {
-          transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .hover-card:hover {
-          transform: translateY(-8px);
-          box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-        }
-        .badge {
-          font-size: 0.9rem;
-        }
-      `}</style>
     </div>
   );
 };
