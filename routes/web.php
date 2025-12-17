@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AuthAdminController;
-use App\Http\Controllers\Admin\DashboardAdminController;
+use App\Http\Controllers\DashboardAdminController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
