@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Inertia } from "@inertiajs/core";
-import { usePage } from "@inertiajs/react";
+import { usePage } from "@inertiajs/inertia";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import '../css/DashboardAdmin.css';
 
