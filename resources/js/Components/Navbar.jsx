@@ -3,7 +3,7 @@ import { Link } from "@inertiajs/react";
 import "./css/Navbar.css";
 
 const localesData = {
-    it: { img: "/images/flags/it.jpg", label: "IT" },
+    it: { img: "/images/flags/it.png", label: "IT" },
     en: { img: "/images/flags/en.jpg", label: "EN" },
     de: { img: "/images/flags/de.png", label: "DE" },
     fr: { img: "/images/flags/fr.png", label: "FR" },

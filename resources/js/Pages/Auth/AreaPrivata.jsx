@@ -1,88 +1,129 @@
 import React, { useState } from "react";
-import { Link } from "@inertiajs/react";
+import { Inertia } from "@inertiajs/inertia";
 import '../css/UserArea.css';
 
 const AreaPrivata = () => {
-  const [activeTab, setActiveTab] = useState("profilo");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("prenotazioni"); // tab iniziale
+
+  const handleTabClick = (tab) => {
+    setActiveTab(tab);
+    setSidebarOpen(false); // chiude sidebar su mobile
+  };
+
+  const handleLogout = () => {
+    Inertia.post('/logout'); // chiama il logout su Laravel
+  };
 
   return (
-    <div className="d-flex" id="user-dashboard">
-
+    <div className="dashboard-container d-flex">
       {/* Sidebar */}
-      <div className={`sidebar bg-dark text-white ${sidebarOpen ? "open" : ""}`}>
-        <div className="sidebar-header d-flex justify-content-between align-items-center p-3">
-          <h4>Il Mio Account</h4>
-          <button className="btn btn-sm btn-outline-light d-md-none" onClick={() => setSidebarOpen(false)}>×</button>
-        </div>
-        <ul className="nav flex-column p-2">
-          <li className="nav-item">
+      <div className={`sidebar bg-dark text-white p-3 ${sidebarOpen ? "open" : ""}`}>
+        {/* Bottone Chiudi in alto a destra */}
+        <button
+          className="btn btn-outline-light d-md-none position-absolute top-0 end-0 m-2"
+          onClick={() => setSidebarOpen(false)}
+          style={{ fontSize: "1.2rem", padding: "0.25rem 0.5rem" }}
+        >
+          ✕
+        </button>
+
+        <h3 className="mb-4">Area Utente</h3>
+        <ul className="nav flex-column">
+          <li className="nav-item mb-2">
             <button
-              className={`nav-link ${activeTab === "profilo" ? "active" : ""}`}
-              onClick={() => setActiveTab("profilo")}
+              className={`nav-link text-white btn-tab ${activeTab === "profilo" ? "active" : ""}`}
+              onClick={() => handleTabClick("profilo")}
             >
-              Profilo
+              <i className="bi bi-person-fill me-2"></i>Profilo
             </button>
           </li>
-          <li className="nav-item">
+          <li className="nav-item mb-2">
             <button
-              className={`nav-link ${activeTab === "prenotazioni" ? "active" : ""}`}
-              onClick={() => setActiveTab("prenotazioni")}
+              className={`nav-link text-white btn-tab ${activeTab === "prenotazioni" ? "active" : ""}`}
+              onClick={() => handleTabClick("prenotazioni")}
             >
-              Prenotazioni
+              <i className="bi bi-calendar-check-fill me-2"></i>Prenotazioni
             </button>
           </li>
-          <li className="nav-item">
+          <li className="nav-item mb-2">
             <button
-              className={`nav-link ${activeTab === "preferiti" ? "active" : ""}`}
-              onClick={() => setActiveTab("preferiti")}
+              className={`nav-link text-white btn-tab ${activeTab === "pagamenti" ? "active" : ""}`}
+              onClick={() => handleTabClick("pagamenti")}
             >
-              Preferiti
+              <i className="bi bi-credit-card-fill me-2"></i>Pagamenti
             </button>
           </li>
-          <li className="nav-item mt-3">
-            <Link href="/logout" method="post" as="button" className="btn btn-outline-light w-100">
-              Logout
-            </Link>
+          <li className="nav-item mb-2">
+            <button
+              className={`nav-link text-white btn-tab ${activeTab === "messaggi" ? "active" : ""}`}
+              onClick={() => handleTabClick("messaggi")}
+            >
+              <i className="bi bi-envelope-fill me-2"></i>Messaggi
+            </button>
+          </li>
+          <li className="nav-item mb-2">
+            <button
+              className={`nav-link text-white btn-tab ${activeTab === "offerte" ? "active" : ""}`}
+              onClick={() => handleTabClick("offerte")}
+            >
+              <i className="bi bi-gift-fill me-2"></i>Offerte
+            </button>
           </li>
         </ul>
+
+        {/* Bottone Logout */}
+        <button
+          className="btn btn-danger mt-3 w-100"
+          onClick={handleLogout}
+        >
+          <i className="bi bi-box-arrow-right me-2"></i>Logout
+        </button>
       </div>
 
       {/* Contenuto principale */}
-      <div className="flex-grow-1 p-4">
-        {/* Bottone sidebar per mobile */}
-        <button className="btn btn-dark mb-3 d-md-none" onClick={() => setSidebarOpen(true)}>
-          ☰ Menu
+      <div className="content flex-grow-1 p-4">
+        <button
+          className="btn btn-dark mb-3 d-md-none"
+          onClick={() => setSidebarOpen(true)}
+        >
+          <i className="bi bi-list"></i> Menu
         </button>
 
+        {/* Sezioni */}
         {activeTab === "profilo" && (
-          <div>
+          <section id="profilo" className="mb-5">
             <h2>Profilo</h2>
-            <p>Qui puoi modificare le tue informazioni personali.</p>
-            <button className="btn btn-secondary">Modifica Profilo</button>
-          </div>
+            <p>Visualizza e modifica le informazioni del tuo profilo.</p>
+          </section>
         )}
 
         {activeTab === "prenotazioni" && (
-          <div>
+          <section id="prenotazioni" className="mb-5">
             <h2>Prenotazioni</h2>
-            <p>Visualizza tutte le tue prenotazioni e lo stato attuale.</p>
-            <ul className="list-group">
-              <li className="list-group-item">Prenotazione Villetta Malvasia - 15/08/2026</li>
-              <li className="list-group-item">Prenotazione Ristorante - 20/08/2026</li>
-            </ul>
-          </div>
+            <p>Controlla tutte le tue prenotazioni attive e passate.</p>
+          </section>
         )}
 
-        {activeTab === "preferiti" && (
-          <div>
-            <h2>Preferiti</h2>
-            <p>I tuoi alloggi e servizi preferiti.</p>
-            <ul className="list-group">
-              <li className="list-group-item">Spa Resort</li>
-              <li className="list-group-item">Villette con piscina</li>
-            </ul>
-          </div>
+        {activeTab === "pagamenti" && (
+          <section id="pagamenti" className="mb-5">
+            <h2>Pagamenti</h2>
+            <p>Visualizza e gestisci i tuoi pagamenti e fatture.</p>
+          </section>
+        )}
+
+        {activeTab === "messaggi" && (
+          <section id="messaggi" className="mb-5">
+            <h2>Messaggi</h2>
+            <p>Leggi e invia messaggi al resort per richieste o informazioni.</p>
+          </section>
+        )}
+
+        {activeTab === "offerte" && (
+          <section id="offerte" className="mb-5">
+            <h2>Offerte</h2>
+            <p>Scopri le ultime promozioni e pacchetti disponibili.</p>
+          </section>
         )}
       </div>
     </div>

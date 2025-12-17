@@ -7,7 +7,6 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp, router } from '@inertiajs/react';
 
-// 🔴 FIX DEFINITIVO per iOS Safari + Inertia + Bootstrap
 router.on('finish', () => {
     // 1. Ripristina overflow del body
     document.body.style.overflow = '';
