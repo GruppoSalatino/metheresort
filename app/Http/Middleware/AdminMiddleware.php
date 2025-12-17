@@ -16,7 +16,7 @@ class AdminMiddleware
         }
 
         if (! Auth::user()->is_admin) {
-            return Inertia::render('Forbidden')->toResponse($request)->setStatusCode(403);
+            return Inertia::render('Errors/403-Forbidden');
         }
 
         return $next($request);

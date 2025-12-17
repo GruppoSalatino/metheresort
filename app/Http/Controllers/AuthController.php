@@ -41,8 +41,8 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
+            'email' => ['required', 'email'],
+            'password' => ['required'],
         ]);
 
         if (Auth::attempt($credentials)) {
@@ -51,13 +51,17 @@ class AuthController extends Controller
 
             if ($user->is_admin) {
                 Auth::logout();
-                return back()->withErrors(['email' => 'Accesso non autorizzato.']);
+
+                // redirect a pagina forbidden
+                return Inertia::render('Errors/403-Forbidden');
             }
 
             return redirect()->intended(route('user.area-privata'));
         }
 
-        return back()->withErrors(['email' => 'Credenziali non corrette.']);
+        return back()->withErrors([
+            'email' => 'Le credenziali non sono corrette.',
+        ]);
     }
 
     public function logout(Request $request)
@@ -65,6 +69,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect('/login');
     }
 }

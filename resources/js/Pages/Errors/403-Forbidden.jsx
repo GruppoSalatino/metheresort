@@ -1,15 +1,14 @@
 import React from "react";
+import { Inertia } from "@inertiajs/react";
 import '../css/Forbidden.css';
 
 const Forbidden = () => {
   return (
-    <div className="forbidden-container d-flex flex-column justify-content-center align-items-center">
-      <h1 className="display-1 text-danger">403</h1>
-      <h2 className="mb-3">Accesso non autorizzato</h2>
-      <p className="mb-4 text-center">
-        Non hai i permessi necessari per accedere a questa pagina.
-      </p>
-      <a href="/" className="btn btn-primary">Torna alla Home</a>
+    <div className="forbidden-container">
+      <h1>403</h1>
+      <h2>Accesso non autorizzato</h2>
+      <p>Non hai i permessi per visualizzare questa pagina.</p>
+      <button onClick={() => Inertia.get('/')}>Torna alla Home</button>
     </div>
   );
 };

@@ -1,27 +1,39 @@
 .forbidden-container {
-  height: 100vh;
-  background: linear-gradient(to bottom right, #f8d7da, #f5c6cb);
-  color: #721c24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
   text-align: center;
+  background: #f8f9fa;
+  color: #333;
 }
 
 .forbidden-container h1 {
-  font-size: 8rem;
-  font-weight: bold;
+  font-size: 6rem;
+  margin: 0;
 }
 
 .forbidden-container h2 {
   font-size: 2rem;
-  margin-bottom: 1rem;
+  margin: 10px 0;
 }
 
 .forbidden-container p {
   font-size: 1.2rem;
-  max-width: 400px;
+  margin-bottom: 20px;
 }
 
 .forbidden-container button {
-  padding: 0.6rem 2rem;
+  padding: 10px 20px;
   font-size: 1rem;
-  border-radius: 0.4rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.forbidden-container button:hover {
+  background-color: #0056b3;
 }
