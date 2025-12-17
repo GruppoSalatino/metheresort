@@ -3,11 +3,12 @@ import { Link } from "@inertiajs/react";
 import "./css/Navbar.css";
 
 const localesData = {
-    it: { emoji: "🇮🇹", label: "IT" },
-    en: { emoji: "🇬🇧", label: "EN" },
-    de: { emoji: "🇩🇪", label: "DE" },
-    fr: { emoji: "🇫🇷", label: "FR" },
+    it: { img: "/images/flags/it.jpg", label: "IT" },
+    en: { img: "/images/flags/en.png", label: "EN" },
+    de: { img: "/images/flags/de.png", label: "DE" },
+    fr: { img: "/images/flags/fr.png", label: "FR" },
 };
+
 
 const Navbar = () => {
     const [currentLocale, setCurrentLocale] = useState("it"); // default provvisorio
@@ -138,34 +139,35 @@ const Navbar = () => {
                             role="button"
                             data-bs-toggle="dropdown"
                         >
-                            <span className="me-1">
+                            {/* <span className="me-1">
                                 {localesData[currentLocale].emoji}
-                            </span>
+                            </span> */}
+                            <img
+                                src={localesData[currentLocale].img}
+                                alt={currentLocale}
+                                style={{ width: "20px", height: "20px", marginRight: "5px" }}
+                            />
                             {currentLocale.toUpperCase()}
                             {chevron}
                         </a>
                         <ul className="dropdown-menu dropdown-menu-end">
-                            {Object.entries(localesData).map(
-                                ([code, locale]) => (
-                                    <li key={code}>
-                                        <button
-                                            className={`dropdown-item ${
-                                                code === currentLocale
-                                                    ? "active"
-                                                    : ""
-                                            }`}
-                                            onClick={() =>
-                                                handleChangeLocale(code)
-                                            }
-                                        >
-                                            <span className="me-2">
-                                                {locale.emoji}
-                                            </span>
-                                            {locale.label}
-                                        </button>
-                                    </li>
-                                )
-                            )}
+                            {Object.entries(localesData).map(([code, locale]) => (
+                                <li key={code}>
+                                    <button
+                                        className={`dropdown-item ${
+                                            code === currentLocale ? "active" : ""
+                                        }`}
+                                        onClick={() => handleChangeLocale(code)}
+                                    >
+                                        <img
+                                            src={locale.img}
+                                            alt={locale.label}
+                                            style={{ width: "20px", height: "20px", marginRight: "5px" }}
+                                        />
+                                        {locale.label}
+                                    </button>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
@@ -339,34 +341,43 @@ const Navbar = () => {
                             role="button"
                             data-bs-toggle="dropdown"
                         >
-                            <span className="me-1">
+                            {/* <span className="me-1">
                                 {localesData[currentLocale].emoji}
-                            </span>
+                            </span> */}
+                            <img
+                                src={localesData[currentLocale].img}
+                                alt={currentLocale}
+                                style={{
+                                    width: "20px",
+                                    height: "20px",
+                                    marginRight: "5px",
+                                }}
+                            />
                             {currentLocale.toUpperCase()}
                             {chevron}
                         </a>
                         <ul className="dropdown-menu">
-                            {Object.entries(localesData).map(
-                                ([code, locale]) => (
-                                    <li key={code}>
-                                        <button
-                                            className={`dropdown-item ${
-                                                code === currentLocale
-                                                    ? "active"
-                                                    : ""
-                                            }`}
-                                            onClick={() =>
-                                                handleChangeLocale(code)
-                                            }
-                                        >
-                                            <span className="me-2">
-                                                {locale.emoji}
-                                            </span>
-                                            {locale.label}
-                                        </button>
-                                    </li>
-                                )
-                            )}
+                            {Object.entries(localesData).map(([code, locale]) => (
+                                <li key={code}>
+                                    <button
+                                        className={`dropdown-item ${
+                                            code === currentLocale ? "active" : ""
+                                        }`}
+                                        onClick={() => handleChangeLocale(code)}
+                                    >
+                                        <img
+                                            src={locale.img}
+                                            alt={locale.label}
+                                            style={{
+                                                width: "20px",
+                                                height: "20px",
+                                                marginRight: "5px",
+                                            }}
+                                        />
+                                        {locale.label}
+                                    </button>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
