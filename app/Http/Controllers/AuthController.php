@@ -51,7 +51,7 @@ class AuthController extends Controller
             $user = Auth::user();
             return $user->is_admin
                 ? redirect()->intended('/admin')
-                : redirect()->intended('/account');
+                : redirect()->intended('/area-privata');
         }
 
         return back()->withErrors([
