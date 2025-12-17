@@ -24,15 +24,33 @@ Route::get('/contatti', fn () => Inertia::render('Contatti'));
 Route::get('/faq', fn () => Inertia::render('FAQ'));
 
 // --- LOGIN / LOGOUT ---
+// Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+// Route::post('/login', [AuthController::class, 'login']);
+// Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// // --- ADMIN (protetto da middleware auth) ---
+// Route::middleware('auth')->group(function () {
+//     Route::get('/admin', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
+// });
+
+
+Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
+
+// Login / Logout
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// --- ADMIN (protetto da middleware auth) ---
-Route::middleware('auth')->group(function () {
+// Area Admin
+Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
 });
 
+// Area utente
+Route::middleware('auth')->group(function () {
+    Route::get('/account', fn () => Inertia::render('User/Account'))->name('user.account');
+});
 
 
 // // --- AUTENTICAZIONE ---

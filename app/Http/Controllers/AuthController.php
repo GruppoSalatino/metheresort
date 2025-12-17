@@ -2,19 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Inertia\Inertia;
+use Illuminate\Support\Facades\Hash;
+use App\Models\User;
 
 class AuthController extends Controller
 {
-    // Mostra form login
+    public function showRegisterForm()
+    {
+        return Inertia::render('Auth/Register');
+    }
+
+    public function register(Request $request)
+    {
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|confirmed|min:8',
+        ]);
+
+        User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+            'is_admin' => false, // tutti gli utenti registrati sono non-admin
+        ]);
+
+        return redirect()->route('login')->with('success', 'Registrazione completata, puoi fare il login.');
+    }
+
     public function showLoginForm()
     {
         return Inertia::render('Auth/Login');
     }
 
-    // Effettua login
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -24,7 +44,10 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended('/admin');
+            $user = Auth::user();
+            return $user->is_admin
+                ? redirect()->intended('/admin')
+                : redirect()->intended('/account');
         }
 
         return back()->withErrors([
@@ -32,7 +55,6 @@ class AuthController extends Controller
         ]);
     }
 
-    // Logout
     public function logout(Request $request)
     {
         Auth::logout();
@@ -41,3 +63,4 @@ class AuthController extends Controller
         return redirect('/login');
     }
 }
+

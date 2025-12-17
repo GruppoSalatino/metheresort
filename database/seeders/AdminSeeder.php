@@ -13,9 +13,11 @@ class AdminSeeder extends Seeder
         DB::table('users')->insert([
             'name' => 'Admin',
             'email' => 'metheres@admin.com',
-            'password' => Hash::make('metheresAdmin'), // pwd prova
+            'password' => Hash::make('metheresAdmin'),
+            'is_admin' => true, // indicato come admin
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+
     }
 }
