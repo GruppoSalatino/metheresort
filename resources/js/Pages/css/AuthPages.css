@@ -210,13 +210,13 @@ html, body {
 /* =========================================================
    🔗 LINK SECONDARI
    ========================================================= */
-.forgot-link {
+.auth-link {
   font-size: 0.85rem;
   color: rgb(143, 143, 143);
   text-decoration: none;
   transition: var(--transition);
 }
 
-.forgot-link:hover {
+.auth-link:hover {
   color: var(--color-accent);
 }

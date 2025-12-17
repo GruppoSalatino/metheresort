@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Inertia } from "@inertiajs/inertia";
+import { Link } from "@inertiajs/react";
 import logo from '../../../../public/images/logo-methe-resort.png';
 import '../css/AuthPages.css';
 
@@ -120,7 +121,9 @@ const Register = () => {
             SignUp
           </button>
           <div className="text-center mt-2">
-            <a href="#" className="forgot-link">Hai un account?</a>
+            <Link href="/login" className="auth-link">
+              Hai un account?
+            </Link>
           </div>
         </form>
       </div>

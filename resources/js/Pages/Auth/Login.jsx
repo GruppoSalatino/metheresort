@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import logo from '../../../../public/images/logo-methe-resort.png'
 import { useForm } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 import '../css/AuthPages.css';
 
 const EyeIcon = ({ visible }) => (
@@ -40,7 +41,7 @@ const Login = () => {
       <div className="login-form-section">
         <h2 className="text-center mb-4 login-title">Login</h2>
         <form onSubmit={handleSubmit}>
-          <div className="form-floating">
+          <div className="form-floating mb-3">
             <input
               type="email"
               className="form-control"
@@ -52,13 +53,11 @@ const Login = () => {
             />
             <label htmlFor="loginEmail">Email</label>
             {errors.email && (
-              <div className="text-danger small mt-1">
-                {errors.email}
-              </div>
+              <div className="text-danger small mt-1">{errors.email}</div>
             )}
           </div>
 
-          <div className="form-floating password-field">
+          <div className="form-floating password-field mb-2">
             <input
               type={showPassword ? "text" : "password"}
               className="form-control"
@@ -77,10 +76,17 @@ const Login = () => {
             </span>
           </div>
 
-          <button type="submit" className="btn-login">Login</button>
-          <div className="text-center mt-2">
-            <a href="#" className="forgot-link">Hai dimenticato la password?</a>
+          {/* Link sotto la password */}
+          <div className="d-flex justify-content-between mb-3">
+            <Link href="#" className="auth-link">
+              Hai dimenticato la password?
+            </Link>
           </div>
+
+          <button type="submit" className="btn-login">Login</button>
+          <Link href="/register" className="auth-link">
+            Non hai un account?
+          </Link>
         </form>
       </div>
     </div>
