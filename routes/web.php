@@ -23,17 +23,7 @@ Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
 Route::get('/contatti', fn () => Inertia::render('Contatti'));
 Route::get('/faq', fn () => Inertia::render('FAQ'));
 
-// --- LOGIN / LOGOUT ---
-// Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-// Route::post('/login', [AuthController::class, 'login']);
-// Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-
-// // --- ADMIN (protetto da middleware auth) ---
-// Route::middleware('auth')->group(function () {
-//     Route::get('/admin', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
-// });
-
-
+// Register
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
 
@@ -51,24 +41,3 @@ Route::middleware(['auth', 'admin'])->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))->name('user.area-privata');
 });
-
-
-// // --- AUTENTICAZIONE ---
-// Route::middleware('guest')->group(function () {
-//     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-//     Route::post('/login', [AuthController::class, 'login']);
-
-//     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-//     Route::post('/register', [AuthController::class, 'register']);
-// });
-
-// // --- LOGOUT ---
-// Route::post('/logout', [AuthController::class, 'logout'])
-//     ->middleware('auth')
-//     ->name('logout');
-
-// // --- AREA ADMIN (SOLO ADMIN AUTENTICATO) ---
-// Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-//     Route::get('/', fn () => Inertia::render('Admin/DashboardAdmin'))
-//         ->name('admin.dashboard');
-// });
