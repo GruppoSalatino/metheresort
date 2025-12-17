@@ -2,10 +2,12 @@
 #user-dashboard {
   min-height: 100vh;
   font-family: "Open Sans", sans-serif;
-  background-color: #f5f6fa; /* sfondo chiaro e soft */
+  background-color: #f5f6fa;
   color: #333;
   transition: background 0.3s ease;
   overflow-x: hidden;
+  display: flex;
+  width: 100%;
 }
 
 /* Sidebar */
@@ -17,6 +19,16 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   z-index: 1000;
   padding-bottom: 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stile SSR per evitare FOUC (Flash of Unstyled Content) */
+.sidebar.sidebar-ssr {
+  transform: translateX(0) !important;
+  position: relative !important;
+  height: auto !important;
 }
 
 /* Sidebar header */
@@ -51,40 +63,74 @@
 /* Stato attivo o hover */
 .sidebar button.nav-link.active,
 .sidebar button.nav-link:hover {
-  background-color: #b29463; /* colore principale */
+  background-color: #b29463;
   color: #fff;
   transform: translateX(5px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* Sidebar mobile */
-.sidebar.open {
-  transform: translateX(0);
+/* Main content wrapper */
+.main-content-wrapper {
+  flex: 1;
+  padding: 1.5rem;
+  min-width: 0; /* Previene overflow */
 }
 
-@media (max-width: 768px) {
-  .sidebar {
+/* Tab content */
+.tab-content {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Sidebar mobile */
+@media (max-width: 767.98px) {
+  .sidebar:not(.sidebar-ssr) {
     position: fixed;
     top: 0;
     left: 0;
     transform: translateX(-100%);
-    height: 100%;
-    padding-top: 2rem;
+    height: 100vh;
+    z-index: 1050;
   }
-  .flex-grow-1 {
-    padding-left: 1rem;
-    padding-right: 1rem;
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .menu-toggle {
+    display: block !important;
+  }
+  
+  .main-content-wrapper {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    position: relative !important;
+    transform: translateX(0) !important;
+    height: auto;
+  }
+  
+  .menu-toggle {
+    display: none !important;
   }
 }
 
 /* Bottone menu mobile */
-button.btn-dark {
+button.btn-dark.menu-toggle {
   border-radius: 0.35rem;
   padding: 0.45rem 0.9rem;
   font-weight: 600;
   transition: all 0.3s ease;
+  z-index: 1040;
 }
-button.btn-dark:hover {
+button.btn-dark.menu-toggle:hover {
   background-color: #1a1a1a;
   color: #fff;
 }
@@ -127,7 +173,7 @@ h2 {
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
 }
 
-/* Animazioni generali */
-* {
-  transition: all 0.3s ease;
+/* Prevenire scroll orizzontale */
+html, body {
+  overflow-x: hidden;
 }

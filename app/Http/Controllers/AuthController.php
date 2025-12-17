@@ -52,10 +52,10 @@ class AuthController extends Controller
             if ($user->is_admin) {
                 Auth::logout();
 
-                // redirect a pagina forbidden
                 return Inertia::render('Errors/403-Forbidden');
             }
 
+            // Reindirizza con i dati dell'utente già caricati
             return redirect()->intended(route('user.area-privata'));
         }
 
