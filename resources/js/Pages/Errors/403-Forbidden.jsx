@@ -1,5 +1,4 @@
 import React from "react";
-import { Inertia } from "@inertiajs/react";
 import '../css/Forbidden.css';
 
 const Forbidden = () => {
@@ -10,12 +9,7 @@ const Forbidden = () => {
       <p className="mb-4 text-center">
         Non hai i permessi necessari per accedere a questa pagina.
       </p>
-      <button
-        className="btn btn-primary"
-        onClick={() => Inertia.visit('/')}
-      >
-        Torna alla Home
-      </button>
+      <a href="/" className="btn btn-primary">Torna alla Home</a>
     </div>
   );
 };
