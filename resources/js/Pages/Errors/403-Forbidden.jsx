@@ -1,5 +1,5 @@
 import React from "react";
-import { Inertia } from "@inertia/inertiajs";
+import { Inertia } from "@inertiajs/inertia";
 import '../css/Forbidden.css';
 
 const Forbidden = () => {
