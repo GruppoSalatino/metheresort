@@ -23,21 +23,24 @@ Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
 Route::get('/contatti', fn () => Inertia::render('Contatti'));
 Route::get('/faq', fn () => Inertia::render('FAQ'));
 
-// Register
+// Register / login utenti normali
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
-
-// Login / Logout
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// --- Area Admin ---
-Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
-    Route::get('/', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
-});
-
-// --- Area Utente ---
+// Area utente (solo utenti loggati)
 Route::middleware('auth')->group(function () {
     Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))->name('user.area-privata');
+});
+
+// --- Login Admin ---
+Route::get('/admin/login', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
+Route::post('/admin/login', [AuthAdminController::class, 'login']);
+Route::post('/admin/logout', [AuthAdminController::class, 'logout'])->name('admin.logout');
+
+// Area Admin (solo admin loggati)
+Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
+    Route::get('/', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
 });
