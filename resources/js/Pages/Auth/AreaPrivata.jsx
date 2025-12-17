@@ -7,11 +7,18 @@ const AreaPrivata = () => {
   const user = props.auth?.user;
   const [activeTab, setActiveTab] = useState("profilo");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [isClient, setIsClient] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
-  // Rileva se siamo lato client
+  // Rileva se siamo su mobile
   useEffect(() => {
-    setIsClient(true);
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   // Se i dati utente non sono ancora caricati
@@ -21,98 +28,164 @@ const AreaPrivata = () => {
 
   const handleTabClick = (tab) => {
     setActiveTab(tab);
-    setSidebarOpen(false);
+    if (isMobile) {
+      setSidebarOpen(false);
+    }
+  };
+
+  const toggleSidebar = () => {
+    setSidebarOpen(!sidebarOpen);
   };
 
   return (
-    <div className="d-flex" id="user-dashboard">
+    <div className="user-dashboard-container">
+      {/* Overlay per mobile */}
+      {isMobile && sidebarOpen && (
+        <div 
+          className="sidebar-overlay"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
-      <div className={`sidebar bg-dark text-white ${sidebarOpen ? "open" : ""} ${!isClient ? "sidebar-ssr" : ""}`}>
-        <div className="sidebar-header d-flex justify-content-between align-items-center p-3">
+      <aside className={`sidebar ${sidebarOpen ? 'open' : ''} ${!isMobile ? 'desktop-open' : ''}`}>
+        <div className="sidebar-header">
           <h4>Il Mio Account</h4>
-          <button className="btn btn-sm btn-outline-light d-md-none" onClick={() => setSidebarOpen(false)}>×</button>
+          {isMobile && (
+            <button className="close-sidebar" onClick={() => setSidebarOpen(false)}>
+              &times;
+            </button>
+          )}
         </div>
-        <ul className="nav flex-column p-2">
-          <li className="nav-item">
-            <button
-              className={`nav-link ${activeTab === "profilo" ? "active" : ""}`}
-              onClick={() => handleTabClick("profilo")}
-            >
-              Profilo
-            </button>
-          </li>
-          <li className="nav-item">
-            <button
-              className={`nav-link ${activeTab === "prenotazioni" ? "active" : ""}`}
-              onClick={() => handleTabClick("prenotazioni")}
-            >
-              Prenotazioni
-            </button>
-          </li>
-          <li className="nav-item">
-            <button
-              className={`nav-link ${activeTab === "preferiti" ? "active" : ""}`}
-              onClick={() => handleTabClick("preferiti")}
-            >
-              Preferiti
-            </button>
-          </li>
-          <li className="nav-item mt-3">
-            <Link href="/logout" method="post" as="button" className="btn btn-outline-light w-100">
-              Logout
-            </Link>
-          </li>
-        </ul>
-      </div>
+        
+        <nav className="sidebar-nav">
+          <ul>
+            <li>
+              <button
+                className={`sidebar-link ${activeTab === "profilo" ? "active" : ""}`}
+                onClick={() => handleTabClick("profilo")}
+              >
+                <span className="link-icon">👤</span>
+                <span className="link-text">Profilo</span>
+              </button>
+            </li>
+            <li>
+              <button
+                className={`sidebar-link ${activeTab === "prenotazioni" ? "active" : ""}`}
+                onClick={() => handleTabClick("prenotazioni")}
+              >
+                <span className="link-icon">📅</span>
+                <span className="link-text">Prenotazioni</span>
+              </button>
+            </li>
+            <li>
+              <button
+                className={`sidebar-link ${activeTab === "preferiti" ? "active" : ""}`}
+                onClick={() => handleTabClick("preferiti")}
+              >
+                <span className="link-icon">❤️</span>
+                <span className="link-text">Preferiti</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <div className="sidebar-footer">
+          <Link 
+            href="/logout" 
+            method="post" 
+            as="button" 
+            className="logout-btn"
+          >
+            <span className="logout-icon">🚪</span>
+            <span>Logout</span>
+          </Link>
+        </div>
+      </aside>
 
       {/* Contenuto principale */}
-      <div className="flex-grow-1 p-4 main-content-wrapper">
-        {/* Bottone sidebar per mobile */}
-        <button className="btn btn-dark mb-3 d-md-none menu-toggle" onClick={() => setSidebarOpen(true)}>
-          ☰ Menu
-        </button>
-
-        {/* Sezioni */}
-        {activeTab === "profilo" && (
-          <div className="tab-content">
-            <h2>Profilo</h2>
-            <p>Benvenuto, {user.name}! Qui puoi modificare le tue informazioni personali.</p>
-            <button className="btn btn-secondary">Modifica Profilo</button>
-          </div>
+      <main className="main-content">
+        {/* Bottone toggle per mobile */}
+        {isMobile && (
+          <button className="mobile-menu-toggle" onClick={toggleSidebar}>
+            <span>☰</span>
+            <span>Menu</span>
+          </button>
         )}
 
-        {activeTab === "prenotazioni" && (
-          <div className="tab-content">
-            <h2>Prenotazioni</h2>
-            {props.prenotazioni?.length > 0 ? (
-              <ul className="list-group">
-                {props.prenotazioni.map((prenotazione, index) => (
-                  <li key={index} className="list-group-item">
-                    {prenotazione.descrizione} - {prenotazione.data}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>Non hai prenotazioni al momento.</p>
-            )}
-          </div>
-        )}
+        {/* Contenuto delle tab */}
+        <div className="content-wrapper">
+          {activeTab === "profilo" && (
+            <div className="tab-pane active">
+              <h1 className="page-title">Profilo</h1>
+              <div className="welcome-card">
+                <p className="welcome-text">
+                  Benvenuto, <strong>{user.name}</strong>! Qui puoi modificare le tue informazioni personali.
+                </p>
+                <button className="btn-edit-profile">
+                  Modifica Profilo
+                </button>
+              </div>
+            </div>
+          )}
 
-        {activeTab === "preferiti" && (
-          <div className="tab-content">
-            <h2>Preferiti</h2>
-            {props.preferiti?.length > 0 ? (
-              <ul className="list-group">
-                {props.preferiti.map((item, index) => (
-                  <li key={index} className="list-group-item">{item}</li>
-                ))}
-              </ul>
-            ) : (
-              <p>Non hai ancora aggiunto preferiti.</p>
-            )}
-          </div>
-        )}
-      </div>
+          {activeTab === "prenotazioni" && (
+            <div className="tab-pane active">
+              <h1 className="page-title">Prenotazioni</h1>
+              {props.prenotazioni?.length > 0 ? (
+                <div className="cards-container">
+                  {props.prenotazioni.map((prenotazione, index) => (
+                    <div key={index} className="booking-card">
+                      <div className="booking-details">
+                        <h3>{prenotazione.descrizione}</h3>
+                        <p className="booking-date">{prenotazione.data}</p>
+                      </div>
+                      <button className="btn-view-details">
+                        Dettagli
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <p className="empty-text">Non hai prenotazioni al momento.</p>
+                  <button className="btn-explore">
+                    Esplora disponibilità
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === "preferiti" && (
+            <div className="tab-pane active">
+              <h1 className="page-title">Preferiti</h1>
+              {props.preferiti?.length > 0 ? (
+                <div className="cards-container">
+                  {props.preferiti.map((item, index) => (
+                    <div key={index} className="favorite-card">
+                      <div className="favorite-content">
+                        <h3>{item.titolo || item}</h3>
+                        <p>{item.descrizione || "Elemento preferito"}</p>
+                      </div>
+                      <button className="btn-remove-favorite">
+                        Rimuovi
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <p className="empty-text">Non hai ancora aggiunto preferiti.</p>
+                  <button className="btn-explore">
+                    Scopri offerte
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </main>
     </div>
   );
 };
