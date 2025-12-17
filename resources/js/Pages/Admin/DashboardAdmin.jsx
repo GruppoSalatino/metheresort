@@ -21,6 +21,12 @@ const DashboardAdmin = () => {
     }
   }, []);
 
+  useEffect(() => {
+    if (!page.props.auth.user.is_admin) {
+      window.location.href = '/'; // rimanda alla home se non admin
+    }
+  }, []);
+
   return (
     <div className="dashboard-container d-flex">
       {/* Sidebar */}

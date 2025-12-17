@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use App\Models\User;
 use Inertia\Inertia;
-
 
 class AuthController extends Controller
 {
@@ -49,9 +48,10 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             $user = Auth::user();
+
             return $user->is_admin
-                ? redirect()->intended('/admin')
-                : redirect()->intended('/area-privata');
+                ? redirect()->intended(route('admin.dashboard'))
+                : redirect()->intended(route('user.area-privata'));
         }
 
         return back()->withErrors([
@@ -64,7 +64,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect('/login');
     }
 }
-

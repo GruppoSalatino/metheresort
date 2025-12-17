@@ -32,12 +32,12 @@ Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Area Admin
-Route::middleware(['auth', 'admin'])->group(function () {
-    Route::get('/admin', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
+// --- Area Admin ---
+Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
 });
 
-// Area utente
+// --- Area Utente ---
 Route::middleware('auth')->group(function () {
     Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))->name('user.area-privata');
 });
