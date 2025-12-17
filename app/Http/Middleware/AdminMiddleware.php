@@ -10,12 +10,12 @@ class AdminMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect()->route('admin.login');
         }
 
-        if (!Auth::user()->is_admin) {
-            abort(403, 'Accesso non autorizzato.');
+        if (! Auth::user()->is_admin) {
+            return Inertia::render('Forbidden')->toResponse($request)->setStatusCode(403);
         }
 
         return $next($request);
