@@ -1,110 +1,206 @@
 import React, { useState } from "react";
 import { router, usePage } from "@inertiajs/react";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
 import "../css/DashboardAdmin.css";
 
-export default function DashboardAdmin() {
-  const [activeTab, setActiveTab] = useState("clienti");
-  const { users = [] } = usePage().props;
+const DashboardAdmin = () => {
+    const { users = [] } = usePage().props;
+    const [activeTab, setActiveTab] = useState("clienti");
 
-  const logout = () => {
-    router.post(route("admin.logout"));
-  };
+    const clienti = users.filter(u => !u.is_admin);
+    const admin = users.filter(u => u.is_admin);
 
-  const statsData = [
-    { mese: "Gen", utenti: 20 },
-    { mese: "Feb", utenti: 35 },
-    { mese: "Mar", utenti: 30 },
-    { mese: "Apr", utenti: 55 },
-    { mese: "Mag", utenti: 70 },
-  ];
+    return (
+        <div className="dashboard-container">
 
-  return (
-    <div className="dashboard-container">
-      {/* SIDEBAR */}
-      <aside className="sidebar">
-        <span className="close-btn">✕</span>
-        <h3>Admin Panel</h3>
+            {/* SIDEBAR */}
+            <aside className="sidebar">
+                <h3>Admin Panel</h3>
 
-        <nav>
-          <button
-            className={activeTab === "clienti" ? "active" : ""}
-            onClick={() => setActiveTab("clienti")}
-          >
-            Clienti
-          </button>
+                <nav>
+                    <button
+                        className={activeTab === "clienti" ? "active" : ""}
+                        onClick={() => setActiveTab("clienti")}
+                    >
+                        <i className="bi bi-people-fill me-2"></i>
+                        Clienti
+                    </button>
 
-          <button
-            className={activeTab === "camere" ? "active" : ""}
-            onClick={() => setActiveTab("camere")}
-          >
-            Camere
-          </button>
+                    <button
+                        className={activeTab === "admin" ? "active" : ""}
+                        onClick={() => setActiveTab("admin")}
+                    >
+                        <i className="bi bi-shield-lock-fill me-2"></i>
+                        Amministratori
+                    </button>
 
-          <button
-            className={activeTab === "statistiche" ? "active" : ""}
-            onClick={() => setActiveTab("statistiche")}
-          >
-            Statistiche
-          </button>
-        </nav>
+                    <button
+                        className={activeTab === "camere" ? "active" : ""}
+                        onClick={() => setActiveTab("camere")}
+                    >
+                        <i className="bi bi-house-door-fill me-2"></i>
+                        Camere
+                    </button>
 
-        <button className="btn-logout" onClick={logout}>
-          Logout
-        </button>
-      </aside>
+                    <button
+                        className={activeTab === "prenotazioni" ? "active" : ""}
+                        onClick={() => setActiveTab("prenotazioni")}
+                    >
+                        <i className="bi bi-calendar-check-fill me-2"></i>
+                        Prenotazioni
+                    </button>
 
-      {/* CONTENT */}
-      <main className="content">
-        {activeTab === "clienti" && (
-          <>
-            <h2>Clienti registrati</h2>
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Nome</th>
-                  <th>Email</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users
-                  .filter((u) => !u.is_admin)
-                  .map((u, i) => (
-                    <tr key={u.id}>
-                      <td>{i + 1}</td>
-                      <td>{u.name}</td>
-                      <td>{u.email}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </>
-        )}
+                    <button
+                        className={activeTab === "statistiche" ? "active" : ""}
+                        onClick={() => setActiveTab("statistiche")}
+                    >
+                        <i className="bi bi-bar-chart-fill me-2"></i>
+                        Statistiche
+                    </button>
 
-        {activeTab === "statistiche" && (
-          <>
-            <h2>Statistiche</h2>
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={statsData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="mese" />
-                <YAxis />
-                <Tooltip />
-                <Line dataKey="utenti" stroke="#4f46e5" strokeWidth={3} />
-              </LineChart>
-            </ResponsiveContainer>
-          </>
-        )}
-      </main>
-    </div>
-  );
-}
+                    <button
+                        className="btn-logout"
+                        onClick={() => router.post("/admin/logout")}
+                    >
+                        <i className="bi bi-box-arrow-right me-2"></i>
+                        Logout
+                    </button>
+                </nav>
+            </aside>
+
+            {/* CONTENUTO */}
+            <main className="content">
+
+                {/* CLIENTI */}
+                {activeTab === "clienti" && (
+                    <>
+                        <h2>Clienti Registrati</h2>
+                        <table className="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Nome</th>
+                                    <th>Email</th>
+                                    <th>Registrazione</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {clienti.map((u, i) => (
+                                    <tr key={u.id}>
+                                        <td>{i + 1}</td>
+                                        <td>{u.name}</td>
+                                        <td>{u.email}</td>
+                                        <td>{new Date(u.created_at).toLocaleDateString()}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </>
+                )}
+
+                {/* ADMIN */}
+                {activeTab === "admin" && (
+                    <>
+                        <h2>Amministratori</h2>
+                        <table className="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {admin.map(a => (
+                                    <tr key={a.id}>
+                                        <td>{a.name}</td>
+                                        <td>{a.email}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </>
+                )}
+
+                {/* CAMERE */}
+                {activeTab === "camere" && (
+                    <>
+                        <h2>Camere & Servizi</h2>
+                        <ul className="list-group">
+                            <li className="list-group-item">Camera Standard – 20 disponibili</li>
+                            <li className="list-group-item">Camera Deluxe – 10 disponibili</li>
+                            <li className="list-group-item">Suite – 5 disponibili</li>
+                            <li className="list-group-item">SPA – Inclusa</li>
+                            <li className="list-group-item">Piscina – Aperta</li>
+                        </ul>
+                    </>
+                )}
+
+                {/* PRENOTAZIONI */}
+                {activeTab === "prenotazioni" && (
+                    <>
+                        <h2>Prenotazioni Recenti</h2>
+                        <table className="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Camera</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Stato</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mario Rossi</td>
+                                    <td>Suite</td>
+                                    <td>20/12/2025</td>
+                                    <td>24/12/2025</td>
+                                    <td><span className="badge bg-success">Confermata</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Anna Verdi</td>
+                                    <td>Deluxe</td>
+                                    <td>28/12/2025</td>
+                                    <td>02/01/2026</td>
+                                    <td><span className="badge bg-warning">In attesa</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </>
+                )}
+
+                {/* STATISTICHE */}
+                {activeTab === "statistiche" && (
+                    <>
+                        <h2>Statistiche Generali</h2>
+
+                        <div className="row g-4">
+                            <div className="col-md-4">
+                                <div className="card p-3 shadow-sm">
+                                    <h5><i className="bi bi-people-fill me-2"></i>Clienti</h5>
+                                    <p className="fs-3 fw-bold">{clienti.length}</p>
+                                </div>
+                            </div>
+
+                            <div className="col-md-4">
+                                <div className="card p-3 shadow-sm">
+                                    <h5><i className="bi bi-house-fill me-2"></i>Camere</h5>
+                                    <p className="fs-3 fw-bold">35</p>
+                                </div>
+                            </div>
+
+                            <div className="col-md-4">
+                                <div className="card p-3 shadow-sm">
+                                    <h5><i className="bi bi-calendar-check-fill me-2"></i>Prenotazioni</h5>
+                                    <p className="fs-3 fw-bold">128</p>
+                                </div>
+                            </div>
+                        </div>
+                    </>
+                )}
+
+            </main>
+        </div>
+    );
+};
+
+export default DashboardAdmin;
