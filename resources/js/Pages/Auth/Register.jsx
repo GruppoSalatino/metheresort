@@ -119,7 +119,9 @@ const Register = () => {
           <button type="submit" className="btn-login">
             SignUp
           </button>
-
+          <div className="text-center mt-2">
+            <a href="#" className="forgot-link">Hai un account?</a>
+          </div>
         </form>
       </div>
     </div>

@@ -49,7 +49,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
 // Area utente
 Route::middleware('auth')->group(function () {
-    Route::get('/account', fn () => Inertia::render('Auth/AreaPrivata'))->name('user.account');
+    Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))->name('user.area-privata');
 });
 
 
