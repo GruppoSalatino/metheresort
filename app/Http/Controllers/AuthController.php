@@ -27,7 +27,7 @@ class AuthController extends Controller
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
-            'is_admin' => false, // tutti gli utenti registrati sono non-admin
+            'is_admin' => false,
         ]);
 
         return redirect()->route('login')->with('success', 'Registrazione completata, puoi fare il login.');
@@ -41,22 +41,23 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
+            'email' => 'required|email',
+            'password' => 'required',
         ]);
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             $user = Auth::user();
 
-            return $user->is_admin
-                ? redirect()->intended(route('admin.dashboard'))
-                : redirect()->intended(route('user.area-privata'));
+            if ($user->is_admin) {
+                Auth::logout();
+                return back()->withErrors(['email' => 'Accesso non autorizzato.']);
+            }
+
+            return redirect()->intended(route('user.area-privata'));
         }
 
-        return back()->withErrors([
-            'email' => 'Le credenziali non sono corrette.',
-        ]);
+        return back()->withErrors(['email' => 'Credenziali non corrette.']);
     }
 
     public function logout(Request $request)
@@ -64,7 +65,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
         return redirect('/login');
     }
 }

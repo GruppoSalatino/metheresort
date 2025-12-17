@@ -1,0 +1,27 @@
+.forbidden-container {
+  height: 100vh;
+  background: linear-gradient(to bottom right, #f8d7da, #f5c6cb);
+  color: #721c24;
+  text-align: center;
+}
+
+.forbidden-container h1 {
+  font-size: 8rem;
+  font-weight: bold;
+}
+
+.forbidden-container h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.forbidden-container p {
+  font-size: 1.2rem;
+  max-width: 400px;
+}
+
+.forbidden-container button {
+  padding: 0.6rem 2rem;
+  font-size: 1rem;
+  border-radius: 0.4rem;
+}
