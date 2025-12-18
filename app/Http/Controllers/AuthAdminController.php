@@ -9,13 +9,16 @@ use Inertia\Inertia;
 
 class AuthAdminController extends Controller
 {
+    // Mostra il form di login admin
     public function showLoginForm()
     {
         return Inertia::render('Admin/LoginAdmin');
     }
 
+    // Login admin
     public function login(Request $request)
     {
+        // Validazione dei campi
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
@@ -26,42 +29,50 @@ class AuthAdminController extends Controller
 
         $user = User::where('email', $email)->first();
 
-        // Entrambi errati
+        // Utente non trovato
         if (! $user) {
             return back()->withErrors([
                 'email' => "L'email non è corretta",
-                'password' => 'La password non è corretta',
                 'toast' => 'Utente non trovato',
-            ]);
+            ])->withInput();
         }
 
-        // Password sbagliata
+        // Password errata
         if (! Auth::attempt(['email' => $email, 'password' => $password])) {
             return back()->withErrors([
                 'password' => 'La password è errata',
                 'toast' => 'La password è errata',
+            ])->withInput([
+                'email' => $email, // mantieni solo email corretta
             ]);
         }
 
-        // Logout da altri dispositivi
+        // Logout da altri dispositivi (limita login su singolo device)
         Auth::logoutOtherDevices($password);
+
+        // Rigenera sessione per sicurezza
         $request->session()->regenerate();
 
         // Controllo admin
         if (! $user->is_admin) {
             Auth::logout();
-
             return back()->withErrors([
                 'toast' => 'Accesso negato. Questa sezione è riservata agli admin',
+            ])->withInput([
+                'email' => $email,
+                'password' => $password
             ]);
         }
 
+        // Accesso riuscito, reindirizza al dashboard
         return redirect()->intended(route('admin.dashboard'));
     }
 
+    // Logout admin
     public function logout(Request $request)
     {
         Auth::logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

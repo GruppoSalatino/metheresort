@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Inertia } from "@inertiajs/inertia";
 import { usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
-import 'react-toastify/dist/ReactToastify.css';
+import "react-toastify/dist/ReactToastify.css";
 
 const LoginAdmin = () => {
   const { errors: serverErrors, old } = usePage().props;
@@ -61,7 +61,6 @@ const LoginAdmin = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               style={{ paddingRight: "2.5rem" }}
-              autoComplete="current-password"
             />
             <button
               type="button"
@@ -73,13 +72,12 @@ const LoginAdmin = () => {
               <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
             </button>
           </div>
-          {/* Qui il messaggio di errore */}
           {serverErrors?.password && (
-            <div className="invalid-feedback d-block">{serverErrors.password}</div>
+            <div className="invalid-feedback">{serverErrors.password}</div>
           )}
         </div>
 
-
+        {/* Submit */}
         <button
           type="submit"
           className="btn btn-dark w-100 d-flex justify-content-center align-items-center"
