@@ -16,42 +16,41 @@ class AuthAdminController extends Controller
 
     public function login(Request $request)
     {
+        // Validazione base
         $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
+            'email' => 'required|email',
+            'password' => 'required',
         ]);
 
         $user = User::where('email', $request->email)->first();
 
-        // Nessun utente trovato
         if (!$user) {
+            // Email non trovata
             return back()->withErrors([
                 'email' => 'L\'email non è corretta.',
-                'password' => 'La password non è corretta.',
                 'toast' => 'Utente non trovato',
-            ]);
+            ])->withInput($request->only('password')); // Mantieni password inserita
         }
 
-        // Tentativo di login
         if (!Auth::attempt($request->only('email', 'password'))) {
             // Solo password sbagliata
             return back()->withErrors([
                 'password' => 'La password non è corretta.',
                 'toast' => 'Le credenziali non sono corrette',
-            ]);
+            ])->withInput($request->only('email')); // Mantieni email inserita
         }
 
         // Logout da altri dispositivi
         Auth::logoutOtherDevices($request->password);
         $request->session()->regenerate();
 
-        // Controllo admin
+        // Solo admin
         if (!$user->is_admin) {
             Auth::logout();
             return back()->withErrors([
                 'email' => 'Accesso negato. Questa sezione è riservata agli admin.',
                 'toast' => 'Le credenziali non sono corrette',
-            ]);
+            ])->withInput($request->only('email')); 
         }
 
         return redirect()->intended(route('admin.dashboard'));

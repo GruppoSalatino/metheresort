@@ -2,12 +2,13 @@ import React, { useState, useEffect } from "react";
 import { Inertia } from "@inertiajs/inertia";
 import { usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 const LoginAdmin = () => {
-  const { errors: serverErrors } = usePage().props;
+  const { errors: serverErrors, old } = usePage().props;
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(old?.email || "");
+  const [password, setPassword] = useState(old?.password || "");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -15,17 +16,6 @@ const LoginAdmin = () => {
     if (serverErrors && serverErrors.toast) {
       toast.error(serverErrors.toast);
     }
-
-    // Mantieni i campi corretti, cancella solo quelli con errore
-    if (serverErrors) {
-      if (serverErrors.email) {
-        setEmail(""); // cancella solo email se errore email
-      }
-      if (serverErrors.password) {
-        setPassword(""); // cancella solo password se errore password
-      }
-    }
-
     setLoading(false);
   }, [serverErrors]);
 
@@ -38,6 +28,7 @@ const LoginAdmin = () => {
   return (
     <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
       <ToastContainer position="top-right" autoClose={3000} />
+
       <form
         onSubmit={handleSubmit}
         className="bg-white p-5 rounded-4 shadow-lg w-100"
@@ -60,7 +51,7 @@ const LoginAdmin = () => {
           )}
         </div>
 
-        {/* Password con toggle */}
+        {/* Password */}
         <div className="mb-3 position-relative">
           <label className="form-label">Password</label>
           <div className="position-relative">
