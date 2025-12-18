@@ -7,7 +7,7 @@ import "../css/DashboardAdmin.css";
 const DashboardAdmin = () => {
     const { users = [], flash } = usePage().props;
     const [activeTab, setActiveTab] = useState("clienti");
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const [isOffcanvasOpen, setIsOffcanvasOpen] = useState(false);
 
     const clienti = users.filter(u => !u.is_admin);
     const admin = users.filter(u => u.is_admin);
@@ -31,19 +31,16 @@ const DashboardAdmin = () => {
                 draggable
             />
 
-            {/* BOTTONE MOBILE PER APRIRE SIDEBAR */}
+            {/* BOTTONE HAMBURGER MOBILE */}
             <button
-                className="menu-btn"
-                onClick={() => setIsSidebarOpen(true)}
+                className="hamburger-btn"
+                onClick={() => setIsOffcanvasOpen(true)}
             >
                 <i className="bi bi-list"></i>
             </button>
 
-            {/* SIDEBAR */}
-            <aside className={`sidebar ${isSidebarOpen ? "active" : ""}`}>
-                <span className="close-btn" onClick={() => setIsSidebarOpen(false)}>
-                    ×
-                </span>
+            {/* SIDEBAR DESKTOP */}
+            <aside className="sidebar">
                 <h3>Admin Panel</h3>
                 <nav>
                     <button
@@ -85,8 +82,81 @@ const DashboardAdmin = () => {
                 </nav>
             </aside>
 
+            {/* OFFCANVAS MOBILE */}
+            <div className={`offcanvas ${isOffcanvasOpen ? "active" : ""}`}>
+                <div className="offcanvas-header">
+                    <span className="offcanvas-logo">Admin Panel</span>
+                    <span
+                        className="close-btn"
+                        onClick={() => setIsOffcanvasOpen(false)}
+                    >
+                        ×
+                    </span>
+                </div>
+                <nav className="offcanvas-nav">
+                    <button
+                        className={activeTab === "clienti" ? "active" : ""}
+                        onClick={() => {
+                            setActiveTab("clienti");
+                            setIsOffcanvasOpen(false);
+                        }}
+                    >
+                        <i className="bi bi-people-fill me-2"></i> Clienti
+                    </button>
+                    <button
+                        className={activeTab === "admin" ? "active" : ""}
+                        onClick={() => {
+                            setActiveTab("admin");
+                            setIsOffcanvasOpen(false);
+                        }}
+                    >
+                        <i className="bi bi-shield-lock-fill me-2"></i> Admin
+                    </button>
+                    <button
+                        className={activeTab === "camere" ? "active" : ""}
+                        onClick={() => {
+                            setActiveTab("camere");
+                            setIsOffcanvasOpen(false);
+                        }}
+                    >
+                        <i className="bi bi-house-door-fill me-2"></i> Camere
+                    </button>
+                    <button
+                        className={activeTab === "prenotazioni" ? "active" : ""}
+                        onClick={() => {
+                            setActiveTab("prenotazioni");
+                            setIsOffcanvasOpen(false);
+                        }}
+                    >
+                        <i className="bi bi-calendar-check-fill me-2"></i> Prenotazioni
+                    </button>
+                    <button
+                        className={activeTab === "statistiche" ? "active" : ""}
+                        onClick={() => {
+                            setActiveTab("statistiche");
+                            setIsOffcanvasOpen(false);
+                        }}
+                    >
+                        <i className="bi bi-bar-chart-fill me-2"></i> Statistiche
+                    </button>
+                    <button
+                        className="btn-logout"
+                        onClick={() => {
+                            router.post("/admin/logout");
+                            setIsOffcanvasOpen(false);
+                        }}
+                    >
+                        <i className="bi bi-box-arrow-right me-2"></i> Logout
+                    </button>
+                </nav>
+            </div>
+
+            {/* OVERLAY MOBILE */}
+            {isOffcanvasOpen && <div className="overlay" onClick={() => setIsOffcanvasOpen(false)}></div>}
+
             {/* CONTENUTO */}
             <main className="content">
+                {/* --- TABS CONTENT --- */}
                 {activeTab === "clienti" && (
                     <>
                         <h2>Clienti Registrati</h2>
@@ -112,7 +182,6 @@ const DashboardAdmin = () => {
                         </table>
                     </>
                 )}
-
                 {activeTab === "admin" && (
                     <>
                         <h2>Amministratori</h2>
@@ -134,7 +203,6 @@ const DashboardAdmin = () => {
                         </table>
                     </>
                 )}
-
                 {activeTab === "camere" && (
                     <>
                         <h2>Camere & Servizi</h2>
@@ -147,7 +215,6 @@ const DashboardAdmin = () => {
                         </ul>
                     </>
                 )}
-
                 {activeTab === "prenotazioni" && (
                     <>
                         <h2>Prenotazioni Recenti</h2>
@@ -180,7 +247,6 @@ const DashboardAdmin = () => {
                         </table>
                     </>
                 )}
-
                 {activeTab === "statistiche" && (
                     <>
                         <h2>Statistiche Generali</h2>
