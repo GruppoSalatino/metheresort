@@ -42,8 +42,6 @@ class AuthAdminController extends Controller
             return back()->withErrors([
                 'password' => 'La password è errata',
                 'toast' => 'La password è errata',
-            ])->withInput([
-                'email' => $email, // mantieni solo email corretta
             ]);
         }
 
