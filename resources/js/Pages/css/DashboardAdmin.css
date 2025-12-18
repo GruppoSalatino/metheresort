@@ -1,167 +1,211 @@
-/* RESET BASE */
+/* ================================
+   RESET BASE
+================================= */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    font-family: "Inter", "Open Sans", sans-serif;
 }
 
-/* CONTAINER PRINCIPALE */
-.dashboard-container {
-    min-height: 100vh;
-    display: flex;
-    font-family: "Open Sans", sans-serif;
+body {
     background-color: #f4f6f9;
+    color: #333;
 }
 
-/* SIDEBAR */
+/* ================================
+   DASHBOARD CONTAINER
+================================= */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+/* ================================
+   SIDEBAR
+================================= */
 .sidebar {
-    width: 260px;
-    height: 100vh;
-    position: sticky;
-    top: 0;
-    background: linear-gradient(to bottom, #1c1c1c, #2c2c2c);
-    padding: 1.5rem 1rem;
+    width: 250px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #1f1f1f 0%, #2c2c2c 100%);
+    color: #fff;
     display: flex;
     flex-direction: column;
-    color: #fff;
+    padding: 2rem 1rem;
+    position: sticky;
+    top: 0;
     transition: all 0.3s ease;
-    z-index: 1000;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+    z-index: 10;
 }
 
-/* TITOLO */
+/* Sidebar title */
 .sidebar h3 {
-    font-weight: 600;
     text-align: center;
-    margin-bottom: 2rem;
-    font-size: 1.3rem;
-}
-
-/* BOTTONE CHIUSURA (X) */
-.close-btn {
-    position: absolute;
-    top: 12px;
-    right: 15px;
+    font-weight: 700;
     font-size: 1.4rem;
-    cursor: pointer;
-    color: #ccc;
-    transition: color 0.2s ease;
-}
-
-.close-btn:hover {
+    margin-bottom: 2rem;
+    letter-spacing: 0.5px;
     color: #fff;
 }
 
-/* NAV */
+/* Navigation buttons */
 .sidebar nav {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-/* BOTTONI TAB */
 .sidebar nav button {
     background: transparent;
     border: none;
-    color: #ccc;
-    font-size: 0.95rem;
-    font-weight: 500;
-    padding: 0.6rem 0.8rem;
+    color: #b0b3b8;
+    padding: 0.7rem 1rem;
     text-align: left;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    border-radius: 8px;
+    font-weight: 500;
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
 }
 
 .sidebar nav button:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.1);
     color: #fff;
 }
 
-/* TAB ATTIVO */
 .sidebar nav button.active {
-    background: rgba(255, 255, 255, 0.2);
+    background-color: #4b6cb7;
     color: #fff;
     font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* LOGOUT */
+/* Logout button */
 .btn-logout {
     margin-top: auto;
     background: #e74c3c;
-    border: none;
-    padding: 0.7rem;
-    border-radius: 6px;
     color: #fff;
+    border-radius: 8px;
     font-weight: 600;
+    padding: 0.75rem;
     cursor: pointer;
-    transition: background 0.2s ease;
+    border: none;
+    transition: all 0.2s ease-in-out;
 }
 
 .btn-logout:hover {
     background: #c0392b;
+    transform: translateY(-2px);
 }
 
-/* CONTENT */
+/* ================================
+   CONTENT AREA
+================================= */
 .content {
     flex-grow: 1;
     padding: 2rem;
     background-color: #f8f9fa;
-    overflow-x: auto;
+    transition: all 0.3s ease;
 }
 
-/* TITOLI */
+/* Section titles */
 .content h2 {
-    font-family: "Montserrat", sans-serif;
-    font-weight: 600;
-    margin-bottom: 1.2rem;
-    color: #333;
-    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+    color: #2c3e50;
 }
 
-/* TABELLE */
+/* Tables */
 table {
     width: 100%;
     border-collapse: collapse;
-    background: #fff;
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
-    min-width: 600px; /* per scroll orizzontale su mobile */
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 table th {
-    background: #343a40;
+    background-color: #34495e;
     color: #fff;
     font-weight: 600;
-    padding: 0.8rem;
+    padding: 0.9rem;
     text-align: left;
 }
 
 table td {
-    padding: 0.75rem;
+    padding: 0.8rem;
     vertical-align: middle;
+    border-bottom: 1px solid #eee;
 }
 
 .table-striped tbody tr:nth-of-type(odd) {
-    background-color: rgba(0, 0, 0, 0.04);
+    background-color: #f6f6f6;
 }
 
-/* CARD STATISTICHE */
+/* Badges */
+.badge {
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.bg-success {
+    background-color: #2ecc71 !important;
+    color: #fff;
+}
+
+.bg-warning {
+    background-color: #f1c40f !important;
+    color: #fff;
+}
+
+/* Cards */
 .card {
-    background: #fff;
-    border-radius: 8px;
-    padding: 1rem;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
 }
 
-/* RESPONSIVE */
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
 
-/* Tablet medium */
-@media (max-width: 992px) {
+.card h5 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+}
+
+.card p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #34495e;
+}
+
+/* ================================
+   RESPONSIVE
+================================= */
+@media (max-width: 1200px) {
     .sidebar {
         width: 220px;
+    }
+}
+
+@media (max-width: 992px) {
+    .sidebar {
+        width: 200px;
+        padding: 1.5rem 0.8rem;
     }
 
     .content {
@@ -169,7 +213,6 @@ table td {
     }
 }
 
-/* Tablet small / Mobile */
 @media (max-width: 768px) {
     .dashboard-container {
         flex-direction: column;
@@ -179,53 +222,30 @@ table td {
         width: 100%;
         height: auto;
         position: relative;
-        flex-direction: row;
-        overflow-x: auto;
-        padding: 0.5rem;
-    }
-
-    .sidebar h3 {
-        font-size: 1rem;
-        margin-bottom: 0;
-        flex: 1;
-        text-align: center;
-    }
-
-    .sidebar nav {
-        flex-direction: row;
-        gap: 0.25rem;
-        overflow-x: auto;
-        flex: 3;
-    }
-
-    .sidebar nav button {
-        padding: 0.5rem 0.6rem;
-        font-size: 0.85rem;
-    }
-
-    .btn-logout {
-        margin-top: 0;
-        padding: 0.5rem;
-        font-size: 0.85rem;
+        box-shadow: none;
+        padding: 1rem 1rem;
     }
 
     .content {
         padding: 1rem;
     }
 
-    table {
-        min-width: unset;
+    table th, table td {
+        padding: 0.6rem;
     }
 }
 
-/* Mobile extra small */
-@media (max-width: 480px) {
-    .sidebar nav button {
-        font-size: 0.8rem;
-        padding: 0.4rem 0.5rem;
+@media (max-width: 576px) {
+    .sidebar h3 {
+        font-size: 1.2rem;
+    }
+
+    .btn-logout {
+        font-size: 0.85rem;
+        padding: 0.6rem;
     }
 
     .content h2 {
-        font-size: 1.2rem;
+        font-size: 1.3rem;
     }
 }
