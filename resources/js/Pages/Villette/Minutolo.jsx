@@ -13,7 +13,15 @@ import enVillette from "../../../i18n/en/villette.json";
 import frVillette from "../../../i18n/fr/villette.json";
 import deVillette from "../../../i18n/de/villette.json";
 
-const Malvasia = () => {
+const translationsMap = {
+  it: itVillette,
+  en: enVillette,
+  fr: frVillette,
+  de: deVillette,
+};
+
+
+const Minutolo = () => {
     const [translations, setTranslations] = useState(translationsMap.it || {});
     const [lightbox, setLightbox] = useState({ open: false, src: "" });
     const [currentLocale, setCurrentLocale] = useState("it");
@@ -311,4 +319,4 @@ const Malvasia = () => {
     );
 };
 
-export default Malvasia;
+export default Minutolo;
