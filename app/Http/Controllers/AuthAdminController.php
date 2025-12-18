@@ -22,16 +22,18 @@ class AuthAdminController extends Controller
             'password' => ['required'],
         ]);
 
-        // Tentativo di login
+        // Logout da altri dispositivi
+        Auth::logoutOtherDevices($request->password);
+
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             $user = Auth::user();
 
-            // Solo admin possono entrare qui
             if ($user->is_admin) {
                 return redirect()->intended(route('admin.dashboard'));
             } else {
                 Auth::logout();
+
                 return back()->withErrors([
                     'email' => 'Accesso negato. Questa sezione è riservata agli admin.',
                 ]);
