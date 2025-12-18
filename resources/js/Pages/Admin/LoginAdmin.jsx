@@ -12,10 +12,6 @@ const LoginAdmin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Contatore tentativi e ritardo progressivo
-  const [attempts, setAttempts] = useState(0);
-  const [blockedUntil, setBlockedUntil] = useState(null);
-
   useEffect(() => {
     if (serverErrors?.toast) {
       toast.error(serverErrors.toast);
@@ -25,43 +21,8 @@ const LoginAdmin = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    const now = new Date();
-
-    // Se bloccato
-    if (blockedUntil && now < blockedUntil) {
-      alert("Riprova più tardi");
-      return;
-    }
-
     setLoading(true);
-
-    Inertia.post("/admin/login", { email, password }, {
-      onError: () => {
-        setLoading(false);
-
-        // Incrementa tentativi
-        let newAttempts = attempts + 1;
-        setAttempts(newAttempts);
-
-        // Calcola ritardo progressivo
-        let delayMinutes = 0;
-        if (newAttempts > 5) {
-          delayMinutes = Math.min((newAttempts - 5) * 0.5, 2); // massimo 2 minuti
-        }
-
-        if (delayMinutes > 0) {
-          const unblockTime = new Date();
-          unblockTime.setMinutes(unblockTime.getMinutes() + delayMinutes);
-          setBlockedUntil(unblockTime);
-        }
-
-        // Se oltre massimo tentativi, blocca con alert
-        if (delayMinutes === 2) {
-          alert("Riprova più tardi");
-        }
-      }
-    });
+    Inertia.post("/admin/login", { email, password });
   };
 
   return (
@@ -120,7 +81,7 @@ const LoginAdmin = () => {
         <button
           type="submit"
           className="btn btn-dark w-100 d-flex justify-content-center align-items-center"
-          disabled={loading || (blockedUntil && new Date() < blockedUntil)}
+          disabled={loading}
         >
           {loading && (
             <div className="spinner-border spinner-border-sm me-2" role="status">
