@@ -54,16 +54,19 @@ class AuthAdminController extends Controller
         // Controllo admin
         if (! $user->is_admin) {
             Auth::logout();
+
             return back()->withErrors([
                 'toast' => 'Accesso negato. Questa sezione è riservata agli admin',
             ])->withInput([
                 'email' => $email,
-                'password' => $password
+                'password' => $password,
             ]);
         }
 
         // Accesso riuscito, reindirizza al dashboard
-        return redirect()->intended(route('admin.dashboard'));
+        return redirect()
+            ->intended(route('admin.dashboard'))
+            ->with('success', 'Accesso eseguito con successo');
     }
 
     // Logout admin

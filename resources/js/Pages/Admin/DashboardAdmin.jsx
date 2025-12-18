@@ -1,16 +1,35 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { router, usePage } from "@inertiajs/react";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import "../css/DashboardAdmin.css";
 
 const DashboardAdmin = () => {
-    const { users = [] } = usePage().props;
+    const { users = [], flash } = usePage().props;
     const [activeTab, setActiveTab] = useState("clienti");
 
     const clienti = users.filter(u => !u.is_admin);
     const admin = users.filter(u => u.is_admin);
 
+    // Toast successo login (una sola volta)
+    useEffect(() => {
+        if (flash?.success) {
+            toast.success(flash.success);
+        }
+    }, []);
+
     return (
         <div className="dashboard-container">
+
+            {/* TOAST */}
+            <ToastContainer
+                position="top-right"
+                autoClose={3000}
+                hideProgressBar={false}
+                closeOnClick
+                pauseOnHover
+                draggable
+            />
 
             {/* SIDEBAR */}
             <aside className="sidebar">

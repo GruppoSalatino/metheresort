@@ -44,7 +44,7 @@ Route::middleware('auth')->group(function () {
 // Login Admin con protezione brute-force + logout
 Route::get('/admin/login', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
 Route::post('/admin/login', [AuthAdminController::class, 'login'])
-     ->middleware('throttle:5,1'); // max 5 tentativi al minuto
+     ->middleware('throttle:admin-login');
 
 Route::post('/admin/logout', [AuthAdminController::class, 'logout'])->name('admin.logout');
 
