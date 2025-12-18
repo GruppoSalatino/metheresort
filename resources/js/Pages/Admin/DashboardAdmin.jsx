@@ -35,6 +35,7 @@ const DashboardAdmin = () => {
             <button
                 className="hamburger-btn"
                 onClick={() => setIsOffcanvasOpen(true)}
+                aria-label="Apri menu"
             >
                 <i className="bi bi-list"></i>
             </button>
@@ -87,17 +88,17 @@ const DashboardAdmin = () => {
             {/* OFFCANVAS MOBILE */}
             <div className={`offcanvas ${isOffcanvasOpen ? "active" : ""}`}>
                 <div className="offcanvas-header">
-                    {/* Icona menu a sinistra */}
+                    {/* Logo "Admin Panel" a sinistra */}
+                    <span className="offcanvas-logo">Admin Panel</span>
+                    
+                    {/* Bottone chiudi a destra */}
                     <button 
-                        className="offcanvas-menu-btn"
+                        className="offcanvas-close-btn"
                         onClick={() => setIsOffcanvasOpen(false)}
                         aria-label="Chiudi menu"
                     >
-                        <i className="bi bi-list"></i>
+                        <i className="bi bi-x-lg"></i>
                     </button>
-                    
-                    {/* Logo "Admin Panel" a destra */}
-                    <span className="offcanvas-logo">Admin Panel</span>
                 </div>
                 <nav className="offcanvas-nav">
                     <button
@@ -158,7 +159,12 @@ const DashboardAdmin = () => {
             </div>
 
             {/* OVERLAY MOBILE */}
-            {isOffcanvasOpen && <div className="overlay" onClick={() => setIsOffcanvasOpen(false)}></div>}
+            {isOffcanvasOpen && (
+                <div 
+                    className="overlay" 
+                    onClick={() => setIsOffcanvasOpen(false)}
+                ></div>
+            )}
 
             {/* CONTENUTO */}
             <main className="content">
@@ -166,91 +172,101 @@ const DashboardAdmin = () => {
                 {activeTab === "clienti" && (
                     <>
                         <h2>Clienti Registrati</h2>
-                        <table className="table table-striped">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Nome</th>
-                                    <th>Email</th>
-                                    <th>Registrazione</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {clienti.map((u, i) => (
-                                    <tr key={u.id}>
-                                        <td>{i + 1}</td>
-                                        <td>{u.name}</td>
-                                        <td>{u.email}</td>
-                                        <td>{new Date(u.created_at).toLocaleDateString()}</td>
+                        <div className="table-container">
+                            <table className="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Nome</th>
+                                        <th>Email</th>
+                                        <th>Data Registrazione</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    {clienti.map((u, i) => (
+                                        <tr key={u.id}>
+                                            <td>{i + 1}</td>
+                                            <td><strong>{u.name}</strong></td>
+                                            <td>{u.email}</td>
+                                            <td>{new Date(u.created_at).toLocaleDateString('it-IT')}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
                     </>
                 )}
                 {activeTab === "admin" && (
                     <>
                         <h2>Amministratori</h2>
-                        <table className="table table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>Nome</th>
-                                    <th>Email</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {admin.map(a => (
-                                    <tr key={a.id}>
-                                        <td>{a.name}</td>
-                                        <td>{a.email}</td>
+                        <div className="table-container">
+                            <table className="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Email</th>
+                                        <th>Ruolo</th>
                                     </tr>
-                                ))}
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    {admin.map(a => (
+                                        <tr key={a.id}>
+                                            <td><strong>{a.name}</strong></td>
+                                            <td>{a.email}</td>
+                                            <td><span className="badge bg-success">Admin</span></td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
                     </>
                 )}
                 {activeTab === "camere" && (
                     <>
                         <h2>Camere & Servizi</h2>
-                        <ul className="list-group">
-                            <li className="list-group-item">Camera Standard – 20 disponibili</li>
-                            <li className="list-group-item">Camera Deluxe – 10 disponibili</li>
-                            <li className="list-group-item">Suite – 5 disponibili</li>
-                            <li className="list-group-item">SPA – Inclusa</li>
-                            <li className="list-group-item">Piscina – Aperta</li>
-                        </ul>
+                        <div className="table-container">
+                            <ul className="list-group">
+                                <li className="list-group-item">Camera Standard – <strong>20 disponibili</strong></li>
+                                <li className="list-group-item">Camera Deluxe – <strong>10 disponibili</strong></li>
+                                <li className="list-group-item">Suite – <strong>5 disponibili</strong></li>
+                                <li className="list-group-item">SPA – <strong>Inclusa</strong></li>
+                                <li className="list-group-item">Piscina – <strong>Aperta</strong></li>
+                            </ul>
+                        </div>
                     </>
                 )}
                 {activeTab === "prenotazioni" && (
                     <>
                         <h2>Prenotazioni Recenti</h2>
-                        <table className="table table-hover">
-                            <thead>
-                                <tr>
-                                    <th>Cliente</th>
-                                    <th>Camera</th>
-                                    <th>Check-in</th>
-                                    <th>Check-out</th>
-                                    <th>Stato</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Mario Rossi</td>
-                                    <td>Suite</td>
-                                    <td>20/12/2025</td>
-                                    <td>24/12/2025</td>
-                                    <td><span className="badge bg-success">Confermata</span></td>
-                                </tr>
-                                <tr>
-                                    <td>Anna Verdi</td>
-                                    <td>Deluxe</td>
-                                    <td>28/12/2025</td>
-                                    <td>02/01/2026</td>
-                                    <td><span className="badge bg-warning">In attesa</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div className="table-container">
+                            <table className="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Cliente</th>
+                                        <th>Camera</th>
+                                        <th>Check-in</th>
+                                        <th>Check-out</th>
+                                        <th>Stato</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Mario Rossi</strong></td>
+                                        <td>Suite</td>
+                                        <td>20/12/2025</td>
+                                        <td>24/12/2025</td>
+                                        <td><span className="badge bg-success">Confermata</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Anna Verdi</strong></td>
+                                        <td>Deluxe</td>
+                                        <td>28/12/2025</td>
+                                        <td>02/01/2026</td>
+                                        <td><span className="badge bg-warning">In attesa</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </>
                 )}
                 {activeTab === "statistiche" && (
@@ -258,19 +274,19 @@ const DashboardAdmin = () => {
                         <h2>Statistiche Generali</h2>
                         <div className="row g-4">
                             <div className="col-md-4">
-                                <div className="card p-3 shadow-sm">
-                                    <h5><i className="bi bi-people-fill me-2"></i>Clienti</h5>
+                                <div className="card">
+                                    <h5><i className="bi bi-people-fill me-2"></i>Clienti Totali</h5>
                                     <p className="fs-3 fw-bold">{clienti.length}</p>
                                 </div>
                             </div>
                             <div className="col-md-4">
-                                <div className="card p-3 shadow-sm">
-                                    <h5><i className="bi bi-house-fill me-2"></i>Camere</h5>
+                                <div className="card">
+                                    <h5><i className="bi bi-house-fill me-2"></i>Camere Totali</h5>
                                     <p className="fs-3 fw-bold">35</p>
                                 </div>
                             </div>
                             <div className="col-md-4">
-                                <div className="card p-3 shadow-sm">
+                                <div className="card">
                                     <h5><i className="bi bi-calendar-check-fill me-2"></i>Prenotazioni</h5>
                                     <p className="fs-3 fw-bold">128</p>
                                 </div>
