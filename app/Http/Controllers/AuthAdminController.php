@@ -22,26 +22,35 @@ class AuthAdminController extends Controller
             'password' => 'required',
         ]);
 
-        $user = User::where('email', $request->email)->first();
+        $email = $request->email;
+        $password = $request->password;
 
+        $user = User::where('email', $email)->first();
+
+        // Nessun utente trovato
         if (!$user) {
-            // Email non trovata
             return back()->withErrors([
-                'email' => 'L\'email non è corretta.',
+                'email' => "L'email non è corretta.",
+                'password' => "La password non è corretta.",
                 'toast' => 'Utente non trovato',
-            ])->withInput($request->only('password')); // Mantieni password inserita
+            ])->withInput([
+                'email' => $email, // mantieni email inserita
+                'password' => $password, // mantieni password inserita
+            ]);
         }
 
-        if (!Auth::attempt($request->only('email', 'password'))) {
-            // Solo password sbagliata
+        // Password errata
+        if (!Auth::attempt(['email' => $email, 'password' => $password])) {
             return back()->withErrors([
                 'password' => 'La password non è corretta.',
                 'toast' => 'Le credenziali non sono corrette',
-            ])->withInput($request->only('email')); // Mantieni email inserita
+            ])->withInput([
+                'email' => $email, // mantieni email corretta
+            ]);
         }
 
         // Logout da altri dispositivi
-        Auth::logoutOtherDevices($request->password);
+        Auth::logoutOtherDevices($password);
         $request->session()->regenerate();
 
         // Solo admin
@@ -49,8 +58,11 @@ class AuthAdminController extends Controller
             Auth::logout();
             return back()->withErrors([
                 'email' => 'Accesso negato. Questa sezione è riservata agli admin.',
-                'toast' => 'Le credenziali non sono corrette',
-            ])->withInput($request->only('email')); 
+                'toast' => 'Accesso negato. Questa sezione è riservata agli admin',
+            ])->withInput([
+                'email' => $email, 
+                'password' => $password,
+            ]);
         }
 
         return redirect()->intended(route('admin.dashboard'));
