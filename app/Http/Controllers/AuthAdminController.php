@@ -31,10 +31,10 @@ class AuthAdminController extends Controller
             return back()->withErrors([
                 'email' => "L'email non è corretta",
                 'password' => "",
-                'toast' => "Utente non trovato",
-            ])->withInput([
-                'password' => $password,
-            ]);
+            ])->with(['toast' => 'Utente non trovato'])
+              ->withInput([
+                  'password' => $password,
+              ]);
         }
 
         // Password sbagliata
@@ -42,20 +42,22 @@ class AuthAdminController extends Controller
             return back()->withErrors([
                 'password' => "La password è errata",
                 'email' => "",
-                'toast' => "La password è errata",
-            ])->withInput([
-                'email' => $email,
-            ]);
+            ])->with(['toast' => 'La password è errata'])
+              ->withInput([
+                  'email' => $email,
+              ]);
         }
 
         // Logout da altri dispositivi
         Auth::logoutOtherDevices($password);
         $request->session()->regenerate();
 
-        // Se non è admin, redirect 403
+        // Controllo admin
         if (!$user->is_admin) {
             Auth::logout();
-            return Inertia::render('Errors/403-Forbidden');
+            return back()->withErrors([
+                'toast' => 'Accesso negato. Questa sezione è riservata agli admin',
+            ]);
         }
 
         return redirect()->intended(route('admin.dashboard'));
