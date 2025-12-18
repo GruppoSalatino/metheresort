@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
-import "./css/DashboardAdmin.css";
+import "../css/DashboardAdmin.css";
+
 
 const DashboardAdmin = () => {
     const [activeTab, setActiveTab] = useState("dashboard");
