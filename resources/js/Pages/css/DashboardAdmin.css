@@ -20,6 +20,7 @@ body {
     display: flex;
     min-height: 100vh;
     transition: all 0.3s ease;
+    flex-wrap: nowrap;
 }
 
 /* ================================
@@ -110,6 +111,7 @@ body {
     padding: 2rem;
     background-color: #f8f9fa;
     transition: all 0.3s ease;
+    overflow-x: auto;
 }
 
 /* Section titles */
@@ -127,7 +129,7 @@ table {
     border-radius: 10px;
     overflow: hidden;
     background: #fff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
 }
 
 table th {
@@ -174,6 +176,7 @@ table td {
     padding: 1.5rem;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
     transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
 }
 
 .card:hover {
@@ -196,13 +199,17 @@ table td {
 /* ================================
    RESPONSIVE
 ================================= */
-@media (max-width: 1200px) {
+
+/* Large desktop */
+@media (max-width: 1400px) {
     .sidebar {
         width: 220px;
+        padding: 1.8rem 1rem;
     }
 }
 
-@media (max-width: 992px) {
+/* Medium desktop / tablet */
+@media (max-width: 1200px) {
     .sidebar {
         width: 200px;
         padding: 1.5rem 0.8rem;
@@ -213,7 +220,8 @@ table td {
     }
 }
 
-@media (max-width: 768px) {
+/* Small tablet / large mobile */
+@media (max-width: 992px) {
     .dashboard-container {
         flex-direction: column;
     }
@@ -232,10 +240,12 @@ table td {
 
     table th, table td {
         padding: 0.6rem;
+        font-size: 0.85rem;
     }
 }
 
-@media (max-width: 576px) {
+/* Mobile */
+@media (max-width: 768px) {
     .sidebar h3 {
         font-size: 1.2rem;
     }
@@ -247,5 +257,48 @@ table td {
 
     .content h2 {
         font-size: 1.3rem;
+    }
+
+    .card h5 {
+        font-size: 1rem;
+    }
+
+    .card p {
+        font-size: 1.2rem;
+    }
+
+    table {
+        font-size: 0.8rem;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 576px) {
+    .sidebar nav button {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.8rem;
+    }
+
+    table th, table td {
+        padding: 0.5rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    .content {
+        padding: 0.8rem;
+    }
+}
+
+/* Scrollable tables for very small devices */
+@media (max-width: 480px) {
+    .content {
+        overflow-x: scroll;
+    }
+
+    table {
+        min-width: 400px;
     }
 }
