@@ -65,8 +65,9 @@ class AuthAdminController extends Controller
 
         // Accesso riuscito, reindirizza al dashboard
         return redirect()
-            ->intended(route('admin.dashboard'))
+            ->route('admin.dashboard')
             ->with('success', 'Accesso eseguito con successo');
+
     }
 
     // Logout admin

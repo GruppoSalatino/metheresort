@@ -11,12 +11,15 @@ const DashboardAdmin = () => {
     const clienti = users.filter(u => !u.is_admin);
     const admin = users.filter(u => u.is_admin);
 
-    // Toast successo login (una sola volta)
+    // Toast successo login (o altri messaggi flash)
     useEffect(() => {
         if (flash?.success) {
             toast.success(flash.success);
         }
-    }, []);
+        if (flash?.error) {
+            toast.error(flash.error);
+        }
+    }, [flash]); // attenzione alla dipendenza flash
 
     return (
         <div className="dashboard-container">

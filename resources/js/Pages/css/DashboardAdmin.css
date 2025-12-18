@@ -24,6 +24,8 @@
     display: flex;
     flex-direction: column;
     color: #fff;
+    transition: all 0.3s ease;
+    z-index: 1000;
 }
 
 /* TITOLO */
@@ -68,6 +70,9 @@
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .sidebar nav button:hover {
@@ -104,6 +109,7 @@
     flex-grow: 1;
     padding: 2rem;
     background-color: #f8f9fa;
+    overflow-x: auto;
 }
 
 /* TITOLI */
@@ -112,15 +118,17 @@
     font-weight: 600;
     margin-bottom: 1.2rem;
     color: #333;
+    font-size: 1.5rem;
 }
 
-/* TABELLA */
+/* TABELLE */
 table {
     width: 100%;
     border-collapse: collapse;
     background: #fff;
     border-radius: 8px;
     overflow: hidden;
+    min-width: 600px; /* per scroll orizzontale su mobile */
 }
 
 table th {
@@ -128,6 +136,7 @@ table th {
     color: #fff;
     font-weight: 600;
     padding: 0.8rem;
+    text-align: left;
 }
 
 table td {
@@ -139,13 +148,28 @@ table td {
     background-color: rgba(0, 0, 0, 0.04);
 }
 
+/* CARD STATISTICHE */
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
 /* RESPONSIVE */
+
+/* Tablet medium */
 @media (max-width: 992px) {
     .sidebar {
         width: 220px;
     }
+
+    .content {
+        padding: 1.5rem;
+    }
 }
 
+/* Tablet small / Mobile */
 @media (max-width: 768px) {
     .dashboard-container {
         flex-direction: column;
@@ -155,9 +179,53 @@ table td {
         width: 100%;
         height: auto;
         position: relative;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0.5rem;
+    }
+
+    .sidebar h3 {
+        font-size: 1rem;
+        margin-bottom: 0;
+        flex: 1;
+        text-align: center;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        gap: 0.25rem;
+        overflow-x: auto;
+        flex: 3;
+    }
+
+    .sidebar nav button {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    .btn-logout {
+        margin-top: 0;
+        padding: 0.5rem;
+        font-size: 0.85rem;
     }
 
     .content {
-        padding: 1.5rem;
+        padding: 1rem;
+    }
+
+    table {
+        min-width: unset;
+    }
+}
+
+/* Mobile extra small */
+@media (max-width: 480px) {
+    .sidebar nav button {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.5rem;
+    }
+
+    .content h2 {
+        font-size: 1.2rem;
     }
 }
