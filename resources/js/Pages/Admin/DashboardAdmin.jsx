@@ -1,51 +1,53 @@
 import React, { useState, useEffect } from "react";
+import { router, usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "../css/DashboardAdmin.css";
-
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+import "./DashboardAdmin.css";
 
 const DashboardAdmin = () => {
+    const { props } = usePage();
+    const { users = [], flash, auth } = props;
+    
     const [activeTab, setActiveTab] = useState("dashboard");
     const [isOffcanvasOpen, setIsOffcanvasOpen] = useState(false);
     const [isDarkMode, setIsDarkMode] = useState(false);
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
 
-    // Simulazione dati
-    const users = [
-        { id: 1, name: "Mario Rossi", email: "mario@example.com", role: "user", status: "active", date: "2024-01-15" },
-        { id: 2, name: "Anna Verdi", email: "anna@example.com", role: "user", status: "active", date: "2024-01-20" },
-        { id: 3, name: "Luigi Bianchi", email: "luigi@example.com", role: "admin", status: "active", date: "2024-01-10" },
-        { id: 4, name: "Giulia Neri", email: "giulia@example.com", role: "user", status: "inactive", date: "2024-01-25" },
-        { id: 5, name: "Paolo Gialli", email: "paolo@example.com", role: "user", status: "active", date: "2024-01-30" }
-    ];
+    // Filtra utenti per ruolo
+    const regularUsers = users.filter(user => !user.is_admin);
+    const adminUsers = users.filter(user => user.is_admin);
 
-    const rooms = [
-        { id: 1, name: "Suite Presidenziale", type: "suite", price: "€500", status: "available", amenities: ["WiFi", "TV", "Minibar", "Jacuzzi"] },
-        { id: 2, name: "Camera Deluxe", type: "deluxe", price: "€300", status: "occupied", amenities: ["WiFi", "TV", "Balcone"] },
-        { id: 3, name: "Camera Standard", type: "standard", price: "€150", status: "maintenance", amenities: ["WiFi", "TV"] },
-        { id: 4, name: "Camera Familiare", type: "family", price: "€250", status: "available", amenities: ["WiFi", "TV", "2 Letti"] }
-    ];
-
-    const bookings = [
-        { id: 1, guest: "Mario Rossi", room: "Suite Presidenziale", checkin: "2024-02-01", checkout: "2024-02-05", status: "confirmed", total: "€2000" },
-        { id: 2, guest: "Anna Verdi", room: "Camera Deluxe", checkin: "2024-02-10", checkout: "2024-02-15", status: "pending", total: "€1500" },
-        { id: 3, guest: "Luigi Bianchi", room: "Camera Standard", checkin: "2024-01-28", checkout: "2024-01-30", status: "cancelled", total: "€300" }
-    ];
-
-    // Toast di benvenuto
+    // Toast messages da controller Laravel
     useEffect(() => {
-        toast.success("Benvenuto nell'Admin Panel!", {
-            position: "top-right",
-            autoClose: 3000,
-        });
-    }, []);
-
-    // Filtra utenti per ricerca
-    const filteredUsers = users.filter(user =>
-        user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        user.email.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+        if (flash?.success) {
+            toast.success(flash.success, {
+                position: "top-right",
+                autoClose: 3000,
+            });
+        }
+        if (flash?.error) {
+            toast.error(flash.error, {
+                position: "top-right",
+                autoClose: 5000,
+            });
+        }
+        if (flash?.warning) {
+            toast.warning(flash.warning, {
+                position: "top-right",
+                autoClose: 4000,
+            });
+        }
+        if (flash?.info) {
+            toast.info(flash.info, {
+                position: "top-right",
+                autoClose: 3000,
+            });
+        }
+    }, [flash]);
 
     // Toggle dark mode
     const toggleDarkMode = () => {
@@ -54,21 +56,48 @@ const DashboardAdmin = () => {
         toast.info(`Modalità ${!isDarkMode ? "scura" : "chiara"} attivata`);
     };
 
-    // Statistiche
+    // Filtra utenti per ricerca
+    const filteredUsers = regularUsers.filter(user =>
+        user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        user.email.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    // Funzione per eliminare utente
+    const handleDeleteUser = (userId) => {
+        if (window.confirm("Sei sicuro di voler eliminare questo utente?")) {
+            router.delete(`/admin/users/${userId}`, {
+                onStart: () => setIsLoading(true),
+                onFinish: () => setIsLoading(false),
+                preserveScroll: true,
+            });
+        }
+    };
+
+    // Funzione per promuovere a admin
+    const handlePromoteToAdmin = (userId) => {
+        router.put(`/admin/users/${userId}/promote`, {
+            onStart: () => setIsLoading(true),
+            onFinish: () => setIsLoading(false),
+            preserveScroll: true,
+        });
+    };
+
+    // Statistiche calcolate dai dati reali
     const stats = {
         totalUsers: users.length,
-        activeUsers: users.filter(u => u.status === "active").length,
-        totalRooms: rooms.length,
-        availableRooms: rooms.filter(r => r.status === "available").length,
-        totalBookings: bookings.length,
-        confirmedBookings: bookings.filter(b => b.status === "confirmed").length,
-        revenue: "€15,750",
-        occupancyRate: "78%"
+        regularUsers: regularUsers.length,
+        adminUsers: adminUsers.length,
+        activeUsers: users.filter(u => u.is_active !== false).length,
+        newUsersToday: users.filter(u => {
+            const today = new Date();
+            const userDate = new Date(u.created_at);
+            return userDate.toDateString() === today.toDateString();
+        }).length,
     };
 
     return (
         <div className={`dashboard-admin ${isDarkMode ? "dark-mode" : ""}`}>
-            {/* Toast Container */}
+            {/* Toast Container - Prende i messaggi dal controller */}
             <ToastContainer
                 position="top-right"
                 autoClose={3000}
@@ -82,13 +111,14 @@ const DashboardAdmin = () => {
                 theme={isDarkMode ? "dark" : "light"}
             />
 
-            {/* Header Topbar */}
+            {/* Header */}
             <header className="admin-header">
                 <div className="header-left">
                     <button 
                         className="hamburger-btn" 
                         onClick={() => setIsOffcanvasOpen(true)}
                         aria-label="Apri menu"
+                        disabled={isLoading}
                     >
                         <i className="bi bi-list"></i>
                     </button>
@@ -96,6 +126,7 @@ const DashboardAdmin = () => {
                         className="sidebar-toggle" 
                         onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
                         aria-label="Espandi/Comprimi sidebar"
+                        disabled={isLoading}
                     >
                         <i className={`bi bi-chevron-${sidebarCollapsed ? "right" : "left"}`}></i>
                     </button>
@@ -103,25 +134,35 @@ const DashboardAdmin = () => {
                         <i className="bi bi-search"></i>
                         <input
                             type="text"
-                            placeholder="Cerca utenti, camere..."
+                            placeholder="Cerca utenti..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
+                            disabled={isLoading}
                         />
                     </div>
                 </div>
                 <div className="header-right">
-                    <button className="theme-toggle" onClick={toggleDarkMode} aria-label="Cambia tema">
+                    <button 
+                        className="theme-toggle" 
+                        onClick={toggleDarkMode} 
+                        aria-label="Cambia tema"
+                        disabled={isLoading}
+                    >
                         <i className={`bi bi-${isDarkMode ? "sun" : "moon"}`}></i>
                     </button>
                     <div className="notification-bell">
                         <i className="bi bi-bell"></i>
-                        <span className="badge">3</span>
+                        <span className="badge">0</span>
                     </div>
                     <div className="user-profile">
-                        <div className="avatar">A</div>
+                        <div className="avatar">
+                            {auth?.user?.name?.charAt(0) || 'A'}
+                        </div>
                         <div className="user-info">
-                            <span className="name">Admin</span>
-                            <span className="role">Super Admin</span>
+                            <span className="name">{auth?.user?.name || 'Admin'}</span>
+                            <span className="role">
+                                {auth?.user?.is_admin ? 'Super Admin' : 'Admin'}
+                            </span>
                         </div>
                         <i className="bi bi-chevron-down"></i>
                     </div>
@@ -138,6 +179,7 @@ const DashboardAdmin = () => {
                     <button
                         className={`nav-item ${activeTab === "dashboard" ? "active" : ""}`}
                         onClick={() => setActiveTab("dashboard")}
+                        disabled={isLoading}
                     >
                         <i className="bi bi-speedometer2"></i>
                         {!sidebarCollapsed && <span>Dashboard</span>}
@@ -145,44 +187,48 @@ const DashboardAdmin = () => {
                     <button
                         className={`nav-item ${activeTab === "users" ? "active" : ""}`}
                         onClick={() => setActiveTab("users")}
+                        disabled={isLoading}
                     >
                         <i className="bi bi-people"></i>
                         {!sidebarCollapsed && <span>Utenti</span>}
-                        {!sidebarCollapsed && <span className="badge">{stats.totalUsers}</span>}
+                        {!sidebarCollapsed && (
+                            <span className="badge badge-primary">{stats.totalUsers}</span>
+                        )}
                     </button>
                     <button
-                        className={`nav-item ${activeTab === "rooms" ? "active" : ""}`}
-                        onClick={() => setActiveTab("rooms")}
+                        className={`nav-item ${activeTab === "admins" ? "active" : ""}`}
+                        onClick={() => setActiveTab("admins")}
+                        disabled={isLoading}
                     >
-                        <i className="bi bi-house-door"></i>
-                        {!sidebarCollapsed && <span>Camere</span>}
-                        {!sidebarCollapsed && <span className="badge">{stats.totalRooms}</span>}
+                        <i className="bi bi-shield-check"></i>
+                        {!sidebarCollapsed && <span>Amministratori</span>}
+                        {!sidebarCollapsed && (
+                            <span className="badge badge-danger">{stats.adminUsers}</span>
+                        )}
                     </button>
                     <button
-                        className={`nav-item ${activeTab === "bookings" ? "active" : ""}`}
-                        onClick={() => setActiveTab("bookings")}
+                        className={`nav-item ${activeTab === "activity" ? "active" : ""}`}
+                        onClick={() => setActiveTab("activity")}
+                        disabled={isLoading}
                     >
-                        <i className="bi bi-calendar-check"></i>
-                        {!sidebarCollapsed && <span>Prenotazioni</span>}
-                        {!sidebarCollapsed && <span className="badge">{stats.totalBookings}</span>}
-                    </button>
-                    <button
-                        className={`nav-item ${activeTab === "reports" ? "active" : ""}`}
-                        onClick={() => setActiveTab("reports")}
-                    >
-                        <i className="bi bi-bar-chart"></i>
-                        {!sidebarCollapsed && <span>Report</span>}
+                        <i className="bi bi-activity"></i>
+                        {!sidebarCollapsed && <span>Attività</span>}
                     </button>
                     <button
                         className={`nav-item ${activeTab === "settings" ? "active" : ""}`}
                         onClick={() => setActiveTab("settings")}
+                        disabled={isLoading}
                     >
                         <i className="bi bi-gear"></i>
                         {!sidebarCollapsed && <span>Impostazioni</span>}
                     </button>
                 </nav>
                 <div className="sidebar-footer">
-                    <button className="logout-btn">
+                    <button 
+                        className="logout-btn"
+                        onClick={() => router.post('/admin/logout')}
+                        disabled={isLoading}
+                    >
                         <i className="bi bi-box-arrow-right"></i>
                         {!sidebarCollapsed && <span>Logout</span>}
                     </button>
@@ -193,12 +239,16 @@ const DashboardAdmin = () => {
             <div className={`mobile-offcanvas ${isOffcanvasOpen ? "open" : ""}`}>
                 <div className="offcanvas-header">
                     <h4>Menu</h4>
-                    <button className="close-btn" onClick={() => setIsOffcanvasOpen(false)}>
+                    <button 
+                        className="close-btn" 
+                        onClick={() => setIsOffcanvasOpen(false)}
+                        disabled={isLoading}
+                    >
                         <i className="bi bi-x-lg"></i>
                     </button>
                 </div>
                 <nav className="offcanvas-nav">
-                    {["dashboard", "users", "rooms", "bookings", "reports", "settings"].map((tab) => (
+                    {["dashboard", "users", "admins", "activity", "settings"].map((tab) => (
                         <button
                             key={tab}
                             className={`nav-item ${activeTab === tab ? "active" : ""}`}
@@ -206,19 +256,43 @@ const DashboardAdmin = () => {
                                 setActiveTab(tab);
                                 setIsOffcanvasOpen(false);
                             }}
+                            disabled={isLoading}
                         >
                             <i className={`bi bi-${getIconForTab(tab)}`}></i>
                             <span>{getTabName(tab)}</span>
                         </button>
                     ))}
+                    <button
+                        className="logout-btn"
+                        onClick={() => {
+                            router.post('/admin/logout');
+                            setIsOffcanvasOpen(false);
+                        }}
+                        disabled={isLoading}
+                    >
+                        <i className="bi bi-box-arrow-right me-2"></i>
+                        Logout
+                    </button>
                 </nav>
             </div>
+            
             {isOffcanvasOpen && (
-                <div className="offcanvas-overlay" onClick={() => setIsOffcanvasOpen(false)}></div>
+                <div 
+                    className="offcanvas-overlay" 
+                    onClick={() => setIsOffcanvasOpen(false)}
+                ></div>
             )}
 
             {/* Main Content */}
             <main className={`admin-content ${sidebarCollapsed ? "expanded" : ""}`}>
+                {isLoading && (
+                    <div className="loading-overlay">
+                        <div className="spinner-border text-primary" role="status">
+                            <span className="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                )}
+                
                 <div className="container-fluid">
                     {/* Page Header */}
                     <div className="page-header">
@@ -238,7 +312,7 @@ const DashboardAdmin = () => {
                                 <div className="col-xl-3 col-md-6">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-primary">
-                                            <i className="bi bi-people"></i>
+                                            <i className="bi bi-people-fill"></i>
                                         </div>
                                         <div className="stat-info">
                                             <h3>{stats.totalUsers}</h3>
@@ -249,76 +323,112 @@ const DashboardAdmin = () => {
                                 <div className="col-xl-3 col-md-6">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-success">
-                                            <i className="bi bi-house-door"></i>
+                                            <i className="bi bi-person-check-fill"></i>
                                         </div>
                                         <div className="stat-info">
-                                            <h3>{stats.availableRooms}/{stats.totalRooms}</h3>
-                                            <p>Camere Disponibili</p>
+                                            <h3>{stats.activeUsers}</h3>
+                                            <p>Utenti Attivi</p>
                                         </div>
                                     </div>
                                 </div>
                                 <div className="col-xl-3 col-md-6">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-warning">
-                                            <i className="bi bi-calendar-check"></i>
+                                            <i className="bi bi-shield-fill"></i>
                                         </div>
                                         <div className="stat-info">
-                                            <h3>{stats.confirmedBookings}</h3>
-                                            <p>Prenotazioni Attive</p>
+                                            <h3>{stats.adminUsers}</h3>
+                                            <p>Amministratori</p>
                                         </div>
                                     </div>
                                 </div>
                                 <div className="col-xl-3 col-md-6">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-info">
-                                            <i className="bi bi-currency-euro"></i>
+                                            <i className="bi bi-person-plus-fill"></i>
                                         </div>
                                         <div className="stat-info">
-                                            <h3>{stats.revenue}</h3>
-                                            <p>Fatturato Mensile</p>
+                                            <h3>{stats.newUsersToday}</h3>
+                                            <p>Nuovi Oggi</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Charts & Recent Activity */}
+                            {/* Recent Users */}
                             <div className="row g-4">
-                                <div className="col-xl-8">
+                                <div className="col-lg-8">
                                     <div className="card">
                                         <div className="card-header">
-                                            <h5>Occupazione Camere</h5>
+                                            <h5>Ultimi Utenti Registrati</h5>
+                                            <button 
+                                                className="btn btn-sm btn-primary"
+                                                onClick={() => setActiveTab("users")}
+                                            >
+                                                Vedi Tutti
+                                            </button>
                                         </div>
                                         <div className="card-body">
-                                            <div className="chart-placeholder">
-                                                <i className="bi bi-bar-chart"></i>
-                                                <p>Grafico occupazione camere</p>
+                                            <div className="table-responsive">
+                                                <table className="table table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Nome</th>
+                                                            <th>Email</th>
+                                                            <th>Data Registrazione</th>
+                                                            <th>Stato</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {regularUsers.slice(0, 5).map(user => (
+                                                            <tr key={user.id}>
+                                                                <td>
+                                                                    <div className="d-flex align-items-center">
+                                                                        <div className="avatar-sm me-2">
+                                                                            {user.name.charAt(0)}
+                                                                        </div>
+                                                                        {user.name}
+                                                                    </div>
+                                                                </td>
+                                                                <td>{user.email}</td>
+                                                                <td>
+                                                                    {new Date(user.created_at).toLocaleDateString('it-IT')}
+                                                                </td>
+                                                                <td>
+                                                                    <span className={`badge ${
+                                                                        user.email_verified_at 
+                                                                        ? 'bg-success' 
+                                                                        : 'bg-warning'
+                                                                    }`}>
+                                                                        {user.email_verified_at ? 'Verificato' : 'Da verificare'}
+                                                                    </span>
+                                                                </td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="col-xl-4">
+                                <div className="col-lg-4">
                                     <div className="card">
                                         <div className="card-header">
-                                            <h5>Attività Recenti</h5>
+                                            <h5>Statistiche Utenti</h5>
                                         </div>
                                         <div className="card-body">
-                                            <ul className="activity-list">
-                                                <li>
-                                                    <i className="bi bi-check-circle-fill text-success"></i>
-                                                    <span>Nuova prenotazione #1234</span>
-                                                    <small>2 minuti fa</small>
-                                                </li>
-                                                <li>
-                                                    <i className="bi bi-person-plus-fill text-primary"></i>
-                                                    <span>Nuovo utente registrato</span>
-                                                    <small>1 ora fa</small>
-                                                </li>
-                                                <li>
-                                                    <i className="bi bi-x-circle-fill text-danger"></i>
-                                                    <span>Prenotazione #1221 cancellata</span>
-                                                    <small>3 ore fa</small>
-                                                </li>
-                                            </ul>
+                                            <div className="doughnut-chart">
+                                                <div className="chart-labels">
+                                                    <div className="chart-label">
+                                                        <span className="color-dot bg-primary"></span>
+                                                        <span>Utenti Normali: {regularUsers.length}</span>
+                                                    </div>
+                                                    <div className="chart-label">
+                                                        <span className="color-dot bg-danger"></span>
+                                                        <span>Admin: {adminUsers.length}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -330,168 +440,184 @@ const DashboardAdmin = () => {
                     {activeTab === "users" && (
                         <div className="card">
                             <div className="card-header">
-                                <h5>Gestione Utenti</h5>
-                                <button className="btn btn-primary">
-                                    <i className="bi bi-plus"></i> Nuovo Utente
-                                </button>
-                            </div>
-                            <div className="card-body">
-                                <div className="table-responsive">
-                                    <table className="table table-hover">
-                                        <thead>
-                                            <tr>
-                                                <th>ID</th>
-                                                <th>Nome</th>
-                                                <th>Email</th>
-                                                <th>Ruolo</th>
-                                                <th>Stato</th>
-                                                <th>Data Registrazione</th>
-                                                <th>Azioni</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {filteredUsers.map(user => (
-                                                <tr key={user.id}>
-                                                    <td>#{user.id}</td>
-                                                    <td>
-                                                        <div className="d-flex align-items-center">
-                                                            <div className="avatar-sm me-2">{user.name.charAt(0)}</div>
-                                                            {user.name}
-                                                        </div>
-                                                    </td>
-                                                    <td>{user.email}</td>
-                                                    <td>
-                                                        <span className={`badge ${user.role === "admin" ? "bg-danger" : "bg-secondary"}`}>
-                                                            {user.role}
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span className={`status-badge ${user.status}`}>
-                                                            {user.status === "active" ? "Attivo" : "Inattivo"}
-                                                        </span>
-                                                    </td>
-                                                    <td>{new Date(user.date).toLocaleDateString('it-IT')}</td>
-                                                    <td>
-                                                        <button className="btn btn-sm btn-outline-primary me-2">
-                                                            <i className="bi bi-pencil"></i>
-                                                        </button>
-                                                        <button className="btn btn-sm btn-outline-danger">
-                                                            <i className="bi bi-trash"></i>
-                                                        </button>
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Rooms Tab */}
-                    {activeTab === "rooms" && (
-                        <div className="row g-4">
-                            {rooms.map(room => (
-                                <div key={room.id} className="col-md-6 col-xl-3">
-                                    <div className="room-card">
-                                        <div className="room-image">
-                                            <span className="room-status">{room.status}</span>
-                                            <div className="room-type">{room.type}</div>
-                                        </div>
-                                        <div className="room-info">
-                                            <h6>{room.name}</h6>
-                                            <p className="room-price">{room.price}/notte</p>
-                                            <div className="room-amenities">
-                                                {room.amenities.map((amenity, index) => (
-                                                    <span key={index} className="amenity">{amenity}</span>
-                                                ))}
-                                            </div>
-                                            <div className="room-actions">
-                                                <button className="btn btn-sm btn-outline-primary">Modifica</button>
-                                                <button className="btn btn-sm btn-outline-secondary">Dettagli</button>
-                                            </div>
-                                        </div>
+                                <h5>Gestione Utenti ({regularUsers.length})</h5>
+                                <div className="d-flex gap-2">
+                                    <div className="search-bar-sm">
+                                        <i className="bi bi-search"></i>
+                                        <input
+                                            type="text"
+                                            placeholder="Cerca utenti..."
+                                            value={searchTerm}
+                                            onChange={(e) => setSearchTerm(e.target.value)}
+                                            disabled={isLoading}
+                                        />
                                     </div>
                                 </div>
-                            ))}
-                        </div>
-                    )}
-
-                    {/* Bookings Tab */}
-                    {activeTab === "bookings" && (
-                        <div className="card">
-                            <div className="card-header">
-                                <h5>Prenotazioni</h5>
-                                <div className="filter-buttons">
-                                    <button className="btn btn-outline-primary active">Tutte</button>
-                                    <button className="btn btn-outline-primary">Confermate</button>
-                                    <button className="btn btn-outline-primary">In Attesa</button>
-                                </div>
                             </div>
                             <div className="card-body">
-                                <table className="table">
-                                    <thead>
-                                        <tr>
-                                            <th>ID Prenotazione</th>
-                                            <th>Ospite</th>
-                                            <th>Camera</th>
-                                            <th>Check-in / Check-out</th>
-                                            <th>Totale</th>
-                                            <th>Stato</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {bookings.map(booking => (
-                                            <tr key={booking.id}>
-                                                <td>#{booking.id}</td>
-                                                <td>{booking.guest}</td>
-                                                <td>{booking.room}</td>
-                                                <td>
-                                                    <div>{new Date(booking.checkin).toLocaleDateString('it-IT')}</div>
-                                                    <div>{new Date(booking.checkout).toLocaleDateString('it-IT')}</div>
-                                                </td>
-                                                <td>{booking.total}</td>
-                                                <td>
-                                                    <span className={`booking-status ${booking.status}`}>
-                                                        {booking.status === "confirmed" ? "Confermata" : 
-                                                         booking.status === "pending" ? "In Attesa" : "Cancellata"}
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
+                                {filteredUsers.length === 0 ? (
+                                    <div className="text-center py-5">
+                                        <i className="bi bi-people display-4 text-muted"></i>
+                                        <p className="mt-3">Nessun utente trovato</p>
+                                    </div>
+                                ) : (
+                                    <div className="table-responsive">
+                                        <table className="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>ID</th>
+                                                    <th>Nome</th>
+                                                    <th>Email</th>
+                                                    <th>Data Registrazione</th>
+                                                    <th>Email Verificata</th>
+                                                    <th>Azioni</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {filteredUsers.map(user => (
+                                                    <tr key={user.id}>
+                                                        <td>#{user.id}</td>
+                                                        <td>
+                                                            <div className="d-flex align-items-center">
+                                                                <div className="avatar-sm me-2">
+                                                                    {user.name.charAt(0)}
+                                                                </div>
+                                                                <div>
+                                                                    <strong>{user.name}</strong>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td>{user.email}</td>
+                                                        <td>
+                                                            {new Date(user.created_at).toLocaleDateString('it-IT')}
+                                                            <br />
+                                                            <small className="text-muted">
+                                                                {new Date(user.created_at).toLocaleTimeString('it-IT')}
+                                                            </small>
+                                                        </td>
+                                                        <td>
+                                                            <span className={`badge ${
+                                                                user.email_verified_at 
+                                                                ? 'bg-success' 
+                                                                : 'bg-warning'
+                                                            }`}>
+                                                                {user.email_verified_at ? 'Sì' : 'No'}
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <div className="btn-group">
+                                                                <button
+                                                                    className="btn btn-sm btn-outline-primary"
+                                                                    onClick={() => handlePromoteToAdmin(user.id)}
+                                                                    disabled={isLoading}
+                                                                    title="Promuovi ad Admin"
+                                                                >
+                                                                    <i className="bi bi-shield-plus"></i>
+                                                                </button>
+                                                                <button
+                                                                    className="btn btn-sm btn-outline-danger"
+                                                                    onClick={() => handleDeleteUser(user.id)}
+                                                                    disabled={isLoading}
+                                                                    title="Elimina Utente"
+                                                                >
+                                                                    <i className="bi bi-trash"></i>
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     )}
 
-                    {/* Reports Tab */}
-                    {activeTab === "reports" && (
+                    {/* Admins Tab */}
+                    {activeTab === "admins" && (
                         <div className="card">
                             <div className="card-header">
-                                <h5>Report e Statistiche</h5>
+                                <h5>Amministratori ({adminUsers.length})</h5>
                             </div>
                             <div className="card-body">
                                 <div className="row g-4">
-                                    <div className="col-md-4">
-                                        <div className="report-card">
-                                            <i className="bi bi-graph-up"></i>
-                                            <h4>Report Occupazione</h4>
-                                            <p>Analisi mensile occupazione camere</p>
+                                    {adminUsers.map(admin => (
+                                        <div key={admin.id} className="col-md-6 col-lg-4">
+                                            <div className="admin-card">
+                                                <div className="admin-card-header">
+                                                    <div className="admin-avatar">
+                                                        {admin.name.charAt(0)}
+                                                    </div>
+                                                    <div className="admin-info">
+                                                        <h6>{admin.name}</h6>
+                                                        <p className="text-muted">{admin.email}</p>
+                                                    </div>
+                                                    <span className="badge bg-danger">Admin</span>
+                                                </div>
+                                                <div className="admin-card-body">
+                                                    <div className="admin-stats">
+                                                        <div className="stat">
+                                                            <span className="label">Registrato il:</span>
+                                                            <span className="value">
+                                                                {new Date(admin.created_at).toLocaleDateString('it-IT')}
+                                                            </span>
+                                                        </div>
+                                                        <div className="stat">
+                                                            <span className="label">Ultimo accesso:</span>
+                                                            <span className="value">
+                                                                {admin.last_login_at 
+                                                                    ? new Date(admin.last_login_at).toLocaleDateString('it-IT')
+                                                                    : 'Mai'
+                                                                }
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Activity Tab */}
+                    {activeTab === "activity" && (
+                        <div className="card">
+                            <div className="card-header">
+                                <h5>Attività Recenti</h5>
+                            </div>
+                            <div className="card-body">
+                                <div className="activity-log">
+                                    <div className="activity-item">
+                                        <div className="activity-icon bg-primary">
+                                            <i className="bi bi-person-plus"></i>
+                                        </div>
+                                        <div className="activity-content">
+                                            <h6>Nuovo utente registrato</h6>
+                                            <p>Mario Rossi si è registrato al sistema</p>
+                                            <small>2 minuti fa</small>
                                         </div>
                                     </div>
-                                    <div className="col-md-4">
-                                        <div className="report-card">
-                                            <i className="bi bi-cash-stack"></i>
-                                            <h4>Report Finanziario</h4>
-                                            <p>Entrate e spese mensili</p>
+                                    <div className="activity-item">
+                                        <div className="activity-icon bg-success">
+                                            <i className="bi bi-shield-check"></i>
+                                        </div>
+                                        <div className="activity-content">
+                                            <h6>Promozione ad Admin</h6>
+                                            <p>Anna Verdi è stata promossa ad amministratore</p>
+                                            <small>1 ora fa</small>
                                         </div>
                                     </div>
-                                    <div className="col-md-4">
-                                        <div className="report-card">
-                                            <i className="bi bi-person-lines-fill"></i>
-                                            <h4>Report Clienti</h4>
-                                            <p>Analisi comportamento clienti</p>
+                                    <div className="activity-item">
+                                        <div className="activity-icon bg-warning">
+                                            <i className="bi bi-person-dash"></i>
+                                        </div>
+                                        <div className="activity-content">
+                                            <h6>Utente eliminato</h6>
+                                            <p>L'utente #45 è stato rimosso dal sistema</p>
+                                            <small>3 ore fa</small>
                                         </div>
                                     </div>
                                 </div>
@@ -501,29 +627,84 @@ const DashboardAdmin = () => {
 
                     {/* Settings Tab */}
                     {activeTab === "settings" && (
-                        <div className="card">
-                            <div className="card-header">
-                                <h5>Impostazioni Sistema</h5>
+                        <div className="row">
+                            <div className="col-lg-6">
+                                <div className="card">
+                                    <div className="card-header">
+                                        <h5>Impostazioni Sistema</h5>
+                                    </div>
+                                    <div className="card-body">
+                                        <form>
+                                            <div className="mb-3">
+                                                <label className="form-label">Nome Sistema</label>
+                                                <input 
+                                                    type="text" 
+                                                    className="form-control" 
+                                                    defaultValue="Admin Panel" 
+                                                    disabled={isLoading}
+                                                />
+                                            </div>
+                                            <div className="mb-3">
+                                                <label className="form-label">Email Amministratore</label>
+                                                <input 
+                                                    type="email" 
+                                                    className="form-control" 
+                                                    defaultValue={auth?.user?.email || ''}
+                                                    disabled={isLoading}
+                                                />
+                                            </div>
+                                            <div className="mb-3 form-check">
+                                                <input 
+                                                    type="checkbox" 
+                                                    className="form-check-input" 
+                                                    id="notifications"
+                                                    disabled={isLoading}
+                                                />
+                                                <label className="form-check-label" htmlFor="notifications">
+                                                    Attiva notifiche email
+                                                </label>
+                                            </div>
+                                            <button 
+                                                type="submit" 
+                                                className="btn btn-primary"
+                                                disabled={isLoading}
+                                            >
+                                                {isLoading ? 'Salvataggio...' : 'Salva Impostazioni'}
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
                             </div>
-                            <div className="card-body">
-                                <form>
-                                    <div className="mb-3">
-                                        <label className="form-label">Nome Hotel</label>
-                                        <input type="text" className="form-control" defaultValue="Grand Hotel" />
+                            <div className="col-lg-6">
+                                <div className="card">
+                                    <div className="card-header">
+                                        <h5>Informazioni Account</h5>
                                     </div>
-                                    <div className="mb-3">
-                                        <label className="form-label">Email Notifiche</label>
-                                        <input type="email" className="form-control" defaultValue="admin@hotel.com" />
+                                    <div className="card-body">
+                                        <div className="user-profile-info">
+                                            <div className="info-item">
+                                                <span className="label">Nome:</span>
+                                                <span className="value">{auth?.user?.name}</span>
+                                            </div>
+                                            <div className="info-item">
+                                                <span className="label">Email:</span>
+                                                <span className="value">{auth?.user?.email}</span>
+                                            </div>
+                                            <div className="info-item">
+                                                <span className="label">Ruolo:</span>
+                                                <span className="value badge bg-danger">
+                                                    {auth?.user?.is_admin ? 'Amministratore' : 'Utente'}
+                                                </span>
+                                            </div>
+                                            <div className="info-item">
+                                                <span className="label">Ultimo accesso:</span>
+                                                <span className="value">
+                                                    {new Date().toLocaleDateString('it-IT')}
+                                                </span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div className="mb-3">
-                                        <label className="form-label">Fuso Orario</label>
-                                        <select className="form-select">
-                                            <option>Europe/Rome</option>
-                                            <option>UTC</option>
-                                        </select>
-                                    </div>
-                                    <button type="submit" className="btn btn-primary">Salva Impostazioni</button>
-                                </form>
+                                </div>
                             </div>
                         </div>
                     )}
@@ -538,9 +719,8 @@ const getIconForTab = (tab) => {
     const icons = {
         dashboard: "speedometer2",
         users: "people",
-        rooms: "house-door",
-        bookings: "calendar-check",
-        reports: "bar-chart",
+        admins: "shield-check",
+        activity: "activity",
         settings: "gear"
     };
     return icons[tab] || "circle";
@@ -550,9 +730,8 @@ const getTabName = (tab) => {
     const names = {
         dashboard: "Dashboard",
         users: "Utenti",
-        rooms: "Camere",
-        bookings: "Prenotazioni",
-        reports: "Report",
+        admins: "Amministratori",
+        activity: "Attività",
         settings: "Impostazioni"
     };
     return names[tab] || tab;
