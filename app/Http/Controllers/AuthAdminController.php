@@ -55,9 +55,7 @@ class AuthAdminController extends Controller
         // Controllo admin
         if (!$user->is_admin) {
             Auth::logout();
-            return back()->withErrors([
-                'toast' => 'Accesso negato. Questa sezione è riservata agli admin',
-            ]);
+            return Inertia::render('Errors/403-Forbidden');
         }
 
         return redirect()->intended(route('admin.dashboard'));
