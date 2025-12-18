@@ -41,7 +41,9 @@ const DashboardAdmin = () => {
 
             {/* SIDEBAR DESKTOP */}
             <aside className="sidebar">
-                <h3>Admin Panel</h3>
+                <div className="sidebar-header">
+                    <h3>Admin Panel</h3>
+                </div>
                 <nav>
                     <button
                         className={activeTab === "clienti" ? "active" : ""}
@@ -73,25 +75,29 @@ const DashboardAdmin = () => {
                     >
                         <i className="bi bi-bar-chart-fill me-2"></i> Statistiche
                     </button>
-                    <button
-                        className="btn-logout"
-                        onClick={() => router.post("/admin/logout")}
-                    >
-                        <i className="bi bi-box-arrow-right me-2"></i> Logout
-                    </button>
                 </nav>
+                <button
+                    className="btn-logout"
+                    onClick={() => router.post("/admin/logout")}
+                >
+                    <i className="bi bi-box-arrow-right me-2"></i> Logout
+                </button>
             </aside>
 
             {/* OFFCANVAS MOBILE */}
             <div className={`offcanvas ${isOffcanvasOpen ? "active" : ""}`}>
                 <div className="offcanvas-header">
-                    <span className="offcanvas-logo">Admin Panel</span>
-                    <span
-                        className="close-btn"
+                    {/* Icona menu a sinistra */}
+                    <button 
+                        className="offcanvas-menu-btn"
                         onClick={() => setIsOffcanvasOpen(false)}
+                        aria-label="Chiudi menu"
                     >
-                        ×
-                    </span>
+                        <i className="bi bi-list"></i>
+                    </button>
+                    
+                    {/* Logo "Admin Panel" a destra */}
+                    <span className="offcanvas-logo">Admin Panel</span>
                 </div>
                 <nav className="offcanvas-nav">
                     <button
