@@ -271,11 +271,11 @@ const Navbar = () => {
                                 <ul className="dropdown-menu dropdown-menu-end">
                                     <li>
                                         <Link
-                                            href="/ristorante"
+                                            href="/ristorante-bar"
                                             className="dropdown-item"
                                         >
-                                            {translations.RISTORANTE ||
-                                                "RISTORANTE"}
+                                            {translations["RISTORANTE&BAR"] ||
+                                                "RISTORANTE&BAR"}
                                         </Link>
                                     </li>
                                     <li>
