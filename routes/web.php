@@ -41,15 +41,12 @@ Route::middleware('auth')->group(function () {
 });
 
 // --- ADMIN ---
-// Login/logout admin
+// Login Admin con protezione brute-force + logout
 Route::get('/admin/login', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
-Route::post('/admin/login', [AuthAdminController::class, 'login']);
-Route::post('/admin/logout', [AuthAdminController::class, 'logout'])->name('admin.logout');
+Route::post('/admin/login', [AuthAdminController::class, 'login'])
+     ->middleware('throttle:5,1'); // max 5 tentativi al minuto
 
-// Area admin
-// Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-//     Route::get('/', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
-// });
+Route::post('/admin/logout', [AuthAdminController::class, 'logout'])->name('admin.logout');
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     Route::get('/', [DashboardAdminController::class, 'index'])
