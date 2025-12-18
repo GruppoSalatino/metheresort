@@ -31,9 +31,9 @@ class AuthAdminController extends Controller
             return back()->withErrors([
                 'email' => "L'email non è corretta",
                 'password' => "", // password non evidenziata
-                'toast' => "L'email non è corretta",
+                'toast' => "Utente non trovato",
             ])->withInput([
-                'password' => $password // mantieni password giusta
+                'password' => $password, // lascia password inserita se corretta
             ]);
         }
 
@@ -44,12 +44,13 @@ class AuthAdminController extends Controller
                 'email' => "", // email corretta non evidenziata
                 'toast' => "La password è errata",
             ])->withInput([
-                'email' => $email // mantieni email corretta
+                'email' => $email, // lascia email inserita se corretta
             ]);
         }
 
         // Logout da altri dispositivi
         Auth::logoutOtherDevices($password);
+
         $request->session()->regenerate();
 
         // Controllo admin
