@@ -95,6 +95,7 @@ const Malvasia = () => {
             <Head title="Methe Resort - Minutolo" />
             <Navbar />
             <ModalBooking />
+            <CtaBookingBtn />
 
             {/* HERO */}
             <section
