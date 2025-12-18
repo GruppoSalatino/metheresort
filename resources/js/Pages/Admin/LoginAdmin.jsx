@@ -13,7 +13,7 @@ const LoginAdmin = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (serverErrors && serverErrors.toast) {
+    if (serverErrors?.toast) {
       toast.error(serverErrors.toast);
     }
     setLoading(false);

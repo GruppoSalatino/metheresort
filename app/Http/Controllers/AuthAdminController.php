@@ -16,7 +16,6 @@ class AuthAdminController extends Controller
 
     public function login(Request $request)
     {
-        // Validazione base
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
@@ -30,22 +29,22 @@ class AuthAdminController extends Controller
         // Nessun utente trovato
         if (!$user) {
             return back()->withErrors([
-                'email' => "L'email non è corretta.",
-                'password' => "La password non è corretta.",
-                'toast' => 'Utente non trovato',
+                'email' => "L'email non è corretta",
+                'password' => "", // password non evidenziata
+                'toast' => "L'email non è corretta",
             ])->withInput([
-                'email' => $email, // mantieni email inserita
-                'password' => $password, // mantieni password inserita
+                'password' => $password // mantieni password giusta
             ]);
         }
 
-        // Password errata
+        // Password sbagliata
         if (!Auth::attempt(['email' => $email, 'password' => $password])) {
             return back()->withErrors([
-                'password' => 'La password non è corretta.',
-                'toast' => 'Le credenziali non sono corrette',
+                'password' => "La password è errata",
+                'email' => "", // email corretta non evidenziata
+                'toast' => "La password è errata",
             ])->withInput([
-                'email' => $email, // mantieni email corretta
+                'email' => $email // mantieni email corretta
             ]);
         }
 
@@ -53,15 +52,16 @@ class AuthAdminController extends Controller
         Auth::logoutOtherDevices($password);
         $request->session()->regenerate();
 
-        // Solo admin
+        // Controllo admin
         if (!$user->is_admin) {
             Auth::logout();
             return back()->withErrors([
                 'email' => 'Accesso negato. Questa sezione è riservata agli admin.',
+                'password' => 'Accesso negato. Questa sezione è riservata agli admin.',
                 'toast' => 'Accesso negato. Questa sezione è riservata agli admin',
             ])->withInput([
-                'email' => $email, 
-                'password' => $password,
+                'email' => $email,
+                'password' => $password
             ]);
         }
 
