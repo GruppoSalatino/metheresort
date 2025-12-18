@@ -5,20 +5,26 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const LoginAdmin = () => {
-  const { errors: serverErrors, old } = usePage().props;
+  const { errors: serverErrors, old, flash } = usePage().props;
 
+  // Stato dei campi
   const [email, setEmail] = useState(old?.email || "");
   const [password, setPassword] = useState(old?.password || "");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  // Mostra toast errori o successi
   useEffect(() => {
     if (serverErrors?.toast) {
       toast.error(serverErrors.toast);
     }
+    if (flash?.success) {
+      toast.success(flash.success);
+    }
     setLoading(false);
-  }, [serverErrors]);
+  }, [serverErrors, flash]);
 
+  // Submit login
   const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
@@ -27,8 +33,17 @@ const LoginAdmin = () => {
 
   return (
     <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
-      <ToastContainer position="top-right" autoClose={3000} />
+      {/* Toast Container */}
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        closeOnClick
+        pauseOnHover
+        draggable
+      />
 
+      {/* Form login */}
       <form
         onSubmit={handleSubmit}
         className="bg-white p-5 rounded-4 shadow-lg w-100"
@@ -77,7 +92,7 @@ const LoginAdmin = () => {
           )}
         </div>
 
-        {/* Submit */}
+        {/* Submit button */}
         <button
           type="submit"
           className="btn btn-dark w-100 d-flex justify-content-center align-items-center"
