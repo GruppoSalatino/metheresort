@@ -48,7 +48,7 @@ const Minutolo = () => {
 
     // Immagini slider
     const images = [
-        "images/minutolo/01-thb.jpg",
+        "/images/minutolo/01-thb.jpg",
         "/images/minutolo/02-thb.jpg",
         "/images/minutolo/03-thb.jpg",
         "/images/minutolo/04-thb.jpg",
@@ -113,7 +113,7 @@ const Minutolo = () => {
                 <div className="villetta-hero-content text-center">
                     <h1>
                         {translations.minutolo_hero_title ||
-                            "Villetta minutolo"}
+                            "Villetta Minutolo"}
                     </h1>
                     <p className="subtitle">
                         {translations.minutolo_hero_subtitle ||
@@ -216,7 +216,7 @@ const Minutolo = () => {
                                 </h3>
                                 <p className="mb-0">
                                     {translations.minutolo_subtitle_esterni ||
-                                        "Una vista panoramica della Villetta Malvasia immersa nel verde."}
+                                        "Una vista panoramica della Villetta Minutolo immersa nel verde."}
                                 </p>
                             </div>
                         </div>
@@ -279,7 +279,7 @@ const Minutolo = () => {
                             >
                                 <img
                                     src={src}
-                                    alt={`Malvasia ${i + 1}`}
+                                    alt={`Minutolo ${i + 1}`}
                                     className="img-fluid"
                                     loading="lazy"
                                 />

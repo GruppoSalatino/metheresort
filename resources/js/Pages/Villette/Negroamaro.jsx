@@ -4,33 +4,40 @@ import Navbar from "../../Components/Navbar";
 import ModalBooking from "../../Components/ModalBooking";
 import Testimonials from "../../Components/Testimonies";
 import Footer from "../../Components/Footer";
+import CtaBookingBtn from "../../Components/CtaBookingBtn";
 import "./css/Villette.css";
 
-const Malvasia = () => {
-    const [translations, setTranslations] = useState({});
-    const sliderRef = useRef(null);
+// Import statico traduzioni per evitare dynamic import problematici in build
+import itVillette from "../../../i18n/it/villette.json";
+import enVillette from "../../../i18n/en/villette.json";
+import frVillette from "../../../i18n/fr/villette.json";
+import deVillette from "../../../i18n/de/villette.json";
+
+const translationsMap = {
+  it: itVillette,
+  en: enVillette,
+  fr: frVillette,
+  de: deVillette,
+};
+
+
+const Negroamaro = () => {
+    const [translations, setTranslations] = useState(translationsMap.it || {});
     const [lightbox, setLightbox] = useState({ open: false, src: "" });
     const [currentLocale, setCurrentLocale] = useState("it");
+    const sliderRef = useRef(null);
 
-    // Funzione per caricare traduzioni da villette.json
-    const loadTranslations = async (locale) => {
-        try {
-            const data = await import(`../../../i18n/${locale}/villette.json`);
-            setTranslations(data.default || data);
-        } catch (err) {
-            console.error("Errore caricamento villette.json:", err);
-        }
+    // Carica traduzioni in base alla lingua
+    const loadTranslations = (locale) => {
+        setTranslations(translationsMap[locale] || {});
+        setCurrentLocale(locale);
     };
 
-    // Carica inizialmente italiano e ascolta cambio lingua globale
+    // Ascolta evento cambio lingua globale
     useEffect(() => {
-        // Carica iniziale in ITA
-        loadTranslations("it");
-
         const handleLangChange = (e) => {
             const locale = e.detail?.locale;
             if (!locale) return;
-
             loadTranslations(locale);
         };
 
@@ -41,15 +48,18 @@ const Malvasia = () => {
 
     // Immagini slider
     const images = [
-        "images/negroamaro/01-thb.jpg",
+        "/images/negroamaro/01-thb.jpg",
         "/images/negroamaro/02-thb.jpg",
         "/images/negroamaro/03-thb.jpg",
         "/images/negroamaro/04-thb.jpg",
         "/images/negroamaro/05-thb.jpg",
         "/images/negroamaro/06-thb.jpg",
-        "/images/negroamaro/07-thb.jpg",
+        "images/negroamaro/07-thb.jpg",
         "/images/negroamaro/08-thb.jpg",
         "/images/negroamaro/09-thb.jpg",
+        "/images/negroamaro/10-thb.jpg",
+        "/images/negroamaro/11-thb.jpg",
+        "/images/negroamaro/12-thb.jpg",
     ];
 
     // Slider infinito
@@ -93,41 +103,42 @@ const Malvasia = () => {
             <Head title="Methe Resort - Negroamaro" />
             <Navbar />
             <ModalBooking />
+            <CtaBookingBtn />
 
             {/* HERO */}
             <section
-                className="Negroamaro-hero"
-                style={{ backgroundImage: "url('/images/Negroamaro.jpg')" }}
+                className="section-hero"
+                style={{ backgroundImage: "url('/images/negroamaro.jpg')" }}
             >
-                <div className="Negroamaro-hero-overlay"></div>
-                <div className="Negroamaro-hero-content text-center">
+                <div className="villetta-hero-overlay"></div>
+                <div className="villetta-hero-content text-center">
                     <h1>
-                        {translations.malvasia_hero_title ||
-                            "Villetta Malvasia"}
+                        {translations.negroamaro_hero_title ||
+                            "Villetta Negroamaro"}
                     </h1>
                     <p className="subtitle">
-                        {translations.malvasia_hero_subtitle ||
+                        {translations.negroamaro_hero_subtitle ||
                             "Un’oasi immersa nella natura pugliese"}
                     </p>
                 </div>
             </section>
 
             {/* CARDS */}
-            <section className="Negroamaro-services py-5">
+            <section className="villetta-services py-5">
                 <div className="container">
                     <div className="text-center mb-5">
                         <h2 className="section-title">
-                            {translations.malvasia_caratteristiche_title ||
+                            {translations.negroamaro_caratteristiche_title ||
                                 "Caratteristiche"}
                         </h2>
                         <p className="section-subtitle">
-                            {translations.malvasia_caratteristiche_desc || ""}
+                            {translations.negroamaro_caratteristiche_desc || ""}
                         </p>
                     </div>
 
                     <div className="row g-4 justify-content-center">
                         <div className="col-md-6 col-lg-4">
-                            <div className="Negroamaro-card text-center h-100">
+                            <div className="villetta-card text-center h-100">
                                 <div className="card-icon mb-3">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -141,16 +152,16 @@ const Malvasia = () => {
                                     </svg>
                                 </div>
                                 <h4 className="card-title">
-                                    {translations.malvasia_card1_title || ""}
+                                    {translations.negroamaro_card1_title || ""}
                                 </h4>
                                 <p className="card-text">
-                                    {translations.malvasia_card1_text || ""}
+                                    {translations.negroamaro_card1_text || ""}
                                 </p>
                             </div>
                         </div>
 
                         <div className="col-md-6 col-lg-4">
-                            <div className="Negroamaro-card text-center h-100">
+                            <div className="villetta-card text-center h-100">
                                 <div className="card-icon mb-3">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -168,13 +179,13 @@ const Malvasia = () => {
                                     </svg>
                                 </div>
                                 <h4 className="card-title">
-                                    {translations.malvasia_card2_title || ""}
+                                    {translations.negroamaro_card2_title || ""}
                                 </h4>
                                 <ul className="card-text list-unstyled mb-0">
                                     {Array.from({ length: 7 }, (_, i) => (
                                         <li key={i}>
                                             {translations[
-                                                `malvasia_card2_item${i + 1}`
+                                                `negroamaro_card2_item${i + 1}`
                                             ] || ""}
                                         </li>
                                     ))}
@@ -186,14 +197,14 @@ const Malvasia = () => {
             </section>
 
             {/* INTERNI / ESTERNI */}
-            <section className="Negroamaro-image-text py-5">
+            <section className="villetta-image-text py-5">
                 <div className="container">
                     <div className="row align-items-center mb-5">
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
                                 <img
-                                    src="/images/Negroamaro.jpg"
-                                    alt="Villetta Malvasia esterno"
+                                    src="/images/negroamaro/01-thb.jpg"
+                                    alt="Villetta Negroamaro esterno"
                                     className="img-fluid w-100"
                                 />
                             </div>
@@ -201,12 +212,12 @@ const Malvasia = () => {
                         <div className="col-lg-6">
                             <div className="text-content ps-lg-5">
                                 <h3 className="mb-4">
-                                    {translations.malvasia_title_esterni ||
-                                        "Villetta Malvasia - Esterno"}
+                                    {translations.negroamaro_title_esterni ||
+                                        "Villetta Negroamaro - Esterno"}
                                 </h3>
                                 <p className="mb-0">
-                                    {translations.malvasia_subtitle_esterni ||
-                                        "Una vista panoramica della Villetta Malvasia immersa nel verde."}
+                                    {translations.negroamaro_subtitle_esterni ||
+                                        "Una vista panoramica della Villetta Negroamaro immersa nel verde."}
                                 </p>
                             </div>
                         </div>
@@ -216,8 +227,8 @@ const Malvasia = () => {
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
                                 <img
-                                    src="/images/Negroamaro/05-thb.jpg"
-                                    alt="Villetta Malvasia interno"
+                                    src="images/negroamaro/04-thb.jpg"
+                                    alt="Villetta Negroamaro interno"
                                     className="img-fluid w-100"
                                 />
                             </div>
@@ -225,11 +236,11 @@ const Malvasia = () => {
                         <div className="col-lg-6">
                             <div className="text-content pe-lg-5">
                                 <h3 className="mb-4">
-                                    {translations.malvasia_title_interni ||
+                                    {translations.negroamaro_title_interni ||
                                         "Interni e Comfort"}
                                 </h3>
                                 <p className="mb-0">
-                                    {translations.malvasia_subtitle_interni ||
+                                    {translations.negroamaro_subtitle_interni ||
                                         "Interni arredati con stile e comfort moderni."}
                                 </p>
                             </div>
@@ -269,7 +280,7 @@ const Malvasia = () => {
                             >
                                 <img
                                     src={src}
-                                    alt={`Malvasia ${i + 1}`}
+                                    alt={`Negroamaro ${i + 1}`}
                                     className="img-fluid"
                                     loading="lazy"
                                 />
@@ -309,4 +320,4 @@ const Malvasia = () => {
     );
 };
 
-export default Malvasia;
+export default Negroamaro;
