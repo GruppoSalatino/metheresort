@@ -4,7 +4,7 @@ import Navbar from "../../Components/Navbar";
 import ModalBooking from "../../Components/ModalBooking";
 import Testimonials from "../../Components/Testimonies";
 import Footer from "../../Components/Footer";
-import "./css/Malvasia.css";
+import "./css/Villette.css";
 
 const Malvasia = () => {
     const [translations, setTranslations] = useState({});

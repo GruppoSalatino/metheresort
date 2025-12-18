@@ -8,7 +8,7 @@ body {
 /* ============================
    HERO SECTION
 ============================ */
-.malvasia-hero {
+.section-hero {
     position: relative;
     width: 100%;
     height: 95vh;
@@ -21,7 +21,7 @@ body {
     justify-content: center;
 }
 
-.malvasia-hero-overlay {
+.villetta-hero-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(
@@ -33,20 +33,20 @@ body {
     z-index: 1;
 }
 
-.malvasia-hero-content {
+.villetta-hero-content {
     position: relative;
     z-index: 2;
     color: #fff;
 }
 
-.malvasia-hero-content h1 {
+.villetta-hero-content h1 {
     font-size: 4rem;
     font-weight: 700;
     margin-bottom: 20px;
     text-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
 }
 
-.malvasia-hero-content .subtitle {
+.villetta-hero-content .subtitle {
     font-size: 1.5rem;
     font-weight: 300;
 }
@@ -54,7 +54,7 @@ body {
 /* ============================
    CARDS SECTION
 ============================ */
-.malvasia-services {
+.villetta-services {
     background: #fdfcfb;
 }
 
@@ -70,7 +70,7 @@ body {
     margin-top: 10px;
 }
 
-.malvasia-card {
+.villetta-card {
     background: #fff;
     border-radius: 20px;
     padding: 30px 20px;
@@ -78,7 +78,7 @@ body {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
-.malvasia-card:hover {
+.villetta-card:hover {
     transform: translateY(-10px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
@@ -91,7 +91,7 @@ body {
     transition: transform 0.3s ease;
 }
 
-.malvasia-card:hover .card-icon {
+.villetta-card:hover .card-icon {
     transform: scale(1.2) rotate(5deg);
 }
 
@@ -111,24 +111,24 @@ body {
 /* ============================
    NUOVA SEZIONE IMMAGINI + TESTO
 ============================ */
-.malvasia-image-text {
+.villetta-image-text {
     background: #f9f7f3;
 }
 
-.malvasia-image-text .image-wrapper {
+.villetta-image-text .image-wrapper {
     transition: transform 0.5s ease;
 }
 
-.malvasia-image-text .image-wrapper:hover {
+.villetta-image-text .image-wrapper:hover {
     transform: scale(1.02);
 }
 
-.malvasia-image-text .image-wrapper img {
+.villetta-image-text .image-wrapper img {
     height: 400px;
     object-fit: cover;
 }
 
-.malvasia-image-text h3 {
+.villetta-image-text h3 {
     font-size: 2rem;
     font-weight: 600;
     color: #2b2b2b;
@@ -136,7 +136,7 @@ body {
     padding-bottom: 15px;
 }
 
-.malvasia-image-text h3::after {
+.villetta-image-text h3::after {
     content: "";
     position: absolute;
     bottom: 0;
@@ -146,7 +146,7 @@ body {
     background-color: #bfad89;
 }
 
-.malvasia-image-text p {
+.villetta-image-text p {
     font-size: 1.1rem;
     line-height: 1.7;
     color: #555;
@@ -593,30 +593,30 @@ body {
 
 /* Responsive */
 @media (max-width: 992px) {
-    .malvasia-image-text .text-content {
+    .villetta-image-text .text-content {
         padding-left: 0 !important;
         padding-right: 0 !important;
         margin-top: 30px;
     }
 
-    .malvasia-image-text h3 {
+    .villetta-image-text h3 {
         font-size: 1.8rem;
     }
 }
 
 @media (max-width: 768px) {
-    .malvasia-hero {
+    .section-hero {
         height: 75vh;
         padding: 100px 15px;
     }
-    .malvasia-hero-content h1 {
+    .section-hero-content h1 {
         font-size: 2.6rem;
     }
-    .malvasia-hero-content .subtitle {
+    .section-hero-content .subtitle {
         font-size: 1.2rem;
     }
 
-    .malvasia-image-text .image-wrapper img {
+    .villetta-image-text .image-wrapper img {
         height: 300px;
     }
 }

@@ -5,7 +5,7 @@ import ModalBooking from "../../Components/ModalBooking";
 import Testimonials from "../../Components/Testimonies";
 import Footer from "../../Components/Footer";
 import CtaBookingBtn from "../../Components/CtaBookingBtn";
-import "./css/Malvasia.css";
+import "./css/Villette.css";
 
 // Import statico traduzioni per evitare dynamic import problematici in build
 import itVillette from "../../../i18n/it/villette.json";
@@ -103,11 +103,11 @@ const Malvasia = () => {
 
             {/* HERO */}
             <section
-                className="malvasia-hero"
+                className="section-hero"
                 style={{ backgroundImage: "url('images/malvasia.jpg')" }}
             >
-                <div className="malvasia-hero-overlay"></div>
-                <div className="malvasia-hero-content text-center">
+                <div className="villetta-hero-overlay"></div>
+                <div className="villetta-hero-content text-center">
                     <h1>
                         {translations.malvasia_hero_title ||
                             "Villetta Malvasia"}
@@ -120,7 +120,7 @@ const Malvasia = () => {
             </section>
 
             {/* CARDS */}
-            <section className="malvasia-services py-5">
+            <section className="villetta-services py-5">
                 <div className="container">
                     <div className="text-center mb-5">
                         <h2 className="section-title">
@@ -134,7 +134,7 @@ const Malvasia = () => {
 
                     <div className="row g-4 justify-content-center">
                         <div className="col-md-6 col-lg-4">
-                            <div className="malvasia-card text-center h-100">
+                            <div className="villetta-card text-center h-100">
                                 <div className="card-icon mb-3">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -157,7 +157,7 @@ const Malvasia = () => {
                         </div>
 
                         <div className="col-md-6 col-lg-4">
-                            <div className="malvasia-card text-center h-100">
+                            <div className="villetta-card text-center h-100">
                                 <div className="card-icon mb-3">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -193,7 +193,7 @@ const Malvasia = () => {
             </section>
 
             {/* INTERNI / ESTERNI */}
-            <section className="malvasia-image-text py-5">
+            <section className="villetta-image-text py-5">
                 <div className="container">
                     <div className="row align-items-center mb-5">
                         <div className="col-lg-6 mb-4 mb-lg-0">

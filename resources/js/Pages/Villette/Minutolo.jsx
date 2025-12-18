@@ -4,7 +4,7 @@ import Navbar from "../../Components/Navbar";
 import ModalBooking from "../../Components/ModalBooking";
 import Testimonials from "../../Components/Testimonies";
 import Footer from "../../Components/Footer";
-import "./css/Malvasia.css";
+import "./css/Villette.css";
 
 const Malvasia = () => {
     const [translations, setTranslations] = useState({});
@@ -41,15 +41,17 @@ const Malvasia = () => {
 
     // Immagini slider
     const images = [
-        "images/malvasia/01-thb.jpg",
-        "/images/malvasia/02-thb.jpg",
-        "/images/malvasia/03-thb.jpg",
-        "/images/malvasia/04-thb.jpg",
-        "/images/malvasia/05-thb.jpg",
-        "/images/malvasia/06-thb.jpg",
-        "/images/malvasia/07-thb.jpg",
-        "/images/malvasia/08-thb.jpg",
-        "/images/malvasia/09-thb.jpg",
+        "images/minutolo/01-thb.jpg",
+        "/images/minutolo/02-thb.jpg",
+        "/images/minutolo/03-thb.jpg",
+        "/images/minutolo/04-thb.jpg",
+        "/images/minutolo/05-thb.jpg",
+        "/images/minutolo/06-thb.jpg",
+        "/images/minutolo/07-thb.jpg",
+        "/images/minutolo/08-thb.jpg",
+        "/images/minutolo/09-thb.jpg",
+        "/images/minutolo/10-thb.jpg",
+        "/images/minutolo/11-thb.jpg",
     ];
 
     // Slider infinito
@@ -90,44 +92,44 @@ const Malvasia = () => {
 
     return (
         <>
-            <Head title="Methe Resort - Malvasia" />
+            <Head title="Methe Resort - Minutolo" />
             <Navbar />
             <ModalBooking />
 
             {/* HERO */}
             <section
-                className="malvasia-hero"
-                style={{ backgroundImage: "url('/images/malvasia.jpg')" }}
+                className="section-hero"
+                style={{ backgroundImage: "url('/images/minutolo.jpg')" }}
             >
-                <div className="malvasia-hero-overlay"></div>
-                <div className="malvasia-hero-content text-center">
+                <div className="villetta-hero-overlay"></div>
+                <div className="villetta-hero-content text-center">
                     <h1>
-                        {translations.malvasia_hero_title ||
-                            "Villetta Malvasia"}
+                        {translations.minutolo_hero_title ||
+                            "Villetta minutolo"}
                     </h1>
                     <p className="subtitle">
-                        {translations.malvasia_hero_subtitle ||
+                        {translations.minutolo_hero_subtitle ||
                             "Un’oasi immersa nella natura pugliese"}
                     </p>
                 </div>
             </section>
 
             {/* CARDS */}
-            <section className="malvasia-services py-5">
+            <section className="villetta-services py-5">
                 <div className="container">
                     <div className="text-center mb-5">
                         <h2 className="section-title">
-                            {translations.malvasia_caratteristiche_title ||
+                            {translations.minutolo_caratteristiche_title ||
                                 "Caratteristiche"}
                         </h2>
                         <p className="section-subtitle">
-                            {translations.malvasia_caratteristiche_desc || ""}
+                            {translations.minutolo_caratteristiche_desc || ""}
                         </p>
                     </div>
 
                     <div className="row g-4 justify-content-center">
                         <div className="col-md-6 col-lg-4">
-                            <div className="malvasia-card text-center h-100">
+                            <div className="villetta-card text-center h-100">
                                 <div className="card-icon mb-3">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -141,16 +143,16 @@ const Malvasia = () => {
                                     </svg>
                                 </div>
                                 <h4 className="card-title">
-                                    {translations.malvasia_card1_title || ""}
+                                    {translations.minutolo_card1_title || ""}
                                 </h4>
                                 <p className="card-text">
-                                    {translations.malvasia_card1_text || ""}
+                                    {translations.minutolo_card1_text || ""}
                                 </p>
                             </div>
                         </div>
 
                         <div className="col-md-6 col-lg-4">
-                            <div className="malvasia-card text-center h-100">
+                            <div className="villetta-card text-center h-100">
                                 <div className="card-icon mb-3">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
@@ -168,13 +170,13 @@ const Malvasia = () => {
                                     </svg>
                                 </div>
                                 <h4 className="card-title">
-                                    {translations.malvasia_card2_title || ""}
+                                    {translations.minutolo_card2_title || ""}
                                 </h4>
                                 <ul className="card-text list-unstyled mb-0">
                                     {Array.from({ length: 7 }, (_, i) => (
                                         <li key={i}>
                                             {translations[
-                                                `malvasia_card2_item${i + 1}`
+                                                `minutolo_card2_item${i + 1}`
                                             ] || ""}
                                         </li>
                                     ))}
@@ -186,14 +188,14 @@ const Malvasia = () => {
             </section>
 
             {/* INTERNI / ESTERNI */}
-            <section className="malvasia-image-text py-5">
+            <section className="villetta-image-text py-5">
                 <div className="container">
                     <div className="row align-items-center mb-5">
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
                                 <img
-                                    src="/images/malvasia.jpg"
-                                    alt="Villetta Malvasia esterno"
+                                    src="/images/minutolo/10-thb.jpg"
+                                    alt="Villetta Minutolo esterno"
                                     className="img-fluid w-100"
                                 />
                             </div>
@@ -201,11 +203,11 @@ const Malvasia = () => {
                         <div className="col-lg-6">
                             <div className="text-content ps-lg-5">
                                 <h3 className="mb-4">
-                                    {translations.malvasia_title_esterni ||
-                                        "Villetta Malvasia - Esterno"}
+                                    {translations.minutolo_title_esterni ||
+                                        "Villetta Minutolo - Esterno"}
                                 </h3>
                                 <p className="mb-0">
-                                    {translations.malvasia_subtitle_esterni ||
+                                    {translations.minutolo_subtitle_esterni ||
                                         "Una vista panoramica della Villetta Malvasia immersa nel verde."}
                                 </p>
                             </div>
@@ -216,8 +218,8 @@ const Malvasia = () => {
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
                                 <img
-                                    src="/images/malvasia/05-thb.jpg"
-                                    alt="Villetta Malvasia interno"
+                                    src="/images/minutolo/02-thb.jpg"
+                                    alt="Villetta Minutolo interno"
                                     className="img-fluid w-100"
                                 />
                             </div>
@@ -225,11 +227,11 @@ const Malvasia = () => {
                         <div className="col-lg-6">
                             <div className="text-content pe-lg-5">
                                 <h3 className="mb-4">
-                                    {translations.malvasia_title_interni ||
+                                    {translations.minutolo_title_interni ||
                                         "Interni e Comfort"}
                                 </h3>
                                 <p className="mb-0">
-                                    {translations.malvasia_subtitle_interni ||
+                                    {translations.minutolo_subtitle_interni ||
                                         "Interni arredati con stile e comfort moderni."}
                                 </p>
                             </div>
