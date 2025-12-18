@@ -4,33 +4,32 @@ import Navbar from "../../Components/Navbar";
 import ModalBooking from "../../Components/ModalBooking";
 import Testimonials from "../../Components/Testimonies";
 import Footer from "../../Components/Footer";
+import CtaBookingBtn from "../../Components/CtaBookingBtn";
 import "./css/Villette.css";
 
+// Import statico traduzioni per evitare dynamic import problematici in build
+import itVillette from "../../../i18n/it/villette.json";
+import enVillette from "../../../i18n/en/villette.json";
+import frVillette from "../../../i18n/fr/villette.json";
+import deVillette from "../../../i18n/de/villette.json";
+
 const Malvasia = () => {
-    const [translations, setTranslations] = useState({});
-    const sliderRef = useRef(null);
+    const [translations, setTranslations] = useState(translationsMap.it || {});
     const [lightbox, setLightbox] = useState({ open: false, src: "" });
     const [currentLocale, setCurrentLocale] = useState("it");
+    const sliderRef = useRef(null);
 
-    // Funzione per caricare traduzioni da villette.json
-    const loadTranslations = async (locale) => {
-        try {
-            const data = await import(`../../../i18n/${locale}/villette.json`);
-            setTranslations(data.default || data);
-        } catch (err) {
-            console.error("Errore caricamento villette.json:", err);
-        }
+    // Carica traduzioni in base alla lingua
+    const loadTranslations = (locale) => {
+        setTranslations(translationsMap[locale] || {});
+        setCurrentLocale(locale);
     };
 
-    // Carica inizialmente italiano e ascolta cambio lingua globale
+    // Ascolta evento cambio lingua globale
     useEffect(() => {
-        // Carica iniziale in ITA
-        loadTranslations("it");
-
         const handleLangChange = (e) => {
             const locale = e.detail?.locale;
             if (!locale) return;
-
             loadTranslations(locale);
         };
 
