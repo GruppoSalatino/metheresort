@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
-use App\Models\User;
 
 class AuthAdminController extends Controller
 {
@@ -26,25 +26,20 @@ class AuthAdminController extends Controller
 
         $user = User::where('email', $email)->first();
 
-        // Utente non trovato
-        if (!$user) {
+        // Entrambi errati
+        if (! $user) {
             return back()->withErrors([
                 'email' => "L'email non è corretta",
-                'password' => "",
-                'toast' => "Utente non trovato",
-            ])->withInput([
-                'password' => $password, // mantieni password inserita
+                'password' => 'La password non è corretta',
+                'toast' => 'Utente non trovato',
             ]);
         }
 
         // Password sbagliata
-        if (!Auth::attempt(['email' => $email, 'password' => $password])) {
+        if (! Auth::attempt(['email' => $email, 'password' => $password])) {
             return back()->withErrors([
-                'password' => "La password è errata",
-                'email' => "",
-                'toast' => "La password è errata",
-            ])->withInput([
-                'email' => $email, // mantieni email corretta
+                'password' => 'La password è errata',
+                'toast' => 'La password è errata',
             ]);
         }
 
@@ -53,13 +48,11 @@ class AuthAdminController extends Controller
         $request->session()->regenerate();
 
         // Controllo admin
-        if (!$user->is_admin) {
+        if (! $user->is_admin) {
             Auth::logout();
+
             return back()->withErrors([
                 'toast' => 'Accesso negato. Questa sezione è riservata agli admin',
-            ])->withInput([
-                'email' => $email,
-                'password' => $password
             ]);
         }
 
