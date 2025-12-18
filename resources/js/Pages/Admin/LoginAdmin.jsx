@@ -11,29 +11,33 @@ const LoginAdmin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Mostra toast fisso se presente
   useEffect(() => {
     if (serverErrors && serverErrors.toast) {
       toast.error(serverErrors.toast);
-      setLoading(false);
-
-      // Gestione campi: cancella solo quelli con errore
-      if (serverErrors.email) setEmail("");
-      if (serverErrors.password) setPassword("");
     }
+
+    // Mantieni i campi corretti, cancella solo quelli con errore
+    if (serverErrors) {
+      if (serverErrors.email) {
+        setEmail(""); // cancella solo email se errore email
+      }
+      if (serverErrors.password) {
+        setPassword(""); // cancella solo password se errore password
+      }
+    }
+
+    setLoading(false);
   }, [serverErrors]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setLoading(true);
-
     Inertia.post("/admin/login", { email, password });
   };
 
   return (
     <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
       <ToastContainer position="top-right" autoClose={3000} />
-
       <form
         onSubmit={handleSubmit}
         className="bg-white p-5 rounded-4 shadow-lg w-100"
@@ -47,11 +51,11 @@ const LoginAdmin = () => {
           <label className="form-label">Email</label>
           <input
             type="email"
-            className={`form-control ${serverErrors.email ? "is-invalid" : ""}`}
+            className={`form-control ${serverErrors?.email ? "is-invalid" : ""}`}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          {serverErrors.email && (
+          {serverErrors?.email && (
             <div className="invalid-feedback">{serverErrors.email}</div>
           )}
         </div>
@@ -62,7 +66,7 @@ const LoginAdmin = () => {
           <div className="position-relative">
             <input
               type={showPassword ? "text" : "password"}
-              className={`form-control ${serverErrors.password ? "is-invalid" : ""}`}
+              className={`form-control ${serverErrors?.password ? "is-invalid" : ""}`}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               style={{ paddingRight: "2.5rem" }}
@@ -77,7 +81,7 @@ const LoginAdmin = () => {
               <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
             </button>
           </div>
-          {serverErrors.password && (
+          {serverErrors?.password && (
             <div className="invalid-feedback">{serverErrors.password}</div>
           )}
         </div>

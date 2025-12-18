@@ -16,41 +16,43 @@ class AuthAdminController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->validate([
+        $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
         $user = User::where('email', $request->email)->first();
 
+        // Nessun utente trovato
         if (!$user) {
             return back()->withErrors([
                 'email' => 'L\'email non è corretta.',
                 'password' => 'La password non è corretta.',
-                'toast' => 'Utente non trovato'
+                'toast' => 'Utente non trovato',
             ]);
         }
 
-        if (!Auth::attempt($credentials)) {
-            // Solo password errata
+        // Tentativo di login
+        if (!Auth::attempt($request->only('email', 'password'))) {
+            // Solo password sbagliata
             return back()->withErrors([
                 'password' => 'La password non è corretta.',
-                'toast' => 'Le credenziali non sono corrette'
-            ]);
-        }
-
-        $request->session()->regenerate();
-
-        if (!$user->is_admin) {
-            Auth::logout();
-            return back()->withErrors([
-                'email' => 'Accesso negato. Questa sezione è riservata agli admin.',
-                'toast' => 'Le credenziali non sono corrette'
+                'toast' => 'Le credenziali non sono corrette',
             ]);
         }
 
         // Logout da altri dispositivi
         Auth::logoutOtherDevices($request->password);
+        $request->session()->regenerate();
+
+        // Controllo admin
+        if (!$user->is_admin) {
+            Auth::logout();
+            return back()->withErrors([
+                'email' => 'Accesso negato. Questa sezione è riservata agli admin.',
+                'toast' => 'Le credenziali non sono corrette',
+            ]);
+        }
 
         return redirect()->intended(route('admin.dashboard'));
     }
