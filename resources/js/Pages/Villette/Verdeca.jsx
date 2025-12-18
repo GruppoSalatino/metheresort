@@ -198,7 +198,7 @@ const Verdeca = () => {
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
                                 <img
                                     src="/images/verdeca/01-thb.jpg"
-                                    alt="Villetta Verdeca esterno"
+                                    alt="Villetta Verdeca Interno"
                                     className="img-fluid w-100"
                                 />
                             </div>
@@ -207,7 +207,7 @@ const Verdeca = () => {
                             <div className="text-content ps-lg-5">
                                 <h3 className="mb-4">
                                     {translations.verdeca_title_esterni ||
-                                        "Villetta Verdeca - Esterno"}
+                                        "Villetta Verdeca - Interno"}
                                 </h3>
                                 <p className="mb-0">
                                     {translations.verdeca_subtitle_esterni ||

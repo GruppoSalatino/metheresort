@@ -231,7 +231,7 @@ const Primitivo = () => {
                         <div className="col-lg-6 mb-4 mb-lg-0">
                             <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
                                 <img
-                                    src="images/primitivo/04-thb.jpg"
+                                    src="images/primitivo/03-thb.jpg"
                                     alt="Villetta Primitivo interno"
                                     className="img-fluid w-100"
                                 />
