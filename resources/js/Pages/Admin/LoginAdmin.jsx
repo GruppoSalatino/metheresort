@@ -10,23 +10,16 @@ const LoginAdmin = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Mostra errori lato toast se ci sono errori dal server
+  // Mostra sempre lo stesso toast se ci sono errori
   useEffect(() => {
     if (serverErrors && Object.keys(serverErrors).length > 0) {
-      Object.values(serverErrors).forEach((err) => toast.error(err));
+      toast.error("Le credenziali non sono corrette.");
       setLoading(false);
     }
   }, [serverErrors]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!email || !password) {
-      if (!email) toast.error("Email è obbligatoria!");
-      if (!password) toast.error("Password è obbligatoria!");
-      return;
-    }
-
     setLoading(true);
 
     Inertia.post("/admin/login", { email, password });
