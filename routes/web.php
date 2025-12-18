@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\AuthAdminController;
-use App\Http\Controllers\DashboardAdminController;
+use App\Http\Controllers\Admin\AuthAdminController;
+use App\Http\Controllers\Admin\DashboardAdminController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\SettingsController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -41,17 +43,33 @@ Route::middleware('auth')->group(function () {
 });
 
 // --- ADMIN ---
-// Login/logout admin
-Route::get('/admin/login', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
-Route::post('/admin/login', [AuthAdminController::class, 'login']);
-Route::post('/admin/logout', [AuthAdminController::class, 'logout'])->name('admin.logout');
+// Login admin (solo per non autenticati)
+Route::middleware('guest')->prefix('admin')->group(function () {
+    Route::get('/login', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
+    Route::post('/login', [AuthAdminController::class, 'login']);
+});
 
-// Area admin
-// Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-//     Route::get('/', fn () => Inertia::render('Admin/DashboardAdmin'))->name('admin.dashboard');
-// });
-
-Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
-    Route::get('/', [DashboardAdminController::class, 'index'])
-        ->name('admin.dashboard');
+// Area admin protetta
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    // Dashboard principale
+    Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');
+    
+    // Statistiche
+    Route::get('/stats', [DashboardAdminController::class, 'stats'])->name('stats');
+    
+    // Logout admin
+    Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
+    
+    // Gestione utenti
+    Route::prefix('users')->name('users.')->group(function () {
+        Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
+        Route::put('/{user}/promote', [UserController::class, 'promote'])->name('promote');
+        Route::put('/{user}/demote', [UserController::class, 'demote'])->name('demote');
+    });
+    
+    // Impostazioni
+    Route::prefix('settings')->name('settings.')->group(function () {
+        Route::get('/', [SettingsController::class, 'index'])->name('index');
+        Route::post('/', [SettingsController::class, 'store'])->name('store');
+    });
 });

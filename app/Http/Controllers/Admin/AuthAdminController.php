@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,6 +13,11 @@ class AuthAdminController extends Controller
     // Mostra il form di login admin
     public function showLoginForm()
     {
+        // Se l'utente è già autenticato e admin, redirect alla dashboard
+        if (Auth::check() && Auth::user()->is_admin) {
+            return redirect()->route('admin.dashboard');
+        }
+        
         return Inertia::render('Admin/LoginAdmin');
     }
 
@@ -27,47 +33,46 @@ class AuthAdminController extends Controller
         $email = $request->email;
         $password = $request->password;
 
+        // Trova l'utente prima del tentativo di login
         $user = User::where('email', $email)->first();
 
         // Utente non trovato
-        if (! $user) {
+        if (!$user) {
             return back()->withErrors([
                 'email' => "L'email non è corretta",
-                'toast' => 'Utente non trovato',
-            ])->withInput();
+            ])->withInput($request->only('email'));
         }
 
-        // Password errata
-        if (! Auth::attempt(['email' => $email, 'password' => $password])) {
+        // Tenta il login con le credenziali
+        if (!Auth::attempt(['email' => $email, 'password' => $password], $request->filled('remember'))) {
             return back()->withErrors([
                 'password' => 'La password è errata',
-                'toast' => 'La password è errata',
-            ]);
+            ])->withInput($request->only('email'));
         }
 
-        // Logout da altri dispositivi (limita login su singolo device)
-        Auth::logoutOtherDevices($password);
-
-        // Rigenera sessione per sicurezza
+        // Rigenera sessione per sicurezza (IMPORTANTE!)
         $request->session()->regenerate();
 
-        // Controllo admin
-        if (! $user->is_admin) {
+        // Controllo admin - recupera l'utente autenticato
+        $authenticatedUser = Auth::user();
+        
+        if (!$authenticatedUser->is_admin) {
             Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
 
             return back()->withErrors([
-                'toast' => 'Accesso negato. Questa sezione è riservata agli admin',
-            ])->withInput([
-                'email' => $email,
-                'password' => $password,
-            ]);
+                'email' => 'Accesso negato. Questa sezione è riservata agli amministratori',
+            ])->withInput($request->only('email'));
         }
+
+        // Logout da altri dispositivi (opzionale, commenta se non vuoi)
+        // Auth::logoutOtherDevices($password);
 
         // Accesso riuscito, reindirizza al dashboard
         return redirect()
             ->route('admin.dashboard')
             ->with('success', 'Accesso eseguito con successo');
-
     }
 
     // Logout admin
