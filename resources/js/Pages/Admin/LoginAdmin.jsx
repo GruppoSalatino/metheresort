@@ -5,16 +5,21 @@ import { ToastContainer, toast } from "react-toastify";
 
 const LoginAdmin = () => {
   const { errors: serverErrors } = usePage().props;
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Mostra sempre lo stesso toast se ci sono errori
+  // Mostra toast fisso se presente
   useEffect(() => {
-    if (serverErrors && Object.keys(serverErrors).length > 0) {
-      toast.error("Le credenziali non sono corrette.");
+    if (serverErrors && serverErrors.toast) {
+      toast.error(serverErrors.toast);
       setLoading(false);
+
+      // Gestione campi: cancella solo quelli con errore
+      if (serverErrors.email) setEmail("");
+      if (serverErrors.password) setPassword("");
     }
   }, [serverErrors]);
 
@@ -66,11 +71,7 @@ const LoginAdmin = () => {
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="position-absolute top-50 end-0 translate-middle-y btn btn-sm"
-              style={{
-                border: "none",
-                background: "transparent",
-                padding: "0 0.5rem",
-              }}
+              style={{ border: "none", background: "transparent", padding: "0 0.5rem" }}
               tabIndex={-1}
             >
               <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>

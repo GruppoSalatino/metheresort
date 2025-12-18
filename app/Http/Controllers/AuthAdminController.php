@@ -9,67 +9,55 @@ use App\Models\User;
 
 class AuthAdminController extends Controller
 {
-    /**
-     * Mostra il form di login admin
-     */
     public function showLoginForm()
     {
-        return Inertia::render('Admin/LoginAdmin'); // componente React dedicato
+        return Inertia::render('Admin/LoginAdmin');
     }
 
-    /**
-     * Login admin
-     */
     public function login(Request $request)
     {
-        // Validazione base
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
 
-        // Controlla se l'utente esiste
         $user = User::where('email', $request->email)->first();
 
-        // Caso: utente non trovato
         if (!$user) {
             return back()->withErrors([
                 'email' => 'L\'email non è corretta.',
                 'password' => 'La password non è corretta.',
+                'toast' => 'Utente non trovato'
             ]);
         }
 
-        // Logout da altri dispositivi con la stessa password
-        Auth::logoutOtherDevices($request->password);
-
-        // Tentativo di login
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-
-            // Verifica se l'utente è admin
-            if ($user->is_admin) {
-                return redirect()->intended(route('admin.dashboard'));
-            } else {
-                Auth::logout();
-                return back()->withErrors([
-                    'email' => 'Accesso negato. Questa sezione è riservata agli admin.',
-                ]);
-            }
+        if (!Auth::attempt($credentials)) {
+            // Solo password errata
+            return back()->withErrors([
+                'password' => 'La password non è corretta.',
+                'toast' => 'Le credenziali non sono corrette'
+            ]);
         }
 
-        // Caso password errata
-        return back()->withErrors([
-            'password' => 'La password non è corretta.',
-        ]);
+        $request->session()->regenerate();
+
+        if (!$user->is_admin) {
+            Auth::logout();
+            return back()->withErrors([
+                'email' => 'Accesso negato. Questa sezione è riservata agli admin.',
+                'toast' => 'Le credenziali non sono corrette'
+            ]);
+        }
+
+        // Logout da altri dispositivi
+        Auth::logoutOtherDevices($request->password);
+
+        return redirect()->intended(route('admin.dashboard'));
     }
 
-    /**
-     * Logout admin
-     */
     public function logout(Request $request)
     {
         Auth::logout();
-
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
