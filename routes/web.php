@@ -10,14 +10,14 @@ use Inertia\Inertia;
 Route::get('/', fn () => Inertia::render('Welcome'))->name('home');
 
 // Villette
-Route::get('/malvasia', fn () => Inertia::render('Malvasia'));
-Route::get('/minutolo', fn () => Inertia::render('Minutolo'));
-Route::get('/verdeca', fn () => Inertia::render('Verdeca'));
-Route::get('/negroamaro', fn () => Inertia::render('Negroamaro'));
-Route::get('/primitivo', fn () => Inertia::render('Primitivo'));
+Route::get('/malvasia', fn () => Inertia::render('Villette/Malvasia'));
+Route::get('/minutolo', fn () => Inertia::render('Villette/Minutolo'));
+Route::get('/verdeca', fn () => Inertia::render('Villette/Verdeca'));
+Route::get('/negroamaro', fn () => Inertia::render('Villette/Negroamaro'));
+Route::get('/primitivo', fn () => Inertia::render('Villette/Primitivo'));
 
 // Servizi
-Route::get('/ristorante', fn () => Inertia::render('Servizi/Ristorante'));
+Route::get('/ristorante-bar', fn () => Inertia::render('Servizi/Ristorante'));
 Route::get('/eventi', fn () => Inertia::render('Servizi/Eventi'));
 Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
 
