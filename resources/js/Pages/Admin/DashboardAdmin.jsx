@@ -826,7 +826,7 @@ const DashboardAdmin = () => {
                     {activeTab === "dashboard" && (
                         <>
                             {/* Stats Cards - 3 card affiancate sulla stessa riga */}
-                            <div className="row g-6 mb-4">
+                            <div className="row g-2 mb-4">
                                 <div className="col-md-4">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-primary">
@@ -863,7 +863,7 @@ const DashboardAdmin = () => {
                             </div>
 
                             {/* Tabella e Grafico */}
-                            <div className="row g-6">
+                            <div className="row g-2">
                                 <div className="col-lg-8">
                                     <div className="card h-100">
                                         <div className="card-header d-flex justify-content-between align-items-center">
@@ -1317,7 +1317,7 @@ const DashboardAdmin = () => {
 
                     {/* Settings Tab */}
                     {activeTab === "settings" && (
-                        <div className="row g-6">
+                        <div className="row g-2">
                             <div className="col-lg-8">
                                 <div className="card">
                                     <div className="card-header">
@@ -1383,7 +1383,7 @@ const DashboardAdmin = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div className="mt-4">
+                                            <div>
                                                 <button 
                                                     type="submit" 
                                                     className="btn btn-primary px-4"
