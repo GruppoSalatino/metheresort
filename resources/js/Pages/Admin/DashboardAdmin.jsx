@@ -29,7 +29,7 @@ const DashboardAdmin = () => {
         newPassword_confirmation: ''
     });
 
-    // Stato per le attività - Solo attività recenti all'inizio
+    // Stato per le attività - Solo attività reali
     const [activities, setActivities] = useState([
         {
             id: 1,
@@ -41,23 +41,24 @@ const DashboardAdmin = () => {
             time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
             icon: 'bi-person-plus',
             isRecent: true
-        },
-        {
-            id: 2,
-            type: 'user_deleted',
-            title: 'Utente eliminato',
-            description: 'Un utente è stato rimosso dal sistema',
-            user: 'Admin',
-            date: new Date().toLocaleDateString('it-IT'),
-            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-            icon: 'bi-person-dash',
-            isRecent: true
         }
     ]);
 
     // Filtra utenti per ruolo
     const regularUsers = users.filter(user => !user.is_admin);
     const adminUsers = users.filter(user => user.is_admin);
+
+    // Ordina gli utenti dal più RECENTE al più VECCHIO (in base alla data di creazione)
+    const sortedRegularUsers = [...regularUsers].sort((a, b) => {
+        return new Date(b.created_at) - new Date(a.created_at);
+    });
+
+    const sortedAdminUsers = [...adminUsers].sort((a, b) => {
+        return new Date(b.created_at) - new Date(a.created_at);
+    });
+
+    // Per la dashboard, prendi i primi 5 utenti più RECENTI
+    const recentRegularUsers = sortedRegularUsers.slice(0, 5);
 
     // Separazione attività recenti e passate
     const recentActivities = activities.filter(activity => activity.isRecent);
@@ -141,8 +142,8 @@ const DashboardAdmin = () => {
         document.body.classList.toggle("dark-mode", newMode);
     };
 
-    // Filtra utenti per ricerca
-    const filteredUsers = regularUsers.filter(user =>
+    // Filtra utenti per ricerca (mantenendo l'ordine dal più recente)
+    const filteredUsers = sortedRegularUsers.filter(user =>
         user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         user.email.toLowerCase().includes(searchTerm.toLowerCase())
     );
@@ -662,7 +663,7 @@ const DashboardAdmin = () => {
                                     <div className="card">
                                         <div className="card-header d-flex justify-content-between align-items-center">
                                             <h5 className="mb-0">Ultimi Utenti Registrati</h5>
-                                            {regularUsers.length > 0 && (
+                                            {sortedRegularUsers.length > 0 && (
                                                 <button 
                                                     className="btn btn-sm btn-primary"
                                                     onClick={() => setActiveTab("users")}
@@ -673,7 +674,7 @@ const DashboardAdmin = () => {
                                             )}
                                         </div>
                                         <div className="card-body">
-                                            {regularUsers.length === 0 ? (
+                                            {recentRegularUsers.length === 0 ? (
                                                 <div className="text-center py-4">
                                                     <i className="bi bi-people display-4 text-muted mb-3"></i>
                                                     <p className="text-muted">Nessun utente registrato</p>
@@ -691,7 +692,7 @@ const DashboardAdmin = () => {
                                                             </tr>
                                                         </thead>
                                                         <tbody>
-                                                            {regularUsers.slice(0, 5).map((user, index) => (
+                                                            {recentRegularUsers.map((user, index) => (
                                                                 <tr key={user.id}>
                                                                     <td className="text-muted">#{user.id}</td>
                                                                     <td>
@@ -775,7 +776,7 @@ const DashboardAdmin = () => {
                     {activeTab === "users" && (
                         <div className="card">
                             <div className="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
-                                <h5 className="mb-0">Gestione Utenti ({regularUsers.length})</h5>
+                                <h5 className="mb-0">Gestione Utenti ({sortedRegularUsers.length})</h5>
                                 <div className="search-bar-inline" style={{ width: '250px', marginBottom: 0 }}>
                                     <i className="bi bi-search"></i>
                                     <input
@@ -876,17 +877,17 @@ const DashboardAdmin = () => {
                     {activeTab === "admins" && (
                         <div className="card">
                             <div className="card-header">
-                                <h5 className="mb-0">Amministratori ({adminUsers.length})</h5>
+                                <h5 className="mb-0">Amministratori ({sortedAdminUsers.length})</h5>
                             </div>
                             <div className="card-body">
-                                {adminUsers.length === 0 ? (
+                                {sortedAdminUsers.length === 0 ? (
                                     <div className="text-center py-5">
                                         <i className="bi bi-shield-check display-4 text-muted mb-3"></i>
                                         <p className="text-muted">Nessun amministratore trovato</p>
                                     </div>
                                 ) : (
                                     <div className="row g-4">
-                                        {adminUsers.map((admin, index) => (
+                                        {sortedAdminUsers.map((admin, index) => (
                                             <div key={admin.id} className="col-md-6 col-lg-4">
                                                 <div className="admin-card">
                                                     <div className="admin-card-header">
