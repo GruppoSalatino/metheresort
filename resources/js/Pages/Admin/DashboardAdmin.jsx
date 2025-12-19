@@ -759,9 +759,9 @@ const DashboardAdmin = () => {
                     {/* Dashboard Tab */}
                     {activeTab === "dashboard" && (
                         <>
-                            {/* Stats Cards - Ora solo 3 carte */}
+                            {/* Stats Cards - Ora tutte affiancate con col-md-4 */}
                             <div className="row g-4 mb-4">
-                                <div className="col-xl-4 col-md-6">
+                                <div className="col-md-4">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-primary">
                                             <i className="bi bi-people-fill"></i>
@@ -772,7 +772,7 @@ const DashboardAdmin = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="col-xl-4 col-md-6">
+                                <div className="col-md-4">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-success">
                                             <i className="bi bi-person-check-fill"></i>
@@ -783,7 +783,7 @@ const DashboardAdmin = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="col-xl-4 col-md-6">
+                                <div className="col-md-4">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-danger">
                                             <i className="bi bi-shield-fill"></i>
@@ -796,10 +796,10 @@ const DashboardAdmin = () => {
                                 </div>
                             </div>
 
-                            {/* Recent Users */}
+                            {/* Tabella e Grafico - Layout modificato */}
                             <div className="row g-4">
                                 <div className="col-lg-8">
-                                    <div className="card">
+                                    <div className="card h-100">
                                         <div className="card-header d-flex justify-content-between align-items-center">
                                             <h5 className="mb-0">Ultimi Utenti Registrati</h5>
                                             {sortedRegularUsers.length > 0 && (
@@ -812,7 +812,7 @@ const DashboardAdmin = () => {
                                                 </button>
                                             )}
                                         </div>
-                                        <div className="card-body">
+                                        <div className="card-body" style={{ maxHeight: '400px', overflowY: 'auto' }}>
                                             {recentRegularUsers.length === 0 ? (
                                                 <div className="text-center py-4">
                                                     <i className="bi bi-people display-4 text-muted mb-3"></i>
@@ -823,11 +823,11 @@ const DashboardAdmin = () => {
                                                     <table className="table table-hover mb-0">
                                                         <thead>
                                                             <tr>
-                                                                <th>#</th>
+                                                                <th width="60">#</th>
                                                                 <th>Nome</th>
                                                                 <th>Email</th>
-                                                                <th>Data Registrazione</th>
-                                                                <th>ID</th>
+                                                                <th>Registrazione</th>
+                                                                <th width="80">ID</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -855,14 +855,18 @@ const DashboardAdmin = () => {
                                                                             </div>
                                                                         </div>
                                                                     </td>
-                                                                    <td>{user.email}</td>
                                                                     <td>
-                                                                        <div>{new Date(user.created_at).toLocaleDateString('it-IT')}</div>
+                                                                        <div className="text-truncate" style={{ maxWidth: '200px' }} title={user.email}>
+                                                                            {user.email}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div className="small">{new Date(user.created_at).toLocaleDateString('it-IT')}</div>
                                                                         <small className="text-muted">
-                                                                            {new Date(user.created_at).toLocaleTimeString('it-IT')}
+                                                                            {new Date(user.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
                                                                         </small>
                                                                     </td>
-                                                                    <td className="text-muted">#{user.id}</td>
+                                                                    <td className="text-muted text-center">#{user.id}</td>
                                                                 </tr>
                                                             ))}
                                                         </tbody>
@@ -873,27 +877,58 @@ const DashboardAdmin = () => {
                                     </div>
                                 </div>
                                 <div className="col-lg-4">
-                                    <div className="card">
+                                    <div className="card h-100">
                                         <div className="card-header">
                                             <h5 className="mb-0">Statistiche Utenti</h5>
                                         </div>
-                                        <div className="card-body">
-                                            <div className="chart-container">
-                                                <div className="chart-labels">
-                                                    <div className="chart-label">
-                                                        <span className="color-dot bg-primary"></span>
-                                                        <div>
-                                                            <div className="fw-medium">Utenti Normali</div>
-                                                            <div className="text-muted">{stats.totalUsers} utenti</div>
-                                                        </div>
+                                        <div className="card-body d-flex flex-column justify-content-center">
+                                            <div className="chart-labels">
+                                                <div className="chart-label mb-3">
+                                                    <span className="color-dot bg-primary"></span>
+                                                    <div>
+                                                        <div className="fw-medium">Utenti Normali</div>
+                                                        <div className="text-muted">{stats.totalUsers} utenti</div>
                                                     </div>
-                                                    <div className="chart-label mt-3">
-                                                        <span className="color-dot bg-danger"></span>
-                                                        <div>
-                                                            <div className="fw-medium">Amministratori</div>
-                                                            <div className="text-muted">{stats.adminUsers} utenti</div>
-                                                        </div>
+                                                </div>
+                                                <div className="chart-label">
+                                                    <span className="color-dot bg-danger"></span>
+                                                    <div>
+                                                        <div className="fw-medium">Amministratori</div>
+                                                        <div className="text-muted">{stats.adminUsers} utenti</div>
                                                     </div>
+                                                </div>
+                                            </div>
+                                            {/* Grafico semplificato */}
+                                            <div className="mt-4 pt-3 border-top">
+                                                <div className="d-flex align-items-center justify-content-between mb-2">
+                                                    <small className="text-muted">Distribuzione utenti:</small>
+                                                    <small className="text-muted">
+                                                        {stats.totalUsers + stats.adminUsers} totali
+                                                    </small>
+                                                </div>
+                                                <div className="progress" style={{ height: '10px' }}>
+                                                    <div 
+                                                        className="progress-bar bg-primary" 
+                                                        style={{ 
+                                                            width: `${stats.totalUsers > 0 ? (stats.totalUsers / (stats.totalUsers + stats.adminUsers)) * 100 : 0}%` 
+                                                        }}
+                                                    ></div>
+                                                    <div 
+                                                        className="progress-bar bg-danger" 
+                                                        style={{ 
+                                                            width: `${stats.adminUsers > 0 ? (stats.adminUsers / (stats.totalUsers + stats.adminUsers)) * 100 : 0}%` 
+                                                        }}
+                                                    ></div>
+                                                </div>
+                                                <div className="d-flex justify-content-between mt-2">
+                                                    <small className="text-muted">
+                                                        <span className="color-dot bg-primary d-inline-block me-1"></span>
+                                                        Utenti ({stats.totalUsers})
+                                                    </small>
+                                                    <small className="text-muted">
+                                                        <span className="color-dot bg-danger d-inline-block me-1"></span>
+                                                        Admin ({stats.adminUsers})
+                                                    </small>
                                                 </div>
                                             </div>
                                         </div>
@@ -933,8 +968,8 @@ const DashboardAdmin = () => {
                                         <table className="table table-hover mb-0">
                                             <thead>
                                                 <tr>
-                                                    <th>#</th>
-                                                    <th>ID</th>
+                                                    <th width="60">#</th>
+                                                    <th width="80">ID</th>
                                                     <th>Nome</th>
                                                     <th>Email</th>
                                                     <th>Data Registrazione</th>
@@ -968,12 +1003,14 @@ const DashboardAdmin = () => {
                                                             </div>
                                                         </td>
                                                         <td>
-                                                            <div>{user.email}</div>
+                                                            <div className="text-truncate" style={{ maxWidth: '250px' }} title={user.email}>
+                                                                {user.email}
+                                                            </div>
                                                         </td>
                                                         <td>
                                                             <div>{new Date(user.created_at).toLocaleDateString('it-IT')}</div>
                                                             <small className="text-muted">
-                                                                {new Date(user.created_at).toLocaleTimeString('it-IT')}
+                                                                {new Date(user.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
                                                             </small>
                                                         </td>
                                                         <td>
