@@ -29,7 +29,7 @@ const DashboardAdmin = () => {
         newPassword_confirmation: ''
     });
 
-    // Stato per le attività
+    // Stato per le attività - Solo attività recenti all'inizio
     const [activities, setActivities] = useState([
         {
             id: 1,
@@ -48,54 +48,10 @@ const DashboardAdmin = () => {
             title: 'Utente eliminato',
             description: 'Un utente è stato rimosso dal sistema',
             user: 'Admin',
-            date: new Date(Date.now() - 86400000).toLocaleDateString('it-IT'), // Ieri
-            time: '14:30',
+            date: new Date().toLocaleDateString('it-IT'),
+            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
             icon: 'bi-person-dash',
-            isRecent: false
-        },
-        {
-            id: 3,
-            type: 'settings_updated',
-            title: 'Impostazioni aggiornate',
-            description: 'Le impostazioni del sistema sono state modificate',
-            user: auth?.user?.name || 'Admin',
-            date: new Date(Date.now() - 172800000).toLocaleDateString('it-IT'), // 2 giorni fa
-            time: '10:15',
-            icon: 'bi-gear',
-            isRecent: false
-        },
-        {
-            id: 4,
-            type: 'profile_updated',
-            title: 'Profilo aggiornato',
-            description: 'Il profilo amministratore è stato modificato',
-            user: auth?.user?.name || 'Admin',
-            date: new Date(Date.now() - 259200000).toLocaleDateString('it-IT'), // 3 giorni fa
-            time: '16:45',
-            icon: 'bi-person-check',
-            isRecent: false
-        },
-        {
-            id: 5,
-            type: 'user_registered',
-            title: 'Nuovo utente registrato',
-            description: 'Un nuovo utente si è registrato al sistema',
-            user: users[1]?.name || 'Utente Prova',
-            date: new Date(Date.now() - 345600000).toLocaleDateString('it-IT'), // 4 giorni fa
-            time: '09:20',
-            icon: 'bi-person-plus',
-            isRecent: false
-        },
-        {
-            id: 6,
-            type: 'user_verified',
-            title: 'Utente verificato',
-            description: 'Un utente ha verificato il suo account email',
-            user: users[0]?.name || 'Utente Test',
-            date: new Date(Date.now() - 432000000).toLocaleDateString('it-IT'), // 5 giorni fa
-            time: '11:10',
-            icon: 'bi-person-check',
-            isRecent: false
+            isRecent: true
         }
     ]);
 
@@ -128,9 +84,6 @@ const DashboardAdmin = () => {
         // Reset: sempre tema chiaro al caricamento
         setIsDarkMode(false);
         document.body.classList.remove('dark-mode');
-        
-        // Opzionale: se vuoi mantenere la preferenza dell'utente nel localStorage, ma partire sempre chiaro
-        // localStorage.setItem('darkMode', 'false');
     }, []);
 
     // Salva dark mode in localStorage
@@ -744,10 +697,18 @@ const DashboardAdmin = () => {
                                                                     <td>
                                                                         <div className="d-flex align-items-center">
                                                                             <div 
-                                                                                className="avatar-sm me-3"
-                                                                                style={{ background: avatarColors[user.id] || getAvatarColor(user.id, user.name) }}
+                                                                                className="avatar-sm me-3 d-flex align-items-center justify-content-center"
+                                                                                style={{ 
+                                                                                    background: avatarColors[user.id] || getAvatarColor(user.id, user.name),
+                                                                                    width: '36px',
+                                                                                    height: '36px',
+                                                                                    borderRadius: '50%',
+                                                                                    flexShrink: 0
+                                                                                }}
                                                                             >
-                                                                                {user.name.charAt(0)}
+                                                                                <span className="text-white fw-bold" style={{ fontSize: '0.9rem' }}>
+                                                                                    {user.name.charAt(0).toUpperCase()}
+                                                                                </span>
                                                                             </div>
                                                                             <div>
                                                                                 <div className="fw-medium">{user.name}</div>
@@ -855,10 +816,18 @@ const DashboardAdmin = () => {
                                                         <td>
                                                             <div className="d-flex align-items-center">
                                                                 <div 
-                                                                    className="avatar-sm me-3"
-                                                                    style={{ background: avatarColors[user.id] || getAvatarColor(user.id, user.name) }}
+                                                                    className="d-flex align-items-center justify-content-center me-3"
+                                                                    style={{ 
+                                                                        background: avatarColors[user.id] || getAvatarColor(user.id, user.name),
+                                                                        width: '36px',
+                                                                        height: '36px',
+                                                                        borderRadius: '50%',
+                                                                        flexShrink: 0
+                                                                    }}
                                                                 >
-                                                                    {user.name.charAt(0)}
+                                                                    <span className="text-white fw-bold" style={{ fontSize: '0.9rem' }}>
+                                                                        {user.name.charAt(0).toUpperCase()}
+                                                                    </span>
                                                                 </div>
                                                                 <div>
                                                                     <div className="fw-medium">{user.name}</div>
@@ -992,6 +961,9 @@ const DashboardAdmin = () => {
                                                 <div className="activity-log">
                                                     {recentActivities.map(activity => (
                                                         <div key={activity.id} className="activity-item position-relative">
+                                                            <span className="badge bg-warning text-dark position-absolute" style={{ top: '12px', right: '12px', zIndex: 2 }}>
+                                                                Nuovo
+                                                            </span>
                                                             <div className={`activity-icon ${
                                                                 activity.type === 'user_registered' ? 'bg-primary' :
                                                                 activity.type === 'user_deleted' ? 'bg-danger' :
@@ -1002,10 +974,7 @@ const DashboardAdmin = () => {
                                                                 <i className={`bi ${activity.icon}`}></i>
                                                             </div>
                                                             <div className="activity-content">
-                                                                <div className="d-flex justify-content-between align-items-start">
-                                                                    <h6 className="mb-1">{activity.title}</h6>
-                                                                    <span className="badge bg-warning text-dark small">Nuovo</span>
-                                                                </div>
+                                                                <h6 className="mb-1">{activity.title}</h6>
                                                                 <p className="text-muted mb-1">{activity.description}</p>
                                                                 <div className="d-flex justify-content-between align-items-center">
                                                                     <small className="text-muted">
@@ -1016,22 +985,22 @@ const DashboardAdmin = () => {
                                                                         {activity.date} - {activity.time}
                                                                     </small>
                                                                 </div>
-                                                            </div>
-                                                            <div className="activity-actions position-absolute end-0 top-0 p-2">
-                                                                <div className="btn-group btn-group-sm">
+                                                                <div className="activity-actions mt-2">
                                                                     <button
-                                                                        className="btn btn-outline-success"
+                                                                        className="btn btn-sm btn-outline-success"
                                                                         onClick={() => handleMarkAsRead(activity.id)}
                                                                         title="Segna come letta"
                                                                     >
-                                                                        <i className="bi bi-check"></i>
+                                                                        <i className="bi bi-check me-1"></i>
+                                                                        Segna come letta
                                                                     </button>
                                                                     <button
-                                                                        className="btn btn-outline-danger"
+                                                                        className="btn btn-sm btn-outline-danger"
                                                                         onClick={() => handleDeleteActivity(activity.id)}
                                                                         title="Elimina attività"
                                                                     >
-                                                                        <i className="bi bi-trash"></i>
+                                                                        <i className="bi bi-trash me-1"></i>
+                                                                        Elimina
                                                                     </button>
                                                                 </div>
                                                             </div>
@@ -1059,6 +1028,7 @@ const DashboardAdmin = () => {
                                                 <div className="text-center py-4">
                                                     <i className="bi bi-clock-history display-4 text-muted mb-3"></i>
                                                     <p className="text-muted">Nessuna attività passata</p>
+                                                    <small>Le attività appariranno qui dopo averle contrassegnate come lette</small>
                                                 </div>
                                             ) : (
                                                 <div className="activity-log">
@@ -1085,15 +1055,16 @@ const DashboardAdmin = () => {
                                                                         {activity.date} - {activity.time}
                                                                     </small>
                                                                 </div>
-                                                            </div>
-                                                            <div className="activity-actions position-absolute end-0 top-0 p-2">
-                                                                <button
-                                                                    className="btn btn-sm btn-outline-danger"
-                                                                    onClick={() => handleDeleteActivity(activity.id)}
-                                                                    title="Elimina attività"
-                                                                >
-                                                                    <i className="bi bi-trash"></i>
-                                                                </button>
+                                                                <div className="activity-actions mt-2">
+                                                                    <button
+                                                                        className="btn btn-sm btn-outline-danger"
+                                                                        onClick={() => handleDeleteActivity(activity.id)}
+                                                                        title="Elimina attività"
+                                                                    >
+                                                                        <i className="bi bi-trash me-1"></i>
+                                                                        Elimina
+                                                                    </button>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     ))}

@@ -1575,6 +1575,68 @@ body {
     }
 }
 
+/* DashboardAdmin.css */
+/* Aggiungi questi stili alla fine del file, prima della chiusura */
+
+/* Avatar migliorato */
+.avatar, .avatar-sm, .avatar-lg {
+    background-size: cover;
+    background-position: center;
+}
+
+.avatar-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+/* Badge "Nuovo" posizionato correttamente */
+.activity-item .badge.bg-warning {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.4rem;
+}
+
+/* Pulsanti azioni attività */
+.activity-actions {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+}
+
+.activity-actions .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+}
+
+/* Modifica l'activity-item per avere più spazio per il badge */
+.activity-item {
+    position: relative;
+    padding-right: 100px; /* Spazio per i pulsanti */
+}
+
+/* Per mobile, riduci il padding */
+@media (max-width: 767.98px) {
+    .activity-item {
+        padding-right: 70px;
+    }
+    
+    .activity-item .badge.bg-warning {
+        top: 8px;
+        right: 8px;
+    }
+}
+
 /* Empty state styling */
 .empty-state {
     text-align: center;
