@@ -29,9 +29,83 @@ const DashboardAdmin = () => {
         newPassword_confirmation: ''
     });
 
+    // Stato per le attività
+    const [activities, setActivities] = useState([
+        {
+            id: 1,
+            type: 'user_registered',
+            title: 'Nuovo utente registrato',
+            description: 'Un nuovo utente si è registrato al sistema',
+            user: users[0]?.name || 'Utente Test',
+            date: new Date().toLocaleDateString('it-IT'),
+            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+            icon: 'bi-person-plus',
+            isRecent: true
+        },
+        {
+            id: 2,
+            type: 'user_deleted',
+            title: 'Utente eliminato',
+            description: 'Un utente è stato rimosso dal sistema',
+            user: 'Admin',
+            date: new Date(Date.now() - 86400000).toLocaleDateString('it-IT'), // Ieri
+            time: '14:30',
+            icon: 'bi-person-dash',
+            isRecent: false
+        },
+        {
+            id: 3,
+            type: 'settings_updated',
+            title: 'Impostazioni aggiornate',
+            description: 'Le impostazioni del sistema sono state modificate',
+            user: auth?.user?.name || 'Admin',
+            date: new Date(Date.now() - 172800000).toLocaleDateString('it-IT'), // 2 giorni fa
+            time: '10:15',
+            icon: 'bi-gear',
+            isRecent: false
+        },
+        {
+            id: 4,
+            type: 'profile_updated',
+            title: 'Profilo aggiornato',
+            description: 'Il profilo amministratore è stato modificato',
+            user: auth?.user?.name || 'Admin',
+            date: new Date(Date.now() - 259200000).toLocaleDateString('it-IT'), // 3 giorni fa
+            time: '16:45',
+            icon: 'bi-person-check',
+            isRecent: false
+        },
+        {
+            id: 5,
+            type: 'user_registered',
+            title: 'Nuovo utente registrato',
+            description: 'Un nuovo utente si è registrato al sistema',
+            user: users[1]?.name || 'Utente Prova',
+            date: new Date(Date.now() - 345600000).toLocaleDateString('it-IT'), // 4 giorni fa
+            time: '09:20',
+            icon: 'bi-person-plus',
+            isRecent: false
+        },
+        {
+            id: 6,
+            type: 'user_verified',
+            title: 'Utente verificato',
+            description: 'Un utente ha verificato il suo account email',
+            user: users[0]?.name || 'Utente Test',
+            date: new Date(Date.now() - 432000000).toLocaleDateString('it-IT'), // 5 giorni fa
+            time: '11:10',
+            icon: 'bi-person-check',
+            isRecent: false
+        }
+    ]);
+
     // Filtra utenti per ruolo
     const regularUsers = users.filter(user => !user.is_admin);
     const adminUsers = users.filter(user => user.is_admin);
+
+    // Separazione attività recenti e passate
+    const recentActivities = activities.filter(activity => activity.isRecent);
+    const pastActivities = activities.filter(activity => !activity.isRecent);
 
     // Toast messages da controller Laravel
     useEffect(() => {
@@ -49,16 +123,14 @@ const DashboardAdmin = () => {
         }
     }, [flash]);
 
-    // Inizializza dark mode
+    // Inizializza dark mode - SEMPRE CHIARO COME PREDEFINITO
     useEffect(() => {
-        const savedDarkMode = localStorage.getItem('darkMode') === 'true';
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const defaultDark = savedDarkMode || prefersDark;
+        // Reset: sempre tema chiaro al caricamento
+        setIsDarkMode(false);
+        document.body.classList.remove('dark-mode');
         
-        setIsDarkMode(defaultDark);
-        if (defaultDark) {
-            document.body.classList.add('dark-mode');
-        }
+        // Opzionale: se vuoi mantenere la preferenza dell'utente nel localStorage, ma partire sempre chiaro
+        // localStorage.setItem('darkMode', 'false');
     }, []);
 
     // Salva dark mode in localStorage
@@ -109,7 +181,7 @@ const DashboardAdmin = () => {
         });
     };
 
-    // Toggle dark mode (SENZA TOAST)
+    // Toggle dark mode
     const toggleDarkMode = () => {
         const newMode = !isDarkMode;
         setIsDarkMode(newMode);
@@ -189,6 +261,44 @@ const DashboardAdmin = () => {
         }));
     };
 
+    // Funzione per eliminare un'attività
+    const handleDeleteActivity = (activityId) => {
+        if (window.confirm("Sei sicuro di voler eliminare questa attività?")) {
+            setActivities(prev => prev.filter(activity => activity.id !== activityId));
+            toast.success("Attività eliminata con successo!", {
+                position: "top-right",
+                autoClose: 2000,
+            });
+        }
+    };
+
+    // Funzione per contrassegnare attività come "letta"
+    const handleMarkAsRead = (activityId) => {
+        setActivities(prev => prev.map(activity => 
+            activity.id === activityId 
+                ? { ...activity, isRecent: false }
+                : activity
+        ));
+        
+        toast.info("Attività contrassegnata come letta", {
+            position: "top-right",
+            autoClose: 2000,
+        });
+    };
+
+    // Funzione per contrassegnare tutte le attività come lette
+    const handleMarkAllAsRead = () => {
+        setActivities(prev => prev.map(activity => ({
+            ...activity,
+            isRecent: false
+        })));
+        
+        toast.info("Tutte le attività contrassegnate come lette", {
+            position: "top-right",
+            autoClose: 2000,
+        });
+    };
+
     // Quando il componente si monta, aggiorna i dati del profilo dai props
     useEffect(() => {
         if (auth?.user) {
@@ -208,50 +318,6 @@ const DashboardAdmin = () => {
         pendingVerification: regularUsers.filter(u => !u.email_verified_at).length,
         totalRegularUsers: regularUsers.length
     };
-
-    // Dati attività
-    const activities = [
-        {
-            id: 1,
-            type: 'user_registered',
-            title: 'Nuovo utente registrato',
-            description: 'Un nuovo utente si è registrato al sistema',
-            user: regularUsers[0]?.name || 'Utente',
-            date: new Date().toLocaleDateString('it-IT'),
-            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-            icon: 'bi-person-plus'
-        },
-        {
-            id: 2,
-            type: 'user_deleted',
-            title: 'Utente eliminato',
-            description: 'Un utente è stato rimosso dal sistema',
-            user: 'Admin',
-            date: new Date().toLocaleDateString('it-IT'),
-            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-            icon: 'bi-person-dash'
-        },
-        {
-            id: 3,
-            type: 'settings_updated',
-            title: 'Impostazioni aggiornate',
-            description: 'Le impostazioni del sistema sono state modificate',
-            user: auth?.user?.name || 'Admin',
-            date: new Date().toLocaleDateString('it-IT'),
-            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-            icon: 'bi-gear'
-        },
-        {
-            id: 4,
-            type: 'profile_updated',
-            title: 'Profilo aggiornato',
-            description: 'Il profilo amministratore è stato modificato',
-            user: auth?.user?.name || 'Admin',
-            date: new Date().toLocaleDateString('it-IT'),
-            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-            icon: 'bi-person-check'
-        }
-    ];
 
     return (
         <div className={`dashboard-admin ${isDarkMode ? "dark-mode" : ""}`}>
@@ -503,6 +569,9 @@ const DashboardAdmin = () => {
                     >
                         <i className="bi bi-activity"></i>
                         {!sidebarCollapsed && <span>Attività</span>}
+                        {!sidebarCollapsed && recentActivities.length > 0 && (
+                            <span className="badge badge-danger">{recentActivities.length}</span>
+                        )}
                     </button>
                     <button
                         className={`nav-item ${activeTab === "settings" ? "active" : ""}`}
@@ -889,42 +958,152 @@ const DashboardAdmin = () => {
 
                     {/* Activity Tab */}
                     {activeTab === "activity" && (
-                        <div className="card">
-                            <div className="card-header">
-                                <h5 className="mb-0">Attività Recenti</h5>
-                            </div>
-                            <div className="card-body">
-                                <div className="activity-log">
-                                    {activities.length === 0 ? (
-                                        <div className="text-center py-4">
-                                            <i className="bi bi-activity display-4 text-muted mb-3"></i>
-                                            <p className="text-muted">Nessuna attività recente</p>
-                                        </div>
-                                    ) : (
-                                        activities.map(activity => (
-                                            <div key={activity.id} className="activity-item">
-                                                <div className={`activity-icon ${
-                                                    activity.type === 'user_registered' ? 'bg-primary' :
-                                                    activity.type === 'user_deleted' ? 'bg-danger' :
-                                                    activity.type === 'profile_updated' ? 'bg-success' :
-                                                    'bg-info'
-                                                }`}>
-                                                    <i className={`bi ${activity.icon}`}></i>
-                                                </div>
-                                                <div className="activity-content">
-                                                    <h6 className="mb-1">{activity.title}</h6>
-                                                    <p className="text-muted mb-1">{activity.description}</p>
-                                                    <div className="d-flex justify-content-between align-items-center">
-                                                        <small className="text-muted">Da: {activity.user}</small>
-                                                        <small className="text-muted">{activity.date} - {activity.time}</small>
-                                                    </div>
-                                                </div>
+                        <>
+                            {/* Sezione Attività Recenti */}
+                            <div className="row g-4 mb-4">
+                                <div className="col-12">
+                                    <div className="card">
+                                        <div className="card-header d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h5 className="mb-0">Attività Recenti</h5>
+                                                <small className="text-muted">
+                                                    {recentActivities.length} attività non lette
+                                                </small>
                                             </div>
-                                        ))
-                                    )}
+                                            {recentActivities.length > 0 && (
+                                                <button 
+                                                    className="btn btn-sm btn-outline-primary"
+                                                    onClick={handleMarkAllAsRead}
+                                                    disabled={isLoading}
+                                                >
+                                                    <i className="bi bi-check-all me-1"></i>
+                                                    Segna tutte come lette
+                                                </button>
+                                            )}
+                                        </div>
+                                        <div className="card-body">
+                                            {recentActivities.length === 0 ? (
+                                                <div className="text-center py-4">
+                                                    <i className="bi bi-check-circle display-4 text-success mb-3"></i>
+                                                    <p className="text-muted">Nessuna attività recente</p>
+                                                    <small>Tutte le attività sono state lette</small>
+                                                </div>
+                                            ) : (
+                                                <div className="activity-log">
+                                                    {recentActivities.map(activity => (
+                                                        <div key={activity.id} className="activity-item position-relative">
+                                                            <div className={`activity-icon ${
+                                                                activity.type === 'user_registered' ? 'bg-primary' :
+                                                                activity.type === 'user_deleted' ? 'bg-danger' :
+                                                                activity.type === 'user_verified' ? 'bg-success' :
+                                                                activity.type === 'profile_updated' ? 'bg-success' :
+                                                                'bg-info'
+                                                            }`}>
+                                                                <i className={`bi ${activity.icon}`}></i>
+                                                            </div>
+                                                            <div className="activity-content">
+                                                                <div className="d-flex justify-content-between align-items-start">
+                                                                    <h6 className="mb-1">{activity.title}</h6>
+                                                                    <span className="badge bg-warning text-dark small">Nuovo</span>
+                                                                </div>
+                                                                <p className="text-muted mb-1">{activity.description}</p>
+                                                                <div className="d-flex justify-content-between align-items-center">
+                                                                    <small className="text-muted">
+                                                                        <i className="bi bi-person me-1"></i>
+                                                                        {activity.user}
+                                                                    </small>
+                                                                    <small className="text-muted">
+                                                                        {activity.date} - {activity.time}
+                                                                    </small>
+                                                                </div>
+                                                            </div>
+                                                            <div className="activity-actions position-absolute end-0 top-0 p-2">
+                                                                <div className="btn-group btn-group-sm">
+                                                                    <button
+                                                                        className="btn btn-outline-success"
+                                                                        onClick={() => handleMarkAsRead(activity.id)}
+                                                                        title="Segna come letta"
+                                                                    >
+                                                                        <i className="bi bi-check"></i>
+                                                                    </button>
+                                                                    <button
+                                                                        className="btn btn-outline-danger"
+                                                                        onClick={() => handleDeleteActivity(activity.id)}
+                                                                        title="Elimina attività"
+                                                                    >
+                                                                        <i className="bi bi-trash"></i>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+
+                            {/* Sezione Attività Passate */}
+                            <div className="row">
+                                <div className="col-12">
+                                    <div className="card">
+                                        <div className="card-header">
+                                            <h5 className="mb-0">Cronologia Attività</h5>
+                                            <small className="text-muted">
+                                                {pastActivities.length} attività passate
+                                            </small>
+                                        </div>
+                                        <div className="card-body">
+                                            {pastActivities.length === 0 ? (
+                                                <div className="text-center py-4">
+                                                    <i className="bi bi-clock-history display-4 text-muted mb-3"></i>
+                                                    <p className="text-muted">Nessuna attività passata</p>
+                                                </div>
+                                            ) : (
+                                                <div className="activity-log">
+                                                    {pastActivities.map(activity => (
+                                                        <div key={activity.id} className="activity-item position-relative">
+                                                            <div className={`activity-icon ${
+                                                                activity.type === 'user_registered' ? 'bg-primary' :
+                                                                activity.type === 'user_deleted' ? 'bg-danger' :
+                                                                activity.type === 'user_verified' ? 'bg-success' :
+                                                                activity.type === 'profile_updated' ? 'bg-success' :
+                                                                'bg-info'
+                                                            }`}>
+                                                                <i className={`bi ${activity.icon}`}></i>
+                                                            </div>
+                                                            <div className="activity-content opacity-75">
+                                                                <h6 className="mb-1">{activity.title}</h6>
+                                                                <p className="text-muted mb-1">{activity.description}</p>
+                                                                <div className="d-flex justify-content-between align-items-center">
+                                                                    <small className="text-muted">
+                                                                        <i className="bi bi-person me-1"></i>
+                                                                        {activity.user}
+                                                                    </small>
+                                                                    <small className="text-muted">
+                                                                        {activity.date} - {activity.time}
+                                                                    </small>
+                                                                </div>
+                                                            </div>
+                                                            <div className="activity-actions position-absolute end-0 top-0 p-2">
+                                                                <button
+                                                                    className="btn btn-sm btn-outline-danger"
+                                                                    onClick={() => handleDeleteActivity(activity.id)}
+                                                                    title="Elimina attività"
+                                                                >
+                                                                    <i className="bi bi-trash"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </>
                     )}
 
                     {/* Settings Tab */}
