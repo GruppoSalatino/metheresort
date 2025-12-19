@@ -95,6 +95,48 @@ const DashboardAdmin = () => {
         localStorage.setItem('adminActivities', JSON.stringify(activitiesToSave));
     }, [activities]);
 
+    // Monitora nuovi utenti e aggiungi attività automaticamente
+    useEffect(() => {
+        // Filtra solo utenti normali (non admin)
+        const regularUsers = users.filter(user => !user.is_admin);
+        
+        // Prendi tutti gli utenti attualmente nelle attività di tipo 'user_registered'
+        const activityUsers = activities
+            .filter(activity => activity.type === 'user_registered')
+            .map(activity => activity.user);
+        
+        // Trova utenti che non sono ancora nelle attività
+        const newUsers = regularUsers.filter(user => {
+            // Controlla se c'è già un'attività per questo utente
+            const hasActivity = activityUsers.some(activityUser => 
+                activityUser === user.name
+            );
+            return !hasActivity;
+        });
+        
+        // Per ogni nuovo utente, crea un'attività
+        if (newUsers.length > 0) {
+            const newActivities = newUsers.map(user => {
+                const userDate = new Date(user.created_at);
+                return {
+                    id: Date.now() + user.id, // ID unico
+                    type: 'user_registered',
+                    title: 'Nuovo utente registrato',
+                    description: `Un nuovo utente "${user.name}" si è registrato al sistema`,
+                    user: user.name,
+                    timestamp: user.created_at,
+                    date: userDate.toLocaleDateString('it-IT'),
+                    time: userDate.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                    icon: 'bi-person-plus',
+                    isRecent: true
+                };
+            });
+            
+            // Aggiungi le nuove attività all'inizio dell'array
+            setActivities(prev => [...newActivities, ...prev]);
+        }
+    }, [users]); // Si attiva quando cambia l'array users
+
     // Filtra utenti per ruolo
     const regularUsers = users.filter(user => !user.is_admin);
     const adminUsers = users.filter(user => user.is_admin);
