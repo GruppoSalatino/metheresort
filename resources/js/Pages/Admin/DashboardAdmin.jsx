@@ -377,8 +377,7 @@ const DashboardAdmin = () => {
     const stats = {
         totalUsers: regularUsers.length,
         adminUsers: adminUsers.length,
-        activeUsers: users.filter(u => u.email_verified_at).length,
-        pendingVerification: regularUsers.filter(u => !u.email_verified_at).length,
+        activeUsers: regularUsers.length, // Tutti gli utenti sono considerati attivi
         totalRegularUsers: regularUsers.length
     };
 
@@ -718,9 +717,9 @@ const DashboardAdmin = () => {
                     {/* Dashboard Tab */}
                     {activeTab === "dashboard" && (
                         <>
-                            {/* Stats Cards */}
+                            {/* Stats Cards - Ora solo 3 carte */}
                             <div className="row g-4 mb-4">
-                                <div className="col-xl-3 col-md-6">
+                                <div className="col-xl-4 col-md-6">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-primary">
                                             <i className="bi bi-people-fill"></i>
@@ -731,18 +730,7 @@ const DashboardAdmin = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="col-xl-3 col-md-6">
-                                    <div className="stat-card">
-                                        <div className="stat-icon bg-warning">
-                                            <i className="bi bi-clock-history"></i>
-                                        </div>
-                                        <div className="stat-info">
-                                            <h3>{stats.pendingVerification}</h3>
-                                            <p>Da Verificare</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xl-3 col-md-6">
+                                <div className="col-xl-4 col-md-6">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-success">
                                             <i className="bi bi-person-check-fill"></i>
@@ -753,7 +741,7 @@ const DashboardAdmin = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="col-xl-3 col-md-6">
+                                <div className="col-xl-4 col-md-6">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-danger">
                                             <i className="bi bi-shield-fill"></i>
@@ -797,13 +785,13 @@ const DashboardAdmin = () => {
                                                                 <th>Nome</th>
                                                                 <th>Email</th>
                                                                 <th>Data Registrazione</th>
-                                                                <th>Stato</th>
+                                                                <th>ID</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
                                                             {recentRegularUsers.map((user, index) => (
                                                                 <tr key={user.id}>
-                                                                    <td className="text-muted">#{user.id}</td>
+                                                                    <td className="text-muted">{index + 1}</td>
                                                                     <td>
                                                                         <div className="d-flex align-items-center">
                                                                             <div 
@@ -832,15 +820,7 @@ const DashboardAdmin = () => {
                                                                             {new Date(user.created_at).toLocaleTimeString('it-IT')}
                                                                         </small>
                                                                     </td>
-                                                                    <td>
-                                                                        <span className={`badge ${
-                                                                            user.email_verified_at 
-                                                                            ? 'bg-success' 
-                                                                            : 'bg-warning'
-                                                                        }`}>
-                                                                            {user.email_verified_at ? 'Verificato' : 'Da verificare'}
-                                                                        </span>
-                                                                    </td>
+                                                                    <td className="text-muted">#{user.id}</td>
                                                                 </tr>
                                                             ))}
                                                         </tbody>
@@ -911,17 +891,18 @@ const DashboardAdmin = () => {
                                         <table className="table table-hover mb-0">
                                             <thead>
                                                 <tr>
-                                                    <th width="50">ID</th>
+                                                    <th>#</th>
+                                                    <th>ID</th>
                                                     <th>Nome</th>
                                                     <th>Email</th>
                                                     <th>Data Registrazione</th>
-                                                    <th>Stato</th>
                                                     <th width="100">Azioni</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 {filteredUsers.map((user, index) => (
                                                     <tr key={user.id}>
+                                                        <td className="text-muted">{index + 1}</td>
                                                         <td className="text-muted">#{user.id}</td>
                                                         <td>
                                                             <div className="d-flex align-items-center">
@@ -952,15 +933,6 @@ const DashboardAdmin = () => {
                                                             <small className="text-muted">
                                                                 {new Date(user.created_at).toLocaleTimeString('it-IT')}
                                                             </small>
-                                                        </td>
-                                                        <td>
-                                                            <span className={`badge ${
-                                                                user.email_verified_at 
-                                                                ? 'bg-success' 
-                                                                : 'bg-warning'
-                                                            }`}>
-                                                                {user.email_verified_at ? 'Verificato' : 'Da verificare'}
-                                                            </span>
                                                         </td>
                                                         <td>
                                                             <button
@@ -1077,7 +1049,6 @@ const DashboardAdmin = () => {
                                                             <div className={`activity-icon ${
                                                                 activity.type === 'user_registered' ? 'bg-primary' :
                                                                 activity.type === 'user_deleted' ? 'bg-danger' :
-                                                                activity.type === 'user_verified' ? 'bg-success' :
                                                                 activity.type === 'profile_updated' ? 'bg-success' :
                                                                 activity.type === 'settings_updated' ? 'bg-info' :
                                                                 'bg-info'
@@ -1148,7 +1119,6 @@ const DashboardAdmin = () => {
                                                             <div className={`activity-icon ${
                                                                 activity.type === 'user_registered' ? 'bg-primary' :
                                                                 activity.type === 'user_deleted' ? 'bg-danger' :
-                                                                activity.type === 'user_verified' ? 'bg-success' :
                                                                 activity.type === 'profile_updated' ? 'bg-success' :
                                                                 activity.type === 'settings_updated' ? 'bg-info' :
                                                                 'bg-info'
