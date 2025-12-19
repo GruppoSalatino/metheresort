@@ -1,4 +1,4 @@
-name: "🚀 Deploy Laravel + Vite to FTP"
+name: "🚀 Deploy Sito Resort to FTP"
 
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
           version: "2"
 
       # 4️⃣ Deploy tutta la root Laravel
-      - name: 🚀 Deploy Laravel via FTP
+      - name: 🚀 Deploy Sito via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: test.metheresort.it
