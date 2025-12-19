@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { router, usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -66,6 +66,35 @@ const DashboardAdmin = () => {
         localStorage.setItem('darkMode', isDarkMode.toString());
     }, [isDarkMode]);
 
+    // Funzione per generare colori random per avatar
+    const getAvatarColor = (userId, name) => {
+        const colors = [
+            'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+            'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+            'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+            'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+            'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+            'linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%)',
+            'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
+        ];
+        
+        // Usa l'ID dell'utente o il primo carattere del nome per selezionare un colore
+        const seed = userId || name?.charCodeAt(0) || 0;
+        return colors[seed % colors.length];
+    };
+
+    // Memoizza i colori degli avatar per evitare cambiamenti durante il re-render
+    const avatarColors = useMemo(() => {
+        const colors = {};
+        [...regularUsers, ...adminUsers].forEach(user => {
+            colors[user.id] = getAvatarColor(user.id, user.name);
+        });
+        return colors;
+    }, [regularUsers, adminUsers]);
+
     // Funzione di logout
     const handleLogout = (e) => {
         e?.preventDefault();
@@ -85,7 +114,6 @@ const DashboardAdmin = () => {
         const newMode = !isDarkMode;
         setIsDarkMode(newMode);
         document.body.classList.toggle("dark-mode", newMode);
-        // Toast rimosso come richiesto
     };
 
     // Filtra utenti per ricerca
@@ -369,7 +397,10 @@ const DashboardAdmin = () => {
                     </button>
                     <div className="user-profile-dropdown">
                         <div className="user-profile-trigger">
-                            <div className="avatar">
+                            <div 
+                                className="avatar"
+                                style={{ background: getAvatarColor(auth?.user?.id, auth?.user?.name) }}
+                            >
                                 {auth?.user?.name?.charAt(0) || 'A'}
                             </div>
                             <div className="user-info">
@@ -382,7 +413,10 @@ const DashboardAdmin = () => {
                         </div>
                         <div className="user-profile-menu">
                             <div className="menu-header">
-                                <div className="avatar-lg">
+                                <div 
+                                    className="avatar-lg"
+                                    style={{ background: getAvatarColor(auth?.user?.id, auth?.user?.name) }}
+                                >
                                     {auth?.user?.name?.charAt(0) || 'A'}
                                 </div>
                                 <div>
@@ -623,7 +657,10 @@ const DashboardAdmin = () => {
                                                                 <tr key={user.id}>
                                                                     <td>
                                                                         <div className="d-flex align-items-center">
-                                                                            <div className="avatar-sm me-3">
+                                                                            <div 
+                                                                                className="avatar-sm me-3"
+                                                                                style={{ background: avatarColors[user.id] || getAvatarColor(user.id, user.name) }}
+                                                                            >
                                                                                 {user.name.charAt(0)}
                                                                             </div>
                                                                             <div>
@@ -692,22 +729,19 @@ const DashboardAdmin = () => {
                         <div className="card">
                             <div className="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
                                 <h5 className="mb-0">Gestione Utenti ({regularUsers.length})</h5>
+                                <div className="search-bar-inline" style={{ width: '250px', marginBottom: 0 }}>
+                                    <i className="bi bi-search"></i>
+                                    <input
+                                        type="text"
+                                        placeholder="Cerca utenti..."
+                                        value={searchTerm}
+                                        onChange={(e) => setSearchTerm(e.target.value)}
+                                        disabled={isLoading}
+                                        className="form-control"
+                                    />
+                                </div>
                             </div>
                             <div className="card-body">
-                                <div className="mb-3">
-                                    <div className="search-bar-inline">
-                                        <i className="bi bi-search"></i>
-                                        <input
-                                            type="text"
-                                            placeholder="Cerca utenti..."
-                                            value={searchTerm}
-                                            onChange={(e) => setSearchTerm(e.target.value)}
-                                            disabled={isLoading}
-                                            className="form-control"
-                                        />
-                                    </div>
-                                </div>
-                                
                                 {filteredUsers.length === 0 ? (
                                     <div className="text-center py-5">
                                         <i className="bi bi-people display-4 text-muted mb-3"></i>
@@ -734,7 +768,10 @@ const DashboardAdmin = () => {
                                                         <td className="text-muted">#{index + 1}</td>
                                                         <td>
                                                             <div className="d-flex align-items-center">
-                                                                <div className="avatar-sm me-3">
+                                                                <div 
+                                                                    className="avatar-sm me-3"
+                                                                    style={{ background: avatarColors[user.id] || getAvatarColor(user.id, user.name) }}
+                                                                >
                                                                     {user.name.charAt(0)}
                                                                 </div>
                                                                 <div>
@@ -798,7 +835,10 @@ const DashboardAdmin = () => {
                                             <div key={admin.id} className="col-md-6 col-lg-4">
                                                 <div className="admin-card">
                                                     <div className="admin-card-header">
-                                                        <div className="admin-avatar">
+                                                        <div 
+                                                            className="admin-avatar"
+                                                            style={{ background: avatarColors[admin.id] || getAvatarColor(admin.id, admin.name) }}
+                                                        >
                                                             {admin.name.charAt(0)}
                                                         </div>
                                                         <div className="admin-info">
