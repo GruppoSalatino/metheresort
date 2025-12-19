@@ -12,6 +12,7 @@ const DashboardAdmin = () => {
     const [isOffcanvasOpen, setIsOffcanvasOpen] = useState(false);
     const [isDarkMode, setIsDarkMode] = useState(false);
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+    const [isSidebarMobileOpen, setIsSidebarMobileOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [showProfileEdit, setShowProfileEdit] = useState(false);
@@ -31,6 +32,15 @@ const DashboardAdmin = () => {
 
     // Ref per tracciare gli utenti già processati
     const processedUsersRef = useRef(new Set());
+
+    // Funzione per gestire il cambio tab con chiusura sidebar su mobile
+    const handleTabChange = (tab) => {
+        setActiveTab(tab);
+        if (window.innerWidth < 1200) {
+            setIsSidebarMobileOpen(false);
+            setIsOffcanvasOpen(false);
+        }
+    };
 
     // Inizializza le attività dal localStorage
     const [activities, setActivities] = useState(() => {
@@ -84,13 +94,13 @@ const DashboardAdmin = () => {
             timestamp: activity.timestamp || new Date().toISOString(),
             icon: activity.icon,
             isRecent: activity.isRecent,
-            deleted: activity.deleted || false // Aggiungi flag deleted
+            deleted: activity.deleted || false
         }));
         
         localStorage.setItem('adminActivities', JSON.stringify(activitiesToSave));
     }, [activities]);
 
-    // Monitora nuovi utenti e aggiungi attività automaticamente - VERSIONE MIGLIORATA
+    // Monitora nuovi utenti e aggiungi attività automaticamente
     useEffect(() => {
         // Filtra solo utenti normali (non admin)
         const regularUsers = users.filter(user => !user.is_admin);
@@ -107,7 +117,7 @@ const DashboardAdmin = () => {
             if (!processedUsersRef.current.has(userIdentifier)) {
                 const userDate = new Date(user.created_at);
                 const newActivity = {
-                    id: Date.now() + Math.random(), // ID unico
+                    id: Date.now() + Math.random(),
                     type: 'user_registered',
                     title: 'Nuovo utente registrato',
                     description: `Un nuovo utente "${userName}" si è registrato al sistema`,
@@ -121,7 +131,6 @@ const DashboardAdmin = () => {
                 
                 // Aggiungi l'attività
                 setActivities(prev => {
-                    // Controlla se esiste già un'attività per questo utente
                     const existingActivity = prev.find(a => 
                         a.type === 'user_registered' && a.user === userName
                     );
@@ -137,20 +146,18 @@ const DashboardAdmin = () => {
             }
         });
         
-        // Pulisci il set da utenti che non esistono più (opzionale)
-        // Questo mantiene il set pulito nel tempo
+        // Pulisci il set da utenti che non esistono più
         const currentUserIdentifiers = regularUsers.map(user => 
             `${user.name}_${user.email}`
         );
         
-        // Rimuovi gli identificatori di utenti che non esistono più
         Array.from(processedUsersRef.current).forEach(identifier => {
             if (!currentUserIdentifiers.includes(identifier)) {
                 processedUsersRef.current.delete(identifier);
             }
         });
         
-    }, [users]); // Si attiva quando cambia l'array users
+    }, [users]);
 
     // Filtra utenti per ruolo
     const regularUsers = users.filter(user => !user.is_admin);
@@ -168,7 +175,7 @@ const DashboardAdmin = () => {
     // Per la dashboard, prendi i primi 5 utenti più RECENTI
     const recentRegularUsers = sortedRegularUsers.slice(0, 5);
 
-    // Separazione attività recenti e passate - FILTRA SOLO ATTIVITÀ NON ELIMINATE
+    // Separazione attività recenti e passate
     const recentActivities = activities.filter(activity => activity.isRecent && !activity.deleted);
     const pastActivities = activities.filter(activity => !activity.isRecent && !activity.deleted);
 
@@ -246,6 +253,11 @@ const DashboardAdmin = () => {
         const newMode = !isDarkMode;
         setIsDarkMode(newMode);
         document.body.classList.toggle("dark-mode", newMode);
+    };
+
+    // Toggle sidebar mobile
+    const toggleSidebarMobile = () => {
+        setIsSidebarMobileOpen(!isSidebarMobileOpen);
     };
 
     // Filtra utenti per ricerca
@@ -382,10 +394,9 @@ const DashboardAdmin = () => {
         }));
     };
 
-    // Funzione per eliminare un'attività - VERSIONE MIGLIORATA
+    // Funzione per eliminare un'attività
     const handleDeleteActivity = (activityId) => {
         if (window.confirm("Sei sicuro di voler eliminare questa attività?")) {
-            // Imposta il flag deleted invece di rimuovere l'elemento
             setActivities(prev => prev.map(activity => 
                 activity.id === activityId 
                     ? { ...activity, deleted: true }
@@ -429,7 +440,6 @@ const DashboardAdmin = () => {
     // Funzione per eliminare TUTTE le attività dalla cronologia
     const handleClearAllActivities = () => {
         if (window.confirm("Sei sicuro di voler eliminare TUTTE le attività dalla cronologia? Questa azione è irreversibile.")) {
-            // Imposta il flag deleted su tutte le attività passate
             setActivities(prev => prev.map(activity => 
                 !activity.isRecent ? { ...activity, deleted: true } : activity
             ));
@@ -591,7 +601,7 @@ const DashboardAdmin = () => {
                 <div className="header-left">
                     <button 
                         className="hamburger-btn d-md-none" 
-                        onClick={() => setIsOffcanvasOpen(true)}
+                        onClick={toggleSidebarMobile}
                         aria-label="Apri menu"
                         disabled={isLoading}
                     >
@@ -599,7 +609,12 @@ const DashboardAdmin = () => {
                     </button>
                     <button 
                         className="sidebar-toggle d-none d-md-flex" 
-                        onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+                        onClick={() => {
+                            setSidebarCollapsed(!sidebarCollapsed);
+                            if (isSidebarMobileOpen) {
+                                setIsSidebarMobileOpen(false);
+                            }
+                        }}
                         aria-label="Espandi/Comprimi sidebar"
                         disabled={isLoading}
                     >
@@ -668,8 +683,15 @@ const DashboardAdmin = () => {
                 </div>
             </header>
 
-            {/* Sidebar Desktop */}
-            <aside className={`admin-sidebar ${sidebarCollapsed ? "collapsed" : ""}`}>
+            {/* Sidebar Desktop e Tablet */}
+            <aside className={`admin-sidebar ${sidebarCollapsed ? "collapsed" : ""} ${isSidebarMobileOpen ? "mobile-open" : ""}`}>
+                <button 
+                    className="sidebar-close-btn"
+                    onClick={() => setIsSidebarMobileOpen(false)}
+                    aria-label="Chiudi menu"
+                >
+                    <i className="bi bi-x-lg"></i>
+                </button>
                 <div className="sidebar-logo">
                     <i className="bi bi-shield-lock"></i>
                     {!sidebarCollapsed && <h3>{settings.siteName}</h3>}
@@ -677,7 +699,7 @@ const DashboardAdmin = () => {
                 <nav className="sidebar-nav">
                     <button
                         className={`nav-item ${activeTab === "dashboard" ? "active" : ""}`}
-                        onClick={() => setActiveTab("dashboard")}
+                        onClick={() => handleTabChange("dashboard")}
                         disabled={isLoading}
                     >
                         <i className="bi bi-speedometer2"></i>
@@ -685,7 +707,7 @@ const DashboardAdmin = () => {
                     </button>
                     <button
                         className={`nav-item ${activeTab === "users" ? "active" : ""}`}
-                        onClick={() => setActiveTab("users")}
+                        onClick={() => handleTabChange("users")}
                         disabled={isLoading}
                     >
                         <i className="bi bi-people"></i>
@@ -696,7 +718,7 @@ const DashboardAdmin = () => {
                     </button>
                     <button
                         className={`nav-item ${activeTab === "admins" ? "active" : ""}`}
-                        onClick={() => setActiveTab("admins")}
+                        onClick={() => handleTabChange("admins")}
                         disabled={isLoading}
                     >
                         <i className="bi bi-shield-check"></i>
@@ -704,7 +726,7 @@ const DashboardAdmin = () => {
                     </button>
                     <button
                         className={`nav-item ${activeTab === "activity" ? "active" : ""}`}
-                        onClick={() => setActiveTab("activity")}
+                        onClick={() => handleTabChange("activity")}
                         disabled={isLoading}
                     >
                         <i className="bi bi-activity"></i>
@@ -715,7 +737,7 @@ const DashboardAdmin = () => {
                     </button>
                     <button
                         className={`nav-item ${activeTab === "settings" ? "active" : ""}`}
-                        onClick={() => setActiveTab("settings")}
+                        onClick={() => handleTabChange("settings")}
                         disabled={isLoading}
                     >
                         <i className="bi bi-gear"></i>
@@ -730,7 +752,15 @@ const DashboardAdmin = () => {
                 </div>
             </aside>
 
-            {/* Offcanvas Mobile */}
+            {/* Overlay per sidebar mobile/tablet */}
+            {isSidebarMobileOpen && (
+                <div 
+                    className="sidebar-overlay" 
+                    onClick={() => setIsSidebarMobileOpen(false)}
+                ></div>
+            )}
+
+            {/* Offcanvas Mobile per dispositivi molto piccoli */}
             <div className={`mobile-offcanvas ${isOffcanvasOpen ? "open" : ""}`}>
                 <div className="offcanvas-header">
                     <h4>Menu</h4>
@@ -748,7 +778,7 @@ const DashboardAdmin = () => {
                             key={tab}
                             className={`nav-item ${activeTab === tab ? "active" : ""}`}
                             onClick={() => {
-                                setActiveTab(tab);
+                                handleTabChange(tab);
                                 setIsOffcanvasOpen(false);
                             }}
                             disabled={isLoading}
@@ -795,8 +825,8 @@ const DashboardAdmin = () => {
                     {/* Dashboard Tab */}
                     {activeTab === "dashboard" && (
                         <>
-                            {/* Stats Cards - Ora tutte affiancate sulla stessa riga con col-md-4 */}
-                            <div className="row g-4 mb-4">
+                            {/* Stats Cards - 3 card affiancate sulla stessa riga */}
+                            <div className="row g-6 mb-4">
                                 <div className="col-md-4">
                                     <div className="stat-card">
                                         <div className="stat-icon bg-primary">
@@ -833,7 +863,7 @@ const DashboardAdmin = () => {
                             </div>
 
                             {/* Tabella e Grafico */}
-                            <div className="row g-4">
+                            <div className="row g-6">
                                 <div className="col-lg-8">
                                     <div className="card h-100">
                                         <div className="card-header d-flex justify-content-between align-items-center">
@@ -841,7 +871,7 @@ const DashboardAdmin = () => {
                                             {sortedRegularUsers.length > 0 && (
                                                 <button 
                                                     className="btn btn-sm btn-primary"
-                                                    onClick={() => setActiveTab("users")}
+                                                    onClick={() => handleTabChange("users")}
                                                     disabled={isLoading}
                                                 >
                                                     Vedi Tutti
@@ -1141,7 +1171,7 @@ const DashboardAdmin = () => {
                                                     onClick={handleMarkAllAsRead}
                                                     disabled={isLoading}
                                                 >
-                                                    <i className="bi bi-check-all me-1"></i>
+                                                    <i className="bi bi-check-all"></i>
                                                     Segna tutte come lette
                                                 </button>
                                             )}
@@ -1183,11 +1213,11 @@ const DashboardAdmin = () => {
                                                                 </div>
                                                                 <div className="activity-actions mt-2">
                                                                     <button
-                                                                        className="btn btn-sm btn-outline-success"
+                                                                        className="btn btn-sm btn-success"
                                                                         onClick={() => handleMarkAsRead(activity.id)}
                                                                         title="Segna come letta"
                                                                     >
-                                                                        <i className="bi bi-check me-1"></i>
+                                                                        <i className="bi bi-check"></i>
                                                                         Segna come letta
                                                                     </button>
                                                                     <button
@@ -1195,7 +1225,7 @@ const DashboardAdmin = () => {
                                                                         onClick={() => handleDeleteActivity(activity.id)}
                                                                         title="Elimina attività"
                                                                     >
-                                                                        <i className="bi bi-trash me-1"></i>
+                                                                        <i className="bi bi-trash"></i>
                                                                         Elimina
                                                                     </button>
                                                                 </div>
@@ -1226,7 +1256,7 @@ const DashboardAdmin = () => {
                                                     onClick={handleClearAllActivities}
                                                     disabled={isLoading}
                                                 >
-                                                    <i className="bi bi-trash me-1"></i>
+                                                    <i className="bi bi-trash"></i>
                                                     Elimina Tutto
                                                 </button>
                                             )}
@@ -1287,7 +1317,7 @@ const DashboardAdmin = () => {
 
                     {/* Settings Tab */}
                     {activeTab === "settings" && (
-                        <div className="row g-4">
+                        <div className="row g-6">
                             <div className="col-lg-8">
                                 <div className="card">
                                     <div className="card-header">

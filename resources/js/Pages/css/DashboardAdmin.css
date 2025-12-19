@@ -366,6 +366,8 @@ body {
     gap: 0.75rem;
     border-bottom: 1px solid var(--border-color);
     flex-shrink: 0;
+    position: relative;
+    padding-right: 3rem;
 }
 
 .sidebar-logo i {
@@ -503,6 +505,32 @@ body {
 
 .admin-sidebar.collapsed .system-status span {
     display: none;
+}
+
+/* Pulsante di chiusura per la sidebar mobile */
+.sidebar-close-btn {
+    display: none;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.sidebar-close-btn:hover:not(:disabled) {
+    background: var(--primary-light);
+    color: var(--primary-color);
 }
 
 /* Main Content */
@@ -1050,6 +1078,7 @@ body {
     background: var(--primary-light);
     transition: all 0.3s ease;
     border: 1px solid var(--border-color);
+    position: relative;
 }
 
 .activity-icon {
@@ -1092,7 +1121,43 @@ body {
     font-size: 0.8rem;
 }
 
-/* Mobile Offcanvas */
+/* Pulsanti azioni attività */
+.activity-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.activity-actions .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+}
+
+/* Badge "Nuovo" nelle attività */
+.activity-item .badge.bg-warning {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.4rem;
+}
+
+/* Avatar migliorato */
+.avatar-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+/* Mobile Offcanvas (per dispositivi molto piccoli) */
 .mobile-offcanvas {
     position: fixed;
     top: 0;
@@ -1228,6 +1293,20 @@ body {
     backdrop-filter: blur(2px);
 }
 
+/* Overlay per sidebar mobile/tablet */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1015;
+    backdrop-filter: blur(2px);
+    cursor: pointer;
+    display: none;
+}
+
 /* Profile Edit Modal */
 .profile-edit-modal {
     position: fixed;
@@ -1311,14 +1390,35 @@ body {
     gap: 1.5rem;
 }
 
-/* Responsive */
-@media (max-width: 1199.98px) {
+.g-6 {
+    gap: 1.5rem;
+}
+
+/* RESPONSIVE DESIGN */
+
+/* Per tablet (da 768px a 1199px) */
+@media (max-width: 1199.98px) and (min-width: 768px) {
     .admin-sidebar {
         left: -250px;
+        transform: none;
+        transition: left 0.3s ease;
+        top: 70px;
+        height: calc(100vh - 70px);
+        z-index: 1020;
+    }
+    
+    .admin-sidebar.mobile-open {
+        left: 0;
+        box-shadow: 5px 0 15px rgba(0, 0, 0, 0.15);
     }
     
     .admin-sidebar.collapsed {
+        width: 70px;
         left: -70px;
+    }
+    
+    .admin-sidebar.collapsed.mobile-open {
+        left: 0;
     }
     
     .admin-content {
@@ -1329,36 +1429,67 @@ body {
         margin-left: 0;
     }
     
-    .sidebar-toggle {
-        display: none;
+    .sidebar-close-btn {
+        display: flex;
     }
     
     .hamburger-btn {
         display: flex;
     }
+    
+    .admin-sidebar.mobile-open + .sidebar-overlay {
+        display: block;
+    }
+    
+    .admin-sidebar.collapsed.mobile-open + .sidebar-overlay {
+        display: block;
+    }
 }
 
-@media (max-width: 991.98px) {
-    .page-header {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 1rem;
+/* Per mobile (sotto 768px) */
+@media (max-width: 767.98px) {
+    .admin-sidebar {
+        left: -280px;
+        width: 280px;
+        top: 0;
+        height: 100vh;
+        z-index: 1040;
+        padding-top: 0;
     }
     
-    .search-bar-inline {
-        width: 100%;
+    .admin-sidebar.mobile-open {
+        left: 0;
+        box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
     }
     
-    .user-profile-trigger .user-info {
+    .admin-sidebar.collapsed {
+        width: 280px;
+        left: -280px;
+    }
+    
+    .admin-sidebar.collapsed.mobile-open {
+        left: 0;
+    }
+    
+    .admin-sidebar.collapsed .sidebar-logo h3,
+    .admin-sidebar.collapsed .nav-item span,
+    .admin-sidebar.collapsed .nav-item .badge,
+    .admin-sidebar.collapsed .system-status span {
+        display: block;
+    }
+    
+    .sidebar-toggle {
         display: none;
     }
     
-    .user-profile-trigger {
-        min-width: auto;
+    .sidebar-close-btn {
+        display: flex;
     }
-}
-
-@media (max-width: 767.98px) {
+    
+    .hamburger-btn {
+        display: flex;
+    }
+    
     .admin-header {
         padding: 0 1rem;
     }
@@ -1415,8 +1546,18 @@ body {
         margin: 1rem;
         max-height: 85vh;
     }
+    
+    .activity-item {
+        padding-right: 70px;
+    }
+    
+    .activity-item .badge.bg-warning {
+        top: 8px;
+        right: 8px;
+    }
 }
 
+/* Per mobile molto piccoli */
 @media (max-width: 575.98px) {
     .admin-header {
         padding: 0 0.75rem;
@@ -1462,6 +1603,30 @@ body {
     
     .profile-edit-footer .btn {
         width: 100%;
+    }
+}
+
+/* Per desktop (oltre 1200px) */
+@media (min-width: 1200px) {
+    .admin-sidebar {
+        left: 0 !important;
+    }
+    
+    .admin-sidebar.collapsed {
+        width: 70px;
+        left: 0 !important;
+    }
+    
+    .sidebar-overlay {
+        display: none !important;
+    }
+    
+    .sidebar-close-btn {
+        display: none !important;
+    }
+    
+    .hamburger-btn {
+        display: none;
     }
 }
 
@@ -1562,79 +1727,6 @@ body {
 
 .fade-in {
     animation: fadeIn 0.3s ease-in-out;
-}
-
-/* Custom Styles */
-.admin-sidebar.collapsed + .admin-content {
-    margin-left: 70px;
-}
-
-@media (max-width: 1199.98px) {
-    .admin-sidebar.collapsed + .admin-content {
-        margin-left: 0;
-    }
-}
-
-/* DashboardAdmin.css */
-/* Aggiungi questi stili alla fine del file, prima della chiusura */
-
-/* Avatar migliorato */
-.avatar, .avatar-sm, .avatar-lg {
-    background-size: cover;
-    background-position: center;
-}
-
-.avatar-sm {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 0.9rem;
-    color: white;
-    flex-shrink: 0;
-}
-
-/* Badge "Nuovo" posizionato correttamente */
-.activity-item .badge.bg-warning {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 2;
-    font-size: 0.7rem;
-    padding: 0.2rem 0.4rem;
-}
-
-/* Pulsanti azioni attività */
-.activity-actions {
-    display: flex;
-    gap: 0.25rem;
-    margin-top: 0.5rem;
-}
-
-.activity-actions .btn {
-    padding: 0.25rem 0.5rem;
-    font-size: 0.8rem;
-}
-
-/* Modifica l'activity-item per avere più spazio per il badge */
-.activity-item {
-    position: relative;
-    padding-right: 100px; /* Spazio per i pulsanti */
-}
-
-/* Per mobile, riduci il padding */
-@media (max-width: 767.98px) {
-    .activity-item {
-        padding-right: 70px;
-    }
-    
-    .activity-item .badge.bg-warning {
-        top: 8px;
-        right: 8px;
-    }
 }
 
 /* Empty state styling */
