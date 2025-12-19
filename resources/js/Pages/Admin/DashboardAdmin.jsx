@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { router, usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -29,17 +29,22 @@ const DashboardAdmin = () => {
         newPassword_confirmation: ''
     });
 
-    // Inizializza le attività dal localStorage o crea attività iniziali basate sugli utenti reali
+    // Ref per tracciare gli utenti già processati
+    const processedUsersRef = useRef(new Set());
+
+    // Inizializza le attività dal localStorage
     const [activities, setActivities] = useState(() => {
-        // Prova a caricare dal localStorage
         const savedActivities = localStorage.getItem('adminActivities');
         if (savedActivities) {
             try {
                 const parsed = JSON.parse(savedActivities);
-                // Converti le stringhe di data in oggetti Date se necessario
-                return parsed.map(activity => ({
+                // Rimuovi le attività eliminate durante la deserializzazione
+                const validActivities = parsed.filter(activity => 
+                    activity !== null && activity !== undefined && !activity.deleted
+                );
+                
+                return validActivities.map(activity => ({
                     ...activity,
-                    // Se abbiamo una proprietà timestamp, usala per ricostruire la data
                     ...(activity.timestamp && {
                         date: new Date(activity.timestamp).toLocaleDateString('it-IT'),
                         time: new Date(activity.timestamp).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })
@@ -47,40 +52,29 @@ const DashboardAdmin = () => {
                 }));
             } catch (e) {
                 console.error('Errore nel parsing delle attività salvate:', e);
+                return [];
             }
         }
         
-        // Se non ci sono attività salvate, crea attività basate sugli utenti reali
-        const initialActivities = [];
-        
-        // Aggiungi un'attività per ogni utente registrato (più recente primo)
-        const recentUsers = users
-            .filter(user => !user.is_admin)
-            .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-            .slice(0, 3); // Prendi i 3 utenti più recenti
-        
-        recentUsers.forEach((user, index) => {
-            const userDate = new Date(user.created_at);
-            initialActivities.push({
-                id: Date.now() + index, // ID unico basato sul timestamp
-                type: 'user_registered',
-                title: 'Nuovo utente registrato',
-                description: `Un nuovo utente "${user.name}" si è registrato al sistema`,
-                user: user.name,
-                timestamp: user.created_at, // Salva il timestamp originale
-                date: userDate.toLocaleDateString('it-IT'),
-                time: userDate.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-                icon: 'bi-person-plus',
-                isRecent: true
-            });
-        });
-        
-        return initialActivities;
+        // Inizializza con array vuoto se non ci sono attività salvate
+        return [];
     });
+
+    // Inizializza il set di utenti già processati dalle attività esistenti
+    useEffect(() => {
+        const userRegisteredActivities = activities.filter(
+            activity => activity.type === 'user_registered'
+        );
+        
+        userRegisteredActivities.forEach(activity => {
+            if (activity.user) {
+                processedUsersRef.current.add(activity.user);
+            }
+        });
+    }, []); // Solo al montaggio iniziale
 
     // Salva le attività nel localStorage ogni volta che cambiano
     useEffect(() => {
-        // Salva solo i dati essenziali
         const activitiesToSave = activities.map(activity => ({
             id: activity.id,
             type: activity.type,
@@ -89,59 +83,80 @@ const DashboardAdmin = () => {
             user: activity.user,
             timestamp: activity.timestamp || new Date().toISOString(),
             icon: activity.icon,
-            isRecent: activity.isRecent
+            isRecent: activity.isRecent,
+            deleted: activity.deleted || false // Aggiungi flag deleted
         }));
         
         localStorage.setItem('adminActivities', JSON.stringify(activitiesToSave));
     }, [activities]);
 
-    // Monitora nuovi utenti e aggiungi attività automaticamente
+    // Monitora nuovi utenti e aggiungi attività automaticamente - VERSIONE MIGLIORATA
     useEffect(() => {
         // Filtra solo utenti normali (non admin)
         const regularUsers = users.filter(user => !user.is_admin);
         
-        // Prendi tutti gli utenti attualmente nelle attività di tipo 'user_registered'
-        const activityUsers = activities
-            .filter(activity => activity.type === 'user_registered')
-            .map(activity => activity.user);
-        
-        // Trova utenti che non sono ancora nelle attività
-        const newUsers = regularUsers.filter(user => {
-            // Controlla se c'è già un'attività per questo utente
-            const hasActivity = activityUsers.some(activityUser => 
-                activityUser === user.name
-            );
-            return !hasActivity;
-        });
-        
-        // Per ogni nuovo utente, crea un'attività
-        if (newUsers.length > 0) {
-            const newActivities = newUsers.map(user => {
+        // Per ogni utente, verifica se è già stato processato
+        regularUsers.forEach(user => {
+            const userName = user.name;
+            const userEmail = user.email;
+            
+            // Crea un identificatore unico per l'utente (nome + email)
+            const userIdentifier = `${userName}_${userEmail}`;
+            
+            // Se l'utente non è stato ancora processato
+            if (!processedUsersRef.current.has(userIdentifier)) {
                 const userDate = new Date(user.created_at);
-                return {
-                    id: Date.now() + user.id, // ID unico
+                const newActivity = {
+                    id: Date.now() + Math.random(), // ID unico
                     type: 'user_registered',
                     title: 'Nuovo utente registrato',
-                    description: `Un nuovo utente "${user.name}" si è registrato al sistema`,
-                    user: user.name,
+                    description: `Un nuovo utente "${userName}" si è registrato al sistema`,
+                    user: userName,
                     timestamp: user.created_at,
                     date: userDate.toLocaleDateString('it-IT'),
                     time: userDate.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
                     icon: 'bi-person-plus',
                     isRecent: true
                 };
-            });
-            
-            // Aggiungi le nuove attività all'inizio dell'array
-            setActivities(prev => [...newActivities, ...prev]);
-        }
+                
+                // Aggiungi l'attività
+                setActivities(prev => {
+                    // Controlla se esiste già un'attività per questo utente
+                    const existingActivity = prev.find(a => 
+                        a.type === 'user_registered' && a.user === userName
+                    );
+                    
+                    if (!existingActivity) {
+                        return [newActivity, ...prev];
+                    }
+                    return prev;
+                });
+                
+                // Aggiungi l'utente al set degli utenti processati
+                processedUsersRef.current.add(userIdentifier);
+            }
+        });
+        
+        // Pulisci il set da utenti che non esistono più (opzionale)
+        // Questo mantiene il set pulito nel tempo
+        const currentUserIdentifiers = regularUsers.map(user => 
+            `${user.name}_${user.email}`
+        );
+        
+        // Rimuovi gli identificatori di utenti che non esistono più
+        Array.from(processedUsersRef.current).forEach(identifier => {
+            if (!currentUserIdentifiers.includes(identifier)) {
+                processedUsersRef.current.delete(identifier);
+            }
+        });
+        
     }, [users]); // Si attiva quando cambia l'array users
 
     // Filtra utenti per ruolo
     const regularUsers = users.filter(user => !user.is_admin);
     const adminUsers = users.filter(user => user.is_admin);
 
-    // Ordina gli utenti dal più RECENTE al più VECCHIO (in base alla data di creazione)
+    // Ordina gli utenti dal più RECENTE al più VECCHIO
     const sortedRegularUsers = [...regularUsers].sort((a, b) => {
         return new Date(b.created_at) - new Date(a.created_at);
     });
@@ -153,9 +168,9 @@ const DashboardAdmin = () => {
     // Per la dashboard, prendi i primi 5 utenti più RECENTI
     const recentRegularUsers = sortedRegularUsers.slice(0, 5);
 
-    // Separazione attività recenti e passate
-    const recentActivities = activities.filter(activity => activity.isRecent);
-    const pastActivities = activities.filter(activity => !activity.isRecent);
+    // Separazione attività recenti e passate - FILTRA SOLO ATTIVITÀ NON ELIMINATE
+    const recentActivities = activities.filter(activity => activity.isRecent && !activity.deleted);
+    const pastActivities = activities.filter(activity => !activity.isRecent && !activity.deleted);
 
     // Toast messages da controller Laravel
     useEffect(() => {
@@ -175,7 +190,6 @@ const DashboardAdmin = () => {
 
     // Inizializza dark mode - SEMPRE CHIARO COME PREDEFINITO
     useEffect(() => {
-        // Reset: sempre tema chiaro al caricamento
         setIsDarkMode(false);
         document.body.classList.remove('dark-mode');
     }, []);
@@ -200,12 +214,11 @@ const DashboardAdmin = () => {
             'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
         ];
         
-        // Usa l'ID dell'utente o il primo carattere del nome per selezionare un colore
         const seed = userId || name?.charCodeAt(0) || 0;
         return colors[seed % colors.length];
     };
 
-    // Memoizza i colori degli avatar per evitare cambiamenti durante il re-render
+    // Memoizza i colori degli avatar
     const avatarColors = useMemo(() => {
         const colors = {};
         [...regularUsers, ...adminUsers].forEach(user => {
@@ -235,7 +248,7 @@ const DashboardAdmin = () => {
         document.body.classList.toggle("dark-mode", newMode);
     };
 
-    // Filtra utenti per ricerca (mantenendo l'ordine dal più recente)
+    // Filtra utenti per ricerca
     const filteredUsers = sortedRegularUsers.filter(user =>
         user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         user.email.toLowerCase().includes(searchTerm.toLowerCase())
@@ -251,6 +264,13 @@ const DashboardAdmin = () => {
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
                 onSuccess: () => {
+                    // Rimuovi l'utente dal set degli utenti processati
+                    const userToDeleteObj = regularUsers.find(u => u.id === userId);
+                    if (userToDeleteObj) {
+                        const userIdentifier = `${userToDeleteObj.name}_${userToDeleteObj.email}`;
+                        processedUsersRef.current.delete(userIdentifier);
+                    }
+                    
                     // Aggiungi un'attività di eliminazione
                     const newActivity = {
                         id: Date.now(),
@@ -285,7 +305,6 @@ const DashboardAdmin = () => {
             onFinish: () => setIsLoading(false),
             preserveScroll: true,
             onSuccess: () => {
-                // Aggiungi un'attività di modifica impostazioni
                 const newActivity = {
                     id: Date.now(),
                     type: 'settings_updated',
@@ -316,9 +335,8 @@ const DashboardAdmin = () => {
     const handleProfileEdit = (e) => {
         e.preventDefault();
         
-        // Rimuovi la password di conferma dall'oggetto da inviare
         const formData = { ...profileForm };
-        delete formData.confirmPassword; // Rimuovi il campo confirmPassword
+        delete formData.confirmPassword;
         
         router.post('/admin/profile/update', formData, {
             onStart: () => setIsLoading(true),
@@ -333,7 +351,6 @@ const DashboardAdmin = () => {
                     newPassword_confirmation: ''
                 });
                 
-                // Aggiungi un'attività di modifica profilo
                 const newActivity = {
                     id: Date.now(),
                     type: 'profile_updated',
@@ -349,7 +366,6 @@ const DashboardAdmin = () => {
                 
                 setActivities(prev => [newActivity, ...prev]);
                 
-                // Ricarica i dati dell'utente dopo l'aggiornamento
                 router.reload({ 
                     only: ['auth'],
                     preserveScroll: true 
@@ -366,10 +382,16 @@ const DashboardAdmin = () => {
         }));
     };
 
-    // Funzione per eliminare un'attività
+    // Funzione per eliminare un'attività - VERSIONE MIGLIORATA
     const handleDeleteActivity = (activityId) => {
         if (window.confirm("Sei sicuro di voler eliminare questa attività?")) {
-            setActivities(prev => prev.filter(activity => activity.id !== activityId));
+            // Imposta il flag deleted invece di rimuovere l'elemento
+            setActivities(prev => prev.map(activity => 
+                activity.id === activityId 
+                    ? { ...activity, deleted: true }
+                    : activity
+            ));
+            
             toast.success("Attività eliminata con successo!", {
                 position: "top-right",
                 autoClose: 2000,
@@ -404,7 +426,22 @@ const DashboardAdmin = () => {
         });
     };
 
-    // Quando il componente si monta, aggiorna i dati del profilo dai props
+    // Funzione per eliminare TUTTE le attività dalla cronologia
+    const handleClearAllActivities = () => {
+        if (window.confirm("Sei sicuro di voler eliminare TUTTE le attività dalla cronologia? Questa azione è irreversibile.")) {
+            // Imposta il flag deleted su tutte le attività passate
+            setActivities(prev => prev.map(activity => 
+                !activity.isRecent ? { ...activity, deleted: true } : activity
+            ));
+            
+            toast.success("Tutte le attività passate sono state eliminate!", {
+                position: "top-right",
+                autoClose: 3000,
+            });
+        }
+    };
+
+    // Quando il componente si monta, aggiorna i dati del profilo
     useEffect(() => {
         if (auth?.user) {
             setProfileForm(prev => ({
@@ -419,7 +456,7 @@ const DashboardAdmin = () => {
     const stats = {
         totalUsers: regularUsers.length,
         adminUsers: adminUsers.length,
-        activeUsers: regularUsers.length, // Tutti gli utenti sono considerati attivi
+        activeUsers: regularUsers.length,
         totalRegularUsers: regularUsers.length
     };
 
@@ -552,7 +589,6 @@ const DashboardAdmin = () => {
             {/* Header */}
             <header className="admin-header">
                 <div className="header-left">
-                    {/* Hamburger solo per mobile */}
                     <button 
                         className="hamburger-btn d-md-none" 
                         onClick={() => setIsOffcanvasOpen(true)}
@@ -759,7 +795,7 @@ const DashboardAdmin = () => {
                     {/* Dashboard Tab */}
                     {activeTab === "dashboard" && (
                         <>
-                            {/* Stats Cards - Ora tutte affiancate con col-md-4 */}
+                            {/* Stats Cards - Ora tutte affiancate sulla stessa riga con col-md-4 */}
                             <div className="row g-4 mb-4">
                                 <div className="col-md-4">
                                     <div className="stat-card">
@@ -796,7 +832,7 @@ const DashboardAdmin = () => {
                                 </div>
                             </div>
 
-                            {/* Tabella e Grafico - Layout modificato */}
+                            {/* Tabella e Grafico */}
                             <div className="row g-4">
                                 <div className="col-lg-8">
                                     <div className="card h-100">
@@ -898,7 +934,6 @@ const DashboardAdmin = () => {
                                                     </div>
                                                 </div>
                                             </div>
-                                            {/* Grafico semplificato */}
                                             <div className="mt-4 pt-3 border-top">
                                                 <div className="d-flex align-items-center justify-content-between mb-2">
                                                     <small className="text-muted">Distribuzione utenti:</small>
@@ -1174,21 +1209,33 @@ const DashboardAdmin = () => {
                                 </div>
                             </div>
 
-                            {/* Sezione Attività Passate */}
+                            {/* Sezione Attività Passate con pulsante Elimina Tutto */}
                             <div className="row">
                                 <div className="col-12">
                                     <div className="card">
-                                        <div className="card-header">
-                                            <h5 className="mb-0">Cronologia Attività</h5>
-                                            <small className="text-muted">
-                                                {pastActivities.length} attività passate
-                                            </small>
+                                        <div className="card-header d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h5 className="mb-0">Cronologia Attività</h5>
+                                                <small className="text-muted">
+                                                    {pastActivities.length} attività passate
+                                                </small>
+                                            </div>
+                                            {pastActivities.length > 0 && (
+                                                <button 
+                                                    className="btn btn-sm btn-outline-danger"
+                                                    onClick={handleClearAllActivities}
+                                                    disabled={isLoading}
+                                                >
+                                                    <i className="bi bi-trash me-1"></i>
+                                                    Elimina Tutto
+                                                </button>
+                                            )}
                                         </div>
                                         <div className="card-body">
                                             {pastActivities.length === 0 ? (
                                                 <div className="text-center py-4">
                                                     <i className="bi bi-clock-history display-4 text-muted mb-3"></i>
-                                                    <p className="text-muted">Nessuna attività passata</p>
+                                                    <p className="text-muted mb-0">0 attività passate</p>
                                                     <small>Le attività appariranno qui dopo averle contrassegnate come lette</small>
                                                 </div>
                                             ) : (
