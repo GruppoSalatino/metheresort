@@ -14,11 +14,19 @@ const DashboardAdmin = () => {
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const [showProfileEdit, setShowProfileEdit] = useState(false);
     const [settings, setSettings] = useState({
         siteName: initialSettings?.site_name || "Admin Panel",
         adminEmail: initialSettings?.admin_email || auth?.user?.email || "",
         timezone: initialSettings?.timezone || "Europe/Rome",
         itemsPerPage: initialSettings?.items_per_page || 10,
+    });
+    const [profileForm, setProfileForm] = useState({
+        name: auth?.user?.name || '',
+        email: auth?.user?.email || '',
+        currentPassword: '',
+        newPassword: '',
+        confirmPassword: ''
     });
 
     // Filtra utenti per ruolo
@@ -72,12 +80,12 @@ const DashboardAdmin = () => {
         });
     };
 
-    // Toggle dark mode
+    // Toggle dark mode (SENZA TOAST)
     const toggleDarkMode = () => {
         const newMode = !isDarkMode;
         setIsDarkMode(newMode);
         document.body.classList.toggle("dark-mode", newMode);
-        toast.info(`Modalità ${newMode ? "scura" : "chiara"} attivata`);
+        // Toast rimosso come richiesto
     };
 
     // Filtra utenti per ricerca
@@ -94,7 +102,6 @@ const DashboardAdmin = () => {
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
                 onSuccess: () => {
-                    // Aggiorna gli ID dopo l'eliminazione
                     toast.success("Utente eliminato con successo!");
                 }
             });
@@ -127,12 +134,40 @@ const DashboardAdmin = () => {
         }));
     };
 
+    // Gestione modifica profilo
+    const handleProfileEdit = (e) => {
+        e.preventDefault();
+        setIsLoading(true);
+        
+        // Simulazione salvataggio (sostituisci con chiamata API reale)
+        setTimeout(() => {
+            setIsLoading(false);
+            setShowProfileEdit(false);
+            setProfileForm({
+                ...profileForm,
+                currentPassword: '',
+                newPassword: '',
+                confirmPassword: ''
+            });
+            toast.success('Profilo aggiornato con successo!');
+        }, 1000);
+    };
+
+    // Gestione cambio dati profilo
+    const handleProfileChange = (key, value) => {
+        setProfileForm(prev => ({
+            ...prev,
+            [key]: value
+        }));
+    };
+
     // Statistiche calcolate dai dati reali
     const stats = {
-        totalUsers: regularUsers.length, // Solo utenti non admin
+        totalUsers: regularUsers.length,
         adminUsers: adminUsers.length,
         activeUsers: users.filter(u => u.email_verified_at).length,
-        pendingVerification: regularUsers.filter(u => !u.email_verified_at).length
+        pendingVerification: regularUsers.filter(u => !u.email_verified_at).length,
+        totalRegularUsers: regularUsers.length
     };
 
     // Dati attività
@@ -166,6 +201,16 @@ const DashboardAdmin = () => {
             date: new Date().toLocaleDateString('it-IT'),
             time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
             icon: 'bi-gear'
+        },
+        {
+            id: 4,
+            type: 'profile_updated',
+            title: 'Profilo aggiornato',
+            description: 'Il profilo amministratore è stato modificato',
+            user: auth?.user?.name || 'Admin',
+            date: new Date().toLocaleDateString('it-IT'),
+            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+            icon: 'bi-person-check'
         }
     ];
 
@@ -190,6 +235,103 @@ const DashboardAdmin = () => {
                 <div className="loading-overlay">
                     <div className="spinner-border text-primary" role="status">
                         <span className="visually-hidden">Caricamento...</span>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal Modifica Profilo */}
+            {showProfileEdit && (
+                <div className="profile-edit-modal">
+                    <div className="profile-edit-content">
+                        <div className="profile-edit-header">
+                            <h3>Modifica Profilo</h3>
+                            <button 
+                                className="close-btn"
+                                onClick={() => setShowProfileEdit(false)}
+                                disabled={isLoading}
+                            >
+                                <i className="bi bi-x-lg"></i>
+                            </button>
+                        </div>
+                        <form onSubmit={handleProfileEdit}>
+                            <div className="profile-edit-body">
+                                <div className="mb-3">
+                                    <label className="form-label">Nome</label>
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        value={profileForm.name}
+                                        onChange={(e) => handleProfileChange('name', e.target.value)}
+                                        disabled={isLoading}
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label className="form-label">Email</label>
+                                    <input
+                                        type="email"
+                                        className="form-control"
+                                        value={profileForm.email}
+                                        onChange={(e) => handleProfileChange('email', e.target.value)}
+                                        disabled={isLoading}
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label className="form-label">Password Attuale</label>
+                                    <input
+                                        type="password"
+                                        className="form-control"
+                                        value={profileForm.currentPassword}
+                                        onChange={(e) => handleProfileChange('currentPassword', e.target.value)}
+                                        disabled={isLoading}
+                                        placeholder="Lascia vuoto se non vuoi cambiare la password"
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label className="form-label">Nuova Password</label>
+                                    <input
+                                        type="password"
+                                        className="form-control"
+                                        value={profileForm.newPassword}
+                                        onChange={(e) => handleProfileChange('newPassword', e.target.value)}
+                                        disabled={isLoading}
+                                    />
+                                </div>
+                                <div className="mb-3">
+                                    <label className="form-label">Conferma Password</label>
+                                    <input
+                                        type="password"
+                                        className="form-control"
+                                        value={profileForm.confirmPassword}
+                                        onChange={(e) => handleProfileChange('confirmPassword', e.target.value)}
+                                        disabled={isLoading}
+                                    />
+                                </div>
+                            </div>
+                            <div className="profile-edit-footer">
+                                <button
+                                    type="button"
+                                    className="btn btn-outline-secondary"
+                                    onClick={() => setShowProfileEdit(false)}
+                                    disabled={isLoading}
+                                >
+                                    Annulla
+                                </button>
+                                <button
+                                    type="submit"
+                                    className="btn btn-primary"
+                                    disabled={isLoading}
+                                >
+                                    {isLoading ? (
+                                        <>
+                                            <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                            Salvataggio...
+                                        </>
+                                    ) : 'Salva Modifiche'}
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             )}
@@ -221,6 +363,7 @@ const DashboardAdmin = () => {
                         onClick={toggleDarkMode} 
                         aria-label="Cambia tema"
                         disabled={isLoading}
+                        title={isDarkMode ? "Passa a tema chiaro" : "Passa a tema scuro"}
                     >
                         <i className={`bi bi-${isDarkMode ? "sun" : "moon"}`}></i>
                     </button>
@@ -247,6 +390,15 @@ const DashboardAdmin = () => {
                                     <p>{auth?.user?.email || ''}</p>
                                 </div>
                             </div>
+                            <div className="menu-divider"></div>
+                            <button 
+                                className="menu-item"
+                                onClick={() => setShowProfileEdit(true)}
+                                disabled={isLoading}
+                            >
+                                <i className="bi bi-person-gear"></i>
+                                <span>Modifica Profilo</span>
+                            </button>
                             <div className="menu-divider"></div>
                             <button 
                                 className="menu-item text-danger" 
@@ -439,13 +591,15 @@ const DashboardAdmin = () => {
                                     <div className="card">
                                         <div className="card-header d-flex justify-content-between align-items-center">
                                             <h5 className="mb-0">Ultimi Utenti Registrati</h5>
-                                            <button 
-                                                className="btn btn-sm btn-primary"
-                                                onClick={() => setActiveTab("users")}
-                                                disabled={isLoading}
-                                            >
-                                                Vedi Tutti
-                                            </button>
+                                            {regularUsers.length > 0 && (
+                                                <button 
+                                                    className="btn btn-sm btn-primary"
+                                                    onClick={() => setActiveTab("users")}
+                                                    disabled={isLoading}
+                                                >
+                                                    Vedi Tutti
+                                                </button>
+                                            )}
                                         </div>
                                         <div className="card-body">
                                             {regularUsers.length === 0 ? (
@@ -633,38 +787,45 @@ const DashboardAdmin = () => {
                                 <h5 className="mb-0">Amministratori ({adminUsers.length})</h5>
                             </div>
                             <div className="card-body">
-                                <div className="row g-4">
-                                    {adminUsers.map((admin, index) => (
-                                        <div key={admin.id} className="col-md-6 col-lg-4">
-                                            <div className="admin-card">
-                                                <div className="admin-card-header">
-                                                    <div className="admin-avatar">
-                                                        {admin.name.charAt(0)}
-                                                    </div>
-                                                    <div className="admin-info">
-                                                        <h6 className="mb-1">{admin.name}</h6>
-                                                        <p className="text-muted mb-0">{admin.email}</p>
-                                                    </div>
-                                                    <span className="badge bg-danger">Admin</span>
-                                                </div>
-                                                <div className="admin-card-body">
-                                                    <div className="admin-stats">
-                                                        <div className="stat">
-                                                            <span className="label">Registrato:</span>
-                                                            <span className="value">
-                                                                {new Date(admin.created_at).toLocaleDateString('it-IT')}
-                                                            </span>
+                                {adminUsers.length === 0 ? (
+                                    <div className="text-center py-5">
+                                        <i className="bi bi-shield-check display-4 text-muted mb-3"></i>
+                                        <p className="text-muted">Nessun amministratore trovato</p>
+                                    </div>
+                                ) : (
+                                    <div className="row g-4">
+                                        {adminUsers.map((admin, index) => (
+                                            <div key={admin.id} className="col-md-6 col-lg-4">
+                                                <div className="admin-card">
+                                                    <div className="admin-card-header">
+                                                        <div className="admin-avatar">
+                                                            {admin.name.charAt(0)}
                                                         </div>
-                                                        <div className="stat">
-                                                            <span className="label">ID:</span>
-                                                            <span className="value">#{admin.id}</span>
+                                                        <div className="admin-info">
+                                                            <h6 className="mb-1">{admin.name}</h6>
+                                                            <p className="text-muted mb-0">{admin.email}</p>
+                                                        </div>
+                                                        <span className="badge bg-danger">Admin</span>
+                                                    </div>
+                                                    <div className="admin-card-body">
+                                                        <div className="admin-stats">
+                                                            <div className="stat">
+                                                                <span className="label">Registrato:</span>
+                                                                <span className="value">
+                                                                    {new Date(admin.created_at).toLocaleDateString('it-IT')}
+                                                                </span>
+                                                            </div>
+                                                            <div className="stat">
+                                                                <span className="label">ID:</span>
+                                                                <span className="value">#{admin.id}</span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    ))}
-                                </div>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     )}
@@ -677,25 +838,33 @@ const DashboardAdmin = () => {
                             </div>
                             <div className="card-body">
                                 <div className="activity-log">
-                                    {activities.map(activity => (
-                                        <div key={activity.id} className="activity-item">
-                                            <div className={`activity-icon ${
-                                                activity.type === 'user_registered' ? 'bg-primary' :
-                                                activity.type === 'user_deleted' ? 'bg-danger' :
-                                                'bg-info'
-                                            }`}>
-                                                <i className={`bi ${activity.icon}`}></i>
-                                            </div>
-                                            <div className="activity-content">
-                                                <h6 className="mb-1">{activity.title}</h6>
-                                                <p className="text-muted mb-1">{activity.description}</p>
-                                                <div className="d-flex justify-content-between align-items-center">
-                                                    <small className="text-muted">Da: {activity.user}</small>
-                                                    <small className="text-muted">{activity.date} - {activity.time}</small>
+                                    {activities.length === 0 ? (
+                                        <div className="text-center py-4">
+                                            <i className="bi bi-activity display-4 text-muted mb-3"></i>
+                                            <p className="text-muted">Nessuna attività recente</p>
+                                        </div>
+                                    ) : (
+                                        activities.map(activity => (
+                                            <div key={activity.id} className="activity-item">
+                                                <div className={`activity-icon ${
+                                                    activity.type === 'user_registered' ? 'bg-primary' :
+                                                    activity.type === 'user_deleted' ? 'bg-danger' :
+                                                    activity.type === 'profile_updated' ? 'bg-success' :
+                                                    'bg-info'
+                                                }`}>
+                                                    <i className={`bi ${activity.icon}`}></i>
+                                                </div>
+                                                <div className="activity-content">
+                                                    <h6 className="mb-1">{activity.title}</h6>
+                                                    <p className="text-muted mb-1">{activity.description}</p>
+                                                    <div className="d-flex justify-content-between align-items-center">
+                                                        <small className="text-muted">Da: {activity.user}</small>
+                                                        <small className="text-muted">{activity.date} - {activity.time}</small>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    ))}
+                                        ))
+                                    )}
                                 </div>
                             </div>
                         </div>

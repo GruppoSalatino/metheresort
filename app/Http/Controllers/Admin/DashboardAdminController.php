@@ -20,9 +20,8 @@ class DashboardAdminController extends Controller
             'site_name' => Cache::get('site_name', config('app.name', 'Admin Panel')),
             'admin_email' => Cache::get('admin_email', auth()->user()->email),
             'timezone' => Cache::get('timezone', config('app.timezone', 'UTC')),
-            'email_notifications' => Cache::get('email_notifications', true),
             'items_per_page' => Cache::get('items_per_page', 10),
-            'maintenance_mode' => Cache::get('maintenance_mode', false),
+            // Rimossi email_notifications e maintenance_mode
         ];
         
         return Inertia::render('Admin/DashboardAdmin', [
@@ -37,18 +36,5 @@ class DashboardAdminController extends Controller
                 ]
             ]
         ]);
-    }
-    
-    // Opzionale: aggiungi metodo per statistiche
-    public function stats()
-    {
-        $stats = [
-            'total_users' => User::count(),
-            'admin_users' => User::where('is_admin', true)->count(),
-            'verified_users' => User::whereNotNull('email_verified_at')->count(),
-            'new_users_today' => User::whereDate('created_at', today())->count(),
-        ];
-        
-        return response()->json($stats);
     }
 }
