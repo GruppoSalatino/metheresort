@@ -124,7 +124,7 @@ const DashboardAdmin = () => {
 
     // Funzione per eliminare utente
     const handleDeleteUser = (userId) => {
-        if (window.confirm("Sei sicuro di voler eliminare questo utente?")) {
+        if (window.confirm("Sei sicuro di voler eliminare questo utente? Gli ID verranno riordinati.")) {
             router.delete(`/admin/users/${userId}`, {
                 onStart: () => setIsLoading(true),
                 onFinish: () => setIsLoading(false),
@@ -661,6 +661,7 @@ const DashboardAdmin = () => {
                                                     <table className="table table-hover mb-0">
                                                         <thead>
                                                             <tr>
+                                                                <th>#</th>
                                                                 <th>Nome</th>
                                                                 <th>Email</th>
                                                                 <th>Data Registrazione</th>
@@ -670,6 +671,7 @@ const DashboardAdmin = () => {
                                                         <tbody>
                                                             {regularUsers.slice(0, 5).map((user, index) => (
                                                                 <tr key={user.id}>
+                                                                    <td className="text-muted">#{user.id}</td>
                                                                     <td>
                                                                         <div className="d-flex align-items-center">
                                                                             <div 
@@ -780,7 +782,7 @@ const DashboardAdmin = () => {
                                             <tbody>
                                                 {filteredUsers.map((user, index) => (
                                                     <tr key={user.id}>
-                                                        <td className="text-muted">#{index + 1}</td>
+                                                        <td className="text-muted">#{user.id}</td>
                                                         <td>
                                                             <div className="d-flex align-items-center">
                                                                 <div 
@@ -817,7 +819,7 @@ const DashboardAdmin = () => {
                                                                 className="btn btn-sm btn-outline-danger"
                                                                 onClick={() => handleDeleteUser(user.id)}
                                                                 disabled={isLoading}
-                                                                title="Elimina Utente"
+                                                                title="Elimina Utente (gli ID verranno riordinati)"
                                                             >
                                                                 <i className="bi bi-trash"></i>
                                                             </button>
