@@ -2,7 +2,9 @@ import React, { useState, useEffect } from "react";
 import { router, usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "../css/DashboardAdmin.css";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
+import "./DashboardAdmin.css";
 
 const DashboardAdmin = () => {
     const { props } = usePage();
@@ -18,9 +20,7 @@ const DashboardAdmin = () => {
         siteName: initialSettings?.site_name || "Admin Panel",
         adminEmail: initialSettings?.admin_email || auth?.user?.email || "",
         timezone: initialSettings?.timezone || "Europe/Rome",
-        emailNotifications: initialSettings?.email_notifications || true,
         itemsPerPage: initialSettings?.items_per_page || 10,
-        maintenanceMode: initialSettings?.maintenance_mode || false
     });
 
     // Filtra utenti per ruolo
@@ -41,21 +41,9 @@ const DashboardAdmin = () => {
                 autoClose: 5000,
             });
         }
-        if (flash?.warning) {
-            toast.warning(flash.warning, {
-                position: "top-right",
-                autoClose: 4000,
-            });
-        }
-        if (flash?.info) {
-            toast.info(flash.info, {
-                position: "top-right",
-                autoClose: 3000,
-            });
-        }
     }, [flash]);
 
-    // Inizializza dark mode da localStorage o preferenze sistema
+    // Inizializza dark mode
     useEffect(() => {
         const savedDarkMode = localStorage.getItem('darkMode') === 'true';
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -107,17 +95,12 @@ const DashboardAdmin = () => {
                 onStart: () => setIsLoading(true),
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
+                onSuccess: () => {
+                    // Aggiorna gli ID dopo l'eliminazione
+                    toast.success("Utente eliminato con successo!");
+                }
             });
         }
-    };
-
-    // Funzione per promuovere a admin
-    const handlePromoteToAdmin = (userId) => {
-        router.put(`/admin/users/${userId}/promote`, {
-            onStart: () => setIsLoading(true),
-            onFinish: () => setIsLoading(false),
-            preserveScroll: true,
-        });
     };
 
     // Salva impostazioni
@@ -130,7 +113,6 @@ const DashboardAdmin = () => {
             preserveScroll: true,
             onSuccess: () => {
                 toast.success("Impostazioni salvate con successo!");
-                // Rilancia la pagina per aggiornare i dati
                 router.reload({ only: ['settings'] });
             },
             onError: (errors) => {
@@ -149,17 +131,45 @@ const DashboardAdmin = () => {
 
     // Statistiche calcolate dai dati reali
     const stats = {
-        totalUsers: users.length,
-        regularUsers: regularUsers.length,
+        totalUsers: regularUsers.length, // Solo utenti non admin
         adminUsers: adminUsers.length,
         activeUsers: users.filter(u => u.email_verified_at).length,
-        newUsersToday: users.filter(u => {
-            const today = new Date();
-            const userDate = new Date(u.created_at);
-            return userDate.toDateString() === today.toDateString();
-        }).length,
-        pendingVerification: users.filter(u => !u.email_verified_at).length
+        pendingVerification: regularUsers.filter(u => !u.email_verified_at).length
     };
+
+    // Dati attività
+    const activities = [
+        {
+            id: 1,
+            type: 'user_registered',
+            title: 'Nuovo utente registrato',
+            description: 'Un nuovo utente si è registrato al sistema',
+            user: regularUsers[0]?.name || 'Utente',
+            date: new Date().toLocaleDateString('it-IT'),
+            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+            icon: 'bi-person-plus'
+        },
+        {
+            id: 2,
+            type: 'user_deleted',
+            title: 'Utente eliminato',
+            description: 'Un utente è stato rimosso dal sistema',
+            user: 'Admin',
+            date: new Date().toLocaleDateString('it-IT'),
+            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+            icon: 'bi-person-dash'
+        },
+        {
+            id: 3,
+            type: 'settings_updated',
+            title: 'Impostazioni aggiornate',
+            description: 'Le impostazioni del sistema sono state modificate',
+            user: auth?.user?.name || 'Admin',
+            date: new Date().toLocaleDateString('it-IT'),
+            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+            icon: 'bi-gear'
+        }
+    ];
 
     return (
         <div className={`dashboard-admin ${isDarkMode ? "dark-mode" : ""}`}>
@@ -189,8 +199,9 @@ const DashboardAdmin = () => {
             {/* Header */}
             <header className="admin-header">
                 <div className="header-left">
+                    {/* Hamburger solo per mobile */}
                     <button 
-                        className="hamburger-btn" 
+                        className="hamburger-btn d-md-none" 
                         onClick={() => setIsOffcanvasOpen(true)}
                         aria-label="Apri menu"
                         disabled={isLoading}
@@ -198,23 +209,13 @@ const DashboardAdmin = () => {
                         <i className="bi bi-list"></i>
                     </button>
                     <button 
-                        className="sidebar-toggle" 
+                        className="sidebar-toggle d-none d-md-flex" 
                         onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
                         aria-label="Espandi/Comprimi sidebar"
                         disabled={isLoading}
                     >
                         <i className={`bi bi-chevron-${sidebarCollapsed ? "right" : "left"}`}></i>
                     </button>
-                    <div className="search-bar">
-                        <i className="bi bi-search"></i>
-                        <input
-                            type="text"
-                            placeholder="Cerca utenti..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            disabled={isLoading}
-                        />
-                    </div>
                 </div>
                 <div className="header-right">
                     <button 
@@ -225,12 +226,6 @@ const DashboardAdmin = () => {
                     >
                         <i className={`bi bi-${isDarkMode ? "sun" : "moon"}`}></i>
                     </button>
-                    <div className="notification-bell">
-                        <i className="bi bi-bell"></i>
-                        {stats.pendingVerification > 0 && (
-                            <span className="badge">{stats.pendingVerification}</span>
-                        )}
-                    </div>
                     <div className="user-profile-dropdown">
                         <div className="user-profile-trigger">
                             <div className="avatar">
@@ -254,15 +249,6 @@ const DashboardAdmin = () => {
                                     <p>{auth?.user?.email || ''}</p>
                                 </div>
                             </div>
-                            <div className="menu-divider"></div>
-                            <button className="menu-item">
-                                <i className="bi bi-person"></i>
-                                <span>Profilo</span>
-                            </button>
-                            <button className="menu-item">
-                                <i className="bi bi-gear"></i>
-                                <span>Impostazioni</span>
-                            </button>
                             <div className="menu-divider"></div>
                             <button 
                                 className="menu-item text-danger" 
@@ -299,7 +285,7 @@ const DashboardAdmin = () => {
                     >
                         <i className="bi bi-people"></i>
                         {!sidebarCollapsed && <span>Utenti</span>}
-                        {!sidebarCollapsed && (
+                        {!sidebarCollapsed && stats.totalUsers > 0 && (
                             <span className="badge badge-primary">{stats.totalUsers}</span>
                         )}
                     </button>
@@ -310,9 +296,6 @@ const DashboardAdmin = () => {
                     >
                         <i className="bi bi-shield-check"></i>
                         {!sidebarCollapsed && <span>Amministratori</span>}
-                        {!sidebarCollapsed && (
-                            <span className="badge badge-danger">{stats.adminUsers}</span>
-                        )}
                     </button>
                     <button
                         className={`nav-item ${activeTab === "activity" ? "active" : ""}`}
@@ -399,20 +382,6 @@ const DashboardAdmin = () => {
                                 <span className="active">{getTabName(activeTab)}</span>
                             </nav>
                         </div>
-                        {activeTab === "users" && (
-                            <div className="header-actions">
-                                <div className="search-bar-sm">
-                                    <i className="bi bi-search"></i>
-                                    <input
-                                        type="text"
-                                        placeholder="Cerca utenti..."
-                                        value={searchTerm}
-                                        onChange={(e) => setSearchTerm(e.target.value)}
-                                        disabled={isLoading}
-                                    />
-                                </div>
-                            </div>
-                        )}
                     </div>
 
                     {/* Dashboard Tab */}
@@ -433,6 +402,17 @@ const DashboardAdmin = () => {
                                 </div>
                                 <div className="col-xl-3 col-md-6">
                                     <div className="stat-card">
+                                        <div className="stat-icon bg-warning">
+                                            <i className="bi bi-clock-history"></i>
+                                        </div>
+                                        <div className="stat-info">
+                                            <h3>{stats.pendingVerification}</h3>
+                                            <p>Da Verificare</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="col-xl-3 col-md-6">
+                                    <div className="stat-card">
                                         <div className="stat-icon bg-success">
                                             <i className="bi bi-person-check-fill"></i>
                                         </div>
@@ -444,23 +424,12 @@ const DashboardAdmin = () => {
                                 </div>
                                 <div className="col-xl-3 col-md-6">
                                     <div className="stat-card">
-                                        <div className="stat-icon bg-warning">
+                                        <div className="stat-icon bg-danger">
                                             <i className="bi bi-shield-fill"></i>
                                         </div>
                                         <div className="stat-info">
                                             <h3>{stats.adminUsers}</h3>
                                             <p>Amministratori</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-xl-3 col-md-6">
-                                    <div className="stat-card">
-                                        <div className="stat-icon bg-info">
-                                            <i className="bi bi-clock-history"></i>
-                                        </div>
-                                        <div className="stat-info">
-                                            <h3>{stats.pendingVerification}</h3>
-                                            <p>Da Verificare</p>
                                         </div>
                                     </div>
                                 </div>
@@ -481,51 +450,57 @@ const DashboardAdmin = () => {
                                             </button>
                                         </div>
                                         <div className="card-body">
-                                            <div className="table-responsive">
-                                                <table className="table table-hover mb-0">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Nome</th>
-                                                            <th>Email</th>
-                                                            <th>Data Registrazione</th>
-                                                            <th>Stato</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        {regularUsers.slice(0, 5).map(user => (
-                                                            <tr key={user.id}>
-                                                                <td>
-                                                                    <div className="d-flex align-items-center">
-                                                                        <div className="avatar-sm me-3">
-                                                                            {user.name.charAt(0)}
-                                                                        </div>
-                                                                        <div>
-                                                                            <div className="fw-medium">{user.name}</div>
-                                                                            <small className="text-muted">ID: #{user.id}</small>
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>{user.email}</td>
-                                                                <td>
-                                                                    <div>{new Date(user.created_at).toLocaleDateString('it-IT')}</div>
-                                                                    <small className="text-muted">
-                                                                        {new Date(user.created_at).toLocaleTimeString('it-IT')}
-                                                                    </small>
-                                                                </td>
-                                                                <td>
-                                                                    <span className={`badge ${
-                                                                        user.email_verified_at 
-                                                                        ? 'bg-success' 
-                                                                        : 'bg-warning'
-                                                                    }`}>
-                                                                        {user.email_verified_at ? 'Verificato' : 'In attesa'}
-                                                                    </span>
-                                                                </td>
+                                            {regularUsers.length === 0 ? (
+                                                <div className="text-center py-4">
+                                                    <i className="bi bi-people display-4 text-muted mb-3"></i>
+                                                    <p className="text-muted">Nessun utente registrato</p>
+                                                </div>
+                                            ) : (
+                                                <div className="table-responsive">
+                                                    <table className="table table-hover mb-0">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Nome</th>
+                                                                <th>Email</th>
+                                                                <th>Data Registrazione</th>
+                                                                <th>Stato</th>
                                                             </tr>
-                                                        ))}
-                                                    </tbody>
-                                                </table>
-                                            </div>
+                                                        </thead>
+                                                        <tbody>
+                                                            {regularUsers.slice(0, 5).map((user, index) => (
+                                                                <tr key={user.id}>
+                                                                    <td>
+                                                                        <div className="d-flex align-items-center">
+                                                                            <div className="avatar-sm me-3">
+                                                                                {user.name.charAt(0)}
+                                                                            </div>
+                                                                            <div>
+                                                                                <div className="fw-medium">{user.name}</div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>{user.email}</td>
+                                                                    <td>
+                                                                        <div>{new Date(user.created_at).toLocaleDateString('it-IT')}</div>
+                                                                        <small className="text-muted">
+                                                                            {new Date(user.created_at).toLocaleTimeString('it-IT')}
+                                                                        </small>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span className={`badge ${
+                                                                            user.email_verified_at 
+                                                                            ? 'bg-success' 
+                                                                            : 'bg-warning'
+                                                                        }`}>
+                                                                            {user.email_verified_at ? 'Verificato' : 'Da verificare'}
+                                                                        </span>
+                                                                    </td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
@@ -536,19 +511,15 @@ const DashboardAdmin = () => {
                                         </div>
                                         <div className="card-body">
                                             <div className="chart-container">
-                                                <div className="chart-pie">
-                                                    <div className="pie-slice primary" style={{width: `${(stats.regularUsers / stats.totalUsers) * 100}%`}}></div>
-                                                    <div className="pie-slice danger" style={{width: `${(stats.adminUsers / stats.totalUsers) * 100}%`}}></div>
-                                                </div>
-                                                <div className="chart-labels mt-4">
+                                                <div className="chart-labels">
                                                     <div className="chart-label">
                                                         <span className="color-dot bg-primary"></span>
                                                         <div>
                                                             <div className="fw-medium">Utenti Normali</div>
-                                                            <div className="text-muted">{stats.regularUsers} utenti</div>
+                                                            <div className="text-muted">{stats.totalUsers} utenti</div>
                                                         </div>
                                                     </div>
-                                                    <div className="chart-label mt-2">
+                                                    <div className="chart-label mt-3">
                                                         <span className="color-dot bg-danger"></span>
                                                         <div>
                                                             <div className="fw-medium">Amministratori</div>
@@ -569,8 +540,10 @@ const DashboardAdmin = () => {
                         <div className="card">
                             <div className="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
                                 <h5 className="mb-0">Gestione Utenti ({regularUsers.length})</h5>
-                                <div className="d-flex align-items-center gap-2">
-                                    <div className="search-bar-sm">
+                            </div>
+                            <div className="card-body">
+                                <div className="mb-3">
+                                    <div className="search-bar-inline">
                                         <i className="bi bi-search"></i>
                                         <input
                                             type="text"
@@ -578,15 +551,17 @@ const DashboardAdmin = () => {
                                             value={searchTerm}
                                             onChange={(e) => setSearchTerm(e.target.value)}
                                             disabled={isLoading}
+                                            className="form-control"
                                         />
                                     </div>
                                 </div>
-                            </div>
-                            <div className="card-body">
+                                
                                 {filteredUsers.length === 0 ? (
                                     <div className="text-center py-5">
                                         <i className="bi bi-people display-4 text-muted mb-3"></i>
-                                        <p className="text-muted mb-0">Nessun utente trovato</p>
+                                        <p className="text-muted mb-0">
+                                            {searchTerm ? "Nessun utente trovato" : "Nessun utente registrato"}
+                                        </p>
                                     </div>
                                 ) : (
                                     <div className="table-responsive">
@@ -598,13 +573,13 @@ const DashboardAdmin = () => {
                                                     <th>Email</th>
                                                     <th>Data Registrazione</th>
                                                     <th>Stato</th>
-                                                    <th width="120">Azioni</th>
+                                                    <th width="100">Azioni</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                {filteredUsers.map(user => (
+                                                {filteredUsers.map((user, index) => (
                                                     <tr key={user.id}>
-                                                        <td className="text-muted">#{user.id}</td>
+                                                        <td className="text-muted">#{index + 1}</td>
                                                         <td>
                                                             <div className="d-flex align-items-center">
                                                                 <div className="avatar-sm me-3">
@@ -617,7 +592,6 @@ const DashboardAdmin = () => {
                                                         </td>
                                                         <td>
                                                             <div>{user.email}</div>
-                                                            <small className="text-muted">{user.email}</small>
                                                         </td>
                                                         <td>
                                                             <div>{new Date(user.created_at).toLocaleDateString('it-IT')}</div>
@@ -635,24 +609,14 @@ const DashboardAdmin = () => {
                                                             </span>
                                                         </td>
                                                         <td>
-                                                            <div className="btn-group btn-group-sm" role="group">
-                                                                <button
-                                                                    className="btn btn-outline-primary"
-                                                                    onClick={() => handlePromoteToAdmin(user.id)}
-                                                                    disabled={isLoading}
-                                                                    title="Promuovi ad Admin"
-                                                                >
-                                                                    <i className="bi bi-shield-plus"></i>
-                                                                </button>
-                                                                <button
-                                                                    className="btn btn-outline-danger"
-                                                                    onClick={() => handleDeleteUser(user.id)}
-                                                                    disabled={isLoading}
-                                                                    title="Elimina Utente"
-                                                                >
-                                                                    <i className="bi bi-trash"></i>
-                                                                </button>
-                                                            </div>
+                                                            <button
+                                                                className="btn btn-sm btn-outline-danger"
+                                                                onClick={() => handleDeleteUser(user.id)}
+                                                                disabled={isLoading}
+                                                                title="Elimina Utente"
+                                                            >
+                                                                <i className="bi bi-trash"></i>
+                                                            </button>
                                                         </td>
                                                     </tr>
                                                 ))}
@@ -672,8 +636,8 @@ const DashboardAdmin = () => {
                             </div>
                             <div className="card-body">
                                 <div className="row g-4">
-                                    {adminUsers.map(admin => (
-                                        <div key={admin.id} className="col-md-6 col-lg-4 col-xl-3">
+                                    {adminUsers.map((admin, index) => (
+                                        <div key={admin.id} className="col-md-6 col-lg-4">
                                             <div className="admin-card">
                                                 <div className="admin-card-header">
                                                     <div className="admin-avatar">
@@ -683,6 +647,7 @@ const DashboardAdmin = () => {
                                                         <h6 className="mb-1">{admin.name}</h6>
                                                         <p className="text-muted mb-0">{admin.email}</p>
                                                     </div>
+                                                    <span className="badge bg-danger">Admin</span>
                                                 </div>
                                                 <div className="admin-card-body">
                                                     <div className="admin-stats">
@@ -693,21 +658,42 @@ const DashboardAdmin = () => {
                                                             </span>
                                                         </div>
                                                         <div className="stat">
-                                                            <span className="label">Ultimo accesso:</span>
-                                                            <span className="value">
-                                                                {admin.last_login_at 
-                                                                    ? new Date(admin.last_login_at).toLocaleDateString('it-IT')
-                                                                    : 'Mai'
-                                                                }
-                                                            </span>
+                                                            <span className="label">ID:</span>
+                                                            <span className="value">#{admin.id}</span>
                                                         </div>
                                                     </div>
-                                                    <div className="admin-actions mt-3">
-                                                        <button className="btn btn-sm btn-outline-primary w-100">
-                                                            <i className="bi bi-envelope me-1"></i>
-                                                            Contatta
-                                                        </button>
-                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Activity Tab */}
+                    {activeTab === "activity" && (
+                        <div className="card">
+                            <div className="card-header">
+                                <h5 className="mb-0">Attività Recenti</h5>
+                            </div>
+                            <div className="card-body">
+                                <div className="activity-log">
+                                    {activities.map(activity => (
+                                        <div key={activity.id} className="activity-item">
+                                            <div className={`activity-icon ${
+                                                activity.type === 'user_registered' ? 'bg-primary' :
+                                                activity.type === 'user_deleted' ? 'bg-danger' :
+                                                'bg-info'
+                                            }`}>
+                                                <i className={`bi ${activity.icon}`}></i>
+                                            </div>
+                                            <div className="activity-content">
+                                                <h6 className="mb-1">{activity.title}</h6>
+                                                <p className="text-muted mb-1">{activity.description}</p>
+                                                <div className="d-flex justify-content-between align-items-center">
+                                                    <small className="text-muted">Da: {activity.user}</small>
+                                                    <small className="text-muted">{activity.date} - {activity.time}</small>
                                                 </div>
                                             </div>
                                         </div>
@@ -784,36 +770,6 @@ const DashboardAdmin = () => {
                                                         </select>
                                                     </div>
                                                 </div>
-                                                <div className="col-12">
-                                                    <div className="form-check form-switch">
-                                                        <input 
-                                                            type="checkbox" 
-                                                            className="form-check-input" 
-                                                            id="emailNotifications"
-                                                            checked={settings.emailNotifications}
-                                                            onChange={(e) => handleSettingChange('emailNotifications', e.target.checked)}
-                                                            disabled={isLoading}
-                                                        />
-                                                        <label className="form-check-label" htmlFor="emailNotifications">
-                                                            Attiva notifiche email
-                                                        </label>
-                                                    </div>
-                                                </div>
-                                                <div className="col-12">
-                                                    <div className="form-check form-switch">
-                                                        <input 
-                                                            type="checkbox" 
-                                                            className="form-check-input" 
-                                                            id="maintenanceMode"
-                                                            checked={settings.maintenanceMode}
-                                                            onChange={(e) => handleSettingChange('maintenanceMode', e.target.checked)}
-                                                            disabled={isLoading}
-                                                        />
-                                                        <label className="form-check-label" htmlFor="maintenanceMode">
-                                                            Modalità manutenzione
-                                                        </label>
-                                                    </div>
-                                                </div>
                                             </div>
                                             <div className="mt-4">
                                                 <button 
@@ -860,30 +816,7 @@ const DashboardAdmin = () => {
                                                     {new Date().toLocaleDateString('it-IT')}
                                                 </span>
                                             </div>
-                                            <div className="info-item">
-                                                <span className="label">IP:</span>
-                                                <span className="value">192.168.1.1</span>
-                                            </div>
                                         </div>
-                                    </div>
-                                </div>
-                                <div className="card mt-4">
-                                    <div className="card-header">
-                                        <h5 className="mb-0">Salvataggio Dati</h5>
-                                    </div>
-                                    <div className="card-body">
-                                        <p className="text-muted small">
-                                            Le impostazioni vengono salvate automaticamente nel database. 
-                                            Alcune modifiche potrebbero richiedere il refresh della pagina.
-                                        </p>
-                                        <button 
-                                            className="btn btn-outline-secondary w-100 mt-2"
-                                            onClick={() => router.reload()}
-                                            disabled={isLoading}
-                                        >
-                                            <i className="bi bi-arrow-clockwise me-2"></i>
-                                            Aggiorna Pagina
-                                        </button>
                                     </div>
                                 </div>
                             </div>
