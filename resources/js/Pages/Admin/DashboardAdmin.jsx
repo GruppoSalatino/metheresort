@@ -26,7 +26,7 @@ const DashboardAdmin = () => {
         email: auth?.user?.email || '',
         currentPassword: '',
         newPassword: '',
-        confirmPassword: ''
+        newPassword_confirmation: ''
     });
 
     // Filtra utenti per ruolo
@@ -129,9 +129,6 @@ const DashboardAdmin = () => {
                 onStart: () => setIsLoading(true),
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
-                onSuccess: () => {
-                    toast.success("Utente eliminato con successo!");
-                }
             });
         }
     };
@@ -144,13 +141,6 @@ const DashboardAdmin = () => {
             onStart: () => setIsLoading(true),
             onFinish: () => setIsLoading(false),
             preserveScroll: true,
-            onSuccess: () => {
-                toast.success("Impostazioni salvate con successo!");
-                router.reload({ only: ['settings'] });
-            },
-            onError: (errors) => {
-                toast.error("Errore nel salvataggio delle impostazioni");
-            }
         });
     };
 
@@ -165,20 +155,30 @@ const DashboardAdmin = () => {
     // Gestione modifica profilo
     const handleProfileEdit = (e) => {
         e.preventDefault();
-        setIsLoading(true);
         
-        // Simulazione salvataggio (sostituisci con chiamata API reale)
-        setTimeout(() => {
-            setIsLoading(false);
-            setShowProfileEdit(false);
-            setProfileForm({
-                ...profileForm,
-                currentPassword: '',
-                newPassword: '',
-                confirmPassword: ''
-            });
-            toast.success('Profilo aggiornato con successo!');
-        }, 1000);
+        // Rimuovi la password di conferma dall'oggetto da inviare
+        const formData = { ...profileForm };
+        delete formData.confirmPassword; // Rimuovi il campo confirmPassword
+        
+        router.post('/admin/profile/update', formData, {
+            onStart: () => setIsLoading(true),
+            onFinish: () => setIsLoading(false),
+            preserveScroll: true,
+            onSuccess: () => {
+                setShowProfileEdit(false);
+                setProfileForm({
+                    ...profileForm,
+                    currentPassword: '',
+                    newPassword: '',
+                    newPassword_confirmation: ''
+                });
+                // Ricarica i dati dell'utente dopo l'aggiornamento
+                router.reload({ 
+                    only: ['auth'],
+                    preserveScroll: true 
+                });
+            },
+        });
     };
 
     // Gestione cambio dati profilo
@@ -188,6 +188,17 @@ const DashboardAdmin = () => {
             [key]: value
         }));
     };
+
+    // Quando il componente si monta, aggiorna i dati del profilo dai props
+    useEffect(() => {
+        if (auth?.user) {
+            setProfileForm(prev => ({
+                ...prev,
+                name: auth.user.name,
+                email: auth.user.email
+            }));
+        }
+    }, [auth?.user]);
 
     // Statistiche calcolate dai dati reali
     const stats = {
@@ -315,6 +326,9 @@ const DashboardAdmin = () => {
                                         disabled={isLoading}
                                         placeholder="Lascia vuoto se non vuoi cambiare la password"
                                     />
+                                    <small className="text-muted">
+                                        Inserisci solo se vuoi cambiare la password
+                                    </small>
                                 </div>
                                 <div className="mb-3">
                                     <label className="form-label">Nuova Password</label>
@@ -324,6 +338,7 @@ const DashboardAdmin = () => {
                                         value={profileForm.newPassword}
                                         onChange={(e) => handleProfileChange('newPassword', e.target.value)}
                                         disabled={isLoading}
+                                        placeholder="Minimo 8 caratteri"
                                     />
                                 </div>
                                 <div className="mb-3">
@@ -331,8 +346,8 @@ const DashboardAdmin = () => {
                                     <input
                                         type="password"
                                         className="form-control"
-                                        value={profileForm.confirmPassword}
-                                        onChange={(e) => handleProfileChange('confirmPassword', e.target.value)}
+                                        value={profileForm.newPassword_confirmation}
+                                        onChange={(e) => handleProfileChange('newPassword_confirmation', e.target.value)}
                                         disabled={isLoading}
                                     />
                                 </div>

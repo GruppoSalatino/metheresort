@@ -29,10 +29,8 @@ class SettingsController extends Controller
         ]);
 
         if ($validator->fails()) {
-            return response()->json([
-                'errors' => $validator->errors(),
-                'message' => 'Errore di validazione'
-            ], 422);
+            // Per Inertia, ritorna con gli errori
+            return back()->withErrors($validator)->withInput();
         }
 
         $validated = $validator->validated();
@@ -47,9 +45,7 @@ class SettingsController extends Controller
         Cache::forget('email_notifications');
         Cache::forget('maintenance_mode');
 
-        return response()->json([
-            'message' => 'Impostazioni salvate con successo!',
-            'settings' => $validated
-        ]);
+        // Per Inertia, usa back() con flash message
+        return back()->with('success', 'Impostazioni salvate con successo!');
     }
 }

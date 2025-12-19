@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuthAdminController;
 use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -59,6 +60,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     
     // Logout admin
     Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
+    
+    // Gestione profilo
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
     
     // Gestione utenti
     Route::prefix('users')->name('users.')->group(function () {
