@@ -11,7 +11,7 @@ class DashboardAdminController extends Controller
 {
     public function index()
     {
-        $users = User::select('id', 'name', 'email', 'is_admin', 'email_verified_at', 'created_at', 'updated_at')
+        $users = User::select('id', 'name', 'email', 'is_admin', 'created_at', 'updated_at')
             ->orderBy('created_at', 'desc')
             ->get();
         
