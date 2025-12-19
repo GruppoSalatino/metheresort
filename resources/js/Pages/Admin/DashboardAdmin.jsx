@@ -29,20 +29,71 @@ const DashboardAdmin = () => {
         newPassword_confirmation: ''
     });
 
-    // Stato per le attività - Solo attività reali
-    const [activities, setActivities] = useState([
-        {
-            id: 1,
-            type: 'user_registered',
-            title: 'Nuovo utente registrato',
-            description: 'Un nuovo utente si è registrato al sistema',
-            user: users[0]?.name || 'Utente Test',
-            date: new Date().toLocaleDateString('it-IT'),
-            time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-            icon: 'bi-person-plus',
-            isRecent: true
+    // Inizializza le attività dal localStorage o crea attività iniziali basate sugli utenti reali
+    const [activities, setActivities] = useState(() => {
+        // Prova a caricare dal localStorage
+        const savedActivities = localStorage.getItem('adminActivities');
+        if (savedActivities) {
+            try {
+                const parsed = JSON.parse(savedActivities);
+                // Converti le stringhe di data in oggetti Date se necessario
+                return parsed.map(activity => ({
+                    ...activity,
+                    // Se abbiamo una proprietà timestamp, usala per ricostruire la data
+                    ...(activity.timestamp && {
+                        date: new Date(activity.timestamp).toLocaleDateString('it-IT'),
+                        time: new Date(activity.timestamp).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })
+                    })
+                }));
+            } catch (e) {
+                console.error('Errore nel parsing delle attività salvate:', e);
+            }
         }
-    ]);
+        
+        // Se non ci sono attività salvate, crea attività basate sugli utenti reali
+        const initialActivities = [];
+        
+        // Aggiungi un'attività per ogni utente registrato (più recente primo)
+        const recentUsers = users
+            .filter(user => !user.is_admin)
+            .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+            .slice(0, 3); // Prendi i 3 utenti più recenti
+        
+        recentUsers.forEach((user, index) => {
+            const userDate = new Date(user.created_at);
+            initialActivities.push({
+                id: Date.now() + index, // ID unico basato sul timestamp
+                type: 'user_registered',
+                title: 'Nuovo utente registrato',
+                description: `Un nuovo utente "${user.name}" si è registrato al sistema`,
+                user: user.name,
+                timestamp: user.created_at, // Salva il timestamp originale
+                date: userDate.toLocaleDateString('it-IT'),
+                time: userDate.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                icon: 'bi-person-plus',
+                isRecent: true
+            });
+        });
+        
+        return initialActivities;
+    });
+
+    // Salva le attività nel localStorage ogni volta che cambiano
+    useEffect(() => {
+        // Salva solo i dati essenziali
+        const activitiesToSave = activities.map(activity => ({
+            id: activity.id,
+            type: activity.type,
+            title: activity.title,
+            description: activity.description,
+            user: activity.user,
+            timestamp: activity.timestamp || new Date().toISOString(),
+            icon: activity.icon,
+            isRecent: activity.isRecent
+        }));
+        
+        localStorage.setItem('adminActivities', JSON.stringify(activitiesToSave));
+    }, [activities]);
 
     // Filtra utenti per ruolo
     const regularUsers = users.filter(user => !user.is_admin);
@@ -151,10 +202,34 @@ const DashboardAdmin = () => {
     // Funzione per eliminare utente
     const handleDeleteUser = (userId) => {
         if (window.confirm("Sei sicuro di voler eliminare questo utente? Gli ID verranno riordinati.")) {
+            const userToDelete = regularUsers.find(user => user.id === userId);
+            
             router.delete(`/admin/users/${userId}`, {
                 onStart: () => setIsLoading(true),
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
+                onSuccess: () => {
+                    // Aggiungi un'attività di eliminazione
+                    const newActivity = {
+                        id: Date.now(),
+                        type: 'user_deleted',
+                        title: 'Utente eliminato',
+                        description: `L'utente "${userToDelete?.name || 'Utente'}" è stato rimosso dal sistema`,
+                        user: auth?.user?.name || 'Admin',
+                        timestamp: new Date().toISOString(),
+                        date: new Date().toLocaleDateString('it-IT'),
+                        time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                        icon: 'bi-person-dash',
+                        isRecent: true
+                    };
+                    
+                    setActivities(prev => [newActivity, ...prev]);
+                    
+                    toast.success("Utente eliminato con successo!", {
+                        position: "top-right",
+                        autoClose: 3000,
+                    });
+                },
             });
         }
     };
@@ -167,6 +242,23 @@ const DashboardAdmin = () => {
             onStart: () => setIsLoading(true),
             onFinish: () => setIsLoading(false),
             preserveScroll: true,
+            onSuccess: () => {
+                // Aggiungi un'attività di modifica impostazioni
+                const newActivity = {
+                    id: Date.now(),
+                    type: 'settings_updated',
+                    title: 'Impostazioni aggiornate',
+                    description: 'Le impostazioni del sistema sono state modificate',
+                    user: auth?.user?.name || 'Admin',
+                    timestamp: new Date().toISOString(),
+                    date: new Date().toLocaleDateString('it-IT'),
+                    time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                    icon: 'bi-gear',
+                    isRecent: true
+                };
+                
+                setActivities(prev => [newActivity, ...prev]);
+            },
         });
     };
 
@@ -198,6 +290,23 @@ const DashboardAdmin = () => {
                     newPassword: '',
                     newPassword_confirmation: ''
                 });
+                
+                // Aggiungi un'attività di modifica profilo
+                const newActivity = {
+                    id: Date.now(),
+                    type: 'profile_updated',
+                    title: 'Profilo aggiornato',
+                    description: 'Il profilo amministratore è stato modificato',
+                    user: auth?.user?.name || 'Admin',
+                    timestamp: new Date().toISOString(),
+                    date: new Date().toLocaleDateString('it-IT'),
+                    time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                    icon: 'bi-person-check',
+                    isRecent: true
+                };
+                
+                setActivities(prev => [newActivity, ...prev]);
+                
                 // Ricarica i dati dell'utente dopo l'aggiornamento
                 router.reload({ 
                     only: ['auth'],
@@ -970,6 +1079,7 @@ const DashboardAdmin = () => {
                                                                 activity.type === 'user_deleted' ? 'bg-danger' :
                                                                 activity.type === 'user_verified' ? 'bg-success' :
                                                                 activity.type === 'profile_updated' ? 'bg-success' :
+                                                                activity.type === 'settings_updated' ? 'bg-info' :
                                                                 'bg-info'
                                                             }`}>
                                                                 <i className={`bi ${activity.icon}`}></i>
@@ -1040,6 +1150,7 @@ const DashboardAdmin = () => {
                                                                 activity.type === 'user_deleted' ? 'bg-danger' :
                                                                 activity.type === 'user_verified' ? 'bg-success' :
                                                                 activity.type === 'profile_updated' ? 'bg-success' :
+                                                                activity.type === 'settings_updated' ? 'bg-info' :
                                                                 'bg-info'
                                                             }`}>
                                                                 <i className={`bi ${activity.icon}`}></i>
