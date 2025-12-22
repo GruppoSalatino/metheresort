@@ -30,7 +30,7 @@ class AuthController extends Controller
             'is_admin' => false,
         ]);
 
-        return redirect()->route('login')->with('success', 'Registrazione completata, puoi fare il login.');
+        return redirect()->route('login-user')->with('success', 'Registrazione completata, puoi fare il login.');
     }
 
     public function showLoginForm()
@@ -70,6 +70,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect('/login-user');
     }
 }
