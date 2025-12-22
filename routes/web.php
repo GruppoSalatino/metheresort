@@ -51,7 +51,7 @@ Route::middleware('guest')->prefix('admin')->group(function () {
 });
 
 // Area admin protetta
-Route::middleware(['auth:admin', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard principale
     Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');
     

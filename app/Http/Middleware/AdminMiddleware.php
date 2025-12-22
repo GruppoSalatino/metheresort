@@ -5,40 +5,37 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
 
 class AdminMiddleware
 {
     /**
      * Handle an incoming request.
      *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \Closure  $next
      * @return mixed
      */
     public function handle(Request $request, Closure $next)
     {
-        // Controlla guard admin
-        if (! Auth::guard('admin')->check()) {
-
-            // Se sei loggato come utente normale ma non admin, logout e redirect
-            if (Auth::guard('web')->check()) {
-                Auth::guard('web')->logout();
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
-            }
-
+        // 1. Verifica se l'utente è autenticato
+        if (!Auth::check()) {
             return redirect()->route('admin.login')->withErrors([
-                'message' => 'Devi effettuare il login come admin per accedere.',
+                'message' => 'Devi effettuare il login per accedere all\'area amministrativa.'
             ]);
         }
 
-        $user = Auth::guard('admin')->user();
-
-        if (! $user->is_admin) {
-            Auth::guard('admin')->logout();
+        // 2. Verifica se l'utente è un amministratore
+        if (!Auth::user()->is_admin) {
+            // Logout per sicurezza
+            Auth::logout();
+            
+            // Invalida la sessione
             $request->session()->invalidate();
             $request->session()->regenerateToken();
-
+            
             return redirect()->route('admin.login')->withErrors([
-                'message' => 'Accesso negato. Solo gli admin possono entrare.',
+                'message' => 'Accesso negato. Solo gli amministratori possono accedere a questa area.'
             ]);
         }
 
