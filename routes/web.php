@@ -29,11 +29,10 @@ Route::get('/contatti', fn () => Inertia::render('Contatti'));
 Route::get('/faq', fn () => Inertia::render('FAQ'));
 
 // --- UTENTI NORMALE ---
-// Registrazione
+// Registrazione e Login PUNTUALI (senza middleware guest)
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
 
-// Login/logout utenti
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -44,8 +43,8 @@ Route::middleware('auth')->group(function () {
 });
 
 // --- ADMIN ---
-// Login admin (solo per non autenticati)
-Route::middleware('guest')->prefix('admin')->group(function () {
+// Login admin - CONTROLLATO NEL CONTROLLER invece che con middleware
+Route::prefix('admin')->group(function () {
     Route::get('/login', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
     Route::post('/login', [AuthAdminController::class, 'login']);
 });
@@ -54,6 +53,7 @@ Route::middleware('guest')->prefix('admin')->group(function () {
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard principale
     Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard.alt');
     
     // Statistiche
     Route::get('/stats', [DashboardAdminController::class, 'stats'])->name('stats');
