@@ -16,11 +16,6 @@ use App\Http\Controllers\Admin\ProfileController;
 |--------------------------------------------------------------------------
 */
 
-// Route di fallback richiesta da Laravel
-Route::get('/login', function () {
-    return redirect()->route('login-user');
-})->name('login');
-
 Route::get('/', fn () => Inertia::render('Welcome'))->name('home');
 
 // Villette
