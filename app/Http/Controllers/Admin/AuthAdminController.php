@@ -10,47 +10,81 @@ use Inertia\Inertia;
 
 class AuthAdminController extends Controller
 {
+    // Mostra il form di login admin
     public function showLoginForm()
     {
-        if (Auth::guard('admin')->check()) {
+        // Se l'utente è già autenticato e admin, redirect alla dashboard
+        if (Auth::check() && Auth::user()->is_admin) {
             return redirect()->route('admin.dashboard');
         }
-
+        
         return Inertia::render('Admin/LoginAdmin');
     }
 
+    // Login admin
     public function login(Request $request)
     {
-        $credentials = $request->validate([
+        // Validazione dei campi
+        $request->validate([
             'email' => 'required|email',
             'password' => 'required',
         ]);
 
-        if (!Auth::guard('admin')->attempt($credentials, $request->filled('remember'))) {
-            return back()->withErrors(['email' => 'Le credenziali non sono corrette.']);
+        $email = $request->email;
+        $password = $request->password;
+
+        // Trova l'utente prima del tentativo di login
+        $user = User::where('email', $email)->first();
+
+        // Utente non trovato
+        if (!$user) {
+            return back()->withErrors([
+                'email' => "L'email non è corretta",
+            ])->withInput($request->only('email'));
         }
 
+        // Tenta il login con le credenziali
+        if (!Auth::attempt(['email' => $email, 'password' => $password], $request->filled('remember'))) {
+            return back()->withErrors([
+                'password' => 'La password è errata',
+            ])->withInput($request->only('email'));
+        }
+
+        // Rigenera sessione per sicurezza (IMPORTANTE!)
         $request->session()->regenerate();
 
-        $user = Auth::guard('admin')->user();
-
-        if (!$user->is_admin) {
-            Auth::guard('admin')->logout();
+        // Controllo admin - recupera l'utente autenticato
+        $authenticatedUser = Auth::user();
+        
+        if (!$authenticatedUser->is_admin) {
+            Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
-            return back()->withErrors(['email' => 'Accesso negato. Solo gli admin possono entrare.']);
+            return back()->withErrors([
+                'email' => 'Accesso negato. Questa sezione è riservata agli amministratori',
+            ])->withInput($request->only('email'));
         }
 
-        return redirect()->route('admin.dashboard')->with('success', 'Accesso riuscito');
+        // Logout da altri dispositivi (opzionale, commenta se non vuoi)
+        // Auth::logoutOtherDevices($password);
+
+        // Accesso riuscito, reindirizza al dashboard
+        return redirect()
+            ->route('admin.dashboard')
+            ->with('success', 'Accesso eseguito con successo');
     }
 
+    // Logout admin
     public function logout(Request $request)
     {
-        Auth::guard('admin')->logout();
+        Auth::logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login')->with('success', 'Logout eseguito');
+        return redirect()
+            ->route('admin.login')
+            ->with('success', 'Logout eseguito con successo');
     }
 }

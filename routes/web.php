@@ -1,21 +1,15 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
-
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\AuthAdminController;
 use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ProfileController;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
-/*
-|--------------------------------------------------------------------------
-| PAGINE PUBBLICHE
-|--------------------------------------------------------------------------
-*/
-
+// --- PAGINE PUBBLICHE ---
 Route::get('/', fn () => Inertia::render('Welcome'))->name('home');
 
 // Villette
@@ -34,56 +28,52 @@ Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
 Route::get('/contatti', fn () => Inertia::render('Contatti'));
 Route::get('/faq', fn () => Inertia::render('FAQ'));
 
+// --- UTENTI NORMALE ---
+// Registrazione
+Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
 
-/*
-|--------------------------------------------------------------------------
-| AUTH UTENTI
-|--------------------------------------------------------------------------
-*/
-Route::middleware('guest:web')->group(function () {
-    Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
-    Route::post('/register', [AuthController::class, 'register']);
+// Login/logout utenti
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::get('/login-user', [AuthController::class, 'showLoginForm'])->name('login-user');
-    Route::post('/login-user', [AuthController::class, 'login']);
+// Area privata utenti
+Route::middleware('auth')->group(function () {
+    Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))->name('user.area-privata');
 });
 
-Route::middleware('auth:web')->group(function () {
-    Route::post('/logout-user', [AuthController::class, 'logout'])->name('logout-user');
-    Route::get('/area-privata', fn() => Inertia::render('Auth/AreaPrivata'))->name('user.area-privata');
-});
-
-/*
-|--------------------------------------------------------------------------
-| AUTH ADMIN
-|--------------------------------------------------------------------------
-*/
-Route::middleware('guest:admin')->prefix('admin')->group(function () {
+// --- ADMIN ---
+// Login admin (solo per non autenticati)
+Route::middleware('guest')->prefix('admin')->group(function () {
     Route::get('/login', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
     Route::post('/login', [AuthAdminController::class, 'login']);
 });
 
-/*
-|--------------------------------------------------------------------------
-| AREA ADMIN PROTETTA
-|--------------------------------------------------------------------------
-*/
-Route::middleware(['auth:admin', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+// Area admin protetta
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    // Dashboard principale
     Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');
+    
+    // Statistiche
     Route::get('/stats', [DashboardAdminController::class, 'stats'])->name('stats');
+    
+    // Logout admin
     Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
-
-    // Altre route admin
+    
+    // Gestione profilo
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+    
+    // Gestione utenti
     Route::prefix('users')->name('users.')->group(function () {
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
         Route::put('/{user}/promote', [UserController::class, 'promote'])->name('promote');
         Route::put('/{user}/demote', [UserController::class, 'demote'])->name('demote');
     });
-
+    
+    // Impostazioni
     Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('/', [SettingsController::class, 'index'])->name('index');
         Route::post('/', [SettingsController::class, 'store'])->name('store');
     });
-
-    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
 });

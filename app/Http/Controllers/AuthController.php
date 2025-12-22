@@ -30,7 +30,7 @@ class AuthController extends Controller
             'is_admin' => false,
         ]);
 
-        return redirect()->route('login-user')->with('success', 'Registrazione completata, puoi fare il login.');
+        return redirect()->route('login')->with('success', 'Registrazione completata, puoi fare il login.');
     }
 
     public function showLoginForm()
@@ -41,12 +41,21 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
+            'email' => ['required', 'email'],
+            'password' => ['required'],
         ]);
 
-        if (Auth::guard('web')->attempt($credentials)) {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            $user = Auth::user();
+
+            if ($user->is_admin) {
+                Auth::logout();
+
+                return Inertia::render('Errors/403-Forbidden');
+            }
+
+            // Reindirizza con i dati dell'utente già caricati
             return redirect()->intended(route('user.area-privata'));
         }
 
@@ -57,10 +66,10 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        Auth::guard('web')->logout();
+        Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login-user');
+        return redirect('/login');
     }
 }
