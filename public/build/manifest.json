@@ -13,23 +13,13 @@
     "file": "assets/AuthPages-DnJI3UMb.css",
     "src": "_AuthPages-DnJI3UMb.css"
   },
-  "_CtaBookingBtn-DVCu7XJ0.css": {
-    "file": "assets/CtaBookingBtn-DVCu7XJ0.css",
-    "src": "_CtaBookingBtn-DVCu7XJ0.css"
+  "_CtaBookingBtn-3ThTFxDS.css": {
+    "file": "assets/CtaBookingBtn-3ThTFxDS.css",
+    "src": "_CtaBookingBtn-3ThTFxDS.css"
   },
-  "_CtaBookingBtn-M79PQ-Os.js": {
-    "file": "assets/CtaBookingBtn-M79PQ-Os.js",
+  "_CtaBookingBtn-CN-0MGGH.js": {
+    "file": "assets/CtaBookingBtn-CN-0MGGH.js",
     "name": "CtaBookingBtn",
-    "imports": [
-      "resources/js/app.jsx"
-    ],
-    "css": [
-      "assets/CtaBookingBtn-DVCu7XJ0.css"
-    ]
-  },
-  "_Footer-CTxnd4yI.js": {
-    "file": "assets/Footer-CTxnd4yI.js",
-    "name": "Footer",
     "imports": [
       "resources/js/app.jsx"
     ],
@@ -40,7 +30,7 @@
       "resources/i18n/it/welcome.json"
     ],
     "css": [
-      "assets/Footer-Clw6AGSN.css"
+      "assets/CtaBookingBtn-3ThTFxDS.css"
     ],
     "assets": [
       "assets/ajax-loader-BcnMEykj.gif",
@@ -50,19 +40,29 @@
       "assets/slick-BlzDm7g2.svg"
     ]
   },
-  "_Footer-Clw6AGSN.css": {
-    "file": "assets/Footer-Clw6AGSN.css",
-    "src": "_Footer-Clw6AGSN.css"
-  },
-  "_Villette-Ca8VxE7f.css": {
-    "file": "assets/Villette-Ca8VxE7f.css",
-    "src": "_Villette-Ca8VxE7f.css"
-  },
-  "_index-Ud97dQtD.js": {
-    "file": "assets/index-Ud97dQtD.js",
+  "_index-BMR9t-MR.js": {
+    "file": "assets/index-BMR9t-MR.js",
     "name": "index",
     "imports": [
       "resources/js/app.jsx"
+    ]
+  },
+  "_index-DMBxUVJn.js": {
+    "file": "assets/index-DMBxUVJn.js",
+    "name": "index",
+    "imports": [
+      "resources/js/app.jsx"
+    ]
+  },
+  "_villette-Ca8VxE7f.css": {
+    "file": "assets/villette-Ca8VxE7f.css",
+    "src": "_villette-Ca8VxE7f.css"
+  },
+  "_villette-iJIAZvBi.js": {
+    "file": "assets/villette-iJIAZvBi.js",
+    "name": "villette",
+    "css": [
+      "assets/villette-Ca8VxE7f.css"
     ]
   },
   "node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff": {
@@ -97,91 +97,68 @@
     "file": "assets/logo-methe-resort-DrZq66MU.png",
     "src": "public/images/logo-methe-resort.png"
   },
-  "resources/i18n/de/villette.json": {
-    "file": "assets/villette-QMVB1Nx1.js",
-    "name": "villette",
-    "src": "resources/i18n/de/villette.json",
-    "isDynamicEntry": true
-  },
   "resources/i18n/de/welcome.json": {
-    "file": "assets/welcome-r6s0NLKl.js",
+    "file": "assets/welcome-cr2E4m29.js",
     "name": "welcome",
     "src": "resources/i18n/de/welcome.json",
     "isDynamicEntry": true
   },
-  "resources/i18n/en/villette.json": {
-    "file": "assets/villette-C7INiF0D.js",
-    "name": "villette",
-    "src": "resources/i18n/en/villette.json",
-    "isDynamicEntry": true
-  },
   "resources/i18n/en/welcome.json": {
-    "file": "assets/welcome-Cw0d97tv.js",
+    "file": "assets/welcome-BxBEybo9.js",
     "name": "welcome",
     "src": "resources/i18n/en/welcome.json",
     "isDynamicEntry": true
   },
-  "resources/i18n/fr/villette.json": {
-    "file": "assets/villette-DG0yROvC.js",
-    "name": "villette",
-    "src": "resources/i18n/fr/villette.json",
-    "isDynamicEntry": true
-  },
   "resources/i18n/fr/welcome.json": {
-    "file": "assets/welcome-qRx4H1jO.js",
+    "file": "assets/welcome-xaTLDZSJ.js",
     "name": "welcome",
     "src": "resources/i18n/fr/welcome.json",
     "isDynamicEntry": true
   },
-  "resources/i18n/it/villette.json": {
-    "file": "assets/villette-yLERGuKT.js",
-    "name": "villette",
-    "src": "resources/i18n/it/villette.json",
-    "isDynamicEntry": true
-  },
   "resources/i18n/it/welcome.json": {
-    "file": "assets/welcome-Dvoqa6CD.js",
+    "file": "assets/welcome-CxB75WPj.js",
     "name": "welcome",
     "src": "resources/i18n/it/welcome.json",
     "isDynamicEntry": true
   },
   "resources/js/Pages/Admin/DashboardAdmin.jsx": {
-    "file": "assets/DashboardAdmin-B7u2TMdE.js",
+    "file": "assets/DashboardAdmin-CEqkr7a3.js",
     "name": "DashboardAdmin",
     "src": "resources/js/Pages/Admin/DashboardAdmin.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "resources/js/app.jsx"
+      "resources/js/app.jsx",
+      "_index-DMBxUVJn.js"
     ],
     "css": [
-      "assets/DashboardAdmin-Cc763Qli.css"
+      "assets/DashboardAdmin-BV8zcKH1.css"
     ]
   },
   "resources/js/Pages/Admin/LoginAdmin.jsx": {
-    "file": "assets/LoginAdmin-BFpAITLj.js",
+    "file": "assets/LoginAdmin-C8jEKShJ.js",
     "name": "LoginAdmin",
     "src": "resources/js/Pages/Admin/LoginAdmin.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-Ud97dQtD.js"
+      "_index-DMBxUVJn.js"
     ]
   },
   "resources/js/Pages/Auth/AreaPrivata.jsx": {
-    "file": "assets/AreaPrivata-CHbxCc0G.js",
+    "file": "assets/AreaPrivata-C92OmGr2.js",
     "name": "AreaPrivata",
     "src": "resources/js/Pages/Auth/AreaPrivata.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-Ud97dQtD.js"
+      "_index-BMR9t-MR.js"
     ],
     "css": [
       "assets/AreaPrivata-BNUlcjFl.css"
     ]
   },
   "resources/js/Pages/Auth/Login.jsx": {
-    "file": "assets/Login-VhZW8MCH.js",
+    "file": "assets/Login-B-1pmryl.js",
     "name": "Login",
     "src": "resources/js/Pages/Auth/Login.jsx",
     "isDynamicEntry": true,
@@ -191,139 +168,99 @@
     ]
   },
   "resources/js/Pages/Auth/Register.jsx": {
-    "file": "assets/Register-r26a3-44.js",
+    "file": "assets/Register-CSvleask.js",
     "name": "Register",
     "src": "resources/js/Pages/Auth/Register.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-Ud97dQtD.js",
+      "_index-BMR9t-MR.js",
       "_AuthPages-CIBkgWDT.js"
     ]
   },
   "resources/js/Pages/Errors/403-Forbidden.jsx": {
-    "file": "assets/403-Forbidden-CpIY95xk.js",
+    "file": "assets/403-Forbidden-N5c1t7-y.js",
     "name": "403-Forbidden",
     "src": "resources/js/Pages/Errors/403-Forbidden.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-Ud97dQtD.js"
+      "_index-BMR9t-MR.js"
     ],
     "css": [
       "assets/403-Forbidden-BHJzpkkA.css"
     ]
   },
   "resources/js/Pages/Villette/Malvasia.jsx": {
-    "file": "assets/Malvasia-DeH8rDga.js",
+    "file": "assets/Malvasia-8osbYk7n.js",
     "name": "Malvasia",
     "src": "resources/js/Pages/Villette/Malvasia.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_Footer-CTxnd4yI.js",
-      "_CtaBookingBtn-M79PQ-Os.js",
-      "resources/i18n/it/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/de/villette.json"
-    ],
-    "css": [
-      "assets/Villette-Ca8VxE7f.css"
+      "_CtaBookingBtn-CN-0MGGH.js",
+      "_villette-iJIAZvBi.js"
     ]
   },
   "resources/js/Pages/Villette/Minutolo.jsx": {
-    "file": "assets/Minutolo-YmWKuH6v.js",
+    "file": "assets/Minutolo-DOgBSXoy.js",
     "name": "Minutolo",
     "src": "resources/js/Pages/Villette/Minutolo.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_Footer-CTxnd4yI.js"
-    ],
-    "dynamicImports": [
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json"
-    ],
-    "css": [
-      "assets/Villette-Ca8VxE7f.css"
+      "_CtaBookingBtn-CN-0MGGH.js",
+      "_villette-iJIAZvBi.js"
     ]
   },
   "resources/js/Pages/Villette/Negroamaro.jsx": {
-    "file": "assets/Negroamaro-DVYYU3xF.js",
+    "file": "assets/Negroamaro-BWoWgo1C.js",
     "name": "Negroamaro",
     "src": "resources/js/Pages/Villette/Negroamaro.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_Footer-CTxnd4yI.js"
-    ],
-    "dynamicImports": [
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json"
-    ],
-    "css": [
-      "assets/Villette-Ca8VxE7f.css"
+      "_CtaBookingBtn-CN-0MGGH.js",
+      "_villette-iJIAZvBi.js"
     ]
   },
   "resources/js/Pages/Villette/Primitivo.jsx": {
-    "file": "assets/Primitivo-BQ5WM5v7.js",
+    "file": "assets/Primitivo-BLB_xWsa.js",
     "name": "Primitivo",
     "src": "resources/js/Pages/Villette/Primitivo.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_Footer-CTxnd4yI.js"
-    ],
-    "dynamicImports": [
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json"
-    ],
-    "css": [
-      "assets/Villette-Ca8VxE7f.css"
+      "_CtaBookingBtn-CN-0MGGH.js",
+      "_villette-iJIAZvBi.js"
     ]
   },
   "resources/js/Pages/Villette/Verdeca.jsx": {
-    "file": "assets/Verdeca-BQ5WM5v7.js",
+    "file": "assets/Verdeca-Dj84kQNM.js",
     "name": "Verdeca",
     "src": "resources/js/Pages/Villette/Verdeca.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_Footer-CTxnd4yI.js"
-    ],
-    "dynamicImports": [
-      "resources/i18n/de/villette.json",
-      "resources/i18n/en/villette.json",
-      "resources/i18n/fr/villette.json",
-      "resources/i18n/it/villette.json"
-    ],
-    "css": [
-      "assets/Villette-Ca8VxE7f.css"
+      "_CtaBookingBtn-CN-0MGGH.js",
+      "_villette-iJIAZvBi.js"
     ]
   },
   "resources/js/Pages/Welcome.jsx": {
-    "file": "assets/Welcome-Da-dRnYy.js",
+    "file": "assets/Welcome-BiNAuD_5.js",
     "name": "Welcome",
     "src": "resources/js/Pages/Welcome.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_Footer-CTxnd4yI.js",
-      "_CtaBookingBtn-M79PQ-Os.js"
+      "_CtaBookingBtn-CN-0MGGH.js"
     ],
     "css": [
       "assets/Welcome-Bi8MrNAg.css"
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-lsBCYO7v.js",
+    "file": "assets/app-Dy7Ax9ux.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
@@ -342,7 +279,7 @@
       "resources/js/Pages/Welcome.jsx"
     ],
     "css": [
-      "assets/app-DDixbGoM.css"
+      "assets/app-B_m0_j55.css"
     ],
     "assets": [
       "assets/bootstrap-icons-mSm7cUeB.woff2",
