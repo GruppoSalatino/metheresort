@@ -9,7 +9,7 @@ class Authenticate extends Middleware
     protected function redirectTo($request): ?string
     {
         if (! $request->expectsJson()) {
-            if ($request->is('admin/*') || $request->is('admin')) {
+            if ($request->is('admin') || $request->is('admin/*')) {
                 return route('admin.login');
             }
 

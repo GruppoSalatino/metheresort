@@ -41,8 +41,8 @@ Route::get('/faq', fn () => Inertia::render('FAQ'));
 |--------------------------------------------------------------------------
 */
 
-// Registrazione (solo guest)
-Route::middleware('guest')->group(function () {
+// Registrazione e login utenti (guest)
+Route::middleware('guest:web')->group(function () {
     Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
     Route::post('/register', [AuthController::class, 'register']);
 
@@ -52,11 +52,11 @@ Route::middleware('guest')->group(function () {
 
 // Logout utente
 Route::post('/logout-user', [AuthController::class, 'logout'])
-    ->middleware('auth')
+    ->middleware('auth:web')
     ->name('logout-user');
 
 // Area privata utente
-Route::middleware('auth')->group(function () {
+Route::middleware('auth:web')->group(function () {
     Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))
         ->name('user.area-privata');
 });
@@ -68,11 +68,10 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 
-// Login admin (solo guest)
-Route::middleware('guest')->prefix('admin')->group(function () {
+// Login admin (guest)
+Route::middleware('guest:admin')->prefix('admin')->group(function () {
     Route::get('/login', [AuthAdminController::class, 'showLoginForm'])
         ->name('admin.login');
-
     Route::post('/login', [AuthAdminController::class, 'login']);
 });
 
@@ -83,45 +82,30 @@ Route::middleware('guest')->prefix('admin')->group(function () {
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth', 'admin'])
-    ->prefix('admin')
-    ->name('admin.')
-    ->group(function () {
+Route::middleware(['auth:admin', 'admin'])->prefix('admin')->name('admin.')->group(function () {
 
-        // Dashboard
-        Route::get('/', [DashboardAdminController::class, 'index'])
-            ->name('dashboard');
+    // Dashboard
+    Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');
 
-        // Statistiche
-        Route::get('/stats', [DashboardAdminController::class, 'stats'])
-            ->name('stats');
+    // Statistiche
+    Route::get('/stats', [DashboardAdminController::class, 'stats'])->name('stats');
 
-        // Logout admin
-        Route::post('/logout', [AuthAdminController::class, 'logout'])
-            ->name('logout');
+    // Logout admin
+    Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
 
-        // Profilo admin
-        Route::post('/profile/update', [ProfileController::class, 'update'])
-            ->name('profile.update');
+    // Profilo admin
+    Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
 
-        // Gestione utenti
-        Route::prefix('users')->name('users.')->group(function () {
-            Route::delete('/{user}', [UserController::class, 'destroy'])
-                ->name('destroy');
-
-            Route::put('/{user}/promote', [UserController::class, 'promote'])
-                ->name('promote');
-
-            Route::put('/{user}/demote', [UserController::class, 'demote'])
-                ->name('demote');
-        });
-
-        // Impostazioni
-        Route::prefix('settings')->name('settings.')->group(function () {
-            Route::get('/', [SettingsController::class, 'index'])
-                ->name('index');
-
-            Route::post('/', [SettingsController::class, 'store'])
-                ->name('store');
-        });
+    // Gestione utenti
+    Route::prefix('users')->name('users.')->group(function () {
+        Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
+        Route::put('/{user}/promote', [UserController::class, 'promote'])->name('promote');
+        Route::put('/{user}/demote', [UserController::class, 'demote'])->name('demote');
     });
+
+    // Impostazioni
+    Route::prefix('settings')->name('settings.')->group(function () {
+        Route::get('/', [SettingsController::class, 'index'])->name('index');
+        Route::post('/', [SettingsController::class, 'store'])->name('store');
+    });
+});
