@@ -10,7 +10,7 @@ namespace App\Models {
      * @property string|null $remember_token
      * @property boolean $is_admin
      * @property string $password
-     * @property \Illuminate\Support\Carbon|null $email_verified_at
+     * @property string|null $email_verified_at
      * @property string $email
      * @property string $name
      * @property int $id
