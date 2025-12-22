@@ -197,14 +197,16 @@ const DashboardAdmin = () => {
 
     // Inizializza dark mode - SEMPRE CHIARO COME PREDEFINITO
     useEffect(() => {
+        // Inizializza sempre in modalità chiara
         setIsDarkMode(false);
         document.body.classList.remove('dark-mode');
+        
+        // Pulizia quando il componente viene smontato (logout)
+        return () => {
+            document.body.classList.remove('dark-mode');
+            localStorage.removeItem('darkMode');  // Salva dark mode in localStorage
+        };
     }, []);
-
-    // Salva dark mode in localStorage
-    useEffect(() => {
-        localStorage.setItem('darkMode', isDarkMode.toString());
-    }, [isDarkMode]);
 
     // Funzione per generare colori random per avatar
     const getAvatarColor = (userId, name) => {

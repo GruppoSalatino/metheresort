@@ -77,6 +77,7 @@ const LoginAdmin = () => {
             value={formData.email}
             onChange={handleChange}
             disabled={loading}
+            required
           />
           {serverErrors?.email && (
             <div className="invalid-feedback">{serverErrors.email}</div>
@@ -95,6 +96,7 @@ const LoginAdmin = () => {
               onChange={handleChange}
               style={{ paddingRight: "2.5rem" }}
               disabled={loading}
+              required
             />
             <button
               type="button"
