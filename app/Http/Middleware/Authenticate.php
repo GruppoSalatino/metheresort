@@ -3,18 +3,22 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Auth\Middleware\Authenticate as Middleware;
-use Illuminate\Http\Request;
 
 class Authenticate extends Middleware
 {
-    protected function redirectTo(Request $request): ?string
+    protected function redirectTo($request): ?string
     {
-        // 🔐 Area ADMIN
-        if ($request->is('admin/*')) {
-            return route('admin.login');
+        if (! $request->expectsJson()) {
+
+            // Se stai entrando nell'area admin
+            if ($request->is('admin/*') || $request->is('admin')) {
+                return route('admin.login');
+            }
+
+            // Login utenti normali
+            return route('login-user');
         }
 
-        // 👤 Area UTENTE
-        return route('login-user');
+        return null;
     }
 }
