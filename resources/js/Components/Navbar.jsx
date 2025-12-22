@@ -123,7 +123,7 @@ const Navbar = () => {
             >
                 <div className="container-fluid">
                     {/* Logo */}
-                    <Link className="navbar-brand" href="/">
+                    <Link className="navbar-brand" href="/home">
                         <img
                             src="images/logo-methe-resort.png"
                             alt="Methe Resort"
@@ -199,7 +199,7 @@ const Navbar = () => {
                     <div className="collapse navbar-collapse justify-content-end">
                         <ul className="navbar-nav mb-2 mb-lg-0">
                             <li className="nav-item">
-                                <Link className="nav-link" href="/">
+                                <Link className="nav-link" href="/home">
                                     {translations.HOME || "HOME"}
                                 </Link>
                             </li>

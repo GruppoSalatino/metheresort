@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 // --- PAGINE PUBBLICHE ---
-Route::get('/', fn () => Inertia::render('Welcome'))->name('home');
+Route::get('/home', fn () => Inertia::render('Welcome'))->name('home');
 
 // Villette
 Route::get('/malvasia', fn () => Inertia::render('Villette/Malvasia'));

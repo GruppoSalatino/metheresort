@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://test.metheresort.it/'),
+    'url' => env('APP_URL', 'http://test.metheresort.it'),
 
     /*
     |--------------------------------------------------------------------------
