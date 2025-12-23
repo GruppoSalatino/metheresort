@@ -546,6 +546,31 @@ body.dark-mode {
     color: inherit;
 }
 
+.nav-item .badge {
+    background: var(--primary-color);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 10px;
+    min-width: 24px;
+    text-align: center;
+}
+
+.badge.badge-primary {
+    background: var(--primary-color) !important;
+    color: white !important;
+}
+
+.badge.badge-danger {
+    background: var(--danger-color) !important;
+    color: white !important;
+}
+
+.admin-sidebar.collapsed .nav-item span,
+.admin-sidebar.collapsed .nav-item .badge {
+    display: none;
+}
+
 .sidebar-footer {
     padding: 1rem;
     border-top: 1px solid var(--border-color);
