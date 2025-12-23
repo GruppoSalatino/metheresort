@@ -4,18 +4,39 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../css/DashboardAdmin.css";
 
+// Funzione di inizializzazione dark mode
+const initializeDarkMode = () => {
+    if (typeof window === 'undefined') return false;
+    
+    const savedDarkMode = localStorage.getItem('darkMode');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    const isDark = savedDarkMode === 'true' || (savedDarkMode === null && prefersDark);
+    
+    if (isDark) {
+        document.body.classList.add('dark-mode');
+        document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+        document.body.classList.remove('dark-mode');
+        document.documentElement.setAttribute('data-theme', 'light');
+    }
+    
+    return isDark;
+};
+
 const DashboardAdmin = () => {
     const { props } = usePage();
     const { users = [], flash, auth, settings: initialSettings } = props;
     
     const [activeTab, setActiveTab] = useState("dashboard");
     const [isOffcanvasOpen, setIsOffcanvasOpen] = useState(false);
-    const [isDarkMode, setIsDarkMode] = useState(false);
+    const [isDarkMode, setIsDarkMode] = useState(() => initializeDarkMode());
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [isSidebarMobileOpen, setIsSidebarMobileOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [showProfileEdit, setShowProfileEdit] = useState(false);
+    const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
     const [settings, setSettings] = useState({
         siteName: initialSettings?.site_name || "Admin Panel",
         adminEmail: initialSettings?.admin_email || auth?.user?.email || "",
@@ -33,10 +54,30 @@ const DashboardAdmin = () => {
     // Ref per tracciare gli utenti già processati
     const processedUsersRef = useRef(new Set());
 
+    // Gestione responsive
+    useEffect(() => {
+        const handleResize = () => {
+            setWindowWidth(window.innerWidth);
+            
+            // Chiudi sidebar mobile/tablet quando si passa a desktop
+            if (window.innerWidth >= 768) {
+                setIsSidebarMobileOpen(false);
+            }
+            
+            // Chiudi offcanvas quando si passa a schermi più grandi
+            if (window.innerWidth >= 576) {
+                setIsOffcanvasOpen(false);
+            }
+        };
+
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
     // Funzione per gestire il cambio tab con chiusura sidebar su mobile
     const handleTabChange = (tab) => {
         setActiveTab(tab);
-        if (window.innerWidth < 1200) {
+        if (windowWidth < 768) {
             setIsSidebarMobileOpen(false);
             setIsOffcanvasOpen(false);
         }
@@ -44,6 +85,8 @@ const DashboardAdmin = () => {
 
     // Inizializza le attività dal localStorage
     const [activities, setActivities] = useState(() => {
+        if (typeof window === 'undefined') return [];
+        
         const savedActivities = localStorage.getItem('adminActivities');
         if (savedActivities) {
             try {
@@ -85,6 +128,8 @@ const DashboardAdmin = () => {
 
     // Salva le attività nel localStorage ogni volta che cambiano
     useEffect(() => {
+        if (typeof window === 'undefined') return;
+        
         const activitiesToSave = activities.map(activity => ({
             id: activity.id,
             type: activity.type,
@@ -195,18 +240,27 @@ const DashboardAdmin = () => {
         }
     }, [flash]);
 
-    // Inizializza dark mode - SEMPRE CHIARO COME PREDEFINITO
+    // Gestione dark mode completa
     useEffect(() => {
-        // Inizializza sempre in modalità chiara
-        setIsDarkMode(false);
-        document.body.classList.remove('dark-mode');
-        
-        // Pulizia quando il componente viene smontato (logout)
-        return () => {
-            document.body.classList.remove('dark-mode');
-            localStorage.removeItem('darkMode');  // Salva dark mode in localStorage
+        // Aggiungi listener per le preferenze di sistema
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const handleChange = (e) => {
+            if (!localStorage.getItem('darkMode')) {
+                const newMode = e.matches;
+                setIsDarkMode(newMode);
+                document.body.classList.toggle('dark-mode', newMode);
+                document.documentElement.setAttribute('data-theme', newMode ? 'dark' : 'light');
+            }
         };
+        
+        mediaQuery.addEventListener('change', handleChange);
+        return () => mediaQuery.removeEventListener('change', handleChange);
     }, []);
+
+    // Salva dark mode in localStorage
+    useEffect(() => {
+        localStorage.setItem('darkMode', isDarkMode.toString());
+    }, [isDarkMode]);
 
     // Funzione per generare colori random per avatar
     const getAvatarColor = (userId, name) => {
@@ -250,16 +304,30 @@ const DashboardAdmin = () => {
         });
     };
 
-    // Toggle dark mode
+    // Toggle dark mode completa
     const toggleDarkMode = () => {
         const newMode = !isDarkMode;
         setIsDarkMode(newMode);
-        document.body.classList.toggle("dark-mode", newMode);
+        
+        // Aggiorna il body
+        document.body.classList.toggle('dark-mode', newMode);
+        document.documentElement.setAttribute('data-theme', newMode ? 'dark' : 'light');
+        
+        // Salva in localStorage
+        localStorage.setItem('darkMode', newMode.toString());
     };
 
     // Toggle sidebar mobile
     const toggleSidebarMobile = () => {
         setIsSidebarMobileOpen(!isSidebarMobileOpen);
+    };
+
+    // Toggle sidebar collapse (solo desktop/tablet)
+    const toggleSidebarCollapse = () => {
+        setSidebarCollapsed(!sidebarCollapsed);
+        if (isSidebarMobileOpen) {
+            setIsSidebarMobileOpen(false);
+        }
     };
 
     // Filtra utenti per ricerca
@@ -333,7 +401,18 @@ const DashboardAdmin = () => {
                 };
                 
                 setActivities(prev => [newActivity, ...prev]);
+                
+                toast.success("Impostazioni salvate con successo!", {
+                    position: "top-right",
+                    autoClose: 3000,
+                });
             },
+            onError: () => {
+                toast.error("Errore nel salvataggio delle impostazioni", {
+                    position: "top-right",
+                    autoClose: 5000,
+                });
+            }
         });
     };
 
@@ -384,7 +463,18 @@ const DashboardAdmin = () => {
                     only: ['auth'],
                     preserveScroll: true 
                 });
+                
+                toast.success("Profilo aggiornato con successo!", {
+                    position: "top-right",
+                    autoClose: 3000,
+                });
             },
+            onError: () => {
+                toast.error("Errore nell'aggiornamento del profilo", {
+                    position: "top-right",
+                    autoClose: 5000,
+                });
+            }
         });
     };
 
@@ -471,6 +561,10 @@ const DashboardAdmin = () => {
         activeUsers: regularUsers.length,
         totalRegularUsers: regularUsers.length
     };
+
+    // Determina se mostrare hamburger in base alla larghezza dello schermo
+    const showHamburger = windowWidth < 768;
+    const showSidebarToggle = windowWidth >= 768;
 
     return (
         <div className={`dashboard-admin ${isDarkMode ? "dark-mode" : ""}`}>
@@ -601,31 +695,31 @@ const DashboardAdmin = () => {
             {/* Header */}
             <header className="admin-header">
                 <div className="header-left">
-                    <button 
-                        className="hamburger-btn d-md-none" 
-                        onClick={toggleSidebarMobile}
-                        aria-label="Apri menu"
-                        disabled={isLoading}
-                    >
-                        <i className="bi bi-list"></i>
-                    </button>
-                    <button 
-                        className="sidebar-toggle d-none d-md-flex" 
-                        onClick={() => {
-                            setSidebarCollapsed(!sidebarCollapsed);
-                            if (isSidebarMobileOpen) {
-                                setIsSidebarMobileOpen(false);
-                            }
-                        }}
-                        aria-label="Espandi/Comprimi sidebar"
-                        disabled={isLoading}
-                    >
-                        <i className={`bi bi-chevron-${sidebarCollapsed ? "right" : "left"}`}></i>
-                    </button>
+                    {showHamburger && (
+                        <button 
+                            className="hamburger-btn btn btn-link text-decoration-none" 
+                            onClick={toggleSidebarMobile}
+                            aria-label="Apri menu"
+                            disabled={isLoading}
+                        >
+                            <i className="bi bi-list fs-4"></i>
+                        </button>
+                    )}
+                    
+                    {showSidebarToggle && (
+                        <button 
+                            className="sidebar-toggle btn btn-link text-decoration-none" 
+                            onClick={toggleSidebarCollapse}
+                            aria-label="Espandi/Comprimi sidebar"
+                            disabled={isLoading}
+                        >
+                            <i className={`bi bi-chevron-${sidebarCollapsed ? "right" : "left"} fs-5`}></i>
+                        </button>
+                    )}
                 </div>
                 <div className="header-right">
                     <button 
-                        className="theme-toggle" 
+                        className="theme-toggle btn btn-outline-secondary btn-sm rounded-circle" 
                         onClick={toggleDarkMode} 
                         aria-label="Cambia tema"
                         disabled={isLoading}
@@ -633,71 +727,112 @@ const DashboardAdmin = () => {
                     >
                         <i className={`bi bi-${isDarkMode ? "sun" : "moon"}`}></i>
                     </button>
-                    <div className="user-profile-dropdown">
-                        <div className="user-profile-trigger">
+                    
+                    {/* User Profile Dropdown Bootstrap */}
+                    <div className="dropdown user-profile-dropdown ms-2">
+                        <button 
+                            className="btn btn-link text-decoration-none d-flex align-items-center gap-2 p-2 dropdown-toggle user-profile-trigger"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                            disabled={isLoading}
+                        >
                             <div 
-                                className="avatar"
-                                style={{ background: getAvatarColor(auth?.user?.id, auth?.user?.name) }}
+                                className="avatar rounded-circle d-flex align-items-center justify-content-center"
+                                style={{ 
+                                    background: getAvatarColor(auth?.user?.id, auth?.user?.name),
+                                    width: '40px',
+                                    height: '40px'
+                                }}
                             >
-                                {auth?.user?.name?.charAt(0) || 'A'}
+                                <span className="text-white fw-bold">
+                                    {auth?.user?.name?.charAt(0) || 'A'}
+                                </span>
                             </div>
-                            <div className="user-info">
-                                <span className="name">{auth?.user?.name || 'Admin'}</span>
-                                <span className="role">
+                            {/* User Info visibile sempre tranne su mobile */}
+                            <div className="user-info text-start d-none d-sm-block">
+                                <span className="name d-block fw-medium">{auth?.user?.name || 'Admin'}</span>
+                                <span className="role small text-muted d-block">
                                     {auth?.user?.is_admin ? 'Super Admin' : 'Admin'}
                                 </span>
                             </div>
                             <i className="bi bi-chevron-down"></i>
-                        </div>
-                        <div className="user-profile-menu">
-                            <div className="menu-header">
-                                <div 
-                                    className="avatar-lg"
-                                    style={{ background: getAvatarColor(auth?.user?.id, auth?.user?.name) }}
+                        </button>
+                        <ul className="dropdown-menu dropdown-menu-end shadow user-profile-menu">
+                            <li className="dropdown-header px-3 py-2">
+                                <div className="d-flex align-items-center gap-2">
+                                    <div 
+                                        className="avatar-lg rounded-circle d-flex align-items-center justify-content-center"
+                                        style={{ 
+                                            background: getAvatarColor(auth?.user?.id, auth?.user?.name),
+                                            width: '50px',
+                                            height: '50px'
+                                        }}
+                                    >
+                                        <span className="text-white fw-bold fs-5">
+                                            {auth?.user?.name?.charAt(0) || 'A'}
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <h6 className="mb-0 fw-bold">{auth?.user?.name || 'Admin'}</h6>
+                                        <p className="text-muted small mb-0">{auth?.user?.email || ''}</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li><hr className="dropdown-divider my-2" /></li>
+                            <li>
+                                <button 
+                                    className="dropdown-item d-flex align-items-center"
+                                    onClick={() => setShowProfileEdit(true)}
+                                    disabled={isLoading}
                                 >
-                                    {auth?.user?.name?.charAt(0) || 'A'}
-                                </div>
-                                <div>
-                                    <h6>{auth?.user?.name || 'Admin'}</h6>
-                                    <p>{auth?.user?.email || ''}</p>
-                                </div>
-                            </div>
-                            <div className="menu-divider"></div>
-                            <button 
-                                className="menu-item"
-                                onClick={() => setShowProfileEdit(true)}
-                                disabled={isLoading}
-                            >
-                                <i className="bi bi-person-gear"></i>
-                                <span>Modifica Profilo</span>
-                            </button>
-                            <div className="menu-divider"></div>
-                            <button 
-                                className="menu-item text-danger" 
-                                onClick={handleLogout}
-                                disabled={isLoading}
-                            >
-                                <i className="bi bi-box-arrow-right"></i>
-                                <span>Logout</span>
-                            </button>
-                        </div>
+                                    <i className="bi bi-person-gear me-2"></i>
+                                    Modifica Profilo
+                                </button>
+                            </li>
+                            <li>
+                                <button 
+                                    className="dropdown-item d-flex align-items-center"
+                                    onClick={() => handleTabChange("settings")}
+                                    disabled={isLoading}
+                                >
+                                    <i className="bi bi-gear me-2"></i>
+                                    Impostazioni
+                                </button>
+                            </li>
+                            <li><hr className="dropdown-divider my-2" /></li>
+                            <li>
+                                <button 
+                                    className="dropdown-item d-flex align-items-center text-danger" 
+                                    onClick={handleLogout}
+                                    disabled={isLoading}
+                                >
+                                    <i className="bi bi-box-arrow-right me-2"></i>
+                                    Logout
+                                </button>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </header>
 
-            {/* Sidebar Desktop e Tablet */}
+            {/* Sidebar - Per mobile (<768px) e tablet/desktop (≥768px) */}
             <aside className={`admin-sidebar ${sidebarCollapsed ? "collapsed" : ""} ${isSidebarMobileOpen ? "mobile-open" : ""}`}>
-                <button 
-                    className="sidebar-close-btn"
-                    onClick={() => setIsSidebarMobileOpen(false)}
-                    aria-label="Chiudi menu"
-                >
-                    <i className="bi bi-x-lg"></i>
-                </button>
+                {showHamburger && isSidebarMobileOpen && (
+                    <button 
+                        className="sidebar-close-btn"
+                        onClick={() => setIsSidebarMobileOpen(false)}
+                        aria-label="Chiudi menu"
+                    >
+                        <i className="bi bi-x-lg"></i>
+                    </button>
+                )}
+                
                 <div className="sidebar-logo">
                     <i className="bi bi-shield-lock"></i>
-                    {!sidebarCollapsed && <h3>{settings.siteName}</h3>}
+                    {(!sidebarCollapsed || isSidebarMobileOpen) && <h3>{settings.siteName}</h3>}
                 </div>
+                
                 <nav className="sidebar-nav">
                     <button
                         className={`nav-item ${activeTab === "dashboard" ? "active" : ""}`}
@@ -705,107 +840,65 @@ const DashboardAdmin = () => {
                         disabled={isLoading}
                     >
                         <i className="bi bi-speedometer2"></i>
-                        {!sidebarCollapsed && <span>Dashboard</span>}
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Dashboard</span>}
                     </button>
+                    
                     <button
                         className={`nav-item ${activeTab === "users" ? "active" : ""}`}
                         onClick={() => handleTabChange("users")}
                         disabled={isLoading}
                     >
                         <i className="bi bi-people"></i>
-                        {!sidebarCollapsed && <span>Utenti</span>}
-                        {!sidebarCollapsed && stats.totalUsers > 0 && (
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Utenti</span>}
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && stats.totalUsers > 0 && (
                             <span className="badge badge-primary">{stats.totalUsers}</span>
                         )}
                     </button>
+                    
                     <button
                         className={`nav-item ${activeTab === "admins" ? "active" : ""}`}
                         onClick={() => handleTabChange("admins")}
                         disabled={isLoading}
                     >
                         <i className="bi bi-shield-check"></i>
-                        {!sidebarCollapsed && <span>Amministratori</span>}
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Amministratori</span>}
                     </button>
+                    
                     <button
                         className={`nav-item ${activeTab === "activity" ? "active" : ""}`}
                         onClick={() => handleTabChange("activity")}
                         disabled={isLoading}
                     >
                         <i className="bi bi-activity"></i>
-                        {!sidebarCollapsed && <span>Attività</span>}
-                        {!sidebarCollapsed && recentActivities.length > 0 && (
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Attività</span>}
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && recentActivities.length > 0 && (
                             <span className="badge badge-danger">{recentActivities.length}</span>
                         )}
                     </button>
+                    
                     <button
                         className={`nav-item ${activeTab === "settings" ? "active" : ""}`}
                         onClick={() => handleTabChange("settings")}
                         disabled={isLoading}
                     >
                         <i className="bi bi-gear"></i>
-                        {!sidebarCollapsed && <span>Impostazioni</span>}
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Impostazioni</span>}
                     </button>
                 </nav>
+                
                 <div className="sidebar-footer">
                     <div className="system-status">
                         <div className="status-indicator online"></div>
-                        {!sidebarCollapsed && <span>Sistema Online</span>}
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Sistema Online</span>}
                     </div>
                 </div>
             </aside>
 
-            {/* Overlay per sidebar mobile/tablet */}
-            {isSidebarMobileOpen && (
+            {/* Overlay per sidebar mobile */}
+            {isSidebarMobileOpen && windowWidth < 768 && (
                 <div 
                     className="sidebar-overlay" 
                     onClick={() => setIsSidebarMobileOpen(false)}
-                ></div>
-            )}
-
-            {/* Offcanvas Mobile per dispositivi molto piccoli */}
-            <div className={`mobile-offcanvas ${isOffcanvasOpen ? "open" : ""}`}>
-                <div className="offcanvas-header">
-                    <h4>Menu</h4>
-                    <button 
-                        className="close-btn" 
-                        onClick={() => setIsOffcanvasOpen(false)}
-                        disabled={isLoading}
-                    >
-                        <i className="bi bi-x-lg"></i>
-                    </button>
-                </div>
-                <nav className="offcanvas-nav">
-                    {["dashboard", "users", "admins", "activity", "settings"].map((tab) => (
-                        <button
-                            key={tab}
-                            className={`nav-item ${activeTab === tab ? "active" : ""}`}
-                            onClick={() => {
-                                handleTabChange(tab);
-                                setIsOffcanvasOpen(false);
-                            }}
-                            disabled={isLoading}
-                        >
-                            <i className={`bi bi-${getIconForTab(tab)}`}></i>
-                            <span>{getTabName(tab)}</span>
-                        </button>
-                    ))}
-                    <div className="offcanvas-footer">
-                        <button 
-                            className="logout-btn"
-                            onClick={handleLogout}
-                            disabled={isLoading}
-                        >
-                            <i className="bi bi-box-arrow-right me-2"></i>
-                            Logout
-                        </button>
-                    </div>
-                </nav>
-            </div>
-            
-            {isOffcanvasOpen && (
-                <div 
-                    className="offcanvas-overlay" 
-                    onClick={() => setIsOffcanvasOpen(false)}
                 ></div>
             )}
 
@@ -827,47 +920,31 @@ const DashboardAdmin = () => {
                     {/* Dashboard Tab */}
                     {activeTab === "dashboard" && (
                         <>
-                            {/* Stats Cards - 3 card affiancate sulla stessa riga */}
-                            <div className="row g-2 mb-4">
-                                <div className="col-md-4">
-                                    <div className="stat-card">
-                                        <div className="stat-icon bg-primary">
-                                            <i className="bi bi-people-fill"></i>
-                                        </div>
-                                        <div className="stat-info">
-                                            <h3>{stats.totalUsers}</h3>
-                                            <p>Utenti Totali</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-md-4">
-                                    <div className="stat-card">
-                                        <div className="stat-icon bg-success">
-                                            <i className="bi bi-person-check-fill"></i>
-                                        </div>
-                                        <div className="stat-info">
-                                            <h3>{stats.activeUsers}</h3>
-                                            <p>Utenti Attivi</p>
+                            {/* Stats Cards: layout a colonne più fluido */}
+                            <div className="row g-3 mb-2 text-center">
+                                {[
+                                    { label: 'Utenti Totali', value: stats.totalUsers, icon: 'bi-people-fill', bg: 'bg-primary' },
+                                    { label: 'Utenti Attivi', value: stats.activeUsers, icon: 'bi-person-check-fill', bg: 'bg-success' },
+                                    { label: 'Amministratori', value: stats.adminUsers, icon: 'bi-shield-fill', bg: 'bg-danger' }
+                                ].map((stat, idx) => (
+                                    <div key={idx} className="col-12 col-sm-6 col-md-4">
+                                        <div className="card shadow-sm py-4">
+                                            <div className={`mx-auto ${stat.bg} text-white rounded-circle d-flex align-items-center justify-content-center mb-3`} style={{ width: '60px', height: '60px' }}>
+                                                <i className={`bi ${stat.icon} fs-3`}></i>
+                                            </div>
+                                            <h4 className="fw-bold mb-1">{stat.value}</h4>
+                                            <small className="text-muted">{stat.label}</small>
                                         </div>
                                     </div>
-                                </div>
-                                <div className="col-md-4">
-                                    <div className="stat-card">
-                                        <div className="stat-icon bg-danger">
-                                            <i className="bi bi-shield-fill"></i>
-                                        </div>
-                                        <div className="stat-info">
-                                            <h3>{stats.adminUsers}</h3>
-                                            <p>Amministratori</p>
-                                        </div>
-                                    </div>
-                                </div>
+                                ))}
                             </div>
 
-                            {/* Tabella e Grafico */}
-                            <div className="row g-2">
-                                <div className="col-lg-8">
-                                    <div className="card h-100">
+
+                            {/* Tabella + Grafico: layout ottimizzato */}
+                            <div className="row g-3">
+                                {/* Ultimi Utenti Registrati */}
+                                <div className="col-12 col-lg-7">
+                                    <div className="card shadow-sm h-100">
                                         <div className="card-header d-flex justify-content-between align-items-center">
                                             <h5 className="mb-0">Ultimi Utenti Registrati</h5>
                                             {sortedRegularUsers.length > 0 && (
@@ -880,22 +957,22 @@ const DashboardAdmin = () => {
                                                 </button>
                                             )}
                                         </div>
-                                        <div className="card-body" style={{ maxHeight: '400px', overflowY: 'auto' }}>
+                                        <div className="card-body p-0">
                                             {recentRegularUsers.length === 0 ? (
                                                 <div className="text-center py-4">
                                                     <i className="bi bi-people display-4 text-muted mb-3"></i>
-                                                    <p className="text-muted">Nessun utente registrato</p>
+                                                    <p className="text-muted mb-0">Nessun utente registrato</p>
                                                 </div>
                                             ) : (
                                                 <div className="table-responsive">
                                                     <table className="table table-hover mb-0">
                                                         <thead>
                                                             <tr>
-                                                                <th width="60">#</th>
+                                                                <th>#</th>
                                                                 <th>Nome</th>
-                                                                <th>Email</th>
-                                                                <th>Registrazione</th>
-                                                                <th width="80">ID</th>
+                                                                <th className="d-none d-md-table-cell">Email</th>
+                                                                <th className="d-none d-sm-table-cell">Registrazione</th>
+                                                                <th className="d-none d-md-table-cell">ID</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -905,36 +982,30 @@ const DashboardAdmin = () => {
                                                                     <td>
                                                                         <div className="d-flex align-items-center">
                                                                             <div 
-                                                                                className="avatar-sm me-3 d-flex align-items-center justify-content-center"
+                                                                                className="avatar-sm me-2 d-flex align-items-center justify-content-center rounded-circle text-white fw-bold"
                                                                                 style={{ 
                                                                                     background: avatarColors[user.id] || getAvatarColor(user.id, user.name),
                                                                                     width: '36px',
                                                                                     height: '36px',
-                                                                                    borderRadius: '50%',
                                                                                     flexShrink: 0
                                                                                 }}
                                                                             >
-                                                                                <span className="text-white fw-bold" style={{ fontSize: '0.9rem' }}>
-                                                                                    {user.name.charAt(0).toUpperCase()}
-                                                                                </span>
+                                                                                {user.name.charAt(0).toUpperCase()}
                                                                             </div>
                                                                             <div>
                                                                                 <div className="fw-medium">{user.name}</div>
+                                                                                <small className="text-muted d-block d-md-none">{user.email}</small>
                                                                             </div>
                                                                         </div>
                                                                     </td>
-                                                                    <td>
-                                                                        <div className="text-truncate" style={{ maxWidth: '200px' }} title={user.email}>
-                                                                            {user.email}
-                                                                        </div>
+                                                                    <td className="d-none d-md-table-cell text-truncate" style={{ maxWidth: '200px' }} title={user.email}>
+                                                                        {user.email}
                                                                     </td>
-                                                                    <td>
+                                                                    <td className="d-none d-sm-table-cell">
                                                                         <div className="small">{new Date(user.created_at).toLocaleDateString('it-IT')}</div>
-                                                                        <small className="text-muted">
-                                                                            {new Date(user.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
-                                                                        </small>
+                                                                        <small className="text-muted">{new Date(user.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</small>
                                                                     </td>
-                                                                    <td className="text-muted text-center">#{user.id}</td>
+                                                                    <td className="d-none d-md-table-cell text-muted text-center">#{user.id}</td>
                                                                 </tr>
                                                             ))}
                                                         </tbody>
@@ -944,22 +1015,24 @@ const DashboardAdmin = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="col-lg-4">
-                                    <div className="card h-100">
+
+                                {/* Grafico Statistiche */}
+                                <div className="col-12 col-lg-5">
+                                    <div className="card shadow-sm h-100">
                                         <div className="card-header">
                                             <h5 className="mb-0">Statistiche Utenti</h5>
                                         </div>
                                         <div className="card-body d-flex flex-column justify-content-center">
                                             <div className="chart-labels">
-                                                <div className="chart-label mb-3">
-                                                    <span className="color-dot bg-primary"></span>
+                                                <div className="d-flex align-items-center mb-2">
+                                                    <span className="color-dot bg-primary rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
                                                     <div>
                                                         <div className="fw-medium">Utenti Normali</div>
                                                         <div className="text-muted">{stats.totalUsers} utenti</div>
                                                     </div>
                                                 </div>
-                                                <div className="chart-label">
-                                                    <span className="color-dot bg-danger"></span>
+                                                <div className="d-flex align-items-center mb-2">
+                                                    <span className="color-dot bg-danger rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
                                                     <div>
                                                         <div className="fw-medium">Amministratori</div>
                                                         <div className="text-muted">{stats.adminUsers} utenti</div>
@@ -967,33 +1040,27 @@ const DashboardAdmin = () => {
                                                 </div>
                                             </div>
                                             <div className="mt-4 pt-3 border-top">
-                                                <div className="d-flex align-items-center justify-content-between mb-2">
+                                                <div className="d-flex justify-content-between mb-2">
                                                     <small className="text-muted">Distribuzione utenti:</small>
-                                                    <small className="text-muted">
-                                                        {stats.totalUsers + stats.adminUsers} totali
-                                                    </small>
+                                                    <small className="text-muted">{stats.totalUsers + stats.adminUsers} totali</small>
                                                 </div>
                                                 <div className="progress" style={{ height: '10px' }}>
                                                     <div 
                                                         className="progress-bar bg-primary" 
-                                                        style={{ 
-                                                            width: `${stats.totalUsers > 0 ? (stats.totalUsers / (stats.totalUsers + stats.adminUsers)) * 100 : 0}%` 
-                                                        }}
+                                                        style={{ width: `${stats.totalUsers > 0 ? (stats.totalUsers / (stats.totalUsers + stats.adminUsers)) * 100 : 0}%` }}
                                                     ></div>
                                                     <div 
                                                         className="progress-bar bg-danger" 
-                                                        style={{ 
-                                                            width: `${stats.adminUsers > 0 ? (stats.adminUsers / (stats.totalUsers + stats.adminUsers)) * 100 : 0}%` 
-                                                        }}
+                                                        style={{ width: `${stats.adminUsers > 0 ? (stats.adminUsers / (stats.totalUsers + stats.adminUsers)) * 100 : 0}%` }}
                                                     ></div>
                                                 </div>
                                                 <div className="d-flex justify-content-between mt-2">
                                                     <small className="text-muted">
-                                                        <span className="color-dot bg-primary d-inline-block me-1"></span>
+                                                        <span className="color-dot bg-primary d-inline-block me-1 rounded-circle" style={{ width: '10px', height: '10px' }}></span>
                                                         Utenti ({stats.totalUsers})
                                                     </small>
                                                     <small className="text-muted">
-                                                        <span className="color-dot bg-danger d-inline-block me-1"></span>
+                                                        <span className="color-dot bg-danger d-inline-block me-1 rounded-circle" style={{ width: '10px', height: '10px' }}></span>
                                                         Admin ({stats.adminUsers})
                                                     </small>
                                                 </div>
@@ -1007,22 +1074,40 @@ const DashboardAdmin = () => {
 
                     {/* Users Tab */}
                     {activeTab === "users" && (
-                        <div className="card">
-                            <div className="card-header d-flex justify-content-between align-items-center flex-wrap gap-3">
-                                <h5 className="mb-0">Gestione Utenti ({sortedRegularUsers.length})</h5>
-                                <div className="search-bar-inline" style={{ width: '250px', marginBottom: 0 }}>
-                                    <i className="bi bi-search"></i>
-                                    <input
-                                        type="text"
-                                        placeholder="Cerca utenti..."
-                                        value={searchTerm}
-                                        onChange={(e) => setSearchTerm(e.target.value)}
-                                        disabled={isLoading}
-                                        className="form-control"
-                                    />
+                        <div className="card border-0">
+                            {/* Header a colonne */}
+                            <div className="card-header py-3">
+                                <div className="container-fluid">
+                                    <div className="row align-items-center">
+                                        {/* Titolo a sinistra */}
+                                        <div className="col-12 col-md-6">
+                                            <h5 className="fw-bold mb-0">
+                                                Gestione Utenti ({sortedRegularUsers.length})
+                                            </h5>
+                                        </div>
+                                        
+                                        {/* Cerca a destra */}
+                                        <div className="col-12 col-md-6 d-flex justify-content-md-end mt-2 mt-md-0">
+                                            <div className="input-group" style={{ maxWidth: '300px' }}>
+                                                <span className="input-group-text">
+                                                    <i className="bi bi-search"></i>
+                                                </span>
+                                                <input
+                                                    type="text"
+                                                    placeholder="Cerca utenti..."
+                                                    value={searchTerm}
+                                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                                    disabled={isLoading}
+                                                    className="form-control"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <div className="card-body">
+
+                            {/* Corpo Card */}
+                            <div className="card-body p-0">
                                 {filteredUsers.length === 0 ? (
                                     <div className="text-center py-5">
                                         <i className="bi bi-people display-4 text-muted mb-3"></i>
@@ -1032,14 +1117,14 @@ const DashboardAdmin = () => {
                                     </div>
                                 ) : (
                                     <div className="table-responsive">
-                                        <table className="table table-hover mb-0">
-                                            <thead>
+                                        <table className="table mb-0 table-hover align-middle">
+                                            <thead className="table-light">
                                                 <tr>
                                                     <th width="60">#</th>
-                                                    <th width="80">ID</th>
+                                                    <th width="80" className="d-none d-md-table-cell">ID</th>
                                                     <th>Nome</th>
-                                                    <th>Email</th>
-                                                    <th>Data Registrazione</th>
+                                                    <th className="d-none d-md-table-cell">Email</th>
+                                                    <th className="d-none d-sm-table-cell">Data Registrazione</th>
                                                     <th width="100">Azioni</th>
                                                 </tr>
                                             </thead>
@@ -1047,11 +1132,11 @@ const DashboardAdmin = () => {
                                                 {filteredUsers.map((user, index) => (
                                                     <tr key={user.id}>
                                                         <td className="text-muted">{index + 1}</td>
-                                                        <td className="text-muted">#{user.id}</td>
+                                                        <td className="text-muted d-none d-md-table-cell">#{user.id}</td>
                                                         <td>
                                                             <div className="d-flex align-items-center">
                                                                 <div 
-                                                                    className="d-flex align-items-center justify-content-center me-3"
+                                                                    className="d-flex align-items-center justify-content-center me-2 me-sm-3"
                                                                     style={{ 
                                                                         background: avatarColors[user.id] || getAvatarColor(user.id, user.name),
                                                                         width: '36px',
@@ -1066,15 +1151,18 @@ const DashboardAdmin = () => {
                                                                 </div>
                                                                 <div>
                                                                     <div className="fw-medium">{user.name}</div>
+                                                                    <small className="text-muted d-block d-md-none">
+                                                                        {user.email}
+                                                                    </small>
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td>
+                                                        <td className="d-none d-md-table-cell">
                                                             <div className="text-truncate" style={{ maxWidth: '250px' }} title={user.email}>
                                                                 {user.email}
                                                             </div>
                                                         </td>
-                                                        <td>
+                                                        <td className="d-none d-sm-table-cell">
                                                             <div>{new Date(user.created_at).toLocaleDateString('it-IT')}</div>
                                                             <small className="text-muted">
                                                                 {new Date(user.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
@@ -1085,9 +1173,10 @@ const DashboardAdmin = () => {
                                                                 className="btn btn-sm btn-outline-danger"
                                                                 onClick={() => handleDeleteUser(user.id)}
                                                                 disabled={isLoading}
-                                                                title="Elimina Utente (gli ID verranno riordinati)"
+                                                                title="Elimina Utente"
                                                             >
                                                                 <i className="bi bi-trash"></i>
+                                                                <span className="d-none d-sm-inline ms-1">Elimina</span>
                                                             </button>
                                                         </td>
                                                     </tr>
@@ -1102,54 +1191,54 @@ const DashboardAdmin = () => {
 
                     {/* Admins Tab */}
                     {activeTab === "admins" && (
-                        <div className="card">
-                            <div className="card-header">
-                                <h5 className="mb-0">Amministratori ({sortedAdminUsers.length})</h5>
-                            </div>
-                            <div className="card-body">
-                                {sortedAdminUsers.length === 0 ? (
-                                    <div className="text-center py-5">
-                                        <i className="bi bi-shield-check display-4 text-muted mb-3"></i>
-                                        <p className="text-muted">Nessun amministratore trovato</p>
-                                    </div>
-                                ) : (
-                                    <div className="row g-4">
-                                        {sortedAdminUsers.map((admin, index) => (
-                                            <div key={admin.id} className="col-md-6 col-lg-4">
-                                                <div className="admin-card">
-                                                    <div className="admin-card-header">
-                                                        <div 
-                                                            className="admin-avatar"
-                                                            style={{ background: avatarColors[admin.id] || getAvatarColor(admin.id, admin.name) }}
-                                                        >
-                                                            {admin.name.charAt(0)}
-                                                        </div>
-                                                        <div className="admin-info">
-                                                            <h6 className="mb-1">{admin.name}</h6>
-                                                            <p className="text-muted mb-0">{admin.email}</p>
-                                                        </div>
-                                                        <span className="badge bg-danger">Admin</span>
+                        <div className="d-flex flex-wrap gap-3 justify-content-start">
+                            {sortedAdminUsers.length === 0 ? (
+                                <div className="w-100 text-center py-5">
+                                    <i className="bi bi-shield-check display-4 text-muted mb-3"></i>
+                                    <p className="text-muted">Nessun amministratore trovato</p>
+                                </div>
+                            ) : (
+                                sortedAdminUsers.map((admin) => (
+                                    <div 
+                                        key={admin.id} 
+                                        className="flex-grow-1 flex-shrink-0" 
+                                        style={{ minWidth: '250px', maxWidth: '100%', flexBasis: 'calc(33.333% - 1rem)' }}
+                                    >
+                                        <div className="card border-0 mb-3">
+                                            <div className="card-header d-flex align-items-center justify-content-between py-2">
+                                                <div className="d-flex align-items-center gap-3">
+                                                    <div 
+                                                        className="avatar-md rounded-circle d-flex align-items-center justify-content-center text-white fw-bold fs-5"
+                                                        style={{ 
+                                                            background: avatarColors[admin.id] || getAvatarColor(admin.id, admin.name), 
+                                                            width: '40px', 
+                                                            height: '40px' 
+                                                        }}
+                                                    >
+                                                        {admin.name.charAt(0).toUpperCase()}
                                                     </div>
-                                                    <div className="admin-card-body">
-                                                        <div className="admin-stats">
-                                                            <div className="stat">
-                                                                <span className="label">Registrato:</span>
-                                                                <span className="value">
-                                                                    {new Date(admin.created_at).toLocaleDateString('it-IT')}
-                                                                </span>
-                                                            </div>
-                                                            <div className="stat">
-                                                                <span className="label">ID:</span>
-                                                                <span className="value">#{admin.id}</span>
-                                                            </div>
-                                                        </div>
+                                                    <div className="d-flex flex-column">
+                                                        <h6 className="mb-0 fw-bold text-truncate">{admin.name}</h6>
+                                                        <small className="text-muted text-truncate">{admin.email}</small>
                                                     </div>
                                                 </div>
+                                                <span className="badge bg-danger">Admin</span>
                                             </div>
-                                        ))}
+
+                                            <div className="card-body d-flex justify-content-between">
+                                                <div>
+                                                    <small className="text-muted">Registrato:</small>
+                                                    <div className="fw-medium">{new Date(admin.created_at).toLocaleDateString('it-IT')}</div>
+                                                </div>
+                                                <div>
+                                                    <small className="text-muted">ID:</small>
+                                                    <div className="fw-medium">#{admin.id}</div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                )}
-                            </div>
+                                ))
+                            )}
                         </div>
                     )}
 
@@ -1157,10 +1246,10 @@ const DashboardAdmin = () => {
                     {activeTab === "activity" && (
                         <>
                             {/* Sezione Attività Recenti */}
-                            <div className="row g-4 mb-4">
+                            <div className="row g-3 mb-4">
                                 <div className="col-12">
                                     <div className="card">
-                                        <div className="card-header d-flex justify-content-between align-items-center">
+                                        <div className="card-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
                                             <div>
                                                 <h5 className="mb-0">Attività Recenti</h5>
                                                 <small className="text-muted">
@@ -1169,12 +1258,12 @@ const DashboardAdmin = () => {
                                             </div>
                                             {recentActivities.length > 0 && (
                                                 <button 
-                                                    className="btn btn-sm btn-outline-primary"
+                                                    className="btn btn-sm btn-outline-primary mt-2 mt-md-0"
                                                     onClick={handleMarkAllAsRead}
                                                     disabled={isLoading}
                                                 >
                                                     <i className="bi bi-check-all"></i>
-                                                    Segna tutte come lette
+                                                    <span className="ms-1">Segna tutte come lette</span>
                                                 </button>
                                             )}
                                         </div>
@@ -1189,7 +1278,7 @@ const DashboardAdmin = () => {
                                                 <div className="activity-log">
                                                     {recentActivities.map(activity => (
                                                         <div key={activity.id} className="activity-item position-relative">
-                                                            <span className="badge bg-warning text-dark position-absolute" style={{ top: '12px', right: '12px', zIndex: 2 }}>
+                                                            <span className="badge bg-warning text-dark position-absolute d-none d-sm-block" style={{ top: '12px', right: '12px', zIndex: 2 }}>
                                                                 Nuovo
                                                             </span>
                                                             <div className={`activity-icon ${
@@ -1202,10 +1291,13 @@ const DashboardAdmin = () => {
                                                                 <i className={`bi ${activity.icon}`}></i>
                                                             </div>
                                                             <div className="activity-content">
-                                                                <h6 className="mb-1">{activity.title}</h6>
+                                                                <div className="d-flex justify-content-between align-items-start">
+                                                                    <h6 className="mb-1">{activity.title}</h6>
+                                                                    <span className="badge bg-warning text-dark d-sm-none ms-2">Nuovo</span>
+                                                                </div>
                                                                 <p className="text-muted mb-1">{activity.description}</p>
-                                                                <div className="d-flex justify-content-between align-items-center">
-                                                                    <small className="text-muted">
+                                                                <div className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center">
+                                                                    <small className="text-muted mb-1 mb-sm-0">
                                                                         <i className="bi bi-person me-1"></i>
                                                                         {activity.user}
                                                                     </small>
@@ -1215,20 +1307,20 @@ const DashboardAdmin = () => {
                                                                 </div>
                                                                 <div className="activity-actions mt-2">
                                                                     <button
-                                                                        className="btn btn-sm btn-success"
+                                                                        className="btn btn-sm btn-success me-2 mb-2"
                                                                         onClick={() => handleMarkAsRead(activity.id)}
                                                                         title="Segna come letta"
                                                                     >
                                                                         <i className="bi bi-check"></i>
-                                                                        Segna come letta
+                                                                        <span className="ms-1">Segna come letta</span>
                                                                     </button>
                                                                     <button
-                                                                        className="btn btn-sm btn-outline-danger"
+                                                                        className="btn btn-sm btn-outline-danger mb-2"
                                                                         onClick={() => handleDeleteActivity(activity.id)}
                                                                         title="Elimina attività"
                                                                     >
                                                                         <i className="bi bi-trash"></i>
-                                                                        Elimina
+                                                                        <span className="ms-1">Elimina</span>
                                                                     </button>
                                                                 </div>
                                                             </div>
@@ -1241,11 +1333,11 @@ const DashboardAdmin = () => {
                                 </div>
                             </div>
 
-                            {/* Sezione Attività Passate con pulsante Elimina Tutto */}
+                            {/* Sezione Attività Passate */}
                             <div className="row">
                                 <div className="col-12">
                                     <div className="card">
-                                        <div className="card-header d-flex justify-content-between align-items-center">
+                                        <div className="card-header d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
                                             <div>
                                                 <h5 className="mb-0">Cronologia Attività</h5>
                                                 <small className="text-muted">
@@ -1254,12 +1346,12 @@ const DashboardAdmin = () => {
                                             </div>
                                             {pastActivities.length > 0 && (
                                                 <button 
-                                                    className="btn btn-sm btn-outline-danger"
+                                                    className="btn btn-sm btn-outline-danger mt-2 mt-md-0"
                                                     onClick={handleClearAllActivities}
                                                     disabled={isLoading}
                                                 >
                                                     <i className="bi bi-trash"></i>
-                                                    Elimina Tutto
+                                                    <span className="ms-1">Elimina Tutto</span>
                                                 </button>
                                             )}
                                         </div>
@@ -1286,8 +1378,8 @@ const DashboardAdmin = () => {
                                                             <div className="activity-content opacity-75">
                                                                 <h6 className="mb-1">{activity.title}</h6>
                                                                 <p className="text-muted mb-1">{activity.description}</p>
-                                                                <div className="d-flex justify-content-between align-items-center">
-                                                                    <small className="text-muted">
+                                                                <div className="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center">
+                                                                    <small className="text-muted mb-1 mb-sm-0">
                                                                         <i className="bi bi-person me-1"></i>
                                                                         {activity.user}
                                                                     </small>
@@ -1319,117 +1411,366 @@ const DashboardAdmin = () => {
 
                     {/* Settings Tab */}
                     {activeTab === "settings" && (
-                        <div className="row g-2">
-                            <div className="col-lg-8">
-                                <div className="card">
-                                    <div className="card-header">
-                                        <h5 className="mb-0">Impostazioni Sistema</h5>
-                                    </div>
-                                    <div className="card-body">
-                                        <form onSubmit={handleSaveSettings}>
-                                            <div className="row g-3">
-                                                <div className="col-md-6">
-                                                    <div className="form-group">
-                                                        <label className="form-label">Nome Sistema</label>
-                                                        <input 
-                                                            type="text" 
-                                                            className="form-control" 
-                                                            value={settings.siteName}
-                                                            onChange={(e) => handleSettingChange('siteName', e.target.value)}
-                                                            disabled={isLoading}
-                                                        />
-                                                    </div>
+                        <div className="container-fluid px-0 px-md-2 px-lg-3">
+                            <div className="row g-3 g-md-4">
+                                {/* Card Impostazioni Sistema */}
+                                <div className="col-12">
+                                    <div className="card border-0 shadow-sm">
+                                        {/* Header Card */}
+                                        <div className="card-header bg-transparent border-0 py-3 py-md-4">
+                                            <div className="d-flex flex-row align-items-start gap-3">
+                                                <div className="bg-primary bg-opacity-10 rounded-3 p-2 p-md-3 d-none d-sm-flex">
+                                                    <i className="bi bi-sliders text-primary fs-3 fs-md-4"></i>
                                                 </div>
-                                                <div className="col-md-6">
-                                                    <div className="form-group">
-                                                        <label className="form-label">Email Amministratore</label>
-                                                        <input 
-                                                            type="email" 
-                                                            className="form-control" 
-                                                            value={settings.adminEmail}
-                                                            onChange={(e) => handleSettingChange('adminEmail', e.target.value)}
-                                                            disabled={isLoading}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="col-md-6">
-                                                    <div className="form-group">
-                                                        <label className="form-label">Fuso Orario</label>
-                                                        <select 
-                                                            className="form-select"
-                                                            value={settings.timezone}
-                                                            onChange={(e) => handleSettingChange('timezone', e.target.value)}
-                                                            disabled={isLoading}
-                                                        >
-                                                            <option value="Europe/Rome">Europa/Roma (GMT+1)</option>
-                                                            <option value="UTC">UTC (GMT+0)</option>
-                                                            <option value="America/New_York">America/New York (GMT-5)</option>
-                                                            <option value="Asia/Tokyo">Asia/Tokyo (GMT+9)</option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                                <div className="col-md-6">
-                                                    <div className="form-group">
-                                                        <label className="form-label">Elementi per pagina</label>
-                                                        <select 
-                                                            className="form-select"
-                                                            value={settings.itemsPerPage}
-                                                            onChange={(e) => handleSettingChange('itemsPerPage', parseInt(e.target.value))}
-                                                            disabled={isLoading}
-                                                        >
-                                                            <option value="5">5 elementi</option>
-                                                            <option value="10">10 elementi</option>
-                                                            <option value="25">25 elementi</option>
-                                                            <option value="50">50 elementi</option>
-                                                        </select>
-                                                    </div>
+                                                <div className="text-start w-100">
+                                                    <h4 className="mb-1 fw-bold fs-4 fs-md-3">Impostazioni Sistema</h4>
+                                                    <p className="text-muted mb-0 small">Configura le preferenze generali del sistema</p>
                                                 </div>
                                             </div>
-                                            <div>
-                                                <button 
-                                                    type="submit" 
-                                                    className="btn btn-primary px-4"
-                                                    disabled={isLoading}
-                                                >
-                                                    {isLoading ? (
-                                                        <>
-                                                            <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                                                            Salvataggio...
-                                                        </>
-                                                    ) : 'Salva Impostazioni'}
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="col-lg-4">
-                                <div className="card">
-                                    <div className="card-header">
-                                        <h5 className="mb-0">Informazioni Account</h5>
-                                    </div>
-                                    <div className="card-body">
-                                        <div className="user-profile-info">
-                                            <div className="info-item">
-                                                <span className="label">Nome:</span>
-                                                <span className="value">{auth?.user?.name}</span>
-                                            </div>
-                                            <div className="info-item">
-                                                <span className="label">Email:</span>
-                                                <span className="value">{auth?.user?.email}</span>
-                                            </div>
-                                            <div className="info-item">
-                                                <span className="label">Ruolo:</span>
-                                                <span className="value">
-                                                    <span className="badge bg-danger">Amministratore</span>
-                                                </span>
-                                            </div>
-                                            <div className="info-item">
-                                                <span className="label">Ultimo accesso:</span>
-                                                <span className="value">
-                                                    {new Date().toLocaleDateString('it-IT')}
-                                                </span>
-                                            </div>
+                                        </div>
+                                        
+                                        <div className="card-body p-3 p-md-4">
+                                            <form onSubmit={handleSaveSettings}>
+                                                {/* Sezione Configurazione Base */}
+                                                <div className="mb-4 mb-md-5">
+                                                    <div className="d-flex align-items-center mb-3">
+                                                        <i className="bi bi-building fs-5 text-muted me-2 d-none d-sm-block"></i>
+                                                        <h6 className="fw-semibold mb-0 text-uppercase text-muted">Configurazione Base</h6>
+                                                    </div>
+                                                    
+                                                    <div className="row g-3 g-md-4">
+                                                        {/* Nome Sistema */}
+                                                        <div className="col-12 col-md-6">
+                                                            <div className="card h-100">
+                                                                <div className="card-body p-3 p-md-4">
+                                                                    <div className="d-flex align-items-start mb-3">
+                                                                        <div className="bg-primary bg-opacity-10 rounded-circle p-2 me-3 flex-shrink-0 d-none d-sm-flex">
+                                                                            <i className="bi bi-laptop text-primary"></i>
+                                                                        </div>
+                                                                        <div className="flex-grow-1">
+                                                                            <label className="form-label fw-semibold mb-1 d-block">Nome Sistema</label>
+                                                                            <p className="text-muted small mb-0 d-none d-md-block">Il nome visualizzato nel pannello</p>
+                                                                            <p className="text-muted small mb-0 d-block d-md-none">Nome visualizzato</p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div className="input-group mt-3">
+                                                                        <span className="input-group-text bg-transparent border-end-0">
+                                                                            <i className="bi bi-textarea-t"></i>
+                                                                        </span>
+                                                                        <input
+                                                                            type="text"
+                                                                            className="form-control border-start-0"
+                                                                            value={settings.siteName}
+                                                                            onChange={(e) => handleSettingChange('siteName', e.target.value)}
+                                                                            disabled={isLoading}
+                                                                            placeholder="Es. Admin Dashboard Pro"
+                                                                        />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        {/* Email Amministratore */}
+                                                        <div className="col-12 col-md-6">
+                                                            <div className="card h-100">
+                                                                <div className="card-body p-3 p-md-4">
+                                                                    <div className="d-flex align-items-start mb-3">
+                                                                        <div className="bg-success bg-opacity-10 rounded-circle p-2 me-3 flex-shrink-0 d-none d-sm-flex">
+                                                                            <i className="bi bi-envelope-at text-success"></i>
+                                                                        </div>
+                                                                        <div className="flex-grow-1">
+                                                                            <label className="form-label fw-semibold mb-1 d-block">Email Amministratore</label>
+                                                                            <p className="text-muted small mb-0 d-none d-md-block">Per notifiche e comunicazioni</p>
+                                                                            <p className="text-muted small mb-0 d-block d-md-none">Email notifiche</p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div className="input-group mt-3">
+                                                                        <span className="input-group-text bg-transparent border-end-0">
+                                                                            <i className="bi bi-at"></i>
+                                                                        </span>
+                                                                        <input
+                                                                            type="email"
+                                                                            className="form-control border-start-0"
+                                                                            value={settings.adminEmail}
+                                                                            onChange={(e) => handleSettingChange('adminEmail', e.target.value)}
+                                                                            disabled={isLoading}
+                                                                            placeholder="admin@azienda.com"
+                                                                        />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                {/* Sezione Preferenze Visualizzazione */}
+                                                <div className="mb-4 mb-md-5">
+                                                    <div className="d-flex align-items-center mb-3">
+                                                        <i className="bi bi-clock fs-5 text-muted me-2 d-none d-sm-block"></i>
+                                                        <h6 className="fw-semibold mb-0 text-uppercase text-muted">Preferenze Visualizzazione</h6>
+                                                    </div>
+                                                    
+                                                    <div className="row g-3 g-md-4">
+                                                        {/* Fuso Orario */}
+                                                        <div className="col-12 col-md-6">
+                                                            <div className="card h-100">
+                                                                <div className="card-body p-3 p-md-4">
+                                                                    <div className="d-flex align-items-start mb-3">
+                                                                        <div className="bg-warning bg-opacity-10 rounded-circle p-2 me-3 flex-shrink-0 d-none d-sm-flex">
+                                                                            <i className="bi bi-globe-americas text-warning"></i>
+                                                                        </div>
+                                                                        <div className="flex-grow-1">
+                                                                            <label className="form-label fw-semibold mb-1 d-block">Fuso Orario</label>
+                                                                            <p className="text-muted small mb-0 d-none d-md-block">Imposta il timezone del sistema</p>
+                                                                            <p className="text-muted small mb-0 d-block d-md-none">Timezone sistema</p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div className="input-group mt-3">
+                                                                        <span className="input-group-text bg-transparent border-end-0">
+                                                                            <i className="bi bi-clock"></i>
+                                                                        </span>
+                                                                        <select
+                                                                            className="form-select border-start-0"
+                                                                            value={settings.timezone}
+                                                                            onChange={(e) => handleSettingChange('timezone', e.target.value)}
+                                                                            disabled={isLoading}
+                                                                        >
+                                                                            <option value="Europe/Rome">Europa/Roma (GMT+1)</option>
+                                                                            <option value="UTC">UTC (GMT+0)</option>
+                                                                            <option value="America/New_York">America/New York (GMT-5)</option>
+                                                                            <option value="Asia/Tokyo">Asia/Tokyo (GMT+9)</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        {/* Elementi per Pagina */}
+                                                        <div className="col-12 col-md-6">
+                                                            <div className="card h-100">
+                                                                <div className="card-body p-3 p-md-4">
+                                                                    <div className="d-flex align-items-start mb-3">
+                                                                        <div className="bg-info bg-opacity-10 rounded-circle p-2 me-3 flex-shrink-0 d-none d-sm-flex">
+                                                                            <i className="bi bi-list-columns text-info"></i>
+                                                                        </div>
+                                                                        <div className="flex-grow-1">
+                                                                            <label className="form-label fw-semibold mb-1 d-block">Elementi per Pagina</label>
+                                                                            <p className="text-muted small mb-0 d-none d-md-block">Numero di elementi nelle tabelle</p>
+                                                                            <p className="text-muted small mb-0 d-block d-md-none">Elementi tabelle</p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div className="input-group mt-3">
+                                                                        <span className="input-group-text bg-transparent border-end-0">
+                                                                            <i className="bi bi-table"></i>
+                                                                        </span>
+                                                                        <select
+                                                                            className="form-select border-start-0"
+                                                                            value={settings.itemsPerPage}
+                                                                            onChange={(e) => handleSettingChange('itemsPerPage', parseInt(e.target.value))}
+                                                                            disabled={isLoading}
+                                                                        >
+                                                                            <option value="5">5 elementi (Compatta)</option>
+                                                                            <option value="10">10 elementi (Standard)</option>
+                                                                            <option value="25">25 elementi (Estesa)</option>
+                                                                            <option value="50">50 elementi (Completa)</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                {/* Sezione Account Amministratore */}
+                                                <div className="mb-4 mb-md-5">
+                                                    <div className="card border-0 shadow-sm">
+                                                        <div className="card-header bg-transparent border-0 p-3 p-md-4">
+                                                            <div className="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+                                                                <div className="d-flex align-items-center gap-3">
+                                                                    <div className="bg-gradient-primary rounded-circle p-2 p-md-3 d-none d-sm-flex">
+                                                                        <i className="bi bi-person-badge text-white fs-4 fs-md-5"></i>
+                                                                    </div>
+                                                                    <div className="text-center text-md-start">
+                                                                        <h5 className="mb-1 fw-bold">Account Amministratore</h5>
+                                                                        <p className="text-muted mb-0 small d-none d-md-block">Profilo e informazioni di sistema</p>
+                                                                        <p className="text-muted mb-0 small d-block d-md-none">Profilo sistema</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div className="card-body p-3 p-md-4">
+                                                            {/* Informazioni Account */}
+                                                            <div className="row align-items-center g-4 g-md-5">
+                                                                {/* Avatar e Nome */}
+                                                                <div className="col-12 col-md-4 col-lg-3 text-center mb-3 mb-md-0">
+                                                                    <div 
+                                                                        className="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 shadow"
+                                                                        style={{ 
+                                                                            background: getAvatarColor(auth?.user?.id, auth?.user?.name),
+                                                                            width: '80px',
+                                                                            height: '80px'
+                                                                        }}
+                                                                    >
+                                                                        <span className="text-white fw-bold fs-3">
+                                                                            {auth?.user?.name?.charAt(0)?.toUpperCase() || 'A'}
+                                                                        </span>
+                                                                    </div>
+                                                                    <h5 className="fw-bold mb-1 fs-5">{auth?.user?.name || 'Admin'}</h5>
+                                                                    <p className="text-muted small">Amministratore Principale</p>
+                                                                </div>
+                                                                
+                                                                {/* Dettagli Account */}
+                                                                <div className="col-12 col-md-8 col-lg-9">
+                                                                    <div className="row g-3 g-md-4">
+                                                                        {/* Email */}
+                                                                        <div className="col-12 col-sm-6 col-md-12 col-lg-6">
+                                                                            <div className="d-flex align-items-start p-3 p-md-2 p-lg-3 bg-light bg-opacity-50 rounded h-100">
+                                                                                <div className="bg-primary bg-opacity-10 rounded-circle p-2 me-3 flex-shrink-0 d-none d-lg-flex">
+                                                                                    <i className="bi bi-envelope-fill text-primary"></i>
+                                                                                </div>
+                                                                                <div className="flex-grow-1">
+                                                                                    <small className="text-muted d-block">Email</small>
+                                                                                    <span className="fw-medium text-break">{auth?.user?.email || 'N/A'}</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        
+                                                                        {/* Ultimo Accesso */}
+                                                                        <div className="col-12 col-sm-6 col-md-12 col-lg-6">
+                                                                            <div className="d-flex align-items-start p-3 p-md-2 p-lg-3 bg-light bg-opacity-50 rounded h-100">
+                                                                                <div className="bg-success bg-opacity-10 rounded-circle p-2 me-3 flex-shrink-0 d-none d-lg-flex">
+                                                                                    <i className="bi bi-calendar-check-fill text-success"></i>
+                                                                                </div>
+                                                                                <div className="flex-grow-1">
+                                                                                    <small className="text-muted d-block">Ultimo Accesso</small>
+                                                                                    <span className="fw-medium">
+                                                                                        {new Date().toLocaleDateString('it-IT')}
+                                                                                        <small className="text-muted d-block mt-1">
+                                                                                            {new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                                        </small>
+                                                                                    </span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        
+                                                                        {/* Browser */}
+                                                                        <div className="col-12 col-sm-6 col-md-12 col-lg-6">
+                                                                            <div className="d-flex align-items-start p-3 p-md-2 p-lg-3 bg-light bg-opacity-50 rounded h-100">
+                                                                                <div className="bg-info bg-opacity-10 rounded-circle p-2 me-3 flex-shrink-0 d-none d-lg-flex">
+                                                                                    <i className="bi bi-browser-chrome text-info"></i>
+                                                                                </div>
+                                                                                <div className="flex-grow-1">
+                                                                                    <small className="text-muted d-block">Browser</small>
+                                                                                    <span className="fw-medium">
+                                                                                        {typeof navigator !== 'undefined' ? 
+                                                                                            navigator.userAgent.includes('Chrome') ? 'Chrome' :
+                                                                                            navigator.userAgent.includes('Firefox') ? 'Firefox' :
+                                                                                            navigator.userAgent.includes('Safari') ? 'Safari' : 'Browser'
+                                                                                        : 'Sconosciuto'}
+                                                                                    </span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        
+                                                                        {/* IP */}
+                                                                        <div className="col-12 col-sm-6 col-md-12 col-lg-6">
+                                                                            <div className="d-flex align-items-start p-3 p-md-2 p-lg-3 bg-light bg-opacity-50 rounded h-100">
+                                                                                <div className="bg-warning bg-opacity-10 rounded-circle p-2 me-3 flex-shrink-0 d-none d-lg-flex">
+                                                                                    <i className="bi bi-globe text-warning"></i>
+                                                                                </div>
+                                                                                <div className="flex-grow-1">
+                                                                                    <small className="text-muted d-block">Indirizzo IP</small>
+                                                                                    <span className="fw-medium text-muted">192.168.1.1</span>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            
+                                                            {/* Statistiche e Info */}
+                                                            <div className="row mt-4 pt-4 border-top g-3">
+                                                                <div className="col-12 col-md-8">
+                                                                    <div className="d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+                                                                        <span className="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-2">
+                                                                            <i className="bi bi-people me-1"></i>
+                                                                            {stats.totalUsers || 0} Utenti
+                                                                        </span>
+                                                                        <span className="badge bg-success bg-opacity-10 text-success border border-success px-3 py-2">
+                                                                            <i className="bi bi-person-check me-1"></i>
+                                                                            {stats.activeUsers || 0} Attivi
+                                                                        </span>
+                                                                        <span className="badge bg-danger bg-opacity-10 text-danger border border-danger px-3 py-2">
+                                                                            <i className="bi bi-shield me-1"></i>
+                                                                            {stats.adminUsers || 0} Admin
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                <div className="col-12 col-md-4 text-center text-md-end">
+                                                                    <div className="d-flex flex-column flex-sm-row gap-2 justify-content-center justify-content-md-end">
+                                                                        <small className="text-muted">
+                                                                            <i className="bi bi-info-circle me-1"></i>
+                                                                            ID: #{auth?.user?.id || '000'}
+                                                                        </small>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                {/* Sezione Pulsanti */}
+                                                <div className="mt-4 mt-md-5">
+                                                    <div className="card">
+                                                        <div className="card-body p-3 p-md-4">
+                                                            <div className="row align-items-center g-3">
+                                                                <div className="col-12 col-md-6 mb-3 mb-md-0">
+                                                                    <div className="text-center text-md-start">
+                                                                        <h6 className="fw-semibold mb-1">Salva le modifiche</h6>
+                                                                        <p className="text-muted small mb-0">
+                                                                            Le impostazioni verranno applicate immediatamente
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                <div className="col-12 col-md-6">
+                                                                    <div className="d-flex flex-column flex-sm-row gap-3 w-100 w-md-auto justify-content-center justify-content-md-end">
+                                                                        <button
+                                                                            type="button"
+                                                                            className="btn btn-outline-secondary px-4 py-2"
+                                                                            onClick={() => handleTabChange("dashboard")}
+                                                                            disabled={isLoading}
+                                                                        >
+                                                                            <i className="bi bi-x-lg me-2"></i>
+                                                                            Annulla
+                                                                        </button>
+                                                                        
+                                                                        <button
+                                                                            type="submit"
+                                                                            className="btn btn-primary px-4 px-md-5 py-2"
+                                                                            disabled={isLoading}
+                                                                        >
+                                                                            {isLoading ? (
+                                                                                <>
+                                                                                    <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                                                                    Salvataggio...
+                                                                                </>
+                                                                            ) : (
+                                                                                <>
+                                                                                    <i className="bi bi-save me-2"></i>
+                                                                                    Salva Impostazioni
+                                                                                </>
+                                                                            )}
+                                                                        </button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
                                         </div>
                                     </div>
                                 </div>
@@ -1443,16 +1784,16 @@ const DashboardAdmin = () => {
 };
 
 // Helper functions
-const getIconForTab = (tab) => {
-    const icons = {
-        dashboard: "speedometer2",
-        users: "people",
-        admins: "shield-check",
-        activity: "activity",
-        settings: "gear"
-    };
-    return icons[tab] || "circle";
-};
+// const getIconForTab = (tab) => {
+//     const icons = {
+//         dashboard: "speedometer2",
+//         users: "people",
+//         admins: "shield-check",
+//         activity: "activity",
+//         settings: "gear"
+//     };
+//     return icons[tab] || "circle";
+// };
 
 const getTabName = (tab) => {
     const names = {

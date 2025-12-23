@@ -206,11 +206,11 @@ const Verdeca = () => {
                         <div className="col-lg-6">
                             <div className="text-content ps-lg-5">
                                 <h3 className="mb-4">
-                                    {translations.verdeca_title_esterni ||
+                                    {translations.verdeca_title_interni ||
                                         "Villetta Verdeca - Interno"}
                                 </h3>
                                 <p className="mb-0">
-                                    {translations.verdeca_subtitle_esterni ||
+                                    {translations.verdeca_subtitle_interni ||
                                         "Una vista panoramica della Villetta Verdeca immersa nel verde."}
                                 </p>
                             </div>
