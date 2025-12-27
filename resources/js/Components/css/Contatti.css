@@ -272,6 +272,26 @@
   margin: 0;
 }
 
+/* MAP CONTAINER - IL CONTAINER HA I BORDER RADIUS */
+.map-embed-container {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* LA MAPPA IN SE' NON HA BORDER RADIUS */
+.map-embed-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
 .map-footer {
   padding: 1.5rem 2rem;
   background: #f8f9fa;
@@ -309,7 +329,6 @@
   color: var(--color-text-light);
   font-size: 0.85rem;
 }
-
 /* FORM STYLES */
 .form-header {
   padding: 2rem;
@@ -839,6 +858,10 @@
   }
   
   .dual-input {
+    grid-template-columns: 1fr;
+  }
+  
+  .map-form-grid {
     grid-template-columns: 1fr;
   }
   
