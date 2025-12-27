@@ -1,0 +1,272 @@
+{
+  "eventi_page_title": "Methe Resort - Events",
+  "eventi_hero_title": "Events & Activities",
+  "eventi_hero_subtitle": "Discover the experiences that make your stay at our resort special.",
+
+  "eventi_intro_title": "Live Unique Experiences",
+  "eventi_intro_text": "During your stay, you can participate in various activities and events designed to enrich your vacation. All activities are included and reserved for our guests.",
+
+  "eventi": [
+    {
+      "eventi_titolo": "Sunset Jazz Concert",
+      "eventi_descrizione": "Live music as the sun sets over the sea. Every Saturday evening."
+    },
+    {
+      "eventi_titolo": "Beach Yoga",
+      "eventi_descrizione": "Sunrise yoga sessions to start your day with energy."
+    },
+    {
+      "eventi_titolo": "Local Wine Tasting",
+      "eventi_descrizione": "Guided tastings of the best wines from our region."
+    }
+  ],
+
+  "eventi_dettagli": [
+    "Check the hall bulletin board for dates and times",
+    "Activity reserved for resort guests",
+    "Booking recommended at reception"
+  ],
+
+  "eventi_info_title": "Useful Information",
+  "eventi_info_note": "All activities are free for resort guests. Some may require advance booking.",
+
+  "info_items": [
+    {
+      "eventi_titolo": "Bookings",
+      "eventi_testo": "Contact reception to book your participation."
+    },
+    {
+      "eventi_titolo": "Updates",
+      "eventi_testo": "The program is updated weekly in the hall."
+    }
+  ],
+
+  "eventi_gallery_title": "Special Moments",
+  "eventi_gallery_subtitle": "Some of the moments our guests have experienced during events",
+
+  "ristorante_page_title": "Methe Resort - Restaurant & Bar",
+  "ristorante_hero_title": "Taste & Elegance",
+  "ristorante_hero_subtitle": "A sensory journey between culinary tradition and innovation, where every dish tells a story of passion and territory.",
+  "ristorante_tab": "Restaurant",
+  "bar_tab": "Wine & Cocktail Bar",
+
+  "ristorante_title_accent": "Our",
+  "ristorante_intro_title": "Gourmet Restaurant",
+  "ristorante_intro_text": "Under the guidance of Chef Alessandro Rossi, our restaurant celebrates the richness of the territory through a cuisine that combines tradition and creativity. Ingredients selected directly from local producers become dishes that tell the story of our land.",
+  "chef_name": "Chef Alessandro Rossi",
+  "chef_quote": "\"True cuisine is born from respect for ingredients and passion for details.\"",
+
+  "specialita_title": "Our Specialties",
+  "specialita_subtitle": "Iconic dishes representing the philosophy of our cuisine",
+  "menu_show": "View Full Menu",
+  "menu_hide": "Hide Full Menu",
+
+  "piatti": [
+    {
+      "id": 1,
+      "name": "Ricotta and Spinach Ravioli",
+      "description": "With melted butter, sage, and shavings of 36-month aged Parmigiano Reggiano",
+      "price": "€24",
+      "category": "First Courses"
+    },
+    {
+      "id": 2,
+      "name": "Beef Fillet",
+      "description": "Angus cut with Barolo reduction, baked potatoes, and baby spinach",
+      "price": "€38",
+      "category": "Main Courses"
+    },
+    {
+      "id": 3,
+      "name": "Raw Scampi",
+      "description": "With avocado cream, lime, and basil-infused extra virgin olive oil",
+      "price": "€28",
+      "category": "Appetizers"
+    }
+  ],
+
+  "esperienze": [
+    {
+      "title": "Romantic Dinner",
+      "description": "Table with lake view, tasting menu paired with selected wines, and dedicated service."
+    },
+    {
+      "title": "Group Dinner",
+      "description": "Private tables for groups, customizable menu, and perfect convivial atmosphere for celebrations."
+    },
+    {
+      "title": "Chef's Table",
+      "description": "Exclusive experience in the restaurant kitchen with a surprise menu created on the spot."
+    }
+  ],
+
+  "bar_intro_title": "Our Wine & Cocktail Bar",
+  "bar_intro_text": "A sanctuary for lovers of refined drinks. Our barman Marco Bianchi creates cocktails that tell stories, using seasonal ingredients and innovative techniques. The cellar boasts over 400 labels selected from the best Italian and international vineyards.",
+  "barman_name": "Barman Marco Bianchi",
+  "barman_quote": "\"A good cocktail is not drunk, it is lived. It's a complete sensory experience.\"",
+
+  "cocktails_title": "Signature Cocktails",
+  "cocktails_subtitle": "Unique creations reflecting the art of our bartending",
+
+  "cocktails": [
+    {
+      "id": 1,
+      "name": "Methe Sunset",
+      "ingredients": ["Artisanal gin", "Pink grapefruit juice", "Ginger syrup", "Orange bitters"],
+      "price": "€16",
+      "glass": "Coupe glass"
+    },
+    {
+      "id": 2,
+      "name": "Land of Wine",
+      "ingredients": ["Red vermouth", "Amaro", "Fresh grapefruit", "Bay leaf"],
+      "price": "€15",
+      "glass": "Old Fashioned"
+    },
+    {
+      "id": 3,
+      "name": "Blue Lagoon",
+      "ingredients": ["Aged rum", "Blue curaçao", "Fresh lime", "Cane sugar"],
+      "price": "€17",
+      "glass": "Tumbler"
+    }
+  ],
+
+  "order_button": "Order at the Table",
+
+  "wine_title": "Wine Selection",
+  "wine_description": "Our cellar is a curated collection ranging from great Italian classics to emerging niche wines. Each bottle has been selected to tell the story of the territory and the craftsmanship of the winemakers.",
+  "wine_stats": {
+    "labels": "Labels",
+    "regions": "Italian Regions",
+    "countries": "Foreign Countries"
+  },
+
+  "wine_categories": [
+    {
+      "title": "Wines for Tasting",
+      "description": "Selection of 50 wines available by the glass"
+    },
+    {
+      "title": "Great Vintages",
+      "description": "Reserves and collectible bottles"
+    },
+    {
+      "title": "Natural Wines",
+      "description": "Organic and biodynamic productions"
+    }
+  ],
+
+  "gallery_ristorante": "Our Restaurant",
+  "gallery_bar": "Our Bar",
+
+  "reservation_title": "Book Your Experience",
+  "reservation_text": "Whether you desire a romantic dinner, a wine tasting, or an evening at the bar, our team is available to create the perfect moment for you.",
+  
+  "reservation_info": [
+    {
+      "title": "Opening Hours",
+      "text": "Restaurant: 7:30 PM - 11:00 PM | Bar: 5:00 PM - 1:00 AM"
+    },
+    {
+      "title": "Reservations",
+      "text": "+39 055 123 4567 | restaurant@metheresort.com"
+    }
+  ],
+
+  "buttons": {
+    "book_now": "Book Now",
+    "view_menu": "View Menu",
+    "more_info": "More Info"
+  },
+
+  "spa_page_title": "Methe Resort - Spa & Wellness",
+  "spa_hero_title": "Wellness Oasis",
+  "spa_hero_subtitle": "A sanctuary dedicated to your inner balance, where every treatment is a journey toward harmony",
+  "spa_book_button": "Book Your Experience",
+
+  "spa_title_accent": "Our",
+  "spa_intro_title": "Wellness Philosophy",
+  "spa_intro_paragraph_1": "At the heart of Methe Resort, our spa is conceived as a sanctuary where body, mind, and spirit rediscover their natural balance. Every detail, from architecture to treatments, is designed to create an experience of total regeneration.",
+  "spa_intro_paragraph_2": "Inspired by ancient thermal traditions and enriched by the most modern wellness technologies, our therapists create personalized paths that adapt to the needs of every guest.",
+  
+  "spa_treatments_title": "Exclusive Treatments",
+  "spa_treatments_subtitle": "Wellness paths curated in every detail for a unique experience",
+  
+  "spa_treatments": [
+    {
+      "id": 1,
+      "title": "Essential Oil Massage",
+      "description": "A symphony of expert touches and natural fragrances that melt tension and rebalance vital energy.",
+      "duration": "Duration: 60 minutes",
+      "therapist": "Specialized therapist",
+      "products": "Certified organic oils",
+      "learn_more": "Learn More"
+    },
+    {
+      "id": 2,
+      "title": "Hot Stone Ritual",
+      "description": "Heated volcanic basalts that transmit deep heat, melting contractures and giving inner peace.",
+      "duration": "Duration: 75 minutes",
+      "effect": "Deep relaxing effect",
+      "stones": "Selected natural stones",
+      "learn_more": "Learn More"
+    },
+    {
+      "id": 3,
+      "title": "Regenerating Facial",
+      "description": "Personalized facial treatment with natural ingredients that revitalizes and illuminates the skin.",
+      "duration": "Duration: 90 minutes",
+      "products": "100% natural products",
+      "effect": "Immediate brightness effect",
+      "learn_more": "Learn More"
+    }
+  ],
+  
+  "spa_title_accent_2": "Our",
+  "spa_facilities_title": "Facilities",
+  "spa_facilities_intro": "Environments designed to maximize relaxation and well-being, where every space tells a unique sensory experience.",
+  
+  "spa_facilities": [
+    {
+      "title": "Thermal Pool",
+      "description": "Natural mineral waters at 34°C with integrated hydromassage"
+    },
+    {
+      "title": "Sensory Garden",
+      "description": "Outdoor relaxation area with premium sun loungers and zen atmosphere"
+    },
+    {
+      "title": "Turkish Bath & Sauna",
+      "description": "Complete thermal circuits for detox and purification"
+    },
+    {
+      "title": "Emotional Showers",
+      "description": "Sensory paths with chromotherapy and aromatherapy"
+    }
+  ],
+  
+  "spa_gallery_title": "Explore Our Spa",
+  
+  "spa_booking_title": "Book Your Wellness Experience",
+  "spa_booking_text": "Our wellness consultants are at your disposal to create a personalized path that responds to your specific needs. Choose from our exclusive packages or let us guide you in discovering the perfect treatment for you.",
+  
+  "spa_booking_features": [
+    "Free pre-treatment consultation",
+    "Personalized programs",
+    "Full access to facilities"
+  ],
+  
+  "spa_booking_form_title": "Request Information",
+  "spa_form_placeholder_name": "First and Last Name",
+  "spa_form_placeholder_email": "Email",
+  "spa_form_placeholder_phone": "Phone",
+  "spa_form_select_treatment": "Select treatment",
+  "spa_form_treatments": [
+    "Essential Oil Massage",
+    "Hot Stone Ritual",
+    "Regenerating Facial",
+    "Personalized Consultation"
+  ],
+  "spa_form_submit": "Send Request"
+}

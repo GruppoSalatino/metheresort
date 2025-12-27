@@ -1,0 +1,272 @@
+{
+  "eventi_page_title": "Methe Resort - Eventi",
+  "eventi_hero_title": "Eventi & Attività",
+  "eventi_hero_subtitle": "Scopri le esperienze che rendono speciale il tuo soggiorno al nostro resort.",
+
+  "eventi_intro_title": "Vivi Esperienze Uniche",
+  "eventi_intro_text": "Durante il tuo soggiorno, potrai partecipare a diverse attività e eventi pensati per arricchire la tua vacanza. Tutte le attività sono incluse e riservate ai nostri ospiti.",
+
+  "eventi": [
+    {
+      "eventi_titolo": "Concerto Jazz al Tramonto",
+      "eventi_descrizione": "Musica dal vivo mentre il sole tramonta sul mare. Ogni sabato sera."
+    },
+    {
+      "eventi_titolo": "Yoga sulla Spiaggia",
+      "eventi_descrizione": "Sessioni di yoga all'alba per iniziare la giornata con energia."
+    },
+    {
+      "eventi_titolo": "Degustazione Vini Locali",
+      "eventi_descrizione": "Assaggi guidati dei migliori vini della nostra regione."
+    }
+  ],
+
+  "eventi_dettagli": [
+    "Consulta la bacheca in hall per date e orari",
+    "Attività riservata agli ospiti del resort",
+    "Prenotazione consigliata in reception"
+  ],
+
+  "eventi_info_title": "Informazioni Utili",
+  "eventi_info_note": "Tutte le attività sono gratuite per gli ospiti del resort. Alcune potrebbero richiedere prenotazione anticipata.",
+
+  "info_items": [
+    {
+      "eventi_titolo": "Prenotazioni",
+      "eventi_testo": "Rivolgiti alla reception per prenotare la tua partecipazione."
+    },
+    {
+      "eventi_titolo": "Aggiornamenti",
+      "eventi_testo": "Il programma viene aggiornato settimanalmente nella hall."
+    }
+  ],
+
+  "eventi_gallery_title": "Momenti Speciali",
+  "eventi_gallery_subtitle": "Alcuni dei momenti che i nostri ospiti hanno vissuto durante gli eventi",
+
+  "ristorante_page_title": "Methe Resort - Ristorante & Bar",
+  "ristorante_hero_title": "Gusto & Eleganza",
+  "ristorante_hero_subtitle": "Un viaggio sensoriale tra tradizione culinaria e innovazione, dove ogni piatto racconta una storia di passione e territorio.",
+  "ristorante_tab": "Ristorante",
+  "bar_tab": "Wine & Cocktail Bar",
+
+  "ristornte_title_accent": "Il nostro",
+  "ristorante_intro_title": "Ristorante Gourmet",
+  "ristorante_intro_text": "Sotto la guida dello Chef Alessandro Rossi, il nostro ristorante celebra la ricchezza del territorio attraverso una cucina che unisce tradizione e creatività. Ingredienti selezionati direttamente dai produttori locali diventano piatti che raccontano la storia della nostra terra.",
+  "chef_name": "Chef Alessandro Rossi",
+  "chef_quote": "\"La vera cucina nasce dal rispetto per gli ingredienti e dalla passione per i dettagli.\"",
+
+  "specialita_title": "Le Nostre Specialità",
+  "specialita_subtitle": "Piatti iconici che rappresentano la filosofia della nostra cucina",
+  "menu_show": "Visualizza Menu Completo",
+  "menu_hide": "Nascondi Menu Completo",
+
+  "piatti": [
+    {
+      "id": 1,
+      "name": "Ravioli di Ricotta e Spinaci",
+      "description": "Con burro fuso, salvia e scaglie di Parmigiano Reggiano 36 mesi",
+      "price": "€24",
+      "category": "Primi"
+    },
+    {
+      "id": 2,
+      "name": "Filetto di Manzo",
+      "description": "Taglio di Angus con riduzione di Barolo, patate al forno e spinacini",
+      "price": "€38",
+      "category": "Secondi"
+    },
+    {
+      "id": 3,
+      "name": "Crudo di Scampi",
+      "description": "Con crema di avocado, lime e olio extravergine al basilico",
+      "price": "€28",
+      "category": "Antipasti"
+    }
+  ],
+
+  "esperienze": [
+    {
+      "title": "Cena Romantica",
+      "description": "Tavolo con vista sul lago, menu degustazione abbinato a vini selezionati e servizio dedicato."
+    },
+    {
+      "title": "Cena in Compagnia",
+      "description": "Tavoli privati per gruppi, menu personalizzabile e atmosfera conviviale perfetta per celebrazioni."
+    },
+    {
+      "title": "Chef's Table",
+      "description": "Esperienza esclusiva nella cucina del ristorante con menu a sorpresa creato al momento."
+    }
+  ],
+
+  "bar_intro_title": "Il nostro Wine & Cocktail Bar",
+  "bar_intro_text": "Un santuario per gli amanti dei drink raffinati. Il nostro barman Marco Bianchi crea cocktail che raccontano storie, utilizzando ingredienti stagionali e tecniche innovative. La cantina vanta oltre 400 etichette selezionate dai migliori vigneti italiani e internazionali.",
+  "barman_name": "Barman Marco Bianchi",
+  "barman_quote": "\"Un buon cocktail non si beve, si vive. È un'esperienza sensoriale completa.\"",
+
+  "cocktails_title": "Cocktail Signature",
+  "cocktails_subtitle": "Creazioni uniche che riflettono l'arte del nostro bartending",
+
+  "cocktails": [
+    {
+      "id": 1,
+      "name": "Methe Sunset",
+      "ingredients": ["Gin artigianale", "Succo di pompelmo rosa", "Sciroppo di zenzero", "Bitters all'arancia"],
+      "price": "€16",
+      "glass": "Coupe glass"
+    },
+    {
+      "id": 2,
+      "name": "Terra di Vino",
+      "ingredients": ["Vermouth rosso", "Amaro", "Pompelmo fresco", "Foglia di alloro"],
+      "price": "€15",
+      "glass": "Old Fashioned"
+    },
+    {
+      "id": 3,
+      "name": "Laguna Blu",
+      "ingredients": ["Rum invecchiato", "Curaçao blu", "Lime fresco", "Zucchero di canna"],
+      "price": "€17",
+      "glass": "Tumbler"
+    }
+  ],
+
+  "order_button": "Ordina al Tavolo",
+
+  "wine_title": "Selezione Vini",
+  "wine_description": "La nostra cantina è una collezione curata che spazia dai grandi classici italiani ai vini emergenti di nicchia. Ogni bottiglia è stata selezionata per raccontare il territorio e l'artigianalità dei vignaioli.",
+  "wine_stats": {
+    "labels": "Etichette",
+    "regions": "Regioni Italiane",
+    "countries": "Paesi Esteri"
+  },
+
+  "wine_categories": [
+    {
+      "title": "Vini per Degustazione",
+      "description": "Selezione di 50 vini disponibili al calice"
+    },
+    {
+      "title": "Grandi Annate",
+      "description": "Riserve e bottiglie da collezione"
+    },
+    {
+      "title": "Vini Naturali",
+      "description": "Produzioni biologiche e biodinamiche"
+    }
+  ],
+
+  "gallery_ristorante": "Il Nostro Ristorante",
+  "gallery_bar": "Il Nostro Bar",
+
+  "reservation_title": "Prenota la tua Esperienza",
+  "reservation_text": "Sia che desideri una cena romantica, una degustazione di vini o una serata al bar, il nostro team è a disposizione per creare il momento perfetto per te.",
+  
+  "reservation_info": [
+    {
+      "title": "Orari di Apertura",
+      "text": "Ristorante: 19:30 - 23:00 | Bar: 17:00 - 01:00"
+    },
+    {
+      "title": "Prenotazioni",
+      "text": "+39 055 123 4567 | restaurant@metheresort.com"
+    }
+  ],
+
+  "buttons": {
+    "book_now": "Prenota Ora",
+    "view_menu": "Visualizza Menu",
+    "more_info": "Maggiori Info"
+  },
+
+  "spa_page_title": "Methe Resort - Spa & Benessere",
+  "spa_hero_title": "Oasi di Benessere",
+  "spa_hero_subtitle": "Un santuario dedicato al tuo equilibrio interiore, dove ogni trattamento è un viaggio verso l'armonia",
+  "spa_book_button": "Prenota la tua esperienza",
+  
+  "spa_title_accent": "La nostra",
+  "spa_intro_title": "Filosofia del Benessere",
+  "spa_intro_paragraph_1": "Nel cuore del Methe Resort, la nostra spa è concepita come un santuario dove corpo, mente e spirito ritrovano il loro equilibrio naturale. Ogni dettaglio, dall'architettura ai trattamenti, è studiato per creare un'esperienza di totale rigenerazione.",
+  "spa_intro_paragraph_2": "Ispirati dalle antiche tradizioni termali e arricchiti dalle più moderne tecnologie del benessere, i nostri terapeuti creano percorsi personalizzati che si adattano alle esigenze di ogni ospite.",
+  
+  "spa_treatments_title": "Trattamenti Esclusivi",
+  "spa_treatments_subtitle": "Percorsi di benessere curati nei minimi dettagli per un'esperienza unica",
+  
+  "spa_treatments": [
+    {
+      "id": 1,
+      "title": "Massaggio con Oli Essenziali",
+      "description": "Una sinfonia di tocchi esperti e fragranze naturali che sciolgono tensioni e riequilibrano l'energia vitale.",
+      "duration": "Durata: 60 minuti",
+      "therapist": "Terapeuta specializzato",
+      "products": "Oli biologici certificati",
+      "learn_more": "Scopri di più"
+    },
+    {
+      "id": 2,
+      "title": "Rituale con Pietre Calde",
+      "description": "Basalti vulcanici riscaldati che trasmettono calore profondo, sciogliendo contratture e donando pace interiore.",
+      "duration": "Durata: 75 minuti",
+      "effect": "Effetto rilassante profondo",
+      "stones": "Pietre naturali selezionate",
+      "learn_more": "Scopri di più"
+    },
+    {
+      "id": 3,
+      "title": "Facial Rigenerante",
+      "description": "Trattamento viso personalizzato con ingredienti naturali che rivitalizza e illumina la pelle.",
+      "duration": "Durata: 90 minuti",
+      "products": "Prodotti 100% naturali",
+      "effect": "Effetto luminosità immediato",
+      "learn_more": "Scopri di più"
+    }
+  ],
+  
+  "spa_title_accent_2": "Le nostre",
+  "spa_facilities_title": "Strutture",
+  "spa_facilities_intro": "Ambienti progettati per massimizzare il relax e il benessere, dove ogni spazio racconta un'esperienza sensoriale unica.",
+  
+  "spa_facilities": [
+    {
+      "title": "Piscina Termale",
+      "description": "Acque minerali naturali a 34°C con idromassaggio integrato"
+    },
+    {
+      "title": "Giardino delle Sensazioni",
+      "description": "Area relax esterna con lettini premium e atmosfera zen"
+    },
+    {
+      "title": "Bagno Turco & Sauna",
+      "description": "Circuiti termali completi per detox e purificazione"
+    },
+    {
+      "title": "Docce Emozionali",
+      "description": "Percorsi sensoriali con cromoterapia e aromaterapia"
+    }
+  ],
+  
+  "spa_gallery_title": "Esplora la nostra Spa",
+  
+  "spa_booking_title": "Prenota la tua Esperienza di Benessere",
+  "spa_booking_text": "I nostri consulenti del benessere sono a tua disposizione per creare un percorso personalizzato che risponda alle tue esigenze specifiche. Scegli tra i nostri pacchetti esclusivi o lascia che ti guidiamo nella scoperta del trattamento perfetto per te.",
+  
+  "spa_booking_features": [
+    "Consulenza pre-trattamento gratuita",
+    "Programmi personalizzati",
+    "Accesso completo alle strutture"
+  ],
+  
+  "spa_booking_form_title": "Richiedi Informazioni",
+  "spa_form_placeholder_name": "Nome e Cognome",
+  "spa_form_placeholder_email": "Email",
+  "spa_form_placeholder_phone": "Telefono",
+  "spa_form_select_treatment": "Seleziona trattamento",
+  "spa_form_treatments": [
+    "Massaggio con Oli Essenziali",
+    "Rituale con Pietre Calde",
+    "Facial Rigenerante",
+    "Consulenza Personalizzata"
+  ],
+  "spa_form_submit": "Invia Richiesta"
+}

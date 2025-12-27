@@ -1,0 +1,272 @@
+{
+  "eventi_page_title": "Methe Resort - Veranstaltungen",
+  "eventi_hero_title": "Veranstaltungen & Aktivitäten",
+  "eventi_hero_subtitle": "Entdecken Sie die Erlebnisse, die Ihren Aufenthalt in unserem Resort besonders machen.",
+
+  "eventi_intro_title": "Erleben Sie Einzigartige Momente",
+  "eventi_intro_text": "Während Ihres Aufenthalts können Sie an verschiedenen Aktivitäten und Veranstaltungen teilnehmen, die Ihren Urlaub bereichern. Alle Aktivitäten sind inklusive und nur für unsere Gäste reserviert.",
+
+  "eventi": [
+    {
+      "eventi_titolo": "Jazzkonzert bei Sonnenuntergang",
+      "eventi_descrizione": "Live-Musik, während die Sonne über das Meer untergeht. Jeden Samstagabend."
+    },
+    {
+      "eventi_titolo": "Yoga am Strand",
+      "eventi_descrizione": "Yoga-Sitzungen bei Sonnenaufgang, um den Tag mit Energie zu beginnen."
+    },
+    {
+      "eventi_titolo": "Weinprobe Lokaler Weine",
+      "eventi_descrizione": "Geführte Verkostungen der besten Weine unserer Region."
+    }
+  ],
+
+  "eventi_dettagli": [
+    "Konsultieren Sie die Pinnwand in der Halle für Termine und Zeiten",
+    "Aktivität nur für Resort-Gäste",
+    "Reservierung an der Rezeption empfohlen"
+  ],
+
+  "eventi_info_title": "Nützliche Informationen",
+  "eventi_info_note": "Alle Aktivitäten sind für Resort-Gäste kostenlos. Einige erfordern möglicherweise eine Vorreservierung.",
+
+  "info_items": [
+    {
+      "eventi_titolo": "Reservierungen",
+      "eventi_testo": "Wenden Sie sich an die Rezeption, um Ihre Teilnahme zu buchen."
+    },
+    {
+      "eventi_titolo": "Aktualisierungen",
+      "eventi_testo": "Das Programm wird wöchentlich in der Halle aktualisiert."
+    }
+  ],
+
+  "eventi_gallery_title": "Besondere Momente",
+  "eventi_gallery_subtitle": "Einige der Momente, die unsere Gäste während der Veranstaltungen erlebt haben",
+
+  "ristorante_page_title": "Methe Resort - Restaurant & Bar",
+  "ristorante_hero_title": "Geschmack & Eleganz",
+  "ristorante_hero_subtitle": "Eine sinnliche Reise zwischen kulinarischer Tradition und Innovation, wo jedes Gericht eine Geschichte von Leidenschaft und Territorium erzählt.",
+  "ristorante_tab": "Restaurant",
+  "bar_tab": "Wein- & Cocktailbar",
+
+  "ristorante_title_accent": "Unser",
+  "ristorante_intro_title": "Gourmet-Restaurant",
+  "ristorante_intro_text": "Unter der Leitung von Chefkoch Alessandro Rossi feiert unser Restaurant den Reichtum der Region durch eine Küche, die Tradition und Kreativität vereint. Direkt von lokalen Produzenten ausgewählte Zutaten werden zu Gerichten, die die Geschichte unseres Landes erzählen.",
+  "chef_name": "Chefkoch Alessandro Rossi",
+  "chef_quote": "\"Die wahre Küche entsteht aus Respekt vor den Zutaten und Leidenschaft für die Details.\"",
+
+  "specialita_title": "Unsere Spezialitäten",
+  "specialita_subtitle": "Ikongerichte, die die Philosophie unserer Küche repräsentieren",
+  "menu_show": "Vollständige Speisekarte anzeigen",
+  "menu_hide": "Vollständige Speisekarte ausblenden",
+
+  "piatti": [
+    {
+      "id": 1,
+      "name": "Ricotta-Spinat-Ravioli",
+      "description": "Mit flüssiger Butter, Salbei und Hobeln von 36 Monate gereiftem Parmigiano Reggiano",
+      "price": "€24",
+      "category": "Vorspeisen"
+    },
+    {
+      "id": 2,
+      "name": "Filetsteak",
+      "description": "Angus-Stück mit Barolo-Reduktion, Ofenkartoffeln und Babyspinat",
+      "price": "€38",
+      "category": "Hauptgerichte"
+    },
+    {
+      "id": 3,
+      "name": "Scampi-Carpaccio",
+      "description": "Mit Avocado-Creme, Limette und Basilikum-infundiertem nativem Olivenöl extra",
+      "price": "€28",
+      "category": "Vorspeisen"
+    }
+  ],
+
+  "esperienze": [
+    {
+      "title": "Romantisches Abendessen",
+      "description": "Tisch mit Seeblick, Degustationsmenü abgestimmt auf ausgewählte Weine und persönlicher Service."
+    },
+    {
+      "title": "Gemeinsames Abendessen",
+      "description": "Private Tische für Gruppen, personalisierbares Menü und perfekte gesellige Atmosphäre für Feiern."
+    },
+    {
+      "title": "Chef's Table",
+      "description": "Exklusives Erlebnis in der Restaurantküche mit Überraschungsmenü, das vor Ort kreiert wird."
+    }
+  ],
+
+  "bar_intro_title": "Unsere Wein- & Cocktailbar",
+  "bar_intro_text": "Ein Heiligtum für Liebhaber raffinierter Getränke. Unser Barkeeper Marco Bianchi kreiert Cocktails, die Geschichten erzählen, mit saisonalen Zutaten und innovativen Techniken. Der Weinkeller bietet über 400 Etiketten aus den besten italienischen und internationalen Weinbergen.",
+  "barman_name": "Barkeeper Marco Bianchi",
+  "barman_quote": "\"Ein guter Cocktail wird nicht getrunken, sondern gelebt. Es ist eine vollständige sensorische Erfahrung.\"",
+
+  "cocktails_title": "Signature Cocktails",
+  "cocktails_subtitle": "Einzigartige Kreationen, die die Kunst unseres Bartendings widerspiegeln",
+
+  "cocktails": [
+    {
+      "id": 1,
+      "name": "Methe Sonnenuntergang",
+      "ingredients": ["Handwerklicher Gin", "Rosé Grapefruitsaft", "Ingwersirup", "Orangen-Bitter"],
+      "price": "€16",
+      "glass": "Coupéglas"
+    },
+    {
+      "id": 2,
+      "name": "Weinland",
+      "ingredients": ["Roter Wermut", "Amaro", "Frische Grapefruit", "Lorbeerblatt"],
+      "price": "€15",
+      "glass": "Old Fashioned Glas"
+    },
+    {
+      "id": 3,
+      "name": "Blaue Lagune",
+      "ingredients": ["Gealterter Rum", "Blauer Curaçao", "Frische Limette", "Rohrzucker"],
+      "price": "€17",
+      "glass": "Tumbler"
+    }
+  ],
+
+  "order_button": "Am Tisch bestellen",
+
+  "wine_title": "Weinauswahl",
+  "wine_description": "Unser Weinkeller ist eine kuratierte Sammlung, die von großen italienischen Klassikern bis hin zu aufstrebenden Nischenweinen reicht. Jede Flasche wurde ausgewählt, um die Geschichte des Territoriums und das Handwerk der Winzer zu erzählen.",
+  "wine_stats": {
+    "labels": "Etiketten",
+    "regions": "Italienische Regionen",
+    "countries": "Ausländische Länder"
+  },
+
+  "wine_categories": [
+    {
+      "title": "Weine zum Verkosten",
+      "description": "Auswahl von 50 Weinen als Glaswein erhältlich"
+    },
+    {
+      "title": "Große Jahrgänge",
+      "description": "Reserven und Sammlerflaschen"
+    },
+    {
+      "title": "Natürliche Weine",
+      "description": "Biologische und biodynamische Produktionen"
+    }
+  ],
+
+  "gallery_ristorante": "Unser Restaurant",
+  "gallery_bar": "Unsere Bar",
+
+  "reservation_title": "Buchen Sie Ihr Erlebnis",
+  "reservation_text": "Ob Sie ein romantisches Abendessen, eine Weinprobe oder einen Abend in der Bar wünschen, unser Team steht Ihnen zur Verfügung, um den perfekten Moment für Sie zu gestalten.",
+  
+  "reservation_info": [
+    {
+      "title": "Öffnungszeiten",
+      "text": "Restaurant: 19:30 - 23:00 | Bar: 17:00 - 01:00"
+    },
+    {
+      "title": "Reservierungen",
+      "text": "+39 055 123 4567 | restaurant@metheresort.com"
+    }
+  ],
+
+  "buttons": {
+    "book_now": "Jetzt buchen",
+    "view_menu": "Speisekarte ansehen",
+    "more_info": "Weitere Infos"
+  },
+
+  "spa_page_title": "Methe Resort - Spa & Wellness",
+  "spa_hero_title": "Wellness-Oase",
+  "spa_hero_subtitle": "Ein Heiligtum für Ihr inneres Gleichgewicht, wo jede Behandlung eine Reise zur Harmonie ist",
+  "spa_book_button": "Buchen Sie Ihr Erlebnis",
+  
+  "spa_title_accent": "Unser",
+  "spa_intro_title": "Wellness-Philosophie",
+  "spa_intro_paragraph_1": "Im Herzen des Methe Resort ist unsere Spa als Heiligtum konzipiert, in dem Körper, Geist und Seele ihr natürliches Gleichgewicht wiederfinden. Jedes Detail, von der Architektur bis zu den Behandlungen, ist darauf ausgelegt, eine Erfahrung der totalen Regeneration zu schaffen.",
+  "spa_intro_paragraph_2": "Inspiriert von alten Thermal-Traditionen und bereichert durch modernste Wellness-Technologien, erstellen unsere Therapeuten personalisierte Programme, die sich den Bedürfnissen jedes Gastes anpassen.",
+  
+  "spa_treatments_title": "Exklusive Behandlungen",
+  "spa_treatments_subtitle": "Wellness-Programme, die bis ins kleinste Detail für ein einzigartiges Erlebnis kuratiert sind",
+  
+  "spa_treatments": [
+    {
+      "id": 1,
+      "title": "Massage mit Ätherischen Ölen",
+      "description": "Eine Symphonie aus erfahrenen Berührungen und natürlichen Düften, die Verspannungen lösen und die Lebensenergie ausgleichen.",
+      "duration": "Dauer: 60 Minuten",
+      "therapist": "Spezialisierter Therapeut",
+      "products": "Zertifizierte Bio-Öle",
+      "learn_more": "Mehr erfahren"
+    },
+    {
+      "id": 2,
+      "title": "Heißstein-Ritual",
+      "description": "Erhitzte Vulkanbasalte, die tiefe Wärme übertragen, Verspannungen lösen und innere Ruhe schenken.",
+      "duration": "Dauer: 75 Minuten",
+      "effect": "Tiefe Entspannungswirkung",
+      "stones": "Ausgewählte Natursteine",
+      "learn_more": "Mehr erfahren"
+    },
+    {
+      "id": 3,
+      "title": "Regenerierende Gesichtsbehandlung",
+      "description": "Personalisierte Gesichtsbehandlung mit natürlichen Inhaltsstoffen, die die Haut revitalisiert und zum Strahlen bringt.",
+      "duration": "Dauer: 90 Minuten",
+      "products": "100% natürliche Produkte",
+      "effect": "Sofortiger Glanz-Effekt",
+      "learn_more": "Mehr erfahren"
+    }
+  ],
+  
+  "spa_title_accent_2": "Unser",
+  "spa_facilities_title": "Einrichtungen",
+  "spa_facilities_intro": "Umgebungen, die entwickelt wurden, um Entspannung und Wohlbefinden zu maximieren, wo jeder Raum eine einzigartige sensorische Erfahrung erzählt.",
+  
+  "spa_facilities": [
+    {
+      "title": "Thermalbad",
+      "description": "Natürliches Mineralwasser bei 34°C mit integriertem Whirlpool"
+    },
+    {
+      "title": "Sinnesgarten",
+      "description": "Außen-Entspannungsbereich mit Premium-Liegen und Zen-Atmosphäre"
+    },
+    {
+      "title": "Türkisches Bad & Sauna",
+      "description": "Vollständige Thermal-Kreisläufe für Entgiftung und Reinigung"
+    },
+    {
+      "title": "Emotionale Duschen",
+      "description": "Sinnespfade mit Chromotherapie und Aromatherapie"
+    }
+  ],
+  
+  "spa_gallery_title": "Entdecken Sie unsere Spa",
+  
+  "spa_booking_title": "Buchen Sie Ihr Wellness-Erlebnis",
+  "spa_booking_text": "Unsere Wellness-Berater stehen Ihnen zur Verfügung, um ein personalisiertes Programm zu erstellen, das auf Ihre spezifischen Bedürfnisse eingeht. Wählen Sie aus unseren exklusiven Paketen oder lassen Sie sich von uns bei der Entdeckung der perfekten Behandlung für Sie führen.",
+  
+  "spa_booking_features": [
+    "Kostenlose Vorbehandlungsberatung",
+    "Personalisierte Programme",
+    "Voller Zugang zu den Einrichtungen"
+  ],
+  
+  "spa_booking_form_title": "Informationen anfordern",
+  "spa_form_placeholder_name": "Vor- und Nachname",
+  "spa_form_placeholder_email": "E-Mail",
+  "spa_form_placeholder_phone": "Telefon",
+  "spa_form_select_treatment": "Behandlung auswählen",
+  "spa_form_treatments": [
+    "Massage mit Ätherischen Ölen",
+    "Heißstein-Ritual",
+    "Regenerierende Gesichtsbehandlung",
+    "Persönliche Beratung"
+  ],
+  "spa_form_submit": "Anfrage senden"
+}
