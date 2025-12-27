@@ -578,6 +578,7 @@
 
 // export default Contatti;
 
+
 import React, { useState, useEffect } from 'react';
 import { Head } from "@inertiajs/react";
 import Navbar from "../Components/Navbar";
