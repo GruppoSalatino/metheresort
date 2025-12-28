@@ -154,10 +154,18 @@ const Eventi = () => {
           <h2 className="section-title text-center mb-3">{translations.eventi_gallery_title}</h2>
           <div className="double-lines text-center"><span></span><span></span></div>
           <div className="row g-3 mt-4">
-            {translations.gallery_images?.map((img, idx) => (
+            {[
+              "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+              "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+              "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+            ].map((src, idx) => (
               <div key={idx} className="col-md-4">
                 <div className="galleria-item">
-                  <img src={img.eventi_src} alt={img.eventi_alt} className="img-fluid" />
+                  <img 
+                    src={src} 
+                    alt={translations.gallery_images?.[idx]?.eventi_alt || `Evento ${idx + 1}`} 
+                    className="img-fluid" 
+                  />
                 </div>
               </div>
             ))}
