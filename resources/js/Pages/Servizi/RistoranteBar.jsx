@@ -150,6 +150,7 @@ const RistoranteBar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, [scrolling]);
+  
 
   // Funzione per scaricare il PDF del menu
   const downloadMenuPDF = async () => {
@@ -167,15 +168,60 @@ const RistoranteBar = () => {
       // Usa il file PDF corretto per la lingua
       const pdfUrl = pdfFiles[currentLocale] || pdfFiles['it'];
       
-      // Crea un link temporaneo per il download
-      const link = document.createElement('a');
-      link.href = pdfUrl;
-      link.download = `Methe-Resort-Menu-${currentLocale.toUpperCase()}.pdf`;
-      
-      // Forza il download
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      // Se siamo su HTTPS, usa il metodo normale
+      if (window.location.protocol === 'https:') {
+        // Metodo per HTTPS
+        const link = document.createElement('a');
+        link.href = pdfUrl;
+        link.download = `Methe-Resort-Menu-${currentLocale.toUpperCase()}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        // Metodo per HTTP usando fetch e blob
+        try {
+          const response = await fetch(pdfUrl);
+          if (!response.ok) {
+            throw new Error(`Errore HTTP: ${response.status}`);
+          }
+          
+          const blob = await response.blob();
+          const blobUrl = window.URL.createObjectURL(blob);
+          
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = `Methe-Resort-Menu-${currentLocale.toUpperCase()}.pdf`;
+          link.style.display = 'none';
+          
+          document.body.appendChild(link);
+          link.click();
+          
+          // Pulisci dopo il download
+          setTimeout(() => {
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(blobUrl);
+          }, 100);
+          
+        } catch (fetchError) {
+          console.error('Errore fetch:', fetchError);
+          // Fallback: apre il PDF in nuova finestra
+          window.open(pdfUrl, '_blank');
+          
+          toast.info(translations.pdf_opened_new_tab || "PDF aperto in nuova scheda. Puoi salvarlo manualmente con Ctrl+S o Cmd+S", {
+            position: "top-right",
+            autoClose: 4000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "colored",
+          });
+          
+          setIsGeneratingPDF(false);
+          return; // Esci qui per evitare il toast di successo
+        }
+      }
       
       setIsGeneratingPDF(false);
       
@@ -193,16 +239,59 @@ const RistoranteBar = () => {
     } catch (error) {
       console.error('Errore nel download del PDF:', error);
       setIsGeneratingPDF(false);
-      toast.error(translations.pdf_download_error || "Errore nel download del PDF", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "colored",
-      });
+      
+      // Ultimo tentativo: prova con XMLHttpRequest
+      try {
+        const pdfFiles = {
+          'it': '/menu-pdf/methe-resort-menu-IT.pdf',
+          'en': '/menu-pdf/methe-resort-menu-EN.pdf',
+          'fr': '/menu-pdf/methe-resort-menu-FR.pdf',
+          'de': '/menu-pdf/methe-resort-menu-DE.pdf'
+        };
+        
+        const pdfUrl = pdfFiles[currentLocale] || pdfFiles['it'];
+        
+        // Usa XMLHttpRequest come fallback
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', pdfUrl, true);
+        xhr.responseType = 'blob';
+        
+        xhr.onload = function() {
+          if (this.status === 200) {
+            const blob = this.response;
+            const blobUrl = window.URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = `Methe-Resort-Menu-${currentLocale.toUpperCase()}.pdf`;
+            link.click();
+            
+            window.URL.revokeObjectURL(blobUrl);
+          } else {
+            // Se tutto fallisce, apri in nuova finestra
+            window.open(pdfUrl, '_blank');
+            
+            toast.info(translations.pdf_opened_new_tab || "PDF aperto in nuova scheda. Usa 'Salva con nome' dal menu del browser.", {
+              position: "top-right",
+              autoClose: 4000,
+            });
+          }
+        };
+        
+        xhr.send();
+        
+      } catch (finalError) {
+        toast.error(translations.pdf_download_error || "Errore nel download del PDF. Prova ad aprirlo manualmente.", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "colored",
+        });
+      }
     }
   };
 
