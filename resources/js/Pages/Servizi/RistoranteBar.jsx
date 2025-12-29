@@ -152,32 +152,44 @@ const RistoranteBar = () => {
   }, [scrolling]);
 
   // Funzione per scaricare il PDF del menu
+  // Funzione aggiornata per scaricare il PDF del menu
   const downloadMenuPDF = async () => {
     try {
       setIsGeneratingPDF(true);
       
-      // Simulazione download PDF
-      setTimeout(() => {
-        const pdfUrl = '/menu-pdf/methe-resort-menu.pdf';
-        const link = document.createElement('a');
-        link.href = pdfUrl;
-        link.download = `Methe-Resort-Menu-${currentLocale.toUpperCase()}.pdf`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setIsGeneratingPDF(false);
-        
-        toast.success(translations.pdf_download_success || "PDF scaricato con successo!", {
-          position: "top-right",
-          autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "colored",
-        });
-      }, 1500);
+      // Mappa le lingue ai file PDF
+      const pdfFiles = {
+        'it': '/menu-pdf/methe-resort-menu-IT.pdf',
+        'en': '/menu-pdf/methe-resort-menu-EN.pdf',
+        'fr': '/menu-pdf/methe-resort-menu-FR.pdf',
+        'de': '/menu-pdf/methe-resort-menu-DE.pdf'
+      };
+      
+      // Usa il file PDF corretto per la lingua
+      const pdfUrl = pdfFiles[currentLocale] || pdfFiles['it'];
+      
+      // Crea un link temporaneo per il download
+      const link = document.createElement('a');
+      link.href = pdfUrl;
+      link.download = `Methe-Resort-Menu-${currentLocale.toUpperCase()}.pdf`;
+      
+      // Forza il download
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      setIsGeneratingPDF(false);
+      
+      toast.success(translations.pdf_download_success || "PDF scaricato con successo!", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+      });
       
     } catch (error) {
       console.error('Errore nel download del PDF:', error);
