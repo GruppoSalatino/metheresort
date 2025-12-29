@@ -150,6 +150,7 @@ const RistoranteBar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, [scrolling]);
+  
 
   // Funzione per scaricare il PDF del menu
   const downloadMenuPDF = async () => {
