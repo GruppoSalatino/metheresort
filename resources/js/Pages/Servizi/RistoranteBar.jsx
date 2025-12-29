@@ -195,60 +195,6 @@ const RistoranteBar = () => {
     }
   };
 
-  // Funzione per scaricare il QR code come immagine
-  const downloadQRCode = () => {
-    if (qrCodeRef.current) {
-      const canvas = qrCodeRef.current.querySelector('canvas');
-      if (canvas) {
-        const url = canvas.toDataURL('image/png', 1.0);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `Methe-Resort-Menu-QR-${currentLocale.toUpperCase()}.png`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        
-        toast.success(translations.qr_download_success || "QR Code scaricato con successo!", {
-          position: "top-right",
-          autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "colored",
-        });
-      }
-    }
-  };
-
-  // Funzione per condividere il QR code
-  const shareQRCode = async () => {
-    if (navigator.share && qrCodeRef.current) {
-      const canvas = qrCodeRef.current.querySelector('canvas');
-      if (canvas) {
-        try {
-          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-          const file = new File([blob], `Methe-Resort-Menu-QR.png`, { type: 'image/png' });
-          
-          await navigator.share({
-            title: translations.share_title || 'Menu Methe Resort',
-            text: translations.share_text || 'Scansiona questo QR code per vedere il menu completo del Methe Resort!',
-            url: menuUrl,
-            files: [file]
-          });
-        } catch (error) {
-          if (error.name !== 'AbortError') {
-            console.error('Errore nella condivisione:', error);
-            copyMenuLink();
-          }
-        }
-      }
-    } else {
-      copyMenuLink();
-    }
-  };
-
   // Funzione per copiare il link del menu
   const copyMenuLink = () => {
     const fullUrl = `${window.location.origin}/ristorante-bar/menu-completo`;
