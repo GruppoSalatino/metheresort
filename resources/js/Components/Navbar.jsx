@@ -125,7 +125,7 @@ const Navbar = () => {
                     {/* Logo */}
                     <Link className="navbar-brand" href="/home">
                         <img
-                            src="images/logo-methe-resort.png"
+                            src="/images/logo-methe-resort.png"
                             alt="Methe Resort"
                             style={{ height: "40px" }}
                         />
@@ -321,7 +321,7 @@ const Navbar = () => {
                 <div className="offcanvas-header">
                     <h5 className="offcanvas-title">
                         <img
-                            src="images/logo-methe-resort.png"
+                            src="/images/logo-methe-resort.png"
                             alt="Methe Resort"
                             style={{ height: "30px" }}
                         />
