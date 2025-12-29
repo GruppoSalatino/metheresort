@@ -457,7 +457,13 @@ const RistoranteBar = () => {
             <div className="menu-actions">
               <button 
                 className="btn-view-menu-modern"
-                onClick={() => setShowFullMenu(!showFullMenu)}
+                onClick={() => {
+                  // Chiude il QR code se aperto e apre il menu
+                  if (showQRCode) {
+                    setShowQRCode(false);
+                  }
+                  setShowFullMenu(!showFullMenu);
+                }}
               >
                 <i className={`bi ${showFullMenu ? 'bi-chevron-up' : 'bi-chevron-down'} me-2`}></i>
                 {showFullMenu 
@@ -468,10 +474,19 @@ const RistoranteBar = () => {
               
               <button 
                 className="btn-qr-code"
-                onClick={() => setShowQRCode(!showQRCode)}
+                onClick={() => {
+                  // Chiude il menu se aperto e apre il QR code
+                  if (showFullMenu) {
+                    setShowFullMenu(false);
+                  }
+                  setShowQRCode(!showQRCode);
+                }}
               >
-                <i className="bi bi-qr-code me-2"></i>
-                {translations.menu_digitale_qr_code || "QR Code Menu Digitale"}
+                <i className={`bi ${showQRCode ? 'bi-chevron-up' : 'bi-qr-code'} me-2`}></i>
+                {showQRCode 
+                  ? translations.qr_code_hide || "Nascondi QR Code" 
+                  : translations.menu_digitale_qr_code || "QR Code Menu Digitale"
+                }
               </button>
             </div>
             
@@ -490,7 +505,7 @@ const RistoranteBar = () => {
                           <QRCodeComponent 
                             url={menuUrl}
                             size={180}
-                            logoUrl="/logo.png" // Assicurati di avere un logo nella cartella public
+                            logoUrl="/logo.png"
                           />
                         </div>
                         <p className="qr-code-text mt-3">
@@ -544,7 +559,7 @@ const RistoranteBar = () => {
               </div>
             )}
 
-            {showFullMenu && (
+            {showFullMenu && !showQRCode && (
               <div className="full-menu mt-4">
                 <div className="full-menu-content">
                   <h4 className="full-menu-title">{translations.menu_completo || "Menu"}</h4>
