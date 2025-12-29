@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Head } from "@inertiajs/react";
 import Navbar from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
-import './css/MenuCompleto.css';
+import './css/Menu.css';
 
 // Import dei file di traduzione
 import itServizi from "../../../i18n/it/servizi.json";

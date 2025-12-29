@@ -36,7 +36,7 @@ const RistoranteBar = () => {
 
   // Imposta l'URL del menu
   useEffect(() => {
-    const url = `${window.location.origin}/ristorante-bar/menu-completo`;
+    const url = `${window.location.origin}/ristorante-bar/menu`;
     setMenuUrl(url);
   }, []);
 
@@ -297,7 +297,7 @@ const RistoranteBar = () => {
 
   // Funzione per copiare il link del menu
   const copyMenuLink = () => {
-    const fullUrl = `${window.location.origin}/ristorante-bar/menu-completo`;
+    const fullUrl = `${window.location.origin}/ristorante-bar/menu`;
     navigator.clipboard.writeText(fullUrl)
       .then(() => {
         toast.success(translations.link_copied || "Link copiato negli appunti!", {
@@ -540,7 +540,7 @@ const RistoranteBar = () => {
                     </button>
                     
                     <Link 
-                      href="/ristorante-bar/menu-completo"
+                      href="/ristorante-bar/menu"
                       className="btn-open-menu-page"
                     >
                       <i className="bi bi-eye me-2"></i>
