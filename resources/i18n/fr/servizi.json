@@ -55,11 +55,20 @@
   "ristorante_intro_text": "Sous la direction du Chef Alessandro Rossi, notre restaurant célèbre la richesse du territoire à travers une cuisine qui allie tradition et créativité. Les ingrédients sélectionnés directement auprès des producteurs locaux deviennent des plats qui racontent l'histoire de notre terre.",
   "chef_name": "Chef Alessandro Rossi",
   "chef_quote": "\"La vraie cuisine naît du respect des ingrédients et de la passion pour les détails.\"",
+  "image_overlay_text": "Cliquez pour agrandir",
 
   "specialita_title": "Nos Spécialités",
   "specialita_subtitle": "Plats emblématiques représentant la philosophie de notre cuisine",
+  "specialita_della_casa": "Spécialités de la maison",
   "menu_show": "Voir le Menu Complet",
   "menu_hide": "Masquer le Menu Complet",
+  "menu_completo": "Menu Complet",
+  "antipasti": "Entrées",
+  "primi_piatti": "Plats Principaux",
+  "secondi_piatti": "Hors-d'œuvre",
+  "menu_digitale_qr_code": "Menu par code QR",
+  "scansiona_menu_completo": "Scannez pour le menu complet",
+  "scarica_pdf": "Télécharger le PDF",
 
   "piatti": [
     {
@@ -105,80 +114,9 @@
   "barman_name": "Barman Marco Bianchi",
   "barman_quote": "\"Un bon cocktail ne se boit pas, il se vit. C'est une expérience sensorielle complète.\"",
 
-  "cocktails_title": "Cocktails Signature",
-  "cocktails_subtitle": "Créations uniques reflétant l'art de notre bar",
-
-  "cocktails": [
-    {
-      "id": 1,
-      "name": "Crépuscule Methe",
-      "ingredients": ["Gin artisanal", "Jus de pamplemousse rose", "Sirop de gingembre", "Bitters à l'orange"],
-      "price": "€16",
-      "glass": "Verre à coupe"
-    },
-    {
-      "id": 2,
-      "name": "Terre de Vin",
-      "ingredients": ["Vermouth rouge", "Amer", "Pamplemousse frais", "Feuille de laurier"],
-      "price": "€15",
-      "glass": "Old Fashioned"
-    },
-    {
-      "id": 3,
-      "name": "Lagune Bleue",
-      "ingredients": ["Rum vieilli", "Curaçao bleu", "Citron vert frais", "Sucre de canne"],
-      "price": "€17",
-      "glass": "Verre à tumbler"
-    }
-  ],
-
-  "order_button": "Commander à la Table",
-
-  "wine_title": "Sélection de Vins",
-  "wine_description": "Notre cave est une collection soignée allant des grands classiques italiens aux vins émergents de niche. Chaque bouteille a été sélectionnée pour raconter le territoire et l'artisanat des vignerons.",
-  "wine_stats": {
-    "labels": "Références",
-    "regions": "Régions Italiennes",
-    "countries": "Pays Étrangers"
-  },
-
-  "wine_categories": [
-    {
-      "title": "Vins à la Dégustation",
-      "description": "Sélection de 50 vins disponibles au verre"
-    },
-    {
-      "title": "Grands Millésimes",
-      "description": "Réserves et bouteilles de collection"
-    },
-    {
-      "title": "Vins Naturels",
-      "description": "Productions biologiques et biodynamiques"
-    }
-  ],
-
   "gallery_ristorante": "Notre Restaurant",
   "gallery_bar": "Notre Bar",
 
-  "reservation_title": "Réservez Votre Expérience",
-  "reservation_text": "Que vous désiriez un dîner romantique, une dégustation de vins ou une soirée au bar, notre équipe est à votre disposition pour créer le moment parfait pour vous.",
-  
-  "reservation_info": [
-    {
-      "title": "Horaires d'Ouverture",
-      "text": "Restaurant : 19h30 - 23h00 | Bar : 17h00 - 01h00"
-    },
-    {
-      "title": "Réservations",
-      "text": "+39 055 123 4567 | restaurant@metheresort.com"
-    }
-  ],
-
-  "buttons": {
-    "book_now": "Réserver Maintenant",
-    "view_menu": "Voir le Menu",
-    "more_info": "Plus d'Infos"
-  },
 
   "spa_page_title": "Methe Resort - Spa & Bien-être",
   "spa_hero_title": "Oasis de Bien-être",

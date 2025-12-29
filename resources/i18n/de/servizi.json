@@ -55,11 +55,20 @@
   "ristorante_intro_text": "Unter der Leitung von Chefkoch Alessandro Rossi feiert unser Restaurant den Reichtum der Region durch eine Küche, die Tradition und Kreativität vereint. Direkt von lokalen Produzenten ausgewählte Zutaten werden zu Gerichten, die die Geschichte unseres Landes erzählen.",
   "chef_name": "Chefkoch Alessandro Rossi",
   "chef_quote": "\"Die wahre Küche entsteht aus Respekt vor den Zutaten und Leidenschaft für die Details.\"",
+  "image_overlay_text": "Zum Vergrößern klicken.",
 
   "specialita_title": "Unsere Spezialitäten",
   "specialita_subtitle": "Ikongerichte, die die Philosophie unserer Küche repräsentieren",
+  "specialita_della_casa": "Hausspezialitäten",
   "menu_show": "Vollständige Speisekarte anzeigen",
   "menu_hide": "Vollständige Speisekarte ausblenden",
+  "menu_completo": "Vollständige Speisekarte",
+  "antipasti": "Vorspeisen",
+  "primi_piatti": "Erste Gänge",
+  "secondi_piatti": "Zweite Gänge",
+  "menu_digitale_qr_code": "QR-Code-Menü",
+  "scansiona_menu_completo": "Scannen Sie für das vollständige Menü",
+  "scarica_pdf": "PDF herunterladen",
 
   "piatti": [
     {
@@ -74,14 +83,14 @@
       "name": "Filetsteak",
       "description": "Angus-Stück mit Barolo-Reduktion, Ofenkartoffeln und Babyspinat",
       "price": "€38",
-      "category": "Hauptgerichte"
+      "category": "Erste Gänge"
     },
     {
       "id": 3,
       "name": "Scampi-Carpaccio",
       "description": "Mit Avocado-Creme, Limette und Basilikum-infundiertem nativem Olivenöl extra",
       "price": "€28",
-      "category": "Vorspeisen"
+      "category": "Zweite Gänge"
     }
   ],
 
@@ -108,77 +117,9 @@
   "cocktails_title": "Signature Cocktails",
   "cocktails_subtitle": "Einzigartige Kreationen, die die Kunst unseres Bartendings widerspiegeln",
 
-  "cocktails": [
-    {
-      "id": 1,
-      "name": "Methe Sonnenuntergang",
-      "ingredients": ["Handwerklicher Gin", "Rosé Grapefruitsaft", "Ingwersirup", "Orangen-Bitter"],
-      "price": "€16",
-      "glass": "Coupéglas"
-    },
-    {
-      "id": 2,
-      "name": "Weinland",
-      "ingredients": ["Roter Wermut", "Amaro", "Frische Grapefruit", "Lorbeerblatt"],
-      "price": "€15",
-      "glass": "Old Fashioned Glas"
-    },
-    {
-      "id": 3,
-      "name": "Blaue Lagune",
-      "ingredients": ["Gealterter Rum", "Blauer Curaçao", "Frische Limette", "Rohrzucker"],
-      "price": "€17",
-      "glass": "Tumbler"
-    }
-  ],
-
-  "order_button": "Am Tisch bestellen",
-
-  "wine_title": "Weinauswahl",
-  "wine_description": "Unser Weinkeller ist eine kuratierte Sammlung, die von großen italienischen Klassikern bis hin zu aufstrebenden Nischenweinen reicht. Jede Flasche wurde ausgewählt, um die Geschichte des Territoriums und das Handwerk der Winzer zu erzählen.",
-  "wine_stats": {
-    "labels": "Etiketten",
-    "regions": "Italienische Regionen",
-    "countries": "Ausländische Länder"
-  },
-
-  "wine_categories": [
-    {
-      "title": "Weine zum Verkosten",
-      "description": "Auswahl von 50 Weinen als Glaswein erhältlich"
-    },
-    {
-      "title": "Große Jahrgänge",
-      "description": "Reserven und Sammlerflaschen"
-    },
-    {
-      "title": "Natürliche Weine",
-      "description": "Biologische und biodynamische Produktionen"
-    }
-  ],
-
   "gallery_ristorante": "Unser Restaurant",
   "gallery_bar": "Unsere Bar",
 
-  "reservation_title": "Buchen Sie Ihr Erlebnis",
-  "reservation_text": "Ob Sie ein romantisches Abendessen, eine Weinprobe oder einen Abend in der Bar wünschen, unser Team steht Ihnen zur Verfügung, um den perfekten Moment für Sie zu gestalten.",
-  
-  "reservation_info": [
-    {
-      "title": "Öffnungszeiten",
-      "text": "Restaurant: 19:30 - 23:00 | Bar: 17:00 - 01:00"
-    },
-    {
-      "title": "Reservierungen",
-      "text": "+39 055 123 4567 | restaurant@metheresort.com"
-    }
-  ],
-
-  "buttons": {
-    "book_now": "Jetzt buchen",
-    "view_menu": "Speisekarte ansehen",
-    "more_info": "Weitere Infos"
-  },
 
   "spa_page_title": "Methe Resort - Spa & Wellness",
   "spa_hero_title": "Wellness-Oase",

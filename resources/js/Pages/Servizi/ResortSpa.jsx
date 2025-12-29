@@ -56,10 +56,6 @@ const ResortSpa = () => {
             <p className="hero-subtitle">
               {translations.spa_hero_subtitle || "Un santuario dedicato al tuo equilibrio interiore, dove ogni trattamento è un viaggio verso l'armonia"}
             </p>
-            <a href="#prenota" className="btn-spa-primary">
-              <i className="bi bi-calendar-plus me-2"></i>
-              {translations.spa_book_button || "Prenota la tua esperienza"}
-            </a>
           </div>
         </div>
       </section>
@@ -239,77 +235,6 @@ const ResortSpa = () => {
                       </div>
                     </div>
                   ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Prenotazione */}
-      <section className="spa-booking py-5" id="prenota">
-        <div className="container">
-          <div className="booking-card">
-            <div className="row align-items-center">
-              <div className="col-lg-7">
-                <div className="booking-content">
-                  <h2 className="booking-title">
-                    {translations.spa_booking_title || "Prenota la tua Esperienza di Benessere"}
-                  </h2>
-                  <p className="booking-text">
-                    {translations.spa_booking_text || "I nostri consulenti del benessere sono a tua disposizione per creare un percorso personalizzato che risponda alle tue esigenze specifiche. Scegli tra i nostri pacchetti esclusivi o lascia che ti guidiamo nella scoperta del trattamento perfetto per te."}
-                  </p>
-                  <div className="booking-features">
-                    {translations.spa_booking_features?.map((feature, index) => (
-                      <div key={index} className="feature-item">
-                        <i className="bi bi-check-circle-fill"></i>
-                        <span>{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <div className="col-lg-5">
-                <div className="booking-form">
-                  <h4 className="form-title">
-                    <i className="bi bi-calendar2-check me-2"></i>
-                    {translations.spa_booking_form_title || "Richiedi Informazioni"}
-                  </h4>
-                  <form>
-                    <div className="mb-3">
-                      <input 
-                        type="text" 
-                        className="form-control" 
-                        placeholder={translations.spa_form_placeholder_name || "Nome e Cognome"} 
-                      />
-                    </div>
-                    <div className="mb-3">
-                      <input 
-                        type="email" 
-                        className="form-control" 
-                        placeholder={translations.spa_form_placeholder_email || "Email"} 
-                      />
-                    </div>
-                    <div className="mb-3">
-                      <input 
-                        type="tel" 
-                        className="form-control" 
-                        placeholder={translations.spa_form_placeholder_phone || "Telefono"} 
-                      />
-                    </div>
-                    <div className="mb-3">
-                      <select className="form-select">
-                        <option>{translations.spa_form_select_treatment || "Seleziona trattamento"}</option>
-                        {translations.spa_form_treatments?.map((treatment, index) => (
-                          <option key={index}>{treatment}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <button type="submit" className="btn-spa-primary w-100">
-                      <i className="bi bi-send me-2"></i>
-                      {translations.spa_form_submit || "Invia Richiesta"}
-                    </button>
-                  </form>
                 </div>
               </div>
             </div>

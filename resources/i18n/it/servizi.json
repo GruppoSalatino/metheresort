@@ -55,33 +55,41 @@
   "ristorante_intro_text": "Sotto la guida dello Chef Alessandro Rossi, il nostro ristorante celebra la ricchezza del territorio attraverso una cucina che unisce tradizione e creatività. Ingredienti selezionati direttamente dai produttori locali diventano piatti che raccontano la storia della nostra terra.",
   "chef_name": "Chef Alessandro Rossi",
   "chef_quote": "\"La vera cucina nasce dal rispetto per gli ingredienti e dalla passione per i dettagli.\"",
+  "image_overlay_text": "Clicca per ingrandire",
 
   "specialita_title": "Le Nostre Specialità",
   "specialita_subtitle": "Piatti iconici che rappresentano la filosofia della nostra cucina",
-  "menu_show": "Visualizza Menu Completo",
-  "menu_hide": "Nascondi Menu Completo",
+  "menu_show": "Visualizza Menu",
+  "menu_hide": "Nascondi Menu",
+  "menu_completo": "Menu",
+  "antipasti": "Antipasti",
+  "primi_piatti": "Primi",
+  "secondi_piatti": "Secondi",
+  "menu_digitale_qr_code": "QR Code Menu Digitale",
+  "scansiona_menu_completo": "Scansiona per il menu completo",
+  "scarica_pdf": "Scarica PDF",
 
   "piatti": [
     {
       "id": 1,
+      "name": "Crudo di Scampi",
+      "description": "Con crema di avocado, lime e olio extravergine al basilico",
+      "price": "€28",
+      "category": "Antipasti"
+    },
+    {
+      "id": 2,
       "name": "Ravioli di Ricotta e Spinaci",
       "description": "Con burro fuso, salvia e scaglie di Parmigiano Reggiano 36 mesi",
       "price": "€24",
       "category": "Primi"
     },
     {
-      "id": 2,
+      "id": 3,
       "name": "Filetto di Manzo",
       "description": "Taglio di Angus con riduzione di Barolo, patate al forno e spinacini",
       "price": "€38",
       "category": "Secondi"
-    },
-    {
-      "id": 3,
-      "name": "Crudo di Scampi",
-      "description": "Con crema di avocado, lime e olio extravergine al basilico",
-      "price": "€28",
-      "category": "Antipasti"
     }
   ],
 
@@ -105,80 +113,9 @@
   "barman_name": "Barman Marco Bianchi",
   "barman_quote": "\"Un buon cocktail non si beve, si vive. È un'esperienza sensoriale completa.\"",
 
-  "cocktails_title": "Cocktail Signature",
-  "cocktails_subtitle": "Creazioni uniche che riflettono l'arte del nostro bartending",
-
-  "cocktails": [
-    {
-      "id": 1,
-      "name": "Methe Sunset",
-      "ingredients": ["Gin artigianale", "Succo di pompelmo rosa", "Sciroppo di zenzero", "Bitters all'arancia"],
-      "price": "€16",
-      "glass": "Coupe glass"
-    },
-    {
-      "id": 2,
-      "name": "Terra di Vino",
-      "ingredients": ["Vermouth rosso", "Amaro", "Pompelmo fresco", "Foglia di alloro"],
-      "price": "€15",
-      "glass": "Old Fashioned"
-    },
-    {
-      "id": 3,
-      "name": "Laguna Blu",
-      "ingredients": ["Rum invecchiato", "Curaçao blu", "Lime fresco", "Zucchero di canna"],
-      "price": "€17",
-      "glass": "Tumbler"
-    }
-  ],
-
-  "order_button": "Ordina al Tavolo",
-
-  "wine_title": "Selezione Vini",
-  "wine_description": "La nostra cantina è una collezione curata che spazia dai grandi classici italiani ai vini emergenti di nicchia. Ogni bottiglia è stata selezionata per raccontare il territorio e l'artigianalità dei vignaioli.",
-  "wine_stats": {
-    "labels": "Etichette",
-    "regions": "Regioni Italiane",
-    "countries": "Paesi Esteri"
-  },
-
-  "wine_categories": [
-    {
-      "title": "Vini per Degustazione",
-      "description": "Selezione di 50 vini disponibili al calice"
-    },
-    {
-      "title": "Grandi Annate",
-      "description": "Riserve e bottiglie da collezione"
-    },
-    {
-      "title": "Vini Naturali",
-      "description": "Produzioni biologiche e biodinamiche"
-    }
-  ],
-
   "gallery_ristorante": "Il Nostro Ristorante",
   "gallery_bar": "Il Nostro Bar",
 
-  "reservation_title": "Prenota la tua Esperienza",
-  "reservation_text": "Sia che desideri una cena romantica, una degustazione di vini o una serata al bar, il nostro team è a disposizione per creare il momento perfetto per te.",
-  
-  "reservation_info": [
-    {
-      "title": "Orari di Apertura",
-      "text": "Ristorante: 19:30 - 23:00 | Bar: 17:00 - 01:00"
-    },
-    {
-      "title": "Prenotazioni",
-      "text": "+39 055 123 4567 | restaurant@metheresort.com"
-    }
-  ],
-
-  "buttons": {
-    "book_now": "Prenota Ora",
-    "view_menu": "Visualizza Menu",
-    "more_info": "Maggiori Info"
-  },
 
   "spa_page_title": "Methe Resort - Spa & Benessere",
   "spa_hero_title": "Oasi di Benessere",

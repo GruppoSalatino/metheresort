@@ -20,7 +20,8 @@ Route::get('/negroamaro', fn () => Inertia::render('Villette/Negroamaro'));
 Route::get('/primitivo', fn () => Inertia::render('Villette/Primitivo'));
 
 // Servizi
-Route::get('/ristorante-bar', fn () => Inertia::render('Servizi/RistoranteBar'));
+Route::get('/ristorante-bar', fn () => Inertia::render('Servizi/RistoranteBar'))->name('ristorante-bar');
+Route::get('/ristorante-bar/menu-completo', fn () => Inertia::render('Servizi/MenuCompleto'))->name('menu-completo');
 Route::get('/eventi', fn () => Inertia::render('Servizi/Eventi'));
 Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
 

@@ -461,12 +461,12 @@ const Navbar = () => {
                             <ul className="dropdown-menu">
                                 <li>
                                     <Link
-                                        href="/ristorante"
+                                        href="/ristorante-bar"
                                         className="dropdown-item"
                                         onClick={closeMobileMenu}
                                     >
-                                        {translations.RISTORANTE ||
-                                            "RISTORANTE"}
+                                        {translations["RISTORANTE&BAR"] ||
+                                            "RISTORANTE&BAR"}
                                     </Link>
                                 </li>
                                 <li>

@@ -55,11 +55,20 @@
   "ristorante_intro_text": "Under the guidance of Chef Alessandro Rossi, our restaurant celebrates the richness of the territory through a cuisine that combines tradition and creativity. Ingredients selected directly from local producers become dishes that tell the story of our land.",
   "chef_name": "Chef Alessandro Rossi",
   "chef_quote": "\"True cuisine is born from respect for ingredients and passion for details.\"",
+  "image_overlay_text": "Click to enlarge",
 
   "specialita_title": "Our Specialties",
   "specialita_subtitle": "Iconic dishes representing the philosophy of our cuisine",
+  "specialita_della_casa": "House specialties",
   "menu_show": "View Full Menu",
   "menu_hide": "Hide Full Menu",
+  "menu_completo": "Full Menu",
+  "antipasti": "Appetizers",
+  "primi_piatti": "First Courses",
+  "secondi_piatti": "Second Courses",
+  "menu_digitale_qr_code": "QR Code Menu",
+  "scansiona_menu_completo": "Scan for the full menu",
+  "scarica_pdf": "Download PDF",
 
   "piatti": [
     {
@@ -105,80 +114,9 @@
   "barman_name": "Barman Marco Bianchi",
   "barman_quote": "\"A good cocktail is not drunk, it is lived. It's a complete sensory experience.\"",
 
-  "cocktails_title": "Signature Cocktails",
-  "cocktails_subtitle": "Unique creations reflecting the art of our bartending",
-
-  "cocktails": [
-    {
-      "id": 1,
-      "name": "Methe Sunset",
-      "ingredients": ["Artisanal gin", "Pink grapefruit juice", "Ginger syrup", "Orange bitters"],
-      "price": "€16",
-      "glass": "Coupe glass"
-    },
-    {
-      "id": 2,
-      "name": "Land of Wine",
-      "ingredients": ["Red vermouth", "Amaro", "Fresh grapefruit", "Bay leaf"],
-      "price": "€15",
-      "glass": "Old Fashioned"
-    },
-    {
-      "id": 3,
-      "name": "Blue Lagoon",
-      "ingredients": ["Aged rum", "Blue curaçao", "Fresh lime", "Cane sugar"],
-      "price": "€17",
-      "glass": "Tumbler"
-    }
-  ],
-
-  "order_button": "Order at the Table",
-
-  "wine_title": "Wine Selection",
-  "wine_description": "Our cellar is a curated collection ranging from great Italian classics to emerging niche wines. Each bottle has been selected to tell the story of the territory and the craftsmanship of the winemakers.",
-  "wine_stats": {
-    "labels": "Labels",
-    "regions": "Italian Regions",
-    "countries": "Foreign Countries"
-  },
-
-  "wine_categories": [
-    {
-      "title": "Wines for Tasting",
-      "description": "Selection of 50 wines available by the glass"
-    },
-    {
-      "title": "Great Vintages",
-      "description": "Reserves and collectible bottles"
-    },
-    {
-      "title": "Natural Wines",
-      "description": "Organic and biodynamic productions"
-    }
-  ],
-
   "gallery_ristorante": "Our Restaurant",
   "gallery_bar": "Our Bar",
 
-  "reservation_title": "Book Your Experience",
-  "reservation_text": "Whether you desire a romantic dinner, a wine tasting, or an evening at the bar, our team is available to create the perfect moment for you.",
-  
-  "reservation_info": [
-    {
-      "title": "Opening Hours",
-      "text": "Restaurant: 7:30 PM - 11:00 PM | Bar: 5:00 PM - 1:00 AM"
-    },
-    {
-      "title": "Reservations",
-      "text": "+39 055 123 4567 | restaurant@metheresort.com"
-    }
-  ],
-
-  "buttons": {
-    "book_now": "Book Now",
-    "view_menu": "View Menu",
-    "more_info": "More Info"
-  },
 
   "spa_page_title": "Methe Resort - Spa & Wellness",
   "spa_hero_title": "Wellness Oasis",
