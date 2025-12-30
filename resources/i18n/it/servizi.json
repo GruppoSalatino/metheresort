@@ -47,6 +47,8 @@
   "ristorante_page_title": "Methe Resort - Ristorante & Bar",
   "ristorante_hero_title": "Gusto & Eleganza",
   "ristorante_hero_subtitle": "Un viaggio sensoriale tra tradizione culinaria e innovazione, dove ogni piatto racconta una storia di passione e territorio.",
+  "ristorante": "Ristorante",
+  "bar": "Bar",
   "ristorante_tab": "Ristorante",
   "bar_tab": "Wine & Cocktail Bar",
 
@@ -108,13 +110,14 @@
     }
   ],
 
-  "bar_intro_title": "Il nostro Wine & Cocktail Bar",
+  "bar_title_accent": "Il nostro",
+  "bar_intro_title": "Bar",
   "bar_intro_text": "Un santuario per gli amanti dei drink raffinati. Il nostro barman Marco Bianchi crea cocktail che raccontano storie, utilizzando ingredienti stagionali e tecniche innovative. La cantina vanta oltre 400 etichette selezionate dai migliori vigneti italiani e internazionali.",
   "barman_name": "Barman Marco Bianchi",
   "barman_quote": "\"Un buon cocktail non si beve, si vive. È un'esperienza sensoriale completa.\"",
 
-  "gallery_ristorante": "Il Nostro Ristorante",
-  "gallery_bar": "Il Nostro Bar",
+  "gallery_ristorante": "Foto Ristorante",
+  "gallery_bar": "Foto Bar",
 
 
   "spa_page_title": "Methe Resort - Spa & Benessere",

@@ -47,6 +47,8 @@
   "ristorante_page_title": "Methe Resort - Restaurant & Bar",
   "ristorante_hero_title": "Geschmack & Eleganz",
   "ristorante_hero_subtitle": "Eine sinnliche Reise zwischen kulinarischer Tradition und Innovation, wo jedes Gericht eine Geschichte von Leidenschaft und Territorium erzählt.",
+  "ristorante": "Restaurant",
+  "bar": "Bar",
   "ristorante_tab": "Restaurant",
   "bar_tab": "Wein- & Cocktailbar",
 
@@ -67,8 +69,13 @@
   "primi_piatti": "Erste Gänge",
   "secondi_piatti": "Zweite Gänge",
   "menu_digitale_qr_code": "QR-Code-Menü",
-  "scansiona_menu_completo": "Scannen Sie für das vollständige Menü",
-  "scarica_pdf": "PDF herunterladen",
+  "scansiona_menu_completo": "Scannen Sie den Scanner, um das vollständige Menü anzuzeigen",
+  "qr_scan_instruction": "Rahmen Sie mit der Kamera Ihres Handys ein.",
+  "qr_scan_tip": "Der QR-Code führt Sie zur digitalen Version unserer kompletten Speisekarte.",
+  "scarica_pdf": "Download PDF",
+  "generating_pdf": "Génération de PDF...",
+  "view_menu_online": "View Online",
+  "copy_link": "Copy Link",
 
   "piatti": [
     {
@@ -109,16 +116,21 @@
     }
   ],
 
-  "bar_intro_title": "Unsere Wein- & Cocktailbar",
+  "bar_title_accent": "Unser",
+  "bar_intro_title": "Bar",
   "bar_intro_text": "Ein Heiligtum für Liebhaber raffinierter Getränke. Unser Barkeeper Marco Bianchi kreiert Cocktails, die Geschichten erzählen, mit saisonalen Zutaten und innovativen Techniken. Der Weinkeller bietet über 400 Etiketten aus den besten italienischen und internationalen Weinbergen.",
-  "barman_name": "Barkeeper Marco Bianchi",
-  "barman_quote": "\"Ein guter Cocktail wird nicht getrunken, sondern gelebt. Es ist eine vollständige sensorische Erfahrung.\"",
+  "bartender_name": "Barkeeper Marco Bianchi",
+  "bartender_quote": "\"Ein guter Cocktail wird nicht getrunken, sondern gelebt. Es ist eine vollständige sensorische Erfahrung.\"",
 
   "cocktails_title": "Signature Cocktails",
   "cocktails_subtitle": "Einzigartige Kreationen, die die Kunst unseres Bartendings widerspiegeln",
 
-  "gallery_ristorante": "Unser Restaurant",
-  "gallery_bar": "Unsere Bar",
+  "wine_selection_accent": "Unser",
+  "wine_selection_title": "Wein-Auswahl",
+  "wine_selection_description": "Eine sorgfältige Auswahl von über 200 Referenzen aus den besten italienischen und internationalen Weingärten. Unser Sommelier ist für Sie da, um Ihnen zu raten und Ihnen bei der Auswahl des idealen Weins für jede Gelegenheit zu helfen.",
+
+  "gallery_ristorante": "Foto Restaurant",
+  "gallery_bar": "Foto Bar",
 
 
   "spa_page_title": "Methe Resort - Spa & Wellness",

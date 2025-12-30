@@ -429,23 +429,25 @@ const RistoranteBar = () => {
             <p className="section-subtitle">{translations.specialita_subtitle || "Piatti iconici che rappresentano la filosofia della nostra cucina"}</p>
           </div>
 
-          <div className="row g-4 mb-5">
+          <div className="row g-3 g-md-4 justify-content-center">
             {translations.piatti?.map((dish) => (
-              <div key={dish.id} className="col-md-4">
-                <div 
-                  className={`dish-card-modern ${selectedDish === dish.id ? 'selected' : ''}`}
-                  onClick={() => setSelectedDish(selectedDish === dish.id ? null : dish.id)}
-                >
-                  <div className="dish-header">
-                    <div className="dish-badge-modern">{dish.category}</div>
-                    <div className="dish-price-modern">{dish.price}</div>
-                  </div>
-                  <div className="dish-content-modern">
-                    <h3 className="dish-name-modern">{dish.name}</h3>
-                    <p className="dish-description-modern">{dish.description}</p>
-                    <div className="dish-highlight">
-                      <i className="bi bi-star-fill"></i>
-                      <span>{translations.specialita_della_casa || "Specialità della casa"}</span>
+              <div key={dish.id} className="col-12 col-sm-6 col-lg-4 col-xl-3 mb-3">
+                <div className="d-flex justify-content-center">
+                  <div 
+                    className={`dish-card-modern ${selectedDish === dish.id ? 'selected' : ''}`}
+                    onClick={() => setSelectedDish(selectedDish === dish.id ? null : dish.id)}
+                  >
+                    <div className="dish-header">
+                      <div className="dish-badge-modern text-truncate">{dish.category}</div>
+                      <div className="dish-price-modern">{dish.price}</div>
+                    </div>
+                    <div className="dish-content-modern">
+                      <h3 className="dish-name-modern">{dish.name}</h3>
+                      <p className="dish-description-modern">{dish.description}</p>
+                      <div className="dish-highlight">
+                        <i className="bi bi-star-fill"></i>
+                        <span>{translations.specialita_della_casa || "Specialità della casa"}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -453,12 +455,11 @@ const RistoranteBar = () => {
             ))}
           </div>
 
-          <div className="text-center">
+          <div className="mt-3 text-center">
             <div className="menu-actions">
               <button 
                 className="btn-view-menu-modern"
                 onClick={() => {
-                  // Chiude il QR code se aperto e apre il menu
                   if (showQRCode) {
                     setShowQRCode(false);
                   }
@@ -475,7 +476,6 @@ const RistoranteBar = () => {
               <button 
                 className="btn-qr-code"
                 onClick={() => {
-                  // Chiude il menu se aperto e apre il QR code
                   if (showFullMenu) {
                     setShowFullMenu(false);
                   }
@@ -501,13 +501,10 @@ const RistoranteBar = () => {
                   <div className="qr-code-wrapper">
                     <div className="qr-code-placeholder" ref={qrCodeRef}>
                       <div className="qr-code-image">
-                        <div className="qr-code-icon">
-                          <QRCodeComponent 
+                        <QRCodeComponent 
                             url={menuUrl}
-                            size={180}
-                            logoUrl="/logo.png"
+                            size={window.innerWidth < 768 ? 120 : 150}
                           />
-                        </div>
                         <p className="qr-code-text mt-3">
                           {translations.qr_scan_instruction || "Inquadra con la fotocamera del telefono"}
                         </p>
@@ -533,7 +530,7 @@ const RistoranteBar = () => {
                         </>
                       ) : (
                         <>
-                          <i className="bi bi-download me-2"></i>
+                          <i className="bi bi-download"></i>
                           {translations.scarica_pdf || "Scarica PDF"}
                         </>
                       )}
@@ -543,7 +540,7 @@ const RistoranteBar = () => {
                       href="/ristorante-bar/menu"
                       className="btn-open-menu-page"
                     >
-                      <i className="bi bi-eye me-2"></i>
+                      <i className="bi bi-eye"></i>
                       {translations.view_menu_online || "Vedi Online"}
                     </Link>
                     
@@ -551,7 +548,7 @@ const RistoranteBar = () => {
                       className="btn-copy-link"
                       onClick={copyMenuLink}
                     >
-                      <i className="bi bi-clipboard me-2"></i>
+                      <i className="bi bi-clipboard"></i>
                       {translations.copy_link || "Copia Link"}
                     </button>
                   </div>
@@ -564,7 +561,7 @@ const RistoranteBar = () => {
                 <div className="full-menu-content">
                   <h4 className="full-menu-title">{translations.menu_completo || "Menu"}</h4>
                   <div className="row">
-                    <div className="col-md-4">
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
                       <h5 className="menu-category">{translations.antipasti || "Antipasti"}</h5>
                       <ul className="menu-list">
                         <li>
@@ -581,7 +578,7 @@ const RistoranteBar = () => {
                         </li>
                       </ul>
                     </div>
-                    <div className="col-md-4">
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
                       <h5 className="menu-category">{translations.primi_piatti || "Primi"}</h5>
                       <ul className="menu-list">
                         <li>
@@ -598,7 +595,7 @@ const RistoranteBar = () => {
                         </li>
                       </ul>
                     </div>
-                    <div className="col-md-4">
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
                       <h5 className="menu-category">{translations.secondi_piatti || "Secondi"}</h5>
                       <ul className="menu-list">
                         <li>
@@ -669,12 +666,12 @@ const RistoranteBar = () => {
             <div className="col-lg-6">
               <div className="intro-content ps-lg-5">
                 <h2 className="section-title mb-4">
-                  <span className="title-accent">{translations.bar_title_accent || " IL NOSTRO"}</span>
-                  {translations.bar_intro_title || "Bar & Lounge"}
+                  <span className="title-accent">{translations.bar_title_accent || "IL NOSTRO"}</span>
+                  {translations.bar_intro_title}
                 </h2>
                 <div className="title-underline"></div>
                 <p className="intro-text">
-                  {translations.bar_intro_text || "Un'atmosfera sofisticata e accogliente dove mixology incontra l'arte dell'ospitalità. Il nostro bar offre una selezione curata di cocktail classici e creativi, oltre a un'ampia scelta di distillati e vini pregiati."}
+                  {translations.bar_intro_text}
                 </p>
                 <div className="bartender-signature">
                   <div className="bartender-avatar">
@@ -687,63 +684,6 @@ const RistoranteBar = () => {
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Cocktail Signature */}
-          <div className="text-center mb-5">
-            <h2 className="section-title">{translations.cocktail_signature_title || "Cocktail Signature"}</h2>
-            <div className="title-underline mx-auto"></div>
-            <p className="section-subtitle">{translations.cocktail_signature_subtitle || "Creazioni esclusive del nostro Head Bartender"}</p>
-          </div>
-
-          <div className="row g-4 mb-5">
-            {translations.cocktails?.map((cocktail, index) => (
-              <div key={index} className="col-md-4">
-                <div className="cocktail-card-modern">
-                  <div className="cocktail-header-modern">
-                    <div className="cocktail-badge-modern">
-                      <i className={`bi ${cocktail.icon} me-2`}></i>
-                      {cocktail.category}
-                    </div>
-                    <div className="cocktail-price-modern">{cocktail.price}</div>
-                  </div>
-                  <div className="cocktail-content-modern">
-                    <h3 className="cocktail-name-modern">{cocktail.name}</h3>
-                    <p className="cocktail-description-modern">{cocktail.description}</p>
-                    
-                    <div className="cocktail-ingredients-modern">
-                      <h5 className="ingredients-title">
-                        <i className="bi bi-droplet me-2"></i>
-                        {translations.ingredients || "Ingredienti"}
-                      </h5>
-                      <ul className="ingredients-list">
-                        {cocktail.ingredients.map((ingredient, idx) => (
-                          <li key={idx}>
-                            <i className="bi bi-check-circle-fill"></i>
-                            {ingredient}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="cocktail-glass-modern">
-                      <i className="bi bi-cup-straw me-2"></i>
-                      {cocktail.glass}
-                    </div>
-                  </div>
-                  <button 
-                    className="btn-order-cocktail-modern"
-                    onClick={() => toast.info(translations.order_placed || "Ordine inviato alla cucina!", {
-                      position: "top-right",
-                      autoClose: 3000,
-                    })}
-                  >
-                    <i className="bi bi-plus-circle me-2"></i>
-                    {translations.order_cocktail || "Ordina"}
-                  </button>
-                </div>
-              </div>
-            ))}
           </div>
 
           {/* Wine Selection Moderna */}
@@ -814,7 +754,7 @@ const RistoranteBar = () => {
       <section className="bar-gallery py-5">
         <div className="container">
           <h2 className="section-title text-center mb-5">
-            {translations.gallery_bar || 'Il Nostro Bar & Lounge'}
+            {translations.gallery_bar}
           </h2>
           
           <div className="gallery-grid">
@@ -842,7 +782,7 @@ const RistoranteBar = () => {
       <section className="restaurant-gallery py-5">
         <div className="container">
           <h2 className="section-title text-center mb-5">
-            {translations.gallery_ristorante || 'Il Nostro Ristorante'}
+            {translations.gallery_ristorante}
           </h2>
           
           <div className="gallery-grid">

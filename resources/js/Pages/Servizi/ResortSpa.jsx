@@ -49,11 +49,11 @@ const ResortSpa = () => {
 
       {/* Hero Section */}
       <section className="spa-hero">
-        <div className="hero-overlay"></div>
+        <div className="spa-hero-overlay"></div>
         <div className="container">
-          <div className="hero-content">
-            <h1 className="hero-title">{translations.spa_hero_title || "Oasi di Benessere"}</h1>
-            <p className="hero-subtitle">
+          <div className="spa-hero-content">
+            <h1 className="spa-hero-title">{translations.spa_hero_title || "Oasi di Benessere"}</h1>
+            <p className="spa-hero-subtitle">
               {translations.spa_hero_subtitle || "Un santuario dedicato al tuo equilibrio interiore, dove ogni trattamento è un viaggio verso l'armonia"}
             </p>
           </div>
@@ -65,22 +65,22 @@ const ResortSpa = () => {
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-6">
-              <div className="intro-text">
-                <h2 className="section-title mb-4">
-                  <span className="title-accent">{translations.spa_title_accent}</span>
+              <div className="spa-intro-text">
+                <h2 className="spa-section-title mb-4">
+                  <span className="spa-title-accent">{translations.spa_title_accent}</span>
                   {translations.spa_intro_title || "Filosofia del Benessere"}
                 </h2>
-                <div className="title-underline"></div>
-                <p className="intro-paragraph">
+                <div className="spa-title-underline"></div>
+                <p className="spa-intro-paragraph">
                   {translations.spa_intro_paragraph_1 || "Nel cuore del Methe Resort, la nostra spa è concepita come un santuario dove corpo, mente e spirito ritrovano il loro equilibrio naturale. Ogni dettaglio, dall'architettura ai trattamenti, è studiato per creare un'esperienza di totale rigenerazione."}
                 </p>
-                <p className="intro-paragraph">
+                <p className="spa-intro-paragraph">
                   {translations.spa_intro_paragraph_2 || "Ispirati dalle antiche tradizioni termali e arricchiti dalle più moderne tecnologie del benessere, i nostri terapeuti creano percorsi personalizzati che si adattano alle esigenze di ogni ospite."}
                 </p>
               </div>
             </div>
             <div className="col-lg-6">
-              <div className="intro-image">
+              <div className="spa-intro-image">
                 <img 
                   src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
                   alt={translations.spa_image_alt?.spa_interior || "Spa interior design"} 
@@ -96,55 +96,55 @@ const ResortSpa = () => {
       <section className="spa-treatments py-5">
         <div className="container">
           <div className="text-center mb-5">
-            <h2 className="section-title">{translations.spa_treatments_title || "Trattamenti Esclusivi"}</h2>
-            <div className="title-underline mx-auto"></div>
-            <p className="section-subtitle">{translations.spa_treatments_subtitle || "Percorsi di benessere curati nei minimi dettagli per un'esperienza unica"}</p>
+            <h2 className="spa-section-title">{translations.spa_treatments_title || "Trattamenti Esclusivi"}</h2>
+            <div className="spa-title-underline mx-auto"></div>
+            <p className="spa-section-subtitle">{translations.spa_treatments_subtitle || "Percorsi di benessere curati nei minimi dettagli per un'esperienza unica"}</p>
           </div>
 
           <div className="row g-4">
             {translations.spa_treatments?.map((treatment) => (
               <div key={treatment.id} className="col-md-6 col-lg-4">
                 <div 
-                  className={`treatment-card ${activeTreatment === treatment.id ? 'active' : ''}`}
+                  className={`spa-treatment-card ${activeTreatment === treatment.id ? 'spa-active' : ''}`}
                   onClick={() => setActiveTreatment(activeTreatment === treatment.id ? null : treatment.id)}
                 >
-                  <div className="treatment-icon">
+                  <div className="spa-treatment-icon">
                     <i className={`bi ${treatment.id === 1 ? 'bi-droplet' : treatment.id === 2 ? 'bi-thermometer-sun' : 'bi-flower2'}`}></i>
                   </div>
-                  <h3 className="treatment-title">{treatment.title}</h3>
-                  <p className="treatment-desc">{treatment.description}</p>
+                  <h3 className="spa-treatment-title">{treatment.title}</h3>
+                  <p className="spa-treatment-desc">{treatment.description}</p>
                   
                   {activeTreatment === treatment.id && (
-                    <div className="treatment-details">
-                      <div className="detail-item">
+                    <div className="spa-treatment-details">
+                      <div className="spa-detail-item">
                         <i className="bi bi-clock me-2"></i>
                         <span>{treatment.duration}</span>
                       </div>
                       {treatment.therapist && (
-                        <div className="detail-item">
+                        <div className="spa-detail-item">
                           <i className="bi bi-person-check me-2"></i>
                           <span>{treatment.therapist}</span>
                         </div>
                       )}
                       {treatment.products && (
-                        <div className="detail-item">
+                        <div className="spa-detail-item">
                           <i className="bi bi-flower1 me-2"></i>
                           <span>{treatment.products}</span>
                         </div>
                       )}
                       {treatment.effect && (
-                        <div className="detail-item">
+                        <div className="spa-detail-item">
                           <i className="bi bi-brightness-high me-2"></i>
                           <span>{treatment.effect}</span>
                         </div>
                       )}
                       {treatment.stones && (
-                        <div className="detail-item">
+                        <div className="spa-detail-item">
                           <i className="bi bi-gem me-2"></i>
                           <span>{treatment.stones}</span>
                         </div>
                       )}
-                      <button className="btn-spa-secondary mt-3">
+                      <button className="spa-btn-spa-secondary mt-3">
                         <i className="bi bi-plus-circle me-2"></i>
                         {treatment.learn_more || "Scopri di più"}
                       </button>
@@ -162,26 +162,26 @@ const ResortSpa = () => {
         <div className="container">
           <div className="row align-items-center mb-5">
             <div className="col-lg-5">
-              <h2 className="section-title mb-4">
-                <span className="title-accent">{translations.spa_title_accent_2}</span>
+              <h2 className="spa-section-title mb-4">
+                <span className="spa-title-accent">{translations.spa_title_accent_2}</span>
                 {translations.spa_facilities_title || "Strutture"}
               </h2>
-              <div className="title-underline"></div>
-              <p className="facilities-intro">
+              <div className="spa-title-underline"></div>
+              <p className="spa-facilities-intro">
                 {translations.spa_facilities_intro || "Ambienti progettati per massimizzare il relax e il benessere, dove ogni spazio racconta un'esperienza sensoriale unica."}
               </p>
             </div>
             <div className="col-lg-7">
-              <div className="facilities-highlights">
+              <div className="spa-facilities-highlights">
                 <div className="row g-3">
                   {translations.spa_facilities?.map((facility, index) => (
                     <div key={index} className="col-md-6">
-                      <div className="facility-item">
+                      <div className="spa-facility-item">
                         <i className={`bi ${
                           index === 0 ? 'bi-water' : 
                           index === 1 ? 'bi-cloud-sun' : 
                           index === 2 ? 'bi-fire' : 'bi-droplet-half'
-                        } facility-icon`}></i>
+                        } spa-facility-icon`}></i>
                         <div>
                           <h5>{facility.title}</h5>
                           <p className="mb-0">{facility.description}</p>
@@ -199,14 +199,14 @@ const ResortSpa = () => {
       {/* Galleria */}
       <section className="spa-gallery py-5">
         <div className="container">
-          <h2 className="section-title text-center mb-5">
+          <h2 className="spa-section-title text-center mb-5">
             {translations.spa_gallery_title || "Esplora la nostra Spa"}
           </h2>
           
-          <div className="gallery-container">
+          <div className="spa-gallery-container">
             <div className="row g-0">
               <div className="col-md-8">
-                <div className="gallery-main">
+                <div className="spa-gallery-main">
                   <img 
                     src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
                     alt={translations.spa_image_alt?.spa_interior || "Spa interior"} 
@@ -215,7 +215,7 @@ const ResortSpa = () => {
                 </div>
               </div>
               <div className="col-md-4">
-                <div className="gallery-side">
+                <div className="spa-gallery-side">
                   {[
                     { src: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80", alt: "Treatment room" },
                     { src: "https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80", alt: "Relax area" },
@@ -223,14 +223,14 @@ const ResortSpa = () => {
                   ].map((image, index) => (
                     <div 
                       key={index}
-                      className={`gallery-thumb ${activeGallery === index ? 'active' : ''}`}
+                      className={`spa-gallery-thumb ${activeGallery === index ? 'spa-active' : ''}`}
                       onClick={() => setActiveGallery(index)}
                     >
                       <img 
                         src={image.src} 
                         alt={translations.spa_image_alt?.[index === 0 ? 'treatment_room' : index === 1 ? 'relax_area' : 'pool_area'] || image.alt} 
                       />
-                      <div className="thumb-overlay">
+                      <div className="spa-thumb-overlay">
                         <i className="bi bi-zoom-in"></i>
                       </div>
                     </div>

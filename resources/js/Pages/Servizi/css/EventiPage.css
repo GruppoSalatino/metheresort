@@ -21,11 +21,11 @@
   align-items: center;
 }
 
-.hero-overlay {
+.eventi-hero-overlay {
   display: none;
 }
 
-.hero-title {
+.eventi-hero-title {
   font-size: 4rem;
   font-weight: 700;
   color: white;
@@ -33,7 +33,7 @@
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.hero-subtitle {
+.eventi-hero-subtitle {
   font-size: 1.2rem;
   color: white;
   max-width: 600px;
@@ -43,12 +43,12 @@
 }
 
 /* Sezione Introduzione */
-.intro-section {
+.eventi-intro-section {
   background-color: white;
   padding: 4rem 0;
 }
 
-.section-title {
+.eventi-section-title {
   font-size: 2.8rem;
   font-weight: 700;
   color: #1a3c4f;
@@ -56,28 +56,28 @@
 }
 
 /* Doppie Linee - Stile Villette */
-.double-lines {
+.eventi-double-lines {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
 }
 
-.double-lines span:first-child {
+.eventi-double-lines span:first-child {
   width: 150px;
   height: 4px;
   background: linear-gradient(90deg, #b9936c, #dac292);
   border-radius: 2px;
 }
 
-.double-lines span:last-child {
+.eventi-double-lines span:last-child {
   width: 100px;
   height: 4px;
   background: linear-gradient(90deg, #b9936c, #dac292);
   border-radius: 2px;
 }
 
-.intro-text {
+.eventi-intro-text {
   font-size: 1.1rem;
   line-height: 1.7;
   color: #666;
@@ -91,7 +91,7 @@
   padding: 3rem 0;
 }
 
-.evento-card {
+.eventi-card {
   background-color: white;
   border-radius: 12px;
   padding: 2rem;
@@ -110,43 +110,43 @@
 }
 
 /* Aggiunta classe per gestire l'altezza quando la card è attiva */
-.evento-card.active {
+.eventi-card.eventi-active {
   border-color: #b9936c;
   box-shadow: 0 8px 25px rgba(185, 147, 108, 0.2);
   min-height: 350px; /* Altezza maggiore quando aperta */
 }
 
-.evento-card:hover {
+.eventi-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 20px rgba(185, 147, 108, 0.15);
 }
 
 /* Colori delle card */
-.evento-card.evento-1 .evento-icon {
+.eventi-card.eventi-1 .eventi-icon {
   background: linear-gradient(135deg, #b9936c, #dac292);
 }
 
-.evento-card.evento-2 .evento-icon {
+.eventi-card.eventi-2 .eventi-icon {
   background: linear-gradient(135deg, #7c9c6c, #a8c292);
 }
 
-.evento-card.evento-3 .evento-icon {
+.eventi-card.eventi-3 .eventi-icon {
   background: linear-gradient(135deg, #9c6c6c, #c29292);
 }
 
-.evento-card.evento-4 .evento-icon {
+.eventi-card.eventi-4 .eventi-icon {
   background: linear-gradient(135deg, #6c8c9c, #92b2c2);
 }
 
-.evento-card.evento-5 .evento-icon {
+.eventi-card.eventi-5 .eventi-icon {
   background: linear-gradient(135deg, #9c8c6c, #c2b292);
 }
 
-.evento-card.evento-6 .evento-icon {
+.eventi-card.eventi-6 .eventi-icon {
   background: linear-gradient(135deg, #8c6c9c, #b292c2);
 }
 
-.evento-icon {
+.eventi-icon {
   width: 70px;
   height: 70px;
   border-radius: 50%;
@@ -160,11 +160,11 @@
   flex-shrink: 0; /* Previene il ridimensionamento */
 }
 
-.evento-card:hover .evento-icon {
+.eventi-card:hover .eventi-icon {
   transform: scale(1.1);
 }
 
-.evento-titolo {
+.eventi-titolo {
   font-size: 1.3rem;
   font-weight: 500;
   color: #5d4037;
@@ -172,7 +172,7 @@
   flex-shrink: 0; /* Previene il ridimensionamento */
 }
 
-.evento-descrizione {
+.eventi-descrizione {
   color: #666;
   font-size: 0.95rem;
   line-height: 1.6;
@@ -181,11 +181,11 @@
   min-height: 60px; /* Altezza minima per la descrizione */
 }
 
-.evento-dettagli {
+.eventi-dettagli {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid #eee;
-  animation: slideDown 0.3s ease;
+  animation: eventi-slideDown 0.3s ease;
   flex-shrink: 0; /* Previene il ridimensionamento */
   background-color: rgba(249, 247, 243, 0.5);
   border-radius: 0 0 10px 10px;
@@ -193,7 +193,7 @@
   margin: 1rem -2rem -2rem -2rem; /* Estende i dettagli ai bordi della card */
 }
 
-@keyframes slideDown {
+@keyframes eventi-slideDown {
   from {
     opacity: 0;
     transform: translateY(-10px);
@@ -204,7 +204,7 @@
   }
 }
 
-.evento-dettagli p {
+.eventi-dettagli p {
   font-size: 0.9rem;
   color: #666;
   margin-bottom: 0.5rem;
@@ -213,25 +213,25 @@
   text-align: left;
 }
 
-.evento-dettagli i {
+.eventi-dettagli i {
   color: #b9936c;
   margin-top: 2px;
   flex-shrink: 0; /* Mantiene le icone alla loro dimensione */
 }
 
 /* Info Section */
-.info-section {
+.eventi-info-section {
   background-color: white;
   padding: 4rem 0;
 }
 
-.info-box {
+.eventi-info-box {
   background-color: #f9f7f3;
   border-radius: 12px;
   border: 1px solid #e8e2d6;
 }
 
-.info-titolo {
+.eventi-info-titolo {
   font-size: 1.5rem;
   font-weight: 400;
   color: #5d4037;
@@ -240,11 +240,11 @@
   justify-content: center;
 }
 
-.info-titolo i {
+.eventi-info-titolo i {
   color: #b9936c;
 }
 
-.info-item {
+.eventi-info-item {
   background-color: white;
   border-radius: 8px;
   border: 1px solid #eee;
@@ -252,31 +252,31 @@
   height: 100%;
 }
 
-.info-item:hover {
+.eventi-info-item:hover {
   transform: translateY(-3px);
   box-shadow: 0 5px 15px rgba(185, 147, 108, 0.1);
 }
 
-.icon-info {
+.eventi-icon-info {
   font-size: 2rem;
   color: #b9936c;
   margin-bottom: 1rem;
 }
 
-.info-item h5 {
+.eventi-info-item h5 {
   color: #5d4037;
   font-weight: 500;
   margin-bottom: 0.5rem;
 }
 
-.info-item p {
+.eventi-info-item p {
   color: #666;
   font-size: 0.9rem;
   line-height: 1.5;
   margin-bottom: 0;
 }
 
-.info-note {
+.eventi-info-note {
   color: #7d6e5c;
   font-size: 0.95rem;
   background-color: rgba(185, 147, 108, 0.1);
@@ -287,59 +287,54 @@
   align-items: flex-start;
 }
 
-.info-note i {
+.eventi-info-note i {
   color: #b9936c;
   margin-top: 2px;
 }
 
 /* Galleria */
-.galleria-section {
+.eventi-galleria-section {
   background-color: #f9f7f3;
   padding: 4rem 0;
 }
 
-.galleria-item {
+.eventi-galleria-item {
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease;
 }
 
-.galleria-item:hover {
+.eventi-galleria-item:hover {
   transform: translateY(-5px);
 }
 
-.galleria-item img {
+.eventi-galleria-item img {
   width: 100%;
   height: 250px;
   object-fit: cover;
   transition: transform 0.5s ease;
 }
 
-.galleria-item:hover img {
+.eventi-galleria-item:hover img {
   transform: scale(1.05);
-}
-
-/* Classe per forzare l'allineamento delle righe */
-.row.align-items-start {
-  align-items: flex-start;
 }
 
 /* Responsive */
 @media (max-width: 1200px) {
-  .hero-title {
+  .eventi-hero-title {
     font-size: 2.8rem;
   }
   
-  .section-title {
+  .eventi-section-title {
     font-size: 2.2rem;
   }
   
-  .double-lines span:first-child {
+  .eventi-double-lines span:first-child {
     width: 130px;
   }
   
-  .double-lines span:last-child {
+  .eventi-double-lines span:last-child {
     width: 90px;
   }
 }
@@ -349,94 +344,94 @@
     height: 300px;
   }
   
-  .hero-title {
+  .eventi-hero-title {
     font-size: 2.2rem;
   }
   
-  .hero-subtitle {
+  .eventi-hero-subtitle {
     font-size: 1rem;
   }
   
-  .section-title {
+  .eventi-section-title {
     font-size: 1.8rem;
   }
   
-  .double-lines span:first-child {
+  .eventi-double-lines span:first-child {
     width: 120px;
   }
   
-  .double-lines span:last-child {
+  .eventi-double-lines span:last-child {
     width: 80px;
   }
   
-  .evento-card {
+  .eventi-card {
     padding: 1.5rem;
     min-height: 250px;
   }
   
-  .evento-card.active {
+  .eventi-card.eventi-active {
     min-height: 320px;
   }
   
-  .evento-icon {
+  .eventi-icon {
     width: 60px;
     height: 60px;
     font-size: 1.5rem;
   }
   
-  .evento-titolo {
+  .eventi-titolo {
     font-size: 1.2rem;
   }
   
-  .evento-dettagli {
+  .eventi-dettagli {
     padding: 1rem;
     margin: 1rem -1.5rem -1.5rem -1.5rem;
   }
 }
 
 @media (max-width: 576px) {
-  .intro-section,
+  .eventi-intro-section,
   .eventi-grid-section,
-  .info-section,
-  .galleria-section {
+  .eventi-info-section,
+  .eventi-galleria-section {
     padding: 3rem 0;
   }
   
-  .hero-title {
+  .eventi-hero-title {
     font-size: 1.8rem;
   }
   
-  .section-title {
+  .eventi-section-title {
     font-size: 1.6rem;
   }
   
-  .double-lines {
+  .eventi-double-lines {
     gap: 5px;
   }
   
-  .double-lines span:first-child {
+  .eventi-double-lines span:first-child {
     width: 100px;
     height: 2px;
   }
   
-  .double-lines span:last-child {
+  .eventi-double-lines span:last-child {
     width: 70px;
     height: 2px;
   }
   
-  .galleria-item {
+  .eventi-galleria-item {
     margin-bottom: 1rem;
   }
   
-  .evento-card {
+  .eventi-card {
     min-height: 240px;
   }
   
-  .evento-card.active {
+  .eventi-card.eventi-active {
     min-height: 300px;
   }
   
-  .evento-descrizione {
+  .eventi-descrizione {
     min-height: 50px;
   }
 }

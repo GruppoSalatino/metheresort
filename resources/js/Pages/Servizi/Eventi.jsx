@@ -58,18 +58,18 @@ const Eventi = () => {
 
       {/* Hero Section */}
       <section className="eventi-hero">
-        <div className="hero-overlay"></div>
-        <div className="container text-center">
-          <h1 className="hero-title">{translations.eventi_hero_title}</h1>
-          <p className="hero-subtitle">{translations.eventi_hero_subtitle}</p>
+        <div className="eventi-hero-overlay"></div>
+        <div className="container text-center mt-4">
+          <h1 className="eventi-hero-title">{translations.eventi_hero_title}</h1>
+          <p className="eventi-hero-subtitle">{translations.eventi_hero_subtitle}</p>
         </div>
       </section>
 
       {/* Introduzione */}
-      <section className="intro-section py-5 text-center">
-        <h2 className="section-title mb-3">{translations.eventi_intro_title}</h2>
-        <div className="double-lines"><span></span><span></span></div>
-        <p className="intro-text">{translations.eventi_intro_text}</p>
+      <section className="eventi-intro-section py-5 text-center">
+        <h2 className="eventi-section-title mb-3">{translations.eventi_intro_title}</h2>
+        <div className="eventi-double-lines"><span></span><span></span></div>
+        <p className="eventi-intro-text">{translations.eventi_intro_text}</p>
       </section>
 
       {/* Eventi */}
@@ -79,21 +79,21 @@ const Eventi = () => {
             {translations.eventi?.map((evento, index) => (
               <div key={index} className="col-md-6 col-lg-4 mb-4">
                 <div
-                  className={`evento-card evento-${index + 1} ${activeEvent === index ? 'active' : ''}`}
+                  className={`eventi-card eventi-${index + 1} ${activeEvent === index ? 'eventi-active' : ''}`}
                   onClick={() => handleCardClick(index)}
                 >
-                  <div className="evento-icon">
+                  <div className="eventi-icon">
                     <i className={`bi ${
                       index === 0 ? 'bi-music-note-beamed' : 
                       index === 1 ? 'bi-flower1' : 
                       'bi-cup-straw'
                     }`}></i>
                   </div>
-                  <h3 className="evento-titolo">{evento.eventi_titolo}</h3>
-                  <p className="evento-descrizione">{evento.eventi_descrizione}</p>
+                  <h3 className="eventi-titolo">{evento.eventi_titolo}</h3>
+                  <p className="eventi-descrizione">{evento.eventi_descrizione}</p>
 
                   {activeEvent === index && (
-                    <div className="evento-dettagli">
+                    <div className="eventi-dettagli">
                       {translations.eventi_dettagli?.map((dett, i) => (
                         <p key={i}>
                           <i className={`bi ${
@@ -114,22 +114,22 @@ const Eventi = () => {
       </section>
 
       {/* Informazioni Utili */}
-      <section className="info-section py-5">
+      <section className="eventi-info-section py-5">
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-8">
-              <div className="info-box text-center p-4">
-                <h3 className="info-titolo mb-4">
+              <div className="eventi-info-box text-center p-4">
+                <h3 className="eventi-info-titolo mb-4">
                   <i className="bi bi-info-circle me-2"></i>
                   {translations.eventi_info_title}
                 </h3>
                 <div className="row">
                   {translations.info_items?.map((item, idx) => (
                     <div key={idx} className="col-md-6 mb-3">
-                      <div className="info-item p-3">
+                      <div className="eventi-info-item p-3">
                         <i className={`bi ${
                           idx === 0 ? 'bi-calendar-check' : 'bi-bell'
-                        } icon-info`}></i>
+                        } eventi-icon-info`}></i>
                         <h5>{item.eventi_titolo}</h5>
                         <p>{item.eventi_testo}</p>
                       </div>
@@ -137,7 +137,7 @@ const Eventi = () => {
                   ))}
                 </div>
                 <div className="mt-4">
-                  <p className="info-note">
+                  <p className="eventi-info-note">
                     <i className="bi bi-exclamation-circle me-2"></i>
                     {translations.eventi_info_note}
                   </p>
@@ -149,10 +149,10 @@ const Eventi = () => {
       </section>
 
       {/* Mini Galleria */}
-      <section className="galleria-section">
+      <section className="eventi-galleria-section">
         <div className="container">
-          <h2 className="section-title text-center mb-3">{translations.eventi_gallery_title}</h2>
-          <div className="double-lines text-center"><span></span><span></span></div>
+          <h2 className="eventi-section-title text-center mb-3">{translations.eventi_gallery_title}</h2>
+          <div className="eventi-double-lines text-center"><span></span><span></span></div>
           <div className="row g-3 mt-4">
             {[
               "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
@@ -160,7 +160,7 @@ const Eventi = () => {
               "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
             ].map((src, idx) => (
               <div key={idx} className="col-md-4">
-                <div className="galleria-item">
+                <div className="eventi-galleria-item">
                   <img 
                     src={src} 
                     alt={translations.gallery_images?.[idx]?.eventi_alt || `Evento ${idx + 1}`} 

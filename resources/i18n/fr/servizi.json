@@ -47,6 +47,8 @@
   "ristorante_page_title": "Methe Resort - Restaurant & Bar",
   "ristorante_hero_title": "Goût & Élégance",
   "ristorante_hero_subtitle": "Un voyage sensoriel entre tradition culinaire et innovation, où chaque plat raconte une histoire de passion et de territoire.",
+  "ristorante": "Restaurant",
+  "bar": "Bar",
   "ristorante_tab": "Restaurant",
   "bar_tab": "Wine & Cocktail Bar",
 
@@ -67,8 +69,13 @@
   "primi_piatti": "Plats Principaux",
   "secondi_piatti": "Hors-d'œuvre",
   "menu_digitale_qr_code": "Menu par code QR",
-  "scansiona_menu_completo": "Scannez pour le menu complet",
-  "scarica_pdf": "Télécharger le PDF",
+  "scansiona_menu_completo": "Scannez pour afficher le menu complet",
+  "qr_scan_instruction": "Cadrez avec l'appareil photo de votre téléphone",
+  "qr_scan_tip": "Le code QR vous mènera à la version numérique de notre menu complet",
+  "scarica_pdf": "Download PDF",
+  "generating_pdf": "Génération de PDF...",
+  "view_menu_online": "View Online",
+  "copy_link": "Copy Link",
 
   "piatti": [
     {
@@ -109,13 +116,21 @@
     }
   ],
 
-  "bar_intro_title": "Notre Wine & Cocktail Bar",
+  "bar_title_accent": "Notre",
+  "bar_intro_title": "Bar",
   "bar_intro_text": "Un sanctuaire pour les amateurs de boissons raffinées. Notre barman Marco Bianchi crée des cocktails qui racontent des histoires, utilisant des ingrédients de saison et des techniques innovantes. La cave compte plus de 400 références sélectionnées parmi les meilleurs vignobles italiens et internationaux.",
-  "barman_name": "Barman Marco Bianchi",
-  "barman_quote": "\"Un bon cocktail ne se boit pas, il se vit. C'est une expérience sensorielle complète.\"",
+  "bartender_name": "Barman Marco Bianchi",
+  "bartender_quote": "\"Un bon cocktail ne se boit pas, il se vit. C'est une expérience sensorielle complète.\"",
 
-  "gallery_ristorante": "Notre Restaurant",
-  "gallery_bar": "Notre Bar",
+  "cocktails_title": "Cocktails Signature",
+  "cocktails_subtitle": "Créations uniques qui reflètent l'art de notre barman",
+
+  "wine_selection_accent": "Notre", 
+  "wine_selection_title": "Sélection de vins",
+  "wine_selection_description": "Une sélection rigoureuse de plus de 200 références issues des meilleurs domaines italiens et internationaux. Notre sommelier est à votre disposition pour vous conseiller et vous aider à choisir le vin idéal pour chaque occasion.",
+
+  "gallery_ristorante": "Photo Restaurant",
+  "gallery_bar": "Photo Bar",
 
 
   "spa_page_title": "Methe Resort - Spa & Bien-être",

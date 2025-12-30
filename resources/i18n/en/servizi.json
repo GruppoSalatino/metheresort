@@ -47,6 +47,8 @@
   "ristorante_page_title": "Methe Resort - Restaurant & Bar",
   "ristorante_hero_title": "Taste & Elegance",
   "ristorante_hero_subtitle": "A sensory journey between culinary tradition and innovation, where every dish tells a story of passion and territory.",
+  "ristorante": "Restaurant",
+  "bar": "Bar",
   "ristorante_tab": "Restaurant",
   "bar_tab": "Wine & Cocktail Bar",
 
@@ -68,29 +70,34 @@
   "secondi_piatti": "Second Courses",
   "menu_digitale_qr_code": "QR Code Menu",
   "scansiona_menu_completo": "Scan for the full menu",
+  "qr_scan_instruction": "Use your smartphone camera to scan the QR code",
+  "qr_scan_tip": "The QR code will take you to the digital version of our complete menu",
   "scarica_pdf": "Download PDF",
+  "generating_pdf": "Generating PDF...",
+  "view_menu_online": "View Online",
+  "copy_link": "Copy Link",
 
   "piatti": [
     {
       "id": 1,
+      "name": "Raw Scampi",
+      "description": "With avocado cream, lime, and basil-infused extra virgin olive oil",
+      "price": "€28",
+      "category": "Appetizers"
+    },
+    {
+      "id": 2,
       "name": "Ricotta and Spinach Ravioli",
       "description": "With melted butter, sage, and shavings of 36-month aged Parmigiano Reggiano",
       "price": "€24",
       "category": "First Courses"
     },
     {
-      "id": 2,
+      "id": 3,
       "name": "Beef Fillet",
       "description": "Angus cut with Barolo reduction, baked potatoes, and baby spinach",
       "price": "€38",
       "category": "Main Courses"
-    },
-    {
-      "id": 3,
-      "name": "Raw Scampi",
-      "description": "With avocado cream, lime, and basil-infused extra virgin olive oil",
-      "price": "€28",
-      "category": "Appetizers"
     }
   ],
 
@@ -109,14 +116,21 @@
     }
   ],
 
-  "bar_intro_title": "Our Wine & Cocktail Bar",
-  "bar_intro_text": "A sanctuary for lovers of refined drinks. Our barman Marco Bianchi creates cocktails that tell stories, using seasonal ingredients and innovative techniques. The cellar boasts over 400 labels selected from the best Italian and international vineyards.",
-  "barman_name": "Barman Marco Bianchi",
-  "barman_quote": "\"A good cocktail is not drunk, it is lived. It's a complete sensory experience.\"",
+  "bar_title_accent": "Our",
+  "bar_intro_title": "Bar",
+  "bar_intro_text": "A sanctuary for lovers of refined drinks. Our bartender Marco Bianchi creates cocktails that tell stories, using seasonal ingredients and innovative techniques. The cellar boasts over 400 labels selected from the best Italian and international vineyards.",
+  "bartender_name": "Bartender Marco Bianchi",
+  "bartender_quote": "\"A good cocktail is not drunk, it is lived. It's a complete sensory experience.\"",
 
-  "gallery_ristorante": "Our Restaurant",
-  "gallery_bar": "Our Bar",
+  "cocktails_title": "Signature Cocktails",
+  "cocktails_subtitle": "Unique creations that reflect the art of our bartending",
 
+  "wine_selection_accent": "Our",
+  "wine_selection_title": "Wine Selection",
+  "wine_selection_description": "A rigorous selection of over 200 references from the finest Italian and international vineyards. Our sommelier is available to advise you and help you choose the ideal wine for every occasion.",
+
+  "gallery_ristorante": "Photo Restaurant",
+  "gallery_bar": "Photo Bar",
 
   "spa_page_title": "Methe Resort - Spa & Wellness",
   "spa_hero_title": "Wellness Oasis",
