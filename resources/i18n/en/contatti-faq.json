@@ -1,0 +1,41 @@
+{
+  "heroTitle": "Contact Us",
+  "heroSubtitle": "We are here to make your stay unforgettable",
+  
+  "usefulInfoTitle": "Useful Information",
+  "usefulInfoSubtitle": "Everything you need to know to reach and contact us",
+  
+  "contactInfoTitle": "Contact Information",
+  "phoneTitle": "Phone",
+  "emailTitle": "Email",
+  "receptionHoursTitle": "Reception Hours",
+  "receptionHours": "08:00 - 20:00 (Summer)\n08:00 - 18:00 (Winter)",
+  "whatsappTitle": "WhatsApp",
+  "writeOnWhatsapp": "Write on WhatsApp",
+  
+  "howToReachTitle": "How to Reach Us",
+  "addressTitle": "Address",
+  "address": "Via Enrico Galvaligi snc\n74020 Lizzano (TA)",
+  "byCarTitle": "By Car",
+  "byCarDescription": "From A14 highway, Taranto Nord exit, follow signs for Lizzano",
+  "byPlaneTitle": "By Plane",
+  "byPlaneDescription": "Nearest airports: Bari (100km), Brindisi (70km)",
+  "byTrainTitle": "By Train",
+  "byTrainDescription": "Nearest train station: Taranto (20km)",
+  
+  "whereWeAreTitle": "Where We Are",
+  "whereWeAreSubtitle": "Come visit us in the heart of Salento",
+  "ourLocationTitle": "Our Location",
+  "ourLocationDescription": "Immersed in the nature of Puglia, a few steps from the sea",
+  "parkingTitle": "Parking",
+  "parkingDescription": "Private and free for all guests",
+  "transferTitle": "Transfer",
+  "transferDescription": "Service available upon request",
+  
+  "ctaTitle": "Ready to experience Methe Resort?",
+  "ctaSubtitle": "Contact us now to book your unforgettable vacation",
+  "callNowButton": "Call Now",
+  "callButton": "Call",
+  "copyButton": "Copy",
+  "copiedButton": "Copied"
+}

@@ -1,66 +1,154 @@
-import React, { useState, useEffect } from 'react';
-import { Head } from "@inertiajs/react";
+import React, { useState, useRef, useEffect } from 'react';
 import Navbar from "../Components/Navbar";
 import ModalBooking from "../Components/ModalBooking";
+import { Head } from "@inertiajs/react";
 import Footer from "../Components/Footer";
 import CtaBookingBtn from "../Components/CtaBookingBtn";
 import '../Components/css/Contatti.css';
 
-const Contatti = () => {
-  const [formData, setFormData] = useState({
-    nome: '',
-    email: '',
-    telefono: '',
-    messaggio: '',
-    privacy: false
-  });
+// Import dei file di traduzione
+import itContattiFaq from "../../i18n/it/contatti-faq.json"
+import enContattiFaq from "../../i18n/en/contatti-faq.json";
+import frContattiFaq from "../../i18n/fr/contatti-faq.json";
+import deContattiFaq from "../../i18n/de/contatti-faq.json";
+
+const translationsMap = { 
+  it: itContattiFaq, 
+  en: enContattiFaq, 
+  fr: frContattiFaq, 
+  de: deContattiFaq
+};
+
+const ContattiPage = () => {
+  const [callBtnHover, setCallBtnHover] = useState(false);
+  const [showPhoneTooltip, setShowPhoneTooltip] = useState(false);
+  const [phoneCopied, setPhoneCopied] = useState(false);
+  const [translations, setTranslations] = useState(translationsMap.it);
+  const [currentLocale, setCurrentLocale] = useState("it");
   
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
-  const [activeFaq, setActiveFaq] = useState(null);
+  const phoneNumber = "+393273752236";
+  const tooltipRef = useRef(null);
 
-  const MAP_CENTER = { lat: 40.3971082, lng: 17.442302 };
-  const MAP_EMBED_URL = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d17.4401131!3d40.3971082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1346e59b686ecb9b%3A0xb21dad938396c047!2sVia%20Enrico%20Galvaligi%2C%2074020%20Lizzano%20TA!5e0!3m2!1sit!2sit!4v1702400000000!5m2!1sit!2sit`;
+  const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.204930135521!2d17.442302!3d40.3971082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1346e59b686ecb9b%3A0xb21dad938396c047!2sMETHE%20Resort!5e0!3m2!1sit!2sit!4v1628686786784!5m2!1sit!2sit";
 
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: type === 'checkbox' ? checked : value
-    }));
+  // Cambio lingua
+  const loadTranslations = (locale) => {
+    setTranslations(translationsMap[locale] || translationsMap.it);
+    setCurrentLocale(locale);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+  // Listener per cambio lingua
+  useEffect(() => {
+    const handleLangChange = (e) => {
+      const locale = e.detail?.locale;
+      if (locale) {
+        loadTranslations(locale);
+      }
+    };
     
-    // Simulazione invio form
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitSuccess(true);
-      setFormData({
-        nome: '',
-        email: '',
-        telefono: '',
-        messaggio: '',
-        privacy: false
+    window.addEventListener("languageChanged", handleLangChange);
+    
+    return () => {
+      window.removeEventListener("languageChanged", handleLangChange);
+    };
+  }, []);
+
+  const handleCallButtonClick = (e) => {
+    e.preventDefault();
+    setShowPhoneTooltip(!showPhoneTooltip);
+    setPhoneCopied(false);
+  };
+
+  const copyPhoneNumber = () => {
+    navigator.clipboard.writeText(phoneNumber)
+      .then(() => {
+        setPhoneCopied(true);
+        setTimeout(() => {
+          setPhoneCopied(false);
+          setShowPhoneTooltip(false);
+        }, 2000);
+      })
+      .catch(err => {
+        console.error('Errore nella copia: ', err);
       });
-      
-      // Reset success message after 5 seconds
-      setTimeout(() => {
-        setSubmitSuccess(false);
-      }, 5000);
-    }, 1500);
   };
 
-  const handleGetDirections = () => {
-    const url = `https://www.google.com/maps/dir/?api=1&destination=${MAP_CENTER.lat},${MAP_CENTER.lng}`;
-    window.open(url, '_blank');
+  const handleClickOutside = (event) => {
+    if (tooltipRef.current && !tooltipRef.current.contains(event.target)) {
+      setShowPhoneTooltip(false);
+      setPhoneCopied(false);
+    }
   };
 
-  const toggleFaq = (index) => {
-    setActiveFaq(activeFaq === index ? null : index);
-  };
+  // Aggiungi listener per click esterno
+  useEffect(() => {
+    if (showPhoneTooltip) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
+    
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showPhoneTooltip]);
+
+  const contactInfo = [
+    {
+      title: translations.contactInfoTitle,
+      items: [
+        {
+          icon: "fas fa-phone",
+          title: translations.phoneTitle,
+          content: phoneNumber,
+          type: "phone"
+        },
+        {
+          icon: "fas fa-envelope",
+          title: translations.emailTitle,
+          content: "info@metheresort.com",
+          type: "email"
+        },
+        {
+          icon: "fas fa-clock",
+          title: translations.receptionHoursTitle,
+          content: translations.receptionHours,
+          type: "hours"
+        },
+        {
+          icon: "fas fa-whatsapp",
+          title: translations.whatsappTitle,
+          content: "327 375 2236",
+          type: "whatsapp"
+        }
+      ]
+    },
+    {
+      title: translations.howToReachTitle,
+      items: [
+        {
+          icon: "fas fa-map-marker-alt",
+          title: translations.addressTitle,
+          content: translations.address
+        },
+        {
+          icon: "fas fa-car",
+          title: translations.byCarTitle,
+          content: translations.byCarDescription
+        },
+        {
+          icon: "fas fa-plane",
+          title: translations.byPlaneTitle,
+          content: translations.byPlaneDescription
+        },
+        {
+          icon: "fas fa-train",
+          title: translations.byTrainTitle,
+          content: translations.byTrainDescription
+        }
+      ]
+    }
+  ];
 
   return (
     <div className="contatti-page">
@@ -71,393 +159,127 @@ const Contatti = () => {
 
       {/* Hero Section */}
       <section className="contatti-hero">
-        <div className="contatti-hero-overlay"></div>
-        <div className="contatti-container">
-          <div className="contatti-hero-content">
-            <h1 className="contatti-hero-title">Siamo Qui per Te</h1>
-            <p className="contatti-hero-subtitle">
-              Ogni dettaglio della tua esperienza al Methe Resort è curato con passione. 
-              Il nostro team è a tua disposizione per rendere il tuo soggiorno indimenticabile.
-            </p>
-          </div>
+        <div className="contatti-hero-image">
+          <img 
+            src="/images/home/home-1-thb.jpg" 
+            alt="Methe Resort - Piscina e vista panoramica"
+            className="img-fluid"
+          />
+          <div className="contatti-hero-overlay"></div>
         </div>
-      </section>
-
-      {/* Info Cards in Griglia Moderna */}
-      <section className="contatti-info-grid py-5">
-        <div className="contatti-container">
-          <div className="contatti-section-header text-center mb-5">
-            <h2 className="contatti-section-title">Come Possiamo Aiutarti</h2>
-            <p className="contatti-section-subtitle">Scegli il modo più comodo per contattarci</p>
-          </div>
-          
-          <div className="contatti-grid-3-cards">
-            <div className="contatti-info-grid-card contatti-location-card">
-              <div className="contatti-card-icon">
-                <i className="fas fa-map-marker-alt"></i>
+        <div className="contatti-hero-content">
+          <div className="container">
+            <div className="row justify-content-center">
+              <div className="col-lg-8 text-center">
+                <h1 className="contatti-hero-title">{translations.heroTitle}</h1>
+                <p className="contatti-hero-subtitle">{translations.heroSubtitle}</p>
+                <div className="contatti-hero-divider"></div>
               </div>
-              <div className="contatti-card-content">
-                <h3>La Nostra Location</h3>
-                <p>Via Enrico Galvaligi, 74020 Lizzano TA</p>
-                <div className="contatti-card-details">
-                  <div className="contatti-detail-item">
-                    <i className="fas fa-car"></i>
-                    <span>A1 uscita Taranto Nord</span>
-                  </div>
-                  <div className="contatti-detail-item">
-                    <i className="fas fa-plane"></i>
-                    <span>Aeroporto di Bari (80km)</span>
-                  </div>
-                </div>
-              </div>
-              <button className="contatti-card-action-btn" onClick={handleGetDirections}>
-                <i className="fas fa-directions"></i>
-                Indicazioni
-              </button>
-            </div>
-
-            <div className="contatti-info-grid-card contatti-contact-card">
-              <div className="contatti-card-icon">
-                <i className="fas fa-headset"></i>
-              </div>
-              <div className="contatti-card-content">
-                <h3>Contatti Diretti</h3>
-                <p>Disponibili 24/7 per le tue esigenze</p>
-                <div className="contatti-contact-numbers">
-                  <a href="tel:+390577123456" className="contatti-contact-link">
-                    <i className="fas fa-phone"></i>
-                    +39 0577 123456
-                  </a>
-                  <a href="tel:+390577123457" className="contatti-contact-link">
-                    <i className="fas fa-mobile-alt"></i>
-                    +39 0577 123457
-                  </a>
-                </div>
-              </div>
-              <a href="tel:+390577123456" className="contatti-card-action-btn contatti-call-btn">
-                <i className="fas fa-phone-volume"></i>
-                Chiama Ora
-              </a>
-            </div>
-
-            <div className="contatti-info-grid-card contatti-hours-card">
-              <div className="contatti-card-icon">
-                <i className="fas fa-clock"></i>
-              </div>
-              <div className="contatti-card-content">
-                <h3>Orari di Apertura</h3>
-                <p>Servizi sempre a tua disposizione</p>
-                <div className="contatti-hours-list">
-                  <div className="contatti-hour-item">
-                    <span className="contatti-hour-label">Reception</span>
-                    <span className="contatti-hour-time">24h</span>
-                  </div>
-                  <div className="contatti-hour-item">
-                    <span className="contatti-hour-label">Ristorante</span>
-                    <span className="contatti-hour-time">19:30 - 23:00</span>
-                  </div>
-                  <div className="contatti-hour-item">
-                    <span className="contatti-hour-label">Spa & Wellness</span>
-                    <span className="contatti-hour-time">09:00 - 20:00</span>
-                  </div>
-                </div>
-              </div>
-              <button className="contatti-card-action-btn" onClick={() => window.location.href = '/prenota'}>
-                <i className="fas fa-calendar-alt"></i>
-                Prenota
-              </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Mappa Interattiva e Form */}
-      <section className="contatti-map-form-section py-5">
-        <div className="contatti-container">
-          <div className="contatti-map-form-grid">
-            <div className="contatti-map-section">
-              <div className="contatti-map-header">
-                <h3>
-                  <i className="fas fa-map-marked-alt"></i>
-                  La Nostra Posizione
-                </h3>
-                <p>Vieni a trovarci nel cuore della Puglia</p>
+      {/* Informazioni Utili */}
+      <section className="contatti-info-section py-5">
+        <div className="container">
+          <div className="row justify-content-center mb-5">
+            <div className="col-lg-8 text-center">
+              <h2 className="contatti-section-title">{translations.usefulInfoTitle}</h2>
+              <p className="contatti-section-subtitle">{translations.usefulInfoSubtitle}</p>
+            </div>
+          </div>
+
+          <div className="row">
+            {contactInfo.map((section, index) => (
+              <div key={index} className="col-lg-6 mb-4">
+                <div className="contatti-info-card">
+                  <h3 className="contatti-card-title">
+                    <i className="fas fa-info-circle me-2"></i>
+                    {section.title}
+                  </h3>
+                  <div className="contatti-card-content">
+                    {section.items.map((item, itemIndex) => (
+                      <div key={itemIndex} className="contatti-info-item">
+                        <div className="contatti-info-icon">
+                          <i className={item.icon}></i>
+                        </div>
+                        <div className="contatti-info-details">
+                          <h4>{item.title}</h4>
+                          <p>{item.content}</p>
+                          {item.type === "whatsapp" && (
+                            <a 
+                              href={`https://wa.me/393273752236`} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="contatti-whatsapp-link"
+                            >
+                              <i className="fab fa-whatsapp me-1"></i> {translations.writeOnWhatsapp}
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-              
-              <div className="contatti-map-embed-container">
-                <iframe
-                  src={MAP_EMBED_URL}
-                  width="100%"
-                  height="400"
-                  style={{ border: 0 }}
-                  allowFullScreen=""
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Methe Resort Location"
-                />
-              </div>
-              
-              <div className="contatti-map-footer">
-                <div className="contatti-transport-info">
-                  <div className="contatti-transport-item">
-                    <i className="fas fa-car"></i>
-                    <div>
-                      <strong>Parcheggio</strong>
-                      <span>Privato e gratuito per gli ospiti</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Dove ci Troviamo */}
+      <section className="contatti-map-section py-5">
+        <div className="container">
+          <div className="row justify-content-center mb-4">
+            <div className="col-lg-8 text-center">
+              <h2 className="contatti-section-title">{translations.whereWeAreTitle}</h2>
+              <p className="contatti-section-subtitle">{translations.whereWeAreSubtitle}</p>
+            </div>
+          </div>
+
+          <div className="row">
+            <div className="col-12">
+              <div className="contatti-map-card">
+                <div className="contatti-map-header">
+                  <h3>
+                    <i className="fas fa-map-marked-alt me-2"></i>
+                    {translations.ourLocationTitle}
+                  </h3>
+                  <p>{translations.ourLocationDescription}</p>
+                </div>
+                
+                <div className="contatti-map-embed-container">
+                  <iframe
+                    src={MAP_EMBED_URL}
+                    width="100%"
+                    height="400"
+                    style={{ border: 0 }}
+                    allowFullScreen=""
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="Methe Resort Location"
+                  />
+                </div>
+                
+                <div className="contatti-map-footer">
+                  <div className="contatti-transport-info">
+                    <div className="contatti-transport-item">
+                      <i className="fas fa-car"></i>
+                      <div>
+                        <strong>{translations.parkingTitle}</strong>
+                        <span>{translations.parkingDescription}</span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="contatti-transport-item">
-                    <i className="fas fa-shuttle-van"></i>
-                    <div>
-                      <strong>Transfer</strong>
-                      <span>Servizio disponibile su richiesta</span>
+                    <div className="contatti-transport-item">
+                      <i className="fas fa-shuttle-van"></i>
+                      <div>
+                        <strong>{translations.transferTitle}</strong>
+                        <span>{translations.transferDescription}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div className="contatti-form-section">
-              <div className="contatti-form-header">
-                <h3>
-                  <i className="fas fa-paper-plane"></i>
-                  Scrivici
-                </h3>
-                <p>Ti risponderemo entro 24 ore</p>
-              </div>
-              
-              {submitSuccess && (
-                <div className="contatti-success-message">
-                  <i className="fas fa-check-circle"></i>
-                  <div>
-                    <strong>Messaggio inviato!</strong>
-                    <p>Ti contatteremo al più presto.</p>
-                  </div>
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="contatti-modern-contact-form">
-                <div className="contatti-form-group contatti-dual-input">
-                  <div className="contatti-input-wrapper">
-                    <i className="fas fa-user"></i>
-                    <input
-                      type="text"
-                      name="nome"
-                      placeholder="Nome e Cognome"
-                      value={formData.nome}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                  <div className="contatti-input-wrapper">
-                    <i className="fas fa-envelope"></i>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="contatti-form-group">
-                  <div className="contatti-input-wrapper">
-                    <i className="fas fa-phone"></i>
-                    <input
-                      type="tel"
-                      name="telefono"
-                      placeholder="Telefono (opzionale)"
-                      value={formData.telefono}
-                      onChange={handleChange}
-                    />
-                  </div>
-                </div>
-
-                <div className="contatti-form-group">
-                  <div className="contatti-textarea-wrapper">
-                    <i className="fas fa-comment-dots"></i>
-                    <textarea
-                      name="messaggio"
-                      placeholder="Il tuo messaggio..."
-                      value={formData.messaggio}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="contatti-form-group contatti-checkbox-group">
-                  <label className="contatti-custom-checkbox">
-                    <input
-                      type="checkbox"
-                      name="privacy"
-                      checked={formData.privacy}
-                      onChange={handleChange}
-                      required
-                    />
-                    <span className="contatti-checkmark"></span>
-                    <span className="contatti-checkbox-text">
-                      Accetto l'informativa sulla privacy e autorizzo il trattamento dei miei dati personali
-                    </span>
-                  </label>
-                </div>
-
-                <button 
-                  type="submit" 
-                  className="contatti-submit-btn"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <i className="fas fa-spinner fa-spin"></i>
-                      Invio in corso...
-                    </>
-                  ) : (
-                    <>
-                      <i className="fas fa-paper-plane"></i>
-                      Invia Messaggio
-                    </>
-                  )}
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Team Section Moderna */}
-      <section className="contatti-team-section py-5">
-        <div className="contatti-container">
-          <div className="contatti-section-header text-center mb-5">
-            <h2 className="contatti-section-title">Il Nostro Team</h2>
-            <p className="contatti-section-subtitle">Professionisti dedicati alla tua esperienza perfetta</p>
-          </div>
-          
-          <div className="contatti-team-grid">
-            <div className="contatti-team-member">
-              <div className="contatti-member-avatar">
-                <i className="fas fa-user-tie"></i>
-              </div>
-              <div className="contatti-member-info">
-                <h4>Giulia Bianchi</h4>
-                <span className="contatti-member-role">Guest Relations Manager</span>
-                <div className="contatti-member-contact">
-                  <a href="tel:+390577123458">
-                    <i className="fas fa-phone"></i>
-                    +39 0577 123458
-                  </a>
-                  <a href="mailto:g.bianchi@metheresort.com">
-                    <i className="fas fa-envelope"></i>
-                    g.bianchi@metheresort.com
-                  </a>
-                </div>
-                <p className="contatti-member-bio">
-                  Con 10+ anni di esperienza nell'ospitalità, Giulia è la tua referente per ogni esigenza.
-                </p>
-              </div>
-            </div>
-
-            <div className="contatti-team-member">
-              <div className="contatti-member-avatar">
-                <i className="fas fa-concierge-bell"></i>
-              </div>
-              <div className="contatti-member-info">
-                <h4>Marco Rossi</h4>
-                <span className="contatti-member-role">Concierge</span>
-                <div className="contatti-member-contact">
-                  <a href="tel:+390577123459">
-                    <i className="fas fa-phone"></i>
-                    +39 0577 123459
-                  </a>
-                  <a href="mailto:m.rossi@metheresort.com">
-                    <i className="fas fa-envelope"></i>
-                    m.rossi@metheresort.com
-                  </a>
-                </div>
-                <p className="contatti-member-bio">
-                  Esperto conoscitore del territorio, ti aiuterà a scoprire le meraviglie della Puglia.
-                </p>
-              </div>
-            </div>
-
-            <div className="contatti-team-member">
-              <div className="contatti-member-avatar">
-                <i className="fas fa-calendar-check"></i>
-              </div>
-              <div className="contatti-member-info">
-                <h4>Laura Verdi</h4>
-                <span className="contatti-member-role">Responsabile Prenotazioni</span>
-                <div className="contatti-member-contact">
-                  <a href="tel:+390577123460">
-                    <i className="fas fa-phone"></i>
-                    +39 0577 123460
-                  </a>
-                  <a href="mailto:prenotazioni@metheresort.com">
-                    <i className="fas fa-envelope"></i>
-                    prenotazioni@metheresort.com
-                  </a>
-                </div>
-                <p className="contatti-member-bio">
-                  Laura si occupa di tutte le prenotazioni e ti aiuterà a pianificare la vacanza perfetta.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Moderna */}
-      <section className="contatti-faq-section py-5">
-        <div className="contatti-container">
-          <div className="contatti-section-header text-center mb-5">
-            <h2 className="contatti-section-title">Domande Frequenti</h2>
-            <p className="contatti-section-subtitle">Tutto quello che devi sapere per il tuo soggiorno</p>
-          </div>
-          
-          <div className="contatti-faq-grid">
-            <div className={`contatti-faq-item ${activeFaq === 0 ? 'contatti-active' : ''}`}>
-              <button className="contatti-faq-question" onClick={() => toggleFaq(0)}>
-                <i className="fas fa-credit-card"></i>
-                <span>Quali sono i metodi di pagamento accettati?</span>
-                <i className={`fas fa-chevron-${activeFaq === 0 ? 'up' : 'down'}`}></i>
-              </button>
-              <div className="contatti-faq-answer">
-                <p>Accettiamo tutte le principali carte di credito (Visa, Mastercard, American Express), bonifico bancario e contanti (entro i limiti di legge). Per le prenotazioni online è richiesto un acconto del 30% tramite carta di credito.</p>
-              </div>
-            </div>
-
-            <div className={`contatti-faq-item ${activeFaq === 1 ? 'contatti-active' : ''}`}>
-              <button className="contatti-faq-question" onClick={() => toggleFaq(1)}>
-                <i className="fas fa-paw"></i>
-                <span>Gli animali domestici sono ammessi?</span>
-                <i className={`fas fa-chevron-${activeFaq === 1 ? 'up' : 'down'}`}></i>
-              </button>
-              <div className="contatti-faq-answer">
-                <p>Sì, accogliamo i vostri amici a quattro zampe in camere dedicate. È richiesto un supplemento giornaliero e la prenotazione anticipata. I cani devono essere al guinzaglio nelle aree comuni.</p>
-              </div>
-            </div>
-
-            <div className={`contatti-faq-item ${activeFaq === 2 ? 'contatti-active' : ''}`}>
-              <button className="contatti-faq-question" onClick={() => toggleFaq(2)}>
-                <i className="fas fa-car"></i>
-                <span>È disponibile un servizio di transfer dall'aeroporto?</span>
-                <i className={`fas fa-chevron-${activeFaq === 2 ? 'up' : 'down'}`}></i>
-              </button>
-              <div className="contatti-faq-answer">
-                <p>Offriamo un servizio di transfer privato dagli aeroporti di Bari (80km), Brindisi (100km) e Napoli (300km). Il servizio deve essere prenotato con almeno 48 ore di anticipo. Contattateci per preventivi personalizzati.</p>
-              </div>
-            </div>
-
-            <div className={`contatti-faq-item ${activeFaq === 3 ? 'contatti-active' : ''}`}>
-              <button className="contatti-faq-question" onClick={() => toggleFaq(3)}>
-                <i className="fas fa-utensils"></i>
-                <span>Il ristorante è accessibile ai non ospiti?</span>
-                <i className={`fas fa-chevron-${activeFaq === 3 ? 'up' : 'down'}`}></i>
-              </button>
-              <div className="contatti-faq-answer">
-                <p>Il nostro ristorante gourmet è aperto anche agli ospiti esterni, previa prenotazione. Consigliamo di prenotare con anticipo, specialmente nei weekend e nei periodi di alta stagione.</p>
               </div>
             </div>
           </div>
@@ -465,20 +287,72 @@ const Contatti = () => {
       </section>
 
       {/* Call to Action Finale */}
-      <section className="contatti-cta py-5">
-        <div className="contatti-container">
-          <div className="contatti-cta-content">
-            <h2>Pronto a vivere il Methe Resort?</h2>
-            <p>Contattaci ora per prenotare la tua vacanza indimenticabile</p>
-            <div className="contatti-cta-buttons">
-              <a href="tel:+390577123456" className="contatti-cta-btn contatti-primary">
-                <i className="fas fa-phone"></i>
-                Chiama Ora
-              </a>
-              <a href="mailto:info@metheresort.com" className="contatti-cta-btn contatti-secondary">
-                <i className="fas fa-envelope"></i>
-                Scrivici
-              </a>
+      <section className="contatti-cta py-5 position-relative" style={{ overflow: 'visible' }}>
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-lg-8 text-center">
+              <div className="contatti-cta-content">
+                <h2>{translations.ctaTitle}</h2>
+                <p className="mb-4">{translations.ctaSubtitle}</p>
+                <div className="position-relative d-inline-block">
+                  <button
+                    className="btn btn-light btn-lg contatti-cta-btn"
+                    onMouseEnter={() => setCallBtnHover(true)}
+                    onMouseLeave={() => setCallBtnHover(false)}
+                    onClick={handleCallButtonClick}
+                    style={{
+                      transform: callBtnHover ? 'translateY(-15px)' : 'translateY(0)',
+                      transition: 'transform 0.3s ease'
+                    }}
+                  >
+                    <i className="fas fa-phone-alt me-2"></i> {translations.callNowButton}
+                  </button>
+                  
+                  {/* Tooltip per il numero di telefono */}
+                  {showPhoneTooltip && (
+                    <div 
+                      ref={tooltipRef}
+                      className="phone-tooltip"
+                      style={{
+                        position: 'absolute',
+                        top: 'calc(100% + 10px)',
+                        right: '50%',
+                        transform: 'translateX(50%)',
+                        zIndex: 9999
+                      }}
+                    >
+                      <div className="tooltip-content">
+                        <div className="phone-number-display mb-2">
+                          <i className="fas fa-phone me-2"></i>
+                          <span className="fw-bold">{phoneNumber}</span>
+                        </div>
+                        <div className="d-flex gap-2 justify-content-center">
+                          <button 
+                            className="btn btn-sm btn-light text-dark"
+                            onClick={() => window.location.href = `tel:${phoneNumber}`}
+                          >
+                            <i className="fas fa-phone me-1"></i> {translations.callButton}
+                          </button>
+                          <button 
+                            className={`btn btn-sm ${phoneCopied ? 'btn-success' : 'btn-outline-light'}`}
+                            onClick={copyPhoneNumber}
+                          >
+                            {phoneCopied ? (
+                              <>
+                                <i className="fas fa-check me-1"></i> {translations.copiedButton}
+                              </>
+                            ) : (
+                              <>
+                                <i className="fas fa-copy me-1"></i> {translations.copyButton}
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -489,4 +363,4 @@ const Contatti = () => {
   );
 };
 
-export default Contatti;
+export default ContattiPage;

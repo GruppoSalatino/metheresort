@@ -1,0 +1,41 @@
+{
+  "heroTitle": "Contattaci",
+  "heroSubtitle": "Siamo qui per rendere il tuo soggiorno indimenticabile",
+  
+  "usefulInfoTitle": "Informazioni Utili",
+  "usefulInfoSubtitle": "Tutto quello che devi sapere per raggiungerci e contattarci",
+  
+  "contactInfoTitle": "Informazioni di Contatto",
+  "phoneTitle": "Telefono",
+  "emailTitle": "Email",
+  "receptionHoursTitle": "Orari Reception",
+  "receptionHours": "08:00 - 20:00 (Estivo)\n08:00 - 18:00 (Invernale)",
+  "whatsappTitle": "WhatsApp",
+  "writeOnWhatsapp": "Scrivi su WhatsApp",
+  
+  "howToReachTitle": "Come Raggiungerci",
+  "addressTitle": "Indirizzo",
+  "address": "Via Enrico Galvaligi snc\n74020 Lizzano (TA)",
+  "byCarTitle": "In Auto",
+  "byCarDescription": "Dall'autostrada A14, uscita Taranto Nord, seguire indicazioni per Lizzano",
+  "byPlaneTitle": "In Aereo",
+  "byPlaneDescription": "Aeroporti più vicini: Bari (100km), Brindisi (70km)",
+  "byTrainTitle": "In Treno",
+  "byTrainDescription": "Stazione più vicina: Taranto (20km)",
+  
+  "whereWeAreTitle": "Dove ci Troviamo",
+  "whereWeAreSubtitle": "Vieni a trovarci nel cuore del Salento",
+  "ourLocationTitle": "La Nostra Posizione",
+  "ourLocationDescription": "Immerso nella natura della Puglia, a pochi passi dal mare",
+  "parkingTitle": "Parcheggio",
+  "parkingDescription": "Privato e gratuito per tutti gli ospiti",
+  "transferTitle": "Transfer",
+  "transferDescription": "Servizio disponibile su richiesta",
+  
+  "ctaTitle": "Pronto a vivere il Methe Resort?",
+  "ctaSubtitle": "Contattaci ora per prenotare la tua vacanza indimenticabile",
+  "callNowButton": "Chiama Ora",
+  "callButton": "Chiama",
+  "copyButton": "Copia",
+  "copiedButton": "Copiato"
+}
