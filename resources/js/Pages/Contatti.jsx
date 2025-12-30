@@ -31,6 +31,33 @@ const ContattiPage = () => {
 
   const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.204930135521!2d17.442302!3d40.3971082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1346e59b686ecb9b%3A0xb21dad938396c047!2sMETHE%20Resort!5e0!3m2!1sit!2sit!4v1628686786784!5m2!1sit!2sit";
 
+   // SCROLL AUTOMATICO ALL'INIZIO - AGGIUNGI QUESTO
+  useEffect(() => {
+    // Scrolla in alto quando il componente viene montato
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'smooth'
+    });
+    
+    // Rimuove eventuali classi che potrebbero bloccare lo scroll
+    document.body.style.overflow = 'auto';
+    document.body.style.position = 'static';
+    document.documentElement.style.overflow = 'auto';
+    
+    // Rimuove eventuali overlay
+    const overlays = document.querySelectorAll('.modal-backdrop, .modal-open');
+    overlays.forEach(el => {
+      if (el && el.parentNode) {
+        el.parentNode.removeChild(el);
+      }
+    });
+    
+    // Rimuove eventuali classi dal body
+    document.body.classList.remove('modal-open');
+    document.body.style.paddingRight = '';
+  }, []);
+  
   // Cambio lingua
   const loadTranslations = (locale) => {
     setTranslations(translationsMap[locale] || translationsMap.it);
