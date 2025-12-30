@@ -1,1 +1,1 @@
-a:3:{s:6:"_token";s:40:"7Q9fZ636FIqZL7fZ4DEB0ZIQxcm6bHXxm2pdjyIl";s:9:"_previous";a:2:{s:3:"url";s:36:"http://127.0.0.1:8000/ristorante-bar";s:5:"route";s:14:"ristorante-bar";}s:6:"_flash";a:2:{s:3:"old";a:0:{}s:3:"new";a:0:{}}}
+a:3:{s:6:"_token";s:40:"7Q9fZ636FIqZL7fZ4DEB0ZIQxcm6bHXxm2pdjyIl";s:9:"_previous";a:2:{s:3:"url";s:25:"http://127.0.0.1:8000/faq";s:5:"route";N;}s:6:"_flash";a:2:{s:3:"old";a:0:{}s:3:"new";a:0:{}}}

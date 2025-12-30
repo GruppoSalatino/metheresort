@@ -1125,6 +1125,16 @@
   pointer-events: none;
 }
 
+.bar-section-modern .intro-image.clickable-image {
+  margin: 0 auto; /* Centra l'immagine */
+  height: 400px; /* Mantieni proporzioni */
+}
+
+.bar-section-modern .clickable-image img {
+  max-height: 400px; /* Limita l'altezza massima */
+  object-fit: cover; /* Mantieni proporzioni senza distorsione */
+}
+
 .section-title-wine {
   font-size: 3.5rem;
   font-weight: 300;
@@ -1824,6 +1834,7 @@
   }
   
   .section-title {
+    margin-top: 30px;
     font-size: 2.5rem;
   }
   
@@ -1933,6 +1944,10 @@
   .cocktail-simple-card {
     min-height: 350px;
   }
+
+  .bar-section-modern .intro-image.clickable-image {
+    max-width: 100%; /* Su tablet usa tutta la larghezza disponibile */
+  }
   
   .cocktail-simple-icon {
     width: 70px;
@@ -1985,6 +2000,7 @@
   }
   
   .section-title {
+    margin-top: 30px;
     font-size: 2.2rem;
   }
   
@@ -2091,7 +2107,11 @@
     height: 45px;
     font-size: 1.3rem;
   }
-  
+
+  .bar-section-modern .intro-image.clickable-image {
+    max-width: 100%;
+  }
+
   .wine-stats-modern {
     gap: 2rem;
   }
@@ -2182,7 +2202,13 @@
     margin-right: 5px;
   }
   
+  .bar-section-modern .intro-image.clickable-image {
+    max-width: 100%;
+    max-height: min-content;
+  } 
+
   .section-title {
+    margin-top: 30px;
     font-size: 1.8rem;
   }
   
@@ -2298,6 +2324,10 @@
   .bar-section-modern {
     padding: 2rem 0;
   }
+
+  .bar-section-modern .clickable-image img {
+    max-height: 250px;
+  }
   
   .wine-stats-modern {
     gap: 1.5rem;
@@ -2366,6 +2396,7 @@
   }
   
   .section-title {
+    margin-top: 30px;
     font-size: 1.6rem;
   }
   
