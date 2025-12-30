@@ -31,7 +31,7 @@ const ContattiPage = () => {
 
   const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.204930135521!2d17.442302!3d40.3971082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1346e59b686ecb9b%3A0xb21dad938396c047!2sMETHE%20Resort!5e0!3m2!1sit!2sit!4v1628686786784!5m2!1sit!2sit";
 
-   // SCROLL AUTOMATICO ALL'INIZIO - AGGIUNGI QUESTO
+  // SCROLL AUTOMATICO ALL'INIZIO - AGGIUNGI QUESTO
   useEffect(() => {
     // Scrolla in alto quando il componente viene montato
     window.scrollTo({
@@ -57,7 +57,72 @@ const ContattiPage = () => {
     document.body.classList.remove('modal-open');
     document.body.style.paddingRight = '';
   }, []);
-  
+
+  // FIX PER OFFCANVAS E MODAL
+  useEffect(() => {
+    // Scrolla in alto
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    // Chiudi tutti gli offcanvas di Bootstrap
+    const offcanvases = document.querySelectorAll('.offcanvas');
+    offcanvases.forEach(offcanvas => {
+      if (offcanvas && offcanvas.classList.contains('show')) {
+        const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvas);
+        if (bsOffcanvas) {
+          bsOffcanvas.hide();
+        } else {
+          offcanvas.classList.remove('show');
+          document.body.classList.remove('offcanvas-show');
+        }
+      }
+    });
+    
+    // Rimuove il backdrop dell'offcanvas
+    const offcanvasBackdrops = document.querySelectorAll('.offcanvas-backdrop');
+    offcanvasBackdrops.forEach(backdrop => {
+      backdrop.remove();
+    });
+    
+    // Rimuove tutte le classi relative a modali e offcanvas dal body
+    document.body.classList.remove(
+      'modal-open',
+      'offcanvas-show',
+      'show'
+    );
+    
+    // Ripristina lo scroll del body
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+    
+    // Chiudi tutti i modali di Bootstrap
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+      if (modal && modal.classList.contains('show')) {
+        const bsModal = bootstrap.Modal.getInstance(modal);
+        if (bsModal) {
+          bsModal.hide();
+        }
+      }
+    });
+    
+    // Rimuove il backdrop dei modali
+    const modalBackdrops = document.querySelectorAll('.modal-backdrop');
+    modalBackdrops.forEach(backdrop => {
+      backdrop.remove();
+    });
+    
+    // Force remove any remaining blur/backdrop
+    document.querySelectorAll('.blur, .backdrop-blur').forEach(el => {
+      el.style.display = 'none';
+    });
+    
+    // Remove any inline styles that might be causing blur
+    document.body.style.filter = '';
+    document.body.style.backdropFilter = '';
+    document.body.style.webkitBackdropFilter = '';
+    
+  }, []);
+
   // Cambio lingua
   const loadTranslations = (locale) => {
     setTranslations(translationsMap[locale] || translationsMap.it);

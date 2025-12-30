@@ -31,6 +31,98 @@ const FAQPage = () => {
   const phoneNumber = "+393273752236";
   const tooltipRef = useRef(null);
 
+  // SCROLL AUTOMATICO ALL'INIZIO - AGGIUNGI QUESTO
+  useEffect(() => {
+    // Scrolla in alto quando il componente viene montato
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'smooth'
+    });
+    
+    // Rimuove eventuali classi che potrebbero bloccare lo scroll
+    document.body.style.overflow = 'auto';
+    document.body.style.position = 'static';
+    document.documentElement.style.overflow = 'auto';
+    
+    // Rimuove eventuali overlay
+    const overlays = document.querySelectorAll('.modal-backdrop, .modal-open');
+    overlays.forEach(el => {
+      if (el && el.parentNode) {
+        el.parentNode.removeChild(el);
+      }
+    });
+    
+    // Rimuove eventuali classi dal body
+    document.body.classList.remove('modal-open');
+    document.body.style.paddingRight = '';
+  }, []);
+
+  // FIX PER OFFCANVAS E MODAL
+  useEffect(() => {
+    // Scrolla in alto
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    // Chiudi tutti gli offcanvas di Bootstrap
+    const offcanvases = document.querySelectorAll('.offcanvas');
+    offcanvases.forEach(offcanvas => {
+      if (offcanvas && offcanvas.classList.contains('show')) {
+        const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvas);
+        if (bsOffcanvas) {
+          bsOffcanvas.hide();
+        } else {
+          offcanvas.classList.remove('show');
+          document.body.classList.remove('offcanvas-show');
+        }
+      }
+    });
+    
+    // Rimuove il backdrop dell'offcanvas
+    const offcanvasBackdrops = document.querySelectorAll('.offcanvas-backdrop');
+    offcanvasBackdrops.forEach(backdrop => {
+      backdrop.remove();
+    });
+    
+    // Rimuove tutte le classi relative a modali e offcanvas dal body
+    document.body.classList.remove(
+      'modal-open',
+      'offcanvas-show',
+      'show'
+    );
+    
+    // Ripristina lo scroll del body
+    document.body.style.overflow = '';
+    document.body.style.paddingRight = '';
+    
+    // Chiudi tutti i modali di Bootstrap
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+      if (modal && modal.classList.contains('show')) {
+        const bsModal = bootstrap.Modal.getInstance(modal);
+        if (bsModal) {
+          bsModal.hide();
+        }
+      }
+    });
+    
+    // Rimuove il backdrop dei modali
+    const modalBackdrops = document.querySelectorAll('.modal-backdrop');
+    modalBackdrops.forEach(backdrop => {
+      backdrop.remove();
+    });
+    
+    // Force remove any remaining blur/backdrop
+    document.querySelectorAll('.blur, .backdrop-blur').forEach(el => {
+      el.style.display = 'none';
+    });
+    
+    // Remove any inline styles that might be causing blur
+    document.body.style.filter = '';
+    document.body.style.backdropFilter = '';
+    document.body.style.webkitBackdropFilter = '';
+    
+  }, []);
+
   // Cambio lingua
   const loadTranslations = (locale) => {
     setTranslations(translationsMap[locale] || translationsMap.it);
