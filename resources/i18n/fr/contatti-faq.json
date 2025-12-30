@@ -1,8 +1,10 @@
 {
   "heroTitle": "Contactez-nous",
   "heroSubtitle": "Nous sommes là pour rendre votre séjour inoubliable",
+
   "usefulInfoTitle": "Informations Utiles",
   "usefulInfoSubtitle": "Tout ce que vous devez savoir pour nous rejoindre et nous contacter",
+
   "contactInfoTitle": "Informations de Contact",
   "phoneTitle": "Téléphone",
   "emailTitle": "Email",
@@ -11,6 +13,7 @@
   "whatsappTitle": "WhatsApp",
   "writeOnWhatsapp": "Écrire sur WhatsApp",
   "howToReachTitle": "Comment Nous Rejoindre",
+
   "addressTitle": "Adresse",
   "address": "Via Enrico Galvaligi snc\n74020 Lizzano (TA)",
   "byCarTitle": "En Voiture",
@@ -19,6 +22,7 @@
   "byPlaneDescription": "Aéroports les plus proches : Bari (100km), Brindisi (70km)",
   "byTrainTitle": "En Train",
   "byTrainDescription": "Gare la plus proche : Taranto (20km)",
+
   "whereWeAreTitle": "Où Nous Sommes",
   "whereWeAreSubtitle": "Venez nous visiter au cœur du Salento",
   "ourLocationTitle": "Notre Emplacement",
@@ -27,10 +31,66 @@
   "parkingDescription": "Privé et gratuit pour tous les clients",
   "transferTitle": "Transfert",
   "transferDescription": "Service disponible sur demande",
+
   "ctaTitle": "Prêt à vivre le Methe Resort ?",
   "ctaSubtitle": "Contactez-nous maintenant pour réserver vos vacances inoubliables",
   "callNowButton": "Appelez Maintenant",
   "callButton": "Appeler",
   "copyButton": "Copier",
-  "copiedButton": "Copié"
+  "copiedButton": "Copié",
+
+  "faq_heroTitle": "Frequently Asked Questions",
+  "faq_heroSubtitle": "CI-DESSOUS QUELQUES INFORMATIONS IMPORTANTES CONCERNANT VOTRE SÉJOUR",
+  
+  "faq_allQuestions": "Toutes les questions",
+  "faq_generalInfo": "Informations Générales",
+  "faq_checkInOut": "Check-in/Check-out",
+  "faq_accommodation": "Hébergements",
+  "faq_services": "Services",
+  "faq_structure": "Structure",
+  "faq_location": "Emplacement",
+  
+  "faq_receptionHoursQuestion": "HEURES DE RÉCEPTION",
+  "faq_receptionHoursAnswer": "De 08:00 à 20:00 (Période Estivale) et de 08:00 à 18:00 (Période Hivernale). Pour toute communication ou demande en dehors des heures d'ouverture du bureau, adressez-vous au personnel du bar qui répondra rapidement à vos besoins.",
+  
+  "faq_checkInQuestion": "HEURE D'ARRIVÉE",
+  "faq_checkInAnswer": "De 15:00 à 18:00. (Pour les arrivées après 20 heures, veuillez informer préalablement la réception qui vous fournira les instructions pour entrer indépendamment dans la structure. L'accueil et la procédure d'enregistrement auront lieu le lendemain matin à la réception).",
+  
+  "faq_checkOutQuestion": "HEURE DE DÉPART",
+  "faq_checkOutAnswer": "Avant 11:00. (Nous vous demandons aimablement de libérer la chambre au plus tard à 11 heures pour permettre au personnel un temps adéquat de remise en état et de nettoyage pour les prochains clients. Cependant, vous pourrez rester dans la structure et utiliser les services tels que le bar et la piscine jusqu'à 14 heures gratuitement).",
+  
+  "faq_structureQuestion": "STRUCTURE",
+  "faq_structureAnswer": "L'élégance rencontre la nature au cœur du Salento. Immergé parmi les senteurs du maquis méditerranéen et entouré de 50 hectares de vignes en propriété, le Methe Resort s'élève à Lizzano, le long de l'une des côtes les plus fascinantes de la Litoranea Salentina. Un lieu où le temps ralentit, l'esprit se régénère et les sens s'éveillent.",
+  
+  "faq_howToArriveQuestion": "COMMENT SE RENDRE À LA STRUCTURE",
+  "faq_howToArriveAnswer": "C'est en fait très simple, nous sommes situés à Lizzano (TA) au Via Enrico Galvaligi snc. Il suffit d'arriver en ville et de suivre les indications de ",
+  "faq_googleMaps": "Google Maps",
+  
+  "faq_accommodationStructureQuestion": "COMMENT SONT STRUCTURÉS LES HÉBERGEMENTS",
+  "faq_accommodationStructureAnswer": "Nos villas Deluxe et Superior disposent de deux chambres (capacité 4 personnes), kitchenette, salon et véranda extérieure équipée d'un jacuzzi chauffé privé. Nous avons également notre Suite, équipée d'un bain à remous interne, sauna et hammam, et notre Chambre Double Standard (capacité 2 personnes et sans kitchenette).",
+  
+  "faq_petsAllowedQuestion": "LES ANIMAUX SONT-ILS AUTORISÉS ?",
+  "faq_petsAllowedAnswer": "Oui, les petits animaux sont autorisés dans notre Resort, s'ils sont contrôlés et tenus en laisse.",
+  
+  "faq_barRestaurantQuestion": "SERVICE BAR ET RESTAURANT",
+  "faq_barRestaurantAnswer": "Notre bar est ouvert toute la journée de 8h30 à 0h00. Sur demande, il est également possible de bénéficier d'un service DEMI-PENSION (déjeuner ou dîner) convenu à l'avance avec la réception et le personnel de cuisine. Nos petits-déjeuners sont servis pendant la période estivale dans la zone bar de 8h30 à 10h30. Vous trouverez un buffet abondant riche en une sélection variée de produits locaux et non locaux, salés et sucrés. Pendant la période hivernale, les petits-déjeuners sont confortablement servis dans la chambre aux mêmes horaires.",
+  
+  "faq_allergiesQuestion": "ALLERGIES OU INTOLÉRANCES",
+  "faq_allergiesAnswer": "Veuillez communiquer au moment de la réservation si vous avez des allergies ou intolérances, nous essaierons de satisfaire vos besoins de toutes les manières.",
+  
+  "faq_poolQuestion": "PISCINE",
+  "faq_poolAnswer": "La piscine à débordement, avec vue sur les vignes, est partagée avec les autres clients en séjour. Non chauffée, donc non utilisable en hiver. Horaires d'ouverture : 10h30 - 17h30. Les bains à remous présents dans les villas sont à usage exclusif et privé. Utilisables même en hiver car chauffés.",
+  
+  "faq_beachServiceQuestion": "SERVICE PLAGE (PÉRIODE ESTIVALE)",
+  "faq_beachServiceAnswer": "Pour la période estivale (mi-juin à mi-septembre), lors de la réservation de l'une de nos villas Superior, Deluxe ou Suite, le service plage est inclus dans le prix ; vous aurez gratuitement un parasol et deux transats au beach club affilié.",
+  
+  "faq_emergenciesQuestion": "URGENCES OU PANNES TECHNIQUES",
+  "faq_emergenciesAnswer": "Pour les urgences ou pannes, vous pouvez contacter notre Réception via WhatsApp (3273752236) qui enverra rapidement nos techniciens. La Réception est ouverte de 8h à 20h pendant la période estivale. Après cette heure, vous pouvez contacter le personnel du bar présent dans la structure jusqu'à 00h00.",
+  
+  "faq_ctaTitle": "Vous n'avez pas trouvé la réponse que vous cherchiez ?",
+  "faq_ctaSubtitle": "Contactez notre réception pour plus d'informations",
+  "faq_callNowButton": "Appelez-nous",
+  "faq_callButton": "Appeler",
+  "faq_copyButton": "Copier",
+  "faq_copiedButton": "Copié"
 }

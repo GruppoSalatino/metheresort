@@ -37,5 +37,60 @@
   "callNowButton": "Chiama Ora",
   "callButton": "Chiama",
   "copyButton": "Copia",
-  "copiedButton": "Copiato"
+  "copiedButton": "Copiato",
+
+  "faq_heroTitle": "Frequently Asked Questions",
+  "faq_heroSubtitle": "DI SEGUITO ALCUNE INFORMAZIONI IMPORTANTI RELATIVE AL VOSTRO SOGGIORNO",
+  
+  "faq_allQuestions": "Tutte le domande",
+  "faq_generalInfo": "Informazioni Generali",
+  "faq_checkInOut": "Check-in/Check-out",
+  "faq_accommodation": "Alloggi",
+  "faq_services": "Servizi",
+  "faq_structure": "Struttura",
+  "faq_location": "Posizione",
+  
+  "faq_receptionHoursQuestion": "ORARIO RECEPTION",
+  "faq_receptionHoursAnswer": "Dalle 08:00 alle 20:00 (Periodo Estivo) e dalle 08:00 alle 18:00 (Periodo Invernale). Per qualsiasi comunicazione o richiesta oltre gli orari di apertura dell'ufficio, rivolgersi al personale del bar che interverrà prontamente alle vostre esigenze.",
+  
+  "faq_checkInQuestion": "ORARIO CHECK IN",
+  "faq_checkInAnswer": "Dalle 15:00 alle 18:00. (Per i check in oltre le ore 20 informare preventivamente la reception che vi fornirà le indicazioni per effettuare autonomamente l'ingresso in struttura. L'accoglienza e la procedura del check in avverrà il mattino seguente in reception).",
+  
+  "faq_checkOutQuestion": "ORARIO CHECK OUT",
+  "faq_checkOutAnswer": "Entro le ore 11:00. (Vi chiediamo cortesemente di liberare la stanza entro e non oltre le 11 per consentire allo staff il tempo adeguato di ripristino e pulizie per gli ospiti successivi. Tuttavia, ci si potrà trattenere in struttura ed usufruire dei servizi quale bar e piscina fino alle ore 14 gratuitamente).",
+  
+  "faq_structureQuestion": "STRUTTURA",
+  "faq_structureAnswer": "L'eleganza incontra la natura nel cuore del Salento. Immerso tra i profumi della macchia mediterranea e circondato da 50 ettari di vigneti di proprietà, Methe Resort sorge a Lizzano, lungo una delle coste più affascinanti della Litoranea Salentina. Un luogo dove il tempo rallenta, la mente si rigenera e i sensi si risvegliano.",
+  
+  "faq_howToArriveQuestion": "COME ARRIVARE ALLA STRUTTURA",
+  "faq_howToArriveAnswer": "In realtà è molto semplice, ci troviamo a Lizzano (TA) in via Enrico Galvaligi snc. Basta arrivare in paese e seguire le indicazioni di ",
+  "faq_googleMaps": "Google Maps",
+  
+  "faq_accommodationStructureQuestion": "COME SONO STRUTTURATI GLI ALLOGGI",
+  "faq_accommodationStructureAnswer": "Le nostre villette Deluxe e Superior dispongono di due camere da letto (capienza 4 persone), angolo cottura, soggiorno e veranda esterna dotata di jacuzzi riscaldata privata. Abbiamo poi la nostra Suite, dotata di vasca idromassaggio interna, sauna e bagnoturco e la nostra Matrimoniale Standard (entrambe capienza 2 persone e non dispongono di angolo cottura).",
+  
+  "faq_petsAllowedQuestion": "SONO AMMESSI GLI ANIMALI?",
+  "faq_petsAllowedAnswer": "Si, nel nostro Resort sono ammessi animali di piccola taglia, se controllati e tenuti al guinzaglio.",
+  
+  "faq_barRestaurantQuestion": "SERVIZIO BAR E RISTORANTE",
+  "faq_barRestaurantAnswer": "Il nostro bar è aperto tutto il giorno dalle ore 8.30 alle ore 24. Su richiesta, vi è la possibilità anche di effettuare servizio di MEZZA PENSIONE (pranzo o cena) concordandolo preventivamente con la reception e con lo staff della cucina. Le nostre colazioni si effettuano durante il periodo estivo in area bar dalle 8.30 alle 10.30. Troverete un abbondante buffet ricco di una variegata scelta di prodotti locali e non, salati e dolci. Durante il periodo invernale, le colazioni sono comodamente servite in camera, negli stessi orari.",
+  
+  "faq_allergiesQuestion": "ALLERGIE O INTOLLERANZE",
+  "faq_allergiesAnswer": "Comunicare in fase di prenotazione se si hanno allergie o intolleranze, cercheremo di soddisfare in ogni modo le vostre esigenze.",
+  
+  "faq_poolQuestion": "PISCINA",
+  "faq_poolAnswer": "La piscina a sfioro, con vista sul vigneto, è in comune agli altri ospiti che pernottano. Non riscaldata, quindi non usufruibile d'inverno. Orario di apertura: 10.30-17.30. Le vasche idromassaggio presenti nelle villette invece sono ad uso esclusivo e private. Utilizzabili anche d'inverno poiché riscaldate.",
+  
+  "faq_beachServiceQuestion": "SERVIZIO SPIAGGIA (PERIODO ESTIVO)",
+  "faq_beachServiceAnswer": "Per il periodo estivo (metà Giugno metà Settembre), prenotando una delle nostre Villette Superior, Deluxe, o Suite, si ha incluso nel prezzo il servizio spiaggia; avrete a disposizione gratuitamente un ombrellone e due lettini presso il lido convenzionato.",
+  
+  "faq_emergenciesQuestion": "EMERGENZE O GUASTI TECNICI",
+  "faq_emergenciesAnswer": "Per emergenze o guasti potete rivolgervi via Whatsapp (3273752236) alla nostra Reception che farà intervenire prontamente i nostri tecnici. La Reception è aperta dalle 8 alle 20 nel periodo estivo. Dopo questo orario, potete rivolgervi al personale del bar che è presente in struttura fino alle 24.",
+  
+  "faq_ctaTitle": "Non hai trovato la risposta che cercavi?",
+  "faq_ctaSubtitle": "Contatta la nostra reception per ulteriori informazioni",
+  "faq_callNowButton": "Chiama ora",
+  "faq_callButton": "Chiama",
+  "faq_copyButton": "Copia",
+  "faq_copiedButton": "Copiato"  
 }

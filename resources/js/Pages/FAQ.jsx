@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Navbar from "../Components/Navbar";
 import ModalBooking from "../Components/ModalBooking";
 import { Head } from "@inertiajs/react";
@@ -6,14 +6,52 @@ import Footer from "../Components/Footer";
 import CtaBookingBtn from "../Components/CtaBookingBtn";
 import '../Components/css/FAQ.css';
 
+// Import dei file di traduzione
+import itContattiFaq from "../../i18n/it/contatti-faq.json"
+import enContattiFaq from "../../i18n/en/contatti-faq.json";
+import frContattiFaq from "../../i18n/fr/contatti-faq.json";
+import deContattiFaq from "../../i18n/de/contatti-faq.json";
+
+const translationsMap = { 
+  it: itContattiFaq, 
+  en: enContattiFaq, 
+  fr: frContattiFaq, 
+  de: deContattiFaq
+};
+
 const FAQPage = () => {
   const [activeIndex, setActiveIndex] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [callBtnHover, setCallBtnHover] = useState(false);
   const [showPhoneTooltip, setShowPhoneTooltip] = useState(false);
   const [phoneCopied, setPhoneCopied] = useState(false);
+  const [translations, setTranslations] = useState(translationsMap.it);
+  const [currentLocale, setCurrentLocale] = useState("it");
+  
   const phoneNumber = "+393273752236";
   const tooltipRef = useRef(null);
+
+  // Cambio lingua
+  const loadTranslations = (locale) => {
+    setTranslations(translationsMap[locale] || translationsMap.it);
+    setCurrentLocale(locale);
+  };
+
+  // Listener per cambio lingua
+  useEffect(() => {
+    const handleLangChange = (e) => {
+      const locale = e.detail?.locale;
+      if (locale) {
+        loadTranslations(locale);
+      }
+    };
+    
+    window.addEventListener("languageChanged", handleLangChange);
+    
+    return () => {
+      window.removeEventListener("languageChanged", handleLangChange);
+    };
+  }, []);
 
   const toggleFAQ = (index) => {
     setActiveIndex(activeIndex === index ? null : index);
@@ -47,7 +85,7 @@ const FAQPage = () => {
   };
 
   // Aggiungi listener per click esterno
-  React.useEffect(() => {
+  useEffect(() => {
     if (showPhoneTooltip) {
       document.addEventListener('mousedown', handleClickOutside);
     } else {
@@ -62,89 +100,89 @@ const FAQPage = () => {
   const faqData = [
     {
       id: 1,
-      question: "ORARIO RECEPTION",
-      answer: "Dalle 08:00 alle 20:00 (Periodo Estivo) e dalle 08:00 alle 18:00 (Periodo Invernale). Per qualsiasi comunicazione o richiesta oltre gli orari di apertura dell'ufficio, rivolgersi al personale del bar che interverrà prontamente alle vostre esigenze.",
-      category: "informazioni-generali"
+      question: translations.faq_receptionHoursQuestion,
+      answer: translations.faq_receptionHoursAnswer,
+      category: "general-info"
     },
     {
       id: 2,
-      question: "ORARIO CHECK IN",
-      answer: "Dalle 15:00 alle 18:00. (Per i check in oltre le ore 20 informare preventivamente la reception che vi fornirà le indicazioni per effettuare autonomamente l'ingresso in struttura. L'accoglienza e la procedura del check in avverrà il mattino seguente in reception).",
+      question: translations.faq_checkInQuestion,
+      answer: translations.faq_checkInAnswer,
       category: "check-in-out"
     },
     {
       id: 3,
-      question: "ORARIO CHECK OUT",
-      answer: "Entro le ore 11:00. (Vi chiediamo cortesemente di liberare la stanza entro e non oltre le 11 per consentire allo staff il tempo adeguato di ripristino e pulizie per gli ospiti successivi. Tuttavia, ci si potrà trattenere in struttura ed usufruire dei servizi quale bar e piscina fino alle ore 14 gratuitamente).",
+      question: translations.faq_checkOutQuestion,
+      answer: translations.faq_checkOutAnswer,
       category: "check-in-out"
     },
     {
       id: 4,
-      question: "STRUTTURA",
-      answer: "L'eleganza incontra la natura nel cuore del Salento. Immerso tra i profumi della macchia mediterranea e circondato da 50 ettari di vigneti di proprietà, Methe Resort sorge a Lizzano, lungo una delle coste più affascinanti della Litoranea Salentina. Un luogo dove il tempo rallenta, la mente si rigenera e i sensi si risvegliano.",
-      category: "struttura"
+      question: translations.faq_structureQuestion,
+      answer: translations.faq_structureAnswer,
+      category: "structure"
     },
     {
       id: 5,
-      question: "COME ARRIVARE ALLA STRUTTURA",
-      answer: "In realtà è molto semplice, ci troviamo a Lizzano (TA) in via Enrico Galvaligi snc. Basta arrivare in paese e seguire le indicazioni di ",
-      category: "posizione",
+      question: translations.faq_howToArriveQuestion,
+      answer: translations.faq_howToArriveAnswer,
+      category: "location",
       hasLink: true,
-      linkText: "Google Maps",
+      linkText: translations.faq_googleMaps,
       linkUrl: "https://www.google.com/maps/dir//METHE+Resort+Via+Enrico+Galvaligi+74020+Lizzano+TA/@40.3971082,17.442302,16z/data=!4m5!4m4!1m0!1m2!1m1!1s0x1346e59b686ecb9b:0xb21dad938396c047"
     },
     {
       id: 6,
-      question: "COME SONO STRUTTURATI GLI ALLOGGI",
-      answer: "Le nostre villette Deluxe e Superior dispongono di due camere da letto (capienza 4 persone), angolo cottura, soggiorno e veranda esterna dotata di jacuzzi riscaldata privata. Abbiamo poi la nostra Suite, dotata di vasca idromassaggio interna, sauna e bagnoturco e la nostra Matrimoniale Standard (entrambe capienza 2 persone e non dispongono di angolo cottura).",
-      category: "alloggi"
+      question: translations.faq_accommodationStructureQuestion,
+      answer: translations.faq_accommodationStructureAnswer,
+      category: "accommodation"
     },
     {
       id: 7,
-      question: "SONO AMMESSI GLI ANIMALI?",
-      answer: "Si, nel nostro Resort sono ammessi animali di piccola taglia, se controllati e tenuti al guinzaglio.",
-      category: "servizi"
+      question: translations.faq_petsAllowedQuestion,
+      answer: translations.faq_petsAllowedAnswer,
+      category: "services"
     },
     {
       id: 8,
-      question: "SERVIZIO BAR E RISTORANTE",
-      answer: "Il nostro bar è aperto tutto il giorno dalle ore 8.30 alle ore 24. Su richiesta, vi è la possibilità anche di effettuare servizio di MEZZA PENSIONE (pranzo o cena) concordandolo preventivamente con la reception e con lo staff della cucina. Le nostre colazioni si effettuano durante il periodo estivo in area bar dalle 8.30 alle 10.30. Troverete un abbondante buffet ricco di una variegata scelta di prodotti locali e non, salati e dolci. Durante il periodo invernale, le colazioni sono comodamente servite in camera, negli stessi orari.",
-      category: "servizi"
+      question: translations.faq_barRestaurantQuestion,
+      answer: translations.faq_barRestaurantAnswer,
+      category: "services"
     },
     {
       id: 9,
-      question: "ALLERGIE O INTOLLERANZE",
-      answer: "Comunicare in fase di prenotazione se si hanno allergie o intolleranze, cercheremo di soddisfare in ogni modo le vostre esigenze.",
-      category: "servizi"
+      question: translations.faq_allergiesQuestion,
+      answer: translations.faq_allergiesAnswer,
+      category: "services"
     },
     {
       id: 10,
-      question: "PISCINA",
-      answer: "La piscina a sfioro, con vista sul vigneto, è in comune agli altri ospiti che pernottano. Non riscaldata, quindi non usufruibile d'inverno. Orario di apertura: 10.30-17.30. Le vasche idromassaggio presenti nelle villette invece sono ad uso esclusivo e private. Utilizzabili anche d'inverno poiché riscaldate.",
-      category: "servizi"
+      question: translations.faq_poolQuestion,
+      answer: translations.faq_poolAnswer,
+      category: "services"
     },
     {
       id: 11,
-      question: "SERVIZIO SPIAGGIA (PERIODO ESTIVO)",
-      answer: "Per il periodo estivo (metà Giugno metà Settembre), prenotando una delle nostre Villette Superior, Deluxe, o Suite, si ha incluso nel prezzo il servizio spiaggia; avrete a disposizione gratuitamente un ombrellone e due lettini presso il lido convenzionato.",
-      category: "servizi"
+      question: translations.faq_beachServiceQuestion,
+      answer: translations.faq_beachServiceAnswer,
+      category: "services"
     },
     {
       id: 12,
-      question: "EMERGENZE O GUASTI TECNICI",
-      answer: "Per emergenze o guasti potete rivolgervi via Whatsapp (3273752236) alla nostra Reception che farà intervenire prontamente i nostri tecnici. La Reception è aperta dalle 8 alle 20 nel periodo estivo. Dopo questo orario, potete rivolgervi al personale del bar che è presente in struttura fino alle 24.",
-      category: "informazioni-generali"
+      question: translations.faq_emergenciesQuestion,
+      answer: translations.faq_emergenciesAnswer,
+      category: "general-info"
     }
   ];
 
   const categories = [
-    { id: "all", name: "Tutte le domande", count: faqData.length },
-    { id: "informazioni-generali", name: "Informazioni Generali", count: faqData.filter(f => f.category === "informazioni-generali").length },
-    { id: "check-in-out", name: "Check-in/Check-out", count: faqData.filter(f => f.category === "check-in-out").length },
-    { id: "alloggi", name: "Alloggi", count: faqData.filter(f => f.category === "alloggi").length },
-    { id: "servizi", name: "Servizi", count: faqData.filter(f => f.category === "servizi").length },
-    { id: "struttura", name: "Struttura", count: faqData.filter(f => f.category === "struttura").length },
-    { id: "posizione", name: "Posizione", count: faqData.filter(f => f.category === "posizione").length }
+    { id: "all", name: translations.faq_allQuestions, count: faqData.length },
+    { id: "general-info", name: translations.faq_generalInfo, count: faqData.filter(f => f.category === "general-info").length },
+    { id: "check-in-out", name: translations.faq_checkInOut, count: faqData.filter(f => f.category === "check-in-out").length },
+    { id: "accommodation", name: translations.faq_accommodation, count: faqData.filter(f => f.category === "accommodation").length },
+    { id: "services", name: translations.faq_services, count: faqData.filter(f => f.category === "services").length },
+    { id: "structure", name: translations.faq_structure, count: faqData.filter(f => f.category === "structure").length },
+    { id: "location", name: translations.faq_location, count: faqData.filter(f => f.category === "location").length }
   ];
 
   const filteredFAQs = selectedCategory === "all" 
@@ -163,8 +201,8 @@ const FAQPage = () => {
         <div className="container">
           <div className="row justify-content-center">
             <div className="col-lg-8 text-center">
-              <h1 className="display-4 fw-bold mb-3">Frequently Asked Questions</h1>
-              <p className="lead mb-4">DI SEGUITO ALCUNE INFORMAZIONI IMPORTANTI RELATIVE AL VOSTRO SOGGIORNO</p>
+              <h1 className="display-4 fw-bold mb-3">{translations.faq_heroTitle}</h1>
+              <p className="lead mb-4">{translations.faq_heroSubtitle}</p>
               <div className="d-flex justify-content-center">
                 <div className="divider"></div>
               </div>
@@ -259,8 +297,8 @@ const FAQPage = () => {
               <div className="contact-cta mt-5 p-5 rounded text-white">
                 <div className="row align-items-center">
                   <div className="col-md-8">
-                    <h4 className="fw-bold mb-2">Non hai trovato la risposta che cercavi?</h4>
-                    <p className="mb-0">Contatta la nostra reception per ulteriori informazioni</p>
+                    <h4 className="fw-bold mb-2">{translations.faq_ctaTitle}</h4>
+                    <p className="mb-0">{translations.faq_ctaSubtitle}</p>
                   </div>
                   <div className="col-md-4 text-md-end">
                     <div className="position-relative d-inline-block">
@@ -274,7 +312,7 @@ const FAQPage = () => {
                           transition: 'transform 0.3s ease'
                         }}
                       >
-                        <i className="fas fa-phone-alt me-2"></i> Chiama ora
+                        <i className="fas fa-phone-alt me-2"></i> {translations.faq_callNowButton}
                       </button>
                       
                       {/* Tooltip minimal per il numero di telefono */}
@@ -293,7 +331,7 @@ const FAQPage = () => {
                                 className="btn btn-sm btn-light text-dark"
                                 onClick={() => window.location.href = `tel:${phoneNumber}`}
                               >
-                                <i className="fas fa-phone me-1"></i> Chiama
+                                <i className="fas fa-phone me-1"></i> {translations.faq_callButton}
                               </button>
                               <button 
                                 className={`btn btn-sm ${phoneCopied ? 'btn-success' : 'btn-outline-light'}`}
@@ -301,11 +339,11 @@ const FAQPage = () => {
                               >
                                 {phoneCopied ? (
                                   <>
-                                    <i className="fas fa-check me-1"></i> Copiato
+                                    <i className="fas fa-check me-1"></i> {translations.faq_copiedButton}
                                   </>
                                 ) : (
                                   <>
-                                    <i className="fas fa-copy me-1"></i> Copia
+                                    <i className="fas fa-copy me-1"></i> {translations.faq_copyButton}
                                   </>
                                 )}
                               </button>
