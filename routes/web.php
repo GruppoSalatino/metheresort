@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\AuthAdminController;
+use App\Http\Controllers\Admin\ForgotPasswordController;
 use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -30,27 +31,45 @@ Route::get('/contatti', fn () => Inertia::render('Contatti'));
 Route::get('/faq', fn () => Inertia::render('FAQ'));
 
 // --- UTENTI NORMALE ---
-// Registrazione e Login PUNTUALI (senza middleware guest)
-Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
+// Registrazione e Login (solo per guest)
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
+    Route::post('/register', [AuthController::class, 'register']);
 
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+});
 
-// Area privata utenti
+// Logout (solo per autenticati)
 Route::middleware('auth')->group(function () {
-    Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))->name('user.area-privata');
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    
+    // Area privata utenti
+    Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))
+        ->name('user.area-privata');
 });
 
-// --- ADMIN ---
-// Login admin - CONTROLLATO NEL CONTROLLER invece che con middleware
-Route::prefix('admin')->group(function () {
-    Route::get('/login', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
+// --- ADMIN - LOGIN E RECUPERO PASSWORD ---
+Route::prefix('admin')->name('admin.')->group(function () {
+    // Login admin
+    Route::get('/login', [AuthAdminController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthAdminController::class, 'login']);
+    
+    // Recupero password admin (accessibile senza login)
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])
+        ->name('password.request');
+    
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])
+        ->name('password.email');
+    
+    Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])
+        ->name('password.reset');
+    
+    Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])
+        ->name('password.update');
 });
 
-// Area admin protetta
+// --- ADMIN AREA PROTETTA ---
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard principale
     Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');

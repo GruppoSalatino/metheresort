@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { router, usePage } from "@inertiajs/react";
+import { router, usePage, Link } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -61,6 +61,12 @@ const LoginAdmin = () => {
     useEffect(() => {
         if (flash?.success) {
             toast.success(flash.success);
+        }
+        if (flash?.error) {
+            toast.error(flash.error);
+        }
+        if (flash?.status) {
+            toast.info(flash.status);
         }
     }, [flash]);
 
@@ -189,6 +195,17 @@ const LoginAdmin = () => {
           )}
           {loading ? "Accesso in corso..." : "Accedi"}
         </button>
+
+        {/* Link recupera password */}
+        <div className="text-center mt-3">
+          <Link 
+            href="/admin/forgot-password" 
+            className="text-decoration-none text-muted"
+          >
+            <i className="bi bi-key me-1"></i>
+            Password dimenticata?
+          </Link>
+        </div>
       </form>
     </div>
   );
