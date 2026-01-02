@@ -12,20 +12,22 @@ return new class extends Migration
             Schema::create('cookie_consents', function (Blueprint $table) {
                 $table->id();
                 $table->string('session_id')->nullable()->index();
+                $table->string('user_id')->nullable()->index(); 
                 $table->enum('consent_type', ['all', 'selected', 'rejected']);
-                $table->json('preferences')->nullable();
+                $table->json('preferences');
                 $table->string('ip_address', 45)->nullable();
                 $table->text('user_agent')->nullable();
                 $table->string('page_url')->nullable();
+                $table->string('country')->nullable(); 
+                $table->string('browser')->nullable(); 
+                $table->string('device_type')->nullable(); 
+                $table->string('operating_system')->nullable(); 
                 $table->timestamps();
                 
-                // Indici per performance
                 $table->index(['consent_type', 'created_at']);
                 $table->index('created_at');
-                $table->index('session_id');
+                $table->index(['user_id', 'created_at']);
             });
-            
-            \Log::info('Tabella cookie_consents creata con successo');
         }
     }
 

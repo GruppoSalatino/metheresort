@@ -6,7 +6,6 @@ use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ProfileController;
-// routes/api.php
 use App\Http\Controllers\CookieConsentController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -36,7 +35,6 @@ Route::get('/terms-of-service', fn () => Inertia::render('TerminiECondizioni'));
 Route::get('/privacy-policy', fn () => Inertia::render('PrivacyPolicy'))->name('privacy');
 
 // --- UTENTI NORMALE ---
-// Registrazione e Login PUNTUALI (senza middleware guest)
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
 
@@ -49,8 +47,21 @@ Route::middleware('auth')->group(function () {
     Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))->name('user.area-privata');
 });
 
+// --- COOKIE CONSENT (PUBBLICO) ---
+// IMPORTANTE: Questa route deve essere accessibile a TUTTI, anche non autenticati
+Route::middleware(['web'])->group(function () {
+    // Endpoint per salvare i consensi degli utenti
+    Route::post('/cookie-consent/track', [CookieConsentController::class, 'track'])
+        ->name('cookie.consent.track');
+    
+    // Pagina di test (opzionale, rimuovi in produzione)
+    Route::get('/cookie-test', function () {
+        return Inertia::render('CookieTest');
+    });
+});
+
 // --- ADMIN ---
-// Login admin - CONTROLLATO NEL CONTROLLER invece che con middleware
+// Login admin
 Route::prefix('admin')->group(function () {
     Route::get('/login', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
     Route::post('/login', [AuthAdminController::class, 'login']);
@@ -58,12 +69,22 @@ Route::prefix('admin')->group(function () {
 
 // Area admin protetta
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    // Dashboard principale
+    // Dashboard principale con statistiche cookie
     Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');
     Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard.alt');
     
-    // Statistiche
-    Route::get('/stats', [DashboardAdminController::class, 'stats'])->name('stats');
+    // API per statistiche cookie (solo admin)
+    Route::get('/cookie-stats/data', [CookieConsentController::class, 'getStats'])
+        ->name('cookie.stats.data');
+    
+    // Pagina dedicata statistiche cookie (opzionale)
+    Route::get('/cookie-analytics', function () {
+        return Inertia::render('Admin/CookieAnalytics');
+    })->name('cookie.analytics');
+    
+    // Export dati cookie (solo admin)
+    Route::get('/cookie-export', [CookieConsentController::class, 'export'])
+        ->name('cookie.export');
     
     // Logout admin
     Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
@@ -83,9 +104,4 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/', [SettingsController::class, 'index'])->name('index');
         Route::post('/', [SettingsController::class, 'store'])->name('store');
     });
-});
-
-Route::middleware(['web'])->group(function () {
-    Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
-    Route::get('/cookie-consent/stats', [CookieConsentController::class, 'stats']);
 });
