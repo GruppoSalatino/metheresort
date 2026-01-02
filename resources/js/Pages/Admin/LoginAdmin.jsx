@@ -92,127 +92,106 @@ const LoginAdmin = () => {
         });
     };
 
-    return (
-        <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
-            {/* Toast Container */}
-            <ToastContainer
-                position="top-right"
-                autoClose={3000}
-                hideProgressBar={false}
-                closeOnClick
-                pauseOnHover
-                draggable
-                theme="light"
-            />
+  return (
+    <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
+      {/* Toast Container */}
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        closeOnClick
+        pauseOnHover
+        draggable
+      />
 
-            {/* Form login */}
-            <form
-                onSubmit={handleSubmit}
-                className="bg-white p-5 rounded-4 shadow-lg w-100"
-                style={{ maxWidth: "400px" }}
-                autoComplete="off"
-            >
-                <h2 className="text-center mb-4 fw-bold">
-                    <i className="bi bi-shield-lock me-2"></i>
-                    Login Admin
-                </h2>
+      {/* Form login */}
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white p-5 rounded-4 shadow-lg w-100"
+        style={{ maxWidth: "400px" }}
+        autoComplete="off"
+      >
+        <h2 className="text-center mb-4 fw-bold">Login Admin</h2>
 
-                {/* Email */}
-                <div className="mb-3">
-                    <label className="form-label fw-medium">
-                        <i className="bi bi-envelope me-1"></i>
-                        Email
-                    </label>
-                    <input
-                        type="email"
-                        name="email"
-                        className={`form-control form-control-lg ${serverErrors?.email ? "is-invalid" : ""}`}
-                        value={formData.email}
-                        onChange={handleChange}
-                        disabled={loading}
-                        required
-                        placeholder="admin@example.com"
-                    />
-                    {serverErrors?.email && (
-                        <div className="invalid-feedback d-flex align-items-center">
-                            <i className="bi bi-exclamation-circle me-1"></i>
-                            {serverErrors.email}
-                        </div>
-                    )}
-                </div>
-
-                {/* Password */}
-                <div className="mb-3">
-                    <label className="form-label fw-medium">
-                        <i className="bi bi-key me-1"></i>
-                        Password
-                    </label>
-                    <div className="input-group input-group-lg">
-                        <input
-                            type={showPassword ? "text" : "password"}
-                            name="password"
-                            className={`form-control ${serverErrors?.password ? "is-invalid" : ""}`}
-                            value={formData.password}
-                            onChange={handleChange}
-                            disabled={loading}
-                            required
-                            placeholder="••••••••"
-                        />
-                        <button
-                            type="button"
-                            className="btn btn-outline-secondary"
-                            onClick={() => setShowPassword(!showPassword)}
-                            disabled={loading}
-                        >
-                            <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
-                        </button>
-                    </div>
-                    {serverErrors?.password && (
-                        <div className="invalid-feedback d-flex align-items-center">
-                            <i className="bi bi-exclamation-circle me-1"></i>
-                            {serverErrors.password}
-                        </div>
-                    )}
-                </div>
-
-                {/* Remember me */}
-                <div className="mb-4 form-check">
-                    <input
-                        type="checkbox"
-                        className="form-check-input"
-                        id="remember"
-                        name="remember"
-                        checked={formData.remember}
-                        onChange={handleChange}
-                        disabled={loading}
-                    />
-                    <label className="form-check-label" htmlFor="remember">
-                        <i className="bi bi-check-circle me-1"></i>
-                        Ricordami
-                    </label>
-                </div>
-
-                {/* Submit button */}
-                <button
-                    type="submit"
-                    className="btn btn-primary btn-lg w-100 d-flex justify-content-center align-items-center py-3"
-                    disabled={loading}
-                >
-                    {loading ? (
-                        <>
-                            <span className="spinner-border spinner-border-sm me-2" role="status"></span>
-                            Accesso in corso...
-                        </>
-                    ) : (
-                        <>
-                            <i className="bi bi-box-arrow-in-right me-2"></i>
-                            Accedi al Pannello
-                        </>
-                    )}
-                </button>
-            </form>
+        {/* Email */}
+        <div className="mb-3">
+          <label className="form-label">Email</label>
+          <input
+            type="email"
+            name="email"
+            className={`form-control ${serverErrors?.email ? "is-invalid" : ""}`}
+            value={formData.email}
+            onChange={handleChange}
+            disabled={loading}
+            required
+          />
+          {serverErrors?.email && (
+            <div className="invalid-feedback">{serverErrors.email}</div>
+          )}
         </div>
-    );
+
+        {/* Password */}
+        <div className="mb-3 position-relative">
+          <label className="form-label">Password</label>
+          <div className="position-relative">
+            <input
+              type={showPassword ? "text" : "password"}
+              name="password"
+              className={`form-control ${serverErrors?.password ? "is-invalid" : ""}`}
+              value={formData.password}
+              onChange={handleChange}
+              style={{ paddingRight: "2.5rem" }}
+              disabled={loading}
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="position-absolute top-50 end-0 translate-middle-y btn btn-sm"
+              style={{ border: "none", background: "transparent", padding: "0 0.5rem" }}
+              tabIndex={-1}
+              disabled={loading}
+            >
+              <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
+            </button>
+          </div>
+          {serverErrors?.password && (
+            <div className="invalid-feedback">{serverErrors.password}</div>
+          )}
+        </div>
+
+        {/* Remember me */}
+        <div className="mb-3 form-check">
+          <input
+            type="checkbox"
+            className="form-check-input"
+            id="remember"
+            name="remember"
+            checked={formData.remember}
+            onChange={handleChange}
+            disabled={loading}
+          />
+          <label className="form-check-label" htmlFor="remember">
+            Ricordami
+          </label>
+        </div>
+
+        {/* Submit button */}
+        <button
+          type="submit"
+          className="btn btn-dark w-100 d-flex justify-content-center align-items-center"
+          disabled={loading}
+        >
+          {loading && (
+            <div className="spinner-border spinner-border-sm me-2" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+          )}
+          {loading ? "Accesso in corso..." : "Accedi"}
+        </button>
+      </form>
+    </div>
+  );
 };
 
 export default LoginAdmin;
