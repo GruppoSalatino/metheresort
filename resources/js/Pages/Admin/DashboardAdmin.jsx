@@ -37,7 +37,7 @@ const DashboardAdmin = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [showProfileEdit, setShowProfileEdit] = useState(false);
     const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
-    const [cookieStats, setCookieStats] = useState("cookie_stats");
+    const [cookieStats, setCookieStats] = useState(props.cookie_stats || null);
     const [settings, setSettings] = useState({
         siteName: initialSettings?.site_name || "Admin Panel",
         adminEmail: initialSettings?.admin_email || auth?.user?.email || "",
