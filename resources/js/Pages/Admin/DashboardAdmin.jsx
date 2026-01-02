@@ -296,10 +296,19 @@ const DashboardAdmin = () => {
         
         if (isLoading) return;
         
+        // Reset delle modifiche CSS prima del logout
+        document.body.classList.remove('dark-mode');
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.style.cssText = '';
+        document.body.style.cssText = '';
+        
         router.post('/admin/logout', {}, {
             onStart: () => setIsLoading(true),
-            onFinish: () => setIsLoading(false),
-            preserveState: false,
+            onFinish: () => {
+                setIsLoading(false);
+                // Forza un refresh completo dopo il logout
+                window.location.reload();
+            },
             replace: true
         });
     };
@@ -553,6 +562,16 @@ const DashboardAdmin = () => {
             }));
         }
     }, [auth?.user]);
+
+    useEffect(() => {
+        return () => {
+            // Reset degli stili quando il componente si smonta
+            if (document.body.classList.contains('dark-mode')) {
+                document.body.classList.remove('dark-mode');
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        };
+    }, []);
 
     // Statistiche calcolate dai dati reali
     const stats = {
