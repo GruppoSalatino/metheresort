@@ -6,7 +6,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Auth\Notifications\ResetPassword as ResetPasswordNotification;
 
 class User extends Authenticatable
 {
@@ -22,7 +21,6 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'is_admin',
     ];
 
     /**
@@ -43,41 +41,8 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'is_admin' => 'boolean',
+            'is_admin' => 'boolean', // Cast a boolean
         ];
-    }
-
-    /**
-     * Send the password reset notification.
-     * Solo per admin - usiamo la route admin.password.reset
-     */
-    public function sendPasswordResetNotification($token)
-    {
-        // Se non è admin, non inviare email di reset
-        if (!$this->is_admin) {
-            return;
-        }
-        
-        $resetUrl = url(route('admin.password.reset', [
-            'token' => $token,
-            'email' => $this->email
-        ], false));
-        
-        // Usa una notifica personalizzata o sovrascrivi quella di default
-        $this->notify(new class($resetUrl) extends ResetPasswordNotification {
-            protected $resetUrl;
-            
-            public function __construct($resetUrl)
-            {
-                $this->resetUrl = $resetUrl;
-            }
-            
-            protected function resetUrl($notifiable)
-            {
-                return $this->resetUrl;
-            }
-        });
     }
 }
