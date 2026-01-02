@@ -37,6 +37,7 @@ const DashboardAdmin = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [showProfileEdit, setShowProfileEdit] = useState(false);
     const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
+    const [cookieStats, setCookieStats] = useState("cookie_stats");
     const [settings, setSettings] = useState({
         siteName: initialSettings?.site_name || "Admin Panel",
         adminEmail: initialSettings?.admin_email || auth?.user?.email || "",
@@ -896,6 +897,18 @@ const DashboardAdmin = () => {
                     </button>
                     
                     <button
+                        className={`nav-item ${activeTab === "cookie_stats" ? "active" : ""}`}
+                        onClick={() => handleTabChange("cookie_stats")}
+                        disabled={isLoading}
+                    >
+                        <i className="bi bi-cookie"></i>
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Cookie Stats</span>}
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && props.cookie_stats?.today > 0 && (
+                            <span className="badge badge-warning">{props.cookie_stats.today}</span>
+                        )}
+                    </button>
+
+                    <button
                         className={`nav-item ${activeTab === "settings" ? "active" : ""}`}
                         onClick={() => handleTabChange("settings")}
                         disabled={isLoading}
@@ -1428,6 +1441,288 @@ const DashboardAdmin = () => {
                         </>
                     )}
 
+                    {/* Cookie Stats Tab */}
+                    {cookieStats && activeTab === "cookie_stats" && (
+                        <div className="container-fluid">
+                            <div className="row mb-4">
+                                <div className="col-12">
+                                    <div className="card">
+                                        <div className="card-header">
+                                            <h5 className="mb-0">📊 Panoramica Statistiche Cookie</h5>
+                                        </div>
+                                        <div className="card-body">
+                                            <div className="row g-3">
+                                                {/* Statistiche principali */}
+                                                <div className="col-md-3 col-sm-6">
+                                                    <div className="stat-card bg-primary text-white">
+                                                        <div className="stat-icon">
+                                                            <i className="bi bi-cookie"></i>
+                                                        </div>
+                                                        <div className="stat-content">
+                                                            <h3>{cookieStats.total || 0}</h3>
+                                                            <p>Consensi Totali</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div className="col-md-3 col-sm-6">
+                                                    <div className="stat-card bg-success text-white">
+                                                        <div className="stat-icon">
+                                                            <i className="bi bi-check-circle"></i>
+                                                        </div>
+                                                        <div className="stat-content">
+                                                            <h3>{cookieStats.by_type?.all || 0}</h3>
+                                                            <p>Accetta Tutto</p>
+                                                            <small>{cookieStats.total > 0 ? 
+                                                                Math.round((cookieStats.by_type.all / cookieStats.total) * 100) : 0}%
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div className="col-md-3 col-sm-6">
+                                                    <div className="stat-card bg-warning text-white">
+                                                        <div className="stat-icon">
+                                                            <i className="bi bi-sliders"></i>
+                                                        </div>
+                                                        <div className="stat-content">
+                                                            <h3>{cookieStats.by_type?.selected || 0}</h3>
+                                                            <p>Personalizzati</p>
+                                                            <small>{cookieStats.total > 0 ? 
+                                                                Math.round((cookieStats.by_type.selected / cookieStats.total) * 100) : 0}%
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div className="col-md-3 col-sm-6">
+                                                    <div className="stat-card bg-danger text-white">
+                                                        <div className="stat-icon">
+                                                            <i className="bi bi-x-circle"></i>
+                                                        </div>
+                                                        <div className="stat-content">
+                                                            <h3>{cookieStats.by_type?.rejected || 0}</h3>
+                                                            <p>Rifiuta Tutto</p>
+                                                            <small>{cookieStats.total > 0 ? 
+                                                                Math.round((cookieStats.by_type.rejected / cookieStats.total) * 100) : 0}%
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            {/* Statistiche recenti */}
+                                            <div className="row mt-4">
+                                                <div className="col-md-6">
+                                                    <div className="card">
+                                                        <div className="card-header">
+                                                            <h6 className="mb-0">📈 Attività Recente</h6>
+                                                        </div>
+                                                        <div className="card-body">
+                                                            <div className="d-flex justify-content-between mb-3">
+                                                                <span>Oggi</span>
+                                                                <strong>{cookieStats.today || 0}</strong>
+                                                            </div>
+                                                            <div className="d-flex justify-content-between mb-3">
+                                                                <span>Ultimi 7 giorni</span>
+                                                                <strong>{cookieStats.last_7_days || 0}</strong>
+                                                            </div>
+                                                            <div className="d-flex justify-content-between">
+                                                                <span>Ultimi 30 giorni</span>
+                                                                <strong>{cookieStats.last_30_days || 0}</strong>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div className="col-md-6">
+                                                    <div className="card">
+                                                        <div className="card-header">
+                                                            <h6 className="mb-0">⚙️ Preferenze Attivate</h6>
+                                                        </div>
+                                                        <div className="card-body">
+                                                            <div className="d-flex justify-content-between mb-3">
+                                                                <span>
+                                                                    <i className="bi bi-graph-up text-primary me-2"></i>
+                                                                    Cookie Analitici
+                                                                </span>
+                                                                <strong>
+                                                                    {cookieStats.preferences_stats?.analytics || 0}
+                                                                    <small className="text-muted ms-2">
+                                                                        ({cookieStats.total > 0 ? 
+                                                                            Math.round((cookieStats.preferences_stats.analytics / cookieStats.total) * 100) : 0}%)
+                                                                    </small>
+                                                                </strong>
+                                                            </div>
+                                                            <div className="d-flex justify-content-between mb-3">
+                                                                <span>
+                                                                    <i className="bi bi-megaphone text-warning me-2"></i>
+                                                                    Cookie Marketing
+                                                                </span>
+                                                                <strong>
+                                                                    {cookieStats.preferences_stats?.marketing || 0}
+                                                                    <small className="text-muted ms-2">
+                                                                        ({cookieStats.total > 0 ? 
+                                                                            Math.round((cookieStats.preferences_stats.marketing / cookieStats.total) * 100) : 0}%)
+                                                                    </small>
+                                                                </strong>
+                                                            </div>
+                                                            <div className="d-flex justify-content-between">
+                                                                <span>
+                                                                    <i className="bi bi-sliders text-success me-2"></i>
+                                                                    Cookie Preferenze
+                                                                </span>
+                                                                <strong>
+                                                                    {cookieStats.preferences_stats?.preferences || 0}
+                                                                    <small className="text-muted ms-2">
+                                                                        ({cookieStats.total > 0 ? 
+                                                                            Math.round((cookieStats.preferences_stats.preferences / cookieStats.total) * 100) : 0}%)
+                                                                    </small>
+                                                                </strong>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            {/* Ultimi consensi */}
+                                            <div className="row mt-4">
+                                                <div className="col-12">
+                                                    <div className="card">
+                                                        <div className="card-header d-flex justify-content-between align-items-center">
+                                                            <h6 className="mb-0">🕒 Ultimi Consensi</h6>
+                                                            <small className="text-muted">Ultimi 10 consensi ricevuti</small>
+                                                        </div>
+                                                        <div className="card-body">
+                                                            {cookieStats.recent_consents && cookieStats.recent_consents.length > 0 ? (
+                                                                <div className="table-responsive">
+                                                                    <table className="table table-sm table-hover">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>Data/Ora</th>
+                                                                                <th>Tipo</th>
+                                                                                <th>Preferenze</th>
+                                                                                <th>IP</th>
+                                                                                <th>Pagina</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            {cookieStats.recent_consents.map((consent, index) => (
+                                                                                <tr key={index}>
+                                                                                    <td>
+                                                                                        <small>{consent.created_at}</small>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <span className={`badge ${
+                                                                                            consent.type === 'all' ? 'bg-success' :
+                                                                                            consent.type === 'selected' ? 'bg-warning' : 'bg-danger'
+                                                                                        }`}>
+                                                                                            {consent.type_label}
+                                                                                        </span>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <div className="d-flex gap-1">
+                                                                                            {consent.preferences?.analytics && (
+                                                                                                <span className="badge bg-primary" title="Analytics">📊</span>
+                                                                                            )}
+                                                                                            {consent.preferences?.marketing && (
+                                                                                                <span className="badge bg-warning" title="Marketing">📢</span>
+                                                                                            )}
+                                                                                            {consent.preferences?.preferences && (
+                                                                                                <span className="badge bg-success" title="Preferenze">⚙️</span>
+                                                                                            )}
+                                                                                            {!consent.preferences?.analytics && !consent.preferences?.marketing && !consent.preferences?.preferences && (
+                                                                                                <small className="text-muted">Solo necessari</small>
+                                                                                            )}
+                                                                                        </div>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <small className="text-muted">{consent.ip_address}</small>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <small className="text-truncate d-block" style={{maxWidth: '150px'}} title={consent.page_url}>
+                                                                                            {consent.page_url || '/'}
+                                                                                        </small>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            ))}
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            ) : (
+                                                                <div className="text-center py-4">
+                                                                    <i className="bi bi-cookie display-4 text-muted mb-3"></i>
+                                                                    <p className="text-muted">Nessun consenso registrato</p>
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            {/* Grafico timeline */}
+                                            <div className="row mt-4">
+                                                <div className="col-12">
+                                                    <div className="card">
+                                                        <div className="card-header">
+                                                            <h6 className="mb-0">📅 Timeline Ultimi 7 Giorni</h6>
+                                                        </div>
+                                                        <div className="card-body">
+                                                            {cookieStats.recent_stats && cookieStats.recent_stats.length > 0 ? (
+                                                                <div className="timeline-chart">
+                                                                    {cookieStats.recent_stats.map((day, index) => (
+                                                                        <div key={index} className="timeline-day">
+                                                                            <div className="timeline-date">
+                                                                                <small>{new Date(day.date).toLocaleDateString('it-IT', { weekday: 'short' })}</small>
+                                                                                <div>{new Date(day.date).getDate()}</div>
+                                                                            </div>
+                                                                            <div className="timeline-bar">
+                                                                                <div className="progress" style={{ height: '20px' }}>
+                                                                                    <div 
+                                                                                        className="progress-bar bg-success" 
+                                                                                        style={{ 
+                                                                                            width: `${day.by_type?.all ? (day.by_type.all / day.total) * 100 : 0}%` 
+                                                                                        }}
+                                                                                        title={`Accetta Tutto: ${day.by_type?.all || 0}`}
+                                                                                    ></div>
+                                                                                    <div 
+                                                                                        className="progress-bar bg-warning" 
+                                                                                        style={{ 
+                                                                                            width: `${day.by_type?.selected ? (day.by_type.selected / day.total) * 100 : 0}%` 
+                                                                                        }}
+                                                                                        title={`Personalizzato: ${day.by_type?.selected || 0}`}
+                                                                                    ></div>
+                                                                                    <div 
+                                                                                        className="progress-bar bg-danger" 
+                                                                                        style={{ 
+                                                                                            width: `${day.by_type?.rejected ? (day.by_type.rejected / day.total) * 100 : 0}%` 
+                                                                                        }}
+                                                                                        title={`Rifiuta: ${day.by_type?.rejected || 0}`}
+                                                                                    ></div>
+                                                                                </div>
+                                                                                <small className="text-center d-block mt-1">
+                                                                                    Totale: {day.total}
+                                                                                </small>
+                                                                            </div>
+                                                                        </div>
+                                                                    ))}
+                                                                </div>
+                                                            ) : (
+                                                                <div className="text-center py-4">
+                                                                    <p className="text-muted">Nessun dato disponibile per gli ultimi 7 giorni</p>
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
                     {/* Settings Tab */}
                     {activeTab === "settings" && (
                         <div className="container-fluid px-0 px-md-2 px-lg-3">
@@ -1820,6 +2115,7 @@ const getTabName = (tab) => {
         users: "Utenti",
         admins: "Amministratori",
         activity: "Attività",
+        cookie_stats: "Statistiche Cookie",
         settings: "Impostazioni"
     };
     return names[tab] || tab;

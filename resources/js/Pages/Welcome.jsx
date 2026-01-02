@@ -11,6 +11,7 @@ import FotoSlider from "../Components/FotoSlider";
 import Footer from "../Components/Footer";
 import CtaBookingBtn from "../Components/CtaBookingBtn";
 // import AuthBtn from "../Components/AuthBtn";
+import CookieConsent from '../Components/CookieConsent';
 
 export default function Welcome() {
     return (
@@ -27,6 +28,7 @@ export default function Welcome() {
             <Footer />
             <CtaBookingBtn />
             {/* <AuthBtn /> */}
+            <CookieConsent />
         </>
     );
 }

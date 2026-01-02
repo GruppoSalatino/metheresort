@@ -55,12 +55,12 @@ const Footer = () => {
                                 </a>
                             </li>
                             <li>
-                                <a href="/terms">
+                                <a href="/terms-of-service">
                                     {translations.footer_terms || "Termini"}
                                 </a>
                             </li>
                             <li>
-                                <a href="/privacy">
+                                <a href="/privacy-policy">
                                     {translations.footer_privacy || "Privacy"}
                                 </a>
                             </li>

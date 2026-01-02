@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ProfileController;
+// routes/api.php
+use App\Http\Controllers\CookieConsentController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -28,6 +30,10 @@ Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
 // Contatti e FAQ
 Route::get('/contatti', fn () => Inertia::render('Contatti'));
 Route::get('/faq', fn () => Inertia::render('FAQ'));
+
+// Termini e Condizioni e Privacy Policy
+Route::get('/terms-of-service', fn () => Inertia::render('TerminiECondizioni'));
+Route::get('/privacy-policy', fn () => Inertia::render('PrivacyPolicy'))->name('privacy');
 
 // --- UTENTI NORMALE ---
 // Registrazione e Login PUNTUALI (senza middleware guest)
@@ -77,4 +83,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/', [SettingsController::class, 'index'])->name('index');
         Route::post('/', [SettingsController::class, 'store'])->name('store');
     });
+});
+
+Route::middleware(['web'])->group(function () {
+    Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
+    Route::get('/cookie-consent/stats', [CookieConsentController::class, 'stats']);
 });
