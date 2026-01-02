@@ -75,11 +75,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/cookie-stats/data', [CookieConsentController::class, 'getStats'])
         ->name('cookie.stats.data');
     
-    // Pagina dedicata statistiche cookie (opzionale)
-    Route::get('/cookie-analytics', function () {
-        return Inertia::render('Admin/CookieAnalytics');
-    })->name('cookie.analytics');
-    
     // Export dati cookie (solo admin)
     Route::get('/cookie-export', [CookieConsentController::class, 'export'])
         ->name('cookie.export');

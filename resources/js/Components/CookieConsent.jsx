@@ -86,64 +86,86 @@ const CookieConsent = () => {
 
     // Funzione per salvare i dati sul server
     const saveCookieConsentToServer = async (prefs, consentType) => {
-        try {
-            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
-            
-            if (!csrfToken) {
-                console.warn('CSRF token non trovato');
-                return false;
-            }
-
-            const response = await fetch('/api/cookie-consent/track', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken,
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    consent_type: consentType,
-                    preferences: prefs,
-                    page_url: window.location.href
-                })
-            });
-
-            if (!response.ok) {
-                const errorData = await response.json().catch(() => ({}));
-                throw new Error(`HTTP ${response.status}: ${errorData.message || 'Errore del server'}`);
-            }
-
-            const data = await response.json();
-            console.log('✅ Cookie consent salvato sul server:', data);
-            return true;
-
-        } catch (error) {
-            console.error('❌ Errore nel salvataggio del cookie consent:', error);
-            
-            // Fallback: prova a salvare su un endpoint alternativo
+        console.log('🔄 Salvataggio consenso cookie...', { prefs, consentType });
+        
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+        
+        if (!csrfToken) {
+            console.error('❌ CSRF Token non trovato!');
+            return false;
+        }
+        
+        // PROVA PRIMA con /cookie-consent/track (route principale)
+        const endpoints = [
+            '/cookie-consent/track',  // Prima prova questa
+            '/api/cookie-consent/track'  // Poi questa se la prima fallisce
+        ];
+        
+        for (const endpoint of endpoints) {
             try {
-                const fallbackResponse = await fetch('/cookie-preferences', {
+                console.log(`🔍 Tentativo con endpoint: ${endpoint}`);
+                
+                const response = await fetch(endpoint, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
                     },
                     body: JSON.stringify({
+                        consent_type: consentType,
                         preferences: prefs,
-                        consent_type: consentType
-                    })
+                        page_url: window.location.href
+                    }),
+                    credentials: 'same-origin'
                 });
-
-                if (fallbackResponse.ok) {
-                    console.log('✅ Cookie consent salvato tramite fallback');
+                
+                console.log(`📤 Risposta da ${endpoint}:`, {
+                    status: response.status,
+                    ok: response.ok
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('✅ Consenso salvato:', result);
                     return true;
+                } else {
+                    const errorText = await response.text();
+                    console.warn(`⚠️ Endpoint ${endpoint} fallito:`, errorText);
+                    // Prova il prossimo endpoint
                 }
-            } catch (fallbackError) {
-                console.error('❌ Fallback fallito:', fallbackError);
+                
+            } catch (error) {
+                console.error(`❌ Errore con endpoint ${endpoint}:`, error);
+                // Prova il prossimo endpoint
             }
-
-            return false;
         }
+        
+        // Se tutti gli endpoint falliscono, prova con FormData come fallback
+        console.log('🔄 Tentativo fallback con FormData...');
+        
+        try {
+            const formData = new FormData();
+            formData.append('consent_type', consentType);
+            formData.append('preferences', JSON.stringify(prefs));
+            formData.append('page_url', window.location.href);
+            formData.append('_token', csrfToken);
+            
+            const response = await fetch('/cookie-consent/track', {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin'
+            });
+            
+            if (response.ok) {
+                console.log('✅ Fallback riuscito');
+                return true;
+            }
+        } catch (fallbackError) {
+            console.error('❌ Fallback fallito:', fallbackError);
+        }
+        
+        return false;
     };
 
     // Funzione per gestire la chiusura del banner
