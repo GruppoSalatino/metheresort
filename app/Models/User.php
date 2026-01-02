@@ -51,7 +51,7 @@ class User extends Authenticatable
 
     /**
      * Send the password reset notification.
-     * Solo per admin - controlla se l'utente è admin prima di inviare
+     * Solo per admin - usiamo la route admin.password.reset
      */
     public function sendPasswordResetNotification($token)
     {
@@ -65,6 +65,19 @@ class User extends Authenticatable
             'email' => $this->email
         ], false));
         
-        $this->notify(new ResetPasswordNotification($resetUrl));
+        // Usa una notifica personalizzata o sovrascrivi quella di default
+        $this->notify(new class($resetUrl) extends ResetPasswordNotification {
+            protected $resetUrl;
+            
+            public function __construct($resetUrl)
+            {
+                $this->resetUrl = $resetUrl;
+            }
+            
+            protected function resetUrl($notifiable)
+            {
+                return $this->resetUrl;
+            }
+        });
     }
 }
