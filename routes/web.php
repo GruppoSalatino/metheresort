@@ -48,16 +48,14 @@ Route::middleware('auth')->group(function () {
 });
 
 // --- COOKIE CONSENT (PUBBLICO) ---
-// IMPORTANTE: Questa route deve essere accessibile a TUTTI, anche non autenticati
+// IMPORTANTE: Route accessibile a TUTTI, anche non autenticati
 Route::middleware(['web'])->group(function () {
-    // Endpoint per salvare i consensi degli utenti
-    Route::post('/cookie-consent/track', [CookieConsentController::class, 'track'])
-        ->name('cookie.consent.track');
+    // Aggiungi entrambe le route per compatibilità
+    Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
+    Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
     
-    // Pagina di test (opzionale, rimuovi in produzione)
-    Route::get('/cookie-test', function () {
-        return Inertia::render('CookieTest');
-    });
+    Route::get('/cookie-consent/stats', [CookieConsentController::class, 'stats']);
+    Route::get('/api/cookie-consent/stats', [CookieConsentController::class, 'stats']);
 });
 
 // --- ADMIN ---
