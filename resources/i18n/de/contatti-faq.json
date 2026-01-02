@@ -38,6 +38,9 @@
   "callButton": "Anrufen",
   "copyButton": "Kopieren",
   "copiedButton": "Kopiert",
+  "alertCopyNumberSuccess": "Nummer erfolgreich kopiert!",
+  "copyManual": "Bitte wählen Sie die Nummer aus und kopieren Sie sie manuell",
+  "errorCopy": "Fehler beim Kopieren",
 
   "faq_heroTitle": "Frequently Asked Questions",
   "faq_heroSubtitle": "UNTER FINDEN SIE EINIGE WICHTIGE INFORMATIONEN ZU IHREM AUFENTHALT",
@@ -92,5 +95,8 @@
   "faq_callNowButton": "Jetzt anrufen",
   "faq_callButton": "Anrufen",
   "faq_copyButton": "Kopieren",
-  "faq_copiedButton": "Kopiert"
+  "faq_copiedButton": "Kopiert",
+  "faq_alertCopyNumberSuccess": "Nummer erfolgreich kopiert!",
+  "faq_copyManual": "Bitte wählen Sie die Nummer aus und kopieren Sie sie manuell",
+  "faq_ErrorCopy": "Fehler beim Kopieren"
 }

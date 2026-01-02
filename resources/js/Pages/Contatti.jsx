@@ -23,29 +23,29 @@ const ContattiPage = () => {
   const [callBtnHover, setCallBtnHover] = useState(false);
   const [showPhoneTooltip, setShowPhoneTooltip] = useState(false);
   const [phoneCopied, setPhoneCopied] = useState(false);
+  const [copySuccess, setCopySuccess] = useState('');
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
   
-  const phoneNumber = "+393273752236";
+  const phoneNumber = "+39 327 375 2236";
   const tooltipRef = useRef(null);
+  const copyButtonRef = useRef(null);
+  const copyTimeoutRef = useRef(null);
 
   const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.204930135521!2d17.442302!3d40.3971082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1346e59b686ecb9b%3A0xb21dad938396c047!2sMETHE%20Resort!5e0!3m2!1sit!2sit!4v1628686786784!5m2!1sit!2sit";
 
-  // SCROLL AUTOMATICO ALL'INIZIO - AGGIUNGI QUESTO
+  // SCROLL AUTOMATICO ALL'INIZIO
   useEffect(() => {
-    // Scrolla in alto quando il componente viene montato
     window.scrollTo({
       top: 0,
       left: 0,
       behavior: 'smooth'
     });
     
-    // Rimuove eventuali classi che potrebbero bloccare lo scroll
     document.body.style.overflow = 'auto';
     document.body.style.position = 'static';
     document.documentElement.style.overflow = 'auto';
     
-    // Rimuove eventuali overlay
     const overlays = document.querySelectorAll('.modal-backdrop, .modal-open');
     overlays.forEach(el => {
       if (el && el.parentNode) {
@@ -53,17 +53,20 @@ const ContattiPage = () => {
       }
     });
     
-    // Rimuove eventuali classi dal body
     document.body.classList.remove('modal-open');
     document.body.style.paddingRight = '';
+    
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
   }, []);
 
   // FIX PER OFFCANVAS E MODAL
   useEffect(() => {
-    // Scrolla in alto
     window.scrollTo({ top: 0, behavior: 'smooth' });
     
-    // Chiudi tutti gli offcanvas di Bootstrap
     const offcanvases = document.querySelectorAll('.offcanvas');
     offcanvases.forEach(offcanvas => {
       if (offcanvas && offcanvas.classList.contains('show')) {
@@ -77,24 +80,20 @@ const ContattiPage = () => {
       }
     });
     
-    // Rimuove il backdrop dell'offcanvas
     const offcanvasBackdrops = document.querySelectorAll('.offcanvas-backdrop');
     offcanvasBackdrops.forEach(backdrop => {
       backdrop.remove();
     });
     
-    // Rimuove tutte le classi relative a modali e offcanvas dal body
     document.body.classList.remove(
       'modal-open',
       'offcanvas-show',
       'show'
     );
     
-    // Ripristina lo scroll del body
     document.body.style.overflow = '';
     document.body.style.paddingRight = '';
     
-    // Chiudi tutti i modali di Bootstrap
     const modals = document.querySelectorAll('.modal');
     modals.forEach(modal => {
       if (modal && modal.classList.contains('show')) {
@@ -105,18 +104,15 @@ const ContattiPage = () => {
       }
     });
     
-    // Rimuove il backdrop dei modali
     const modalBackdrops = document.querySelectorAll('.modal-backdrop');
     modalBackdrops.forEach(backdrop => {
       backdrop.remove();
     });
     
-    // Force remove any remaining blur/backdrop
     document.querySelectorAll('.blur, .backdrop-blur').forEach(el => {
       el.style.display = 'none';
     });
     
-    // Remove any inline styles that might be causing blur
     document.body.style.filter = '';
     document.body.style.backdropFilter = '';
     document.body.style.webkitBackdropFilter = '';
@@ -145,45 +141,154 @@ const ContattiPage = () => {
     };
   }, []);
 
+  // FUNZIONE PER APRIRE/CHIUDERE TOOLTIP (UNIFICATA)
   const handleCallButtonClick = (e) => {
     e.preventDefault();
+    e.stopPropagation(); // Ferma la propagazione
     setShowPhoneTooltip(!showPhoneTooltip);
     setPhoneCopied(false);
+    setCopySuccess('');
   };
 
-  const copyPhoneNumber = () => {
-    navigator.clipboard.writeText(phoneNumber)
-      .then(() => {
+  // FUNZIONE PER CHIAMARE IL NUMERO (UNIFICATA)
+  const handleCallAction = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // Usa il protocollo tel: per avviare la chiamata
+    window.location.href = `tel:${phoneNumber}`;
+    
+    // Chiudi il tooltip dopo l'azione
+    setTimeout(() => {
+      setShowPhoneTooltip(false);
+    }, 500);
+  };
+
+  // FUNZIONE COPIA NUMERO UNIFICATA
+  const copyPhoneNumber = async (e) => {
+    e.preventDefault();
+    e.stopPropagation(); // IMPORTANTE: ferma la propagazione dell'evento
+    
+    try {
+      // Metodo moderno con Clipboard API
+      if (navigator.clipboard && window.isSecureContext) {
+        // Usa Clipboard API solo su HTTPS
+        await navigator.clipboard.writeText(phoneNumber);
         setPhoneCopied(true);
-        setTimeout(() => {
+        setCopySuccess(translations.alertCopyNumberSuccess || 'Numero copiato con successo!');
+        
+        // Reset dopo 2 secondi
+        if (copyTimeoutRef.current) {
+          clearTimeout(copyTimeoutRef.current);
+        }
+        
+        copyTimeoutRef.current = setTimeout(() => {
           setPhoneCopied(false);
-          setShowPhoneTooltip(false);
+          setCopySuccess('');
         }, 2000);
-      })
-      .catch(err => {
-        console.error('Errore nella copia: ', err);
-      });
+        
+      } else {
+        // Metodo fallback per HTTP o browser vecchi
+        const textArea = document.createElement('textarea');
+        textArea.value = phoneNumber;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+          const successful = document.execCommand('copy');
+          if (successful) {
+            setPhoneCopied(true);
+            setCopySuccess(translations.alertCopyNumberSuccess || 'Numero copiato con successo!');
+          } else {
+            throw new Error('Copy command failed');
+          }
+          
+          // Reset dopo 2 secondi
+          if (copyTimeoutRef.current) {
+            clearTimeout(copyTimeoutRef.current);
+          }
+          
+          copyTimeoutRef.current = setTimeout(() => {
+            setPhoneCopied(false);
+            setCopySuccess('');
+          }, 2000);
+          
+        } catch (err) {
+          console.error('Fallback copy failed:', err);
+          setCopySuccess(translations.copyManual || 'Seleziona e copia manualmente');
+          
+          // Seleziona il testo per facilitare la copia manuale
+          const phoneSpan = document.querySelector('.phone-number-display span');
+          if (phoneSpan) {
+            const range = document.createRange();
+            range.selectNodeContents(phoneSpan);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        } finally {
+          document.body.removeChild(textArea);
+        }
+      }
+    } catch (err) {
+      console.error('Errore nella copia: ', err);
+      setCopySuccess(translations.errorCopy || 'Errore durante la copia');
+    }
   };
 
+  // FUNZIONE PER CLICK OUTSIDE UNIFICATA
   const handleClickOutside = (event) => {
+    // Non chiudere se si clicca sul bottone "Copia"
+    if (copyButtonRef.current && copyButtonRef.current.contains(event.target)) {
+      return;
+    }
+    
+    // Non chiudere se si clicca sul bottone "Chiama" dentro il tooltip
+    if (event.target.closest('.phone-tooltip .btn')) {
+      return;
+    }
+    
+    // Non chiudere se si clicca sul bottone CTA principale
+    if (event.target.closest('.contatti-cta-btn') || event.target.closest('.contatti-cta-btn')) {
+      return;
+    }
+    
+    // Chiudi solo se si clicca veramente fuori
     if (tooltipRef.current && !tooltipRef.current.contains(event.target)) {
       setShowPhoneTooltip(false);
       setPhoneCopied(false);
+      setCopySuccess('');
     }
   };
 
-  // Aggiungi listener per click esterno
+  // Aggiungi listener per click esterno - UNIFICATO
   useEffect(() => {
     if (showPhoneTooltip) {
-      document.addEventListener('mousedown', handleClickOutside);
+      // Usa un timeout per evitare che il click si propaghi immediatamente
+      setTimeout(() => {
+        document.addEventListener('click', handleClickOutside);
+      }, 100);
     } else {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
     }
     
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
     };
   }, [showPhoneTooltip]);
+
+  // Cleanup timeout
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const contactInfo = [
     {
@@ -397,7 +502,7 @@ const ContattiPage = () => {
                       transition: 'transform 0.3s ease'
                     }}
                   >
-                    <i className="fas fa-phone-alt me-2"></i> {translations.callNowButton}
+                    <i className="fas fa-phone me-2"></i> {translations.callNowButton}
                   </button>
                   
                   {/* Tooltip per il numero di telefono */}
@@ -408,34 +513,43 @@ const ContattiPage = () => {
                       style={{
                         position: 'absolute',
                         top: 'calc(100% + 10px)',
-                        right: '50%',
-                        transform: 'translateX(50%)',
-                        zIndex: 9999
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        zIndex: 9999,
+                        minWidth: '280px'
                       }}
                     >
                       <div className="tooltip-content">
                         <div className="phone-number-display mb-2">
-                          <i className="fas fa-phone me-2"></i>
+                          <i className="me-2"></i>
                           <span className="fw-bold">{phoneNumber}</span>
                         </div>
+                        {copySuccess && (
+                          <div className={`alert ${phoneCopied ? 'alert-success' : 'alert-info'} alert-sm mb-2 text-center`}>
+                            <small>{copySuccess}</small>
+                          </div>
+                        )}
                         <div className="d-flex gap-2 justify-content-center">
                           <button 
-                            className="btn btn-sm btn-light text-dark"
-                            onClick={() => window.location.href = `tel:${phoneNumber}`}
+                            className="btn btn-sm"
+                            onClick={handleCallAction}
+                            title="Chiama ora"
                           >
-                            <i className="fas fa-phone me-1"></i> {translations.callButton}
+                            <i className="fas fa-phone me-1" style={{ color: '#a39375' }}></i> {translations.callButton || "Chiama"}
                           </button>
                           <button 
-                            className={`btn btn-sm ${phoneCopied ? 'btn-success' : 'btn-outline-light'}`}
+                            ref={copyButtonRef}
+                            className={`btn btn-sm ${phoneCopied ? 'btn-success' : 'btn-copy'}`}
                             onClick={copyPhoneNumber}
+                            title="Copia numero"
                           >
                             {phoneCopied ? (
                               <>
-                                <i className="fas fa-check me-1"></i> {translations.copiedButton}
+                                <i className="fas fa-check me-1"></i> {translations.copiedButton || "Copiato!"}
                               </>
                             ) : (
                               <>
-                                <i className="fas fa-copy me-1"></i> {translations.copyButton}
+                                <i className="fas fa-copy me-1" style={{ color: '#a39375' }}></i> {translations.copyButton || "Copia"}
                               </>
                             )}
                           </button>

@@ -38,6 +38,9 @@
   "callButton": "Call",
   "copyButton": "Copy",
   "copiedButton": "Copied",
+  "alertCopyNumberSuccess": "Number copied successfully!",
+  "copyManual": "Select and copy manually",
+  "errorCopy": "Error while copying",
 
   "faq_heroTitle": "Frequently Asked Questions",
   "faq_heroSubtitle": "BELOW SOME IMPORTANT INFORMATION REGARDING YOUR STAY",
@@ -92,5 +95,8 @@
   "faq_callNowButton": "Call Now",
   "faq_callButton": "Call",
   "faq_copyButton": "Copy",
-  "faq_copiedButton": "Copied"
+  "faq_copiedButton": "Copied",
+  "faq_alertCopyNumberSuccess": "Number copied successfully!",
+  "faq_copyManual": "Select and copy manually",
+  "faq_ErrorCopy": "Error while copying"
 }

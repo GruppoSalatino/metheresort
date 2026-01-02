@@ -27,25 +27,25 @@ const FAQPage = () => {
   const [phoneCopied, setPhoneCopied] = useState(false);
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
+  const [copySuccess, setCopySuccess] = useState(null);
   
-  const phoneNumber = "+393273752236";
+  const phoneNumber = "+39 327 375 2236";
   const tooltipRef = useRef(null);
+  const copyButtonRef = useRef(null);
+  const copyTimeoutRef = useRef(null);
 
-  // SCROLL AUTOMATICO ALL'INIZIO - AGGIUNGI QUESTO
+  // SCROLL AUTOMATICO ALL'INIZIO
   useEffect(() => {
-    // Scrolla in alto quando il componente viene montato
     window.scrollTo({
       top: 0,
       left: 0,
       behavior: 'smooth'
     });
     
-    // Rimuove eventuali classi che potrebbero bloccare lo scroll
     document.body.style.overflow = 'auto';
     document.body.style.position = 'static';
     document.documentElement.style.overflow = 'auto';
     
-    // Rimuove eventuali overlay
     const overlays = document.querySelectorAll('.modal-backdrop, .modal-open');
     overlays.forEach(el => {
       if (el && el.parentNode) {
@@ -53,17 +53,20 @@ const FAQPage = () => {
       }
     });
     
-    // Rimuove eventuali classi dal body
     document.body.classList.remove('modal-open');
     document.body.style.paddingRight = '';
+    
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
   }, []);
 
   // FIX PER OFFCANVAS E MODAL
   useEffect(() => {
-    // Scrolla in alto
     window.scrollTo({ top: 0, behavior: 'smooth' });
     
-    // Chiudi tutti gli offcanvas di Bootstrap
     const offcanvases = document.querySelectorAll('.offcanvas');
     offcanvases.forEach(offcanvas => {
       if (offcanvas && offcanvas.classList.contains('show')) {
@@ -77,24 +80,20 @@ const FAQPage = () => {
       }
     });
     
-    // Rimuove il backdrop dell'offcanvas
     const offcanvasBackdrops = document.querySelectorAll('.offcanvas-backdrop');
     offcanvasBackdrops.forEach(backdrop => {
       backdrop.remove();
     });
     
-    // Rimuove tutte le classi relative a modali e offcanvas dal body
     document.body.classList.remove(
       'modal-open',
       'offcanvas-show',
       'show'
     );
     
-    // Ripristina lo scroll del body
     document.body.style.overflow = '';
     document.body.style.paddingRight = '';
     
-    // Chiudi tutti i modali di Bootstrap
     const modals = document.querySelectorAll('.modal');
     modals.forEach(modal => {
       if (modal && modal.classList.contains('show')) {
@@ -105,18 +104,15 @@ const FAQPage = () => {
       }
     });
     
-    // Rimuove il backdrop dei modali
     const modalBackdrops = document.querySelectorAll('.modal-backdrop');
     modalBackdrops.forEach(backdrop => {
       backdrop.remove();
     });
     
-    // Force remove any remaining blur/backdrop
     document.querySelectorAll('.blur, .backdrop-blur').forEach(el => {
       el.style.display = 'none';
     });
     
-    // Remove any inline styles that might be causing blur
     document.body.style.filter = '';
     document.body.style.backdropFilter = '';
     document.body.style.webkitBackdropFilter = '';
@@ -153,26 +149,104 @@ const FAQPage = () => {
     e.preventDefault();
     setShowPhoneTooltip(!showPhoneTooltip);
     setPhoneCopied(false);
+    setCopySuccess(null);
   };
 
-  const copyPhoneNumber = () => {
-    navigator.clipboard.writeText(phoneNumber)
-      .then(() => {
+  // FUNZIONE PER CHIAMARE IL NUMERO
+  const handleCallAction = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // Usa il protocollo tel: per avviare la chiamata
+    window.location.href = `tel:${phoneNumber}`;
+    
+    // Chiudi il tooltip dopo l'azione
+    setTimeout(() => {
+      setShowPhoneTooltip(false);
+    }, 500);
+  };
+
+  // FUNZIONE COPIA NUMERO
+  const copyPhoneNumber = async (e) => {
+    e.preventDefault();
+    e.stopPropagation(); // IMPORTANTE: ferma la propagazione dell'evento
+    
+    try {
+      // Metodo moderno con Clipboard API
+      if (navigator.clipboard && window.isSecureContext) {
+        // Usa Clipboard API solo su HTTPS
+        await navigator.clipboard.writeText(phoneNumber);
         setPhoneCopied(true);
-        setTimeout(() => {
+        setCopySuccess(translations.faq_alertCopyNumberSuccess || 'Numero copiato con successo!');
+        
+        // Reset dopo 2 secondi
+        if (copyTimeoutRef.current) {
+          clearTimeout(copyTimeoutRef.current);
+        }
+        
+        copyTimeoutRef.current = setTimeout(() => {
           setPhoneCopied(false);
-          setShowPhoneTooltip(false);
+          setCopySuccess(null);
         }, 2000);
-      })
-      .catch(err => {
-        console.error('Errore nella copia: ', err);
-      });
+        
+      } else {
+        // Metodo fallback per HTTP o browser vecchi
+        const textArea = document.createElement('textarea');
+        textArea.value = phoneNumber;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        
+        try {
+          const successful = document.execCommand('copy');
+          if (successful) {
+            setPhoneCopied(true);
+            setCopySuccess(translations.faq_alertCopyNumberSuccess || 'Numero copiato con successo!');
+          } else {
+            throw new Error('Copy command failed');
+          }
+          
+          // Reset dopo 2 secondi
+          if (copyTimeoutRef.current) {
+            clearTimeout(copyTimeoutRef.current);
+          }
+          
+          copyTimeoutRef.current = setTimeout(() => {
+            setPhoneCopied(false);
+            setCopySuccess(null);
+          }, 2000);
+          
+        } catch (err) {
+          console.error('Fallback copy failed:', err);
+          setCopySuccess(translations.faq_copyManual || 'Seleziona e copia manualmente');
+          
+          // Seleziona il testo per facilitare la copia manuale
+          const phoneSpan = document.querySelector('.phone-number-display span');
+          if (phoneSpan) {
+            const range = document.createRange();
+            range.selectNodeContents(phoneSpan);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        } finally {
+          document.body.removeChild(textArea);
+        }
+      }
+    } catch (err) {
+      console.error('Errore nella copia: ', err);
+      setCopySuccess(translations.faq_ErrorCopy || 'Errore durante la copia');
+    }
   };
 
   const handleClickOutside = (event) => {
     if (tooltipRef.current && !tooltipRef.current.contains(event.target)) {
       setShowPhoneTooltip(false);
       setPhoneCopied(false);
+      setCopySuccess(null);
     }
   };
 
@@ -188,6 +262,15 @@ const FAQPage = () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [showPhoneTooltip]);
+
+  // Cleanup timeout
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const faqData = [
     {
@@ -384,67 +467,85 @@ const FAQPage = () => {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              {/* Contact CTA con Tooltip */}
-              <div className="contact-cta mt-5 p-5 rounded text-white">
-                <div className="row align-items-center">
-                  <div className="col-md-8">
-                    <h4 className="fw-bold mb-2">{translations.faq_ctaTitle}</h4>
-                    <p className="mb-0">{translations.faq_ctaSubtitle}</p>
-                  </div>
-                  <div className="col-md-4 text-md-end">
-                    <div className="position-relative d-inline-block">
-                      <button
-                        className="btn btn-light btn-lg call-btn"
-                        onMouseEnter={() => setCallBtnHover(true)}
-                        onMouseLeave={() => setCallBtnHover(false)}
-                        onClick={handleCallButtonClick}
-                        style={{
-                          transform: callBtnHover ? 'translateY(-15px)' : 'translateY(0)',
-                          transition: 'transform 0.3s ease'
-                        }}
-                      >
-                        <i className="fas fa-phone-alt me-2"></i> {translations.faq_callNowButton}
-                      </button>
-                      
-                      {/* Tooltip minimal per il numero di telefono */}
-                      {showPhoneTooltip && (
-                        <div 
-                          ref={tooltipRef}
-                          className="phone-tooltip"
-                        >
-                          <div className="tooltip-content">
-                            <div className="phone-number-display mb-2">
-                              <i className="fas fa-phone me-2"></i>
-                              <span className="fw-bold">{phoneNumber}</span>
-                            </div>
-                            <div className="d-flex gap-2 justify-content-center">
-                              <button 
-                                className="btn btn-sm btn-light text-dark"
-                                onClick={() => window.location.href = `tel:${phoneNumber}`}
-                              >
-                                <i className="fas fa-phone me-1"></i> {translations.faq_callButton}
-                              </button>
-                              <button 
-                                className={`btn btn-sm ${phoneCopied ? 'btn-success' : 'btn-outline-light'}`}
-                                onClick={copyPhoneNumber}
-                              >
-                                {phoneCopied ? (
-                                  <>
-                                    <i className="fas fa-check me-1"></i> {translations.faq_copiedButton}
-                                  </>
-                                ) : (
-                                  <>
-                                    <i className="fas fa-copy me-1"></i> {translations.faq_copyButton}
-                                  </>
-                                )}
-                              </button>
-                            </div>
-                          </div>
+      {/* FAQ CTA con Tooltip */}
+      <section className="faq-cta py-5 position-relative" style={{ overflow: 'visible' }}>
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-lg-8 text-center">
+              <div className="faq-cta-content">
+                <h2>{translations.faq_ctaTitle}</h2>
+                <p className="mb-4">{translations.faq_ctaSubtitle}</p>
+                <div className="position-relative d-inline-block">
+                  <button
+                    className="btn btn-light btn-lg faq-cta-btn"
+                    onMouseEnter={() => setCallBtnHover(true)}
+                    onMouseLeave={() => setCallBtnHover(false)}
+                    onClick={handleCallButtonClick}
+                    style={{
+                      transform: callBtnHover ? 'translateY(-15px)' : 'translateY(0)',
+                      transition: 'transform 0.3s ease'
+                    }}
+                  >
+                    <i className="fas fa-phone me-2"></i> {translations.faq_callNowButton}
+                  </button>
+                  
+                  {/* Tooltip per il numero di telefono */}
+                  {showPhoneTooltip && (
+                    <div 
+                      ref={tooltipRef}
+                      className="phone-tooltip"
+                      style={{
+                        position: 'absolute',
+                        top: 'calc(100% + 10px)',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        zIndex: 9999,
+                        minWidth: '280px'
+                      }}
+                    >
+                      <div className="tooltip-content">
+                        <div className="phone-number-display mb-2">
+                          <i className="me-2"></i>
+                          <span className="fw-bold">{phoneNumber}</span>
                         </div>
-                      )}
+                        {copySuccess && (
+                          <div className={`alert ${phoneCopied ? 'alert-success' : 'alert-info'} alert-sm mb-2 text-center`}>
+                            <small>{copySuccess}</small>
+                          </div>
+                        )}
+                        <div className="d-flex gap-2 justify-content-center">
+                          <button 
+                            className="btn btn-sm"
+                            onClick={handleCallAction}
+                            title="Chiama ora"
+                          >
+                            <i className="fas fa-phone me-1" style={{ color: '#a39375' }}></i> {translations.faq_callButton || "Chiama"}
+                          </button>
+                          <button 
+                            ref={copyButtonRef}
+                            className={`btn btn-sm ${phoneCopied ? 'btn-success' : 'btn-copy'}`}
+                            onClick={copyPhoneNumber}
+                            title="Copia numero"
+                          >
+                            {phoneCopied ? (
+                              <>
+                                <i className="fas fa-check me-1"></i> {translations.faq_copiedButton || "Copiato!"}
+                              </>
+                            ) : (
+                              <>
+                                <i className="fas fa-copy me-1" style={{ color: '#a39375' }}></i> {translations.faq_copyButton || "Copia"}
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>

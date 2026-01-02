@@ -325,106 +325,74 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Phone Tooltip Styling - POSIZIONAMENTO CORRETTO */
+/* Phone Tooltip Styling - Minimal */
 .phone-tooltip {
   position: absolute !important;
+  top: calc(100% + 10px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
   z-index: 9999 !important;
-  min-width: 250px;
+  min-width: 280px;
   background: white;
-  border-radius: 8px;
+  border-radius: 10px;
+  padding: 15px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  animation: tooltipFadeIn 0.2s ease-out;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 1px solid #dee2e6;
+  animation: slideDown 0.3s ease;
+  color: #2c3e50;
 }
 
 .phone-tooltip::before {
   content: '';
   position: absolute;
-  top: -8px;
+  top: -6px;
   left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 8px solid transparent;
-  border-right: 8px solid transparent;
-  border-bottom: 8px solid white;
+  transform: translateX(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-left: 1px solid #dee2e6;
+  border-top: 1px solid #dee2e6;
 }
 
 .tooltip-content {
-  padding: 1rem;
+  position: relative;
 }
 
 .phone-number-display {
-  padding: 0.75rem;
-  background-color: #f8f9fa;
-  border-radius: 6px;
-  border: 1px solid #e3e6f0;
-  font-size: 1rem;
-  text-align: center;
-  color: #2f465e;
-  margin-bottom: 0.75rem;
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  font-size: 1.1rem;
+  word-break: break-all;
+  color: #a39375;
 }
 
-.phone-number-display i {
-  color: #bfad89;
-}
-
-/* Tooltip Buttons */
-.phone-tooltip .btn {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.85rem;
-  font-weight: 500;
-  border-radius: 6px;
-  transition: all 0.2s ease;
-}
-
-.phone-tooltip .btn-light {
-  background-color: #f8f9fa;
-  border: 1px solid #dee2e6;
-  color: #2f465e;
-}
-
-.phone-tooltip .btn-light:hover {
-  background-color: #e9ecef;
-  transform: translateY(-1px);
-}
-
-.phone-tooltip .btn-outline-light {
-  background-color: transparent;
-  border: 1px solid #dee2e6;
-  color: #2f465e;
-}
-
-.phone-tooltip .btn-outline-light:hover {
-  background-color: #f8f9fa;
+.phone-tooltip .btn, .btn-copy{
+  margin-top: 10px;
+  font-size: 0.9rem;
+  padding: 8px 14px;
   border-color: #bfad89;
-  color: #2f465e;
-  transform: translateY(-1px);
 }
 
-.phone-tooltip .btn-success {
-  background-color: #28a745;
-  border-color: #28a745;
-  color: white;
+.alert-sm {
+  padding: 5px 10px !important;
+  font-size: 0.8rem !important;
+  margin-bottom: 10px !important;
 }
 
-.phone-tooltip .btn-success:hover {
-  background-color: #218838;
-  border-color: #1e7e34;
-  transform: translateY(-1px);
-}
-
-/* Animation for tooltip */
-@keyframes tooltipFadeIn {
+@keyframes slideDown {
   from {
     opacity: 0;
-    transform: translateY(-10px) translateX(50%);
+    transform: translateX(-50%) translateY(-10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) translateX(50%);
+    transform: translateX(-50%) translateY(0);
   }
 }
+
 
 /* Responsive Design */
 @media (max-width: 768px) {

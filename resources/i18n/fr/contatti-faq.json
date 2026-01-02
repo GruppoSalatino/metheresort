@@ -38,6 +38,9 @@
   "callButton": "Appeler",
   "copyButton": "Copier",
   "copiedButton": "Copié",
+  "alertCopyNumberSuccess": "Numéro copié avec succès!",
+  "copyManual": "Sélectionner et copier manuellement",
+  "errorCopy": "Erreur lors de la copie",
 
   "faq_heroTitle": "Frequently Asked Questions",
   "faq_heroSubtitle": "CI-DESSOUS QUELQUES INFORMATIONS IMPORTANTES CONCERNANT VOTRE SÉJOUR",
@@ -92,5 +95,8 @@
   "faq_callNowButton": "Appelez-nous",
   "faq_callButton": "Appeler",
   "faq_copyButton": "Copier",
-  "faq_copiedButton": "Copié"
+  "faq_copiedButton": "Copié",
+  "faq_alertCopyNumberSuccess": "Numéro copié avec succès!",
+  "faq_copyManual": "Sélectionner et copier manuellement",
+  "faq_ErrorCopy": "Erreur lors de la copie"
 }
