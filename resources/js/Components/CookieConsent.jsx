@@ -53,10 +53,10 @@ const CookieConsent = () => {
         const savedPrefs = localStorage.getItem('metheresort_cookie_prefs');
         
         if (!savedConsent) {
-            // Mostra subito il banner senza delay
+            // Mostra il banner dopo un piccolo delay
             setTimeout(() => {
                 setShowBanner(true);
-            }, 1000); // Piccolo delay per far caricare la pagina
+            }, 800);
         } else if (savedPrefs) {
             // Consenso già dato, carica le preferenze
             try {
@@ -65,7 +65,9 @@ const CookieConsent = () => {
                 loadScripts(parsedPrefs);
             } catch (error) {
                 // Se c'è errore nei dati salvati, mostra banner
-                setShowBanner(true);
+                setTimeout(() => {
+                    setShowBanner(true);
+                }, 800);
             }
         }
     }, []);
@@ -330,7 +332,7 @@ const CookieConsent = () => {
         <>
             {/* Banner principale */}
             {showBanner && (
-                <div className={`cookie-consent ${isHiding ? 'hiding' : ''} ${showBanner ? '' : 'hidden'}`}>
+                <div className={`cookie-consent ${isHiding ? 'hiding' : ''}`}>
                     <button 
                         className="cookie-close-btn"
                         onClick={handleClose}
@@ -341,27 +343,26 @@ const CookieConsent = () => {
                     </button>
                     
                     <div className="cookie-banner">
-                        <div className="cookie-header">
-                            <div className="cookie-icon">
-                                <i className="fas fa-cookie-bite"></i>
-                            </div>
-                            <div className="cookie-text-content">
-                                <h5>Gestione Cookie</h5>
-                                <div className="cookie-text">
-                                    <p>
-                                        Il MetheResort utilizza cookie per migliorare la tua esperienza. 
-                                        Personalizza le tue preferenze o accetta tutti i cookie.
-                                    </p>
-                                    <a href="/privacy" className="cookie-link" target="_blank" rel="noopener noreferrer">
-                                        <i className="fas fa-info-circle"></i>
-                                        Scopri di più sulla nostra policy
-                                    </a>
+                        <div className="cookie-content">
+                            <div className="cookie-header">
+                                <div className="cookie-icon">
+                                    <i className="fas fa-cookie-bite"></i>
                                 </div>
+                                <h5>Gestione Cookie</h5>
                             </div>
-                        </div>
 
-                        <div className="cookie-actions">
-                            <div className="cookie-action-buttons">
+                            <div className="cookie-text">
+                                <p>
+                                    Il MetheResort utilizza cookie per migliorare la tua esperienza. 
+                                    Personalizza le tue preferenze o accetta tutti i cookie.
+                                </p>
+                                <a href="/privacy" className="cookie-link" target="_blank" rel="noopener noreferrer">
+                                    <i className="fas fa-info-circle"></i>
+                                    Scopri di più sulla nostra policy
+                                </a>
+                            </div>
+
+                            <div className="cookie-buttons">
                                 <button 
                                     className="btn btn-settings"
                                     onClick={handleOpenModal}
@@ -369,6 +370,7 @@ const CookieConsent = () => {
                                 >
                                     <i className="fas fa-cog"></i>
                                     {isSaving ? 'Salvataggio...' : 'Impostazioni'}
+                                    {isSaving && <span className="cookie-spinner"></span>}
                                 </button>
                                 <button 
                                     className="btn btn-reject"
@@ -377,6 +379,14 @@ const CookieConsent = () => {
                                 >
                                     <i className="fas fa-times"></i>
                                     Rifiuta
+                                </button>
+                                <button 
+                                    className="btn btn-accept-selected"
+                                    onClick={handleAcceptSelected}
+                                    disabled={isSaving}
+                                >
+                                    <i className="fas fa-check"></i>
+                                    Accetta scelti
                                 </button>
                                 <button 
                                     className="btn btn-accept-all"
@@ -463,12 +473,7 @@ const CookieConsent = () => {
                             </div>
 
                             <div className="cookie-modal-footer">
-                                <div className="selected-count">
-                                    <i className="fas fa-check-circle"></i>
-                                    {activeCount} di {cookieCategories.length} categorie attive
-                                </div>
-                                
-                                <div className="modal-footer-actions">
+                                <div className="modal-footer-left">
                                     <button 
                                         className="btn btn-modal-reset"
                                         onClick={handleResetPreferences}
@@ -477,6 +482,23 @@ const CookieConsent = () => {
                                         <i className="fas fa-undo"></i>
                                         Reimposta
                                     </button>
+                                    <div className="selected-count">
+                                        <small>
+                                            <i className="fas fa-check-circle"></i>
+                                            {activeCount} di {cookieCategories.length} categorie attive
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <div className="modal-footer-right">
+                                    <button 
+                                        className="btn btn-modal-cancel"
+                                        onClick={handleCloseModal}
+                                        disabled={isSaving}
+                                    >
+                                        <i className="fas fa-times"></i>
+                                        Chiudi
+                                    </button>
                                     <button 
                                         className="btn btn-modal-save"
                                         onClick={handleAcceptSelected}
@@ -484,7 +506,7 @@ const CookieConsent = () => {
                                     >
                                         {isSaving ? (
                                             <>
-                                                <i className="fas fa-spinner fa-spin me-1"></i>
+                                                <span className="cookie-spinner-small me-2"></span>
                                                 Salvataggio...
                                             </>
                                         ) : (
@@ -497,6 +519,7 @@ const CookieConsent = () => {
                                 </div>
                             </div>
                             
+                            {/* Informazioni aggiuntive */}
                             <div className="cookie-info">
                                 <small>
                                     <i className="fas fa-info-circle me-1"></i>
