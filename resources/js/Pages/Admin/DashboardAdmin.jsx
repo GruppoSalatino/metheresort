@@ -4,6 +4,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../css/DashboardAdmin.css";
 
+// Funzione di inizializzazione dark mode
 const initializeDarkMode = () => {
     if (typeof window === 'undefined') return false;
     
@@ -36,8 +37,6 @@ const DashboardAdmin = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [showProfileEdit, setShowProfileEdit] = useState(false);
     const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
-    
-    // MODIFICA QUI: Inizializza cookieStats con dati completi
     const [cookieStats, setCookieStats] = useState(() => {
         const initialStats = props.cookie_stats || {};
         // Assicurati che tutte le proprietà esistano
@@ -56,9 +55,9 @@ const DashboardAdmin = () => {
             last_updated: initialStats.last_updated || new Date().toLocaleString('it-IT')
         };
     });
-    
+
     const [settings, setSettings] = useState({
-        siteName: initialSettings?.site_name || "Admin Panel",
+        siteName: "Admin Panel",
         adminEmail: initialSettings?.admin_email || auth?.user?.email || "",
         timezone: initialSettings?.timezone || "Europe/Rome",
         itemsPerPage: initialSettings?.items_per_page || 10,
@@ -188,13 +187,6 @@ const DashboardAdmin = () => {
             }
         };
     }, []);
-
-    // Quando cambi tab, disabilita auto-refresh
-    useEffect(() => {
-        if (activeTab !== "cookie_stats") {
-            setAutoRefreshEnabled(false);
-        }
-    }, [activeTab]);
 
     // Ref per tracciare gli utenti già processati
     const processedUsersRef = useRef(new Set());
