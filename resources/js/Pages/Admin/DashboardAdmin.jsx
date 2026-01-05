@@ -59,23 +59,36 @@ const DashboardAdmin = () => {
     const refreshCookieStats = async () => {
         setIsRefreshing(true);
         try {
-            const response = await fetch(`/api/cookie-stats?period=${statsPeriod}`, {
+            // USA LA ROUTE CORRETTA: /admin/cookie-stats/data
+            const response = await fetch(`/admin/cookie-stats/data?period=${statsPeriod}`, {
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest'
-                }
+                },
+                credentials: 'include' // IMPORTANTE per inviare i cookie di sessione
             });
+            
+            console.log('Aggiornamento statistiche:', response.status);
             
             if (response.ok) {
                 const data = await response.json();
                 if (data.success) {
                     setCookieStats(data.stats);
-                    toast.success('Statistiche aggiornate');
+                    // Mostra notifica di successo
+                    showToast('Statistiche aggiornate con successo!', 'success');
+                } else {
+                    showToast(data.message || 'Errore nell\'aggiornamento', 'error');
+                }
+            } else {
+                if (response.status === 401 || response.status === 403) {
+                    showToast('Devi essere autenticato come admin', 'error');
+                } else {
+                    showToast('Errore del server: ' + response.status, 'error');
                 }
             }
         } catch (error) {
             console.error('Errore nell\'aggiornamento:', error);
-            toast.error('Errore nell\'aggiornamento');
+            showToast('Errore di connessione', 'error');
         } finally {
             setIsRefreshing(false);
         }
@@ -1489,13 +1502,23 @@ const DashboardAdmin = () => {
                                 <div className="col-12">
                                     <div className="card">
                                         <div className="card-header d-flex justify-content-between align-items-center">
-                                            <h5 className="mb-0">📊 Statistiche Cookie - Tempo Reale</h5>
+                                            <h5 className="mb-0"><i class="fa-sharp-duotone fa-solid fa-chart-column"></i> Statistiche Cookie - Tempo Reale</h5>
                                             <div className="d-flex gap-2">
                                                 <button 
                                                     className="btn btn-sm btn-outline-primary"
                                                     onClick={() => refreshCookieStats()}
+                                                    disabled={isRefreshing}
                                                 >
-                                                    <i className="bi bi-arrow-clockwise"></i> Aggiorna
+                                                    {isRefreshing ? (
+                                                        <>
+                                                            <span className="spinner-border spinner-border-sm me-2"></span>
+                                                            Aggiornamento...
+                                                        </>
+                                                    ) : (
+                                                        <>
+                                                            <i className="bi bi-arrow-clockwise"></i> Aggiorna
+                                                        </>
+                                                    )}
                                                 </button>
                                                 <select 
                                                     className="form-select form-select-sm w-auto"
