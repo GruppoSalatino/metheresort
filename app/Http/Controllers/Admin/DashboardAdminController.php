@@ -24,7 +24,7 @@ class DashboardAdminController extends Controller
             'items_per_page' => Cache::get('items_per_page', 10),
         ];
         
-        // Statistiche cookie
+        // Ottieni statistiche cookie
         $cookieStats = $this->getCookieStats();
         
         return Inertia::render('Admin/DashboardAdmin', [
@@ -46,15 +46,12 @@ class DashboardAdminController extends Controller
     {
         // Se la tabella non esiste, ritorna statistiche vuote
         if (!Schema::hasTable('cookie_consents')) {
-            return $this->getEmptyStats();
+            return $this->getEmptyCookieStats();
         }
         
         try {
-            $total = CookieConsent::count();
-            
-            // AGGIUNTE: daily_stats, recent_consents, browser_stats, device_stats, last_updated
             return [
-                'total' => $total,
+                'total' => CookieConsent::count(),
                 'by_type' => [
                     'all' => CookieConsent::where('consent_type', 'all')->count(),
                     'selected' => CookieConsent::where('consent_type', 'selected')->count(),
@@ -65,41 +62,33 @@ class DashboardAdminController extends Controller
                     'marketing' => CookieConsent::where('preferences->marketing', true)->count(),
                     'preferences' => CookieConsent::where('preferences->preferences', true)->count(),
                 ],
-                'daily_stats' => $this->getDailyStats(7), // AGGIUNTO
-                'recent_consents' => $this->getRecentConsents(10), // AGGIUNTO
-                'browser_stats' => $this->getBrowserStats(), // AGGIUNTO
-                'device_stats' => $this->getDeviceStats(), // AGGIUNTO
+                'recent_stats' => $this->getRecentStats(7),
+                'recent_consents' => $this->getRecentConsents(15),
                 'today' => CookieConsent::whereDate('created_at', today())->count(),
                 'last_7_days' => CookieConsent::where('created_at', '>=', now()->subDays(7))->count(),
                 'last_30_days' => CookieConsent::where('created_at', '>=', now()->subDays(30))->count(),
-                'last_updated' => now()->format('d/m/Y H:i:s'), // AGGIUNTO
             ];
         } catch (\Exception $e) {
-            return $this->getEmptyStats();
+            \Log::error('Errore nel recupero statistiche cookie: ' . $e->getMessage());
+            return $this->getEmptyCookieStats();
         }
     }
     
-    private function getEmptyStats()
+    private function getEmptyCookieStats()
     {
-        // AGGIUNTE: campi mancanti con valori vuoti
         return [
             'total' => 0,
             'by_type' => ['all' => 0, 'selected' => 0, 'rejected' => 0],
             'preferences_stats' => ['analytics' => 0, 'marketing' => 0, 'preferences' => 0],
-            'daily_stats' => [], // AGGIUNTO
-            'recent_consents' => [], // AGGIUNTO
-            'browser_stats' => [], // AGGIUNTO
-            'device_stats' => [], // AGGIUNTO
+            'recent_stats' => [],
+            'recent_consents' => [],
             'today' => 0,
             'last_7_days' => 0,
             'last_30_days' => 0,
-            'last_updated' => now()->format('d/m/Y H:i:s'), // AGGIUNTO
         ];
     }
     
-    // AGGIUNTE: Nuove funzioni helper
-    
-    private function getDailyStats($days)
+    private function getRecentStats($days)
     {
         $stats = [];
         
@@ -107,7 +96,7 @@ class DashboardAdminController extends Controller
             $date = now()->subDays($i);
             $dateStr = $date->format('Y-m-d');
             
-            $dayData = CookieConsent::whereDate('created_at', $dateStr)
+            $dayStats = CookieConsent::whereDate('created_at', $dateStr)
                 ->selectRaw('consent_type, COUNT(*) as count')
                 ->groupBy('consent_type')
                 ->get()
@@ -115,12 +104,12 @@ class DashboardAdminController extends Controller
             
             $stats[] = [
                 'date' => $dateStr,
-                'label' => $date->format('d/m'),
-                'day_name' => $this->getDayName($date),
-                'total' => $dayData->sum(),
-                'all' => $dayData['all'] ?? 0,
-                'selected' => $dayData['selected'] ?? 0,
-                'rejected' => $dayData['rejected'] ?? 0,
+                'total' => $dayStats->sum(),
+                'by_type' => [
+                    'all' => $dayStats['all'] ?? 0,
+                    'selected' => $dayStats['selected'] ?? 0,
+                    'rejected' => $dayStats['rejected'] ?? 0,
+                ]
             ];
         }
         
@@ -129,46 +118,29 @@ class DashboardAdminController extends Controller
     
     private function getRecentConsents($limit)
     {
-        return CookieConsent::latest()
+        return CookieConsent::with('user')
+            ->latest()
             ->take($limit)
             ->get()
             ->map(function ($consent) {
                 return [
                     'id' => $consent->id,
                     'type' => $consent->consent_type,
-                    'type_label' => $consent->consent_type_label,
+                    'type_label' => $this->getConsentTypeLabel($consent->consent_type),
                     'preferences' => $consent->preferences,
-                    'browser' => $consent->browser ?? 'Sconosciuto',
-                    'device_type' => $consent->device_type ?? 'Desktop',
+                    'user_name' => $consent->user?->name,
+                    'user_email' => $consent->user?->email,
                     'created_at' => $consent->created_at->format('d/m/Y H:i'),
                 ];
             });
     }
     
-    private function getBrowserStats()
+    private function getConsentTypeLabel($type)
     {
-        return CookieConsent::selectRaw('browser, COUNT(*) as count')
-            ->whereNotNull('browser')
-            ->groupBy('browser')
-            ->orderBy('count', 'desc')
-            ->get()
-            ->pluck('count', 'browser')
-            ->toArray();
-    }
-    
-    private function getDeviceStats()
-    {
-        return CookieConsent::selectRaw('device_type, COUNT(*) as count')
-            ->whereNotNull('device_type')
-            ->groupBy('device_type')
-            ->get()
-            ->pluck('count', 'device_type')
-            ->toArray();
-    }
-    
-    private function getDayName($date)
-    {
-        $days = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
-        return $days[$date->dayOfWeek] ?? $date->format('D');
+        return [
+            'all' => 'Accetta Tutto',
+            'selected' => 'Personalizzato',
+            'rejected' => 'Rifiuta Tutto'
+        ][$type] ?? $type;
     }
 }
