@@ -1583,7 +1583,7 @@ const DashboardAdmin = () => {
                                                         <div className="col-12">
                                                             <div className="card">
                                                                 <div className="card-header">
-                                                                    <h6 className="mb-0">📈 Andamento Giornaliero</h6>
+                                                                    <h6 className="mb-0"><i class="bi bi-graph-up"></i> Andamento Giornaliero</h6>
                                                                 </div>
                                                                 <div className="card-body">
                                                                     {cookieStats.daily_stats && cookieStats.daily_stats.length > 0 ? (
@@ -1638,7 +1638,7 @@ const DashboardAdmin = () => {
                                                         <div className="col-md-6">
                                                             <div className="card h-100">
                                                                 <div className="card-header">
-                                                                    <h6 className="mb-0">⚙️ Preferenze Attivate</h6>
+                                                                    <h6 className="mb-0"><i class="bi bi-gear-wide-connected"></i> Preferenze Attivate</h6>
                                                                 </div>
                                                                 <div className="card-body">
                                                                     <div className="d-flex justify-content-between align-items-center mb-3">
@@ -1688,7 +1688,7 @@ const DashboardAdmin = () => {
                                                         <div className="col-md-6">
                                                             <div className="card h-100">
                                                                 <div className="card-header">
-                                                                    <h6 className="mb-0">🌐 Browser e Dispositivi</h6>
+                                                                    <h6 className="mb-0"><i class="bi bi-globe"></i> Browser e Dispositivi</h6>
                                                                 </div>
                                                                 <div className="card-body">
                                                                     <div className="row">
@@ -1721,7 +1721,7 @@ const DashboardAdmin = () => {
                                                         <div className="col-12">
                                                             <div className="card">
                                                                 <div className="card-header d-flex justify-content-between align-items-center">
-                                                                    <h6 className="mb-0">🕒 Ultimi Consensi Registrati</h6>
+                                                                    <h6 className="mb-0"><i class="bi bi-clock-fill"></i> Ultimi Consensi Registrati</h6>
                                                                     <small className="text-muted">Aggiornato: {cookieStats.last_updated}</small>
                                                                 </div>
                                                                 <div className="card-body">
@@ -1733,9 +1733,7 @@ const DashboardAdmin = () => {
                                                                                     <th>Utente</th>
                                                                                     <th>Tipo</th>
                                                                                     <th>Preferenze</th>
-                                                                                    <th>IP / Paese</th>
                                                                                     <th>Browser / Dispositivo</th>
-                                                                                    <th>Pagina</th>
                                                                                 </tr>
                                                                             </thead>
                                                                             <tbody>
@@ -1779,24 +1777,8 @@ const DashboardAdmin = () => {
                                                                                             </div>
                                                                                         </td>
                                                                                         <td>
-                                                                                            <div>
-                                                                                                <small className="text-muted">{consent.ip_address}</small>
-                                                                                                {consent.country && (
-                                                                                                    <div>
-                                                                                                        <small className="badge bg-info">{consent.country}</small>
-                                                                                                    </div>
-                                                                                                )}
-                                                                                            </div>
-                                                                                        </td>
-                                                                                        <td>
                                                                                             <small className="d-block">{consent.browser || 'Sconosciuto'}</small>
                                                                                             <small className="text-muted">{consent.device_type || 'N/D'}</small>
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            <small className="text-truncate d-block" style={{maxWidth: '120px'}} 
-                                                                                                title={consent.page_url}>
-                                                                                                {consent.page_url || '/'}
-                                                                                            </small>
                                                                                         </td>
                                                                                     </tr>
                                                                                 ))}
