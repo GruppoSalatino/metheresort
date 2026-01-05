@@ -2,7 +2,6 @@
 
 /* ============================================
    COOKIE CONSENT BANNER (COLORI CHIARI)
-   Palette: #cae3f7 #7b9afc #3f5dab e bianco
    ============================================ */
 
 .cookie-consent {
@@ -18,8 +17,6 @@
     border-top: 1px solid rgba(255, 255, 255, 0.9);
     box-shadow: 0 -4px 25px rgba(123, 154, 252, 0.15);
     padding: 25px 20px;
-    transform: translateY(0);
-    transition: transform 0.5s ease;
     border-radius: 20px 20px 0 0;
 }
 
@@ -125,35 +122,6 @@
     transform: translateX(2px);
 }
 
-/* Bottone X per chiudere */
-.cookie-close-btn {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(202, 227, 247, 0.8);
-    color: #7b9afc;
-    font-size: 1.1rem;
-    cursor: pointer;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 10000;
-    box-shadow: 0 2px 8px rgba(123, 154, 252, 0.1);
-}
-
-.cookie-close-btn:hover {
-    background: white;
-    color: #3f5dab;
-    transform: rotate(90deg) scale(1.1);
-    border-color: #7b9afc;
-    box-shadow: 0 4px 12px rgba(123, 154, 252, 0.2);
-}
-
 /* Bottoni eleganti banner */
 .cookie-buttons {
     display: flex;
@@ -228,32 +196,6 @@
     box-shadow: 0 8px 16px rgba(63, 93, 171, 0.3);
 }
 
-/* Spinner personalizzato */
-.cookie-spinner {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    border: 2px solid rgba(63, 93, 171, 0.2);
-    border-radius: 50%;
-    border-top-color: #3f5dab;
-    animation: spin 1s linear infinite;
-    margin-left: 8px;
-}
-
-.cookie-spinner-small {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    border-top-color: white;
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
 /* ============================================
    MODAL IMPOSTAZIONI COOKIE
    ============================================ */
@@ -287,7 +229,7 @@
     }
 }
 
-/* Modal container - Stile elegante e chiaro */
+/* Modal container */
 .cookie-modal {
     background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
     border-radius: 20px;
@@ -493,7 +435,7 @@
     letter-spacing: -0.2px;
 }
 
-/* Switch personalizzato elegante */
+/* Switch personalizzato */
 .form-check-input.modal-switch {
     width: 52px;
     height: 26px;
@@ -696,7 +638,6 @@
     background: linear-gradient(135deg, #3f5dab 0%, #2a4094 100%);
 }
 
-/* Animazione di rotazione per l'icona */
 .cookie-settings-btn i {
     transition: transform 0.3s ease;
 }
@@ -786,7 +727,6 @@
    ============================================ */
 
 @media (max-width: 768px) {
-    /* Banner responsive */
     .cookie-consent {
         padding: 20px 15px;
         border-radius: 15px 15px 0 0;
@@ -802,19 +742,14 @@
         width: 100%;
         flex-wrap: wrap;
         justify-content: center;
+        gap: 10px;
     }
     
     .cookie-buttons .btn {
         flex: 1;
         min-width: 140px;
         padding: 0.8rem;
-    }
-    
-    .cookie-close-btn {
-        top: 15px;
-        right: 15px;
-        width: 34px;
-        height: 34px;
+        font-size: 0.85rem;
     }
     
     .cookie-settings-btn {
@@ -825,7 +760,6 @@
         font-size: 1.2rem;
     }
     
-    /* Modal responsive */
     .cookie-modal-overlay {
         padding: 20px;
     }
@@ -848,7 +782,6 @@
         font-size: 1.2rem;
     }
     
-    /* Categorie responsive */
     .cookie-category-header {
         flex-direction: column;
         align-items: flex-start;
@@ -863,7 +796,6 @@
         padding: 1.25rem;
     }
     
-    /* Footer responsive */
     .cookie-modal-footer {
         flex-direction: column;
         align-items: stretch;
@@ -903,14 +835,6 @@
         border-radius: 12px 12px 0 0;
     }
     
-    .cookie-close-btn {
-        top: 12px;
-        right: 12px;
-        width: 32px;
-        height: 32px;
-        font-size: 1rem;
-    }
-    
     .cookie-header h5 {
         font-size: 1.1rem;
     }
@@ -919,8 +843,13 @@
         font-size: 0.9rem;
     }
     
+    .cookie-buttons {
+        flex-direction: column;
+    }
+    
     .cookie-buttons .btn {
-        min-width: 120px;
+        width: 100%;
+        min-width: 100%;
         padding: 0.7rem;
         font-size: 0.85rem;
     }
@@ -970,25 +899,16 @@
    UTILITY CLASSES
    ============================================ */
 
-/* Per impedire scroll quando il modal è aperto */
 body.cookie-modal-open {
     overflow: hidden;
     padding-right: 8px;
-}
-
-/* Smooth transitions */
-.cookie-banner,
-.cookie-modal,
-.cookie-modal-overlay {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Focus states per accessibilità */
 .cookie-modal-close:focus,
 .cookie-buttons .btn:focus,
 .cookie-modal-footer .btn:focus,
-.cookie-settings-btn:focus,
-.cookie-close-btn:focus {
+.cookie-settings-btn:focus {
     outline: 2px solid #3f5dab;
     outline-offset: 3px;
     box-shadow: 0 0 0 4px rgba(63, 93, 171, 0.1);
@@ -1009,7 +929,6 @@ body.cookie-modal-open {
     .cookie-buttons .btn:hover,
     .cookie-modal-footer .btn:hover,
     .cookie-modal-close:hover,
-    .cookie-close-btn:hover,
     .cookie-settings-btn:hover {
         transform: none !important;
     }

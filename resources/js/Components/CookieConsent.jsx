@@ -53,21 +53,20 @@ const CookieConsent = () => {
         const savedPrefs = localStorage.getItem('metheresort_cookie_prefs');
         
         if (!savedConsent) {
-            // Mostra il banner dopo un piccolo delay
-            setTimeout(() => {
-                setShowBanner(true);
-            }, 800);
+            // Nessun consenso salvato, mostra il banner subito
+            console.log('Nessun consenso trovato, mostro banner');
+            setShowBanner(true);
         } else if (savedPrefs) {
             // Consenso già dato, carica le preferenze
             try {
                 const parsedPrefs = JSON.parse(savedPrefs);
                 setPreferences(parsedPrefs);
                 loadScripts(parsedPrefs);
+                console.log('Consenso già dato, preferenze caricate:', parsedPrefs);
             } catch (error) {
-                // Se c'è errore nei dati salvati, mostra banner
-                setTimeout(() => {
-                    setShowBanner(true);
-                }, 800);
+                console.error('Errore nel parsing delle preferenze cookie:', error);
+                // Mostra banner se c'è errore
+                setShowBanner(true);
             }
         }
     }, []);
@@ -144,7 +143,7 @@ const CookieConsent = () => {
         }
     };
 
-    // Gestione chiusura banner
+    // Funzione per gestire la chiusura del banner
     const handleClose = () => {
         setIsHiding(true);
         setTimeout(() => {
@@ -177,27 +176,27 @@ const CookieConsent = () => {
         setIsSaving(true);
         
         try {
-            // Salva in localStorage
+            // 1. Salva in localStorage
             localStorage.setItem('metheresort_cookie_consent', consentType);
             localStorage.setItem('metheresort_cookie_prefs', JSON.stringify(prefs));
             
-            // Imposta cookie HTTP
+            // 2. Imposta cookie HTTP
             const cookieOptions = `path=/; max-age=31536000; SameSite=Lax`;
             document.cookie = `cookie_consent=${consentType}; ${cookieOptions}`;
             document.cookie = `cookie_preferences=${encodeURIComponent(JSON.stringify(prefs))}; ${cookieOptions}`;
             
-            // Salva sul server (async)
-            saveCookieConsentToServer(prefs, consentType);
+            // 3. Salva sul server (senza attendere)
+            saveCookieConsentToServer(prefs, consentType).catch(console.error);
             
-            // Carica gli script appropriati
+            // 4. Carica gli script appropriati
             loadScripts(prefs);
             
-            // Chiudi le interfacce
+            // 5. Chiudi le interfacce
             handleClose();
             handleCloseModal();
             
         } catch (error) {
-            console.error('Errore nel salvataggio:', error);
+            console.error('Errore nel salvataggio delle preferenze:', error);
         } finally {
             setIsSaving(false);
         }
@@ -250,7 +249,7 @@ const CookieConsent = () => {
         // Analitici (Google Analytics 4)
         if (prefs.analytics && !window.gaLoaded) {
             try {
-                const gaId = 'G-XXXXXXXXXX'; // Sostituisci con il tuo ID
+                const gaId = 'G-XXXXXXXXXX';
                 
                 const script = document.createElement('script');
                 script.async = true;
@@ -264,14 +263,14 @@ const CookieConsent = () => {
                 
                 window.gaLoaded = true;
             } catch (error) {
-                console.error('Errore caricamento GA:', error);
+                console.error('Errore nel caricamento di Google Analytics:', error);
             }
         }
 
         // Marketing (Facebook Pixel)
         if (prefs.marketing && !window.fbqLoaded) {
             try {
-                const pixelId = 'YOUR_PIXEL_ID'; // Sostituisci con il tuo ID
+                const pixelId = 'YOUR_PIXEL_ID';
                 
                 const script = document.createElement('script');
                 script.innerHTML = `
@@ -282,7 +281,8 @@ const CookieConsent = () => {
                         n.queue=[];t=b.createElement(e);t.async=!0;
                         t.src=v;s=b.getElementsByTagName(e)[0];
                         s.parentNode.insertBefore(t,s)
-                    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+                    }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+                    
                     fbq('init', '${pixelId}');
                     fbq('track', 'PageView');
                 `;
@@ -290,7 +290,7 @@ const CookieConsent = () => {
                 
                 window.fbqLoaded = true;
             } catch (error) {
-                console.error('Errore caricamento FB Pixel:', error);
+                console.error('Errore nel caricamento di Facebook Pixel:', error);
             }
         }
 
@@ -305,7 +305,7 @@ const CookieConsent = () => {
                 
                 window.prefsLoaded = true;
             } catch (error) {
-                console.error('Errore caricamento preferenze:', error);
+                console.error('Errore nel caricamento script preferenze:', error);
             }
         }
     };
@@ -313,26 +313,25 @@ const CookieConsent = () => {
     // Calcola quante categorie sono attive
     const activeCount = Object.values(preferences).filter(Boolean).length;
 
-    // Se non mostri banner o modal, mostra solo il bottone fisso
-    if (!showBanner && !showModal && localStorage.getItem('metheresort_cookie_consent')) {
-        return (
-            <button 
-                className="cookie-settings-btn"
-                onClick={handleOpenModal}
-                title="Impostazioni Cookie"
-                aria-label="Apri impostazioni cookie"
-                disabled={isSaving}
-            >
-                <i className="fas fa-cookie-bite"></i>
-            </button>
-        );
-    }
-
     return (
         <>
-            {/* Banner principale */}
+            {/* Bottone fisso in basso a sinistra - SEMPRE VISIBILE se non c'è banner */}
+            {!showBanner && !showModal && (
+                <button 
+                    className="cookie-settings-btn"
+                    onClick={() => setShowBanner(true)}
+                    title="Impostazioni Cookie"
+                    aria-label="Apri impostazioni cookie"
+                    disabled={isSaving}
+                >
+                    <i className="fas fa-cookie-bite"></i>
+                </button>
+            )}
+
+            {/* Banner principale in basso - si apre quando non c'è consenso o cliccando bottone fisso */}
             {showBanner && (
                 <div className={`cookie-consent ${isHiding ? 'hiding' : ''}`}>
+                    {/* Bottone X per chiudere in alto a destra */}
                     <button 
                         className="cookie-close-btn"
                         onClick={handleClose}
@@ -361,48 +360,46 @@ const CookieConsent = () => {
                                     Scopri di più sulla nostra policy
                                 </a>
                             </div>
-
-                            <div className="cookie-buttons">
-                                <button 
-                                    className="btn btn-settings"
-                                    onClick={handleOpenModal}
-                                    disabled={isSaving}
-                                >
-                                    <i className="fas fa-cog"></i>
-                                    {isSaving ? 'Salvataggio...' : 'Impostazioni'}
-                                    {isSaving && <span className="cookie-spinner"></span>}
-                                </button>
-                                <button 
-                                    className="btn btn-reject"
-                                    onClick={handleRejectAll}
-                                    disabled={isSaving}
-                                >
-                                    <i className="fas fa-times"></i>
-                                    Rifiuta
-                                </button>
-                                <button 
-                                    className="btn btn-accept-selected"
-                                    onClick={handleAcceptSelected}
-                                    disabled={isSaving}
-                                >
-                                    <i className="fas fa-check"></i>
-                                    Accetta scelti
-                                </button>
-                                <button 
-                                    className="btn btn-accept-all"
-                                    onClick={handleAcceptAll}
-                                    disabled={isSaving}
-                                >
-                                    <i className="fas fa-check-double"></i>
-                                    Accetta tutti
-                                </button>
-                            </div>
+                        </div>
+                        <div className="cookie-buttons justify-content-center mt-5">
+                            <button 
+                                className="btn btn-settings"
+                                onClick={handleOpenModal}
+                                disabled={isSaving}
+                            >
+                                <i className="fas fa-cog"></i>
+                                {isSaving ? 'Salvataggio...' : 'Impostazioni'}
+                            </button>
+                            <button 
+                                className="btn btn-reject"
+                                onClick={handleRejectAll}
+                                disabled={isSaving}
+                            >
+                                <i className="fas fa-times"></i>
+                                Rifiuta
+                            </button>
+                            <button 
+                                className="btn btn-accept-selected"
+                                onClick={handleAcceptSelected}
+                                disabled={isSaving}
+                            >
+                                <i className="fas fa-check"></i>
+                                Accetta scelti
+                            </button>
+                            <button 
+                                className="btn btn-accept-all"
+                                onClick={handleAcceptAll}
+                                disabled={isSaving}
+                            >
+                                <i className="fas fa-check-double"></i>
+                                Accetta tutti
+                            </button>
                         </div>
                     </div>
                 </div>
             )}
 
-            {/* Modal impostazioni */}
+            {/* Modal impostazioni - si apre solo quando si clicca "Impostazioni" */}
             {showModal && (
                 <div 
                     className={`cookie-modal-overlay ${isModalHiding ? 'hiding' : ''}`}
@@ -506,7 +503,7 @@ const CookieConsent = () => {
                                     >
                                         {isSaving ? (
                                             <>
-                                                <span className="cookie-spinner-small me-2"></span>
+                                                <i className="fas fa-spinner fa-spin me-2"></i>
                                                 Salvataggio...
                                             </>
                                         ) : (
