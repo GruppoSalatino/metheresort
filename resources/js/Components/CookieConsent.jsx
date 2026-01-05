@@ -49,24 +49,25 @@ const CookieConsent = () => {
 
     // Inizializza dai cookie salvati
     useEffect(() => {
-        const savedConsent = localStorage.getItem('metheresort_cookie_consent');
+        // Leggi le preferenze salvate (se esistono) per caricare gli script
         const savedPrefs = localStorage.getItem('metheresort_cookie_prefs');
-
-        if (!savedConsent || !savedPrefs) {
-            setTimeout(() => {
-                setShowBanner(true);
-            }, 500);
-            return;
+        if (savedPrefs) {
+            try {
+                const parsedPrefs = JSON.parse(savedPrefs);
+                setPreferences(parsedPrefs);
+                loadScripts(parsedPrefs);
+            } catch (error) {
+                console.error('Errore nel parsing delle preferenze cookie:', error);
+            }
         }
 
-        try {
-            const parsedPrefs = JSON.parse(savedPrefs);
-            setPreferences(parsedPrefs);
-            loadScripts(parsedPrefs);
-        } catch {
+        // Mostra sempre il banner all'apertura della pagina
+        const timer = setTimeout(() => {
             setShowBanner(true);
-        }
+        }, 500); // delay 0,5 secondi per non bloccare il rendering
+        return () => clearTimeout(timer);
     }, []);
+
 
 
     // Gestione scroll quando il modal è aperto
