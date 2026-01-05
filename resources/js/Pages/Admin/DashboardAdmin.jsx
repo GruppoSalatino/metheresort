@@ -4,7 +4,6 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../css/DashboardAdmin.css";
 
-// Funzione di inizializzazione dark mode
 const initializeDarkMode = () => {
     if (typeof window === 'undefined') return false;
     
@@ -37,7 +36,27 @@ const DashboardAdmin = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [showProfileEdit, setShowProfileEdit] = useState(false);
     const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
-    const [cookieStats, setCookieStats] = useState(props.cookie_stats || null);
+    
+    // MODIFICA QUI: Inizializza cookieStats con dati completi
+    const [cookieStats, setCookieStats] = useState(() => {
+        const initialStats = props.cookie_stats || {};
+        // Assicurati che tutte le proprietà esistano
+        return {
+            total: initialStats.total || 0,
+            today: initialStats.today || 0,
+            yesterday: initialStats.yesterday || 0,
+            last_7_days: initialStats.last_7_days || 0,
+            last_30_days: initialStats.last_30_days || 0,
+            by_type: initialStats.by_type || { all: 0, selected: 0, rejected: 0 },
+            preferences_stats: initialStats.preferences_stats || { analytics: 0, marketing: 0, preferences: 0 },
+            daily_stats: initialStats.daily_stats || [],
+            recent_consents: initialStats.recent_consents || [],
+            browser_stats: initialStats.browser_stats || {},
+            device_stats: initialStats.device_stats || {},
+            last_updated: initialStats.last_updated || new Date().toLocaleString('it-IT')
+        };
+    });
+    
     const [settings, setSettings] = useState({
         siteName: initialSettings?.site_name || "Admin Panel",
         adminEmail: initialSettings?.admin_email || auth?.user?.email || "",
@@ -55,18 +74,23 @@ const DashboardAdmin = () => {
     // cookie
     const [statsPeriod, setStatsPeriod] = useState("7days");
     const [isRefreshing, setIsRefreshing] = useState(false);
-    const [autoRefreshEnabled, setAutoRefreshEnabled] = useState(true);
+    const refreshTimeoutRef = useRef(null);
 
     const refreshCookieStats = async () => {
-        if (isRefreshing) return; // Previene chiamate multiple
+        if (isRefreshing) return;
+        
+        // Cancella timeout precedente
+        if (refreshTimeoutRef.current) {
+            clearTimeout(refreshTimeoutRef.current);
+        }
         
         setIsRefreshing(true);
         try {
-            const response = await fetch(`/admin/cookie-stats/data?period=${statsPeriod}`, {
+            const response = await fetch(`/admin/cookie-stats/data?period=${statsPeriod}&t=${Date.now()}`, {
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest',
-                    'Cache-Control': 'no-cache' // Evita cache
+                    'Cache-Control': 'no-cache'
                 },
                 credentials: 'include'
             });
@@ -76,11 +100,29 @@ const DashboardAdmin = () => {
             if (response.ok) {
                 const data = await response.json();
                 if (data.success) {
-                    setCookieStats(data.stats);
-                    // Mostra toast di successo solo se non è auto-refresh
-                    if (!autoRefreshEnabled) {
-                        toast.success('Statistiche aggiornate con successo!');
-                    }
+                    // Assicurati che tutti i campi siano presenti
+                    const updatedStats = {
+                        total: data.stats.total || 0,
+                        today: data.stats.today || 0,
+                        yesterday: data.stats.yesterday || 0,
+                        last_7_days: data.stats.last_7_days || 0,
+                        last_30_days: data.stats.last_30_days || 0,
+                        by_type: data.stats.by_type || { all: 0, selected: 0, rejected: 0 },
+                        preferences_stats: data.stats.preferences_stats || { analytics: 0, marketing: 0, preferences: 0 },
+                        daily_stats: data.stats.daily_stats || [],
+                        recent_consents: data.stats.recent_consents || [],
+                        browser_stats: data.stats.browser_stats || {},
+                        device_stats: data.stats.device_stats || {},
+                        last_updated: data.stats.last_updated || new Date().toLocaleString('it-IT')
+                    };
+                    
+                    setCookieStats(updatedStats);
+                    
+                    // Salva anche nel localStorage per persistenza
+                    localStorage.setItem('cookie_stats', JSON.stringify(updatedStats));
+                    localStorage.setItem('cookie_stats_timestamp', Date.now().toString());
+                    
+                    toast.success('Statistiche aggiornate!');
                 } else {
                     toast.error(data.message || 'Errore nell\'aggiornamento');
                 }
@@ -99,28 +141,53 @@ const DashboardAdmin = () => {
         }
     };
 
-    // Auto-refresh ogni 30 secondi - VERSIONE CORRETTA
+    // Carica le statistiche dal localStorage all'inizio se disponibili
     useEffect(() => {
-        let interval;
+        // Controlla se ci sono statistiche salvate nel localStorage
+        const savedStats = localStorage.getItem('cookie_stats');
+        const savedTimestamp = localStorage.getItem('cookie_stats_timestamp');
         
-        // Solo se siamo nella tab cookie e auto-refresh è abilitato
-        if (activeTab === "cookie_stats" && autoRefreshEnabled) {
-            // Prima chiamata immediata quando entri nella tab
-            refreshCookieStats();
+        if (savedStats && savedTimestamp) {
+            const timestamp = parseInt(savedTimestamp);
+            const now = Date.now();
+            const hoursDiff = (now - timestamp) / (1000 * 60 * 60);
             
-            // Poi imposta l'intervallo
-            interval = setInterval(() => {
-                refreshCookieStats();
-            }, 30000); // 30 secondi
+            // Usa i dati salvati se hanno meno di 1 ora
+            if (hoursDiff < 1) {
+                try {
+                    const parsedStats = JSON.parse(savedStats);
+                    console.log('Caricando statistiche dal localStorage:', parsedStats);
+                    setCookieStats(prev => ({
+                        ...prev,
+                        ...parsedStats
+                    }));
+                } catch (e) {
+                    console.error('Errore nel parsing delle statistiche salvate:', e);
+                }
+            }
         }
         
-        // Cleanup
+        // Fai un refresh iniziale quando si entra nella tab cookie
+        if (activeTab === "cookie_stats") {
+            refreshCookieStats();
+        }
+    }, [activeTab]);
+
+    // Aggiorna le statistiche quando cambia il periodo
+    useEffect(() => {
+        if (activeTab === "cookie_stats") {
+            refreshCookieStats();
+        }
+    }, [statsPeriod]);
+
+    // Pulisci il timeout quando il componente si smonta
+    useEffect(() => {
         return () => {
-            if (interval) {
-                clearInterval(interval);
+            if (refreshTimeoutRef.current) {
+                clearTimeout(refreshTimeoutRef.current);
             }
         };
-    }, [activeTab, statsPeriod, autoRefreshEnabled]); // Dipendenze corrette
+    }, []);
 
     // Quando cambi tab, disabilita auto-refresh
     useEffect(() => {
@@ -1519,7 +1586,7 @@ const DashboardAdmin = () => {
                     )}
 
                     {/* Cookie Stats Tab */}
-                    {cookieStats && activeTab === "cookie_stats" && (
+                    {activeTab === "cookie_stats" && (
                         <div className="container-fluid">
                             <div className="row mb-4">
                                 <div className="col-12">
@@ -1550,6 +1617,7 @@ const DashboardAdmin = () => {
                                                     className="form-select form-select-sm w-auto"
                                                     value={statsPeriod}
                                                     onChange={(e) => setStatsPeriod(e.target.value)}
+                                                    disabled={isRefreshing}
                                                 >
                                                     <option value="7days">Ultimi 7 giorni</option>
                                                     <option value="30days">Ultimi 30 giorni</option>
@@ -1557,7 +1625,7 @@ const DashboardAdmin = () => {
                                             </div>
                                         </div>
                                         <div className="card-body">
-                                            {!cookieStats || cookieStats.total === 0 ? (
+                                            {cookieStats.total === 0 ? (
                                                 <div className="alert alert-info">
                                                     <i className="bi bi-info-circle me-2"></i>
                                                     Nessun consenso cookie registrato ancora.
@@ -1584,11 +1652,11 @@ const DashboardAdmin = () => {
                                                                     <i className="bi bi-check-circle-fill"></i>
                                                                 </div>
                                                                 <div className="stat-content">
-                                                                    <h3>{((cookieStats.by_type?.all) || 0).toLocaleString()}</h3>
+                                                                    <h3>{(cookieStats.by_type?.all || 0).toLocaleString()}</h3>
                                                                     <p>Accetta Tutto</p>
                                                                     <small className="opacity-75">
                                                                         {cookieStats.total > 0 ? 
-                                                                            (((cookieStats.by_type?.all || 0) / cookieStats.total) * 100).toFixed(1) : 0}%
+                                                                            ((cookieStats.by_type?.all || 0) / cookieStats.total * 100).toFixed(1) : 0}%
                                                                     </small>
                                                                 </div>
                                                             </div>
@@ -1600,11 +1668,11 @@ const DashboardAdmin = () => {
                                                                     <i className="bi bi-sliders"></i>
                                                                 </div>
                                                                 <div className="stat-content">
-                                                                    <h3>{((cookieStats.by_type?.selected) || 0).toLocaleString()}</h3>
+                                                                    <h3>{(cookieStats.by_type?.selected || 0).toLocaleString()}</h3>
                                                                     <p>Personalizzati</p>
                                                                     <small className="opacity-75">
                                                                         {cookieStats.total > 0 ? 
-                                                                            (((cookieStats.by_type?.selected || 0) / cookieStats.total) * 100).toFixed(1) : 0}%
+                                                                            ((cookieStats.by_type?.selected || 0) / cookieStats.total * 100).toFixed(1) : 0}%
                                                                     </small>
                                                                 </div>
                                                             </div>
@@ -1616,18 +1684,18 @@ const DashboardAdmin = () => {
                                                                     <i className="bi bi-x-circle-fill"></i>
                                                                 </div>
                                                                 <div className="stat-content">
-                                                                    <h3>{((cookieStats.by_type?.rejected) || 0).toLocaleString()}</h3>
+                                                                    <h3>{(cookieStats.by_type?.rejected || 0).toLocaleString()}</h3>
                                                                     <p>Rifiuta Tutto</p>
                                                                     <small className="opacity-75">
                                                                         {cookieStats.total > 0 ? 
-                                                                            (((cookieStats.by_type?.rejected || 0) / cookieStats.total) * 100).toFixed(1) : 0}%
+                                                                            ((cookieStats.by_type?.rejected || 0) / cookieStats.total * 100).toFixed(1) : 0}%
                                                                     </small>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     
-                                                    {/* Timeline giornaliera */}
+                                                    {/* Timeline giornaliera - SEMPRE VISIBILE SE CI SONO DATI */}
                                                     <div className="row mb-4">
                                                         <div className="col-12">
                                                             <div className="card">
@@ -1685,7 +1753,7 @@ const DashboardAdmin = () => {
                                                         </div>
                                                     </div>
                                                     
-                                                    {/* Preferenze attivate */}
+                                                    {/* Preferenze attivate - SEMPRE VISIBILE */}
                                                     <div className="row mb-4">
                                                         <div className="col-md-6">
                                                             <div className="card h-100">
@@ -1702,10 +1770,10 @@ const DashboardAdmin = () => {
                                                                             <span>Cookie Analitici</span>
                                                                         </div>
                                                                         <div className="text-end">
-                                                                            <strong>{((cookieStats.preferences_stats?.analytics) || 0).toLocaleString()}</strong>
+                                                                            <strong>{(cookieStats.preferences_stats?.analytics || 0).toLocaleString()}</strong>
                                                                             <small className="text-muted ms-2">
                                                                                 ({cookieStats.total > 0 ? 
-                                                                                    (((cookieStats.preferences_stats?.analytics || 0) / cookieStats.total) * 100).toFixed(1) : 0}%)
+                                                                                    ((cookieStats.preferences_stats?.analytics || 0) / cookieStats.total * 100).toFixed(1) : 0}%)
                                                                             </small>
                                                                         </div>
                                                                     </div>
@@ -1715,10 +1783,10 @@ const DashboardAdmin = () => {
                                                                             <span>Cookie Marketing</span>
                                                                         </div>
                                                                         <div className="text-end">
-                                                                            <strong>{((cookieStats.preferences_stats?.marketing) || 0).toLocaleString()}</strong>
+                                                                            <strong>{(cookieStats.preferences_stats?.marketing || 0).toLocaleString()}</strong>
                                                                             <small className="text-muted ms-2">
                                                                                 ({cookieStats.total > 0 ? 
-                                                                                    (((cookieStats.preferences_stats?.marketing || 0) / cookieStats.total) * 100).toFixed(1) : 0}%)
+                                                                                    ((cookieStats.preferences_stats?.marketing || 0) / cookieStats.total * 100).toFixed(1) : 0}%)
                                                                             </small>
                                                                         </div>
                                                                     </div>
@@ -1728,10 +1796,10 @@ const DashboardAdmin = () => {
                                                                             <span>Cookie Preferenze</span>
                                                                         </div>
                                                                         <div className="text-end">
-                                                                            <strong>{((cookieStats.preferences_stats?.preferences) || 0).toLocaleString()}</strong>
+                                                                            <strong>{(cookieStats.preferences_stats?.preferences || 0).toLocaleString()}</strong>
                                                                             <small className="text-muted ms-2">
                                                                                 ({cookieStats.total > 0 ? 
-                                                                                    (((cookieStats.preferences_stats?.preferences || 0) / cookieStats.total) * 100).toFixed(1) : 0}%)
+                                                                                    ((cookieStats.preferences_stats?.preferences || 0) / cookieStats.total * 100).toFixed(1) : 0}%)
                                                                             </small>
                                                                         </div>
                                                                     </div>
@@ -1739,7 +1807,7 @@ const DashboardAdmin = () => {
                                                             </div>
                                                         </div>
                                                         
-                                                        {/* Browser e Dispositivi */}
+                                                        {/* Browser e Dispositivi - SEMPRE VISIBILE */}
                                                         <div className="col-md-6">
                                                             <div className="card h-100">
                                                                 <div className="card-header">
@@ -1790,7 +1858,7 @@ const DashboardAdmin = () => {
                                                         </div>
                                                     </div>
                                                     
-                                                    {/* Ultimi consensi */}
+                                                    {/* Ultimi consensi - SEMPRE VISIBILE */}
                                                     <div className="row">
                                                         <div className="col-12">
                                                             <div className="card">
