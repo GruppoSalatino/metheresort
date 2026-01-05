@@ -31,9 +31,70 @@
     }
 }
 
+/* ============================================
+   BOTTONE CHIUSURA BANNER
+   ============================================ */
+
+.cookie-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    background: white;
+    border: 1px solid #cae3f7;
+    color: #7b9afc;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(123, 154, 252, 0.1);
+    z-index: 10;
+}
+
+.cookie-close-btn:hover {
+    background: linear-gradient(135deg, #7b9afc 0%, #3f5dab 100%);
+    border-color: #3f5dab;
+    color: white;
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 4px 16px rgba(63, 93, 171, 0.2);
+}
+
+.cookie-close-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.cookie-close-btn:disabled:hover {
+    background: white;
+    border-color: #cae3f7;
+    color: #7b9afc;
+    transform: none;
+    box-shadow: 0 2px 8px rgba(123, 154, 252, 0.1);
+}
+
+.cookie-close-btn i {
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.cookie-close-btn:hover i {
+    transform: rotate(180deg);
+}
+
+/* ============================================
+   STRUTTURA BANNER
+   ============================================ */
+
 .cookie-banner {
+    position: relative;
     max-width: 1200px;
     margin: 0 auto;
+    padding-right: 60px; /* Spazio per il bottone X */
 }
 
 .cookie-content {
@@ -122,11 +183,15 @@
     transform: translateX(2px);
 }
 
-/* Bottoni eleganti banner */
+/* ============================================
+   BOTTONI ELEGANTI BANNER
+   ============================================ */
+
 .cookie-buttons {
     display: flex;
     gap: 12px;
     flex-shrink: 0;
+    margin-top: 1.5rem;
 }
 
 .cookie-buttons .btn {
@@ -143,6 +208,7 @@
     white-space: nowrap;
     letter-spacing: -0.3px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
 }
 
 .btn-settings {
@@ -151,7 +217,7 @@
     border: 1px solid #cae3f7;
 }
 
-.btn-settings:hover {
+.btn-settings:hover:not(:disabled) {
     background: linear-gradient(135deg, #f8fafc 0%, #e8f4ff 100%);
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 12px rgba(123, 154, 252, 0.15);
@@ -164,7 +230,7 @@
     border: 1px solid #ffd1c9;
 }
 
-.btn-reject:hover {
+.btn-reject:hover:not(:disabled) {
     background: linear-gradient(135deg, #f8fafc 0%, #ffe8e5 100%);
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 12px rgba(231, 76, 60, 0.15);
@@ -177,7 +243,7 @@
     border: 1px solid #7b9afc;
 }
 
-.btn-accept-selected:hover {
+.btn-accept-selected:hover:not(:disabled) {
     background: linear-gradient(135deg, #a9c9fc 0%, #7b9afc 100%);
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 12px rgba(123, 154, 252, 0.25);
@@ -190,10 +256,18 @@
     border: 1px solid #3f5dab;
 }
 
-.btn-accept-all:hover {
+.btn-accept-all:hover:not(:disabled) {
     background: linear-gradient(135deg, #3f5dab 0%, #2a4094 100%);
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 8px 16px rgba(63, 93, 171, 0.3);
+}
+
+/* Stati disabilitati */
+.cookie-buttons .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
 }
 
 /* ============================================
@@ -298,14 +372,27 @@
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     flex-shrink: 0;
     box-shadow: 0 2px 8px rgba(123, 154, 252, 0.1);
+    border: none;
 }
 
-.cookie-modal-close:hover {
+.cookie-modal-close:hover:not(:disabled) {
     background: linear-gradient(135deg, #7b9afc 0%, #3f5dab 100%);
     border-color: #3f5dab;
     color: white;
     transform: rotate(90deg) scale(1.1);
     box-shadow: 0 4px 16px rgba(63, 93, 171, 0.2);
+}
+
+.cookie-modal-close:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cookie-modal-close:disabled:hover {
+    transform: none;
+    background: white;
+    color: #7b9afc;
+    box-shadow: 0 2px 8px rgba(123, 154, 252, 0.1);
 }
 
 /* Corpo del modal */
@@ -409,6 +496,7 @@
     font-weight: 600;
     letter-spacing: 0.3px;
     box-shadow: 0 2px 6px rgba(63, 93, 171, 0.2);
+    white-space: nowrap;
 }
 
 .cookie-category-description {
@@ -445,6 +533,8 @@
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
+    border-radius: 26px;
+    border: 1px solid #cae3f7;
 }
 
 .form-check-input.modal-switch::after {
@@ -474,6 +564,22 @@
 .form-check-input.modal-switch:focus {
     box-shadow: 0 0 0 0.25rem rgba(123, 154, 252, 0.25);
     border-color: #3f5dab;
+}
+
+.form-check-input.modal-switch:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-check-label {
+    cursor: pointer;
+    width: 52px;
+    height: 26px;
+    position: relative;
+}
+
+.form-check-label:active .form-check-input.modal-switch::after {
+    width: 28px;
 }
 
 /* Footer del modal */
@@ -512,6 +618,8 @@
     letter-spacing: -0.2px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     border: 1px solid transparent;
+    cursor: pointer;
+    border: none;
 }
 
 .btn-modal-reset {
@@ -520,7 +628,7 @@
     border: 1px solid #cae3f7;
 }
 
-.btn-modal-reset:hover {
+.btn-modal-reset:hover:not(:disabled) {
     background: linear-gradient(135deg, #f8fafc 0%, #e8f4ff 100%);
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 12px rgba(123, 154, 252, 0.15);
@@ -533,7 +641,7 @@
     border: 1px solid #e0e0e0;
 }
 
-.btn-modal-cancel:hover {
+.btn-modal-cancel:hover:not(:disabled) {
     background: linear-gradient(135deg, #f8fafc 0%, #f0f0f0 100%);
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
@@ -546,10 +654,17 @@
     border: none;
 }
 
-.btn-modal-save:hover {
+.btn-modal-save:hover:not(:disabled) {
     background: linear-gradient(135deg, #3f5dab 0%, #2a4094 100%);
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 8px 20px rgba(63, 93, 171, 0.3);
+}
+
+.cookie-modal-footer .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05) !important;
 }
 
 .selected-count {
@@ -632,10 +747,22 @@
     }
 }
 
-.cookie-settings-btn:hover {
+.cookie-settings-btn:hover:not(:disabled) {
     transform: translateY(-4px) scale(1.1);
     box-shadow: 0 15px 40px rgba(123, 154, 252, 0.4);
     background: linear-gradient(135deg, #3f5dab 0%, #2a4094 100%);
+}
+
+.cookie-settings-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    animation: none;
+}
+
+.cookie-settings-btn:disabled:hover {
+    transform: none;
+    box-shadow: 0 8px 25px rgba(123, 154, 252, 0.3);
+    background: linear-gradient(135deg, #7b9afc 0%, #3f5dab 100%);
 }
 
 .cookie-settings-btn i {
@@ -730,6 +857,21 @@
     .cookie-consent {
         padding: 20px 15px;
         border-radius: 15px 15px 0 0;
+    }
+    
+    .cookie-banner {
+        padding-right: 50px;
+    }
+    
+    .cookie-close-btn {
+        top: 15px;
+        right: 15px;
+        width: 32px;
+        height: 32px;
+    }
+    
+    .cookie-close-btn i {
+        font-size: 0.8rem;
     }
     
     .cookie-content {
@@ -835,6 +977,17 @@
         border-radius: 12px 12px 0 0;
     }
     
+    .cookie-banner {
+        padding-right: 40px;
+    }
+    
+    .cookie-close-btn {
+        top: 10px;
+        right: 10px;
+        width: 28px;
+        height: 28px;
+    }
+    
     .cookie-header h5 {
         font-size: 1.1rem;
     }
@@ -893,6 +1046,19 @@
         height: 36px;
         font-size: 1rem;
     }
+    
+    .category-title h5 {
+        font-size: 0.95rem;
+    }
+    
+    .cookie-category-description {
+        font-size: 0.85rem;
+    }
+    
+    .cookie-modal-footer .btn {
+        padding: 0.7rem 1.25rem;
+        font-size: 0.9rem;
+    }
 }
 
 /* ============================================
@@ -908,7 +1074,8 @@ body.cookie-modal-open {
 .cookie-modal-close:focus,
 .cookie-buttons .btn:focus,
 .cookie-modal-footer .btn:focus,
-.cookie-settings-btn:focus {
+.cookie-settings-btn:focus,
+.cookie-close-btn:focus {
     outline: 2px solid #3f5dab;
     outline-offset: 3px;
     box-shadow: 0 0 0 4px rgba(63, 93, 171, 0.1);
@@ -921,7 +1088,15 @@ body.cookie-modal-open {
     .cookie-modal-overlay,
     .cookie-settings-btn,
     .cookie-icon,
-    .cookie-settings-btn i {
+    .cookie-settings-btn i,
+    .cookie-close-btn,
+    .cookie-close-btn i,
+    .cookie-link i,
+    .cookie-category-modal,
+    .form-check-input.modal-switch,
+    .cookie-modal-close,
+    .cookie-buttons .btn,
+    .cookie-modal-footer .btn {
         animation: none !important;
         transition: none !important;
     }
@@ -929,7 +1104,86 @@ body.cookie-modal-open {
     .cookie-buttons .btn:hover,
     .cookie-modal-footer .btn:hover,
     .cookie-modal-close:hover,
-    .cookie-settings-btn:hover {
+    .cookie-settings-btn:hover,
+    .cookie-close-btn:hover,
+    .cookie-link:hover,
+    .cookie-category-modal:hover {
         transform: none !important;
+    }
+    
+    .cookie-settings-btn:hover i,
+    .cookie-close-btn:hover i,
+    .cookie-link:hover i {
+        transform: none !important;
+    }
+    
+    .form-check-input.modal-switch::after {
+        transition: none;
+    }
+}
+
+/* ============================================
+   STILI PER INPUT E LABEL
+   ============================================ */
+
+.form-check {
+    margin-bottom: 0;
+    padding-left: 0;
+    display: flex;
+    align-items: center;
+}
+
+.form-check-input {
+    margin-top: 0;
+    margin-left: 0;
+}
+
+.form-check-label {
+    margin-left: 0.5rem;
+}
+
+/* ============================================
+   STILI PER ICONE FONT AWESOME
+   ============================================ */
+
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Reduced motion per spinner */
+@media (prefers-reduced-motion: reduce) {
+    .fa-spinner {
+        animation: none;
+    }
+}
+
+/* ============================================
+   STILI PER STATI DI CARICAMENTO
+   ============================================ */
+
+.btn:disabled .fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* ============================================
+   SUPPORTO PER BROWSER VECCHI
+   ============================================ */
+
+@supports not (backdrop-filter: blur(10px)) {
+    .cookie-modal-overlay {
+        background: rgba(255, 255, 255, 0.98);
+    }
+    
+    .cookie-consent {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    }
+    
+    .cookie-icon {
+        background: #cae3f7;
     }
 }

@@ -53,9 +53,12 @@ const CookieConsent = () => {
         const savedPrefs = localStorage.getItem('metheresort_cookie_prefs');
         
         if (!savedConsent) {
-            // Nessun consenso salvato, mostra il banner subito
-            console.log('Nessun consenso trovato, mostro banner');
-            setShowBanner(true);
+            // Nessun consenso salvato, mostra il banner dopo un piccolo delay
+            const timer = setTimeout(() => {
+                console.log('Nessun consenso trovato, mostro banner automaticamente');
+                setShowBanner(true);
+            }, 1000); // 1 secondo di delay
+            return () => clearTimeout(timer);
         } else if (savedPrefs) {
             // Consenso già dato, carica le preferenze
             try {
@@ -66,7 +69,7 @@ const CookieConsent = () => {
             } catch (error) {
                 console.error('Errore nel parsing delle preferenze cookie:', error);
                 // Mostra banner se c'è errore
-                setShowBanner(true);
+                setTimeout(() => setShowBanner(true), 1000);
             }
         }
     }, []);
@@ -144,7 +147,7 @@ const CookieConsent = () => {
     };
 
     // Funzione per gestire la chiusura del banner
-    const handleClose = () => {
+    const handleCloseBanner = () => {
         setIsHiding(true);
         setTimeout(() => {
             setShowBanner(false);
@@ -192,7 +195,7 @@ const CookieConsent = () => {
             loadScripts(prefs);
             
             // 5. Chiudi le interfacce
-            handleClose();
+            handleCloseBanner();
             handleCloseModal();
             
         } catch (error) {
@@ -331,17 +334,17 @@ const CookieConsent = () => {
             {/* Banner principale in basso - si apre quando non c'è consenso o cliccando bottone fisso */}
             {showBanner && (
                 <div className={`cookie-consent ${isHiding ? 'hiding' : ''}`}>
-                    {/* Bottone X per chiudere in alto a destra */}
-                    <button 
-                        className="cookie-close-btn"
-                        onClick={handleClose}
-                        aria-label="Chiudi banner cookie"
-                        disabled={isSaving}
-                    >
-                        <i className="fas fa-times"></i>
-                    </button>
-                    
                     <div className="cookie-banner">
+                        {/* Bottone X per chiudere in alto a destra */}
+                        <button 
+                            className="cookie-close-btn"
+                            onClick={handleCloseBanner}
+                            aria-label="Chiudi banner cookie"
+                            disabled={isSaving}
+                        >
+                            <i className="fas fa-times"></i>
+                        </button>
+                        
                         <div className="cookie-content">
                             <div className="cookie-header">
                                 <div className="cookie-icon">
