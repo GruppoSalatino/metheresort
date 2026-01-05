@@ -55,14 +55,18 @@ const DashboardAdmin = () => {
     // cookie
     const [statsPeriod, setStatsPeriod] = useState("7days");
     const [isRefreshing, setIsRefreshing] = useState(false);
+    const [autoRefreshEnabled, setAutoRefreshEnabled] = useState(true);
 
     const refreshCookieStats = async () => {
+        if (isRefreshing) return; // Previene chiamate multiple
+        
         setIsRefreshing(true);
         try {
             const response = await fetch(`/admin/cookie-stats/data?period=${statsPeriod}`, {
                 headers: {
                     'Accept': 'application/json',
-                    'X-Requested-With': 'XMLHttpRequest'
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Cache-Control': 'no-cache' // Evita cache
                 },
                 credentials: 'include'
             });
@@ -73,8 +77,10 @@ const DashboardAdmin = () => {
                 const data = await response.json();
                 if (data.success) {
                     setCookieStats(data.stats);
-                    // Mostra toast di successo
-                    toast.success('Statistiche aggiornate con successo!');
+                    // Mostra toast di successo solo se non è auto-refresh
+                    if (!autoRefreshEnabled) {
+                        toast.success('Statistiche aggiornate con successo!');
+                    }
                 } else {
                     toast.error(data.message || 'Errore nell\'aggiornamento');
                 }
@@ -93,16 +99,35 @@ const DashboardAdmin = () => {
         }
     };
 
-    // Auto-refresh ogni 30 secondi
+    // Auto-refresh ogni 30 secondi - VERSIONE CORRETTA
     useEffect(() => {
-        if (activeTab === "cookie_stats") {
-            const interval = setInterval(() => {
+        let interval;
+        
+        // Solo se siamo nella tab cookie e auto-refresh è abilitato
+        if (activeTab === "cookie_stats" && autoRefreshEnabled) {
+            // Prima chiamata immediata quando entri nella tab
+            refreshCookieStats();
+            
+            // Poi imposta l'intervallo
+            interval = setInterval(() => {
                 refreshCookieStats();
             }, 30000); // 30 secondi
-            
-            return () => clearInterval(interval);
         }
-    }, [activeTab, statsPeriod]);
+        
+        // Cleanup
+        return () => {
+            if (interval) {
+                clearInterval(interval);
+            }
+        };
+    }, [activeTab, statsPeriod, autoRefreshEnabled]); // Dipendenze corrette
+
+    // Quando cambi tab, disabilita auto-refresh
+    useEffect(() => {
+        if (activeTab !== "cookie_stats") {
+            setAutoRefreshEnabled(false);
+        }
+    }, [activeTab]);
 
     // Ref per tracciare gli utenti già processati
     const processedUsersRef = useRef(new Set());

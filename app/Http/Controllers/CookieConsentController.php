@@ -147,7 +147,7 @@ class CookieConsentController extends Controller
                 ];
             }
             
-            // Statistiche browser
+            // Statistiche browser - ASSICURATI CHE NON SIANO NULL
             $browserStats = CookieConsent::select('browser', DB::raw('COUNT(*) as count'))
                 ->whereNotNull('browser')
                 ->where('browser', '!=', '')
@@ -157,7 +157,12 @@ class CookieConsentController extends Controller
                 ->pluck('count', 'browser')
                 ->toArray();
             
-            // Statistiche dispositivo
+            // Se browser_stats è vuoto, aggiungi un valore di default
+            if (empty($browserStats)) {
+                $browserStats = ['Unknown' => $total];
+            }
+            
+            // Statistiche dispositivo - ASSICURATI CHE NON SIANO NULL
             $deviceStats = CookieConsent::select('device_type', DB::raw('COUNT(*) as count'))
                 ->whereNotNull('device_type')
                 ->where('device_type', '!=', '')
@@ -166,18 +171,47 @@ class CookieConsentController extends Controller
                 ->pluck('count', 'device_type')
                 ->toArray();
             
-            // Ultimi consensi
+            // Se device_stats è vuoto, aggiungi un valore di default
+            if (empty($deviceStats)) {
+                // Prova a determinare dal database o usa default
+                $mobileCount = CookieConsent::where('device_type', 'like', '%mobile%')->orWhere('device_type', 'like', '%Mobile%')->count();
+                $desktopCount = CookieConsent::where('device_type', 'like', '%desktop%')->orWhere('device_type', 'like', '%Desktop%')->count();
+                $tabletCount = CookieConsent::where('device_type', 'like', '%tablet%')->orWhere('device_type', 'like', '%Tablet%')->count();
+                
+                if ($mobileCount > 0 || $desktopCount > 0 || $tabletCount > 0) {
+                    $deviceStats = [
+                        'Desktop' => $desktopCount,
+                        'Mobile' => $mobileCount,
+                        'Tablet' => $tabletCount,
+                    ];
+                } else {
+                    $deviceStats = ['Desktop' => $total];
+                }
+            }
+            
+            // Ultimi consensi con browser/device - ASSICURATI CHE CI SIANO
             $recentConsents = CookieConsent::latest()
                 ->take(10)
                 ->get()
                 ->map(function ($consent) {
+                    // Assicurati che browser e device_type non siano null
+                    $browser = $consent->browser;
+                    if (!$browser || $browser === '') {
+                        $browser = $this->detectBrowser($consent->user_agent);
+                    }
+                    
+                    $deviceType = $consent->device_type;
+                    if (!$deviceType || $deviceType === '') {
+                        $deviceType = $this->detectDeviceType($consent->user_agent);
+                    }
+                    
                     return [
                         'id' => $consent->id,
                         'type' => $consent->consent_type,
                         'type_label' => $this->getConsentTypeLabel($consent->consent_type),
                         'preferences' => $consent->preferences,
-                        'browser' => $consent->browser ?? $this->detectBrowser($consent->user_agent),
-                        'device_type' => $consent->device_type ?? $this->detectDeviceType($consent->user_agent),
+                        'browser' => $browser,
+                        'device_type' => $deviceType,
                         'created_at' => $consent->created_at->format('d/m/Y H:i'),
                     ];
                 });
@@ -198,6 +232,7 @@ class CookieConsentController extends Controller
             ];
             
         } catch (\Exception $e) {
+            \Log::error('Errore nel calcolo statistiche cookie: ' . $e->getMessage());
             return $this->getEmptyStats();
         }
     }
@@ -258,8 +293,8 @@ class CookieConsentController extends Controller
             'preferences_stats' => ['analytics' => 0, 'marketing' => 0, 'preferences' => 0],
             'daily_stats' => [],
             'recent_consents' => [],
-            'browser_stats' => [],
-            'device_stats' => [],
+            'browser_stats' => ['Unknown' => 0],
+            'device_stats' => ['Desktop' => 0],
             'last_updated' => now()->format('d/m/Y H:i:s'),
         ];
     }
