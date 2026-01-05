@@ -217,7 +217,7 @@
 }
 
 .btn-settings {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    background: linear-gradient(135deg, #dce6ff 0%, #f8fafc 100%);
     color: #3f5dab;
     border: 1px solid #cae3f7;
 }
@@ -230,7 +230,7 @@
 }
 
 .btn-reject {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    background: linear-gradient(135deg, rgb(248, 208, 208) 0%, #f8fafc 100%);
     color: #e74c3c;
     border: 1px solid #ffd1c9;
 }
@@ -265,6 +265,7 @@
     background: linear-gradient(135deg, #3f5dab 0%, #2a4094 100%);
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 8px 16px rgba(63, 93, 171, 0.3);
+    color: white;
 }
 
 /* Stati disabilitati */
@@ -859,6 +860,45 @@
    RESPONSIVE DESIGN
    ============================================ */
 
+@media (max-width: 1024px) {
+    .cookie-consent {
+        padding: 22px 18px;
+    }
+    
+    .cookie-banner {
+        padding-right: 55px;
+    }
+    
+    .cookie-header h5 {
+        font-size: 1.15rem;
+    }
+
+    .cookie-text {
+        position: relative;
+        left: 20px;
+        margin-top: 10px;
+    }
+    
+    .cookie-text p {
+        font-size: 0.95rem;
+    }
+    
+    .cookie-buttons .btn {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9rem;
+        position: relative;
+        left: 30px;
+    }
+    
+    .cookie-settings-btn {
+        bottom: 25px;
+        left: 25px;
+        width: 52px;
+        height: 52px;
+        font-size: 1.25rem;
+    }
+}
+
 @media (max-width: 768px) {
     .cookie-consent {
         padding: 20px 15px;
@@ -885,11 +925,16 @@
         align-items: stretch;
         gap: 20px;
     }
+
+    .cookie-text {
+        position: relative;
+        left: 20px;
+        margin-top: 10px;
+    }
     
     .cookie-buttons {
         width: 100%;
         flex-wrap: wrap;
-        justify-content: center;
         gap: 10px;
     }
     
@@ -1007,6 +1052,8 @@
     }
     
     .cookie-buttons .btn {
+        position: relative;
+        left: 20px;
         width: 100%;
         min-width: 100%;
         padding: 0.7rem;
