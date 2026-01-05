@@ -74,55 +74,20 @@ const DashboardAdmin = () => {
                 if (data.success) {
                     setCookieStats(data.stats);
                     // Mostra toast di successo
-                    toast.success('✅ Statistiche aggiornate con successo!', {
-                        position: "top-right",
-                        autoClose: 3000,
-                        hideProgressBar: false,
-                        closeOnClick: true,
-                        pauseOnHover: true,
-                        draggable: true,
-                    });
+                    toast.success('Statistiche aggiornate con successo!');
                 } else {
-                    toast.error(data.message || '❌ Errore nell\'aggiornamento', {
-                        position: "top-right",
-                        autoClose: 3000,
-                        hideProgressBar: false,
-                        closeOnClick: true,
-                        pauseOnHover: true,
-                        draggable: true,
-                    });
+                    toast.error(data.message || 'Errore nell\'aggiornamento');
                 }
             } else {
                 if (response.status === 401 || response.status === 403) {
-                    toast.error('🔒 Devi essere autenticato come admin', {
-                        position: "top-right",
-                        autoClose: 3000,
-                        hideProgressBar: false,
-                        closeOnClick: true,
-                        pauseOnHover: true,
-                        draggable: true,
-                    });
+                    toast.error('Devi essere autenticato come admin');
                 } else {
-                    toast.error(`⚠️ Errore del server: ${response.status}`, {
-                        position: "top-right",
-                        autoClose: 3000,
-                        hideProgressBar: false,
-                        closeOnClick: true,
-                        pauseOnHover: true,
-                        draggable: true,
-                    });
+                    toast.error(`Errore del server: ${response.status}`);
                 }
             }
         } catch (error) {
             console.error('Errore nell\'aggiornamento:', error);
-            toast.error('🌐 Errore di connessione', {
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-            });
+            toast.error('Errore di connessione');
         } finally {
             setIsRefreshing(false);
         }

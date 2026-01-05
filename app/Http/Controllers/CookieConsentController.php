@@ -15,13 +15,6 @@ class CookieConsentController extends Controller
      */
     public function track(Request $request)
     {
-        // DEBUG: Logga la richiesta in arrivo
-        \Log::info('=== COOKIE CONSENT REQUEST START ===');
-        \Log::info('Headers:', $request->headers->all());
-        \Log::info('Input data:', $request->all());
-        \Log::info('User Agent: ' . ($request->userAgent() ?? 'NULL'));
-        \Log::info('Session ID: ' . session()->getId());
-        
         try {
             // Validazione
             $validated = $request->validate([
@@ -33,17 +26,12 @@ class CookieConsentController extends Controller
                 'preferences.preferences' => 'boolean',
             ]);
             
-            \Log::info('Validazione passata:', $validated);
-            
             // Analizza User-Agent
             $userAgent = $request->userAgent() ?? 'Unknown';
             
             // Determina dispositivo e browser
             $deviceType = $this->detectDeviceType($userAgent);
             $browser = $this->detectBrowser($userAgent);
-            
-            \Log::info('Browser rilevato: ' . $browser);
-            \Log::info('Device rilevato: ' . $deviceType);
             
             // Prepara i dati
             $data = [
@@ -57,20 +45,13 @@ class CookieConsentController extends Controller
                 'updated_at' => now(),
             ];
             
-            \Log::info('Dati preparati per il salvataggio:', $data);
-            
             // Se l'utente è loggato, aggiungi user_id
             if (Auth::check()) {
                 $data['user_id'] = Auth::id();
-                \Log::info('Utente loggato, user_id: ' . Auth::id());
             }
             
             // Salva nel database
-            \Log::info('Tentativo di salvataggio nel database...');
             $id = DB::table('cookie_consents')->insertGetId($data);
-            
-            \Log::info('Consenso salvato con ID: ' . $id);
-            \Log::info('=== COOKIE CONSENT REQUEST END (SUCCESS) ===');
             
             return response()->json([
                 'success' => true,
@@ -79,8 +60,6 @@ class CookieConsentController extends Controller
             ]);
             
         } catch (\Illuminate\Validation\ValidationException $e) {
-            \Log::error('Errore di validazione: ', $e->errors());
-            \Log::info('=== COOKIE CONSENT REQUEST END (VALIDATION ERROR) ===');
             return response()->json([
                 'success' => false,
                 'message' => 'Dati non validi',
@@ -88,20 +67,9 @@ class CookieConsentController extends Controller
             ], 422);
             
         } catch (\Exception $e) {
-            \Log::error('Errore nel salvataggio cookie: ' . $e->getMessage());
-            \Log::error('File: ' . $e->getFile());
-            \Log::error('Line: ' . $e->getLine());
-            \Log::error('Trace: ' . $e->getTraceAsString());
-            \Log::info('=== COOKIE CONSENT REQUEST END (EXCEPTION) ===');
-            
             return response()->json([
                 'success' => false,
-                'message' => 'Errore nel salvataggio: ' . $e->getMessage(),
-                'error_details' => [
-                    'file' => $e->getFile(),
-                    'line' => $e->getLine(),
-                    'trace' => $e->getTrace()
-                ]
+                'message' => 'Errore nel salvataggio'
             ], 500);
         }
     }
@@ -230,7 +198,6 @@ class CookieConsentController extends Controller
             ];
             
         } catch (\Exception $e) {
-            \Log::error('Errore nel calcolo statistiche cookie: ' . $e->getMessage());
             return $this->getEmptyStats();
         }
     }

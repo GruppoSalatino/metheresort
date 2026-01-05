@@ -93,7 +93,3 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::post('/', [SettingsController::class, 'store'])->name('store');
     });
 });
-
-// --- ROUTE DI TEST ---
-Route::post('/test-cookie', [\App\Http\Controllers\TestController::class, 'testCookie']);
-Route::get('/test-table', [\App\Http\Controllers\TestController::class, 'testTable']);
