@@ -7,17 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Auth;
-use Jenssegers\Agent\Agent;
 
 class CookieConsentController extends Controller
 {
-    private $agent;
-    
-    public function __construct()
-    {
-        $this->agent = new Agent();
-    }
-    
     /**
      * Salva il consenso cookie (accesso pubblico)
      */
@@ -36,20 +28,10 @@ class CookieConsentController extends Controller
             
             // Analizza User-Agent
             $userAgent = $request->userAgent() ?? 'Unknown';
-            $this->agent->setUserAgent($userAgent);
             
-            // Determina dispositivo
-            $deviceType = 'Desktop';
-            if ($this->agent->isMobile()) {
-                $deviceType = 'Mobile';
-            } elseif ($this->agent->isTablet()) {
-                $deviceType = 'Tablet';
-            }
-            
-            // Determina browser
-            $browser = $this->agent->browser();
-            $browserVersion = $this->agent->version($browser);
-            $browserFull = $browser . ($browserVersion ? ' ' . $browserVersion : '');
+            // Determina dispositivo e browser
+            $deviceType = $this->detectDeviceType($userAgent);
+            $browser = $this->detectBrowser($userAgent);
             
             // Prepara i dati
             $data = [
@@ -57,7 +39,7 @@ class CookieConsentController extends Controller
                 'consent_type' => $validated['consent_type'],
                 'preferences' => json_encode($validated['preferences']),
                 'user_agent' => $userAgent,
-                'browser' => $browserFull,
+                'browser' => $browser,
                 'device_type' => $deviceType,
                 'ip_address' => $request->ip(),
                 'created_at' => now(),
@@ -160,7 +142,7 @@ class CookieConsentController extends Controller
                 ];
             }
             
-            // Statistiche browser (solo top 5)
+            // Statistiche browser
             $browserStats = CookieConsent::select('browser', DB::raw('COUNT(*) as count'))
                 ->whereNotNull('browser')
                 ->where('browser', '!=', '')
@@ -179,14 +161,7 @@ class CookieConsentController extends Controller
                 ->pluck('count', 'device_type')
                 ->toArray();
             
-            // Se device_type è vuoto, usa user_agent per determinare
-            if (empty($deviceStats)) {
-                $deviceStats = [
-                    'Desktop' => CookieConsent::count(), // default
-                ];
-            }
-            
-            // Ultimi consensi con dettagli browser/device
+            // Ultimi consensi
             $recentConsents = CookieConsent::latest()
                 ->take(10)
                 ->get()
@@ -196,8 +171,8 @@ class CookieConsentController extends Controller
                         'type' => $consent->consent_type,
                         'type_label' => $this->getConsentTypeLabel($consent->consent_type),
                         'preferences' => $consent->preferences,
-                        'browser' => $this->cleanBrowserName($consent->browser),
-                        'device_type' => $consent->device_type ?: $this->detectDeviceFromUserAgent($consent->user_agent),
+                        'browser' => $consent->browser ?? $this->detectBrowser($consent->user_agent),
+                        'device_type' => $consent->device_type ?? $this->detectDeviceType($consent->user_agent),
                         'created_at' => $consent->created_at->format('d/m/Y H:i'),
                     ];
                 });
@@ -224,39 +199,42 @@ class CookieConsentController extends Controller
     }
     
     /**
-     * Pulisce il nome del browser
+     * Rileva il browser dall'User-Agent
      */
-    private function cleanBrowserName($browser)
+    private function detectBrowser($userAgent)
     {
-        if (!$browser) return 'Unknown';
+        if (!$userAgent) return 'Unknown';
         
-        // Semplifica i nomi dei browser
-        $browser = strtolower($browser);
+        $ua = strtolower($userAgent);
         
-        if (str_contains($browser, 'chrome')) return 'Chrome';
-        if (str_contains($browser, 'firefox')) return 'Firefox';
-        if (str_contains($browser, 'safari')) return 'Safari';
-        if (str_contains($browser, 'edge')) return 'Edge';
-        if (str_contains($browser, 'opera')) return 'Opera';
-        if (str_contains($browser, 'ie') || str_contains($browser, 'internet explorer')) return 'Internet Explorer';
+        if (strpos($ua, 'chrome') !== false && strpos($ua, 'edg') === false) return 'Chrome';
+        if (strpos($ua, 'safari') !== false && strpos($ua, 'chrome') === false) return 'Safari';
+        if (strpos($ua, 'firefox') !== false) return 'Firefox';
+        if (strpos($ua, 'edge') !== false || strpos($ua, 'edg') !== false) return 'Edge';
+        if (strpos($ua, 'opera') !== false || strpos($ua, 'opr') !== false) return 'Opera';
+        if (strpos($ua, 'msie') !== false || strpos($ua, 'trident') !== false) return 'Internet Explorer';
         
-        return ucfirst($browser);
+        return 'Other';
     }
     
     /**
-     * Rileva dispositivo da user_agent
+     * Rileva il tipo di dispositivo dall'User-Agent
      */
-    private function detectDeviceFromUserAgent($userAgent)
+    private function detectDeviceType($userAgent)
     {
         if (!$userAgent) return 'Desktop';
         
-        $userAgent = strtolower($userAgent);
+        $ua = strtolower($userAgent);
         
-        if (str_contains($userAgent, 'mobile')) return 'Mobile';
-        if (str_contains($userAgent, 'tablet')) return 'Tablet';
-        if (str_contains($userAgent, 'android')) return 'Mobile';
-        if (str_contains($userAgent, 'iphone')) return 'Mobile';
-        if (str_contains($userAgent, 'ipad')) return 'Tablet';
+        if (strpos($ua, 'mobile') !== false) return 'Mobile';
+        if (strpos($ua, 'tablet') !== false) return 'Tablet';
+        if (strpos($ua, 'ipad') !== false) return 'Tablet';
+        if (strpos($ua, 'android') !== false && strpos($ua, 'mobile') === false) {
+            // Android può essere sia mobile che tablet
+            if (strpos($ua, 'tablet') !== false) return 'Tablet';
+            return 'Mobile';
+        }
+        if (strpos($ua, 'iphone') !== false) return 'Mobile';
         
         return 'Desktop';
     }
