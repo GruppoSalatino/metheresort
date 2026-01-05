@@ -942,7 +942,7 @@ const DashboardAdmin = () => {
                         disabled={isLoading}
                     >
                         <i className="bi bi-cookie"></i>
-                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Cookie Stats</span>}
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Cookie</span>}
                         {(!sidebarCollapsed || isSidebarMobileOpen) && props.cookie_stats?.today > 0 && (
                             <span className="badge badge-warning">{props.cookie_stats.today}</span>
                         )}
