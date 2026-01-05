@@ -17,7 +17,6 @@ class CookieConsent extends Model
         'user_agent',
         'browser',
         'device_type',
-        'ip_address'
     ];
     
     protected $casts = [
