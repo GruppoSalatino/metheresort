@@ -1496,330 +1496,388 @@ const DashboardAdmin = () => {
 
 
                     {/* Cookie Stats Tab */}
-                    {cookieStats && activeTab === "cookie_stats" && (
-                        <div className="container-fluid">
-                            <div className="row mb-4">
-                                <div className="col-12">
-                                    <div className="card">
-                                        <div className="card-header d-flex justify-content-between align-items-center">
-                                            <h5 className="mb-0"><i class="fa-sharp-duotone fa-solid fa-chart-column"></i> Statistiche Cookie - Tempo Reale</h5>
-                                            <div className="d-flex gap-2">
-                                                <button 
-                                                    className="btn btn-sm btn-outline-primary"
-                                                    onClick={() => refreshCookieStats()}
-                                                    disabled={isRefreshing}
-                                                >
-                                                    {isRefreshing ? (
-                                                        <>
-                                                            <span className="spinner-border spinner-border-sm me-2"></span>
-                                                            Aggiornamento...
-                                                        </>
-                                                    ) : (
-                                                        <>
-                                                            <i className="bi bi-arrow-clockwise"></i> Aggiorna
-                                                        </>
-                                                    )}
-                                                </button>
-                                                <select 
-                                                    className="form-select form-select-sm w-auto"
-                                                    value={statsPeriod}
-                                                    onChange={(e) => setStatsPeriod(e.target.value)}
-                                                >
-                                                    <option value="7days">Ultimi 7 giorni</option>
-                                                    <option value="30days">Ultimi 30 giorni</option>
-                                                </select>
+                    {/* Cookie Stats Tab */}
+{cookieStats && activeTab === "cookie_stats" && (
+    <div className="container-fluid">
+        <div className="row mb-4">
+            <div className="col-12">
+                <div className="card">
+                    <div className="card-header d-flex justify-content-between align-items-center">
+                        <h5 className="mb-0">
+                            <i className="bi bi-bar-chart-fill me-2"></i>
+                            Statistiche Cookie
+                        </h5>
+                        <div className="d-flex gap-2">
+                            <button 
+                                className="btn btn-sm btn-outline-primary"
+                                onClick={() => refreshCookieStats()}
+                                disabled={isRefreshing}
+                            >
+                                {isRefreshing ? (
+                                    <>
+                                        <span className="spinner-border spinner-border-sm me-2"></span>
+                                        Aggiornamento...
+                                    </>
+                                ) : (
+                                    <>
+                                        <i className="bi bi-arrow-clockwise"></i> Aggiorna
+                                    </>
+                                )}
+                            </button>
+                            <select 
+                                className="form-select form-select-sm w-auto"
+                                value={statsPeriod}
+                                onChange={(e) => setStatsPeriod(e.target.value)}
+                            >
+                                <option value="7days">Ultimi 7 giorni</option>
+                                <option value="30days">Ultimi 30 giorni</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div className="card-body">
+                        {!cookieStats || cookieStats.total === 0 ? (
+                            <div className="alert alert-info">
+                                <i className="bi bi-info-circle me-2"></i>
+                                Nessun consenso cookie registrato ancora.
+                            </div>
+                        ) : (
+                            <>
+                                {/* Statistiche principali */}
+                                <div className="row g-3 mb-4">
+                                    <div className="col-md-3 col-sm-6">
+                                        <div className="stat-card bg-primary text-white">
+                                            <div className="stat-icon">
+                                                <i className="bi bi-cookie"></i>
+                                            </div>
+                                            <div className="stat-content">
+                                                <h3>{(cookieStats.total || 0).toLocaleString()}</h3>
+                                                <p>Consensi Totali</p>
                                             </div>
                                         </div>
-                                        <div className="card-body">
-                                            {/* Alert se nessun dato */}
-                                            {!cookieStats || cookieStats.total === 0 ? (
-                                                <div className="alert alert-info">
-                                                    <i className="bi bi-info-circle me-2"></i>
-                                                    Nessun consenso cookie registrato ancora. 
-                                                    I dati appariranno qui quando gli utenti accetteranno i cookie.
-                                                </div>
-                                            ) : (
-                                                <>
-                                                    {/* Statistiche principali */}
-                                                    <div className="row g-3 mb-4">
-                                                        <div className="col-md-3 col-sm-6">
-                                                            <div className="stat-card bg-primary text-white">
-                                                                <div className="stat-icon">
-                                                                    <i className="bi bi-cookie"></i>
-                                                                </div>
-                                                                <div className="stat-content">
-                                                                    <h3>{cookieStats.total.toLocaleString()}</h3>
-                                                                    <p>Consensi Totali</p>
-                                                                    <small>Dall'inizio</small>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        
-                                                        <div className="col-md-3 col-sm-6">
-                                                            <div className="stat-card bg-success text-white">
-                                                                <div className="stat-icon">
-                                                                    <i className="bi bi-check-circle"></i>
-                                                                </div>
-                                                                <div className="stat-content">
-                                                                    <h3>{cookieStats.by_type.all.toLocaleString()}</h3>
-                                                                    <p>Accetta Tutto</p>
-                                                                    <small>{cookieStats.total > 0 ? 
-                                                                        ((cookieStats.by_type.all / cookieStats.total) * 100).toFixed(1) : 0}%
-                                                                    </small>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        
-                                                        <div className="col-md-3 col-sm-6">
-                                                            <div className="stat-card bg-warning text-white">
-                                                                <div className="stat-icon">
-                                                                    <i className="bi bi-sliders"></i>
-                                                                </div>
-                                                                <div className="stat-content">
-                                                                    <h3>{cookieStats.by_type.selected.toLocaleString()}</h3>
-                                                                    <p>Personalizzati</p>
-                                                                    <small>{cookieStats.total > 0 ? 
-                                                                        ((cookieStats.by_type.selected / cookieStats.total) * 100).toFixed(1) : 0}%
-                                                                    </small>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        
-                                                        <div className="col-md-3 col-sm-6">
-                                                            <div className="stat-card bg-danger text-white">
-                                                                <div className="stat-icon">
-                                                                    <i className="bi bi-x-circle"></i>
-                                                                </div>
-                                                                <div className="stat-content">
-                                                                    <h3>{cookieStats.by_type.rejected.toLocaleString()}</h3>
-                                                                    <p>Rifiuta Tutto</p>
-                                                                    <small>{cookieStats.total > 0 ? 
-                                                                        ((cookieStats.by_type.rejected / cookieStats.total) * 100).toFixed(1) : 0}%
-                                                                    </small>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    
-                                                    {/* Timeline giornaliera */}
-                                                    <div className="row mb-4">
-                                                        <div className="col-12">
-                                                            <div className="card">
-                                                                <div className="card-header">
-                                                                    <h6 className="mb-0"><i class="bi bi-graph-up me-2"></i> Andamento Giornaliero</h6>
-                                                                </div>
-                                                                <div className="card-body">
-                                                                    {cookieStats.daily_stats && cookieStats.daily_stats.length > 0 ? (
-                                                                        <div className="timeline-chart">
-                                                                            {cookieStats.daily_stats.map((day, index) => (
-                                                                                <div key={index} className="timeline-day">
-                                                                                    <div className="timeline-date">
-                                                                                        <small>{day.day_name}</small>
-                                                                                        <div>{day.label.split('/')[0]}</div>
-                                                                                    </div>
-                                                                                    <div className="timeline-bar">
-                                                                                        <div className="progress" style={{ height: '24px' }}>
-                                                                                            {day.total > 0 && (
-                                                                                                <>
-                                                                                                    <div 
-                                                                                                        className="progress-bar bg-success" 
-                                                                                                        style={{ width: `${(day.all / day.total) * 100}%` }}
-                                                                                                        title={`Accetta Tutto: ${day.all}`}
-                                                                                                    ></div>
-                                                                                                    <div 
-                                                                                                        className="progress-bar bg-warning" 
-                                                                                                        style={{ width: `${(day.selected / day.total) * 100}%` }}
-                                                                                                        title={`Personalizzato: ${day.selected}`}
-                                                                                                    ></div>
-                                                                                                    <div 
-                                                                                                        className="progress-bar bg-danger" 
-                                                                                                        style={{ width: `${(day.rejected / day.total) * 100}%` }}
-                                                                                                        title={`Rifiuta: ${day.rejected}`}
-                                                                                                    ></div>
-                                                                                                </>
-                                                                                            )}
-                                                                                        </div>
-                                                                                        <small className="text-center d-block mt-1">
-                                                                                            Tot: {day.total}
-                                                                                        </small>
-                                                                                    </div>
-                                                                                </div>
-                                                                            ))}
-                                                                        </div>
-                                                                    ) : (
-                                                                        <div className="text-center py-3">
-                                                                            <p className="text-muted">Nessun dato disponibile</p>
-                                                                        </div>
-                                                                    )}
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    
-                                                    {/* Preferenze attivate */}
-                                                    <div className="row mb-4">
-                                                        <div className="col-md-6">
-                                                            <div className="card h-100">
-                                                                <div className="card-header">
-                                                                    <h6 className="mb-0"><i class="bi bi-gear-wide-connected me-2 bg-info"></i> Preferenze Attivate</h6>
-                                                                </div>
-                                                                <div className="card-body">
-                                                                    <div className="d-flex justify-content-between align-items-center mb-3">
-                                                                        <div>
-                                                                            <i className="bi bi-graph-up text-primary me-2"></i>
-                                                                            <span>Cookie Analitici</span>
-                                                                        </div>
-                                                                        <div className="text-end">
-                                                                            <strong>{cookieStats.preferences_stats.analytics.toLocaleString()}</strong>
-                                                                            <small className="text-muted ms-2">
-                                                                                ({cookieStats.total > 0 ? 
-                                                                                    ((cookieStats.preferences_stats.analytics / cookieStats.total) * 100).toFixed(1) : 0}%)
-                                                                            </small>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div className="d-flex justify-content-between align-items-center mb-3">
-                                                                        <div>
-                                                                            <i className="bi bi-megaphone text-warning me-2"></i>
-                                                                            <span>Cookie Marketing</span>
-                                                                        </div>
-                                                                        <div className="text-end">
-                                                                            <strong>{cookieStats.preferences_stats.marketing.toLocaleString()}</strong>
-                                                                            <small className="text-muted ms-2">
-                                                                                ({cookieStats.total > 0 ? 
-                                                                                    ((cookieStats.preferences_stats.marketing / cookieStats.total) * 100).toFixed(1) : 0}%)
-                                                                            </small>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div className="d-flex justify-content-between align-items-center">
-                                                                        <div>
-                                                                            <i className="bi bi-sliders text-success me-2"></i>
-                                                                            <span>Cookie Preferenze</span>
-                                                                        </div>
-                                                                        <div className="text-end">
-                                                                            <strong>{cookieStats.preferences_stats.preferences.toLocaleString()}</strong>
-                                                                            <small className="text-muted ms-2">
-                                                                                ({cookieStats.total > 0 ? 
-                                                                                    ((cookieStats.preferences_stats.preferences / cookieStats.total) * 100).toFixed(1) : 0}%)
-                                                                            </small>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        
-                                                        {/* Browser e Device */}
-                                                        <div className="col-md-6">
-                                                            <div className="card h-100">
-                                                                <div className="card-header">
-                                                                    <h6 className="mb-0"><i class="bi bi-globe me-2 bg-primary"></i> Browser e Dispositivi</h6>
-                                                                </div>
-                                                                <div className="card-body">
-                                                                    <div className="row">
-                                                                        <div className="col-6">
-                                                                            <h6>Browser</h6>
-                                                                            {Object.entries(cookieStats.browser_stats || {}).map(([browser, count]) => (
-                                                                                <div key={browser} className="d-flex justify-content-between mb-2">
-                                                                                    <span>{browser}</span>
-                                                                                    <span className="badge bg-secondary">{count}</span>
-                                                                                </div>
-                                                                            ))}
-                                                                        </div>
-                                                                        <div className="col-6">
-                                                                            <h6>Dispositivi</h6>
-                                                                            {Object.entries(cookieStats.device_stats || {}).map(([device, count]) => (
-                                                                                <div key={device} className="d-flex justify-content-between mb-2">
-                                                                                    <span>{device}</span>
-                                                                                    <span className="badge bg-info">{count}</span>
-                                                                                </div>
-                                                                            ))}
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    
-                                                    {/* Tabella ultimi consensi */}
-                                                    <div className="row">
-                                                        <div className="col-12">
-                                                            <div className="card">
-                                                                <div className="card-header d-flex justify-content-between align-items-center">
-                                                                    <h6 className="mb-0"><i class="bi bi-clock-fill"></i> Ultimi Consensi Registrati</h6>
-                                                                    <small className="text-muted">Aggiornato: {cookieStats.last_updated}</small>
-                                                                </div>
-                                                                <div className="card-body">
-                                                                    <div className="table-responsive">
-                                                                        <table className="table table-sm table-hover">
-                                                                            <thead>
-                                                                                <tr>
-                                                                                    <th>Data/Ora</th>
-                                                                                    <th>Utente</th>
-                                                                                    <th>Tipo</th>
-                                                                                    <th>Preferenze</th>
-                                                                                    <th>Browser / Dispositivo</th>
-                                                                                </tr>
-                                                                            </thead>
-                                                                            <tbody>
-                                                                                {cookieStats.recent_consents.map((consent, index) => (
-                                                                                    <tr key={index}>
-                                                                                        <td>
-                                                                                            <small>{consent.created_at}</small>
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            {consent.user ? (
-                                                                                                <div>
-                                                                                                    <div className="fw-bold">{consent.user.name}</div>
-                                                                                                    <small className="text-muted">{consent.user.email}</small>
-                                                                                                </div>
-                                                                                            ) : (
-                                                                                                <span className="text-muted">Guest</span>
-                                                                                            )}
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            <span className={`badge ${
-                                                                                                consent.type === 'all' ? 'bg-success' :
-                                                                                                consent.type === 'selected' ? 'bg-warning' : 'bg-danger'
-                                                                                            }`}>
-                                                                                                {consent.type_label}
-                                                                                            </span>
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            <div className="d-flex flex-wrap gap-1">
-                                                                                                {consent.preferences?.analytics && (
-                                                                                                    <span className="badge bg-primary" title="Analytics">A</span>
-                                                                                                )}
-                                                                                                {consent.preferences?.marketing && (
-                                                                                                    <span className="badge bg-warning" title="Marketing">M</span>
-                                                                                                )}
-                                                                                                {consent.preferences?.preferences && (
-                                                                                                    <span className="badge bg-success" title="Preferenze">P</span>
-                                                                                                )}
-                                                                                                {!consent.preferences?.analytics && !consent.preferences?.marketing && !consent.preferences?.preferences && (
-                                                                                                    <small className="text-muted">Solo necessari</small>
-                                                                                                )}
-                                                                                            </div>
-                                                                                        </td>
-                                                                                        <td>
-                                                                                            <small className="d-block">{consent.browser || 'Sconosciuto'}</small>
-                                                                                            <small className="text-muted">{consent.device_type || 'N/D'}</small>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                ))}
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </>
-                                            )}
+                                    </div>
+                                    
+                                    <div className="col-md-3 col-sm-6">
+                                        <div className="stat-card bg-success text-white">
+                                            <div className="stat-icon">
+                                                <i className="bi bi-check-circle-fill"></i>
+                                            </div>
+                                            <div className="stat-content">
+                                                <h3>{((cookieStats.by_type?.all) || 0).toLocaleString()}</h3>
+                                                <p>Accetta Tutto</p>
+                                                <small className="opacity-75">
+                                                    {cookieStats.total > 0 ? 
+                                                        (((cookieStats.by_type?.all || 0) / cookieStats.total) * 100).toFixed(1) : 0}%
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="col-md-3 col-sm-6">
+                                        <div className="stat-card bg-warning text-white">
+                                            <div className="stat-icon">
+                                                <i className="bi bi-sliders"></i>
+                                            </div>
+                                            <div className="stat-content">
+                                                <h3>{((cookieStats.by_type?.selected) || 0).toLocaleString()}</h3>
+                                                <p>Personalizzati</p>
+                                                <small className="opacity-75">
+                                                    {cookieStats.total > 0 ? 
+                                                        (((cookieStats.by_type?.selected || 0) / cookieStats.total) * 100).toFixed(1) : 0}%
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="col-md-3 col-sm-6">
+                                        <div className="stat-card bg-danger text-white">
+                                            <div className="stat-icon">
+                                                <i className="bi bi-x-circle-fill"></i>
+                                            </div>
+                                            <div className="stat-content">
+                                                <h3>{((cookieStats.by_type?.rejected) || 0).toLocaleString()}</h3>
+                                                <p>Rifiuta Tutto</p>
+                                                <small className="opacity-75">
+                                                    {cookieStats.total > 0 ? 
+                                                        (((cookieStats.by_type?.rejected || 0) / cookieStats.total) * 100).toFixed(1) : 0}%
+                                                </small>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    )}
+                                
+                                {/* Timeline giornaliera */}
+                                <div className="row mb-4">
+                                    <div className="col-12">
+                                        <div className="card">
+                                            <div className="card-header">
+                                                <h6 className="mb-0">
+                                                    <i className="bi bi-graph-up me-2"></i>
+                                                    Andamento Giornaliero
+                                                </h6>
+                                            </div>
+                                            <div className="card-body">
+                                                {cookieStats.daily_stats && cookieStats.daily_stats.length > 0 ? (
+                                                    <div className="timeline-chart">
+                                                        {cookieStats.daily_stats.map((day, index) => (
+                                                            <div key={index} className="timeline-day">
+                                                                <div className="timeline-date">
+                                                                    <small>{day.day_name}</small>
+                                                                    <div>{day.label?.split('/')[0] || ''}</div>
+                                                                </div>
+                                                                <div className="timeline-bar">
+                                                                    <div className="progress" style={{ height: '24px' }}>
+                                                                        {day.total > 0 && (
+                                                                            <>
+                                                                                <div 
+                                                                                    className="progress-bar bg-success" 
+                                                                                    style={{ width: `${((day.all || 0) / day.total) * 100}%` }}
+                                                                                    title={`Accetta Tutto: ${day.all || 0}`}
+                                                                                ></div>
+                                                                                <div 
+                                                                                    className="progress-bar bg-warning" 
+                                                                                    style={{ width: `${((day.selected || 0) / day.total) * 100}%` }}
+                                                                                    title={`Personalizzato: ${day.selected || 0}`}
+                                                                                ></div>
+                                                                                <div 
+                                                                                    className="progress-bar bg-danger" 
+                                                                                    style={{ width: `${((day.rejected || 0) / day.total) * 100}%` }}
+                                                                                    title={`Rifiuta: ${day.rejected || 0}`}
+                                                                                ></div>
+                                                                            </>
+                                                                        )}
+                                                                    </div>
+                                                                    <small className="text-center d-block mt-1">
+                                                                        Tot: {day.total || 0}
+                                                                    </small>
+                                                                </div>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                ) : (
+                                                    <div className="text-center py-3">
+                                                        <p className="text-muted">Nessun dato disponibile</p>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                {/* Preferenze attivate */}
+                                <div className="row mb-4">
+                                    <div className="col-md-6">
+                                        <div className="card h-100">
+                                            <div className="card-header">
+                                                <h6 className="mb-0">
+                                                    <i className="bi bi-gear-wide-connected me-2"></i>
+                                                    Preferenze Attivate
+                                                </h6>
+                                            </div>
+                                            <div className="card-body">
+                                                <div className="d-flex justify-content-between align-items-center mb-3">
+                                                    <div>
+                                                        <i className="bi bi-graph-up text-primary me-2"></i>
+                                                        <span>Cookie Analitici</span>
+                                                    </div>
+                                                    <div className="text-end">
+                                                        <strong>{((cookieStats.preferences_stats?.analytics) || 0).toLocaleString()}</strong>
+                                                        <small className="text-muted ms-2">
+                                                            ({cookieStats.total > 0 ? 
+                                                                (((cookieStats.preferences_stats?.analytics || 0) / cookieStats.total) * 100).toFixed(1) : 0}%)
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                                <div className="d-flex justify-content-between align-items-center mb-3">
+                                                    <div>
+                                                        <i className="bi bi-megaphone text-warning me-2"></i>
+                                                        <span>Cookie Marketing</span>
+                                                    </div>
+                                                    <div className="text-end">
+                                                        <strong>{((cookieStats.preferences_stats?.marketing) || 0).toLocaleString()}</strong>
+                                                        <small className="text-muted ms-2">
+                                                            ({cookieStats.total > 0 ? 
+                                                                (((cookieStats.preferences_stats?.marketing || 0) / cookieStats.total) * 100).toFixed(1) : 0}%)
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                                <div className="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <i className="bi bi-sliders text-success me-2"></i>
+                                                        <span>Cookie Preferenze</span>
+                                                    </div>
+                                                    <div className="text-end">
+                                                        <strong>{((cookieStats.preferences_stats?.preferences) || 0).toLocaleString()}</strong>
+                                                        <small className="text-muted ms-2">
+                                                            ({cookieStats.total > 0 ? 
+                                                                (((cookieStats.preferences_stats?.preferences || 0) / cookieStats.total) * 100).toFixed(1) : 0}%)
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    {/* Browser e Dispositivi */}
+                                    <div className="col-md-6">
+                                        <div className="card h-100">
+                                            <div className="card-header">
+                                                <h6 className="mb-0">
+                                                    <i className="bi bi-laptop me-2"></i>
+                                                    Browser e Dispositivi
+                                                </h6>
+                                            </div>
+                                            <div className="card-body">
+                                                <div className="row">
+                                                    <div className="col-6">
+                                                        <h6>
+                                                            <i className="bi bi-browser-chrome me-2"></i>
+                                                            Browser
+                                                        </h6>
+                                                        {Object.entries(cookieStats.browser_stats || {}).length > 0 ? (
+                                                            Object.entries(cookieStats.browser_stats).map(([browser, count]) => (
+                                                                <div key={browser} className="d-flex justify-content-between align-items-center mb-2">
+                                                                    <span className="text-truncate" style={{maxWidth: '70px'}}>
+                                                                        {browser}
+                                                                    </span>
+                                                                    <span className="badge bg-secondary">{count}</span>
+                                                                </div>
+                                                            ))
+                                                        ) : (
+                                                            <p className="text-muted small">Nessun dato</p>
+                                                        )}
+                                                    </div>
+                                                    <div className="col-6">
+                                                        <h6>
+                                                            <i className="bi bi-phone me-2"></i>
+                                                            Dispositivi
+                                                        </h6>
+                                                        {Object.entries(cookieStats.device_stats || {}).length > 0 ? (
+                                                            Object.entries(cookieStats.device_stats).map(([device, count]) => (
+                                                                <div key={device} className="d-flex justify-content-between align-items-center mb-2">
+                                                                    <span>{device}</span>
+                                                                    <span className="badge bg-info">{count}</span>
+                                                                </div>
+                                                            ))
+                                                        ) : (
+                                                            <p className="text-muted small">Nessun dato</p>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                {/* Ultimi consensi */}
+                                <div className="row">
+                                    <div className="col-12">
+                                        <div className="card">
+                                            <div className="card-header d-flex justify-content-between align-items-center">
+                                                <h6 className="mb-0">
+                                                    <i className="bi bi-clock-history me-2"></i>
+                                                    Ultimi Consensi
+                                                </h6>
+                                                <small className="text-muted">
+                                                    Aggiornato: {cookieStats.last_updated || 'Ora'}
+                                                </small>
+                                            </div>
+                                            <div className="card-body">
+                                                {cookieStats.recent_consents && cookieStats.recent_consents.length > 0 ? (
+                                                    <div className="table-responsive">
+                                                        <table className="table table-sm table-hover">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th><i className="bi bi-calendar me-1"></i> Data/Ora</th>
+                                                                    <th><i className="bi bi-tag me-1"></i> Tipo</th>
+                                                                    <th><i className="bi bi-check2-circle me-1"></i> Preferenze</th>
+                                                                    <th><i className="bi bi-browser-chrome me-1"></i> Browser</th>
+                                                                    <th><i className="bi bi-laptop me-1"></i> Dispositivo</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                {(cookieStats.recent_consents || []).map((consent, index) => (
+                                                                    <tr key={index}>
+                                                                        <td>
+                                                                            <small>{consent.created_at || 'N/D'}</small>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span className={`badge ${
+                                                                                (consent.type || '') === 'all' ? 'bg-success' :
+                                                                                (consent.type || '') === 'selected' ? 'bg-warning' : 'bg-danger'
+                                                                            }`}>
+                                                                                <i className={`bi ${
+                                                                                    (consent.type || '') === 'all' ? 'bi-check-circle' :
+                                                                                    (consent.type || '') === 'selected' ? 'bi-sliders' : 'bi-x-circle'
+                                                                                } me-1`}></i>
+                                                                                {consent.type_label || 'Sconosciuto'}
+                                                                            </span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div className="d-flex flex-wrap gap-1">
+                                                                                {(consent.preferences?.analytics) && (
+                                                                                    <span className="badge bg-primary" title="Analytics">
+                                                                                        <i className="bi bi-graph-up"></i>
+                                                                                    </span>
+                                                                                )}
+                                                                                {(consent.preferences?.marketing) && (
+                                                                                    <span className="badge bg-warning" title="Marketing">
+                                                                                        <i className="bi bi-megaphone"></i>
+                                                                                    </span>
+                                                                                )}
+                                                                                {(consent.preferences?.preferences) && (
+                                                                                    <span className="badge bg-success" title="Preferenze">
+                                                                                        <i className="bi bi-sliders"></i>
+                                                                                    </span>
+                                                                                )}
+                                                                                {(!consent.preferences?.analytics && !consent.preferences?.marketing && !consent.preferences?.preferences) && (
+                                                                                    <small className="text-muted">Solo necessari</small>
+                                                                                )}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div className="d-flex align-items-center">
+                                                                                <i className={`bi ${
+                                                                                    (consent.browser || '').includes('Chrome') ? 'bi-browser-chrome text-primary' :
+                                                                                    (consent.browser || '').includes('Firefox') ? 'bi-browser-firefox text-orange' :
+                                                                                    (consent.browser || '').includes('Safari') ? 'bi-browser-safari text-info' :
+                                                                                    (consent.browser || '').includes('Edge') ? 'bi-browser-edge text-primary' :
+                                                                                    'bi-globe text-secondary'
+                                                                                } me-2`}></i>
+                                                                                <span>{consent.browser || 'Sconosciuto'}</span>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div className="d-flex align-items-center">
+                                                                                <i className={`bi ${
+                                                                                    (consent.device_type || '') === 'Mobile' ? 'bi-phone text-info' :
+                                                                                    (consent.device_type || '') === 'Tablet' ? 'bi-tablet text-warning' :
+                                                                                    'bi-laptop text-success'
+                                                                                } me-2`}></i>
+                                                                                <span>{consent.device_type || 'Desktop'}</span>
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                ) : (
+                                                    <div className="text-center py-3">
+                                                        <p className="text-muted">Nessun consenso recente</p>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </>
+                        )}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+)}
 
                     {/* Settings Tab */}
                     {activeTab === "settings" && (
