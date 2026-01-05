@@ -59,13 +59,12 @@ const DashboardAdmin = () => {
     const refreshCookieStats = async () => {
         setIsRefreshing(true);
         try {
-            // USA LA ROUTE CORRETTA: /admin/cookie-stats/data
             const response = await fetch(`/admin/cookie-stats/data?period=${statsPeriod}`, {
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest'
                 },
-                credentials: 'include' // IMPORTANTE per inviare i cookie di sessione
+                credentials: 'include'
             });
             
             console.log('Aggiornamento statistiche:', response.status);
@@ -74,21 +73,21 @@ const DashboardAdmin = () => {
                 const data = await response.json();
                 if (data.success) {
                     setCookieStats(data.stats);
-                    // Mostra notifica di successo
-                    showToast('Statistiche aggiornate con successo!', 'success');
+                    // Notifica semplice
+                    alert('✅ Statistiche aggiornate!');
                 } else {
-                    showToast(data.message || 'Errore nell\'aggiornamento', 'error');
+                    alert('❌ ' + (data.message || 'Errore nell\'aggiornamento'));
                 }
             } else {
                 if (response.status === 401 || response.status === 403) {
-                    showToast('Devi essere autenticato come admin', 'error');
+                    alert('⚠️ Devi essere autenticato come admin');
                 } else {
-                    showToast('Errore del server: ' + response.status, 'error');
+                    alert('❌ Errore del server: ' + response.status);
                 }
             }
         } catch (error) {
             console.error('Errore nell\'aggiornamento:', error);
-            showToast('Errore di connessione', 'error');
+            alert('❌ Errore di connessione');
         } finally {
             setIsRefreshing(false);
         }

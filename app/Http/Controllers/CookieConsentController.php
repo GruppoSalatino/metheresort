@@ -14,26 +14,32 @@ class CookieConsentController extends Controller
     public function track(Request $request)
     {
         try {
+            // Debug: log cosa arriva
+            \Log::info('Cookie track request:', $request->all());
+            
             $validated = $request->validate([
                 'consent_type' => 'required|in:all,selected,rejected',
                 'preferences' => 'required|array',
-                'preferences.necessary' => 'boolean',
-                'preferences.analytics' => 'boolean',
-                'preferences.marketing' => 'boolean',
-                'preferences.preferences' => 'boolean',
             ]);
+            
+            // Assicurati che le preferenze abbiano tutti i campi
+            $preferences = $validated['preferences'];
+            $preferences['necessary'] = $preferences['necessary'] ?? true;
+            $preferences['analytics'] = $preferences['analytics'] ?? false;
+            $preferences['marketing'] = $preferences['marketing'] ?? false;
+            $preferences['preferences'] = $preferences['preferences'] ?? false;
             
             $userAgent = $request->userAgent() ?? 'Unknown';
             
             $consent = CookieConsent::create([
                 'session_id' => session()->getId(),
                 'consent_type' => $validated['consent_type'],
-                'preferences' => $validated['preferences'],
+                'preferences' => $preferences,
                 'user_agent' => $userAgent,
             ]);
             
             // Rileva browser e dispositivo
-            $consent->detectBrowserInfo();
+            $this->detectBrowserInfo($consent);
             $consent->save();
             
             return response()->json([
@@ -43,11 +49,33 @@ class CookieConsentController extends Controller
             ]);
             
         } catch (\Exception $e) {
+            \Log::error('Errore salvataggio cookie: ' . $e->getMessage());
+            \Log::error('Trace: ' . $e->getTraceAsString());
+            
             return response()->json([
                 'success' => false,
-                'message' => 'Errore nel salvataggio'
+                'message' => 'Errore nel salvataggio',
+                'debug' => config('app.debug') ? $e->getMessage() : null
             ], 500);
         }
+    }
+    
+    private function detectBrowserInfo($consent)
+    {
+        $ua = $consent->user_agent ?? '';
+        
+        // Browser detection
+        if (stripos($ua, 'Chrome') !== false) $consent->browser = 'Chrome';
+        elseif (stripos($ua, 'Firefox') !== false) $consent->browser = 'Firefox';
+        elseif (stripos($ua, 'Safari') !== false && stripos($ua, 'Chrome') === false) $consent->browser = 'Safari';
+        elseif (stripos($ua, 'Edge') !== false) $consent->browser = 'Edge';
+        elseif (stripos($ua, 'Opera') !== false) $consent->browser = 'Opera';
+        else $consent->browser = 'Altro';
+        
+        // Device type
+        if (stripos($ua, 'Mobile') !== false) $consent->device_type = 'Mobile';
+        elseif (stripos($ua, 'Tablet') !== false) $consent->device_type = 'Tablet';
+        else $consent->device_type = 'Desktop';
     }
     
     /**
@@ -55,18 +83,32 @@ class CookieConsentController extends Controller
      */
     public function getStats(Request $request)
     {
+        // Verifica che l'utente sia admin
         if (!Auth::check() || !Auth::user()->is_admin) {
             return response()->json(['error' => 'Non autorizzato'], 403);
         }
         
-        $period = $request->get('period', '7days');
-        $days = $period === '30days' ? 30 : 7;
-        
-        return response()->json([
-            'success' => true,
-            'stats' => $this->calculateStats($days),
-            'last_updated' => now()->toDateTimeString(),
-        ]);
+        try {
+            $period = $request->get('period', '7days');
+            $days = $period === '30days' ? 30 : 7;
+            
+            $stats = $this->calculateStats($days);
+            
+            return response()->json([
+                'success' => true,
+                'stats' => $stats,
+                'last_updated' => now()->toDateTimeString(),
+            ]);
+            
+        } catch (\Exception $e) {
+            \Log::error('Errore getStats: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nel recupero statistiche',
+                'debug' => config('app.debug') ? $e->getMessage() : null
+            ], 500);
+        }
     }
     
     private function calculateStats($days = 7)
