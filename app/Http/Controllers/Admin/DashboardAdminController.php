@@ -52,6 +52,7 @@ class DashboardAdminController extends Controller
         try {
             $total = CookieConsent::count();
             
+            // AGGIUNTE: daily_stats, recent_consents, browser_stats, device_stats, last_updated
             return [
                 'total' => $total,
                 'by_type' => [
@@ -64,9 +65,14 @@ class DashboardAdminController extends Controller
                     'marketing' => CookieConsent::where('preferences->marketing', true)->count(),
                     'preferences' => CookieConsent::where('preferences->preferences', true)->count(),
                 ],
+                'daily_stats' => $this->getDailyStats(7), // AGGIUNTO
+                'recent_consents' => $this->getRecentConsents(10), // AGGIUNTO
+                'browser_stats' => $this->getBrowserStats(), // AGGIUNTO
+                'device_stats' => $this->getDeviceStats(), // AGGIUNTO
                 'today' => CookieConsent::whereDate('created_at', today())->count(),
                 'last_7_days' => CookieConsent::where('created_at', '>=', now()->subDays(7))->count(),
                 'last_30_days' => CookieConsent::where('created_at', '>=', now()->subDays(30))->count(),
+                'last_updated' => now()->format('d/m/Y H:i:s'), // AGGIUNTO
             ];
         } catch (\Exception $e) {
             return $this->getEmptyStats();
@@ -75,13 +81,94 @@ class DashboardAdminController extends Controller
     
     private function getEmptyStats()
     {
+        // AGGIUNTE: campi mancanti con valori vuoti
         return [
             'total' => 0,
             'by_type' => ['all' => 0, 'selected' => 0, 'rejected' => 0],
             'preferences_stats' => ['analytics' => 0, 'marketing' => 0, 'preferences' => 0],
+            'daily_stats' => [], // AGGIUNTO
+            'recent_consents' => [], // AGGIUNTO
+            'browser_stats' => [], // AGGIUNTO
+            'device_stats' => [], // AGGIUNTO
             'today' => 0,
             'last_7_days' => 0,
             'last_30_days' => 0,
+            'last_updated' => now()->format('d/m/Y H:i:s'), // AGGIUNTO
         ];
+    }
+    
+    // AGGIUNTE: Nuove funzioni helper
+    
+    private function getDailyStats($days)
+    {
+        $stats = [];
+        
+        for ($i = $days - 1; $i >= 0; $i--) {
+            $date = now()->subDays($i);
+            $dateStr = $date->format('Y-m-d');
+            
+            $dayData = CookieConsent::whereDate('created_at', $dateStr)
+                ->selectRaw('consent_type, COUNT(*) as count')
+                ->groupBy('consent_type')
+                ->get()
+                ->pluck('count', 'consent_type');
+            
+            $stats[] = [
+                'date' => $dateStr,
+                'label' => $date->format('d/m'),
+                'day_name' => $this->getDayName($date),
+                'total' => $dayData->sum(),
+                'all' => $dayData['all'] ?? 0,
+                'selected' => $dayData['selected'] ?? 0,
+                'rejected' => $dayData['rejected'] ?? 0,
+            ];
+        }
+        
+        return $stats;
+    }
+    
+    private function getRecentConsents($limit)
+    {
+        return CookieConsent::latest()
+            ->take($limit)
+            ->get()
+            ->map(function ($consent) {
+                return [
+                    'id' => $consent->id,
+                    'type' => $consent->consent_type,
+                    'type_label' => $consent->consent_type_label,
+                    'preferences' => $consent->preferences,
+                    'browser' => $consent->browser ?? 'Sconosciuto',
+                    'device_type' => $consent->device_type ?? 'Desktop',
+                    'created_at' => $consent->created_at->format('d/m/Y H:i'),
+                ];
+            });
+    }
+    
+    private function getBrowserStats()
+    {
+        return CookieConsent::selectRaw('browser, COUNT(*) as count')
+            ->whereNotNull('browser')
+            ->groupBy('browser')
+            ->orderBy('count', 'desc')
+            ->get()
+            ->pluck('count', 'browser')
+            ->toArray();
+    }
+    
+    private function getDeviceStats()
+    {
+        return CookieConsent::selectRaw('device_type, COUNT(*) as count')
+            ->whereNotNull('device_type')
+            ->groupBy('device_type')
+            ->get()
+            ->pluck('count', 'device_type')
+            ->toArray();
+    }
+    
+    private function getDayName($date)
+    {
+        $days = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+        return $days[$date->dayOfWeek] ?? $date->format('D');
     }
 }

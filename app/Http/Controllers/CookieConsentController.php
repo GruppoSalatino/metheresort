@@ -4,19 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Models\CookieConsent;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Auth;
 
 class CookieConsentController extends Controller
 {
     /**
-     * Salva il consenso cookie (accesso pubblico)
+     * Salva il consenso cookie
      */
     public function track(Request $request)
     {
         try {
-            // Validazione
             $validated = $request->validate([
                 'consent_type' => 'required|in:all,selected,rejected',
                 'preferences' => 'required|array',
@@ -26,23 +23,23 @@ class CookieConsentController extends Controller
                 'preferences.preferences' => 'boolean',
             ]);
             
-            // Prepara i dati
-            $data = [
+            $userAgent = $request->userAgent() ?? 'Unknown';
+            
+            $consent = CookieConsent::create([
                 'session_id' => session()->getId(),
                 'consent_type' => $validated['consent_type'],
-                'preferences' => json_encode($validated['preferences']),
-                'user_agent' => $request->userAgent() ?? 'Unknown',
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
+                'preferences' => $validated['preferences'],
+                'user_agent' => $userAgent,
+            ]);
             
-            // Salva nel database
-            $id = DB::table('cookie_consents')->insertGetId($data);
+            // Rileva browser e dispositivo
+            $consent->detectBrowserInfo();
+            $consent->save();
             
             return response()->json([
                 'success' => true,
                 'message' => 'Consenso salvato',
-                'consent_id' => $id,
+                'consent_id' => $consent->id,
             ]);
             
         } catch (\Exception $e) {
@@ -54,11 +51,10 @@ class CookieConsentController extends Controller
     }
     
     /**
-     * Ottiene le statistiche per il pannello admin
+     * Statistiche per admin
      */
     public function getStats(Request $request)
     {
-        // Verifica che l'utente sia admin
         if (!Auth::check() || !Auth::user()->is_admin) {
             return response()->json(['error' => 'Non autorizzato'], 403);
         }
@@ -66,44 +62,43 @@ class CookieConsentController extends Controller
         $period = $request->get('period', '7days');
         $days = $period === '30days' ? 30 : 7;
         
-        $stats = $this->calculateStats($days);
-        
         return response()->json([
             'success' => true,
-            'stats' => $stats,
+            'stats' => $this->calculateStats($days),
             'last_updated' => now()->toDateTimeString(),
         ]);
     }
     
-    /**
-     * Calcola tutte le statistiche
-     */
     private function calculateStats($days = 7)
     {
-        // Se la tabella non esiste, ritorna statistiche vuote
-        if (!Schema::hasTable('cookie_consents')) {
-            return $this->getEmptyStats();
-        }
-        
-        // Totali
         $total = CookieConsent::count();
         
-        // Per tipo di consenso
-        $byType = [
-            'all' => CookieConsent::where('consent_type', 'all')->count(),
-            'selected' => CookieConsent::where('consent_type', 'selected')->count(),
-            'rejected' => CookieConsent::where('consent_type', 'rejected')->count(),
+        return [
+            'total' => $total,
+            'by_type' => [
+                'all' => CookieConsent::where('consent_type', 'all')->count(),
+                'selected' => CookieConsent::where('consent_type', 'selected')->count(),
+                'rejected' => CookieConsent::where('consent_type', 'rejected')->count(),
+            ],
+            'preferences_stats' => [
+                'analytics' => CookieConsent::where('preferences->analytics', true)->count(),
+                'marketing' => CookieConsent::where('preferences->marketing', true)->count(),
+                'preferences' => CookieConsent::where('preferences->preferences', true)->count(),
+            ],
+            'daily_stats' => $this->getDailyStats($days),
+            'recent_consents' => $this->getRecentConsents(10),
+            'browser_stats' => $this->getBrowserStats(),
+            'device_stats' => $this->getDeviceStats(),
+            'today' => CookieConsent::whereDate('created_at', today())->count(),
+            'last_7_days' => CookieConsent::where('created_at', '>=', now()->subDays(7))->count(),
+            'last_30_days' => CookieConsent::where('created_at', '>=', now()->subDays(30))->count(),
         ];
+    }
+    
+    private function getDailyStats($days)
+    {
+        $stats = [];
         
-        // Preferenze attivate
-        $preferencesStats = [
-            'analytics' => CookieConsent::where('preferences->analytics', true)->count(),
-            'marketing' => CookieConsent::where('preferences->marketing', true)->count(),
-            'preferences' => CookieConsent::where('preferences->preferences', true)->count(),
-        ];
-        
-        // Statistiche giornaliere
-        $dailyStats = [];
         for ($i = $days - 1; $i >= 0; $i--) {
             $date = now()->subDays($i);
             $dateStr = $date->format('Y-m-d');
@@ -114,7 +109,7 @@ class CookieConsentController extends Controller
                 ->get()
                 ->pluck('count', 'consent_type');
             
-            $dailyStats[] = [
+            $stats[] = [
                 'date' => $dateStr,
                 'label' => $date->format('d/m'),
                 'day_name' => $this->getDayName($date),
@@ -125,116 +120,51 @@ class CookieConsentController extends Controller
             ];
         }
         
-        // Ultimi consensi
-        $recentConsents = CookieConsent::latest()
-            ->take(10)
+        return $stats;
+    }
+    
+    private function getRecentConsents($limit)
+    {
+        return CookieConsent::latest()
+            ->take($limit)
             ->get()
             ->map(function ($consent) {
                 return [
                     'id' => $consent->id,
                     'type' => $consent->consent_type,
-                    'type_label' => $this->getConsentTypeLabel($consent->consent_type),
+                    'type_label' => $consent->consent_type_label,
                     'preferences' => $consent->preferences,
-                    'user_agent' => $consent->user_agent,
+                    'browser' => $consent->browser ?? 'Sconosciuto',
+                    'device_type' => $consent->device_type ?? 'Desktop',
                     'created_at' => $consent->created_at->format('d/m/Y H:i'),
                 ];
             });
-        
-        return [
-            'total' => $total,
-            'today' => CookieConsent::whereDate('created_at', today())->count(),
-            'yesterday' => CookieConsent::whereDate('created_at', today()->subDay())->count(),
-            'last_7_days' => CookieConsent::where('created_at', '>=', now()->subDays(7))->count(),
-            'last_30_days' => CookieConsent::where('created_at', '>=', now()->subDays(30))->count(),
-            'by_type' => $byType,
-            'preferences_stats' => $preferencesStats,
-            'daily_stats' => $dailyStats,
-            'recent_consents' => $recentConsents,
-            'last_updated' => now()->format('d/m/Y H:i:s'),
-        ];
     }
     
-    /**
-     * Statistiche vuote se non ci sono dati
-     */
-    private function getEmptyStats()
+    private function getBrowserStats()
     {
-        return [
-            'total' => 0,
-            'today' => 0,
-            'yesterday' => 0,
-            'last_7_days' => 0,
-            'last_30_days' => 0,
-            'by_type' => ['all' => 0, 'selected' => 0, 'rejected' => 0],
-            'preferences_stats' => ['analytics' => 0, 'marketing' => 0, 'preferences' => 0],
-            'daily_stats' => [],
-            'recent_consents' => [],
-            'last_updated' => now()->format('d/m/Y H:i:s'),
-        ];
+        return CookieConsent::selectRaw('browser, COUNT(*) as count')
+            ->whereNotNull('browser')
+            ->groupBy('browser')
+            ->orderBy('count', 'desc')
+            ->get()
+            ->pluck('count', 'browser')
+            ->toArray();
     }
     
-    /**
-     * Nome del giorno della settimana
-     */
+    private function getDeviceStats()
+    {
+        return CookieConsent::selectRaw('device_type, COUNT(*) as count')
+            ->whereNotNull('device_type')
+            ->groupBy('device_type')
+            ->get()
+            ->pluck('count', 'device_type')
+            ->toArray();
+    }
+    
     private function getDayName($date)
     {
         $days = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
         return $days[$date->dayOfWeek] ?? $date->format('D');
-    }
-    
-    /**
-     * Etichetta per tipo di consenso
-     */
-    private function getConsentTypeLabel($type)
-    {
-        return [
-            'all' => 'Accetta Tutto',
-            'selected' => 'Personalizzato',
-            'rejected' => 'Rifiuta Tutto'
-        ][$type] ?? $type;
-    }
-    
-    /**
-     * Export dati (solo admin)
-     */
-    public function export(Request $request)
-    {
-        if (!Auth::check() || !Auth::user()->is_admin) {
-            abort(403);
-        }
-        
-        $consents = CookieConsent::latest()->get();
-        
-        $filename = 'cookie-consents-' . date('Y-m-d') . '.csv';
-        $headers = [
-            'Content-Type' => 'text/csv',
-            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
-        ];
-        
-        $callback = function() use ($consents) {
-            $file = fopen('php://output', 'w');
-            
-            fputcsv($file, [
-                'ID', 'Data', 'Tipo Consenso', 'Analytics', 'Marketing', 
-                'Preferenze', 'Session ID', 'User Agent'
-            ]);
-            
-            foreach ($consents as $consent) {
-                fputcsv($file, [
-                    $consent->id,
-                    $consent->created_at->format('d/m/Y H:i'),
-                    $consent->consent_type_label,
-                    $consent->preferences['analytics'] ? 'SI' : 'NO',
-                    $consent->preferences['marketing'] ? 'SI' : 'NO',
-                    $consent->preferences['preferences'] ? 'SI' : 'NO',
-                    $consent->session_id,
-                    $consent->user_agent,
-                ]);
-            }
-            
-            fclose($file);
-        };
-        
-        return response()->stream($callback, 200, $headers);
     }
 }
