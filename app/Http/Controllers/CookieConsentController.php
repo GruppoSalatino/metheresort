@@ -28,7 +28,6 @@ class CookieConsentController extends Controller
             // Accetta sia JSON che FormData
             $consentType = $request->input('consent_type');
             $preferences = $request->input('preferences');
-            $pageUrl = $request->input('page_url', $request->header('referer', '/'));
             
             // Se preferences è una stringa JSON, decodificala
             if (is_string($preferences)) {
@@ -48,9 +47,7 @@ class CookieConsentController extends Controller
                 'session_id' => session()->getId(),
                 'consent_type' => $consentType,
                 'preferences' => json_encode($preferences ?? []),
-                'ip_address' => $request->ip(),
                 'user_agent' => $request->userAgent() ?? 'Unknown',
-                'page_url' => $pageUrl,
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
@@ -92,10 +89,8 @@ class CookieConsentController extends Controller
                 $table->id();
                 $table->string('session_id')->nullable();
                 $table->enum('consent_type', ['all', 'selected', 'rejected']);
-                $table->text('preferences')->nullable(); // Usa TEXT invece di JSON
-                $table->string('ip_address', 45)->nullable();
+                $table->text('preferences')->nullable();
                 $table->text('user_agent')->nullable();
-                $table->string('page_url')->nullable();
                 $table->timestamps();
                 
                 $table->index('session_id');

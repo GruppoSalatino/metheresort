@@ -128,8 +128,6 @@ class DashboardAdminController extends Controller
                     'type' => $consent->consent_type,
                     'type_label' => $this->getConsentTypeLabel($consent->consent_type),
                     'preferences' => $consent->preferences,
-                    'ip_address' => $consent->ip_address,
-                    'page_url' => $consent->page_url,
                     'user_name' => $consent->user?->name,
                     'user_email' => $consent->user?->email,
                     'created_at' => $consent->created_at->format('d/m/Y H:i'),

@@ -15,9 +15,7 @@ return new class extends Migration
                 $table->string('user_id')->nullable()->index(); 
                 $table->enum('consent_type', ['all', 'selected', 'rejected']);
                 $table->json('preferences');
-                $table->string('ip_address', 45)->nullable();
                 $table->text('user_agent')->nullable();
-                $table->string('page_url')->nullable();
                 $table->string('country')->nullable(); 
                 $table->string('browser')->nullable(); 
                 $table->string('device_type')->nullable(); 

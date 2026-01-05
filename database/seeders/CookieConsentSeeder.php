@@ -22,9 +22,7 @@ class CookieConsentSeeder extends Seeder
                 'session_id' => 'test_session_'.$i,
                 'consent_type' => $consents[array_rand($consents)][0],
                 'preferences' => $consents[array_rand($consents)][1],
-                'ip_address' => '192.168.1.'.rand(1, 255),
                 'user_agent' => 'Mozilla/5.0 Test Browser',
-                'page_url' => '/test-page-'.rand(1, 10),
                 'created_at' => now()->subDays(rand(0, 30)),
             ]);
         }
