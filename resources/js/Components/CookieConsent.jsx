@@ -65,7 +65,7 @@ const CookieConsent = () => {
                 setPreferences(parsedPrefs);
                 loadScripts(parsedPrefs);
             } catch (error) {
-                console.error('Errore nel parsing delle preferenze cookie:', error);
+                // Errore silenzioso nel parsing delle preferenze
                 setShowBanner(true);
             }
         }
@@ -86,12 +86,9 @@ const CookieConsent = () => {
 
     // Funzione per salvare i dati sul server
     const saveCookieConsentToServer = async (prefs, consentType) => {
-        console.log('🔄 Salvataggio consenso cookie...', { prefs, consentType });
-        
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
         
         if (!csrfToken) {
-            console.error('❌ CSRF Token non trovato!');
             return false;
         }
         
@@ -103,8 +100,6 @@ const CookieConsent = () => {
         
         for (const endpoint of endpoints) {
             try {
-                console.log(`🔍 Tentativo con endpoint: ${endpoint}`);
-                
                 const response = await fetch(endpoint, {
                     method: 'POST',
                     headers: {
@@ -120,30 +115,17 @@ const CookieConsent = () => {
                     credentials: 'same-origin'
                 });
                 
-                console.log(`📤 Risposta da ${endpoint}:`, {
-                    status: response.status,
-                    ok: response.ok
-                });
-                
                 if (response.ok) {
-                    const result = await response.json();
-                    console.log('✅ Consenso salvato:', result);
                     return true;
-                } else {
-                    const errorText = await response.text();
-                    console.warn(`⚠️ Endpoint ${endpoint} fallito:`, errorText);
-                    // Prova il prossimo endpoint
                 }
                 
             } catch (error) {
-                console.error(`❌ Errore con endpoint ${endpoint}:`, error);
                 // Prova il prossimo endpoint
+                continue;
             }
         }
         
         // Se tutti gli endpoint falliscono, prova con FormData come fallback
-        console.log('🔄 Tentativo fallback con FormData...');
-        
         try {
             const formData = new FormData();
             formData.append('consent_type', consentType);
@@ -158,11 +140,10 @@ const CookieConsent = () => {
             });
             
             if (response.ok) {
-                console.log('✅ Fallback riuscito');
                 return true;
             }
         } catch (fallbackError) {
-            console.error('❌ Fallback fallito:', fallbackError);
+            // Errore silenzioso nel fallback
         }
         
         return false;
@@ -211,7 +192,7 @@ const CookieConsent = () => {
             document.cookie = `cookie_preferences=${encodeURIComponent(JSON.stringify(prefs))}; ${cookieOptions}`;
             
             // 3. Salva sul server (senza attendere)
-            saveCookieConsentToServer(prefs, consentType).catch(console.error);
+            saveCookieConsentToServer(prefs, consentType);
             
             // 4. Carica gli script appropriati
             loadScripts(prefs);
@@ -220,12 +201,8 @@ const CookieConsent = () => {
             handleClose();
             handleCloseModal();
             
-            // 6. Notifica l'utente (opzionale)
-            console.log(`✅ Preferenze cookie salvate: ${consentType}`);
-            
         } catch (error) {
-            console.error('❌ Errore nel salvataggio delle preferenze:', error);
-            // Mostra un messaggio di errore all'utente se necessario
+            // Errore silenzioso nel salvataggio
         } finally {
             setIsSaving(false);
         }
@@ -302,9 +279,8 @@ const CookieConsent = () => {
                 });
                 
                 window.gaLoaded = true;
-                console.log('✅ Google Analytics caricato');
             } catch (error) {
-                console.error('❌ Errore nel caricamento di Google Analytics:', error);
+                // Errore silenzioso nel caricamento GA
             }
         }
 
@@ -344,9 +320,8 @@ const CookieConsent = () => {
                 document.body.appendChild(noscript);
                 
                 window.fbqLoaded = true;
-                console.log('✅ Facebook Pixel caricato');
             } catch (error) {
-                console.error('❌ Errore nel caricamento di Facebook Pixel:', error);
+                // Errore silenzioso nel caricamento Facebook Pixel
             }
         }
 
@@ -354,7 +329,6 @@ const CookieConsent = () => {
         if (prefs.preferences && !window.prefsLoaded) {
             try {
                 // Esempio: carica script per tema scuro, lingua, ecc.
-                console.log('⚙️ Script preferenze caricati');
                 
                 // Esempio: applica tema salvato
                 const savedTheme = localStorage.getItem('metheresort_theme');
@@ -365,7 +339,7 @@ const CookieConsent = () => {
                 
                 window.prefsLoaded = true;
             } catch (error) {
-                console.error('❌ Errore nel caricamento script preferenze:', error);
+                // Errore silenzioso nel caricamento script preferenze
             }
         }
     };
@@ -395,6 +369,15 @@ const CookieConsent = () => {
         <>
             {showBanner && (
                 <div className={`cookie-consent ${isHiding ? 'hiding' : ''}`}>
+                    {/* Bottone X per chiudere */}
+                    <button 
+                        className="cookie-close-btn"
+                        onClick={handleClose}
+                        aria-label="Chiudi banner cookie"
+                        disabled={isSaving}
+                    >
+                        <i className="fas fa-times"></i>
+                    </button>
                     <div className="cookie-banner">
                         <div className="cookie-header">
                             <div className="cookie-icon">
