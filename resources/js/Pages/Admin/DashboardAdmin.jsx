@@ -74,9 +74,13 @@ const DashboardAdmin = () => {
     const [statsPeriod, setStatsPeriod] = useState("7days");
     const [isRefreshing, setIsRefreshing] = useState(false);
     const refreshTimeoutRef = useRef(null);
+    const isManualRefreshRef = useRef(false); // Nuovo ref per tracciare refresh manuale
 
-    const refreshCookieStats = async () => {
+    const refreshCookieStats = async (isManual = false) => {
         if (isRefreshing) return;
+        
+        // Imposta se è un refresh manuale
+        isManualRefreshRef.current = isManual;
         
         // Cancella timeout precedente
         if (refreshTimeoutRef.current) {
@@ -94,7 +98,7 @@ const DashboardAdmin = () => {
                 credentials: 'include'
             });
             
-            console.log('Aggiornamento statistiche:', response.status);
+            console.log('Aggiornamento statistiche:', response.status, isManual ? '(MANUALE)' : '(AUTO)');
             
             if (response.ok) {
                 const data = await response.json();
@@ -121,9 +125,18 @@ const DashboardAdmin = () => {
                     localStorage.setItem('cookie_stats', JSON.stringify(updatedStats));
                     localStorage.setItem('cookie_stats_timestamp', Date.now().toString());
                     
-                    toast.success('Statistiche aggiornate!');
+                    // Mostra toast solo se è un refresh MANUALE
+                    if (isManualRefreshRef.current) {
+                        toast.success('Statistiche aggiornate!');
+                    }
+                    
+                    // Resetta il flag dopo il successo
+                    isManualRefreshRef.current = false;
+                    
                 } else {
+                    // Mostra errore sempre (sia manuale che automatico)
                     toast.error(data.message || 'Errore nell\'aggiornamento');
+                    isManualRefreshRef.current = false;
                 }
             } else {
                 if (response.status === 401 || response.status === 403) {
@@ -131,16 +144,18 @@ const DashboardAdmin = () => {
                 } else {
                     toast.error(`Errore del server: ${response.status}`);
                 }
+                isManualRefreshRef.current = false;
             }
         } catch (error) {
             console.error('Errore nell\'aggiornamento:', error);
             toast.error('Errore di connessione');
+            isManualRefreshRef.current = false;
         } finally {
             setIsRefreshing(false);
         }
     };
 
-    // Carica le statistiche dal localStorage all'inizio se disponibili
+    // Carica le statistiche dal localStorage all'inizio se disponibili - SENZA TOAST
     useEffect(() => {
         // Controlla se ci sono statistiche salvate nel localStorage
         const savedStats = localStorage.getItem('cookie_stats');
@@ -155,7 +170,6 @@ const DashboardAdmin = () => {
             if (hoursDiff < 1) {
                 try {
                     const parsedStats = JSON.parse(savedStats);
-                    console.log('Caricando statistiche dal localStorage:', parsedStats);
                     setCookieStats(prev => ({
                         ...prev,
                         ...parsedStats
@@ -166,16 +180,16 @@ const DashboardAdmin = () => {
             }
         }
         
-        // Fai un refresh iniziale quando si entra nella tab cookie
+        // Fai un refresh iniziale quando si entra nella tab cookie - SENZA TOAST
         if (activeTab === "cookie_stats") {
-            refreshCookieStats();
+            refreshCookieStats(false); // false = non manuale, quindi no toast
         }
     }, [activeTab]);
 
-    // Aggiorna le statistiche quando cambia il periodo
+    // Aggiorna le statistiche quando cambia il periodo - SENZA TOAST
     useEffect(() => {
         if (activeTab === "cookie_stats") {
-            refreshCookieStats();
+            refreshCookieStats(false); // false = non manuale, quindi no toast
         }
     }, [statsPeriod]);
 
@@ -1591,7 +1605,7 @@ const DashboardAdmin = () => {
                                             <div className="d-flex gap-2">
                                                 <button 
                                                     className="btn btn-sm btn-outline-primary"
-                                                    onClick={() => refreshCookieStats()}
+                                                    onClick={() => refreshCookieStats(true)}
                                                     disabled={isRefreshing}
                                                 >
                                                     {isRefreshing ? (
