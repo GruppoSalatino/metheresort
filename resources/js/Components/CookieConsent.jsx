@@ -1,6 +1,6 @@
 // resources/js/Components/CookieConsent.jsx
 import React, { useState, useEffect } from 'react';
-import './css/cookie-consent.css';
+import './css/CookieConsent.css';
 
 const CookieConsent = () => {
     const [showBanner, setShowBanner] = useState(false);
