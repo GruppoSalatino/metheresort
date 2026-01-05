@@ -53,11 +53,8 @@ const CookieConsent = () => {
         const savedPrefs = localStorage.getItem('metheresort_cookie_prefs');
         
         if (!savedConsent) {
-            // Nessun consenso salvato, mostra il banner dopo un breve ritardo
-            const timer = setTimeout(() => {
-                setShowBanner(true);
-            }, 1000);
-            return () => clearTimeout(timer);
+            // Mostra subito il banner senza delay
+            setShowBanner(true);
         } else if (savedPrefs) {
             // Consenso già dato, carica le preferenze
             try {
@@ -65,7 +62,7 @@ const CookieConsent = () => {
                 setPreferences(parsedPrefs);
                 loadScripts(parsedPrefs);
             } catch (error) {
-                // Errore silenzioso nel parsing delle preferenze
+                // Se c'è errore nei dati salvati, mostra banner
                 setShowBanner(true);
             }
         }
