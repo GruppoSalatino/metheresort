@@ -51,28 +51,23 @@ const CookieConsent = () => {
     useEffect(() => {
         const savedConsent = localStorage.getItem('metheresort_cookie_consent');
         const savedPrefs = localStorage.getItem('metheresort_cookie_prefs');
-        
-        if (!savedConsent) {
-            // Nessun consenso salvato, mostra il banner dopo un piccolo delay
-            const timer = setTimeout(() => {
-                console.log('Nessun consenso trovato, mostro banner automaticamente');
+
+        if (!savedConsent || !savedPrefs) {
+            setTimeout(() => {
                 setShowBanner(true);
-            }, 1000); // 1 secondo di delay
-            return () => clearTimeout(timer);
-        } else if (savedPrefs) {
-            // Consenso già dato, carica le preferenze
-            try {
-                const parsedPrefs = JSON.parse(savedPrefs);
-                setPreferences(parsedPrefs);
-                loadScripts(parsedPrefs);
-                console.log('Consenso già dato, preferenze caricate:', parsedPrefs);
-            } catch (error) {
-                console.error('Errore nel parsing delle preferenze cookie:', error);
-                // Mostra banner se c'è errore
-                setTimeout(() => setShowBanner(true), 1000);
-            }
+            }, 500);
+            return;
+        }
+
+        try {
+            const parsedPrefs = JSON.parse(savedPrefs);
+            setPreferences(parsedPrefs);
+            loadScripts(parsedPrefs);
+        } catch {
+            setShowBanner(true);
         }
     }, []);
+
 
     // Gestione scroll quando il modal è aperto
     useEffect(() => {
@@ -345,10 +340,10 @@ const CookieConsent = () => {
                             <i className="fas fa-times"></i>
                         </button>
                         
-                        <div className="cookie-content">
+                        <div className="cookie-content ">
                             <div className="cookie-header">
                                 <div className="cookie-icon">
-                                    <i className="fas fa-cookie-bite"></i>
+                                   <i className="fa-solid fa-cookie-bite"></i>
                                 </div>
                                 <h5>Gestione Cookie</h5>
                             </div>

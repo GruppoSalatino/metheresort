@@ -5,6 +5,7 @@
    ============================================ */
 
 .cookie-consent {
+    font-family: "Playfair Display", serif;
     position: fixed;
     bottom: 0;
     left: 0;
@@ -98,9 +99,7 @@
 }
 
 .cookie-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    translate: calc(-50%, -50%);
     gap: 30px;
 }
 
@@ -125,7 +124,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(202, 227, 247, 0.8);
     backdrop-filter: blur(10px);
 }
 
@@ -144,14 +142,21 @@
 
 .cookie-text {
     flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 15px;
 }
 
 .cookie-text p {
     color: #666;
     font-size: 0.95rem;
     line-height: 1.6;
-    margin: 0 0 10px 0;
+    margin: 0;
     font-weight: 400;
+    max-width: 600px;
 }
 
 .cookie-link {
@@ -305,6 +310,7 @@
 
 /* Modal container */
 .cookie-modal {
+    font-family: 'Playfair Display', serif;
     background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
     border-radius: 20px;
     width: 100%;
