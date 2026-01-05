@@ -48,13 +48,11 @@ Route::middleware('auth')->group(function () {
 });
 
 // --- COOKIE CONSENT (PUBBLICO) ---
-Route::middleware(['web'])->group(function () {
-    // Route per salvare i consensi (accesso pubblico)
-    Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
+// Route per salvare i consensi (accesso pubblico) - SEMPLIFICATA
+Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
     
-    // Route API per compatibilità
-    Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
-});
+// Route API per compatibilità (se necessario)
+Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track'])->name('api.cookie.track');
 
 // --- ADMIN ---
 // Login admin
@@ -67,18 +65,15 @@ Route::prefix('admin')->group(function () {
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard principale
     Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');
-    Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard.alt');
-    
-    // API statistiche cookie (SOLO ADMIN)
-    Route::get('/cookie-stats/data', [CookieConsentController::class, 'getStats'])
-        ->name('cookie.stats.data');
-    
-    // Export dati cookie (SOLO ADMIN)
-    Route::get('/cookie-export', [CookieConsentController::class, 'export'])
-        ->name('cookie.export');
     
     // Logout admin
     Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
+    
+    // API statistiche cookie
+    Route::get('/cookie-stats/data', [CookieConsentController::class, 'getStats'])->name('cookie.stats.data');
+    
+    // Export dati cookie
+    Route::get('/cookie-export', [CookieConsentController::class, 'export'])->name('cookie.export');
     
     // Gestione profilo
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
