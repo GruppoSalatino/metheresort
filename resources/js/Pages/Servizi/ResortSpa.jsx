@@ -4,6 +4,7 @@ import Navbar from "../../Components/Navbar";
 import ModalBooking from "../../Components/ModalBooking";
 import Footer from "../../Components/Footer";
 import CtaBookingBtn from "../../Components/CtaBookingBtn";
+import CookieConsent from '../Components/CookieConsent';
 import './css/ResortSpaPage.css';
 
 // Import dei file di traduzione
@@ -46,6 +47,7 @@ const ResortSpa = () => {
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
+      <CookieConsent />
 
       {/* Hero Section */}
       <section className="spa-hero">

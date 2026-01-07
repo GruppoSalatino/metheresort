@@ -5,6 +5,7 @@ import ModalBooking from "../../Components/ModalBooking";
 import Testimonials from "../../Components/Testimonies";
 import Footer from "../../Components/Footer";
 import CtaBookingBtn from "../../Components/CtaBookingBtn";
+import CookieConsent from '../Components/CookieConsent';
 import "./css/Villette.css";
 
 // Import statico traduzioni per evitare dynamic import problematici in build
@@ -100,6 +101,7 @@ const Malvasia = () => {
             <Navbar />
             <ModalBooking />
             <CtaBookingBtn />
+            <CookieConsent />
 
             {/* HERO */}
             <section

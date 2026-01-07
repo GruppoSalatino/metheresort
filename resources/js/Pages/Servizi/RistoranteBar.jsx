@@ -7,6 +7,7 @@ import Navbar from "../../Components/Navbar";
 import ModalBooking from "../../Components/ModalBooking";
 import Footer from "../../Components/Footer";
 import CtaBookingBtn from "../../Components/CtaBookingBtn";
+import CookieConsent from '../Components/CookieConsent';
 import './css/RistoranteBarPage.css';
 
 // Import dei file di traduzione
@@ -344,6 +345,7 @@ const RistoranteBar = () => {
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
+      <CookieConsent />
 
       {/* Hero Section */}
       <section className="restaurant-hero">
