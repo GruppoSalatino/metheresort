@@ -376,21 +376,6 @@ const ContattiPage = () => {
           property="og:image"
           content="https://www.metheresort.it/images/og-contatti.jpg"
         />
-
-        {/* Schema Local Business */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Resort",
-            "name": "Methe Resort",
-            "url": "https://www.metheresort.it",
-            "telephone": "+393273752236",
-            "address": {
-              "@type": "PostalAddress",
-              "addressCountry": "IT"
-            }
-          })}
-        </script>
       </Head>
 
       <Navbar />

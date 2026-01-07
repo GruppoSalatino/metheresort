@@ -21,6 +21,7 @@ return new class extends Migration
                 $table->string('device_type')->nullable(); 
                 $table->string('operating_system')->nullable(); 
                 $table->timestamps();
+                $table->timestamp('expires_at')->nullable()->after('device_type');
                 
                 $table->index(['consent_type', 'created_at']);
                 $table->index('created_at');

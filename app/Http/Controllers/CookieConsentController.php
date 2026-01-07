@@ -33,6 +33,9 @@ class CookieConsentController extends Controller
             $deviceType = $this->detectDeviceType($userAgent);
             $browser = $this->detectBrowser($userAgent);
             
+            // Calcola scadenza GDPR: 6 mesi da oggi
+            $expiresAt = now()->addMonths(6);
+            
             // Prepara i dati
             $data = [
                 'session_id' => session()->getId(),
@@ -41,6 +44,7 @@ class CookieConsentController extends Controller
                 'user_agent' => $userAgent,
                 'browser' => $browser,
                 'device_type' => $deviceType,
+                'expires_at' => $expiresAt, // NUOVO: campo scadenza
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
@@ -50,6 +54,9 @@ class CookieConsentController extends Controller
                 $data['user_id'] = Auth::id();
             }
             
+            // Prima pulisci i consensi scaduti
+            $this->cleanExpiredConsents();
+            
             // Salva nel database
             $id = DB::table('cookie_consents')->insertGetId($data);
             
@@ -57,6 +64,8 @@ class CookieConsentController extends Controller
                 'success' => true,
                 'message' => 'Consenso salvato',
                 'consent_id' => $id,
+                'expires_at' => $expiresAt->format('Y-m-d H:i:s'),
+                'expires_in_days' => 182 // 6 mesi in giorni
             ]);
             
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -73,7 +82,65 @@ class CookieConsentController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Verifica se esiste un consenso valido per la sessione corrente
+    */
+    public function checkConsent(Request $request)
+    {
+        try {
+            $sessionId = session()->getId();
+            
+            // Cerca consensi validi (non scaduti) per questa sessione
+            $consent = DB::table('cookie_consents')
+                ->where('session_id', $sessionId)
+                ->where('expires_at', '>', now())
+                ->latest()
+                ->first();
+            
+            if ($consent) {
+                return response()->json([
+                    'has_consent' => true,
+                    'consent_type' => $consent->consent_type,
+                    'preferences' => json_decode($consent->preferences, true),
+                    'expires_at' => $consent->expires_at,
+                    'expires_in' => now()->diffInDays($consent->expires_at) . ' giorni'
+                ]);
+            }
+            
+            return response()->json([
+                'has_consent' => false,
+                'message' => 'Nessun consenso valido trovato'
+            ]);
+            
+        } catch (\Exception $e) {
+            return response()->json([
+                'has_consent' => false,
+                'error' => 'Errore nel controllo consensi'
+            ], 500);
+        }
+    }
     
+    /**
+     * Pulisce i consensi scaduti dal database
+    */
+    private function cleanExpiredConsents()
+    {
+        try {
+            // Cancella i consensi scaduti da più di 6 mesi
+            $deleted = DB::table('cookie_consents')
+                ->where('expires_at', '<', now()->subMonths(6))
+                ->delete();
+                
+            if ($deleted > 0) {
+                \Log::info("Puliti $deleted consensi cookie scaduti");
+            }
+            
+        } catch (\Exception $e) {
+            \Log::error('Errore nella pulizia consensi scaduti: ' . $e->getMessage());
+        }
+    }
+
     /**
      * Ottiene le statistiche per il pannello admin
      */
