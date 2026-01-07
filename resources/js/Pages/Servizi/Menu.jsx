@@ -4,7 +4,7 @@ import { Head } from "@inertiajs/react";
 import Navbar from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
 import CtaBookingBtn from "../../Components/CtaBookingBtn";
-import CookieConsent from '../Components/CookieConsent';
+import CookieConsent from '../../Components/CookieConsent';
 import './css/Menu.css';
 
 // Import dei file di traduzione
