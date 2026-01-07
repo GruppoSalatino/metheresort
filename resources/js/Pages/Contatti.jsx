@@ -349,7 +349,50 @@ const ContattiPage = () => {
 
   return (
     <div className="contatti-page">
-      <Head title="Methe Resort - Contatti" />
+      <Head>
+        <title>Contatti - Methe Resort</title>
+
+        <meta
+          name="description"
+          content="Contatta Methe Resort per informazioni, prenotazioni e assistenza. Siamo a tua disposizione per rendere la tua vacanza perfetta."
+        />
+
+        <meta name="robots" content="index, follow" />
+
+        <link
+          rel="canonical"
+          href="https://www.metheresort.it/contatti"
+        />
+
+        {/* Open Graph */}
+        <meta property="og:title" content="Contatti Methe Resort" />
+        <meta
+          property="og:description"
+          content="Hai domande o vuoi prenotare? Contatta Methe Resort, il tuo resort di lusso immerso nella natura."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.metheresort.it/contatti" />
+        <meta
+          property="og:image"
+          content="https://www.metheresort.it/images/og-contatti.jpg"
+        />
+
+        {/* Schema Local Business */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Resort",
+            "name": "Methe Resort",
+            "url": "https://www.metheresort.it",
+            "telephone": "+393273752236",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "IT"
+            }
+          })}
+        </script>
+      </Head>
+
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />

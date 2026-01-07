@@ -366,7 +366,35 @@ const FAQPage = () => {
 
   return (
     <div className="faq-page">
-      <Head title="Methe Resort - FAQ" />
+      <Head>
+        <title>FAQ - Methe Resort</title>
+
+        <meta
+          name="description"
+          content="Trova risposte alle domande più frequenti su Methe Resort: check-in, servizi, animali ammessi, posizione e molto altro."
+        />
+
+        <meta name="robots" content="index, follow" />
+
+        <link
+          rel="canonical"
+          href="https://www.metheresort.it/faq"
+        />
+
+        {/* Open Graph */}
+        <meta property="og:title" content="FAQ Methe Resort" />
+        <meta
+          property="og:description"
+          content="Consulta le domande frequenti sul Methe Resort e pianifica la tua vacanza senza dubbi."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.metheresort.it/faq" />
+        <meta
+          property="og:image"
+          content="https://www.metheresort.it/images/og-faq.jpg"
+        />
+      </Head>
+
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
