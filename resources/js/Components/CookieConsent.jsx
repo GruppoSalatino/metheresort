@@ -1,3 +1,4 @@
+// resources/js/Components/CookieConsent.jsx
 import React, { useState, useEffect } from 'react';
 import './css/CookieConsent.css';
 
@@ -47,7 +48,7 @@ const CookieConsent = () => {
         }
     ];
 
-    // Durata GDPR reale: 6 mesi (182.5 giorni) come richiesto da molte normative
+    // Durata GDPR reale: 6 mesi (182.5 giorni)
     const COOKIE_DURATION_DAYS = 182.5;
     const COOKIE_DURATION_SECONDS = COOKIE_DURATION_DAYS * 24 * 60 * 60;
 
@@ -60,6 +61,23 @@ const CookieConsent = () => {
         const sixMonthsInMs = COOKIE_DURATION_DAYS * 24 * 60 * 60 * 1000;
         
         return (currentTime - consentTime) > sixMonthsInMs;
+    };
+
+    // Funzioni helper per gestione cookie
+    const getCookie = (name) => {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+        return null;
+    };
+
+    const setCookie = (name, value, days) => {
+        const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString();
+        document.cookie = `${name}=${value}; expires=${expires}; path=/; SameSite=Lax`;
+    };
+
+    const deleteCookie = (name) => {
+        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
     };
 
     // Inizializza dai cookie salvati
@@ -125,23 +143,6 @@ const CookieConsent = () => {
         checkCookieConsent();
     }, []);
 
-    // Funzioni helper per gestione cookie
-    const getCookie = (name) => {
-        const value = `; ${document.cookie}`;
-        const parts = value.split(`; ${name}=`);
-        if (parts.length === 2) return parts.pop().split(';').shift();
-        return null;
-    };
-
-    const setCookie = (name, value, days) => {
-        const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString();
-        document.cookie = `${name}=${value}; expires=${expires}; path=/; SameSite=Lax`;
-    };
-
-    const deleteCookie = (name) => {
-        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
-    };
-
     // Gestione scroll quando il modal è aperto
     useEffect(() => {
         if (showModal) {
@@ -157,7 +158,44 @@ const CookieConsent = () => {
 
     // Funzione per salvare i dati sul server
     const saveCookieConsentToServer = async (prefs, consentType) => {
-        // Stesso codice precedente...
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+        
+        if (!csrfToken) {
+            console.warn('CSRF token non trovato');
+            return false;
+        }
+        
+        const endpoints = [
+            '/cookie-consent/track',
+            '/api/cookie-consent/track'
+        ];
+        
+        for (const endpoint of endpoints) {
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        consent_type: consentType,
+                        preferences: prefs
+                    }),
+                    credentials: 'same-origin'
+                });
+                
+                if (response.ok) {
+                    return true;
+                }
+                
+            } catch (error) {
+                continue;
+            }
+        }
+        
+        return false;
     };
 
     // Funzione per gestire la chiusura del banner
@@ -239,9 +277,114 @@ const CookieConsent = () => {
         }
     };
 
-    // Funzione per caricare script esterni (rimane uguale)
+    // Gestione scelte rapide
+    const handleAcceptAll = () => {
+        const allAccepted = {
+            necessary: true,
+            analytics: true,
+            marketing: true,
+            preferences: true
+        };
+        savePreferences(allAccepted, 'all');
+    };
+
+    const handleAcceptSelected = () => {
+        savePreferences(preferences, 'selected');
+    };
+
+    // AGGIUNGI QUESTA FUNZIONE CHE MANCAVA
+    const handleRejectAll = () => {
+        const onlyNecessary = {
+            necessary: true,
+            analytics: false,
+            marketing: false,
+            preferences: false
+        };
+        savePreferences(onlyNecessary, 'rejected');
+    };
+
+    // AGGIUNGI ANCHE QUESTA FUNZIONE CHE POTREBBE MANCARE
+    const handleResetPreferences = () => {
+        setPreferences({
+            necessary: true,
+            analytics: false,
+            marketing: false,
+            preferences: false
+        });
+    };
+
+    const togglePreference = (key) => {
+        if (key === 'necessary') return;
+        setPreferences(prev => ({
+            ...prev,
+            [key]: !prev[key]
+        }));
+    };
+
+    // Funzione per caricare script esterni
     const loadScripts = (prefs) => {
-        // Stesso codice precedente...
+        // Analitici (Google Analytics 4)
+        if (prefs.analytics && !window.gaLoaded) {
+            try {
+                const gaId = 'G-XXXXXXXXXX';
+                
+                const script = document.createElement('script');
+                script.async = true;
+                script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+                document.head.appendChild(script);
+                
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = function(){window.dataLayer.push(arguments);}
+                window.gtag('js', new Date());
+                window.gtag('config', gaId);
+                
+                window.gaLoaded = true;
+            } catch (error) {
+                console.error('Errore nel caricamento di Google Analytics:', error);
+            }
+        }
+
+        // Marketing (Facebook Pixel)
+        if (prefs.marketing && !window.fbqLoaded) {
+            try {
+                const pixelId = 'YOUR_PIXEL_ID';
+                
+                const script = document.createElement('script');
+                script.innerHTML = `
+                    !function(f,b,e,v,n,t,s){
+                        if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+                        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+                        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+                        n.queue=[];t=b.createElement(e);t.async=!0;
+                        t.src=v;s=b.getElementsByTagName(e)[0];
+                        s.parentNode.insertBefore(t,s)
+                    }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+                    
+                    fbq('init', '${pixelId}');
+                    fbq('track', 'PageView');
+                `;
+                document.head.appendChild(script);
+                
+                window.fbqLoaded = true;
+            } catch (error) {
+                console.error('Errore nel caricamento di Facebook Pixel:', error);
+            }
+        }
+
+        // Preferenze
+        if (prefs.preferences && !window.prefsLoaded) {
+            try {
+                const savedTheme = localStorage.getItem('metheresort_theme');
+                if (savedTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    document.body.classList.add('dark-mode');
+                }
+                
+                window.prefsLoaded = true;
+            } catch (error) {
+                console.error('Errore nel caricamento script preferenze:', error);
+            }
+        }
     };
 
     // Calcola quante categorie sono attive
@@ -255,13 +398,13 @@ const CookieConsent = () => {
                 onClick={() => setShowModal(true)}
                 title="Modifica preferenze cookie"
                 aria-label="Modifica preferenze cookie"
+                disabled={isSaving}
             >
                 <i className="fas fa-cookie-bite"></i>
             </button>
         );
     }
 
-    // Resto del componente rimane uguale...
     return (
         <>
             {/* Banner principale in basso */}
@@ -284,6 +427,10 @@ const CookieConsent = () => {
                                    <i className="fa-solid fa-cookie-bite"></i>
                                 </div>
                                 <h5>Gestione Cookie</h5>
+                                <span className="cookie-gdpr-compact">
+                                    <i className="fas fa-shield-alt"></i>
+                                    GDPR compliant
+                                </span>
                             </div>
 
                             <div className="cookie-text">
@@ -297,6 +444,16 @@ const CookieConsent = () => {
                                 </a>
                             </div>
                         </div>
+                        
+                        {/* Avviso GDPR */}
+                        <div className="cookie-gdpr-notice">
+                            <i className="fas fa-clock"></i>
+                            <p>
+                                <strong>Durata del consenso:</strong> Le tue preferenze sono valide per <strong>6 mesi</strong> 
+                                (come previsto dal GDPR), poi ti chiederemo di nuovo.
+                            </p>
+                        </div>
+                        
                         <div className="cookie-buttons justify-content-center mt-5">
                             <button 
                                 className="btn btn-settings"
@@ -308,7 +465,7 @@ const CookieConsent = () => {
                             </button>
                             <button 
                                 className="btn btn-reject"
-                                onClick={handleRejectAll}
+                                onClick={handleRejectAll}  
                                 disabled={isSaving}
                             >
                                 <i className="fas fa-times"></i>
@@ -361,6 +518,7 @@ const CookieConsent = () => {
                             <p className="cookie-modal-intro">
                                 Seleziona le categorie di cookie che vuoi accettare. I cookie necessari 
                                 sono sempre attivi per garantire il funzionamento del sito.
+                                <span className="gdpr-badge">GDPR 6 mesi</span>
                             </p>
 
                             <div className="cookie-categories-list">
@@ -409,7 +567,7 @@ const CookieConsent = () => {
                                 <div className="modal-footer-left">
                                     <button 
                                         className="btn btn-modal-reset"
-                                        onClick={handleResetPreferences}
+                                        onClick={handleResetPreferences} 
                                         disabled={isSaving}
                                     >
                                         <i className="fas fa-undo"></i>
@@ -454,11 +612,15 @@ const CookieConsent = () => {
                             
                             {/* Informazioni aggiuntive - AGGIORNATO con durata GDPR */}
                             <div className="cookie-info">
-                                <small>
-                                    <i className="fas fa-info-circle me-1"></i>
-                                    Le tue preferenze verranno salvate per 6 mesi (come richiesto dal GDPR). 
-                                    Puoi modificare le tue scelte in qualsiasi momento cliccando sul bottone dei cookie.
-                                </small>
+                                <div className="cookie-gdpr-notice-modal">
+                                    <i className="fas fa-shield-alt"></i>
+                                    <p>
+                                        <strong>Sistema GDPR compliant:</strong> Le tue scelte saranno memorizzate per 
+                                        <strong> 6 mesi</strong> (durata massima consentita). 
+                                        Dopo questo periodo, ti chiederemo di nuovo il consenso. 
+                                        Puoi modificare le preferenze in qualsiasi momento.
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>

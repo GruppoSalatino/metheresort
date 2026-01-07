@@ -859,6 +859,76 @@
     background: linear-gradient(135deg, #7b9afc 0%, #3f5dab 100%);
 }
 
+/* Aggiungi al tuo CookieConsent.css */
+.gdpr-badge {
+    background: linear-gradient(135deg, #7b9afc 0%, #3f5dab 100%);
+    color: white;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-left: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(63, 93, 171, 0.2);
+    vertical-align: middle;
+}
+
+.cookie-gdpr-compact {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(123, 154, 252, 0.1);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: #3f5dab;
+    margin-left: 10px;
+    border: 1px solid rgba(123, 154, 252, 0.2);
+}
+
+.cookie-gdpr-notice {
+    background: rgba(202, 227, 247, 0.3);
+    border: 1px solid rgba(123, 154, 252, 0.2);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-top: 1.25rem;
+    margin-bottom: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    animation: fadeInGdpr 0.5s ease-out 0.5s both;
+}
+
+.cookie-gdpr-notice-modal {
+    background: linear-gradient(135deg, rgba(202, 227, 247, 0.4) 0%, rgba(123, 154, 252, 0.1) 100%);
+    border: 1px solid rgba(123, 154, 252, 0.3);
+    border-radius: 12px;
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.cookie-gdpr-notice-modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, #7b9afc, #3f5dab);
+}
+
+@keyframes fadeInGdpr {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* ============================================
    RESPONSIVE DESIGN
    ============================================ */
