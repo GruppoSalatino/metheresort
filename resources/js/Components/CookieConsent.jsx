@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from "react";
 import "./css/CookieConsent.css";
 
+// Key per il localStorage
 const COOKIE_STORAGE_KEY = "cookie_consent";
+
+// Durata cookie: produzione → 6 mesi, test → 5 minuti
 // const COOKIE_DURATION_MS = 182.5 * 24 * 60 * 60 * 1000; // 6 mesi
 const COOKIE_DURATION_MS = 5 * 60 * 1000; // 5 minuti per test
+
 const GA4_ID = "G-78FL2822XF"; // sostituisci con la tua chiave GA4
 
 const CookieConsent = () => {
@@ -13,15 +17,22 @@ const CookieConsent = () => {
     analytics: false,
     marketing: false,
   });
+  const [userPrefs, setUserPrefs] = useState({
+    language: navigator.language || "it",
+    theme: "light",
+    lastPage: "/",
+  });
 
+  // Controlla il consenso e le preferenze all'avvio
   useEffect(() => {
-    const saved = localStorage.getItem(COOKIE_STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
+    // 1. Consenso cookie
+    const savedConsent = localStorage.getItem(COOKIE_STORAGE_KEY);
+    if (savedConsent) {
+      const parsed = JSON.parse(savedConsent);
       const now = Date.now();
 
+      // Se scaduto → mostra banner
       if (parsed.expiresAt && now > parsed.expiresAt) {
-        // Consenso scaduto → mostra banner
         localStorage.removeItem(COOKIE_STORAGE_KEY);
         setVisible(true);
       } else {
@@ -33,9 +44,15 @@ const CookieConsent = () => {
     } else {
       setVisible(true);
     }
+
+    // 2. Preferenze UX dell'utente
+    const savedPrefs = localStorage.getItem("user_prefs");
+    if (savedPrefs) {
+      setUserPrefs(JSON.parse(savedPrefs));
+    }
   }, []);
 
-  // Inizializza GA4 solo se analytics consentito
+  // Inizializza GA4 in modo GDPR‑safe
   const initGA4 = () => {
     if (window.ga4Initialized) return;
 
@@ -54,7 +71,7 @@ const CookieConsent = () => {
     window.ga4Initialized = true;
   };
 
-  // Rimuove eventuali cookie GA precedenti
+  // Rimuove eventuali cookie GA se l’utente rifiuta
   const removeGACookies = () => {
     ["_ga", "_gid", "_gat"].forEach((name) => {
       document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
@@ -93,6 +110,28 @@ const CookieConsent = () => {
     removeGACookies();
   };
 
+  // Salva preferenze UX utente (lingua, tema, ultima pagina)
+  const saveUserPrefs = (newPrefs) => {
+    const updated = { ...userPrefs, ...newPrefs };
+    setUserPrefs(updated);
+    localStorage.setItem("user_prefs", JSON.stringify(updated));
+  };
+
+  // Esempio: funzione da chiamare quando l’utente cambia lingua
+  const changeLanguage = (lang) => {
+    saveUserPrefs({ language: lang });
+  };
+
+  // Esempio: funzione da chiamare quando l’utente cambia tema
+  const changeTheme = (theme) => {
+    saveUserPrefs({ theme });
+  };
+
+  // Esempio: aggiornamento ultima pagina visitata
+  const updateLastPage = (path) => {
+    saveUserPrefs({ lastPage: path });
+  };
+
   if (!visible) return null;
 
   return (
@@ -110,14 +149,11 @@ const CookieConsent = () => {
 
           <p>
             Questo sito utilizza cookie tecnici necessari e, previo consenso,
-            cookie analitici per migliorare la tua esperienza di navigazione.
+            cookie analitici e di marketing per migliorare la tua esperienza di
+            navigazione.
           </p>
 
-          <a
-            href="/privacy-policy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
             Informativa sulla privacy
           </a>
 
