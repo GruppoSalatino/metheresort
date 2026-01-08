@@ -37,6 +37,19 @@ const DashboardAdmin = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [showProfileEdit, setShowProfileEdit] = useState(false);
     const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
+    const [settings, setSettings] = useState({
+        siteName: "Admin Panel",
+        adminEmail: initialSettings?.admin_email || auth?.user?.email || "",
+        timezone: initialSettings?.timezone || "Europe/Rome",
+        itemsPerPage: initialSettings?.items_per_page || 10,
+    });
+    const [profileForm, setProfileForm] = useState({
+        name: auth?.user?.name || '',
+        email: auth?.user?.email || '',
+        currentPassword: '',
+        newPassword: '',
+        newPassword_confirmation: ''
+    });
 
     // Ref per tracciare gli utenti già processati
     const processedUsersRef = useRef(new Set());
