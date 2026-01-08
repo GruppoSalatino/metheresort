@@ -4,8 +4,7 @@ import "./css/CookieConsent.css";
 const COOKIE_STORAGE_KEY = "cookie_consent";
 // const COOKIE_DURATION_MS = 182.5 * 24 * 60 * 60 * 1000; // 6 mesi
 const COOKIE_DURATION_MS = 5 * 60 * 1000; // 5 minuti per test
-
-const GA4_ID = "G-78FL2822XF"; // → sostituisci con la tua chiave GA4
+const GA4_ID = "G-78FL2822XF"; // sostituisci con la tua chiave GA4
 
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
@@ -21,15 +20,14 @@ const CookieConsent = () => {
       const parsed = JSON.parse(saved);
       const now = Date.now();
 
-      // Se il consenso è scaduto → mostra di nuovo il banner
       if (parsed.expiresAt && now > parsed.expiresAt) {
+        // Consenso scaduto → mostra banner
         localStorage.removeItem(COOKIE_STORAGE_KEY);
         setVisible(true);
       } else {
         setPrefs(parsed.preferences);
         window.cookiePrefs = parsed.preferences;
 
-        // Se analytics è true → carica GA4
         if (parsed.preferences.analytics) initGA4();
       }
     } else {
@@ -37,7 +35,7 @@ const CookieConsent = () => {
     }
   }, []);
 
-  // Inizializza GA4 in modo GDPR‑safe
+  // Inizializza GA4 solo se analytics consentito
   const initGA4 = () => {
     if (window.ga4Initialized) return;
 
@@ -53,23 +51,35 @@ const CookieConsent = () => {
 
     window.gtag("js", new Date());
     window.gtag("config", GA4_ID, { anonymize_ip: true });
-
     window.ga4Initialized = true;
   };
 
-  // Rimuovi cookie GA se l’utente rifiuta
+  // Rimuove eventuali cookie GA precedenti
   const removeGACookies = () => {
     ["_ga", "_gid", "_gat"].forEach((name) => {
       document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
     });
   };
 
+  // Pulisce eventuali cookie residui del vecchio sistema
+  const cleanOldCookies = () => {
+    [
+      "metheresort_cookie_consent",
+      "metheresort_cookie_prefs",
+      "metheresort_cookie_timestamp",
+    ].forEach((name) => {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+    });
+  };
+
+  // Salva il consenso nel localStorage
   const saveConsent = (preferences) => {
     const expiresAt = Date.now() + COOKIE_DURATION_MS;
     const payload = { preferences, expiresAt };
     localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify(payload));
     setPrefs(preferences);
     window.cookiePrefs = preferences;
+    cleanOldCookies();
     setVisible(false);
   };
 
@@ -90,7 +100,7 @@ const CookieConsent = () => {
       {/* Overlay */}
       <div className="cookie-overlay"></div>
 
-      {/* Banner / Modal */}
+      {/* Banner */}
       <div className="cookie-box-wrapper">
         <div className="cookie-box">
           <div className="cookie-box-header">
@@ -112,16 +122,10 @@ const CookieConsent = () => {
           </a>
 
           <div className="cookie-box-actions">
-            <button
-              className="cookie-btn-reject"
-              onClick={handleRejectAll}
-            >
+            <button className="cookie-btn-reject" onClick={handleRejectAll}>
               Rifiuta
             </button>
-            <button
-              className="cookie-btn-accept"
-              onClick={handleAcceptAll}
-            >
+            <button className="cookie-btn-accept" onClick={handleAcceptAll}>
               Accetta tutti
             </button>
           </div>
