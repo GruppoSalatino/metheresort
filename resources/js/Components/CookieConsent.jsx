@@ -35,8 +35,6 @@ const CookieConsent = () => {
       const locale = e.detail?.locale;
       if (locale) {
         loadTranslations(locale);
-        // Quando cambia lingua, resetta la card attiva
-        setActiveEvent(null);
       }
     };
     window.addEventListener("languageChanged", handleLangChange);
