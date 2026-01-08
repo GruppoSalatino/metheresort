@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Models\CookieConsent;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -28,7 +27,6 @@ class DashboardAdminController extends Controller
         return Inertia::render('Admin/DashboardAdmin', [
             'users' => $users,
             'settings' => $settings,
-            'cookie_stats' => $cookieStats,
             'auth' => [
                 'user' => [
                     'id' => auth()->id(),
