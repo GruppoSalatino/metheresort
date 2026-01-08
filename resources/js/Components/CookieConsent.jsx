@@ -14,42 +14,38 @@ const CookieConsent = ({ appLanguage, setAppLanguage }) => {
     marketing: false,
   });
 
-  // -------------------------------
-  // All'avvio controlla consenso e lingua
-  // -------------------------------
+  // All'avvio, controlla consenso e lingua
   useEffect(() => {
     const saved = localStorage.getItem(COOKIE_STORAGE_KEY);
+    const savedLang = localStorage.getItem("userLanguage");
+
     if (saved) {
       const parsed = JSON.parse(saved);
       const now = Date.now();
 
-      // Se il consenso è scaduto → mostra banner
       if (parsed.expiresAt && now > parsed.expiresAt) {
         localStorage.removeItem(COOKIE_STORAGE_KEY);
         setVisible(true);
       } else {
-        // Imposta le preferenze cookie
         setPrefs(parsed.preferences);
         window.cookiePrefs = parsed.preferences;
 
-        // Inizializza GA4 se consentito
         if (parsed.preferences.analytics) initGA4();
 
-        // Imposta lingua salvata (se presente)
-        if (parsed.language) setAppLanguage(parsed.language);
+        if (parsed.language) {
+          setAppLanguage(parsed.language);
+          localStorage.setItem("userLanguage", parsed.language);
+        }
       }
     } else {
       setVisible(true);
     }
 
-    // Imposta lingua salvata separatamente (fallback se non nel payload cookie)
-    const savedLang = localStorage.getItem("userLanguage");
+    // fallback lingua
     if (savedLang) setAppLanguage(savedLang);
-  }, []);
+  }, [setAppLanguage]);
 
-  // -------------------------------
-  // Inizializza GA4 in modo GDPR-safe
-  // -------------------------------
+  // Inizializza GA4
   const initGA4 = () => {
     if (window.ga4Initialized) return;
 
@@ -68,18 +64,12 @@ const CookieConsent = ({ appLanguage, setAppLanguage }) => {
     window.ga4Initialized = true;
   };
 
-  // -------------------------------
-  // Rimuove eventuali cookie GA precedenti
-  // -------------------------------
   const removeGACookies = () => {
     ["_ga", "_gid", "_gat"].forEach((name) => {
       document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
     });
   };
 
-  // -------------------------------
-  // Pulisce eventuali cookie residui vecchi
-  // -------------------------------
   const cleanOldCookies = () => {
     [
       "metheresort_cookie_consent",
@@ -90,42 +80,28 @@ const CookieConsent = ({ appLanguage, setAppLanguage }) => {
     });
   };
 
-  // -------------------------------
-  // Salva il consenso e lingua
-  // -------------------------------
-  const saveConsent = (preferences, language) => {
+  // Salva consenso e lingua (presa dalla navbar)
+  const saveConsent = (preferences) => {
     const expiresAt = Date.now() + COOKIE_DURATION_MS;
-    const payload = { preferences, expiresAt, language };
+    const payload = { preferences, expiresAt, language: appLanguage || "it" };
     localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify(payload));
     setPrefs(preferences);
     window.cookiePrefs = preferences;
 
-    // Salva lingua anche separatamente
-    if (language) localStorage.setItem("userLanguage", language);
+    // lingua anche in localStorage
+    if (appLanguage) localStorage.setItem("userLanguage", appLanguage);
 
     cleanOldCookies();
     setVisible(false);
   };
 
-  // -------------------------------
-  // Gestione accetta tutto
-  // -------------------------------
   const handleAcceptAll = () => {
-    saveConsent(
-      { necessary: true, analytics: true, marketing: true },
-      appLanguage || "it"
-    );
+    saveConsent({ necessary: true, analytics: true, marketing: true });
     initGA4();
   };
 
-  // -------------------------------
-  // Gestione rifiuta tutto
-  // -------------------------------
   const handleRejectAll = () => {
-    saveConsent(
-      { necessary: true, analytics: false, marketing: false },
-      appLanguage || "it"
-    );
+    saveConsent({ necessary: true, analytics: false, marketing: false });
     removeGACookies();
   };
 
@@ -133,10 +109,7 @@ const CookieConsent = ({ appLanguage, setAppLanguage }) => {
 
   return (
     <>
-      {/* Overlay */}
       <div className="cookie-overlay"></div>
-
-      {/* Banner */}
       <div className="cookie-box-wrapper">
         <div className="cookie-box">
           <div className="cookie-box-header">
@@ -146,13 +119,10 @@ const CookieConsent = ({ appLanguage, setAppLanguage }) => {
 
           <p>
             Questo sito utilizza cookie tecnici necessari e, previo consenso,
-            cookie analitici per migliorare la tua esperienza di navigazione. La
-            lingua che scegli verrà ricordata per i tuoi prossimi accessi.
+            cookie analitici per migliorare la tua esperienza di navigazione.
+            La lingua scelta nella navbar verrà ricordata per i tuoi prossimi
+            accessi.
           </p>
-
-          <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
-            Informativa sulla privacy
-          </a>
 
           <div className="cookie-box-actions">
             <button className="cookie-btn-reject" onClick={handleRejectAll}>
