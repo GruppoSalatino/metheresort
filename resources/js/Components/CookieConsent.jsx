@@ -3,7 +3,7 @@ import "./css/CookieConsent.css";
 
 const COOKIE_STORAGE_KEY = "cookie_consent";
 const COOKIE_DURATION_MS = 5 * 60 * 1000; // 5 minuti per test
-// const COOKIE_DURATION_MS = 182.5 * 24 * 60 * 60 * 1000; // 6 mesi
+//const COOKIE_DURATION_MS = 182.5 * 24 * 60 * 60 * 1000; // 6 mesi
 const GA4_ID = "G-78FL2822XF"; // sostituisci con la tua chiave GA4
 
 const CookieConsent = ({ appLanguage, setAppLanguage }) => {
