@@ -14,9 +14,8 @@ const CookieConsent = () => {
     marketing: false,
   });
 
-  // Controlla il consenso e le preferenze all'avvio
+  // Controlla il consenso all'avvio
   useEffect(() => {
-    // 1. Consenso cookie
     const savedConsent = localStorage.getItem(COOKIE_STORAGE_KEY);
     if (savedConsent) {
       const parsed = JSON.parse(savedConsent);
@@ -70,7 +69,7 @@ const CookieConsent = () => {
     });
   };
 
-  // Salva il consenso e emette evento per aggiornare la lingua
+  // Salva il consenso e aggiungi la lingua se disponibile
   const saveConsent = (preferences) => {
     const expiresAt = Date.now() + COOKIE_DURATION_MS;
     const payload = { preferences, expiresAt };
@@ -80,7 +79,29 @@ const CookieConsent = () => {
     cleanOldCookies();
     setVisible(false);
 
-    // Emetti evento globale per aggiornare la lingua salvata
+    // Leggi la lingua dalle preferenze utente
+    const savedPrefs = localStorage.getItem(USER_PREFS_KEY);
+    if (savedPrefs) {
+      try {
+        const userPrefs = JSON.parse(savedPrefs);
+        if (userPrefs.language) {
+          // Includi la lingua nelle preferenze cookie (opzionale)
+          preferences.language = userPrefs.language;
+          
+          // Emetti evento per aggiornare la Navbar
+          window.dispatchEvent(
+            new CustomEvent("cookieConsentSaved", { 
+              detail: { preferences: { ...preferences, language: userPrefs.language } } 
+            })
+          );
+          return;
+        }
+      } catch (e) {
+        console.error("Errore lettura preferenze utente:", e);
+      }
+    }
+
+    // Emetti comunque l'evento senza lingua
     window.dispatchEvent(
       new CustomEvent("cookieConsentSaved", { detail: { preferences } })
     );
