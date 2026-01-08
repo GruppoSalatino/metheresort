@@ -24,13 +24,9 @@ const CookieConsent = () => {
 
         // Se scaduto → rimuovi tutto e resetta lingua
         if (parsed.expiresAt && now > parsed.expiresAt) {
-          // Rimuovi cookie di tracciamento
           localStorage.removeItem(COOKIE_STORAGE_KEY);
           removeGACookies();
-          
-          // Resetta la lingua a italiano nelle preferenze utente
-          resetLanguageToItalian();
-          
+          resetLanguageToItalian(); // Questo chiama la funzione che emette entrambi gli eventi
           setVisible(true);
           delete window.cookiePrefs;
         } else {
@@ -41,10 +37,10 @@ const CookieConsent = () => {
           if (parsed.preferences.analytics) initGA4();
         }
       } catch (e) {
-        console.error("Errore parsing cookie:", e);
-        localStorage.removeItem(COOKIE_STORAGE_KEY);
-        resetLanguageToItalian();
-        setVisible(true);
+          console.error("Errore parsing cookie:", e);
+          localStorage.removeItem(COOKIE_STORAGE_KEY);
+          resetLanguageToItalian();
+          setVisible(true);
       }
     } else {
       // Nessun consenso salvato
@@ -57,19 +53,22 @@ const CookieConsent = () => {
     try {
       const savedPrefs = localStorage.getItem(USER_PREFS_KEY);
       let prefs = savedPrefs ? JSON.parse(savedPrefs) : {};
-      
+        
       // Forza la lingua a italiano
       prefs.language = "it";
       prefs.languageResetAt = Date.now();
-      
+        
       localStorage.setItem(USER_PREFS_KEY, JSON.stringify(prefs));
-      
+        
       // Emetti evento per aggiornare la navbar e altri componenti
       window.dispatchEvent(
-        new CustomEvent("languageResetToItalian", {
-          detail: { timestamp: Date.now() }
-        })
-      );
+      new CustomEvent("languageResetToItalian", {
+        detail: { timestamp: Date.now() }
+      })
+    );
+        
+    // Emetti anche l'evento cookieExpired per compatibilità con la Navbar
+      window.dispatchEvent(new CustomEvent("cookieExpired"));
     } catch (e) {
       console.error("Errore reset lingua:", e);
     }
@@ -181,7 +180,7 @@ const CookieConsent = () => {
           </p>
 
           <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
-            Informativa sulla privacy
+            <i class="bi bi-info-circle-fill me-2"></i>Informativa sulla privacy
           </a>
 
           <div className="cookie-box-actions">
