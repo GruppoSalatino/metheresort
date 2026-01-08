@@ -1,14 +1,10 @@
 import React, { useState, useEffect } from "react";
 import "./css/CookieConsent.css";
 
-// Key per il localStorage
 const COOKIE_STORAGE_KEY = "cookie_consent";
-
-// Durata cookie: produzione → 6 mesi, test → 5 minuti
-// const COOKIE_DURATION_MS = 182.5 * 24 * 60 * 60 * 1000; // 6 mesi
+const USER_PREFS_KEY = "user_prefs";
 const COOKIE_DURATION_MS = 5 * 60 * 1000; // 5 minuti per test
-
-const GA4_ID = "G-78FL2822XF"; // sostituisci con la tua chiave GA4
+const GA4_ID = "G-78FL2822XF";
 
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
@@ -16,11 +12,6 @@ const CookieConsent = () => {
     necessary: true,
     analytics: false,
     marketing: false,
-  });
-  const [userPrefs, setUserPrefs] = useState({
-    language: navigator.language || "it",
-    theme: "light",
-    lastPage: "/",
   });
 
   // Controlla il consenso e le preferenze all'avvio
@@ -31,7 +22,6 @@ const CookieConsent = () => {
       const parsed = JSON.parse(savedConsent);
       const now = Date.now();
 
-      // Se scaduto → mostra banner
       if (parsed.expiresAt && now > parsed.expiresAt) {
         localStorage.removeItem(COOKIE_STORAGE_KEY);
         setVisible(true);
@@ -44,15 +34,8 @@ const CookieConsent = () => {
     } else {
       setVisible(true);
     }
-
-    // 2. Preferenze UX dell'utente
-    const savedPrefs = localStorage.getItem("user_prefs");
-    if (savedPrefs) {
-      setUserPrefs(JSON.parse(savedPrefs));
-    }
   }, []);
 
-  // Inizializza GA4 in modo GDPR‑safe
   const initGA4 = () => {
     if (window.ga4Initialized) return;
 
@@ -71,14 +54,12 @@ const CookieConsent = () => {
     window.ga4Initialized = true;
   };
 
-  // Rimuove eventuali cookie GA se l’utente rifiuta
   const removeGACookies = () => {
     ["_ga", "_gid", "_gat"].forEach((name) => {
       document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
     });
   };
 
-  // Pulisce eventuali cookie residui del vecchio sistema
   const cleanOldCookies = () => {
     [
       "metheresort_cookie_consent",
@@ -89,7 +70,7 @@ const CookieConsent = () => {
     });
   };
 
-  // Salva il consenso nel localStorage
+  // Salva il consenso e emette evento per aggiornare la lingua
   const saveConsent = (preferences) => {
     const expiresAt = Date.now() + COOKIE_DURATION_MS;
     const payload = { preferences, expiresAt };
@@ -98,6 +79,11 @@ const CookieConsent = () => {
     window.cookiePrefs = preferences;
     cleanOldCookies();
     setVisible(false);
+
+    // Emetti evento globale per aggiornare la lingua salvata
+    window.dispatchEvent(
+      new CustomEvent("cookieConsentSaved", { detail: { preferences } })
+    );
   };
 
   const handleAcceptAll = () => {
@@ -110,36 +96,11 @@ const CookieConsent = () => {
     removeGACookies();
   };
 
-  // Salva preferenze UX utente (lingua, tema, ultima pagina)
-  const saveUserPrefs = (newPrefs) => {
-    const updated = { ...userPrefs, ...newPrefs };
-    setUserPrefs(updated);
-    localStorage.setItem("user_prefs", JSON.stringify(updated));
-  };
-
-  // Esempio: funzione da chiamare quando l’utente cambia lingua
-  const changeLanguage = (lang) => {
-    saveUserPrefs({ language: lang });
-  };
-
-  // Esempio: funzione da chiamare quando l’utente cambia tema
-  const changeTheme = (theme) => {
-    saveUserPrefs({ theme });
-  };
-
-  // Esempio: aggiornamento ultima pagina visitata
-  const updateLastPage = (path) => {
-    saveUserPrefs({ lastPage: path });
-  };
-
   if (!visible) return null;
 
   return (
     <>
-      {/* Overlay */}
       <div className="cookie-overlay"></div>
-
-      {/* Banner */}
       <div className="cookie-box-wrapper">
         <div className="cookie-box">
           <div className="cookie-box-header">
