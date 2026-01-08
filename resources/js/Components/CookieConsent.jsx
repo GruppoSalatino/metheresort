@@ -2,10 +2,10 @@ import React, { useState, useEffect } from "react";
 import "./css/CookieConsent.css";
 
 // Import dei file di traduzione
-import itCookie from "../../../i18n/it/cookie.json";
-import enCookie from "../../../i18n/en/cookie.json";
-import frCookie from "../../../i18n/fr/cookie.json";
-import deCookie from "../../../i18n/de/cookie.json";
+import itCookie from "../../i18n/it/cookie.json";
+import enCookie from "../../i18n/en/cookie.json";
+import frCookie from "../../i18n/fr/cookie.json";
+import deCookie from "../../i18n/de/cookie.json";
 
 const translationsMap = { it: itCookie, en: enCookie, fr: frCookie, de: deCookie };
 
