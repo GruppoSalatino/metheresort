@@ -2,57 +2,54 @@ import React, { useState, useEffect } from "react";
 import "./css/CookieConsent.css";
 
 const COOKIE_STORAGE_KEY = "cookie_consent";
-// const COOKIE_DURATION_MS = 182.5 * 24 * 60 * 60 * 1000; // 6 mesi
 const COOKIE_DURATION_MS = 5 * 60 * 1000; // 5 minuti per test
-
+// const COOKIE_DURATION_MS = 182.5 * 24 * 60 * 60 * 1000; // 6 mesi
 const GA4_ID = "G-78FL2822XF"; // sostituisci con la tua chiave GA4
 
-const CookieConsent = ({ applyLanguage, applyTheme }) => {
+const CookieConsent = ({ appLanguage, setAppLanguage }) => {
   const [visible, setVisible] = useState(false);
   const [prefs, setPrefs] = useState({
     necessary: true,
     analytics: false,
     marketing: false,
   });
-  const [userPrefs, setUserPrefs] = useState({
-    language: navigator.language || "it",
-    theme: "light",
-    lastPage: window.location.pathname,
-  });
 
-  // All'avvio: leggi consenso e preferenze UX
+  // -------------------------------
+  // All'avvio controlla consenso e lingua
+  // -------------------------------
   useEffect(() => {
-    // 1. Consenso cookie
-    const savedConsent = localStorage.getItem(COOKIE_STORAGE_KEY);
-    if (savedConsent) {
-      const parsed = JSON.parse(savedConsent);
+    const saved = localStorage.getItem(COOKIE_STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
       const now = Date.now();
 
+      // Se il consenso è scaduto → mostra banner
       if (parsed.expiresAt && now > parsed.expiresAt) {
         localStorage.removeItem(COOKIE_STORAGE_KEY);
         setVisible(true);
       } else {
+        // Imposta le preferenze cookie
         setPrefs(parsed.preferences);
         window.cookiePrefs = parsed.preferences;
 
+        // Inizializza GA4 se consentito
         if (parsed.preferences.analytics) initGA4();
+
+        // Imposta lingua salvata (se presente)
+        if (parsed.language) setAppLanguage(parsed.language);
       }
     } else {
       setVisible(true);
     }
 
-    // 2. Preferenze UX
-    const savedPrefs = localStorage.getItem("user_prefs");
-    if (savedPrefs) {
-      const parsedPrefs = JSON.parse(savedPrefs);
-      setUserPrefs(parsedPrefs);
-
-      // Applica subito lingua e tema
-      applyLanguage && applyLanguage(parsedPrefs.language);
-      applyTheme && applyTheme(parsedPrefs.theme);
-    }
+    // Imposta lingua salvata separatamente (fallback se non nel payload cookie)
+    const savedLang = localStorage.getItem("userLanguage");
+    if (savedLang) setAppLanguage(savedLang);
   }, []);
 
+  // -------------------------------
+  // Inizializza GA4 in modo GDPR-safe
+  // -------------------------------
   const initGA4 = () => {
     if (window.ga4Initialized) return;
 
@@ -71,12 +68,18 @@ const CookieConsent = ({ applyLanguage, applyTheme }) => {
     window.ga4Initialized = true;
   };
 
+  // -------------------------------
+  // Rimuove eventuali cookie GA precedenti
+  // -------------------------------
   const removeGACookies = () => {
     ["_ga", "_gid", "_gat"].forEach((name) => {
       document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
     });
   };
 
+  // -------------------------------
+  // Pulisce eventuali cookie residui vecchi
+  // -------------------------------
   const cleanOldCookies = () => {
     [
       "metheresort_cookie_consent",
@@ -87,49 +90,53 @@ const CookieConsent = ({ applyLanguage, applyTheme }) => {
     });
   };
 
-  const saveConsent = (preferences) => {
+  // -------------------------------
+  // Salva il consenso e lingua
+  // -------------------------------
+  const saveConsent = (preferences, language) => {
     const expiresAt = Date.now() + COOKIE_DURATION_MS;
-    const payload = { preferences, expiresAt };
+    const payload = { preferences, expiresAt, language };
     localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify(payload));
     setPrefs(preferences);
     window.cookiePrefs = preferences;
+
+    // Salva lingua anche separatamente
+    if (language) localStorage.setItem("userLanguage", language);
+
     cleanOldCookies();
     setVisible(false);
   };
 
+  // -------------------------------
+  // Gestione accetta tutto
+  // -------------------------------
   const handleAcceptAll = () => {
-    saveConsent({ necessary: true, analytics: true, marketing: true });
+    saveConsent(
+      { necessary: true, analytics: true, marketing: true },
+      appLanguage || "it"
+    );
     initGA4();
   };
 
+  // -------------------------------
+  // Gestione rifiuta tutto
+  // -------------------------------
   const handleRejectAll = () => {
-    saveConsent({ necessary: true, analytics: false, marketing: false });
+    saveConsent(
+      { necessary: true, analytics: false, marketing: false },
+      appLanguage || "it"
+    );
     removeGACookies();
   };
-
-  // Salva UX preferences nel localStorage
-  const saveUserPrefs = (newPrefs) => {
-    const updated = { ...userPrefs, ...newPrefs };
-    setUserPrefs(updated);
-    localStorage.setItem("user_prefs", JSON.stringify(updated));
-
-    // Applica subito le preferenze
-    if (newPrefs.language && applyLanguage) applyLanguage(newPrefs.language);
-    if (newPrefs.theme && applyTheme) applyTheme(newPrefs.theme);
-  };
-
-  // Funzioni da chiamare quando l'utente cambia lingua o tema
-  const changeLanguage = (lang) => saveUserPrefs({ language: lang });
-  const changeTheme = (theme) => saveUserPrefs({ theme });
-
-  // Aggiorna ultima pagina visitata
-  const updateLastPage = (path) => saveUserPrefs({ lastPage: path });
 
   if (!visible) return null;
 
   return (
     <>
+      {/* Overlay */}
       <div className="cookie-overlay"></div>
+
+      {/* Banner */}
       <div className="cookie-box-wrapper">
         <div className="cookie-box">
           <div className="cookie-box-header">
@@ -139,8 +146,8 @@ const CookieConsent = ({ applyLanguage, applyTheme }) => {
 
           <p>
             Questo sito utilizza cookie tecnici necessari e, previo consenso,
-            cookie analitici e di marketing per migliorare la tua esperienza di
-            navigazione.
+            cookie analitici per migliorare la tua esperienza di navigazione. La
+            lingua che scegli verrà ricordata per i tuoi prossimi accessi.
           </p>
 
           <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
