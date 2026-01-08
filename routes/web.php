@@ -48,13 +48,13 @@ Route::middleware('auth')->group(function () {
 });
 
 // --- COOKIE CONSENT (PUBBLICO) ---
-Route::middleware(['web'])->group(function () {
-    // Route per salvare i consensi (accesso pubblico)
-    Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
+// Route::middleware(['web'])->group(function () {
+//     // Route per salvare i consensi (accesso pubblico)
+//     Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
     
-    // Route API per compatibilità
-    Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
-});
+//     // Route API per compatibilità
+//     Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
+// });
 
 // --- ADMIN ---
 // Login admin
