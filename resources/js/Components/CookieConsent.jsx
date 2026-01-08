@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from "react";
 import "./css/CookieConsent.css";
 
+// Import dei file di traduzione
+import itCookie from "../../../i18n/it/cookie.json";
+import enCookie from "../../../i18n/en/cookie.json";
+import frCookie from "../../../i18n/fr/cookie.json";
+import deCookie from "../../../i18n/de/cookie.json";
+
+const translationsMap = { it: itCookie, en: enCookie, fr: frCookie, de: deCookie };
+
 const COOKIE_STORAGE_KEY = "cookie_consent";
 const USER_PREFS_KEY = "user_prefs";
 const COOKIE_DURATION_MS = 5 * 60 * 1000; // 5 minuti per test
@@ -8,11 +16,32 @@ const GA4_ID = "G-78FL2822XF";
 
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
+  const [translations, setTranslations] = useState(translationsMap.it);
+  const [currentLocale, setCurrentLocale] = useState("it");
   const [prefs, setPrefs] = useState({
     necessary: true,
     analytics: false,
     marketing: false,
   });
+
+  // Cambio lingua
+  const loadTranslations = (locale) => {
+    setTranslations(translationsMap[locale] || translationsMap.it);
+    setCurrentLocale(locale);
+  };
+
+  useEffect(() => {
+    const handleLangChange = (e) => {
+      const locale = e.detail?.locale;
+      if (locale) {
+        loadTranslations(locale);
+        // Quando cambia lingua, resetta la card attiva
+        setActiveEvent(null);
+      }
+    };
+    window.addEventListener("languageChanged", handleLangChange);
+    return () => window.removeEventListener("languageChanged", handleLangChange);
+  }, []);
 
   // Controlla il consenso all'avvio
   useEffect(() => {
@@ -170,25 +199,21 @@ const CookieConsent = () => {
         <div className="cookie-box">
           <div className="cookie-box-header">
             <i className="fas fa-cookie-bite"></i>
-            <h6>Utilizzo dei cookie</h6>
+            <h6>{translations.cookie_title}</h6>
           </div>
 
-          <p>
-            Questo sito utilizza cookie tecnici necessari e, previo consenso,
-            cookie analitici e di marketing per migliorare la tua esperienza di
-            navigazione.
-          </p>
+          <p>{translations.cookie_info}</p>
 
           <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
-            <i className="bi bi-info-circle-fill me-2"></i>Informativa sulla privacy
+            <i className="bi bi-info-circle-fill me-2"></i>{translations.cookie_privacy_info}
           </a>
 
           <div className="cookie-box-actions">
             <button className="cookie-btn-reject" onClick={handleRejectAll}>
-              Rifiuta
+              {translations.cookie_btn_rejected}
             </button>
             <button className="cookie-btn-accept" onClick={handleAcceptAll}>
-              Accetta tutti
+              {translations.cookie_btn_accepted}
             </button>
           </div>
         </div>
