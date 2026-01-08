@@ -16,58 +16,7 @@ import CookieConsent from '../Components/CookieConsent';
 export default function Welcome() {
     return (
         <>
-            {/* <Head title="Methe Resort" /> */}
-            <Head>
-                {/* 🟢 TITLE (max ~60 caratteri) */}
-                <title>Methe Resort</title>
-
-                {/* 🟢 META DESCRIPTION (max ~155 caratteri) */}
-                <meta
-                    name="description"
-                    content="Methe Resort offre villette di lusso immerse nella natura. Relax, comfort e vacanze esclusive in una location unica."
-                />
-
-                {/* 🟢 META KEYWORDS (non fondamentali ma utili) */}
-                <meta
-                    name="keywords"
-                    content="resort di lusso, villette vacanza, resort natura, vacanze relax, methe resort"
-                />
-
-                {/* 🟢 ROBOTS */}
-                <meta name="robots" content="index, follow" />
-
-                {/* 🟢 CANONICAL */}
-                <link
-                    rel="canonical"
-                    href="https://www.metheresort.it/"
-                />
-
-                {/* 🟢 OPEN GRAPH (Facebook, WhatsApp, LinkedIn) */}
-                <meta property="og:title" content="Methe Resort | Ville di Lusso" />
-                <meta
-                    property="og:description"
-                    content="Scopri Methe Resort: villette eleganti, natura e relax per una vacanza esclusiva."
-                />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.metheresort.it/" />
-                <meta
-                    property="og:image"
-                    content="https://www.metheresort.it/images/og-home.jpg"
-                />
-
-                {/* 🟢 TWITTER CARD */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Methe Resort" />
-                <meta
-                    name="twitter:description"
-                    content="Ville di lusso immerse nella natura per vacanze indimenticabili."
-                />
-                <meta
-                    name="twitter:image"
-                    content="https://www.metheresort.it/images/og-home.jpg"
-                />
-            </Head>
-
+            <Head title="Methe Resort" /> 
             <Navbar />
             <ModalBooking />
             <Hero />

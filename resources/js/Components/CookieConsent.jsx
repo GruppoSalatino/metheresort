@@ -24,13 +24,11 @@ const CookieConsent = () => {
 
         // Se scaduto → rimuovi SOLO i cookie di tracciamento
         if (parsed.expiresAt && now > parsed.expiresAt) {
-          console.log("Cookie scaduti, rimuovo solo quelli di tracciamento");
           localStorage.removeItem(COOKIE_STORAGE_KEY);
-          removeGACookies(); // Rimuovi cookie GA
-          setVisible(true); // Mostra banner per nuovo consenso
+          removeGACookies();
+          setVisible(true);
           
-          // IMPORTANTE: NON rimuovere le preferenze utente (lingua)
-          // window.cookiePrefs viene comunque resettato
+          // La lingua rimane salvata in user_prefs
           delete window.cookiePrefs;
         } else {
           // Cookie ancora validi
@@ -101,7 +99,6 @@ const CookieConsent = () => {
         necessary: preferences.necessary,
         analytics: preferences.analytics,
         marketing: preferences.marketing
-        // NOTA: NON salviamo la lingua qui
       }, 
       expiresAt 
     };
@@ -112,15 +109,26 @@ const CookieConsent = () => {
     cleanOldCookies();
     setVisible(false);
 
-    // Emetti evento per aggiornare solo le preferenze cookie
+    // Recupera la lingua corrente dalle preferenze utente
+    try {
+      const savedPrefs = localStorage.getItem(USER_PREFS_KEY);
+      if (savedPrefs) {
+        const userPrefs = JSON.parse(savedPrefs);
+        if (userPrefs.language) {
+          // Includi la lingua nelle preferenze cookie (per compatibilità)
+          payload.preferences.language = userPrefs.language;
+          localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify(payload));
+        }
+      }
+    } catch (e) {
+      // Silenzioso, non è critico
+    }
+
+    // Emetti evento senza lingua (la lingua è gestita separatamente)
     window.dispatchEvent(
       new CustomEvent("cookieConsentSaved", { 
         detail: { 
-          preferences: {
-            necessary: preferences.necessary,
-            analytics: preferences.analytics,
-            marketing: preferences.marketing
-          },
+          preferences: payload.preferences,
           action: preferences.analytics ? "accepted" : "rejected"
         } 
       })
@@ -129,6 +137,8 @@ const CookieConsent = () => {
     // Se accetta analytics, inizializza GA4
     if (preferences.analytics) {
       initGA4();
+    } else {
+      removeGACookies();
     }
   };
 
@@ -138,8 +148,8 @@ const CookieConsent = () => {
 
   const handleRejectAll = () => {
     saveConsent({ necessary: true, analytics: false, marketing: false });
-    removeGACookies();
   };
+
   if (!visible) return null;
 
   return (
@@ -155,7 +165,7 @@ const CookieConsent = () => {
           <p>
             Questo sito utilizza cookie tecnici necessari e, previo consenso,
             cookie analitici e di marketing per migliorare la tua esperienza di
-            navigazione. <strong>Le tue preferenze di lingua vengono salvate separatamente e non scadono.</strong>
+            navigazione.
           </p>
 
           <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
@@ -164,7 +174,7 @@ const CookieConsent = () => {
 
           <div className="cookie-box-actions">
             <button className="cookie-btn-reject" onClick={handleRejectAll}>
-              Rifiuta tracciamento
+              Rifiuta
             </button>
             <button className="cookie-btn-accept" onClick={handleAcceptAll}>
               Accetta tutti

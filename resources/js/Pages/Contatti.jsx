@@ -349,35 +349,7 @@ const ContattiPage = () => {
 
   return (
     <div className="contatti-page">
-      <Head>
-        <title>Contatti - Methe Resort</title>
-
-        <meta
-          name="description"
-          content="Contatta Methe Resort per informazioni, prenotazioni e assistenza. Siamo a tua disposizione per rendere la tua vacanza perfetta."
-        />
-
-        <meta name="robots" content="index, follow" />
-
-        <link
-          rel="canonical"
-          href="https://www.metheresort.it/contatti"
-        />
-
-        {/* Open Graph */}
-        <meta property="og:title" content="Contatti Methe Resort" />
-        <meta
-          property="og:description"
-          content="Hai domande o vuoi prenotare? Contatta Methe Resort, il tuo resort di lusso immerso nella natura."
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.metheresort.it/contatti" />
-        <meta
-          property="og:image"
-          content="https://www.metheresort.it/images/og-contatti.jpg"
-        />
-      </Head>
-
+      <Head title="Contatti - Methe Resort" /> 
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
