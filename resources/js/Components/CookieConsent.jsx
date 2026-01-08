@@ -22,13 +22,16 @@ const CookieConsent = () => {
         const parsed = JSON.parse(savedConsent);
         const now = Date.now();
 
-        // Se scaduto → rimuovi SOLO i cookie di tracciamento
+        // Se scaduto → rimuovi tutto e resetta lingua
         if (parsed.expiresAt && now > parsed.expiresAt) {
+          // Rimuovi cookie di tracciamento
           localStorage.removeItem(COOKIE_STORAGE_KEY);
           removeGACookies();
-          setVisible(true);
           
-          // La lingua rimane salvata in user_prefs
+          // Resetta la lingua a italiano nelle preferenze utente
+          resetLanguageToItalian();
+          
+          setVisible(true);
           delete window.cookiePrefs;
         } else {
           // Cookie ancora validi
@@ -40,6 +43,7 @@ const CookieConsent = () => {
       } catch (e) {
         console.error("Errore parsing cookie:", e);
         localStorage.removeItem(COOKIE_STORAGE_KEY);
+        resetLanguageToItalian();
         setVisible(true);
       }
     } else {
@@ -47,6 +51,29 @@ const CookieConsent = () => {
       setVisible(true);
     }
   }, []);
+
+  // Funzione per resettare la lingua a italiano
+  const resetLanguageToItalian = () => {
+    try {
+      const savedPrefs = localStorage.getItem(USER_PREFS_KEY);
+      let prefs = savedPrefs ? JSON.parse(savedPrefs) : {};
+      
+      // Forza la lingua a italiano
+      prefs.language = "it";
+      prefs.languageResetAt = Date.now();
+      
+      localStorage.setItem(USER_PREFS_KEY, JSON.stringify(prefs));
+      
+      // Emetti evento per aggiornare la navbar e altri componenti
+      window.dispatchEvent(
+        new CustomEvent("languageResetToItalian", {
+          detail: { timestamp: Date.now() }
+        })
+      );
+    } catch (e) {
+      console.error("Errore reset lingua:", e);
+    }
+  };
 
   const initGA4 = () => {
     if (window.ga4Initialized) return;
@@ -91,7 +118,7 @@ const CookieConsent = () => {
     });
   };
 
-  // Salva il consenso (SOLO tracciamento, non lingua)
+  // Salva il consenso
   const saveConsent = (preferences) => {
     const expiresAt = Date.now() + COOKIE_DURATION_MS;
     const payload = { 
@@ -109,22 +136,7 @@ const CookieConsent = () => {
     cleanOldCookies();
     setVisible(false);
 
-    // Recupera la lingua corrente dalle preferenze utente
-    try {
-      const savedPrefs = localStorage.getItem(USER_PREFS_KEY);
-      if (savedPrefs) {
-        const userPrefs = JSON.parse(savedPrefs);
-        if (userPrefs.language) {
-          // Includi la lingua nelle preferenze cookie (per compatibilità)
-          payload.preferences.language = userPrefs.language;
-          localStorage.setItem(COOKIE_STORAGE_KEY, JSON.stringify(payload));
-        }
-      }
-    } catch (e) {
-      // Silenzioso, non è critico
-    }
-
-    // Emetti evento senza lingua (la lingua è gestita separatamente)
+    // Emetti evento
     window.dispatchEvent(
       new CustomEvent("cookieConsentSaved", { 
         detail: { 

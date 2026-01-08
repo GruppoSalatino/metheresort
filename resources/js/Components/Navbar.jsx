@@ -18,25 +18,49 @@ const Navbar = () => {
 
     // --- Funzione per ottenere la lingua preferita dall'utente ---
     const getPreferredLocale = () => {
-        // 1. Controlla le preferenze utente salvate nel localStorage
-        const savedPrefs = localStorage.getItem(USER_PREFS_KEY);
-        if (savedPrefs) {
+        try {
+            // 1. Controlla se i cookie sono scaduti
+            const savedConsent = localStorage.getItem(COOKIE_CONSENT_KEY);
+            const cookieExpired = (() => {
+            if (!savedConsent) return true; // Nessun cookie = scaduti
             try {
-                const prefs = JSON.parse(savedPrefs);
-                if (prefs.language && localesData[prefs.language]) {
-                    return prefs.language;
-                }
-            } catch (e) {
-                console.error("Errore nel parsing delle preferenze:", e);
+                const consent = JSON.parse(savedConsent);
+                if (!consent.expiresAt) return true; // Nessuna scadenza = scaduti
+                return Date.now() > consent.expiresAt;
+            } catch {
+                return true; // Errore parsing = scaduti
             }
+            })();
+
+            // Se i cookie sono scaduti, FORZA italiano
+            if (cookieExpired) {
+            console.log("Cookie scaduti, lingua forzata a italiano");
+            return "it";
+            }
+
+            // 2. Controlla le preferenze utente
+            const savedPrefs = localStorage.getItem(USER_PREFS_KEY);
+            if (savedPrefs) {
+            const prefs = JSON.parse(savedPrefs);
+            if (prefs.language && localesData[prefs.language]) {
+                return prefs.language;
+            }
+            }
+
+            // 3. Fallback: lingua del browser
+            const browserLang = navigator.language || navigator.userLanguage;
+            const locale = browserLang.split("-")[0].toLowerCase();
+            const supportedLocales = Object.keys(localesData);
+
+            if (supportedLocales.includes(locale)) {
+            return locale;
+            }
+
+            return "it";
+        } catch (error) {
+            console.error("Errore nel recupero della lingua:", error);
+            return "it";
         }
-
-        // 2. Fallback: lingua del browser
-        const browserLang = navigator.language || navigator.userLanguage;
-        const locale = browserLang.split("-")[0].toLowerCase();
-        const supportedLocales = Object.keys(localesData);
-
-        return supportedLocales.includes(locale) ? locale : "it";
     };
 
     // --- Funzione per salvare la preferenza della lingua ---
