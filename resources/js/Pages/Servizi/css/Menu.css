@@ -500,7 +500,7 @@
 
 @media (max-width: 992px) {
   .menu-hero {
-    height: 70vh;
+    height: 100vh;
     min-height: 450px;
     background-attachment: scroll;
   }
@@ -537,7 +537,7 @@
 
 @media (max-width: 768px) {
   .menu-hero {
-    height: 60vh;
+    height: 100vh;
     min-height: 400px;
   }
   
@@ -591,7 +591,7 @@
 
 @media (max-width: 576px) {
   .menu-hero {
-    height: 50vh;
+    height: 100vh;
     min-height: 350px;
   }
   
@@ -649,6 +649,11 @@
 }
 
 @media (max-width: 400px) {
+  .menu-hero {
+    height: 100vh;
+    min-height: 350px;
+  }
+  
   .menu-hero .hero-title {
     font-size: 2.2rem;
   }
