@@ -52,7 +52,7 @@
   "ristorante_tab": "Ristorante",
   "bar_tab": "Wine & Cocktail Bar",
 
-  "ristornte_title_accent": "Il nostro",
+  "ristorante_title_accent": "IL NOSTRO",
   "ristorante_intro_title": "Ristorante Gourmet",
   "ristorante_intro_text": "Sotto la guida dello Chef Alessandro Rossi, il nostro ristorante celebra la ricchezza del territorio attraverso una cucina che unisce tradizione e creatività. Ingredienti selezionati direttamente dai produttori locali diventano piatti che raccontano la storia della nostra terra.",
   "chef_name": "Chef Alessandro Rossi",
@@ -61,37 +61,51 @@
 
   "specialita_title": "Le Nostre Specialità",
   "specialita_subtitle": "Piatti iconici che rappresentano la filosofia della nostra cucina",
+  "specialita_della_casa": "Specialità della casa",
   "menu_show": "Visualizza Menu",
   "menu_hide": "Nascondi Menu",
-  "menu_completo": "Menu",
+  "menu_completo": "Menu MIRR - Gennaio 2026",
+  "stuzzicherie": "Stuzzicherie",
   "antipasti": "Antipasti",
-  "primi_piatti": "Primi",
-  "secondi_piatti": "Secondi",
+  "primi_piatti": "Primi piatti",
+  "secondi_piatti": "Secondi piatti",
+  "dolci": "Dolci",
   "menu_digitale_qr_code": "QR Code Menu Digitale",
+  "qr_code_hide": "Nascondi QR Code",
   "scansiona_menu_completo": "Scansiona per il menu completo",
+  "qr_scan_instruction": "Inquadra con la fotocamera del telefono",
+  "qr_scan_tip": "Il QR code ti porterà alla versione digitale del nostro menu completo",
   "scarica_pdf": "Scarica PDF",
+  "generating_pdf": "Generando PDF...",
+  "view_menu_online": "Vedi Online",
+  "copy_link": "Copia Link",
+  "link_copied": "Link copiato negli appunti!",
+  "copy_error": "Errore nella copia del link",
+  "pdf_download_success": "PDF scaricato con successo!",
+  "pdf_download_error": "Errore nel download del PDF. Prova ad aprirlo manualmente.",
+  "pdf_opened_new_tab": "PDF aperto in nuova scheda. Puoi salvarlo manualmente con Ctrl+S o Cmd+S",
 
   "piatti": [
     {
       "id": 1,
-      "name": "Crudo di Scampi",
-      "description": "Con crema di avocado, lime e olio extravergine al basilico",
+      "name": "Il tagliere pugliese",
+      "description": "Capocollo di Martina, Salame Murgese, fiordilatte, burrata, caciocavallo, taralli",
       "price": "€28",
-      "category": "Antipasti"
+      "category": "Stuzzicherie"
     },
     {
       "id": 2,
-      "name": "Ravioli di Ricotta e Spinaci",
-      "description": "Con burro fuso, salvia e scaglie di Parmigiano Reggiano 36 mesi",
-      "price": "€24",
-      "category": "Primi"
+      "name": "Coda di polpo",
+      "description": "Polpo alla griglia, patate allo zafferano, cipolla di Acquaviva e gocce di primitivo",
+      "price": "€32",
+      "category": "Antipasti"
     },
     {
       "id": 3,
-      "name": "Filetto di Manzo",
-      "description": "Taglio di Angus con riduzione di Barolo, patate al forno e spinacini",
+      "name": "Costoletta mon amour",
+      "description": "Costoletta di agnello arrosto, caponatina di verdure al vapore, patate al rosmarino",
       "price": "€38",
-      "category": "Secondi"
+      "category": "Secondi piatti"
     }
   ],
 
@@ -110,15 +124,73 @@
     }
   ],
 
-  "bar_title_accent": "Il nostro",
+  "bar_title_accent": "IL NOSTRO",
   "bar_intro_title": "Bar",
   "bar_intro_text": "Un santuario per gli amanti dei drink raffinati. Il nostro barman Marco Bianchi crea cocktail che raccontano storie, utilizzando ingredienti stagionali e tecniche innovative. La cantina vanta oltre 400 etichette selezionate dai migliori vigneti italiani e internazionali.",
-  "barman_name": "Barman Marco Bianchi",
-  "barman_quote": "\"Un buon cocktail non si beve, si vive. È un'esperienza sensoriale completa.\"",
+  "bartender_name": "Head Bartender Marco Bianchi",
+  "bartender_quote": "\"Ogni cocktail racconta una storia attraverso i suoi ingredienti e la sua presentazione.\"",
 
   "gallery_ristorante": "Foto Ristorante",
   "gallery_bar": "Foto Bar",
 
+  "wine_selection_accent": "LA NOSTRA",
+  "wine_selection_title": "Selezione Vini",
+  "wine_selection_description": "Una selezione accurata di oltre 200 etichette provenienti dalle migliori cantine italiane e internazionali. Il nostro sommelier è a disposizione per guidarvi nella scelta perfetta per ogni occasione.",
+  "labels": "etichette",
+
+  "wine_stats": [
+    {
+      "number": "200+",
+      "label": "Etichette"
+    },
+    {
+      "number": "15",
+      "label": "Regioni italiane"
+    },
+    {
+      "number": "8",
+      "label": "Paesi"
+    },
+    {
+      "number": "30",
+      "label": "Vini per bicchiere"
+    }
+  ],
+
+  "wine_categories": [
+    {
+      "icon": "bi-grapes",
+      "title": "Rossi",
+      "count": "85"
+    },
+    {
+      "icon": "bi-droplet-half",
+      "title": "Bianchi",
+      "count": "70"
+    },
+    {
+      "icon": "bi-brightness-alt-high",
+      "title": "Rosati",
+      "count": "25"
+    },
+    {
+      "icon": "bi-star",
+      "title": "Bollicine",
+      "count": "20"
+    }
+  ],
+
+  "image_alt": {
+    "restaurant": "Ristorante interno elegante",
+    "table": "Tavolo apparecchiato",
+    "garden": "Vista sul giardino",
+    "bar_lounge": "Bar lounge",
+    "cocktail_bar": "Cocktail bar",
+    "bar_terrace": "Terrazza bar",
+    "chef": "Chef al lavoro",
+    "bar_interior": "Interno del bar lounge",
+    "wine_cellar": "Cantina dei vini"
+  },
 
   "spa_page_title": "Methe Resort - Spa & Benessere",
   "spa_hero_title": "Oasi di Benessere",

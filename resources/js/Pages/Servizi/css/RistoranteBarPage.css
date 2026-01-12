@@ -607,6 +607,25 @@
   flex-shrink: 0;
 }
 
+/* Stili per i nomi e descrizioni in inglese */
+.dish-english-name-modern {
+  font-size: 1rem;
+  color: #666;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+}
+
+.dish-english-description-modern {
+  font-size: 0.9rem;
+  color: #888;
+  font-style: italic;
+  line-height: 1.4;
+  margin-top: 0.5rem;
+  border-left: 2px solid rgba(212, 181, 150, 0.5);
+  padding-left: 0.75rem;
+}
+
 /* Menu Actions Aggiornate per Responsive */
 .menu-actions {
   display: flex;
@@ -2076,6 +2095,14 @@
     font-size: 0.75rem;
     min-height: 2.5rem;
     -webkit-line-clamp: 2;
+  }
+  
+  .dish-english-name-modern {
+    font-size: 0.9rem;
+  }
+  
+  .dish-english-description-modern {
+    font-size: 0.85rem;
   }
   
   .menu-actions {

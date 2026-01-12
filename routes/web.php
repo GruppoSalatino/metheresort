@@ -87,6 +87,19 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::put('/{user}/demote', [UserController::class, 'demote'])->name('demote');
     });
     
+    // Gestione eventi (ROUTE NUOVE DA AGGIUNGERE)
+    Route::prefix('events')->name('events.')->group(function () {
+        Route::get('/', [DashboardAdminController::class, 'getEvents'])->name('index');
+        Route::post('/', [DashboardAdminController::class, 'storeEvent'])->name('store');
+        // routes/web.php - Aggiungi questa route
+        Route::get('/admin/fix-images', [DashboardAdminController::class, 'fixExistingImages']);
+        Route::put('/{event}', [DashboardAdminController::class, 'updateEvent'])->name('update');
+        Route::delete('/{event}', [DashboardAdminController::class, 'destroy'])->name('destroy'); // <-- IMPORTANTE
+        Route::put('/{event}/restore', [DashboardAdminController::class, 'restore'])->name('restore');
+        Route::delete('/{event}/force', [DashboardAdminController::class, 'forceDelete'])->name('forceDelete');
+        Route::post('/empty-trash', [DashboardAdminController::class, 'emptyTrash'])->name('emptyTrash');
+    });
+    
     // Impostazioni
     Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('/', [SettingsController::class, 'index'])->name('index');

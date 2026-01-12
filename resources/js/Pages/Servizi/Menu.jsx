@@ -3,17 +3,18 @@ import React, { useState, useEffect } from 'react';
 import { Head } from "@inertiajs/react";
 import Navbar from "../../Components/Navbar";
 import Footer from "../../Components/Footer";
+import ModalBooking from "../../Components/ModalBooking";
 import CtaBookingBtn from "../../Components/CtaBookingBtn";
 import CookieConsent from '../../Components/CookieConsent';
 import './css/Menu.css';
 
 // Import dei file di traduzione
-import itServizi from "../../../i18n/it/servizi.json";
-import enServizi from "../../../i18n/en/servizi.json";
-import frServizi from "../../../i18n/fr/servizi.json";
-import deServizi from "../../../i18n/de/servizi.json";
+import itMenu from "../../../i18n/it/menu.json";
+import enMenu from "../../../i18n/en/menu.json";
+import frMenu from "../../../i18n/fr/menu.json";
+import deMenu from "../../../i18n/de/menu.json";
 
-const translationsMap = { it: itServizi, en: enServizi, fr: frServizi, de: deServizi };
+const translationsMap = { it: itMenu, en: enMenu, fr: frMenu, de: deMenu };
 
 const MenuCompleto = () => {
   const [translations, setTranslations] = useState(translationsMap.it);
@@ -33,54 +34,152 @@ const MenuCompleto = () => {
 
   const menuSections = [
     {
+      id: 'stuzzicherie',
+      title: translations.stuzzicherie || "Stuzzicherie",
+      items: [
+        { 
+          name: "Il cartoccio della tradizione", 
+          englishName: "Traditional fried meal",
+          price: "€6", 
+          italianDescription: "Pettoline, Polpettine della nonna, verdurine in pastella", 
+          englishDescription: "Pettoline, grandma's breadball, battered vegetables" 
+        },
+        { 
+          name: "Friselline con mousse dell'Orto", 
+          englishName: "Friselline crispy bread with mousse from vegetables garden",
+          price: "€6", 
+          italianDescription: "Croccanti bocconcini con gli aromi dell'orto", 
+          englishDescription: "Crunchy meal with garden aromas" 
+        },
+        { 
+          name: "Pane burro all'arancia e alici del cantabrico", 
+          englishName: "bread, orange butter and Cantabrico anchovies",
+          price: "€8", 
+          italianDescription: "Tradizionale bruschetta di pane con burro all'arancia, alici del cantabrico, pomodorino semi dry", 
+          englishDescription: "Traditional bruschetta with orange butter, Cantabrico anchovies, semi dry tomato" 
+        },
+        { 
+          name: "Il tagliere pugliese", 
+          englishName: "Apulian cutting board",
+          price: "€12", 
+          italianDescription: "Capocollo di Martina, Salame Murgese, fiordilatte, burrata, caciocavallo, taralli", 
+          englishDescription: "Typical Apulian cured meats and cheeses with taralli bread" 
+        },
+      ]
+    },
+    {
       id: 'antipasti',
       title: translations.antipasti || "Antipasti",
       items: [
-        { name: "Crudo di Scampi", price: "€28", description: "Scampi crudi con olio extravergine, lime e pepe rosa" },
-        { name: "Bruschetta al Tartufo", price: "€24", description: "Pane tostato con tartufo nero e burro alle erbe" },
-        { name: "Carpaccio di Manzo", price: "€26", description: "Manzo fassona con scaglie di parmigiano e rucola" },
-        { name: "Burrata Pugliese", price: "€22", description: "Con pomodorini confit e basilico fresco" },
-        { name: "Tartare di Salmone", price: "€25", description: "Con avocado e salsa al wasabi" }
+        { 
+          name: "Sua Maestà La Parmigiana", 
+          englishName: "Her Majesty La Parmigiana",
+          price: "€8", 
+          italianDescription: "Tipica parmigiana pugliese", 
+          englishDescription: "Typical Apulian eggplant lasagna" 
+        },
+        { 
+          name: "Il caciocavallo bacia la guancia", 
+          englishName: "The caciocavallo kisses the cheek",
+          price: "€12", 
+          italianDescription: "Guancia di vitello brasata, fonduta di caciocavallo e funghi", 
+          englishDescription: "Braised beef cheek, caciocavallo cheese fondue and mushrooms" 
+        },
+        { 
+          name: "Coda di polpo", 
+          englishName: "Octopus tail",
+          price: "€15", 
+          italianDescription: "Polpo alla griglia, patate allo zafferano, cipolla di Acquaviva e gocce di primitivo", 
+          englishDescription: "Grilled octopus, saffron potatoes, Acquaviva onion and drops of red wine Primitivo" 
+        },
       ]
     },
     {
       id: 'primi',
       title: translations.primi_piatti || "Primi Piatti",
       items: [
-        { name: "Ravioli di Ricotta e Spinaci", price: "€24", description: "Con burro e salvia, scaglie di parmigiano" },
-        { name: "Risotto ai Funghi Porcini", price: "€26", description: "Risotto cremoso con porcini freschi e tartufo" },
-        { name: "Spaghetti alle Vongole", price: "€25", description: "Spaghetti con vongole veraci, aglio e prezzemolo" },
-        { name: "Gnocchi al Gorgonzola", price: "€23", description: "Gnocchi fatti in casa con gorgonzola dolce" },
-        { name: "Lasagna alla Bolognese", price: "€27", description: "Lasagna tradizionale con ragù di manzo" }
+        { 
+          name: "Intramontabile orecchietta", 
+          englishName: "Timeless orecchietta",
+          price: "€10", 
+          italianDescription: "Orecchiette, cime di rape e mollica di pane fritta", 
+          englishDescription: "Orecchiette, turnip tops and fried breadcrumbs" 
+        },
+        { 
+          name: "Cozze e fagioli", 
+          englishName: "Mussels and beans",
+          price: "€12", 
+          italianDescription: "Tubetto Benedetto Cavalieri, cozze in guazzetto e crema di fagioli", 
+          englishDescription: "Tubetto pasta Benedetto Cavalieri with mussels stewed and beans soup" 
+        },
+        { 
+          name: "Il panciotto in doppio petto", 
+          englishName: "The double-breasted waistcoat",
+          price: "€15", 
+          italianDescription: "Tortello melanzane e provola, burro salvia e cardoncelli", 
+          englishDescription: "Tortello pasta filled with eggplant and provola cheese, sage butter and cardoncelli" 
+        },
       ]
     },
     {
       id: 'secondi',
       title: translations.secondi_piatti || "Secondi Piatti",
       items: [
-        { name: "Filetto di Manzo", price: "€38", description: "Con riduzione di Barolo e purè di patate" },
-        { name: "Orata al Forno", price: "€32", description: "Con verdure di stagione e olive taggiasche" },
-        { name: "Fassona al Tartufo", price: "€42", description: "Tagliata di fassona con tartufo nero estivo" },
-        { name: "Cotoletta alla Milanese", price: "€34", description: "Con insalata russa e limone" },
-        { name: "Branzino in Crosta di Sale", price: "€36", description: "Servito con verdure grigliate" }
+        { 
+          name: "La pignata", 
+          englishName: "The terracotta pot",
+          price: "€12", 
+          italianDescription: "Stracotto di cavallino le sue verdure e il suo ristretto", 
+          englishDescription: "Over cooked foal, its vegetables and its gravy" 
+        },
+        { 
+          name: "Rosetta e la Zampina", 
+          englishName: "Rosette and the story of the zampina sausage",
+          price: "€10", 
+          italianDescription: "Salsiccia zampina, canestrato pugliese, pomodorino semi dry, melanzane e...", 
+          englishDescription: "Zampina sausage, apulian cheese, semi dry tomato, eggplant and..." 
+        },
+        { 
+          name: "Costoletta mon amour", 
+          englishName: "Rib lamb mon amour",
+          price: "€15", 
+          italianDescription: "Costoletta di agnello arrosto, caponatina di verdure al vapore, patate al rosmarino", 
+          englishDescription: "Roast lamb chop, steamed vegetables, rosemary potatoes" 
+        },
       ]
     },
     {
       id: 'dolci',
-      title: translations.dessert || "Dessert",
+      title: translations.dolci || "Dolci",
       items: [
-        { name: "Tiramisù", price: "€12", description: "Classico tiramisù della casa" },
-        { name: "Panna Cotta ai Frutti di Bosco", price: "€10", description: "Con salsa ai frutti di bosco freschi" },
-        { name: "Torta della Nonna", price: "€11", description: "Con crema pasticcera e pinoli" },
-        { name: "Sorbetto al Limone", price: "€8", description: "Sorbetto fresco fatto in casa" },
-        { name: "Selezione di Formaggi", price: "€16", description: "Con confetture e miele di castagno" }
+        { 
+          name: "Millefoglie di ncartiddati", 
+          englishName: "Sheets of Puglia ncartiddati",
+          price: "€6", 
+          italianDescription: "Croccanti sfoglie al miele e farcite con crema di ricotta e mascarpone", 
+          englishDescription: "Crispy sheets with honey filled with a delicious mascarpone and ricotta cheese" 
+        },
+        { 
+          name: "Mandorle e limone", 
+          englishName: "Almond and lemon",
+          price: "€6", 
+          italianDescription: "Cialda croccante di mandorle farcita con sorbetto al limone", 
+          englishDescription: "Almond crunchy waffle filled with lemon ice cream" 
+        },
+        { 
+          name: "Borsci tentazioni", 
+          englishName: "Borsci temptations",
+          price: "€6", 
+          italianDescription: "Bignè caramellato, fondente al San Marzano e gelato fiordilatte", 
+          englishDescription: "Caramelized cream puffs, San Marzano fondant, and fiordilatte ice cream" 
+        },
       ]
     }
   ];
 
   return (
     <div className="menu-completo-page">
-      <Head title={`${translations.menu_completo || "Menu"} - Methe Resort`} />
+      <Head title={`${translations.menu_completo || "Menu MIRR - Gennaio 2026"} - Methe Resort`} />
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
@@ -91,10 +190,28 @@ const MenuCompleto = () => {
         <div className="hero-overlay"></div>
         <div className="container">
           <div className="hero-content">
-            <h1 className="hero-title">{translations.menu_completo || "Menu Completo"}</h1>
+            <h1 className="hero-title">{translations.menu_completo || "Menu MIRR - Gennaio 2026"}</h1>
             <p className="hero-subtitle">
               {translations.menu_hero_subtitle || "Scopri la nostra proposta culinaria, un viaggio tra tradizione e innovazione"}
             </p>
+            <div className="hero-buttons mt-4">
+              <a 
+                href="/menu-pdf/menu_MIRR_Gennaio2026.pdf" 
+                className="btn btn-primary me-3"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i className="bi bi-download me-2"></i>
+                {translations.scarica_pdf || "Scarica PDF"}
+              </a>
+              <a 
+                href="/ristorante-bar" 
+                className="btn btn-outline-light"
+              >
+                <i className="bi bi-arrow-left me-2"></i>
+                {translations.torna_al_ristorante || "Torna al Ristorante"}
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -104,15 +221,15 @@ const MenuCompleto = () => {
         <div className="container">
           <div className="menu-header text-center mb-5">
             <div className="restaurant-logo mb-4">
-              <h2 className="restaurant-name">Methe Resort</h2>
-              <p className="restaurant-tagline">Ristorante & Bar</p>
+              <h2 className="restaurant-name">Menu Mirr Methe Resort</h2>
+              <p className="restaurant-tagline">Methe/Agrirestaurant</p>
             </div>
             <div className="menu-info">
               <p className="menu-season">
-                {translations.menu_stagione || "Menu Stagionale - Autunno/Inverno 2024"}
+                {translations.menu_stagione || "Gennaio 2026"}
               </p>
               <p className="menu-notice">
-                {translations.menu_note || "* I prezzi sono espressi in Euro. Consigliata la prenotazione."}
+                {translations.menu_note || "* Per lista allergeni, rivolgersi al personale in sala"}
               </p>
             </div>
           </div>
@@ -127,15 +244,21 @@ const MenuCompleto = () => {
                   <span className="title-decoration"></span>
                 </h2>
                 
-                <div className="row">
+                <div className="row justify-content-center">
                   {section.items.map((item, index) => (
-                    <div key={index} className="col-lg-6 mb-4">
+                    <div key={index} className="col-lg-10 mb-4">
                       <div className="menu-item-card">
                         <div className="menu-item-header">
-                          <h3 className="item-name">{item.name}</h3>
+                          <div>
+                            <h3 className="item-name">{item.name}</h3>
+                            <p className="item-english-name">{item.englishName}</p>
+                          </div>
                           <span className="item-price">{item.price}</span>
                         </div>
-                        <p className="item-description">{item.description}</p>
+                        <div className="menu-item-descriptions">
+                          <p className="item-italian-description">{item.italianDescription}</p>
+                          <p className="item-english-description">{item.englishDescription}</p>
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -146,15 +269,22 @@ const MenuCompleto = () => {
 
           {/* Menu Footer */}
           <div className="menu-footer text-center mt-5 pt-5 border-top">
+            <div className="allergen-info mb-4">
+              <p className="text-muted">
+                <i className="bi bi-exclamation-triangle me-2"></i>
+                {translations.allergen_info || "Per lista completa degli allergeni, contattare il personale di sala."}
+              </p>
+            </div>
+            
             <div className="contact-info">
               <h4 className="footer-title mb-3">{translations.contatti || "Contatti"}</h4>
               <p className="contact-details">
                 <i className="bi bi-geo-alt me-2"></i>
-                Via Roma, 123 - 00100 Roma
+                Methe Resort - Via Enrico Galvaligi, 74020 Lizzano (TA)
               </p>
               <p className="contact-details">
                 <i className="bi bi-telephone me-2"></i>
-                +39 06 1234567
+                +39 327 375 2236
               </p>
               <p className="contact-details">
                 <i className="bi bi-envelope me-2"></i>
@@ -164,18 +294,6 @@ const MenuCompleto = () => {
                 <i className="bi bi-clock me-2"></i>
                 {translations.orari || "Aperto tutti i giorni: 12:00 - 15:00 | 19:00 - 23:00"}
               </p>
-            </div>
-            
-            <div className="social-links mt-4">
-              <a href="#" className="social-link me-3">
-                <i className="bi bi-instagram"></i>
-              </a>
-              <a href="#" className="social-link me-3">
-                <i className="bi bi-facebook"></i>
-              </a>
-              <a href="#" className="social-link">
-                <i className="bi bi-tripadvisor"></i>
-              </a>
             </div>
           </div>
         </div>

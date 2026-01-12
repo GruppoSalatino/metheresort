@@ -60,6 +60,66 @@ const RistoranteBar = () => {
     return () => window.removeEventListener("languageChanged", handleLangChange);
   }, []);
 
+  // Specialità
+  const specialties = [
+    {
+      id: 1,
+      name: "Coda di polpo",
+      englishName: "Octopus tail",
+      description: "Polpo alla griglia, patate allo zafferano, cipolla di Acquaviva e gocce di primitivo",
+      englishDescription: "Grilled octopus, saffron potatoes, Acquaviva onion and drops of red wine Primitivo",
+      category: "Antipasti",
+      price: "€15"
+    },
+    {
+      id: 2,
+      name: "Il panciotto in doppio petto",
+      englishName: "The double-breasted waistcoat",
+      description: "Tortello melanzane e provola, burro salvia e cardoncelli",
+      englishDescription: "Tortello pasta filled with eggplant and provola cheese, sage butter and cardoncelli",
+      category: "Primi piatti",
+      price: "€15"
+    },
+    {
+      id: 3,
+      name: "Costoletta mon amour",
+      englishName: "Rib lamb mon amour",
+      description: "Costoletta di agnello arrosto, caponatina di verdure al vapore, patate al rosmarino",
+      englishDescription: "Roast lamb chop, steamed vegetables, rosemary potatoes",
+      category: "Secondi piatti",
+      price: "€15"
+    }
+  ];
+
+  // Menu completo dal PDF - 3 piatti per categoria
+  const fullMenu = {
+    appetizers: [
+      { name: "Il cartoccio della tradizione", price: "€6" },
+      { name: "Friselline con mousse dell'Orto", price: "€6" },
+      { name: "Pane burro all'arancia e alici del cantabrico", price: "€8" }
+    ],
+    starters: [
+      { name: "Sua Maestà La Parmigiana", price: "€8" },
+      { name: "Il caciocavallo bacia la guancia", price: "€12" },
+      { name: "Coda di polpo", price: "€15" }
+    ],
+    pasta: [
+      { name: "Intramontabile orecchietta", price: "€10" },
+      { name: "Cozze e fagioli", price: "€12" },
+      { name: "Il panciotto in doppio petto", price: "€15" }
+    ],
+    mainCourses: [
+      { name: "La pignata", price: "€12" },
+      { name: "Rosetta e la Zampina", price: "€10" },
+      { name: "Costoletta mon amour", price: "€15" }
+    ],
+    dessert: [
+      { name: "Millefoglie di ncartiddati", price: "€6" },
+      { name: "Mandorle e limone", price: "€6" },
+      { name: "Borsci tentazioni", price: "€6" }
+    ]
+  };
+
   const restaurantImages = [
     {
       src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
@@ -158,23 +218,14 @@ const RistoranteBar = () => {
     try {
       setIsGeneratingPDF(true);
       
-      // Mappa le lingue ai file PDF
-      const pdfFiles = {
-        'it': '/menu-pdf/methe-resort-menu-IT.pdf',
-        'en': '/menu-pdf/methe-resort-menu-EN.pdf',
-        'fr': '/menu-pdf/methe-resort-menu-FR.pdf',
-        'de': '/menu-pdf/methe-resort-menu-DE.pdf'
-      };
-      
-      // Usa il file PDF corretto per la lingua
-      const pdfUrl = pdfFiles[currentLocale] || pdfFiles['it'];
+      const pdfUrl = '/menu-pdf/menu_MIRR_Gennaio2026.pdf';
       
       // Se siamo su HTTPS, usa il metodo normale
       if (window.location.protocol === 'https:') {
         // Metodo per HTTPS
         const link = document.createElement('a');
         link.href = pdfUrl;
-        link.download = `Methe-Resort-Menu-${currentLocale.toUpperCase()}.pdf`;
+        link.download = `menu_MIRR_Gennaio2026.pdf`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -191,7 +242,7 @@ const RistoranteBar = () => {
           
           const link = document.createElement('a');
           link.href = blobUrl;
-          link.download = `Methe-Resort-Menu-${currentLocale.toUpperCase()}.pdf`;
+          link.download = `menu_MIRR_Gennaio2026.pdf`;
           link.style.display = 'none';
           
           document.body.appendChild(link);
@@ -243,14 +294,7 @@ const RistoranteBar = () => {
       
       // Ultimo tentativo: prova con XMLHttpRequest
       try {
-        const pdfFiles = {
-          'it': '/menu-pdf/methe-resort-menu-IT.pdf',
-          'en': '/menu-pdf/methe-resort-menu-EN.pdf',
-          'fr': '/menu-pdf/methe-resort-menu-FR.pdf',
-          'de': '/menu-pdf/methe-resort-menu-DE.pdf'
-        };
-        
-        const pdfUrl = pdfFiles[currentLocale] || pdfFiles['it'];
+        const pdfUrl = '/menu_MIRR_Gennaio2026.pdf';
         
         // Usa XMLHttpRequest come fallback
         const xhr = new XMLHttpRequest();
@@ -264,7 +308,7 @@ const RistoranteBar = () => {
             
             const link = document.createElement('a');
             link.href = blobUrl;
-            link.download = `Methe-Resort-Menu-${currentLocale.toUpperCase()}.pdf`;
+            link.download = `menu_MIRR_Gennaio2026.pdf`;
             link.click();
             
             window.URL.revokeObjectURL(blobUrl);
@@ -432,8 +476,8 @@ const RistoranteBar = () => {
           </div>
 
           <div className="row g-3 g-md-4 justify-content-center">
-            {translations.piatti?.map((dish) => (
-              <div key={dish.id} className="col-12 col-sm-6 col-lg-4 col-xl-3 mb-3">
+            {specialties.map((dish) => (
+              <div key={dish.id} className="col-12 col-sm-6 col-lg-4 mb-3">
                 <div className="d-flex justify-content-center">
                   <div 
                     className={`dish-card-modern ${selectedDish === dish.id ? 'selected' : ''}`}
@@ -445,7 +489,9 @@ const RistoranteBar = () => {
                     </div>
                     <div className="dish-content-modern">
                       <h3 className="dish-name-modern">{dish.name}</h3>
+                      <p className="dish-english-name-modern">{dish.englishName}</p>
                       <p className="dish-description-modern">{dish.description}</p>
+                      <p className="dish-english-description-modern">{dish.englishDescription}</p>
                       <div className="dish-highlight">
                         <i className="bi bi-star-fill"></i>
                         <span>{translations.specialita_della_casa || "Specialità della casa"}</span>
@@ -561,57 +607,61 @@ const RistoranteBar = () => {
             {showFullMenu && !showQRCode && (
               <div className="full-menu mt-4">
                 <div className="full-menu-content">
-                  <h4 className="full-menu-title">{translations.menu_completo || "Menu"}</h4>
+                  <h4 className="full-menu-title">{translations.menu_completo || "Menu MIRR - Gennaio 2026"}</h4>
                   <div className="row">
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
+                      <h5 className="menu-category">{translations.stuzzicherie || "Stuzzicherie"}</h5>
+                      <ul className="menu-list">
+                        {fullMenu.appetizers.map((item, index) => (
+                          <li key={index}>
+                            <span>{item.name}</span>
+                            <span>{item.price}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                     <div className="col-12 col-md-6 col-lg-4 mb-4">
                       <h5 className="menu-category">{translations.antipasti || "Antipasti"}</h5>
                       <ul className="menu-list">
-                        <li>
-                          <span>Crudo di Scampi</span>
-                          <span>€28</span>
-                        </li>
-                        <li>
-                          <span>Bruschetta al Tartufo</span>
-                          <span>€24</span>
-                        </li>
-                        <li>
-                          <span>Carpaccio di Manzo</span>
-                          <span>€26</span>
-                        </li>
+                        {fullMenu.starters.map((item, index) => (
+                          <li key={index}>
+                            <span>{item.name}</span>
+                            <span>{item.price}</span>
+                          </li>
+                        ))}
                       </ul>
                     </div>
                     <div className="col-12 col-md-6 col-lg-4 mb-4">
-                      <h5 className="menu-category">{translations.primi_piatti || "Primi"}</h5>
+                      <h5 className="menu-category">{translations.primi_piatti || "Primi piatti"}</h5>
                       <ul className="menu-list">
-                        <li>
-                          <span>Ravioli di Ricotta e Spinaci</span>
-                          <span>€24</span>
-                        </li>
-                        <li>
-                          <span>Risotto ai Funghi Porcini</span>
-                          <span>€26</span>
-                        </li>
-                        <li>
-                          <span>Spaghetti alle Vongole</span>
-                          <span>€25</span>
-                        </li>
+                        {fullMenu.pasta.map((item, index) => (
+                          <li key={index}>
+                            <span>{item.name}</span>
+                            <span>{item.price}</span>
+                          </li>
+                        ))}
                       </ul>
                     </div>
                     <div className="col-12 col-md-6 col-lg-4 mb-4">
-                      <h5 className="menu-category">{translations.secondi_piatti || "Secondi"}</h5>
+                      <h5 className="menu-category">{translations.secondi_piatti || "Secondi piatti"}</h5>
                       <ul className="menu-list">
-                        <li>
-                          <span>Filetto di Manzo</span>
-                          <span>€38</span>
-                        </li>
-                        <li>
-                          <span>Orata al Forno</span>
-                          <span>€32</span>
-                        </li>
-                        <li>
-                          <span>Fassona al Tartufo</span>
-                          <span>€42</span>
-                        </li>
+                        {fullMenu.mainCourses.map((item, index) => (
+                          <li key={index}>
+                            <span>{item.name}</span>
+                            <span>{item.price}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="col-12 col-md-6 col-lg-4 mb-4">
+                      <h5 className="menu-category">{translations.dolci || "Dolci"}</h5>
+                      <ul className="menu-list">
+                        {fullMenu.dessert.map((item, index) => (
+                          <li key={index}>
+                            <span>{item.name}</span>
+                            <span>{item.price}</span>
+                          </li>
+                        ))}
                       </ul>
                     </div>
                   </div>

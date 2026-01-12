@@ -37,6 +37,28 @@ const DashboardAdmin = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [showProfileEdit, setShowProfileEdit] = useState(false);
     const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
+    const [showEventModal, setShowEventModal] = useState(false);
+    const [showTrashModal, setShowTrashModal] = useState(false);
+    const [editingEvent, setEditingEvent] = useState(null);
+    const [events, setEvents] = useState(props.events || []);
+    const [deletedEvents, setDeletedEvents] = useState([]);
+    const [eventForm, setEventForm] = useState({
+        title: '',
+        description: '',
+        date: '',
+        time: '',
+        location: '',
+        type: 'concerto', // valore di default
+        max_attendees: 100,
+        price: 0,
+        poster_id: null,
+        status: 'draft', // valore di default
+        is_featured: false,
+        image: null,
+        create_poster: false 
+    });
+    const [imageUploading, setImageUploading] = useState(false);
+    const [imagePreview, setImagePreview] = useState(null);
     const [settings, setSettings] = useState({
         siteName: "Admin Panel",
         adminEmail: initialSettings?.admin_email || auth?.user?.email || "",
@@ -73,6 +95,27 @@ const DashboardAdmin = () => {
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, []);
+
+    // Carica eventi eliminati
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const saved = localStorage.getItem('deletedEvents');
+            if (saved) {
+                try {
+                    setDeletedEvents(JSON.parse(saved));
+                } catch (e) {
+                    console.error('Errore nel caricamento eventi eliminati:', e);
+                }
+            }
+        }
+    }, []);
+
+    // Salva eventi eliminati
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            localStorage.setItem('deletedEvents', JSON.stringify(deletedEvents));
+        }
+    }, [deletedEvents]);
 
     // Funzione per gestire il cambio tab con chiusura sidebar su mobile
     const handleTabChange = (tab) => {
@@ -204,6 +247,334 @@ const DashboardAdmin = () => {
         
     }, [users]);
 
+    // GESTIONE EVENTI
+    const handleOpenEventModal = (event = null) => {
+        setImageUploading(false);
+        setImagePreview(null);
+        if (event) {
+            setEventForm({
+                title: event.title || '',
+                description: event.description || '',
+                date: event.date ? new Date(event.date).toISOString().split('T')[0] : '',
+                time: event.time || '',
+                location: event.location || '',
+                type: event.type || 'concerto',
+                max_attendees: event.max_attendees || 100,
+                price: event.price || 0,
+                poster_id: event.poster_id || null,
+                status: event.status || 'draft',
+                is_featured: event.is_featured || false,
+                image: null,
+                create_poster: false
+            });
+            setEditingEvent(event);
+        } else {
+            // Stato iniziale per nuovo evento
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            setEventForm({
+                title: '',
+                description: '',
+                date: tomorrow.toISOString().split('T')[0],
+                time: '20:00',
+                location: '',
+                type: 'concerto',
+                max_attendees: 100,
+                price: 0,
+                poster_id: null,
+                status: 'draft',
+                is_featured: false,
+                create_poster: false,
+                image: null
+            });
+            setEditingEvent(null);
+        }
+        setShowEventModal(true);
+    };
+    // Gestione input eventi
+    const handleEventChange = (field, value) => {
+        setEventForm(prev => ({
+            ...prev,
+            [field]: field === 'max_attendees' || field === 'price' || field === 'poster_id' 
+                ? (value === '' ? null : field === 'poster_id' ? parseInt(value) || null : parseFloat(value))
+                : field === 'is_featured' || field === 'create_poster'
+                ? Boolean(value)
+                : value
+        }));
+    };
+
+    // Gestione immagine
+    const handleImageChange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            // Controlla dimensioni file (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                toast.error("L'immagine non può superare 5MB", {
+                    position: "top-right",
+                    autoClose: 5000,
+                });
+                e.target.value = '';
+                return;
+            }
+            
+            // Controlla tipo file
+            const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            if (!validTypes.includes(file.type)) {
+                toast.error("Formato immagine non supportato. Usa JPG, PNG, GIF o WebP", {
+                    position: "top-right",
+                    autoClose: 5000,
+                });
+                e.target.value = '';
+                return;
+            }
+            
+            // Crea URL per l'anteprima
+            const imageUrl = URL.createObjectURL(file);
+            
+            setEventForm(prev => ({
+                ...prev,
+                image: file,
+                image_preview: imageUrl
+            }));
+        }
+    };
+
+    // Rimuovi Immagine
+    const handleRemoveImage = (e) => {
+        e.stopPropagation();
+        if (eventForm.image_preview) {
+            URL.revokeObjectURL(eventForm.image_preview);
+        }
+        setEventForm(prev => ({
+            ...prev,
+            image: null,
+            image_preview: null
+        }));
+    };
+
+    // Cleanup effect per revocare gli URL
+    useEffect(() => {
+        return () => {
+            if (eventForm.image_preview && eventForm.image_preview.startsWith('blob:')) {
+                URL.revokeObjectURL(eventForm.image_preview);
+            }
+        };
+    }, [eventForm.image_preview]);
+
+    // Salva/Modifica evento
+    const handleSaveEvent = (e) => {
+        e.preventDefault();
+    
+        const formData = new FormData();
+        formData.append('title', eventForm.title || '');
+        formData.append('description', eventForm.description || '');
+        formData.append('status', eventForm.status || 'draft');
+        formData.append('date', eventForm.date || '');
+        formData.append('time', eventForm.time || '20:00');
+        formData.append('location', eventForm.location || '');
+        formData.append('type', eventForm.type || 'concerto');
+        formData.append('max_attendees', eventForm.max_attendees || 0);
+        formData.append('price', eventForm.price || 0);
+        formData.append('is_featured', eventForm.is_featured || false);
+        
+        if (eventForm.image) {
+            formData.append('image', eventForm.image);
+        }
+        
+        // Aggiungi campi opzionali solo se hanno valore
+        if (eventForm.max_attendees) {
+            formData.append('max_attendees', eventForm.max_attendees);
+        }
+        
+        if (eventForm.price !== null && eventForm.price !== undefined) {
+            formData.append('price', eventForm.price);
+        }
+        
+        if (eventForm.poster_id && eventForm.poster_id !== '') {
+            formData.append('poster_id', eventForm.poster_id);
+        }
+        
+        formData.append('is_featured', eventForm.is_featured ? '1' : '0');
+        formData.append('create_poster', eventForm.create_poster ? '1' : '0');
+        
+        if (eventForm.image) {
+            formData.append('image', eventForm.image);
+        }
+        
+        const url = editingEvent 
+            ? `/admin/events/${editingEvent.id}`
+            : '/admin/events';
+        const method = editingEvent ? 'put' : 'post';
+        
+        router[method](url, formData, {
+            onStart: () => setIsLoading(true),
+            onFinish: () => setIsLoading(false),
+            preserveScroll: true,
+            preserveState: true, // IMPORTANTE: preserva lo stato della pagina
+            onSuccess: (page) => {
+                
+                setShowEventModal(false);
+                
+                toast.success(
+                    editingEvent ? "Evento aggiornato!" : "Evento creato con successo!",
+                    { 
+                        position: "top-right", 
+                        autoClose: 3000,
+                        onClose: () => {
+                            // Forza il refresh degli eventi dopo il toast
+                            router.reload({ 
+                                only: ['events', 'deletedEvents'],
+                                preserveScroll: true 
+                            });
+                        }
+                    }
+                );
+            },
+            onError: (errors) => {
+                console.error('=== Error Details ===');
+                console.error('Full error:', errors);
+                
+                // Se ci sono errori di validazione
+                if (errors?.response?.data?.errors) {
+                    const validationErrors = errors.response.data.errors;
+                    Object.entries(validationErrors).forEach(([field, messages]) => {
+                        if (Array.isArray(messages)) {
+                            messages.forEach(message => {
+                                toast.error(`${field}: ${message}`, {
+                                    position: "top-right",
+                                    autoClose: 5000,
+                                });
+                            });
+                        }
+                    });
+                } 
+                // Se c'è un messaggio flash di errore dal server
+                else if (errors?.response?.data?.flash?.error) {
+                    toast.error(errors.response.data.flash.error, {
+                        position: "top-right",
+                        autoClose: 5000,
+                    });
+                }
+                else if (errors?.message) {
+                    toast.error(`Errore: ${errors.message}`, {
+                        position: "top-right",
+                        autoClose: 5000,
+                    });
+                } else {
+                    toast.error(
+                        editingEvent ? "Errore nell'aggiornamento" : "Errore nella creazione",
+                        { position: "top-right", autoClose: 5000 }
+                    );
+                }
+            }
+        });
+    };
+
+    // Elimina evento (soft delete)
+    const handleDeleteEvent = (event) => {
+        if (window.confirm("Sei sicuro di voler spostare questo evento nel cestino?")) {
+            router.delete(`/admin/events/${event.id}`, {
+                onStart: () => setIsLoading(true),
+                onFinish: () => setIsLoading(false),
+                preserveScroll: true,
+                onSuccess: () => {
+                    // Aggiungi agli eventi eliminati
+                    setDeletedEvents(prev => [...prev, {
+                        ...event,
+                        deleted_at: new Date().toISOString()
+                    }]);
+                    
+                    // Rimuovi dalla lista eventi attivi
+                    setEvents(prev => prev.filter(e => e.id !== event.id));
+                    
+                    toast.success("Evento spostato nel cestino", {
+                        position: "top-right",
+                        autoClose: 3000,
+                    });
+                    
+                    // Aggiungi attività
+                    const newActivity = {
+                        id: Date.now(),
+                        type: 'event_deleted',
+                        title: 'Evento eliminato',
+                        description: `L'evento "${event.title}" è stato spostato nel cestino`,
+                        user: auth?.user?.name || 'Admin',
+                        timestamp: new Date().toISOString(),
+                        date: new Date().toLocaleDateString('it-IT'),
+                        time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                        icon: 'bi-trash',
+                        isRecent: true
+                    };
+                    
+                    setActivities(prev => [newActivity, ...prev]);
+                }
+            });
+        }
+    };
+
+    // Recupera evento dal cestino
+    const handleRestoreEvent = (eventId) => {
+        router.put(`/admin/events/${eventId}/restore`, {}, {
+            onStart: () => setIsLoading(true),
+            onFinish: () => setIsLoading(false),
+            preserveScroll: true,
+            onSuccess: () => {
+                // Rimuovi dal cestino
+                const restoredEvent = deletedEvents.find(e => e.id === eventId);
+                setDeletedEvents(prev => prev.filter(e => e.id !== eventId));
+                
+                // Aggiungi alla lista eventi attivi
+                if (restoredEvent) {
+                    setEvents(prev => [...prev, restoredEvent]);
+                }
+                
+                setShowTrashModal(false);
+                toast.success("Evento recuperato dal cestino", {
+                    position: "top-right",
+                    autoClose: 3000,
+                });
+            }
+        });
+    };
+
+    // Elimina definitivamente
+    const handlePermanentDelete = (eventId) => {
+        if (window.confirm("Sei sicuro di voler eliminare definitivamente questo evento? Questa azione è irreversibile!")) {
+            router.delete(`/admin/events/${eventId}/force`, {
+                onStart: () => setIsLoading(true),
+                onFinish: () => setIsLoading(false),
+                preserveScroll: true,
+                onSuccess: () => {
+                    setDeletedEvents(prev => prev.filter(e => e.id !== eventId));
+                    toast.success("Evento eliminato definitivamente", {
+                        position: "top-right",
+                        autoClose: 3000,
+                    });
+                }
+            });
+        }
+    };
+
+    // Svuota tutto il cestino
+    const handleEmptyTrash = () => {
+        if (window.confirm("Sei sicuro di voler svuotare tutto il cestino? Questa azione è irreversibile!")) {
+            router.post('/admin/events/empty-trash', {}, {
+                onStart: () => setIsLoading(true),
+                onFinish: () => setIsLoading(false),
+                preserveScroll: true,
+                onSuccess: () => {
+                    setDeletedEvents([]);
+                    toast.success("Cestino svuotato completamente", {
+                        position: "top-right",
+                        autoClose: 3000,
+                    });
+                }
+            });
+        }
+    };
+    
     // Filtra utenti per ruolo
     const regularUsers = users.filter(user => !user.is_admin);
     const adminUsers = users.filter(user => user.is_admin);
@@ -578,7 +949,7 @@ const DashboardAdmin = () => {
         totalUsers: regularUsers.length,
         adminUsers: adminUsers.length,
         activeUsers: regularUsers.length,
-        totalRegularUsers: regularUsers.length
+        totalRegularUsers: regularUsers.length,
     };
 
     // Determina se mostrare hamburger in base alla larghezza dello schermo
@@ -892,6 +1263,18 @@ const DashboardAdmin = () => {
                         {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Attività</span>}
                         {(!sidebarCollapsed || isSidebarMobileOpen) && recentActivities.length > 0 && (
                             <span className="badge badge-danger">{recentActivities.length}</span>
+                        )}
+                    </button>
+
+                    <button
+                        className={`nav-item ${activeTab === "events" ? "active" : ""}`}
+                        onClick={() => handleTabChange("events")}
+                        disabled={isLoading}
+                    >
+                        <i className="bi bi-calendar-event"></i>
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Eventi</span>}
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && events.length > 0 && (
+                            <span className="badge badge-primary">{events.length}</span>
                         )}
                     </button>
 
@@ -1427,7 +1810,874 @@ const DashboardAdmin = () => {
                             </div>
                         </>
                     )}
-         
+
+                    {/* Events Tab */}
+                    {activeTab === "events" && (
+                        <>
+                            {/* Componente principale */}
+                            <div className="card border-0 shadow-sm">
+                                <div className="card-header py-3 bg-white border-0">
+                                    <div className="container-fluid">
+                                        <div className="row align-items-center">
+                                            <div className="col-12 col-md-6">
+                                                <h5 className="fw-bold mb-0 text-dark">
+                                                    <i className="bi bi-calendar-event me-2"></i>
+                                                    Gestione Eventi 
+                                                    <span className="badge bg-primary ms-2">{events.length}</span>
+                                                </h5>
+                                                {events.length > 0 && (
+                                                    <div className="mt-2">
+                                                        <span className="badge bg-success me-2">
+                                                            <i className="bi bi-check-circle"></i> {events.filter(e => e.status === 'published').length} pubblicati
+                                                        </span>
+                                                        <span className="badge bg-warning text-dark">
+                                                            <i className="bi bi-pencil"></i> {events.filter(e => e.status === 'draft').length} bozze
+                                                        </span>
+                                                        {events.filter(e => e.is_featured).length > 0 && (
+                                                            <span className="badge bg-danger ms-2">
+                                                                <i className="bi bi-star"></i> {events.filter(e => e.is_featured).length} in evidenza
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                )}
+                                            </div>
+                                            
+                                            <div className="col-12 col-md-6 d-flex justify-content-md-end gap-2 mt-3 mt-md-0">
+                                                <button 
+                                                    className="btn btn-outline-secondary btn-hover"
+                                                    onClick={() => setShowTrashModal(true)}
+                                                    disabled={isLoading || deletedEvents.length === 0}
+                                                    title="Cestino"
+                                                >
+                                                    <i className="bi bi-trash"></i>
+                                                    <span className="ms-1 d-none d-md-inline">Cestino</span>
+                                                    {deletedEvents.length > 0 && (
+                                                        <span className="badge bg-danger ms-1">{deletedEvents.length}</span>
+                                                    )}
+                                                </button>
+                                                <button 
+                                                    className="btn btn-primary btn-hover"
+                                                    onClick={() => handleOpenEventModal()}
+                                                    disabled={isLoading}
+                                                >
+                                                    <i className="bi bi-plus-circle me-1"></i>
+                                                    Nuovo Evento
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="card-body p-0">
+                                    {events.length === 0 ? (
+                                        <div className="text-center py-5 px-3">
+                                            <div className="empty-state">
+                                                <div className="empty-state-icon">
+                                                    <i className="bi bi-calendar-x"></i>
+                                                </div>
+                                                <h3 className="empty-state-title">Nessun evento creato</h3>
+                                                <p className="empty-state-text text-muted">
+                                                    Inizia creando il tuo primo evento per il calendario
+                                                </p>
+                                                <button 
+                                                    className="btn btn-primary btn-lg mt-3"
+                                                    onClick={() => handleOpenEventModal()}
+                                                    disabled={isLoading}
+                                                >
+                                                    <i className="bi bi-plus-circle me-2"></i>
+                                                    Crea il tuo primo evento
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <>
+                                            <div className="table-responsive">
+                                                <table className="table table-hover align-middle mb-0">
+                                                    <thead className="table-light">
+                                                        <tr>
+                                                            <th width="50" className="ps-3">#</th>
+                                                            <th>Titolo</th>
+                                                            <th>Data/Ora</th>
+                                                            <th>Location</th>
+                                                            <th width="100">Stato</th>
+                                                            <th width="120" className="pe-3">Azioni</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {events.map((event, index) => (
+                                                            <tr key={event.id} className={event.is_featured ? 'featured-row' : ''}>
+                                                                <td className="text-muted ps-3">{index + 1}</td>
+                                                                <td>
+                                                                    <div className="d-flex align-items-center">
+                                                                        {/* Immagine Evento - VERSIONE SICURA */}
+                                                                        {(() => {
+                                                                            const getImageUrl = (event) => {
+                                                                                // 1. Usa image_url dal backend (già pulito)
+                                                                                if (event.image_url) {
+                                                                                    return event.image_url;
+                                                                                }
+                                                                                
+                                                                                // 2. Usa poster_url come fallback
+                                                                                if (event.poster_url) {
+                                                                                    return event.poster_url;
+                                                                                }
+                                                                                
+                                                                                // 3. Se non c'è nulla, usa placeholder
+                                                                                return null;
+                                                                            };
+                                                                            
+                                                                            const imageUrl = getImageUrl(event);
+                                                                            
+                                                                            if (imageUrl) {
+                                                                                return (
+                                                                                    <div className="event-image-container me-3">
+                                                                                        <img 
+                                                                                            src={imageUrl}
+                                                                                            alt={event.title}
+                                                                                            className="event-image"
+                                                                                            onError={(e) => {
+                                                                                                e.target.onerror = null;
+                                                                                                e.target.style.display = 'none';
+                                                                                                e.target.parentElement.innerHTML = `
+                                                                                                    <div class="event-image-placeholder">
+                                                                                                        <i class="bi bi-calendar-event"></i>
+                                                                                                    </div>
+                                                                                                `;
+                                                                                            }}
+                                                                                        />
+                                                                                    </div>
+                                                                                );
+                                                                            }
+                                                                            
+                                                                            return (
+                                                                                <div className="event-image-placeholder me-3">
+                                                                                    <i className="bi bi-calendar-event"></i>
+                                                                                </div>
+                                                                            );
+                                                                        })()}
+                                                                        
+                                                                        <div>
+                                                                            <h6 className="mb-0 fw-bold">{event.title}</h6>
+                                                                            <div className="event-meta text-muted">
+                                                                                <small>
+                                                                                    <i className="bi bi-tag me-1"></i>
+                                                                                    {event.type_label}
+                                                                                </small>
+                                                                                {event.is_featured && (
+                                                                                    <span className="badge bg-danger ms-2">
+                                                                                        <i className="bi bi-star-fill"></i> In evidenza
+                                                                                    </span>
+                                                                                )}
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div className="event-datetime">
+                                                                        <div className="fw-medium">
+                                                                            {event.formatted_date}
+                                                                        </div>
+                                                                        <small className="text-muted">
+                                                                            <i className="bi bi-clock me-1"></i>
+                                                                            {event.formatted_time}
+                                                                        </small>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div className="location">
+                                                                        <small>
+                                                                            <i className="bi bi-geo-alt me-1"></i>
+                                                                            {event.location}
+                                                                        </small>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <span className={`badge ${
+                                                                        event.status === 'published' ? 'bg-success' :
+                                                                        event.status === 'draft' ? 'bg-warning text-dark' :
+                                                                        event.status === 'cancelled' ? 'bg-danger' :
+                                                                        'bg-secondary'
+                                                                    }`}>
+                                                                        {event.status_label}
+                                                                    </span>
+                                                                </td>
+                                                                <td className="pe-3">
+                                                                    <div className="d-flex gap-1">
+                                                                        <button
+                                                                            className="btn btn-sm btn-outline-primary"
+                                                                            onClick={() => handleOpenEventModal(event)}
+                                                                            disabled={isLoading}
+                                                                            title="Modifica"
+                                                                        >
+                                                                            <i className="bi bi-pencil"></i>
+                                                                        </button>
+                                                                        <button
+                                                                            className="btn btn-sm btn-outline-info"
+                                                                            onClick={() => {
+                                                                                toast.info(
+                                                                                    <div className="p-2">
+                                                                                        <h6 className="fw-bold">{event.title}</h6>
+                                                                                        <p className="mb-1">{event.description}</p>
+                                                                                        <small className="text-muted">
+                                                                                            <i className="bi bi-geo-alt me-1"></i>
+                                                                                            {event.location}
+                                                                                        </small>
+                                                                                        <br />
+                                                                                        <small className="text-muted">
+                                                                                            <i className="bi bi-calendar me-1"></i>
+                                                                                            {event.formatted_date} alle {event.formatted_time}
+                                                                                        </small>
+                                                                                        <br />
+                                                                                        <small className="text-muted">
+                                                                                            <i className="bi bi-people me-1"></i>
+                                                                                            {event.max_attendees} partecipanti max
+                                                                                        </small>
+                                                                                        {/* CORREZIONE: Assicurati che price sia un numero */}
+                                                                                        {event.price > 0 && (
+                                                                                            <>
+                                                                                                <br />
+                                                                                                <small className="text-muted">
+                                                                                                    <i className="bi bi-currency-euro me-1"></i>
+                                                                                                    {Number(event.price || 0).toFixed(2)} €
+                                                                                                </small>
+                                                                                            </>
+                                                                                        )}
+                                                                                    </div>,
+                                                                                    { 
+                                                                                        position: "top-right", 
+                                                                                        autoClose: 5000,
+                                                                                    }
+                                                                                );
+                                                                            }}
+                                                                            disabled={isLoading}
+                                                                            title="Vista rapida"
+                                                                        >
+                                                                            <i className="bi bi-eye"></i>
+                                                                        </button>
+                                                                        <button
+                                                                            className="btn btn-sm btn-outline-danger"
+                                                                            onClick={() => handleDeleteEvent(event)}
+                                                                            disabled={isLoading}
+                                                                            title="Elimina"
+                                                                        >
+                                                                            <i className="bi bi-trash"></i>
+                                                                        </button>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            
+                                            {/* Footer con statistiche */}
+                                            <div className="card-footer bg-white border-0 py-3 px-4">
+                                                <div className="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                                                    <div className="mb-2 mb-md-0">
+                                                        <small className="text-muted">
+                                                            <i className="bi bi-info-circle me-1"></i>
+                                                            Mostrando {events.length} eventi
+                                                        </small>
+                                                    </div>
+                                                    <div className="d-flex gap-2 flex-wrap justify-content-center">
+                                                        <span className="badge bg-light text-dark border">
+                                                            <i className="bi bi-calendar me-1"></i>
+                                                            Totale: {events.length}
+                                                        </span>
+                                                        <span className="badge bg-success">
+                                                            <i className="bi bi-check-circle me-1"></i>
+                                                            Pubblicati: {events.filter(e => e.status === 'published').length}
+                                                        </span>
+                                                        <span className="badge bg-warning text-dark">
+                                                            <i className="bi bi-pencil me-1"></i>
+                                                            Bozze: {events.filter(e => e.status === 'draft').length}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Modal Creazione/Modifica Evento */}
+                            {showEventModal && (
+                                <div className="modal-overlay show" onClick={(e) => e.target === e.currentTarget && setShowEventModal(false)}>
+                                    <div className="modal-wrapper">
+                                        <div className="modal-dialog modal-xl modal-dialog-centered">
+                                            <div className="modal-content border-0 shadow-lg rounded-4">
+                                                <div className="modal-header position-sticky top-0 bg-white z-3 border-bottom rounded-top-4 px-4 py-3">
+                                                    <div className="d-flex align-items-center gap-3">
+                                                        <div className="icon-container bg-primary bg-opacity-10 p-3 rounded-3">
+                                                            <i className={`bi ${editingEvent ? 'bi-calendar-check text-primary fs-4' : 'bi-calendar2-plus text-primary fs-4'}`}></i>
+                                                        </div>
+                                                        <div>
+                                                            <h2 className="modal-title fs-5 fw-bold mb-0">
+                                                                {editingEvent ? 'Modifica Evento' : 'Nuovo Evento'}
+                                                            </h2>
+                                                            <p className="modal-subtitle text-muted mb-0 small">
+                                                                {editingEvent 
+                                                                    ? 'Aggiorna i dettagli del tuo evento' 
+                                                                    : 'Compila i campi per creare un nuovo evento'}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <button 
+                                                        type="button" 
+                                                        className="btn-close"
+                                                        onClick={() => setShowEventModal(false)}
+                                                        disabled={isLoading}
+                                                        aria-label="Chiudi"
+                                                    ></button>
+                                                </div>
+
+                                                <form onSubmit={handleSaveEvent} className="modal-form">
+                                                    <div className="modal-body px-4 py-0">
+                                                        <div className="row g-4 py-4">
+                                                            {/* Colonna sinistra - Informazioni base */}
+                                                            <div className="col-lg-7">
+                                                                <div className="card border-0 shadow-sm h-100">
+                                                                    <div className="card-header bg-transparent border-bottom py-3">
+                                                                        <h6 className="mb-0 d-flex align-items-center gap-2">
+                                                                            <i className="bi bi-info-circle text-primary"></i>
+                                                                            Informazioni Evento
+                                                                        </h6>
+                                                                    </div>
+                                                                    <div className="card-body py-4">
+                                                                        {/* Titolo */}
+                                                                        <div className="mb-4">
+                                                                            <label className="form-label fw-semibold mb-2">
+                                                                                Titolo Evento <span className="text-danger">*</span>
+                                                                            </label>
+                                                                            <div className="input-group input-group-lg">
+                                                                                <span className="input-group-text bg-light border-end-0">
+                                                                                    <i className="bi bi-card-heading text-muted"></i>
+                                                                                </span>
+                                                                                <input
+                                                                                    type="text"
+                                                                                    className="form-control border-start-0 ps-0"
+                                                                                    value={eventForm.title || ''}
+                                                                                    onChange={(e) => handleEventChange('title', e.target.value)}
+                                                                                    placeholder="Es: Concerto Jazz Under The Stars"
+                                                                                    disabled={isLoading}
+                                                                                    required
+                                                                                />
+                                                                            </div>
+                                                                        </div>
+
+                                                                        {/* Data e Ora */}
+                                                                        <div className="row g-3 mb-4">
+                                                                            <div className="col-md-6">
+                                                                                <label className="form-label fw-semibold mb-2">
+                                                                                    Data Evento <span className="text-danger">*</span>
+                                                                                </label>
+                                                                                <div className="input-group">
+                                                                                    <span className="input-group-text bg-light">
+                                                                                        <i className="bi bi-calendar3 text-muted"></i>
+                                                                                    </span>
+                                                                                    <input
+                                                                                        type="date"
+                                                                                        className="form-control"
+                                                                                        value={eventForm.date || ''}
+                                                                                        onChange={(e) => handleEventChange('date', e.target.value)}
+                                                                                        disabled={isLoading}
+                                                                                        required
+                                                                                    />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div className="col-md-6">
+                                                                                <label className="form-label fw-semibold mb-2">
+                                                                                    Ora Evento <span className="text-danger">*</span>
+                                                                                </label>
+                                                                                <div className="input-group">
+                                                                                    <span className="input-group-text bg-light">
+                                                                                        <i className="bi bi-clock text-muted"></i>
+                                                                                    </span>
+                                                                                    <input
+                                                                                        type="time"
+                                                                                        className="form-control"
+                                                                                        value={eventForm.time || '20:00'}
+                                                                                        onChange={(e) => handleEventChange('time', e.target.value)}
+                                                                                        disabled={isLoading}
+                                                                                        required
+                                                                                    />
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        {/* Location e Tipo */}
+                                                                        <div className="row g-3 mb-4">
+                                                                            <div className="col-md-6">
+                                                                                <label className="form-label fw-semibold mb-2">
+                                                                                    Location <span className="text-danger">*</span>
+                                                                                </label>
+                                                                                <div className="input-group">
+                                                                                    <span className="input-group-text bg-light">
+                                                                                        <i className="bi bi-geo-alt text-muted"></i>
+                                                                                    </span>
+                                                                                    <input
+                                                                                        type="text"
+                                                                                        className="form-control"
+                                                                                        value={eventForm.location || ''}
+                                                                                        onChange={(e) => handleEventChange('location', e.target.value)}
+                                                                                        placeholder="Piazza del Duomo, Milano"
+                                                                                        disabled={isLoading}
+                                                                                        required
+                                                                                    />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div className="col-md-6">
+                                                                                <label className="form-label fw-semibold mb-2">
+                                                                                    Tipo Evento <span className="text-danger">*</span>
+                                                                                </label>
+                                                                                <div className="input-group">
+                                                                                    <span className="input-group-text bg-light">
+                                                                                        <i className="bi bi-tag text-muted"></i>
+                                                                                    </span>
+                                                                                    <select
+                                                                                        className="form-select"
+                                                                                        value={eventForm.type || 'concerto'}
+                                                                                        onChange={(e) => handleEventChange('type', e.target.value)}
+                                                                                        disabled={isLoading}
+                                                                                        required
+                                                                                    >
+                                                                                        <option value="">Seleziona...</option>
+                                                                                        {props.eventTypes && Object.entries(props.eventTypes).map(([key, label]) => (
+                                                                                            <option key={key} value={key}>{label}</option>
+                                                                                        ))}
+                                                                                    </select>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        {/* Descrizione */}
+                                                                        <div className="mb-3">
+                                                                            <label className="form-label fw-semibold mb-2">
+                                                                                Descrizione <span className="text-danger">*</span>
+                                                                            </label>
+                                                                            <div className="input-group">
+                                                                                <span className="input-group-text bg-light align-items-start">
+                                                                                    <i className="bi bi-text-paragraph text-muted mt-2"></i>
+                                                                                </span>
+                                                                                <textarea
+                                                                                    className="form-control"
+                                                                                    rows="4"
+                                                                                    value={eventForm.description || ''}
+                                                                                    onChange={(e) => handleEventChange('description', e.target.value)}
+                                                                                    placeholder="Descrivi il tuo evento in dettaglio..."
+                                                                                    disabled={isLoading}
+                                                                                    required
+                                                                                />
+                                                                            </div>
+                                                                            <small className="text-muted mt-1 d-block">
+                                                                                Fornisci una descrizione accattivante per attirare partecipanti
+                                                                            </small>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            {/* Colonna destra - Configurazione e Immagine */}
+                                                            <div className="col-lg-5">
+                                                                <div className="d-flex flex-column gap-4 h-100">
+                                                                    {/* Card Configurazione */}
+                                                                    <div className="card border-0 shadow-sm">
+                                                                        <div className="card-header bg-transparent border-bottom py-3">
+                                                                            <h6 className="mb-0 d-flex align-items-center gap-2">
+                                                                                <i className="bi bi-sliders text-primary"></i>
+                                                                                Configurazione
+                                                                            </h6>
+                                                                        </div>
+                                                                        <div className="card-body py-4">
+                                                                            {/* Stato */}
+                                                                            <div className="mb-4">
+                                                                                <label className="form-label fw-semibold mb-2">
+                                                                                    Stato Evento
+                                                                                </label>
+                                                                                <div className="input-group">
+                                                                                    <span className="input-group-text bg-light">
+                                                                                        <i className="bi bi-broadcast text-muted"></i>
+                                                                                    </span>
+                                                                                    <select
+                                                                                        className="form-select"
+                                                                                        value={eventForm.status || 'draft'}
+                                                                                        onChange={(e) => handleEventChange('status', e.target.value)}
+                                                                                        disabled={isLoading}
+                                                                                    >
+                                                                                        {props.eventStatuses && Object.entries(props.eventStatuses).map(([key, label]) => (
+                                                                                            <option key={key} value={key}>{label}</option>
+                                                                                        ))}
+                                                                                    </select>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            {/* Partecipanti e Prezzo */}
+                                                                            <div className="row g-3 mb-4">
+                                                                                <div className="col-6">
+                                                                                    <label className="form-label fw-semibold mb-2">
+                                                                                        Max Partecipanti
+                                                                                    </label>
+                                                                                    <div className="input-group">
+                                                                                        <input
+                                                                                            type="number"
+                                                                                            className="form-control"
+                                                                                            min="0"
+                                                                                            value={eventForm.max_attendees || ''}
+                                                                                            onChange={(e) => handleEventChange('max_attendees', e.target.value)}
+                                                                                            disabled={isLoading}
+                                                                                            placeholder="Illimitato"
+                                                                                        />
+                                                                                        <span className="input-group-text bg-light">
+                                                                                            <i className="bi bi-people text-muted"></i>
+                                                                                        </span>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div className="col-6">
+                                                                                    <label className="form-label fw-semibold mb-2">
+                                                                                        Prezzo (€)
+                                                                                    </label>
+                                                                                    <div className="input-group">
+                                                                                        <input
+                                                                                            type="number"
+                                                                                            className="form-control"
+                                                                                            min="0"
+                                                                                            step="0.01"
+                                                                                            value={eventForm.price || ''}
+                                                                                            onChange={(e) => handleEventChange('price', e.target.value)}
+                                                                                            disabled={isLoading}
+                                                                                            placeholder="0.00"
+                                                                                        />
+                                                                                        <span className="input-group-text bg-light">€</span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            {/* Switch In Evidenza */}
+                                                                            <div className="form-check form-switch mb-3 p-0">
+                                                                                <div className="d-flex align-items-center gap-3 p-3 bg-light rounded-3">
+                                                                                    <div className="form-check form-switch m-0">
+                                                                                        <input
+                                                                                            className="form-check-input"
+                                                                                            type="checkbox"
+                                                                                            id="isFeatured"
+                                                                                            checked={eventForm.is_featured || false}
+                                                                                            onChange={(e) => handleEventChange('is_featured', e.target.checked)}
+                                                                                            disabled={isLoading}
+                                                                                            style={{ width: '3em', height: '1.5em' }}
+                                                                                        />
+                                                                                    </div>
+                                                                                    <label className="form-check-label fw-semibold mb-0 flex-grow-1" htmlFor="isFeatured">
+                                                                                        <i className="bi bi-star-fill text-warning me-2"></i>
+                                                                                        Mostra in Evidenza
+                                                                                    </label>
+                                                                                    {eventForm.is_featured && (
+                                                                                        <span className="badge bg-warning bg-opacity-10 text-warning">
+                                                                                            <i className="bi bi-star-fill me-1"></i> Premium
+                                                                                        </span>
+                                                                                    )}
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    {/* Card Immagine */}
+                                                                    <div className="card border-0 shadow-sm flex-grow-1">
+                                                                        <div className="card-header bg-transparent border-bottom py-3">
+                                                                            <h6 className="mb-0 d-flex align-items-center gap-2">
+                                                                                <i className="bi bi-image text-primary"></i>
+                                                                                Locandina Evento
+                                                                            </h6>
+                                                                        </div>
+                                                                        <div className="card-body d-flex flex-column py-4">
+                                                                            <div 
+                                                                                className="image-upload-area flex-grow-1 d-flex flex-column align-items-center justify-content-center p-4 border rounded-3 mb-3"
+                                                                                onClick={() => document.getElementById('eventImageUpload').click()}
+                                                                                style={{ 
+                                                                                    cursor: 'pointer',
+                                                                                    background: eventForm.image_preview ? 'transparent' : 'linear-gradient(135deg, var(--bg-light) 0%, #f8f9fa 100%)',
+                                                                                    borderStyle: eventForm.image_preview ? 'solid' : 'dashed',
+                                                                                    borderColor: eventForm.image_preview ? '#dee2e6' : '#adb5bd',
+                                                                                    minHeight: '220px'
+                                                                                }}
+                                                                            >
+                                                                                {eventForm.image_preview || (editingEvent && (editingEvent.image_url || editingEvent.poster_url)) ? (
+                                                                                    <div className="position-relative w-100 h-100 text-center">
+                                                                                        <img 
+                                                                                            src={eventForm.image_preview || editingEvent.image_url || editingEvent.poster_url}
+                                                                                            alt="Anteprima locandina"
+                                                                                            className="img-fluid rounded-2 shadow-sm"
+                                                                                            style={{ 
+                                                                                                maxHeight: '180px', 
+                                                                                                objectFit: 'contain',
+                                                                                                maxWidth: '100%'
+                                                                                            }}
+                                                                                        />
+                                                                                        <button
+                                                                                            type="button"
+                                                                                            className="btn btn-sm btn-light shadow-sm position-absolute top-0 end-0 mt-2 me-2"
+                                                                                            onClick={(e) => {
+                                                                                                e.stopPropagation();
+                                                                                                setEventForm(prev => ({
+                                                                                                    ...prev,
+                                                                                                    image: null,
+                                                                                                    image_preview: null
+                                                                                                }));
+                                                                                            }}
+                                                                                            disabled={isLoading}
+                                                                                        >
+                                                                                            <i className="bi bi-x-lg"></i>
+                                                                                        </button>
+                                                                                    </div>
+                                                                                ) : (
+                                                                                    <div className="text-center p-4">
+                                                                                        <div className="upload-icon mb-3">
+                                                                                            <i className="bi bi-cloud-arrow-up display-5 text-primary opacity-75"></i>
+                                                                                        </div>
+                                                                                        <p className="mb-2 fw-medium text-dark">Clicca per caricare una locandina</p>
+                                                                                        <small className="text-muted">
+                                                                                            PNG, JPG, WEBP - Max 5MB
+                                                                                        </small>
+                                                                                        <div className="mt-3">
+                                                                                            <span className="btn btn-sm btn-outline-primary">
+                                                                                                <i className="bi bi-upload me-1"></i>
+                                                                                                Scegli file
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                )}
+                                                                            </div>
+
+                                                                            <input
+                                                                                type="file"
+                                                                                id="eventImageUpload"
+                                                                                className="d-none"
+                                                                                accept="image/*"
+                                                                                onChange={handleImageChange}
+                                                                                disabled={isLoading}
+                                                                            />
+
+                                                                            <div className="mt-3">
+                                                                                <div className="form-check p-3 bg-light rounded-3">
+                                                                                    <input
+                                                                                        className="form-check-input"
+                                                                                        type="checkbox"
+                                                                                        id="createPoster"
+                                                                                        checked={eventForm.create_poster || false}
+                                                                                        onChange={(e) => handleEventChange('create_poster', e.target.checked)}
+                                                                                        disabled={isLoading}
+                                                                                    />
+                                                                                    <label className="form-check-label ms-2" htmlFor="createPoster">
+                                                                                        <span className="fw-medium">Genera automaticamente locandina</span>
+                                                                                        <small className="text-muted d-block mt-1">
+                                                                                            Se spuntato, il sistema creerà una locandina automaticamente se non ne carichi una
+                                                                                        </small>
+                                                                                    </label>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="modal-footer position-sticky bottom-0 bg-white z-3 border-top rounded-bottom-4 px-4 py-3">
+                                                        <div className="d-flex justify-content-between w-100 align-items-center">
+                                                            <div>
+                                                                <small className="text-muted d-flex align-items-center gap-1">
+                                                                    <i className="bi bi-asterisk text-danger"></i>
+                                                                    <span>Campi obbligatori</span>
+                                                                </small>
+                                                            </div>
+                                                            <div className="d-flex gap-2">
+                                                                <button
+                                                                    type="button"
+                                                                    className="btn btn-lg btn-outline-secondary px-4"
+                                                                    onClick={() => setShowEventModal(false)}
+                                                                    disabled={isLoading}
+                                                                >
+                                                                    Annulla
+                                                                </button>
+                                                                <button
+                                                                    type="submit"
+                                                                    className="btn btn-lg btn-primary px-4"
+                                                                    disabled={isLoading}
+                                                                >
+                                                                    {isLoading ? (
+                                                                        <>
+                                                                            <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                                                                            {editingEvent ? 'Aggiornamento...' : 'Creazione...'}
+                                                                        </>
+                                                                    ) : (
+                                                                        <>
+                                                                            <i className={`bi ${editingEvent ? 'bi-save' : 'bi-plus-circle'} me-2`}></i>
+                                                                            {editingEvent ? 'Salva Modifiche' : 'Crea Evento'}
+                                                                        </>
+                                                                    )}
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Modal Cestino Evento */}
+                            {showTrashModal && (
+                                <div className="modal-overlay show" onClick={(e) => e.target === e.currentTarget && setShowTrashModal(false)}>
+                                    <div className="modal-wrapper">
+                                        <div className="modal-dialog modal-lg modal-dialog-centered">
+                                            <div className="modal-content border-0 shadow-lg rounded-4">
+                                                <div className="modal-header position-sticky top-0 bg-white z-3 border-bottom rounded-top-4 px-4 py-3">
+                                                    <div className="d-flex align-items-center gap-3">
+                                                        <div className="icon-container bg-danger bg-opacity-10 p-3 rounded-3">
+                                                            <i className="bi bi-trash text-danger fs-4"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h2 className="modal-title fs-5 fw-bold mb-0 text-dark">Cestino Eventi</h2>
+                                                            <p className="modal-subtitle text-muted mb-0 small">
+                                                                {deletedEvents.length} evento{deletedEvents.length !== 1 ? 'i' : ''} eliminato{deletedEvents.length !== 1 ? 'i' : ''}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <button 
+                                                        type="button" 
+                                                        className="btn-close"
+                                                        onClick={() => setShowTrashModal(false)}
+                                                        disabled={isLoading}
+                                                        aria-label="Chiudi"
+                                                    ></button>
+                                                </div>
+
+                                                <div className="modal-body px-4 py-4" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
+                                                    {deletedEvents.length === 0 ? (
+                                                        <div className="text-center py-5">
+                                                            <div className="empty-state-icon mb-3">
+                                                                <i className="bi bi-trash display-4 text-muted opacity-50"></i>
+                                                            </div>
+                                                            <h5 className="text-muted mb-2">Il cestino è vuoto</h5>
+                                                            <p className="text-muted">Nessun evento è stato eliminato</p>
+                                                        </div>
+                                                    ) : (
+                                                        <div className="table-responsive">
+                                                            <table className="table table-hover align-middle">
+                                                                <thead className="table-light">
+                                                                    <tr>
+                                                                        <th width="40" className="ps-3">#</th>
+                                                                        <th>Evento</th>
+                                                                        <th width="120" className="text-center">Eliminato il</th>
+                                                                        <th width="130" className="text-center pe-3">Azioni</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    {deletedEvents.map((event, index) => (
+                                                                        <tr key={event.id} className="opacity-75">
+                                                                            <td className="text-muted ps-3">{index + 1}</td>
+                                                                            <td>
+                                                                                <div className="d-flex align-items-center gap-3">
+                                                                                    {(() => {
+                                                                                        const getImageUrl = (event) => {
+                                                                                            if (event.image_url) return event.image_url;
+                                                                                            if (event.poster_url) return event.poster_url;
+                                                                                            return null;
+                                                                                        };
+                                                                                        
+                                                                                        const imageUrl = getImageUrl(event);
+                                                                                        
+                                                                                        if (imageUrl) {
+                                                                                            return (
+                                                                                                <div className="event-image-container-sm rounded-2 overflow-hidden">
+                                                                                                    <img 
+                                                                                                        src={imageUrl}
+                                                                                                        alt={event.title}
+                                                                                                        className="event-image-sm"
+                                                                                                    />
+                                                                                                </div>
+                                                                                            );
+                                                                                        }
+                                                                                        
+                                                                                        return (
+                                                                                            <div className="event-image-placeholder-sm rounded-2 bg-light d-flex align-items-center justify-content-center">
+                                                                                                <i className="bi bi-calendar-event text-muted"></i>
+                                                                                            </div>
+                                                                                        );
+                                                                                    })()}
+                                                                                    <div>
+                                                                                        <div className="fw-medium">{event.title}</div>
+                                                                                        <small className="text-muted">
+                                                                                            {new Date(event.date).toLocaleDateString('it-IT')} • {event.location}
+                                                                                        </small>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </td>
+                                                                            <td className="text-center">
+                                                                                <div className="small">
+                                                                                    {event.deleted_at ? new Date(event.deleted_at).toLocaleDateString('it-IT') : 'N/A'}
+                                                                                </div>
+                                                                            </td>
+                                                                            <td className="pe-3">
+                                                                                <div className="d-flex gap-2 justify-content-center">
+                                                                                    <button
+                                                                                        className="btn btn-sm btn-outline-success px-3"
+                                                                                        onClick={() => handleRestoreEvent(event.id)}
+                                                                                        disabled={isLoading}
+                                                                                        title="Ripristina"
+                                                                                    >
+                                                                                        <i className="bi bi-arrow-counterclockwise"></i>
+                                                                                    </button>
+                                                                                    <button
+                                                                                        className="btn btn-sm btn-outline-danger px-3"
+                                                                                        onClick={() => handlePermanentDelete(event.id)}
+                                                                                        disabled={isLoading}
+                                                                                        title="Elimina definitivamente"
+                                                                                    >
+                                                                                        <i className="bi bi-trash-fill"></i>
+                                                                                    </button>
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    ))}
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    )}
+                                                </div>
+
+                                                {deletedEvents.length > 0 && (
+                                                    <div className="modal-footer position-sticky bottom-0 bg-white z-3 border-top rounded-bottom-4 px-4 py-3">
+                                                        <div className="d-flex justify-content-between w-100">
+                                                            <button
+                                                                type="button"
+                                                                className="btn btn-outline-danger"
+                                                                onClick={handleEmptyTrash}
+                                                                disabled={isLoading}
+                                                            >
+                                                                <i className="bi bi-trash3 me-2"></i>
+                                                                Svuota Cestino
+                                                            </button>
+                                                            <div className="d-flex gap-2">
+                                                                <button
+                                                                    type="button"
+                                                                    className="btn btn-secondary"
+                                                                    onClick={() => setShowTrashModal(false)}
+                                                                    disabled={isLoading}
+                                                                >
+                                                                    Chiudi
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+                        </>
+                    )}                      
 
                     {/* Settings Tab */}
                     {activeTab === "settings" && (
@@ -1821,6 +3071,7 @@ const getTabName = (tab) => {
         users: "Utenti",
         admins: "Amministratori",
         activity: "Attività",
+        events: "Eventi",
         settings: "Impostazioni"
     };
     return names[tab] || tab;
