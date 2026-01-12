@@ -179,7 +179,7 @@ const MenuCompleto = () => {
 
   return (
     <div className="menu-completo-page">
-      <Head title={`${translations.menu_completo || "Menu MIRR - Gennaio 2026"} - Methe Resort`} />
+      <Head title={`${translations.menu_completo || "Menu Completo"} - Methe Resort`} />
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
@@ -190,7 +190,7 @@ const MenuCompleto = () => {
         <div className="hero-overlay"></div>
         <div className="container">
           <div className="hero-content">
-            <h1 className="hero-title">{translations.menu_completo || "Menu MIRR - Gennaio 2026"}</h1>
+            <h1 className="hero-title">{translations.menu_completo || "Menu Completo"}</h1>
             <p className="hero-subtitle">
               {translations.menu_hero_subtitle || "Scopri la nostra proposta culinaria, un viaggio tra tradizione e innovazione"}
             </p>
