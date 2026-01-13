@@ -24129,3 +24129,5 @@ Did you mean one of these?
 [2026-01-13 09:31:48] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-13"} 
 [2026-01-13 09:31:48] local.INFO: Evento elaborato {"id":1,"title":"Aperitivo","status":"pubblicato","date":"2026-01-12","is_future":false,"has_image":true,"poster_id":null} 
 [2026-01-13 09:31:48] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Aperitivo"]} 
+[2026-01-13 09:46:17] local.INFO: Evento spostato nel cestino {"event_id":"1","title":"Aperitivo"} 
+[2026-01-13 09:46:54] local.INFO: Evento ripristinato dal cestino {"event_id":"1","title":"Aperitivo"} 
