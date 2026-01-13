@@ -4,10 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class EventPoster extends Model
 {
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'title',
@@ -18,56 +19,33 @@ class EventPoster extends Model
     ];
 
     protected $casts = [
-        'metadata' => 'array',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'deleted_at' => 'datetime'
+        'metadata' => 'array'
     ];
 
-    // Aggiungi accessor alla lista
-    protected $appends = ['image_url'];
-    
-    /**
-     * Accessor per ottenere l'URL completo dell'immagine
-     */
+    protected $appends = [
+        'image_url'
+    ];
+
+    // ACCESSOR
     public function getImageUrlAttribute()
     {
-        if (!$this->image_path) {
-            return null;
+        if ($this->image_path) {
+            // Rimuovi eventuali slash iniziali
+            $cleanPath = ltrim($this->image_path, '/');
+            return asset('images/events/' . $cleanPath);
         }
-        
-        // Controlla se è già un URL completo
-        if (filter_var($this->image_path, FILTER_VALIDATE_URL)) {
-            return $this->image_path;
-        }
-        
-        // Se inizia con http, restituiscilo così com'è
-        if (strpos($this->image_path, 'http') === 0) {
-            return $this->image_path;
-        }
-        
-        // Altrimenti costruisci l'URL pubblico
-        // Assumendo che image_path contenga solo il nome del file
-        return asset('images/events/' . $this->image_path);
+        return null;
     }
 
-    public function events()
-    {
-        return $this->hasMany(Event::class);
-    }
-
+    // SCOPES
     public function scopeActive($query)
     {
         return $query->where('status', 'active');
     }
 
-    public function scopeInactive($query)
+    public function scopeAvailable($query)
     {
-        return $query->where('status', 'inactive');
-    }
-
-    public function scopeArchived($query)
-    {
-        return $query->where('status', 'archived');
+        return $query->where('status', 'active')
+                    ->whereNull('deleted_at');
     }
 }

@@ -19,14 +19,20 @@ return new class extends Migration
             $table->integer('max_attendees')->default(100);
             $table->decimal('price', 8, 2)->default(0);
             $table->foreignId('poster_id')->nullable()->constrained('event_posters')->nullOnDelete();
-            $table->enum('status', ['draft', 'published', 'cancelled', 'completed'])->default('draft');
+            $table->enum('status', ['bozza', 'pubblicato', 'cancellato', 'in_arrivo'])->default('bozza');
             $table->boolean('is_featured')->default(false);
             $table->json('metadata')->nullable();
-            $table->timestamps();
-            $table->softDeletes();
             $table->timestamp('published_at')->nullable();
             $table->foreignId('created_by')->constrained('users');
             $table->foreignId('updated_by')->nullable()->constrained('users');
+            $table->timestamps();
+            $table->softDeletes();
+            
+            // Indici per performance
+            $table->index(['status', 'date']);
+            $table->index('type');
+            $table->index('is_featured');
+            $table->index('published_at');
         });
     }
 

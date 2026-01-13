@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\AuthAdminController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\Admin\DashboardAdminController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -23,7 +24,15 @@ Route::get('/primitivo', fn () => Inertia::render('Villette/Primitivo'));
 // Servizi
 Route::get('/ristorante-bar', fn () => Inertia::render('Servizi/RistoranteBar'))->name('ristorante-bar');
 Route::get('/ristorante-bar/menu', fn () => Inertia::render('Servizi/Menu'))->name('menu');
-Route::get('/eventi', fn () => Inertia::render('Servizi/Eventi'));
+
+// Eventi Pubblici
+Route::get('/eventi', [EventController::class, 'index'])->name('eventi');
+Route::get('/eventi/{id}', [EventController::class, 'show'])->name('eventi.show');
+Route::get('/eventi/calendario', [EventController::class, 'calendar'])->name('eventi.calendar');
+Route::get('/api/eventi', [EventController::class, 'apiEvents']);
+Route::get('/eventi/export/ics', [EventController::class, 'exportIcs'])->name('eventi.export.ics');
+Route::get('/api/eventi/stats', [EventController::class, 'stats']);
+
 Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
 
 // Contatti e FAQ
@@ -48,13 +57,13 @@ Route::middleware('auth')->group(function () {
 });
 
 // --- COOKIE CONSENT (PUBBLICO) ---
-// Route::middleware(['web'])->group(function () {
-//     // Route per salvare i consensi (accesso pubblico)
-//     Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
+Route::middleware(['web'])->group(function () {
+    // Route per salvare i consensi (accesso pubblico)
+    Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
     
-//     // Route API per compatibilità
-//     Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
-// });
+    // Route API per compatibilità
+    Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
+});
 
 // --- ADMIN ---
 // Login admin
@@ -67,6 +76,9 @@ Route::prefix('admin')->group(function () {
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard principale
     Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');
+    
+    // DEBUG route per controllare eventi
+    Route::get('/check-events', [DashboardAdminController::class, 'checkEventsStatus'])->name('events.check');
     
     // Logout admin
     Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
@@ -87,17 +99,23 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::put('/{user}/demote', [UserController::class, 'demote'])->name('demote');
     });
     
-    // Gestione eventi (ROUTE NUOVE DA AGGIUNGERE)
+    // Gestione eventi - ROUTE CORRETTE
     Route::prefix('events')->name('events.')->group(function () {
-        Route::get('/', [DashboardAdminController::class, 'getEvents'])->name('index');
+        // Route per ottenere eventi (API)
+        Route::get('/api', [DashboardAdminController::class, 'getEvents'])->name('api.index');
+        
+        // Route per gestione eventi - IMPORTANTE: CORREZIONE QUI
         Route::post('/', [DashboardAdminController::class, 'storeEvent'])->name('store');
-        // routes/web.php - Aggiungi questa route
-        Route::get('/admin/fix-images', [DashboardAdminController::class, 'fixExistingImages']);
-        Route::put('/{event}', [DashboardAdminController::class, 'updateEvent'])->name('update');
-        Route::delete('/{event}', [DashboardAdminController::class, 'destroy'])->name('destroy'); // <-- IMPORTANTE
+        Route::put('/{event}', [DashboardAdminController::class, 'updateEvent'])->name('update'); // SOLO PUT
+        Route::delete('/{event}', [DashboardAdminController::class, 'destroy'])->name('destroy');
+        
+        // Route per cestino
         Route::put('/{event}/restore', [DashboardAdminController::class, 'restore'])->name('restore');
         Route::delete('/{event}/force', [DashboardAdminController::class, 'forceDelete'])->name('forceDelete');
         Route::post('/empty-trash', [DashboardAdminController::class, 'emptyTrash'])->name('emptyTrash');
+        
+        // Route per fix immagini
+        Route::get('/fix-images', [DashboardAdminController::class, 'fixExistingImages'])->name('fix.images');
     });
     
     // Impostazioni

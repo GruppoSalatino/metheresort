@@ -4,11 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Carbon;
 
 class Event extends Model
 {
-    use SoftDeletes;
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'title',
@@ -30,29 +31,29 @@ class Event extends Model
 
     protected $casts = [
         'date' => 'date',
-        'metadata' => 'array',
         'is_featured' => 'boolean',
-        'published_at' => 'datetime',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'deleted_at' => 'datetime'
+        'max_attendees' => 'integer',
+        'price' => 'decimal:2',
+        'metadata' => 'array',
+        'published_at' => 'datetime'
     ];
-    
+
     protected $appends = [
-        'image_url', 
-        'poster_url', 
-        'formatted_date', 
+        'formatted_date',
         'formatted_time',
         'formatted_price',
-        'status_label',
+        'image_url',
+        'poster_url',
         'type_label',
+        'status_label',
         'is_past',
         'is_upcoming'
     ];
 
+    // RELAZIONI
     public function poster()
     {
-        return $this->belongsTo(EventPoster::class);
+        return $this->belongsTo(EventPoster::class, 'poster_id');
     }
 
     public function creator()
@@ -64,109 +65,67 @@ class Event extends Model
     {
         return $this->belongsTo(User::class, 'updated_by');
     }
-    
-    /**
-     * Ottieni l'URL dell'immagine dell'evento con FIX AUTOMATICO
-     */
-    public function getImageUrlAttribute()
+
+    // ACCESSOR
+    public function getFormattedDateAttribute()
     {
-        $metadata = $this->metadata ?? [];
-        
-        if (isset($metadata['image_file'])) {
-            $fileName = $metadata['image_file'];
-            
-            // FIX AUTOMATICO: Se il nome inizia con la data di oggi, rimuovila
-            $today = now()->format('d-m-Y');
-            $todayPattern = '/' . preg_quote($today . '-', '/') . '/';
-            
-            // Rimuovi qualsiasi data all'inizio del file (formato dd-mm-yyyy-)
-            $cleanFileName = preg_replace('/^\d{2}-\d{2}-\d{4}-/', '', $fileName);
-            
-            // Se dopo la pulizia il nome è vuoto, usa l'originale
-            if (empty($cleanFileName)) {
-                $cleanFileName = $fileName;
-            }
-            
-            return asset('images/events/' . $cleanFileName);
+        if (!$this->date) {
+            return null;
+        }
+        return $this->date->format('d/m/Y');
+    }
+
+    public function getFormattedTimeAttribute()
+    {
+        if (!$this->time) {
+            return '20:00';
         }
         
-        return null;
+        // Se il time è già nel formato corretto
+        if (strpos($this->time, ':') !== false) {
+            return substr($this->time, 0, 5); // Prende solo HH:MM
+        }
+        
+        // Altrimenti formatta
+        try {
+            return Carbon::createFromFormat('H:i:s', $this->time)->format('H:i');
+        } catch (\Exception $e) {
+            return '20:00';
+        }
     }
-    
-    /**
-     * Ottieni l'URL del poster associato
-     */
-    public function getPosterUrlAttribute()
+
+    public function getFormattedPriceAttribute()
     {
+        if ($this->price == 0) {
+            return 'Gratuito';
+        }
+        return '€ ' . number_format($this->price, 2, ',', '.');
+    }
+
+    public function getImageUrlAttribute()
+    {
+        // Prima cerca nell'event metadata
+        if (!empty($this->metadata) && isset($this->metadata['image_file'])) {
+            $fileName = $this->metadata['image_file'];
+            return asset('images/events/' . $fileName);
+        }
+        
+        // Fallback: cerca nell'event poster
         if ($this->poster && $this->poster->image_path) {
             return $this->poster->image_url;
         }
         
         return null;
     }
-    
-    /**
-     * Ottieni la data formattata
-     */
-    public function getFormattedDateAttribute()
+
+    public function getPosterUrlAttribute()
     {
-        return $this->date ? $this->date->format('d/m/Y') : null;
+        return $this->image_url; // Stesso metodo per poster_url
     }
-    
-    /**
-     * Ottieni l'ora formattata
-     */
-    public function getFormattedTimeAttribute()
-    {
-        if (!$this->time) {
-            return null;
-        }
-        
-        try {
-            $time = \DateTime::createFromFormat('H:i:s', $this->time);
-            if ($time) {
-                return $time->format('H:i');
-            }
-        } catch (\Exception $e) {
-            // Se non riesce a parsare, restituisci il valore originale
-        }
-        
-        return $this->time;
-    }
-    
-    /**
-     * Ottieni il prezzo formattato
-     */
-    public function getFormattedPriceAttribute()
-    {
-        if (is_null($this->price) || $this->price == 0) {
-            return 'Gratuito';
-        }
-        
-        return '€ ' . number_format($this->price, 2, ',', '.');
-    }
-    
-    /**
-     * Ottieni lo stato tradotto
-     */
-    public function getStatusLabelAttribute()
-    {
-        $statuses = [
-            'draft' => 'Bozza',
-            'published' => 'Pubblicato',
-            'cancelled' => 'Cancellato',
-            'completed' => 'Completato'
-        ];
-        
-        return $statuses[$this->status] ?? $this->status;
-    }
-    
-    /**
-     * Ottieni il tipo tradotto
-     */
+
     public function getTypeLabelAttribute()
     {
-        $types = [
+        $labels = [
             'concerto' => 'Concerto',
             'matrimonio' => 'Matrimonio',
             'degustazione' => 'Degustazione',
@@ -176,64 +135,83 @@ class Event extends Model
             'altro' => 'Altro'
         ];
         
-        return $types[$this->type] ?? $this->type;
+        return $labels[$this->type] ?? 'Altro';
     }
-    
-    /**
-     * Verifica se l'evento è passato
-     */
+
+    public function getStatusLabelAttribute()
+    {
+        $labels = [
+            'draft' => 'Bozza',
+            'published' => 'Pubblicato',
+            'cancelled' => 'Cancellato',
+            'completed' => 'Completato'
+        ];
+        
+        return $labels[$this->status] ?? 'Bozza';
+    }
+
     public function getIsPastAttribute()
     {
         if (!$this->date) {
             return false;
         }
         
-        return $this->date->isPast();
+        try {
+            $eventDateTime = Carbon::parse($this->date->format('Y-m-d') . ' ' . $this->time);
+            return $eventDateTime->isPast();
+        } catch (\Exception $e) {
+            return false;
+        }
     }
-    
-    /**
-     * Verifica se l'evento è imminente
-     */
+
     public function getIsUpcomingAttribute()
     {
-        if (!$this->date || $this->is_past) {
+        if (!$this->date) {
             return false;
         }
         
-        return $this->date->diffInDays(now()) <= 7;
+        try {
+            $eventDateTime = Carbon::parse($this->date->format('Y-m-d') . ' ' . $this->time);
+            $today = Carbon::today();
+            $nextWeek = Carbon::today()->addDays(7);
+            
+            return $eventDateTime->isFuture() && 
+                   $eventDateTime->between($today, $nextWeek);
+        } catch (\Exception $e) {
+            return false;
+        }
     }
 
+    // SCOPES
     public function scopePublished($query)
     {
         return $query->where('status', 'published');
     }
 
-    public function scopeDraft($query)
+    public function scopeActive($query)
     {
-        return $query->where('status', 'draft');
-    }
-
-    public function scopeUpcoming($query)
-    {
-        return $query->where('date', '>=', now()->toDateString());
-    }
-
-    public function scopePast($query)
-    {
-        return $query->where('date', '<', now()->toDateString());
+        return $query->where('status', 'published')
+                    ->whereNull('deleted_at');
     }
 
     public function scopeFeatured($query)
     {
         return $query->where('is_featured', true);
     }
-    
-    /**
-     * Clean file name from date prefixes
-     */
-    public static function cleanFileName($fileName)
+
+    public function scopeUpcoming($query)
     {
-        // Remove any date prefix (format: dd-mm-yyyy-)
-        return preg_replace('/^\d{2}-\d{2}-\d{4}-/', '', $fileName);
+        return $query->where('date', '>=', Carbon::today())
+                    ->orderBy('date', 'asc')
+                    ->orderBy('time', 'asc');
+    }
+
+    public function scopeForPublic($query)
+    {
+        return $query->where('status', 'published')
+                    ->whereNull('deleted_at')
+                    ->where('date', '>=', Carbon::today())
+                    ->orderBy('date', 'asc')
+                    ->orderBy('time', 'asc');
     }
 }

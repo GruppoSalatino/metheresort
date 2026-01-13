@@ -14,7 +14,7 @@ class AdminSeeder extends Seeder
             'name' => 'Admin',
             'email' => 'metheres@admin.com',
             'password' => Hash::make('metheresAdmin'),
-            'is_admin' => true, // indicato come admin
+            'is_admin' => true,
             'created_at' => now(),
             'updated_at' => now(),
         ]);

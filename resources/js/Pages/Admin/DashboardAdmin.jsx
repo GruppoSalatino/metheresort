@@ -1,17 +1,17 @@
+// Tutta la logica fino all'inizio del return
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { router, usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../css/DashboardAdmin.css";
 
-// Funzione di inizializzazione dark mode
 const initializeDarkMode = () => {
     if (typeof window === 'undefined') return false;
     
     const savedDarkMode = localStorage.getItem('darkMode');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     
-    const isDark = savedDarkMode === 'true' || (savedDarkMode === null && prefersDark);
+    const isDark = savedDarkMode === 'true'; // Rimuoviamo il fallback a prefersDark
     
     if (isDark) {
         document.body.classList.add('dark-mode');
@@ -26,7 +26,7 @@ const initializeDarkMode = () => {
 
 const DashboardAdmin = () => {
     const { props } = usePage();
-    const { users = [], flash, auth, settings: initialSettings } = props;
+    const { users = [], flash, auth, settings: initialSettings, events: initialEvents = [] } = props;
     
     const [activeTab, setActiveTab] = useState("dashboard");
     const [isOffcanvasOpen, setIsOffcanvasOpen] = useState(false);
@@ -40,19 +40,19 @@ const DashboardAdmin = () => {
     const [showEventModal, setShowEventModal] = useState(false);
     const [showTrashModal, setShowTrashModal] = useState(false);
     const [editingEvent, setEditingEvent] = useState(null);
-    const [events, setEvents] = useState(props.events || []);
+    const [events, setEvents] = useState(initialEvents);
     const [deletedEvents, setDeletedEvents] = useState([]);
     const [eventForm, setEventForm] = useState({
         title: '',
         description: '',
         date: '',
-        time: '',
+        time: '20:00',
         location: '',
-        type: 'concerto', // valore di default
+        type: 'concerto',
         max_attendees: 100,
         price: 0,
         poster_id: null,
-        status: 'draft', // valore di default
+        status: 'bozza',
         is_featured: false,
         image: null,
         create_poster: false 
@@ -73,20 +73,17 @@ const DashboardAdmin = () => {
         newPassword_confirmation: ''
     });
 
-    // Ref per tracciare gli utenti già processati
     const processedUsersRef = useRef(new Set());
 
-    // Gestione responsive
+    // Effetti per gestione responsive e localStorage
     useEffect(() => {
         const handleResize = () => {
             setWindowWidth(window.innerWidth);
             
-            // Chiudi sidebar mobile/tablet quando si passa a desktop
             if (window.innerWidth >= 768) {
                 setIsSidebarMobileOpen(false);
             }
             
-            // Chiudi offcanvas quando si passa a schermi più grandi
             if (window.innerWidth >= 576) {
                 setIsOffcanvasOpen(false);
             }
@@ -96,7 +93,6 @@ const DashboardAdmin = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // Carica eventi eliminati
     useEffect(() => {
         if (typeof window !== 'undefined') {
             const saved = localStorage.getItem('deletedEvents');
@@ -110,14 +106,12 @@ const DashboardAdmin = () => {
         }
     }, []);
 
-    // Salva eventi eliminati
     useEffect(() => {
         if (typeof window !== 'undefined') {
             localStorage.setItem('deletedEvents', JSON.stringify(deletedEvents));
         }
     }, [deletedEvents]);
 
-    // Funzione per gestire il cambio tab con chiusura sidebar su mobile
     const handleTabChange = (tab) => {
         setActiveTab(tab);
         if (windowWidth < 768) {
@@ -126,7 +120,6 @@ const DashboardAdmin = () => {
         }
     };
 
-    // Inizializza le attività dal localStorage
     const [activities, setActivities] = useState(() => {
         if (typeof window === 'undefined') return [];
         
@@ -134,7 +127,6 @@ const DashboardAdmin = () => {
         if (savedActivities) {
             try {
                 const parsed = JSON.parse(savedActivities);
-                // Rimuovi le attività eliminate durante la deserializzazione
                 const validActivities = parsed.filter(activity => 
                     activity !== null && activity !== undefined && !activity.deleted
                 );
@@ -152,11 +144,9 @@ const DashboardAdmin = () => {
             }
         }
         
-        // Inizializza con array vuoto se non ci sono attività salvate
         return [];
     });
 
-    // Inizializza il set di utenti già processati dalle attività esistenti
     useEffect(() => {
         const userRegisteredActivities = activities.filter(
             activity => activity.type === 'user_registered'
@@ -167,9 +157,8 @@ const DashboardAdmin = () => {
                 processedUsersRef.current.add(activity.user);
             }
         });
-    }, []); // Solo al montaggio iniziale
+    }, []);
 
-    // Salva le attività nel localStorage ogni volta che cambiano
     useEffect(() => {
         if (typeof window === 'undefined') return;
         
@@ -188,20 +177,14 @@ const DashboardAdmin = () => {
         localStorage.setItem('adminActivities', JSON.stringify(activitiesToSave));
     }, [activities]);
 
-    // Monitora nuovi utenti e aggiungi attività automaticamente
     useEffect(() => {
-        // Filtra solo utenti normali (non admin)
         const regularUsers = users.filter(user => !user.is_admin);
         
-        // Per ogni utente, verifica se è già stato processato
         regularUsers.forEach(user => {
             const userName = user.name;
             const userEmail = user.email;
-            
-            // Crea un identificatore unico per l'utente (nome + email)
             const userIdentifier = `${userName}_${userEmail}`;
             
-            // Se l'utente non è stato ancora processato
             if (!processedUsersRef.current.has(userIdentifier)) {
                 const userDate = new Date(user.created_at);
                 const newActivity = {
@@ -217,7 +200,6 @@ const DashboardAdmin = () => {
                     isRecent: true
                 };
                 
-                // Aggiungi l'attività
                 setActivities(prev => {
                     const existingActivity = prev.find(a => 
                         a.type === 'user_registered' && a.user === userName
@@ -229,12 +211,10 @@ const DashboardAdmin = () => {
                     return prev;
                 });
                 
-                // Aggiungi l'utente al set degli utenti processati
                 processedUsersRef.current.add(userIdentifier);
             }
         });
         
-        // Pulisci il set da utenti che non esistono più
         const currentUserIdentifiers = regularUsers.map(user => 
             `${user.name}_${user.email}`
         );
@@ -247,29 +227,43 @@ const DashboardAdmin = () => {
         
     }, [users]);
 
-    // GESTIONE EVENTI
+    // FUNZIONI PER GESTIONE EVENTI
     const handleOpenEventModal = (event = null) => {
         setImageUploading(false);
         setImagePreview(null);
         if (event) {
+            const eventDate = event.date ? new Date(event.date).toISOString().split('T')[0] : '';
+            
+            // CORREZIONE: Converti il formato dell'orario da HH:MM:SS a HH:MM
+            let eventTime = event.time || '20:00';
+            if (eventTime.includes(':')) {
+                const parts = eventTime.split(':');
+                if (parts.length >= 2) {
+                    eventTime = `${parts[0]}:${parts[1]}`; // Prende solo HH:MM
+                }
+            }
+            
             setEventForm({
                 title: event.title || '',
                 description: event.description || '',
-                date: event.date ? new Date(event.date).toISOString().split('T')[0] : '',
-                time: event.time || '',
+                date: eventDate,
+                time: eventTime, // CORRETTO: HH:MM
                 location: event.location || '',
                 type: event.type || 'concerto',
                 max_attendees: event.max_attendees || 100,
                 price: event.price || 0,
                 poster_id: event.poster_id || null,
-                status: event.status || 'draft',
+                status: event.status || 'bozza',
                 is_featured: event.is_featured || false,
                 image: null,
                 create_poster: false
             });
             setEditingEvent(event);
+            
+            if (event.image_url || event.poster_url) {
+                setImagePreview(event.image_url || event.poster_url);
+            }
         } else {
-            // Stato iniziale per nuovo evento
             const now = new Date();
             const tomorrow = new Date(now);
             tomorrow.setDate(tomorrow.getDate() + 1);
@@ -278,13 +272,13 @@ const DashboardAdmin = () => {
                 title: '',
                 description: '',
                 date: tomorrow.toISOString().split('T')[0],
-                time: '20:00',
+                time: '20:00', // CORRETTO: HH:MM
                 location: '',
                 type: 'concerto',
                 max_attendees: 100,
                 price: 0,
                 poster_id: null,
-                status: 'draft',
+                status: 'bozza',
                 is_featured: false,
                 create_poster: false,
                 image: null
@@ -293,7 +287,7 @@ const DashboardAdmin = () => {
         }
         setShowEventModal(true);
     };
-    // Gestione input eventi
+
     const handleEventChange = (field, value) => {
         setEventForm(prev => ({
             ...prev,
@@ -305,11 +299,9 @@ const DashboardAdmin = () => {
         }));
     };
 
-    // Gestione immagine
     const handleImageChange = (e) => {
         const file = e.target.files[0];
         if (file) {
-            // Controlla dimensioni file (max 5MB)
             if (file.size > 5 * 1024 * 1024) {
                 toast.error("L'immagine non può superare 5MB", {
                     position: "top-right",
@@ -319,7 +311,6 @@ const DashboardAdmin = () => {
                 return;
             }
             
-            // Controlla tipo file
             const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
             if (!validTypes.includes(file.type)) {
                 toast.error("Formato immagine non supportato. Usa JPG, PNG, GIF o WebP", {
@@ -330,7 +321,6 @@ const DashboardAdmin = () => {
                 return;
             }
             
-            // Crea URL per l'anteprima
             const imageUrl = URL.createObjectURL(file);
             
             setEventForm(prev => ({
@@ -338,67 +328,119 @@ const DashboardAdmin = () => {
                 image: file,
                 image_preview: imageUrl
             }));
+            
+            setImagePreview(imageUrl);
         }
     };
 
-    // Rimuovi Immagine
     const handleRemoveImage = (e) => {
-        e.stopPropagation();
-        if (eventForm.image_preview) {
+        if (e) e.stopPropagation();
+        
+        if (eventForm.image_preview && eventForm.image_preview.startsWith('blob:')) {
             URL.revokeObjectURL(eventForm.image_preview);
         }
+        
+        if (imagePreview && imagePreview.startsWith('blob:')) {
+            URL.revokeObjectURL(imagePreview);
+        }
+        
         setEventForm(prev => ({
             ...prev,
             image: null,
             image_preview: null
         }));
+        
+        setImagePreview(null);
+        
+        const fileInput = document.getElementById('eventImageUpload');
+        if (fileInput) {
+            fileInput.value = '';
+        }
     };
 
-    // Cleanup effect per revocare gli URL
     useEffect(() => {
         return () => {
             if (eventForm.image_preview && eventForm.image_preview.startsWith('blob:')) {
                 URL.revokeObjectURL(eventForm.image_preview);
             }
+            if (imagePreview && imagePreview.startsWith('blob:')) {
+                URL.revokeObjectURL(imagePreview);
+            }
         };
-    }, [eventForm.image_preview]);
+    }, [eventForm.image_preview, imagePreview]);
 
-    // Salva/Modifica evento
-    const handleSaveEvent = (e) => {
+    const handleSaveEvent = async (e) => {
         e.preventDefault();
-    
+        
+        // Validazioni
+        if (!eventForm.title.trim()) {
+            toast.error("Il titolo è obbligatorio", {
+                position: "top-right",
+                autoClose: 3000,
+            });
+            return;
+        }
+        
+        if (!eventForm.date) {
+            toast.error("La data è obbligatoria", {
+                position: "top-right",
+                autoClose: 3000,
+            });
+            return;
+        }
+        
+        if (!eventForm.location.trim()) {
+            toast.error("La location è obbligatoria", {
+                position: "top-right",
+                autoClose: 3000,
+            });
+            return;
+        }
+        
+        if (!eventForm.description.trim()) {
+            toast.error("La descrizione è obbligatoria", {
+                position: "top-right",
+                autoClose: 3000,
+            });
+            return;
+        }
+
+        let formattedTime = eventForm.time || '20:00';
+        if (formattedTime.includes(':')) {
+            const parts = formattedTime.split(':');
+            if (parts.length > 2) {
+                formattedTime = `${parts[0]}:${parts[1]}`;
+            }
+        }
+        
+        // Crea FormData
         const formData = new FormData();
-        formData.append('title', eventForm.title || '');
-        formData.append('description', eventForm.description || '');
-        formData.append('status', eventForm.status || 'draft');
-        formData.append('date', eventForm.date || '');
-        formData.append('time', eventForm.time || '20:00');
-        formData.append('location', eventForm.location || '');
-        formData.append('type', eventForm.type || 'concerto');
-        formData.append('max_attendees', eventForm.max_attendees || 0);
-        formData.append('price', eventForm.price || 0);
-        formData.append('is_featured', eventForm.is_featured || false);
         
-        if (eventForm.image) {
-            formData.append('image', eventForm.image);
+        if (editingEvent) {
+            formData.append('_method', 'PUT');
         }
         
-        // Aggiungi campi opzionali solo se hanno valore
-        if (eventForm.max_attendees) {
-            formData.append('max_attendees', eventForm.max_attendees);
-        }
+        // Aggiungi tutti i campi al FormData
+        const fields = {
+            'title': eventForm.title || '',
+            'description': eventForm.description || '',
+            'status': eventForm.status || 'draft',
+            'date': eventForm.date || '',
+            'time': eventForm.time || '20:00',
+            'location': eventForm.location || '',
+            'type': eventForm.type || 'concerto',
+            'max_attendees': eventForm.max_attendees || 100,
+            'price': eventForm.price || 0,
+            'is_featured': eventForm.is_featured ? '1' : '0',
+            'create_poster': eventForm.create_poster ? '1' : '0',
+            'poster_id': eventForm.poster_id || ''
+        };
         
-        if (eventForm.price !== null && eventForm.price !== undefined) {
-            formData.append('price', eventForm.price);
-        }
+        Object.entries(fields).forEach(([key, value]) => {
+            formData.append(key, value);
+        });
         
-        if (eventForm.poster_id && eventForm.poster_id !== '') {
-            formData.append('poster_id', eventForm.poster_id);
-        }
-        
-        formData.append('is_featured', eventForm.is_featured ? '1' : '0');
-        formData.append('create_poster', eventForm.create_poster ? '1' : '0');
-        
+        // Immagine
         if (eventForm.image) {
             formData.append('image', eventForm.image);
         }
@@ -406,87 +448,130 @@ const DashboardAdmin = () => {
         const url = editingEvent 
             ? `/admin/events/${editingEvent.id}`
             : '/admin/events';
-        const method = editingEvent ? 'put' : 'post';
         
-        router[method](url, formData, {
-            onStart: () => setIsLoading(true),
-            onFinish: () => setIsLoading(false),
-            preserveScroll: true,
-            preserveState: true, // IMPORTANTE: preserva lo stato della pagina
-            onSuccess: (page) => {
-                
-                setShowEventModal(false);
-                
-                toast.success(
-                    editingEvent ? "Evento aggiornato!" : "Evento creato con successo!",
-                    { 
-                        position: "top-right", 
-                        autoClose: 3000,
-                        onClose: () => {
-                            // Forza il refresh degli eventi dopo il toast
-                            router.reload({ 
-                                only: ['events', 'deletedEvents'],
-                                preserveScroll: true 
-                            });
+        const method = 'post';
+        
+        setIsLoading(true);
+        
+        try {
+            await router[method](url, formData, {
+                preserveScroll: true,
+                preserveState: false,
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                },
+                onSuccess: () => {
+                    toast.success(
+                        editingEvent ? "Evento aggiornato con successo!" : "Evento creato con successo!",
+                        { 
+                            position: "top-right", 
+                            autoClose: 3000,
                         }
-                    }
-                );
-            },
-            onError: (errors) => {
-                console.error('=== Error Details ===');
-                console.error('Full error:', errors);
-                
-                // Se ci sono errori di validazione
-                if (errors?.response?.data?.errors) {
-                    const validationErrors = errors.response.data.errors;
-                    Object.entries(validationErrors).forEach(([field, messages]) => {
-                        if (Array.isArray(messages)) {
-                            messages.forEach(message => {
-                                toast.error(`${field}: ${message}`, {
-                                    position: "top-right",
-                                    autoClose: 5000,
-                                });
-                            });
-                        }
-                    });
-                } 
-                // Se c'è un messaggio flash di errore dal server
-                else if (errors?.response?.data?.flash?.error) {
-                    toast.error(errors.response.data.flash.error, {
-                        position: "top-right",
-                        autoClose: 5000,
-                    });
-                }
-                else if (errors?.message) {
-                    toast.error(`Errore: ${errors.message}`, {
-                        position: "top-right",
-                        autoClose: 5000,
-                    });
-                } else {
-                    toast.error(
-                        editingEvent ? "Errore nell'aggiornamento" : "Errore nella creazione",
-                        { position: "top-right", autoClose: 5000 }
                     );
+                    
+                    setShowEventModal(false);
+                    
+                    // Reset form
+                    setEventForm({
+                        title: '',
+                        description: '',
+                        date: '',
+                        time: '20:00',
+                        location: '',
+                        type: 'concerto',
+                        max_attendees: 100,
+                        price: 0,
+                        poster_id: null,
+                        status: 'draft',
+                        is_featured: false,
+                        image: null,
+                        create_poster: false
+                    });
+                    
+                    setEditingEvent(null);
+                    setImagePreview(null);
+                    
+                    // Revoca URL blob se esiste
+                    if (eventForm.image_preview && eventForm.image_preview.startsWith('blob:')) {
+                        URL.revokeObjectURL(eventForm.image_preview);
+                    }
+                    
+                    // Refresh con ritardo
+                    setTimeout(() => {
+                        router.reload({ 
+                            only: ['events'],
+                            preserveScroll: true 
+                        });
+                    }, 800);
+                },
+                onError: (errors) => {
+                    // Gestione errori di validazione Laravel
+                    if (errors && typeof errors === 'object') {
+                        if (errors.errors) {
+                            Object.entries(errors.errors).forEach(([field, errorMessages]) => {
+                                if (Array.isArray(errorMessages)) {
+                                    errorMessages.forEach(error => {
+                                        toast.error(`${field}: ${error}`, {
+                                            position: "top-right",
+                                            autoClose: 5000,
+                                        });
+                                    });
+                                }
+                            });
+                        } else if (errors.message) {
+                            toast.error(errors.message, {
+                                position: "top-right",
+                                autoClose: 5000,
+                            });
+                        } else {
+                            Object.values(errors).forEach(error => {
+                                if (typeof error === 'string') {
+                                    toast.error(error, {
+                                        position: "top-right",
+                                        autoClose: 5000,
+                                    });
+                                }
+                            });
+                        }
+                    } else if (typeof errors === 'string') {
+                        toast.error(errors, {
+                            position: "top-right",
+                            autoClose: 5000,
+                        });
+                    } else {
+                        toast.error("Si è verificato un errore sconosciuto", {
+                            position: "top-right",
+                            autoClose: 5000,
+                        });
+                    }
+                },
+                onFinish: () => {
+                    setIsLoading(false);
                 }
-            }
-        });
+            });
+            
+        } catch (error) {
+            toast.error("Errore nella richiesta: " + (error.message || "Sconosciuto"), {
+                position: "top-right",
+                autoClose: 5000,
+            });
+            
+            setIsLoading(false);
+        }
     };
 
-    // Elimina evento (soft delete)
     const handleDeleteEvent = (event) => {
-        if (window.confirm("Sei sicuro di voler spostare questo evento nel cestino?")) {
+        if (window.confirm(`Sei sicuro di voler spostare l'evento "${event.title}" nel cestino?`)) {
             router.delete(`/admin/events/${event.id}`, {
                 onStart: () => setIsLoading(true),
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
                 onSuccess: () => {
-                    // Aggiungi agli eventi eliminati
                     setDeletedEvents(prev => [...prev, {
                         ...event,
                         deleted_at: new Date().toISOString()
                     }]);
                     
-                    // Rimuovi dalla lista eventi attivi
                     setEvents(prev => prev.filter(e => e.id !== event.id));
                     
                     toast.success("Evento spostato nel cestino", {
@@ -494,7 +579,6 @@ const DashboardAdmin = () => {
                         autoClose: 3000,
                     });
                     
-                    // Aggiungi attività
                     const newActivity = {
                         id: Date.now(),
                         type: 'event_deleted',
@@ -509,25 +593,33 @@ const DashboardAdmin = () => {
                     };
                     
                     setActivities(prev => [newActivity, ...prev]);
+                },
+                onError: (error) => {
+                    toast.error("Errore durante l'eliminazione dell'evento", {
+                        position: "top-right",
+                        autoClose: 5000,
+                    });
                 }
             });
         }
     };
 
-    // Recupera evento dal cestino
     const handleRestoreEvent = (eventId) => {
         router.put(`/admin/events/${eventId}/restore`, {}, {
             onStart: () => setIsLoading(true),
             onFinish: () => setIsLoading(false),
             preserveScroll: true,
             onSuccess: () => {
-                // Rimuovi dal cestino
                 const restoredEvent = deletedEvents.find(e => e.id === eventId);
                 setDeletedEvents(prev => prev.filter(e => e.id !== eventId));
                 
-                // Aggiungi alla lista eventi attivi
                 if (restoredEvent) {
                     setEvents(prev => [...prev, restoredEvent]);
+                    
+                    router.reload({ 
+                        only: ['events'],
+                        preserveScroll: true 
+                    });
                 }
                 
                 setShowTrashModal(false);
@@ -539,7 +631,6 @@ const DashboardAdmin = () => {
         });
     };
 
-    // Elimina definitivamente
     const handlePermanentDelete = (eventId) => {
         if (window.confirm("Sei sicuro di voler eliminare definitivamente questo evento? Questa azione è irreversibile!")) {
             router.delete(`/admin/events/${eventId}/force`, {
@@ -557,7 +648,6 @@ const DashboardAdmin = () => {
         }
     };
 
-    // Svuota tutto il cestino
     const handleEmptyTrash = () => {
         if (window.confirm("Sei sicuro di voler svuotare tutto il cestino? Questa azione è irreversibile!")) {
             router.post('/admin/events/empty-trash', {}, {
@@ -575,27 +665,22 @@ const DashboardAdmin = () => {
         }
     };
     
-    // Filtra utenti per ruolo
+    // Altre funzioni di utility
     const regularUsers = users.filter(user => !user.is_admin);
     const adminUsers = users.filter(user => user.is_admin);
-
-    // Ordina gli utenti dal più RECENTE al più VECCHIO
+    
     const sortedRegularUsers = [...regularUsers].sort((a, b) => {
         return new Date(b.created_at) - new Date(a.created_at);
     });
-
+    
     const sortedAdminUsers = [...adminUsers].sort((a, b) => {
         return new Date(b.created_at) - new Date(a.created_at);
     });
-
-    // Per la dashboard, prendi i primi 5 utenti più RECENTI
+    
     const recentRegularUsers = sortedRegularUsers.slice(0, 5);
-
-    // Separazione attività recenti e passate
     const recentActivities = activities.filter(activity => activity.isRecent && !activity.deleted);
     const pastActivities = activities.filter(activity => !activity.isRecent && !activity.deleted);
-
-    // Toast messages da controller Laravel
+    
     useEffect(() => {
         if (flash?.success) {
             toast.success(flash.success, {
@@ -610,115 +695,33 @@ const DashboardAdmin = () => {
             });
         }
     }, [flash]);
-
-    // Gestione dark mode completa
-    useEffect(() => {
-        // Aggiungi listener per le preferenze di sistema
-        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-        const handleChange = (e) => {
-            if (!localStorage.getItem('darkMode')) {
-                const newMode = e.matches;
-                setIsDarkMode(newMode);
-                document.body.classList.toggle('dark-mode', newMode);
-                document.documentElement.setAttribute('data-theme', newMode ? 'dark' : 'light');
-            }
-        };
-        
-        mediaQuery.addEventListener('change', handleChange);
-        return () => mediaQuery.removeEventListener('change', handleChange);
-    }, []);
-
-    // Salva dark mode in localStorage
-    useEffect(() => {
-        localStorage.setItem('darkMode', isDarkMode.toString());
-    }, [isDarkMode]);
-
-    // Funzione per generare colori random per avatar
-    const getAvatarColor = (userId, name) => {
-        const colors = [
-            'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-            'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-            'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-            'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-            'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-            'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
-            'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
-            'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
-            'linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%)',
-            'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
-        ];
-        
-        const seed = userId || name?.charCodeAt(0) || 0;
-        return colors[seed % colors.length];
-    };
-
-    // Memoizza i colori degli avatar
-    const avatarColors = useMemo(() => {
-        const colors = {};
-        [...regularUsers, ...adminUsers].forEach(user => {
-            colors[user.id] = getAvatarColor(user.id, user.name);
-        });
-        return colors;
-    }, [regularUsers, adminUsers]);
-
-    // Funzione di logout
-    const handleLogout = (e) => {
-        e?.preventDefault();
-        
-        if (isLoading) return;
-        
-        // Reset delle modifiche CSS prima del logout
-        document.body.classList.remove('dark-mode');
-        document.documentElement.setAttribute('data-theme', 'light');
-        document.documentElement.style.cssText = '';
-        document.body.style.cssText = '';
-        
-        router.post('/admin/logout', {}, {
-            onStart: () => setIsLoading(true),
-            onFinish: () => {
-                setIsLoading(false);
-                // Forza un refresh completo dopo il logout
-                window.location.reload();
-            },
-            replace: true
-        });
-    };
-
-    // Toggle dark mode completa
+    
     const toggleDarkMode = () => {
         const newMode = !isDarkMode;
         setIsDarkMode(newMode);
-        
-        // Aggiorna il body
         document.body.classList.toggle('dark-mode', newMode);
         document.documentElement.setAttribute('data-theme', newMode ? 'dark' : 'light');
-        
-        // Salva in localStorage
         localStorage.setItem('darkMode', newMode.toString());
     };
-
-    // Toggle sidebar mobile
+    
     const toggleSidebarMobile = () => {
         setIsSidebarMobileOpen(!isSidebarMobileOpen);
     };
-
-    // Toggle sidebar collapse (solo desktop/tablet)
+    
     const toggleSidebarCollapse = () => {
         setSidebarCollapsed(!sidebarCollapsed);
         if (isSidebarMobileOpen) {
             setIsSidebarMobileOpen(false);
         }
     };
-
-    // Filtra utenti per ricerca
+    
     const filteredUsers = sortedRegularUsers.filter(user =>
         user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         user.email.toLowerCase().includes(searchTerm.toLowerCase())
     );
-
-    // Funzione per eliminare utente
+    
     const handleDeleteUser = (userId) => {
-        if (window.confirm("Sei sicuro di voler eliminare questo utente? Gli ID verranno riordinati.")) {
+        if (window.confirm("Sei sicuro di voler eliminare questo utente?")) {
             const userToDelete = regularUsers.find(user => user.id === userId);
             
             router.delete(`/admin/users/${userId}`, {
@@ -726,14 +729,12 @@ const DashboardAdmin = () => {
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
                 onSuccess: () => {
-                    // Rimuovi l'utente dal set degli utenti processati
                     const userToDeleteObj = regularUsers.find(u => u.id === userId);
                     if (userToDeleteObj) {
                         const userIdentifier = `${userToDeleteObj.name}_${userToDeleteObj.email}`;
                         processedUsersRef.current.delete(userIdentifier);
                     }
                     
-                    // Aggiungi un'attività di eliminazione
                     const newActivity = {
                         id: Date.now(),
                         type: 'user_deleted',
@@ -757,8 +758,7 @@ const DashboardAdmin = () => {
             });
         }
     };
-
-    // Salva impostazioni
+    
     const handleSaveSettings = (e) => {
         e.preventDefault();
         
@@ -795,16 +795,14 @@ const DashboardAdmin = () => {
             }
         });
     };
-
-    // Gestione cambio impostazioni
+    
     const handleSettingChange = (key, value) => {
         setSettings(prev => ({
             ...prev,
             [key]: value
         }));
     };
-
-    // Gestione modifica profilo
+    
     const handleProfileEdit = (e) => {
         e.preventDefault();
         
@@ -857,16 +855,14 @@ const DashboardAdmin = () => {
             }
         });
     };
-
-    // Gestione cambio dati profilo
+    
     const handleProfileChange = (key, value) => {
         setProfileForm(prev => ({
             ...prev,
             [key]: value
         }));
     };
-
-    // Funzione per eliminare un'attività
+    
     const handleDeleteActivity = (activityId) => {
         if (window.confirm("Sei sicuro di voler eliminare questa attività?")) {
             setActivities(prev => prev.map(activity => 
@@ -881,8 +877,7 @@ const DashboardAdmin = () => {
             });
         }
     };
-
-    // Funzione per contrassegnare attività come "letta"
+    
     const handleMarkAsRead = (activityId) => {
         setActivities(prev => prev.map(activity => 
             activity.id === activityId 
@@ -895,8 +890,7 @@ const DashboardAdmin = () => {
             autoClose: 2000,
         });
     };
-
-    // Funzione per contrassegnare tutte le attività come lette
+    
     const handleMarkAllAsRead = () => {
         setActivities(prev => prev.map(activity => ({
             ...activity,
@@ -908,8 +902,7 @@ const DashboardAdmin = () => {
             autoClose: 2000,
         });
     };
-
-    // Funzione per eliminare TUTTE le attività dalla cronologia
+    
     const handleClearAllActivities = () => {
         if (window.confirm("Sei sicuro di voler eliminare TUTTE le attività dalla cronologia? Questa azione è irreversibile.")) {
             setActivities(prev => prev.map(activity => 
@@ -922,8 +915,7 @@ const DashboardAdmin = () => {
             });
         }
     };
-
-    // Quando il componente si monta, aggiorna i dati del profilo
+    
     useEffect(() => {
         if (auth?.user) {
             setProfileForm(prev => ({
@@ -933,28 +925,98 @@ const DashboardAdmin = () => {
             }));
         }
     }, [auth?.user]);
-
+    
     useEffect(() => {
         return () => {
-            // Reset degli stili quando il componente si smonta
             if (document.body.classList.contains('dark-mode')) {
                 document.body.classList.remove('dark-mode');
                 document.documentElement.setAttribute('data-theme', 'light');
             }
         };
     }, []);
-
-    // Statistiche calcolate dai dati reali
+    
     const stats = {
         totalUsers: regularUsers.length,
         adminUsers: adminUsers.length,
         activeUsers: regularUsers.length,
         totalRegularUsers: regularUsers.length,
     };
-
-    // Determina se mostrare hamburger in base alla larghezza dello schermo
+    
     const showHamburger = windowWidth < 768;
     const showSidebarToggle = windowWidth >= 768;
+    
+    const getAvatarColor = (userId, name) => {
+        const colors = [
+            'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+            'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+            'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+            'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+            'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+            'linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%)',
+            'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
+        ];
+        
+        const seed = userId || name?.charCodeAt(0) || 0;
+        return colors[seed % colors.length];
+    };
+    
+    const avatarColors = useMemo(() => {
+        const colors = {};
+        [...regularUsers, ...adminUsers].forEach(user => {
+            colors[user.id] = getAvatarColor(user.id, user.name);
+        });
+        return colors;
+    }, [regularUsers, adminUsers]);
+    
+    const handleLogout = (e) => {
+        e?.preventDefault();
+        
+        if (isLoading) return;
+        
+        document.body.classList.remove('dark-mode');
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.style.cssText = '';
+        document.body.style.cssText = '';
+        
+        router.post('/admin/logout', {}, {
+            onStart: () => setIsLoading(true),
+            onFinish: () => {
+                setIsLoading(false);
+                window.location.reload();
+            },
+            replace: true
+        });
+    };
+
+    const formatEventDate = (dateString) => {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('it-IT', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    };
+
+    const formatEventTime = (timeString) => {
+        if (!timeString) return '--:--';
+        
+        // Se è già nel formato HH:MM, ritorna così
+        if (timeString.match(/^\d{2}:\d{2}$/)) {
+            return timeString;
+        }
+        
+        // Se è nel formato HH:MM:SS, prendi solo HH:MM
+        if (timeString.match(/^\d{2}:\d{2}:\d{2}$/)) {
+            return timeString.substring(0, 5);
+        }
+        
+        // Default
+        return '20:00';
+    };
 
     return (
         <div className={`dashboard-admin ${isDarkMode ? "dark-mode" : ""}`}>
@@ -1113,7 +1175,6 @@ const DashboardAdmin = () => {
                         onClick={toggleDarkMode} 
                         aria-label="Cambia tema"
                         disabled={isLoading}
-                        title={isDarkMode ? "Passa a tema chiaro" : "Passa a tema scuro"}
                     >
                         <i className={`bi bi-${isDarkMode ? "sun" : "moon"}`}></i>
                     </button>
@@ -1828,10 +1889,10 @@ const DashboardAdmin = () => {
                                                 {events.length > 0 && (
                                                     <div className="mt-2">
                                                         <span className="badge bg-success me-2">
-                                                            <i className="bi bi-check-circle"></i> {events.filter(e => e.status === 'published').length} pubblicati
+                                                            <i className="bi bi-check-circle"></i> {events.filter(e => e.status === 'pubblicato').length} pubblicati
                                                         </span>
                                                         <span className="badge bg-warning text-dark">
-                                                            <i className="bi bi-pencil"></i> {events.filter(e => e.status === 'draft').length} bozze
+                                                            <i className="bi bi-pencil"></i> {events.filter(e => e.status === 'bozza').length} bozze
                                                         </span>
                                                         {events.filter(e => e.is_featured).length > 0 && (
                                                             <span className="badge bg-danger ms-2">
@@ -1909,20 +1970,15 @@ const DashboardAdmin = () => {
                                                                 <td className="text-muted ps-3">{index + 1}</td>
                                                                 <td>
                                                                     <div className="d-flex align-items-center">
-                                                                        {/* Immagine Evento - VERSIONE SICURA */}
+                                                                        {/* Immagine Evento */}
                                                                         {(() => {
                                                                             const getImageUrl = (event) => {
-                                                                                // 1. Usa image_url dal backend (già pulito)
                                                                                 if (event.image_url) {
                                                                                     return event.image_url;
                                                                                 }
-                                                                                
-                                                                                // 2. Usa poster_url come fallback
                                                                                 if (event.poster_url) {
                                                                                     return event.poster_url;
                                                                                 }
-                                                                                
-                                                                                // 3. Se non c'è nulla, usa placeholder
                                                                                 return null;
                                                                             };
                                                                             
@@ -1961,7 +2017,7 @@ const DashboardAdmin = () => {
                                                                             <div className="event-meta text-muted">
                                                                                 <small>
                                                                                     <i className="bi bi-tag me-1"></i>
-                                                                                    {event.type_label}
+                                                                                    {event.type_label || event.type}
                                                                                 </small>
                                                                                 {event.is_featured && (
                                                                                     <span className="badge bg-danger ms-2">
@@ -1975,11 +2031,11 @@ const DashboardAdmin = () => {
                                                                 <td>
                                                                     <div className="event-datetime">
                                                                         <div className="fw-medium">
-                                                                            {event.formatted_date}
+                                                                            {formatEventDate(event.date)}
                                                                         </div>
                                                                         <small className="text-muted">
                                                                             <i className="bi bi-clock me-1"></i>
-                                                                            {event.formatted_time}
+                                                                            {formatEventTime(event.time)}
                                                                         </small>
                                                                     </div>
                                                                 </td>
@@ -1993,12 +2049,15 @@ const DashboardAdmin = () => {
                                                                 </td>
                                                                 <td>
                                                                     <span className={`badge ${
-                                                                        event.status === 'published' ? 'bg-success' :
-                                                                        event.status === 'draft' ? 'bg-warning text-dark' :
-                                                                        event.status === 'cancelled' ? 'bg-danger' :
+                                                                        event.status === 'pubblicato' ? 'bg-success' :
+                                                                        event.status === 'bozza' ? 'bg-warning text-dark' :
+                                                                        event.status === 'cancellato' ? 'bg-danger' :
                                                                         'bg-secondary'
                                                                     }`}>
-                                                                        {event.status_label}
+                                                                        {event.status_label || 
+                                                                         (event.status === 'pubblicato' ? 'Pubblicato' :
+                                                                          event.status === 'bozza' ? 'Bozza' :
+                                                                          event.status === 'cancellato' ? 'Cancellato' : event.status)}
                                                                     </span>
                                                                 </td>
                                                                 <td className="pe-3">
@@ -2025,14 +2084,13 @@ const DashboardAdmin = () => {
                                                                                         <br />
                                                                                         <small className="text-muted">
                                                                                             <i className="bi bi-calendar me-1"></i>
-                                                                                            {event.formatted_date} alle {event.formatted_time}
+                                                                                            {formatEventDate(event.date)} alle {formatEventTime(event.time)}
                                                                                         </small>
                                                                                         <br />
                                                                                         <small className="text-muted">
                                                                                             <i className="bi bi-people me-1"></i>
                                                                                             {event.max_attendees} partecipanti max
                                                                                         </small>
-                                                                                        {/* CORREZIONE: Assicurati che price sia un numero */}
                                                                                         {event.price > 0 && (
                                                                                             <>
                                                                                                 <br />
@@ -2086,11 +2144,11 @@ const DashboardAdmin = () => {
                                                         </span>
                                                         <span className="badge bg-success">
                                                             <i className="bi bi-check-circle me-1"></i>
-                                                            Pubblicati: {events.filter(e => e.status === 'published').length}
+                                                            Pubblicati: {events.filter(e => e.status === 'pubblicato').length}
                                                         </span>
                                                         <span className="badge bg-warning text-dark">
                                                             <i className="bi bi-pencil me-1"></i>
-                                                            Bozze: {events.filter(e => e.status === 'draft').length}
+                                                            Bozze: {events.filter(e => e.status === 'bozza').length}
                                                         </span>
                                                     </div>
                                                 </div>
@@ -2300,7 +2358,7 @@ const DashboardAdmin = () => {
                                                                                     </span>
                                                                                     <select
                                                                                         className="form-select"
-                                                                                        value={eventForm.status || 'draft'}
+                                                                                        value={eventForm.status || 'bozza'}
                                                                                         onChange={(e) => handleEventChange('status', e.target.value)}
                                                                                         disabled={isLoading}
                                                                                     >
@@ -2380,7 +2438,7 @@ const DashboardAdmin = () => {
                                                                         </div>
                                                                     </div>
 
-                                                                    {/* Card Immagine */}
+                                                                    {/* Card Immagine - STILE MIGLIORATO */}
                                                                     <div className="card border-0 shadow-sm flex-grow-1">
                                                                         <div className="card-header bg-transparent border-bottom py-3">
                                                                             <h6 className="mb-0 d-flex align-items-center gap-2">
@@ -2394,16 +2452,17 @@ const DashboardAdmin = () => {
                                                                                 onClick={() => document.getElementById('eventImageUpload').click()}
                                                                                 style={{ 
                                                                                     cursor: 'pointer',
-                                                                                    background: eventForm.image_preview ? 'transparent' : 'linear-gradient(135deg, var(--bg-light) 0%, #f8f9fa 100%)',
-                                                                                    borderStyle: eventForm.image_preview ? 'solid' : 'dashed',
-                                                                                    borderColor: eventForm.image_preview ? '#dee2e6' : '#adb5bd',
-                                                                                    minHeight: '220px'
+                                                                                    background: (eventForm.image_preview || imagePreview) ? 'transparent' : 'linear-gradient(135deg, var(--bg-light) 0%, #f8f9fa 100%)',
+                                                                                    borderStyle: (eventForm.image_preview || imagePreview) ? 'solid' : 'dashed',
+                                                                                    borderColor: (eventForm.image_preview || imagePreview) ? '#dee2e6' : '#adb5bd',
+                                                                                    minHeight: '220px',
+                                                                                    position: 'relative'
                                                                                 }}
                                                                             >
-                                                                                {eventForm.image_preview || (editingEvent && (editingEvent.image_url || editingEvent.poster_url)) ? (
+                                                                                {(eventForm.image_preview || imagePreview) ? (
                                                                                     <div className="position-relative w-100 h-100 text-center">
                                                                                         <img 
-                                                                                            src={eventForm.image_preview || editingEvent.image_url || editingEvent.poster_url}
+                                                                                            src={eventForm.image_preview || imagePreview}
                                                                                             alt="Anteprima locandina"
                                                                                             className="img-fluid rounded-2 shadow-sm"
                                                                                             style={{ 
@@ -2414,18 +2473,21 @@ const DashboardAdmin = () => {
                                                                                         />
                                                                                         <button
                                                                                             type="button"
-                                                                                            className="btn btn-sm btn-light shadow-sm position-absolute top-0 end-0 mt-2 me-2"
+                                                                                            className="btn btn-sm btn-light shadow-sm position-absolute top-0 end-0 mt-2 me-2 rounded-circle"
                                                                                             onClick={(e) => {
                                                                                                 e.stopPropagation();
-                                                                                                setEventForm(prev => ({
-                                                                                                    ...prev,
-                                                                                                    image: null,
-                                                                                                    image_preview: null
-                                                                                                }));
+                                                                                                handleRemoveImage(e);
                                                                                             }}
                                                                                             disabled={isLoading}
+                                                                                            style={{
+                                                                                                width: '32px',
+                                                                                                height: '32px',
+                                                                                                display: 'flex',
+                                                                                                alignItems: 'center',
+                                                                                                justifyContent: 'center'
+                                                                                            }}
                                                                                         >
-                                                                                            <i className="bi bi-x-lg"></i>
+                                                                                            <i className="bi bi-x-lg text-danger"></i>
                                                                                         </button>
                                                                                     </div>
                                                                                 ) : (
@@ -2608,14 +2670,14 @@ const DashboardAdmin = () => {
                                                                                     <div>
                                                                                         <div className="fw-medium">{event.title}</div>
                                                                                         <small className="text-muted">
-                                                                                            {new Date(event.date).toLocaleDateString('it-IT')} • {event.location}
+                                                                                            {event.date ? formatEventDate(event.date) : 'N/A'} • {event.location}
                                                                                         </small>
                                                                                     </div>
                                                                                 </div>
                                                                             </td>
                                                                             <td className="text-center">
                                                                                 <div className="small">
-                                                                                    {event.deleted_at ? new Date(event.deleted_at).toLocaleDateString('it-IT') : 'N/A'}
+                                                                                    {event.deleted_at ? formatEventDate(event.deleted_at) : 'N/A'}
                                                                                 </div>
                                                                             </td>
                                                                             <td className="pe-3">
@@ -2677,7 +2739,7 @@ const DashboardAdmin = () => {
                                 </div>
                             )}
                         </>
-                    )}                      
+                    )}                    
 
                     {/* Settings Tab */}
                     {activeTab === "settings" && (

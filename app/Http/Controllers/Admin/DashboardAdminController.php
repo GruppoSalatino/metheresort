@@ -14,119 +14,148 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use Illuminate\Support\Carbon;
 
 class DashboardAdminController extends Controller
 {
+    /**
+     * Dashboard principale admin
+     */
     public function index()
     {
-        $users = User::select('id', 'name', 'email', 'is_admin', 'created_at', 'updated_at')
-            ->orderBy('created_at', 'desc')
-            ->get();
-        
-        $events = Event::with(['poster', 'creator', 'updater'])
-            ->whereNull('deleted_at')
-            ->orderBy('created_at', 'desc')
-            ->get()
-            ->map(function ($event) {
-                return [
-                    'id' => $event->id,
-                    'title' => $event->title,
-                    'description' => $event->description,
-                    'date' => $event->date->toDateString(),
-                    'formatted_date' => $event->formatted_date,
-                    'time' => $event->time,
-                    'formatted_time' => $event->formatted_time,
-                    'location' => $event->location,
-                    'type' => $event->type,
-                    'type_label' => $event->type_label,
-                    'max_attendees' => $event->max_attendees,
-                    'price' => $event->price,
-                    'formatted_price' => $event->formatted_price,
-                    'poster_id' => $event->poster_id,
-                    'status' => $event->status,
-                    'status_label' => $event->status_label,
-                    'is_featured' => (bool) $event->is_featured,
-                    'is_past' => $event->is_past,
-                    'is_upcoming' => $event->is_upcoming,
-                    'metadata' => $event->metadata ?? [],
-                    'image_url' => $event->image_url,
-                    'poster_url' => $event->poster_url,
-                    'published_at' => $event->published_at ? $event->published_at->toDateTimeString() : null,
-                    'created_by' => $event->created_by,
-                    'updated_by' => $event->updated_by,
-                    'created_at' => $event->created_at->toDateTimeString(),
-                    'updated_at' => $event->updated_at->toDateTimeString(),
-                    'poster' => $event->poster ? [
-                        'id' => $event->poster->id,
-                        'title' => $event->poster->title,
-                        'description' => $event->poster->description,
-                        'image_path' => $event->poster->image_path,
-                        'image_url' => $event->poster->image_url,
-                        'status' => $event->poster->status,
-                        'created_at' => $event->poster->created_at->toDateTimeString(),
-                        'updated_at' => $event->poster->updated_at->toDateTimeString(),
-                    ] : null,
-                    'creator' => $event->creator ? [
-                        'id' => $event->creator->id,
-                        'name' => $event->creator->name,
-                        'email' => $event->creator->email,
-                    ] : null,
-                    'updater' => $event->updater ? [
-                        'id' => $event->updater->id,
-                        'name' => $event->updater->name,
-                        'email' => $event->updater->email,
-                    ] : null,
-                ];
-            });
-        
-        $deletedEvents = Event::onlyTrashed()
-            ->with(['poster', 'creator', 'updater'])
-            ->orderBy('deleted_at', 'desc')
-            ->get()
-            ->map(function ($event) {
-                return [
-                    'id' => $event->id,
-                    'title' => $event->title,
-                    'description' => $event->description,
-                    'date' => $event->date->toDateString(),
-                    'time' => $event->time,
-                    'location' => $event->location,
-                    'type' => $event->type,
-                    'type_label' => $event->type_label,
-                    'metadata' => $event->metadata ?? [],
-                    'image_url' => $event->image_url,
-                    'poster_url' => $event->poster_url,
-                    'status' => $event->status,
-                    'status_label' => $event->status_label,
-                    'deleted_at' => $event->deleted_at->toDateTimeString(),
-                ];
-            });
-        
-        $posters = EventPoster::active()
-            ->orderBy('created_at', 'desc')
-            ->get()
-            ->map(function ($poster) {
-                return [
-                    'id' => $poster->id,
-                    'title' => $poster->title,
-                    'description' => $poster->description,
-                    'image_path' => $poster->image_path,
-                    'image_url' => $poster->image_url,
-                    'status' => $poster->status,
-                    'metadata' => $poster->metadata ?? [],
-                    'created_at' => $poster->created_at->toDateTimeString(),
-                    'updated_at' => $poster->updated_at->toDateTimeString(),
-                ];
-            });
-        
-        $settings = [
-            'site_name' => Cache::get('site_name', config('app.name', 'Admin Panel')),
-            'admin_email' => Cache::get('admin_email', auth()->user()->email),
-            'timezone' => Cache::get('timezone', config('app.timezone', 'UTC')),
-            'items_per_page' => Cache::get('items_per_page', 10),
-        ];
-        
-        $eventTypes = [
+        try {
+            $users = User::select('id', 'name', 'email', 'is_admin', 'created_at', 'updated_at')
+                ->orderBy('created_at', 'desc')
+                ->get();
+            
+            // Recupera TUTTI gli eventi per l'admin (anche bozze e cancellati)
+            $events = Event::with(['poster', 'creator', 'updater'])
+                ->whereNull('deleted_at')
+                ->orderByRaw("
+                    CASE 
+                        WHEN status = 'pubblicato' THEN 1
+                        WHEN status = 'in_arrivo' THEN 2
+                        WHEN status = 'bozza' THEN 3
+                        WHEN status = 'cancellato' THEN 4
+                        ELSE 5
+                    END
+                ")
+                ->orderBy('date', 'asc')
+                ->orderBy('created_at', 'desc')
+                ->get()
+                ->map(function ($event) {
+                    return [
+                        'id' => $event->id,
+                        'title' => $event->title,
+                        'description' => $event->description,
+                        'date' => $event->date ? $event->date->format('Y-m-d') : null,
+                        'time' => $event->time,
+                        'location' => $event->location,
+                        'type' => $event->type,
+                        'type_label' => $this->getTypeLabel($event->type),
+                        'max_attendees' => $event->max_attendees,
+                        'price' => $event->price,
+                        'status' => $event->status,
+                        'status_label' => $this->getStatusLabel($event->status),
+                        'is_featured' => $event->is_featured,
+                        'poster_id' => $event->poster_id,
+                        'created_by' => $event->created_by,
+                        'updated_by' => $event->updated_by,
+                        'created_at' => $event->created_at,
+                        'updated_at' => $event->updated_at,
+                        'image_url' => $event->image_url,
+                        'poster_url' => $event->poster_url,
+                        'metadata' => $event->metadata,
+                    ];
+                });
+            
+            $deletedEvents = Event::onlyTrashed()
+                ->with(['poster', 'creator', 'updater'])
+                ->orderBy('deleted_at', 'desc')
+                ->get()
+                ->map(function ($event) {
+                    return [
+                        'id' => $event->id,
+                        'title' => $event->title,
+                        'description' => $event->description,
+                        'date' => $event->date ? $event->date->format('Y-m-d') : null,
+                        'time' => $event->time,
+                        'location' => $event->location,
+                        'type' => $event->type,
+                        'type_label' => $this->getTypeLabel($event->type),
+                        'status' => $event->status,
+                        'is_featured' => $event->is_featured,
+                        'poster_id' => $event->poster_id,
+                        'image_url' => $event->image_url,
+                        'poster_url' => $event->poster_url,
+                        'deleted_at' => $event->deleted_at ? $event->deleted_at->format('Y-m-d H:i:s') : null,
+                    ];
+                });
+            
+            $posters = EventPoster::active()
+                ->orderBy('created_at', 'desc')
+                ->get();
+            
+            $settings = [
+                'site_name' => Cache::get('site_name', config('app.name', 'Admin Panel')),
+                'admin_email' => Cache::get('admin_email', auth()->user()->email),
+                'timezone' => Cache::get('timezone', config('app.timezone', 'UTC')),
+                'items_per_page' => Cache::get('items_per_page', 10),
+            ];
+            
+            $eventTypes = [
+                'concerto' => 'Concerto',
+                'matrimonio' => 'Matrimonio',
+                'degustazione' => 'Degustazione',
+                'conferenza' => 'Conferenza',
+                'workshop' => 'Workshop',
+                'festa' => 'Festa',
+                'altro' => 'Altro'
+            ];
+            
+            $eventStatuses = [
+                'bozza' => 'Bozza',
+                'pubblicato' => 'Pubblicato',
+                'cancellato' => 'Cancellato',
+                'in_arrivo' => 'In Arrivo'
+            ];
+            
+            return Inertia::render('Admin/DashboardAdmin', [
+                'users' => $users,
+                'events' => $events,
+                'deletedEvents' => $deletedEvents,
+                'posters' => $posters,
+                'eventTypes' => $eventTypes,
+                'eventStatuses' => $eventStatuses,
+                'settings' => $settings,
+                'auth' => [
+                    'user' => [
+                        'id' => auth()->id(),
+                        'name' => auth()->user()->name,
+                        'email' => auth()->user()->email,
+                        'is_admin' => auth()->user()->is_admin,
+                    ]
+                ]
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore Dashboard Admin: ' . $e->getMessage(), [
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString()
+            ]);
+            
+            return redirect()->back()
+                ->with('error', 'Errore nel caricamento della dashboard: ' . $e->getMessage());
+        }
+    }
+    
+    /**
+     * Ottiene l'etichetta del tipo evento
+     */
+    private function getTypeLabel($type)
+    {
+        $types = [
             'concerto' => 'Concerto',
             'matrimonio' => 'Matrimonio',
             'degustazione' => 'Degustazione',
@@ -136,51 +165,66 @@ class DashboardAdminController extends Controller
             'altro' => 'Altro'
         ];
         
-        $eventStatuses = [
-            'draft' => 'Bozza',
-            'published' => 'Pubblicato',
-            'cancelled' => 'Cancellato',
-            'completed' => 'Completato'
-        ];
-        
-        return Inertia::render('Admin/DashboardAdmin', [
-            'users' => $users,
-            'events' => $events,
-            'deletedEvents' => $deletedEvents,
-            'posters' => $posters,
-            'eventTypes' => $eventTypes,
-            'eventStatuses' => $eventStatuses,
-            'settings' => $settings,
-            'auth' => [
-                'user' => [
-                    'id' => auth()->id(),
-                    'name' => auth()->user()->name,
-                    'email' => auth()->user()->email,
-                    'is_admin' => auth()->user()->is_admin,
-                ]
-            ]
-        ]);
+        return $types[$type] ?? 'Evento';
     }
     
     /**
-     * Crea nuovo evento - VERSIONE CORRETTA
+     * Ottiene l'etichetta dello stato evento
+     */
+    private function getStatusLabel($status)
+    {
+        $statuses = [
+            'bozza' => 'Bozza',
+            'pubblicato' => 'Pubblicato',
+            'cancellato' => 'Cancellato',
+            'in_arrivo' => 'In Arrivo'
+        ];
+        
+        return $statuses[$status] ?? $status;
+    }
+    
+    /**
+     * API per ottenere eventi (per tabella admin)
+     */
+    public function getEvents()
+    {
+        try {
+            $events = Event::with(['poster', 'creator'])
+                ->whereNull('deleted_at')
+                ->orderBy('created_at', 'desc')
+                ->get();
+            
+            return response()->json([
+                'success' => true,
+                'data' => $events
+            ]);
+            
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nel recupero degli eventi'
+            ], 500);
+        }
+    }
+    
+    /**
+     * Crea nuovo evento
      */
     public function storeEvent(Request $request)
     {
-        Log::info('=== STORE EVENT REQUEST ===');
-        Log::info('All request data:', $request->all());
+        Log::info('Creazione nuovo evento', ['request' => $request->all(), 'files' => $request->hasFile('image')]);
         
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'date' => 'required|date',
             'time' => 'required|date_format:H:i',
-            'location' => 'required|string|max:255',
+            'location' => 'required|string|max:500',
             'type' => 'required|in:concerto,matrimonio,degustazione,conferenza,workshop,festa,altro',
             'max_attendees' => 'nullable|integer|min:1',
             'price' => 'nullable|numeric|min:0|max:999999.99',
             'poster_id' => 'nullable|exists:event_posters,id',
-            'status' => 'required|in:draft,published,cancelled,completed',
+            'status' => 'required|in:bozza,pubblicato,cancellato,in_arrivo',
             'is_featured' => 'sometimes|boolean',
             'create_poster' => 'sometimes|boolean',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
@@ -191,11 +235,11 @@ class DashboardAdminController extends Controller
         ]);
         
         if ($validator->fails()) {
-            Log::error('Validazione fallita:', $validator->errors()->toArray());
+            Log::error('Validazione fallita evento', ['errors' => $validator->errors()->all()]);
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput()
-                ->with('error', 'Errore di validazione dei dati');
+                ->with('error', 'Errore di validazione dei dati: ' . implode(', ', $validator->errors()->all()));
         }
         
         try {
@@ -216,34 +260,33 @@ class DashboardAdminController extends Controller
             ];
             
             // Gestione published_at
-            if ($data['status'] === 'published') {
+            if ($data['status'] === 'pubblicato') {
                 $data['published_at'] = now();
+                Log::info('Evento pubblicato, impostato published_at', ['published_at' => $data['published_at']]);
             }
             
-            // Gestione immagine - CORRETTA SENZA DATA
+            // Gestione immagine
+            $metadata = [];
             if ($request->hasFile('image')) {
                 $imageFile = $request->file('image');
+                Log::info('Caricamento immagine evento', [
+                    'original_name' => $imageFile->getClientOriginalName(),
+                    'size' => $imageFile->getSize(),
+                    'mime' => $imageFile->getMimeType()
+                ]);
                 
-                // Usa il nome originale SENZA aggiungere la data
+                // Genera nome file sicuro
                 $originalName = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
                 $extension = $imageFile->getClientOriginalExtension();
-                
-                // Pulisci il nome e aggiungi solo un ID univoco
                 $slug = Str::slug($originalName);
                 $uniqueId = uniqid();
                 $fileName = "{$slug}-{$uniqueId}.{$extension}";
-                
-                Log::info('Nome file generato:', [
-                    'original' => $imageFile->getClientOriginalName(),
-                    'generated' => $fileName,
-                    'slug' => $slug,
-                    'unique_id' => $uniqueId
-                ]);
                 
                 // Assicurati che la cartella esista
                 $imagesPath = public_path('images/events');
                 if (!File::exists($imagesPath)) {
                     File::makeDirectory($imagesPath, 0755, true);
+                    Log::info('Creata cartella immagini eventi', ['path' => $imagesPath]);
                 }
                 
                 // Salva immagine
@@ -253,23 +296,19 @@ class DashboardAdminController extends Controller
                     throw new \Exception("Impossibile salvare il file: {$fileName}");
                 }
                 
-                // Salva metadata con nome corretto
-                $data['metadata'] = [
+                Log::info('Immagine salvata con successo', ['file_name' => $fileName]);
+                
+                $metadata = [
                     'image_file' => $fileName,
                     'original_name' => $imageFile->getClientOriginalName(),
                     'uploaded_at' => now()->toISOString(),
                     'uploaded_by' => Auth::id(),
                 ];
                 
-                Log::info('Immagine salvata correttamente:', [
-                    'file_name' => $fileName,
-                    'public_url' => asset('images/events/' . $fileName)
-                ]);
-                
                 // Se richiesto, crea poster
                 if ($request->boolean('create_poster', false)) {
                     $poster = EventPoster::create([
-                        'title' => $data['title'],
+                        'title' => $data['title'] . ' - Poster',
                         'description' => $data['description'],
                         'image_path' => $fileName,
                         'status' => 'active',
@@ -280,13 +319,15 @@ class DashboardAdminController extends Controller
                         ]
                     ]);
                     $data['poster_id'] = $poster->id;
+                    Log::info('Poster creato automaticamente', ['poster_id' => $poster->id]);
                 }
-            } else {
-                $data['metadata'] = [];
             }
+            
+            $data['metadata'] = $metadata;
             
             // Crea evento
             $event = Event::create($data);
+            Log::info('Evento creato con successo', ['event_id' => $event->id, 'status' => $event->status]);
             
             // Aggiorna poster se creato automaticamente
             if (isset($poster)) {
@@ -299,10 +340,11 @@ class DashboardAdminController extends Controller
                 ->with('event_id', $event->id);
             
         } catch (\Exception $e) {
-            Log::error('Errore nella creazione evento:', [
+            Log::error('Errore creazione evento', [
                 'message' => $e->getMessage(),
                 'file' => $e->getFile(),
                 'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString()
             ]);
             
             return redirect()->back()
@@ -344,11 +386,6 @@ class DashboardAdminController extends Controller
                             $event->save();
                             
                             $fixed++;
-                            Log::info('File rinominato:', [
-                                'old' => $oldFileName,
-                                'new' => $newFileName,
-                                'event_id' => $event->id
-                            ]);
                         } else {
                             $errors[] = "File non trovato: {$oldFileName}";
                         }
@@ -372,131 +409,209 @@ class DashboardAdminController extends Controller
     /**
      * Aggiorna evento esistente
      */
-    public function updateEvent(Request $request, $id)
+    public function updateEvent(Request $request, Event $event)
     {
-        Log::info('=== UPDATE EVENT REQUEST ===', ['event_id' => $id]);
-        
-        $event = Event::findOrFail($id);
+        Log::info('Aggiornamento evento', [
+            'event_id' => $event->id,
+            'request' => $request->except(['image', '_method', '_token']),
+            'has_image' => $request->hasFile('image'),
+            'old_status' => $event->status,
+            'new_status' => $request->status
+        ]);
         
         $validator = Validator::make($request->all(), [
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'date' => 'required|date',
             'time' => 'required|date_format:H:i',
-            'location' => 'required|string|max:255',
+            'location' => 'required|string|max:500',
             'type' => 'required|in:concerto,matrimonio,degustazione,conferenza,workshop,festa,altro',
             'max_attendees' => 'nullable|integer|min:1',
             'price' => 'nullable|numeric|min:0|max:999999.99',
             'poster_id' => 'nullable|exists:event_posters,id',
-            'status' => 'required|in:draft,published,cancelled,completed',
+            'status' => 'required|in:bozza,pubblicato,cancellato,in_arrivo',
             'is_featured' => 'sometimes|boolean',
             'create_poster' => 'sometimes|boolean',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
         
         if ($validator->fails()) {
+            Log::error('Validazione fallita aggiornamento evento', ['errors' => $validator->errors()->all()]);
             return redirect()->back()
                 ->withErrors($validator)
-                ->withInput();
+                ->withInput()
+                ->with('error', 'Errore di validazione: ' . implode(', ', $validator->errors()->all()));
         }
         
         try {
-            $data = $request->only([
-                'title', 'description', 'date', 'time', 'location',
-                'type', 'status'
+            // Prepara i nuovi dati
+            $data = [
+                'title' => $request->title,
+                'description' => $request->description,
+                'date' => $request->date,
+                'time' => $request->time,
+                'location' => $request->location,
+                'type' => $request->type,
+                'status' => $request->status,
+                'max_attendees' => $request->filled('max_attendees') ? (int) $request->max_attendees : 100,
+                'price' => $request->filled('price') ? (float) $request->price : 0.00,
+                'poster_id' => $request->filled('poster_id') && $request->poster_id !== '' ? (int) $request->poster_id : null,
+                'is_featured' => $request->boolean('is_featured', false),
+                'updated_by' => Auth::id(),
+                'updated_at' => now(),
+            ];
+            
+            // Gestione published_at - LOGICA MIGLIORATA
+            Log::info('Gestione published_at', [
+                'old_status' => $event->status,
+                'new_status' => $request->status,
+                'current_published_at' => $event->published_at
             ]);
             
-            $data['max_attendees'] = $request->filled('max_attendees') ? (int) $request->max_attendees : 100;
-            $data['price'] = $request->filled('price') ? (float) $request->price : 0.00;
-            $data['poster_id'] = $request->filled('poster_id') && $request->poster_id !== '' ? (int) $request->poster_id : null;
-            $data['is_featured'] = $request->boolean('is_featured', $event->is_featured);
-            $data['updated_by'] = Auth::id();
-            
-            // Gestione published_at
-            if ($data['status'] === 'published' && $event->status !== 'published') {
+            if ($request->status === 'pubblicato' && $event->status !== 'pubblicato') {
+                // Se sta passando da un altro stato a "pubblicato"
                 $data['published_at'] = now();
-            } elseif ($data['status'] !== 'published') {
+                Log::info('Impostato published_at: nuovo evento pubblicato', ['published_at' => $data['published_at']]);
+            } elseif ($request->status === 'pubblicato' && $event->status === 'pubblicato') {
+                // Se era già pubblicato e rimane pubblicato, mantieni la data originale
+                $data['published_at'] = $event->published_at;
+                Log::info('Mantenuto published_at esistente', ['published_at' => $data['published_at']]);
+            } else {
+                // Se non è pubblicato, rimuovi published_at
                 $data['published_at'] = null;
+                Log::info('Rimosso published_at: evento non più pubblicato');
             }
             
             // Gestione immagine
+            $metadata = $event->metadata ?? [];
+            
             if ($request->hasFile('image')) {
-                    $imageFile = $request->file('image');
-                    
-                    // Usa il nome originale con timestamp
-                    $originalName = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
-                    $extension = $imageFile->getClientOriginalExtension();
-                    $timestamp = now()->timestamp;
-                    $slug = Str::slug($originalName);
-                    $fileName = "{$slug}-{$timestamp}.{$extension}";
-                    
-                    // Elimina vecchia immagine se esiste
-                    $oldMetadata = $event->metadata ?? [];
-                    if (isset($oldMetadata['image_file'])) {
-                        $oldPath = public_path('images/events/' . $oldMetadata['image_file']);
-                        if (File::exists($oldPath)) {
-                            File::delete($oldPath);
-                            Log::info('Vecchia immagine eliminata:', ['path' => $oldPath]);
-                        }
+                $imageFile = $request->file('image');
+                Log::info('Caricamento nuova immagine evento', [
+                    'original_name' => $imageFile->getClientOriginalName(),
+                    'size' => $imageFile->getSize()
+                ]);
+                
+                // Genera nome file
+                $originalName = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
+                $extension = $imageFile->getClientOriginalExtension();
+                $timestamp = now()->timestamp;
+                $slug = Str::slug($originalName);
+                $fileName = "{$slug}-{$timestamp}.{$extension}";
+                
+                // Elimina vecchia immagine se esiste
+                if (isset($metadata['image_file'])) {
+                    $oldPath = public_path('images/events/' . $metadata['image_file']);
+                    if (File::exists($oldPath)) {
+                        File::delete($oldPath);
+                        Log::info('Eliminata vecchia immagine', ['file' => $metadata['image_file']]);
                     }
+                }
                 
                 // Assicurati che la cartella esista
                 $imagesPath = public_path('images/events');
                 if (!File::exists($imagesPath)) {
                     File::makeDirectory($imagesPath, 0755, true);
+                    Log::info('Creata cartella immagini eventi', ['path' => $imagesPath]);
                 }
                 
                 // Salva nuova immagine
-                $imageFile->move($imagesPath, $fileName);
-                
-                // Aggiorna metadata
-                $data['metadata'] = array_merge($oldMetadata, [
-                    'image_file' => $fileName,
-                    'original_name' => $imageFile->getClientOriginalName(),
-                    'uploaded_at' => now()->toISOString(),
-                    'uploaded_by' => Auth::id(),
-                    'updated_at' => now()->toISOString(),
-                ]);
+                try {
+                    $imageFile->move($imagesPath, $fileName);
+                    
+                    // Verifica che il file sia stato salvato
+                    if (!File::exists($imagesPath . '/' . $fileName)) {
+                        throw new \Exception("Impossibile salvare il file: {$fileName}");
+                    }
+                    
+                    Log::info('Nuova immagine salvata', ['file_name' => $fileName]);
+                    
+                    // Aggiorna metadata
+                    $metadata['image_file'] = $fileName;
+                    $metadata['original_name'] = $imageFile->getClientOriginalName();
+                    $metadata['uploaded_at'] = now()->toISOString();
+                    $metadata['uploaded_by'] = Auth::id();
+                    $metadata['updated_at'] = now()->toISOString();
+                    
+                } catch (\Exception $e) {
+                    Log::error('Errore salvataggio immagine', ['error' => $e->getMessage()]);
+                    throw $e;
+                }
                 
                 // Se richiesto, crea poster
                 if ($request->boolean('create_poster', false)) {
-                    $poster = EventPoster::create([
-                        'title' => $data['title'],
-                        'description' => $data['description'],
-                        'image_path' => $fileName,
-                        'status' => 'active',
-                        'metadata' => [
-                            'event_id' => $event->id,
-                            'auto_created' => true,
-                            'created_by' => Auth::id(),
-                            'image_file' => $fileName,
-                            'original_name' => $imageFile->getClientOriginalName(),
-                        ]
-                    ]);
-                    $data['poster_id'] = $poster->id;
+                    try {
+                        $poster = EventPoster::create([
+                            'title' => $data['title'] . ' - Poster',
+                            'description' => $data['description'],
+                            'image_path' => $fileName,
+                            'status' => 'active',
+                            'metadata' => [
+                                'event_id' => $event->id,
+                                'auto_created' => true,
+                                'created_by' => Auth::id(),
+                                'image_file' => $fileName,
+                                'original_name' => $imageFile->getClientOriginalName(),
+                                'created_at' => now()->toISOString()
+                            ]
+                        ]);
+                        $data['poster_id'] = $poster->id;
+                        Log::info('Poster creato automaticamente durante update', ['poster_id' => $poster->id]);
+                    } catch (\Exception $e) {
+                        Log::warning('Errore creazione poster automatico', ['error' => $e->getMessage()]);
+                        // Non blocchiamo l'update dell'evento se fallisce la creazione del poster
+                    }
                 }
-            } else {
-                // Mantieni i metadata esistenti se non c'è nuova immagine
-                $data['metadata'] = $event->metadata;
             }
             
+            // Aggiorna metadata nel modello
+            if (!empty($metadata)) {
+                $data['metadata'] = $metadata;
+            }
+            
+            // AGGIORNA L'EVENTO
             $event->update($data);
             
-            Log::info('Evento aggiornato:', ['event_id' => $event->id]);
-            return redirect()->back()->with('success', 'Evento aggiornato con successo!');
+            // RICARICA L'EVENTO PER VERIFICARE L'UPDATE
+            $event->refresh();
+            
+            Log::info('Evento aggiornato con successo', [
+                'event_id' => $event->id,
+                'new_status' => $event->status,
+                'published_at' => $event->published_at,
+                'is_featured' => $event->is_featured
+            ]);
+            
+            return redirect()->back()
+                ->with('success', 'Evento aggiornato con successo!')
+                ->with('event_id', $event->id)
+                ->with('updated_data', [
+                    'title' => $event->title,
+                    'status' => $event->status,
+                    'date' => $event->date ? $event->date->format('d/m/Y') : null,
+                    'time' => $event->time
+                ]);
             
         } catch (\Exception $e) {
-            Log::error('Errore nell\'aggiornamento evento:', [
-                'event_id' => $id,
-                'error' => $e->getMessage()
+            Log::error('Errore aggiornamento evento', [
+                'event_id' => $event->id,
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString()
             ]);
             
             return redirect()->back()
                 ->with('error', 'Errore nell\'aggiornamento: ' . $e->getMessage())
-                ->withInput();
+                ->withInput()
+                ->with('error_details', [
+                    'message' => $e->getMessage(),
+                    'file' => $e->getFile(),
+                    'line' => $e->getLine()
+                ]);
         }
     }
-    
+        
     /**
      * Soft delete evento (sposta nel cestino)
      */
@@ -506,21 +621,13 @@ class DashboardAdminController extends Controller
             $event = Event::findOrFail($id);
             $event->delete();
             
-            Log::info('Evento spostato nel cestino:', [
-                'event_id' => $event->id,
-                'title' => $event->title,
-                'deleted_by' => Auth::id()
-            ]);
+            Log::info('Evento spostato nel cestino', ['event_id' => $id, 'title' => $event->title]);
             
             return redirect()->back()
                 ->with('success', 'Evento spostato nel cestino!');
                 
         } catch (\Exception $e) {
-            Log::error('Errore nell\'eliminazione evento:', [
-                'event_id' => $id,
-                'error' => $e->getMessage()
-            ]);
-            
+            Log::error('Errore eliminazione evento', ['event_id' => $id, 'error' => $e->getMessage()]);
             return redirect()->back()
                 ->with('error', 'Errore nell\'eliminazione: ' . $e->getMessage());
         }
@@ -539,21 +646,13 @@ class DashboardAdminController extends Controller
             $event->updated_by = Auth::id();
             $event->save();
             
-            Log::info('Evento ripristinato:', [
-                'event_id' => $event->id,
-                'title' => $event->title,
-                'restored_by' => Auth::id()
-            ]);
+            Log::info('Evento ripristinato dal cestino', ['event_id' => $id, 'title' => $event->title]);
             
             return redirect()->back()
                 ->with('success', 'Evento ripristinato dal cestino!');
                 
         } catch (\Exception $e) {
-            Log::error('Errore nel ripristino evento:', [
-                'event_id' => $id,
-                'error' => $e->getMessage()
-            ]);
-            
+            Log::error('Errore ripristino evento', ['event_id' => $id, 'error' => $e->getMessage()]);
             return redirect()->back()
                 ->with('error', 'Errore nel ripristino: ' . $e->getMessage());
         }
@@ -567,19 +666,13 @@ class DashboardAdminController extends Controller
         try {
             $event = Event::onlyTrashed()->findOrFail($id);
             
-            Log::info('Eliminazione definitiva evento:', [
-                'event_id' => $event->id,
-                'title' => $event->title,
-                'deleted_by' => Auth::id()
-            ]);
-            
             // Elimina immagine se esiste
             $metadata = $event->metadata ?? [];
             if (isset($metadata['image_file'])) {
                 $imagePath = public_path('images/events/' . $metadata['image_file']);
                 if (File::exists($imagePath)) {
                     File::delete($imagePath);
-                    Log::info('Immagine evento eliminata:', ['path' => $imagePath]);
+                    Log::info('Eliminata immagine evento', ['file' => $metadata['image_file']]);
                 }
             }
             
@@ -588,23 +681,22 @@ class DashboardAdminController extends Controller
                 $posterImagePath = public_path('images/events/' . $event->poster->image_path);
                 if (File::exists($posterImagePath)) {
                     File::delete($posterImagePath);
-                    Log::info('Immagine poster eliminata:', ['path' => $posterImagePath]);
+                    Log::info('Eliminata immagine poster', ['file' => $event->poster->image_path]);
                 }
                 // Elimina il poster stesso
                 $event->poster->delete();
+                Log::info('Eliminato poster associato', ['poster_id' => $event->poster->id]);
             }
             
             $event->forceDelete();
+            
+            Log::info('Evento eliminato definitivamente', ['event_id' => $id, 'title' => $event->title]);
             
             return redirect()->back()
                 ->with('success', 'Evento eliminato definitivamente!');
                 
         } catch (\Exception $e) {
-            Log::error('Errore nell\'eliminazione definitiva:', [
-                'event_id' => $id,
-                'error' => $e->getMessage()
-            ]);
-            
+            Log::error('Errore eliminazione definitiva evento', ['event_id' => $id, 'error' => $e->getMessage()]);
             return redirect()->back()
                 ->with('error', 'Errore nell\'eliminazione definitiva: ' . $e->getMessage());
         }
@@ -641,21 +733,166 @@ class DashboardAdminController extends Controller
                 $event->forceDelete();
             }
             
-            Log::info('Cestino svuotato:', [
-                'events_count' => $count,
-                'emptied_by' => Auth::id()
-            ]);
+            Log::info('Cestino svuotato', ['eventi_eliminati' => $count]);
             
             return redirect()->back()
                 ->with('success', 'Cestino svuotato completamente! ' . $count . ' eventi eliminati.');
                 
         } catch (\Exception $e) {
-            Log::error('Errore nello svuotamento cestino:', [
-                'error' => $e->getMessage()
+            Log::error('Errore svuotamento cestino', ['error' => $e->getMessage()]);
+            return redirect()->back()
+                ->with('error', 'Errore nello svuotamento cestino: ' . $e->getMessage());
+        }
+    }
+    
+    /**
+     * Controlla lo stato degli eventi
+     */
+    public function checkEventsStatus()
+    {
+        try {
+            $events = Event::all();
+            $published = $events->where('status', 'pubblicato')->count();
+            $draft = $events->where('status', 'bozza')->count();
+            $upcoming = $events->where('status', 'in_arrivo')->count();
+            $cancelled = $events->where('status', 'cancellato')->count();
+            $withImages = $events->filter(function($event) {
+                return !empty($event->metadata) && isset($event->metadata['image_file']);
+            })->count();
+            
+            $detailed = $events->map(function($event) {
+                return [
+                    'id' => $event->id,
+                    'title' => $event->title,
+                    'status' => $event->status,
+                    'date' => $event->date ? $event->date->format('Y-m-d') : null,
+                    'deleted_at' => $event->deleted_at,
+                    'has_image' => !empty($event->metadata) && isset($event->metadata['image_file']),
+                    'image_file' => $event->metadata['image_file'] ?? null,
+                    'image_url' => $event->image_url,
+                    'poster_url' => $event->poster_url
+                ];
+            });
+            
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'total' => $events->count(),
+                    'pubblicato' => $published,
+                    'bozza' => $draft,
+                    'in_arrivo' => $upcoming,
+                    'cancellato' => $cancelled,
+                    'with_images' => $withImages,
+                    'events' => $detailed
+                ]
+            ]);
+            
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+    
+    /**
+     * Salva impostazioni
+     */
+    public function saveSettings(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'siteName' => 'required|string|max:100',
+                'adminEmail' => 'required|email',
+                'timezone' => 'required|string',
+                'itemsPerPage' => 'required|integer|min:5|max:100',
+            ]);
+            
+            if ($validator->fails()) {
+                return redirect()->back()
+                    ->withErrors($validator)
+                    ->withInput()
+                    ->with('error', 'Errore di validazione delle impostazioni');
+            }
+            
+            // Salva in cache
+            Cache::put('site_name', $request->siteName, now()->addDays(30));
+            Cache::put('admin_email', $request->adminEmail, now()->addDays(30));
+            Cache::put('timezone', $request->timezone, now()->addDays(30));
+            Cache::put('items_per_page', $request->itemsPerPage, now()->addDays(30));
+            
+            Log::info('Impostazioni aggiornate', [
+                'site_name' => $request->siteName,
+                'admin_email' => $request->adminEmail,
+                'timezone' => $request->timezone,
+                'items_per_page' => $request->itemsPerPage
             ]);
             
             return redirect()->back()
-                ->with('error', 'Errore nello svuotamento cestino: ' . $e->getMessage());
+                ->with('success', 'Impostazioni salvate con successo!');
+                
+        } catch (\Exception $e) {
+            Log::error('Errore salvataggio impostazioni', ['error' => $e->getMessage()]);
+            return redirect()->back()
+                ->with('error', 'Errore nel salvataggio delle impostazioni: ' . $e->getMessage());
+        }
+    }
+    
+    /**
+     * Aggiorna profilo admin
+     */
+    public function updateProfile(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|unique:users,email,' . $user->id,
+                'currentPassword' => 'nullable|string|min:8',
+                'newPassword' => 'nullable|string|min:8|confirmed',
+            ]);
+            
+            if ($validator->fails()) {
+                return redirect()->back()
+                    ->withErrors($validator)
+                    ->withInput()
+                    ->with('error', 'Errore di validazione del profilo');
+            }
+            
+            // Aggiorna nome ed email
+            $user->name = $request->name;
+            $user->email = $request->email;
+            
+            // Se è stata fornita una nuova password
+            if ($request->filled('currentPassword') && $request->filled('newPassword')) {
+                // Verifica la password corrente
+                if (!Hash::check($request->currentPassword, $user->password)) {
+                    return redirect()->back()
+                        ->with('error', 'La password corrente non è corretta')
+                        ->withInput();
+                }
+                
+                // Aggiorna la password
+                $user->password = Hash::make($request->newPassword);
+            }
+            
+            $user->save();
+            
+            Log::info('Profilo admin aggiornato', [
+                'user_id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'password_updated' => $request->filled('newPassword')
+            ]);
+            
+            return redirect()->back()
+                ->with('success', 'Profilo aggiornato con successo!');
+                
+        } catch (\Exception $e) {
+            Log::error('Errore aggiornamento profilo', ['error' => $e->getMessage()]);
+            return redirect()->back()
+                ->with('error', 'Errore nell\'aggiornamento del profilo: ' . $e->getMessage());
         }
     }
 }

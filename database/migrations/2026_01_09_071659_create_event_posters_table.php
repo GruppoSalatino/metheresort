@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
             $table->string('image_path');
-            $table->enum('status', ['active', 'inactive', 'archived'])->default('active');
+            $table->enum('status', ['attivo', 'inattivo', 'archiviato'])->default('attivo');
             $table->json('metadata')->nullable();
             $table->timestamps();
             $table->softDeletes();
