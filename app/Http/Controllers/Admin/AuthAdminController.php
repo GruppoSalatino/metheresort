@@ -18,7 +18,6 @@ class AuthAdminController extends Controller
     
     public function showLoginForm()
     {
-        // Se già loggato, vai alla dashboard
         if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.dashboard');
         }
@@ -42,6 +41,7 @@ class AuthAdminController extends Controller
             return back()->withErrors($validator)->withInput();
         }
         
+        // Usa il modello Admin
         $admin = Admin::where('email', $request->email)->first();
         
         if (!$admin) {
@@ -52,13 +52,16 @@ class AuthAdminController extends Controller
             return back()->withErrors(['email' => 'Account disattivato'])->withInput();
         }
         
+        // ATTENTO: Qui usiamo la guardia 'admin' e non passiamo is_active
         if (Auth::guard('admin')->attempt(
-            ['email' => $request->email, 'password' => $request->password, 'is_active' => true],
+            [
+                'email' => $request->email, 
+                'password' => $request->password
+            ],
             $request->filled('remember')
         )) {
             $request->session()->regenerate();
             
-            // Log ultimo accesso
             $admin->last_login_at = now();
             $admin->save();
             

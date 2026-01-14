@@ -13,10 +13,10 @@ return new class extends Migration
             $table->string('name');
             $table->string('email')->unique();
             $table->string('password');
-            $table->boolean('is_super_admin')->default(false);
+            $table->string('role')->default('admin');
             $table->boolean('is_active')->default(true);
-            $table->string('role')->default('admin'); // admin, manager, etc.
-            $table->rememberToken();
+            $table->boolean('is_super_admin')->default(false);
+            $table->timestamp('last_login_at')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

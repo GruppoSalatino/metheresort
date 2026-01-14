@@ -47,9 +47,9 @@ return [
             'hash' => false,
         ],
 
-        'admin' => [ 
+        'admin' => [
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'admins',
         ],
     ],
 
@@ -76,7 +76,7 @@ return [
             'model' => App\Models\User::class,
         ],
 
-        'admins' => [
+        'admins' => [ 
             'driver' => 'eloquent',
             'model' => App\Models\Admin::class,
         ],

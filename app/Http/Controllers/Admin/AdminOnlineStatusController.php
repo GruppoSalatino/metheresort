@@ -43,7 +43,6 @@ class AdminOnlineStatusController extends Controller
     public function getOnlineAdmins(Request $request)
     {
         try {
-            // Usa la guardia 'admin' invece di 'web'
             if (!Auth::guard('admin')->check()) {
                 return response()->json([
                     'success' => false,
@@ -58,22 +57,21 @@ class AdminOnlineStatusController extends Controller
             Log::info('AdminOnlineStatus: getOnlineAdmins chiamata', [
                 'user_id' => $currentUserId,
                 'user_name' => $admin->name,
-                'is_admin' => $admin->is_admin,
+                'role' => $admin->role, // Usa role invece di is_admin
                 'ip' => $request->ip()
             ]);
             
             // Memorizza nella cache che l'admin corrente è online
-            Cache::put('user-online-' . $currentUserId, now(), now()->addMinutes(5));
+            Cache::put('admin-online-' . $currentUserId, now(), now()->addMinutes(5));
             
-            // Recupera tutti gli admin
-            $admins = User::where('is_admin', true)
-                ->select('id', 'name', 'email', 'is_active', 'last_login_at')
+            // Recupera tutti gli admin dalla tabella admins
+            $admins = Admin::select('id', 'name', 'email', 'is_active', 'last_login_at', 'role')
                 ->get();
             
             $onlineAdmins = [];
             
             foreach ($admins as $admin) {
-                $lastSeen = Cache::get('user-online-' . $admin->id);
+                $lastSeen = Cache::get('admin-online-' . $admin->id);
                 
                 // Considera online se visto negli ultimi 3 minuti
                 if ($lastSeen && now()->diffInSeconds($lastSeen) < 180) {
@@ -84,7 +82,7 @@ class AdminOnlineStatusController extends Controller
             // Se nessuno è online, aggiungi l'admin corrente
             if (empty($onlineAdmins) && $currentUserId) {
                 $onlineAdmins[] = $currentUserId;
-                Cache::put('user-online-' . $currentUserId, now(), now()->addMinutes(5));
+                Cache::put('admin-online-' . $currentUserId, now(), now()->addMinutes(5));
             }
             
             Log::info('AdminOnlineStatus: online admins trovati', [
@@ -115,7 +113,6 @@ class AdminOnlineStatusController extends Controller
                 'user_id' => Auth::guard('admin')->check() ? Auth::guard('admin')->id() : null
             ]);
             
-            // Fallback: ritorna solo l'admin corrente se autenticato
             $currentUserId = Auth::guard('admin')->check() ? Auth::guard('admin')->id() : null;
             
             return response()->json([
@@ -135,7 +132,6 @@ class AdminOnlineStatusController extends Controller
     public function heartbeat(Request $request)
     {
         try {
-            // Usa la guardia 'admin'
             if (!Auth::guard('admin')->check()) {
                 return response()->json([
                     'success' => false,
@@ -147,9 +143,8 @@ class AdminOnlineStatusController extends Controller
             $userId = $admin->id;
             
             // Memorizza l'ultima attività nella cache
-            Cache::put('user-online-' . $userId, now(), now()->addMinutes(5));
+            Cache::put('admin-online-' . $userId, now(), now()->addMinutes(5));
             
-            // Log per debug
             Log::debug('AdminOnlineStatus: heartbeat ricevuto', [
                 'user_id' => $userId,
                 'user_name' => $admin->name,
@@ -161,7 +156,7 @@ class AdminOnlineStatusController extends Controller
                 'message' => 'Heartbeat ricevuto',
                 'user_id' => $userId,
                 'timestamp' => now()->toISOString(),
-                'cache_key' => 'user-online-' . $userId
+                'cache_key' => 'admin-online-' . $userId
             ]);
             
         } catch (\Exception $e) {
