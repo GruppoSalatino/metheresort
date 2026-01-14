@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
+use App\Models\Admin; // USA Admin, non User
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Auth;
@@ -27,7 +27,7 @@ class AdminOnlineStatusController extends Controller
                 'session_driver' => config('session.driver'),
                 'admin_authenticated' => Auth::guard('admin')->check(),
                 'user_id' => Auth::guard('admin')->check() ? Auth::guard('admin')->id() : null,
-                'is_admin' => Auth::guard('admin')->check() ? Auth::guard('admin')->user()->is_admin : false,
+                'is_super_admin' => Auth::guard('admin')->check() ? Auth::guard('admin')->user()->is_super_admin : false,
                 'web_authenticated' => Auth::check(),
                 'web_user_id' => Auth::check() ? Auth::id() : null,
                 'request_ip' => $request->ip(),
@@ -43,6 +43,7 @@ class AdminOnlineStatusController extends Controller
     public function getOnlineAdmins(Request $request)
     {
         try {
+            // Usa la guardia 'admin'
             if (!Auth::guard('admin')->check()) {
                 return response()->json([
                     'success' => false,
@@ -57,7 +58,8 @@ class AdminOnlineStatusController extends Controller
             Log::info('AdminOnlineStatus: getOnlineAdmins chiamata', [
                 'user_id' => $currentUserId,
                 'user_name' => $admin->name,
-                'role' => $admin->role, // Usa role invece di is_admin
+                'is_super_admin' => $admin->is_super_admin,
+                'role' => $admin->role,
                 'ip' => $request->ip()
             ]);
             
@@ -65,7 +67,7 @@ class AdminOnlineStatusController extends Controller
             Cache::put('admin-online-' . $currentUserId, now(), now()->addMinutes(5));
             
             // Recupera tutti gli admin dalla tabella admins
-            $admins = Admin::select('id', 'name', 'email', 'is_active', 'last_login_at', 'role')
+            $admins = Admin::select('id', 'name', 'email', 'is_active', 'last_login_at', 'role', 'is_super_admin')
                 ->get();
             
             $onlineAdmins = [];
@@ -113,6 +115,7 @@ class AdminOnlineStatusController extends Controller
                 'user_id' => Auth::guard('admin')->check() ? Auth::guard('admin')->id() : null
             ]);
             
+            // Fallback: ritorna solo l'admin corrente se autenticato
             $currentUserId = Auth::guard('admin')->check() ? Auth::guard('admin')->id() : null;
             
             return response()->json([
@@ -132,6 +135,7 @@ class AdminOnlineStatusController extends Controller
     public function heartbeat(Request $request)
     {
         try {
+            // Usa la guardia 'admin'
             if (!Auth::guard('admin')->check()) {
                 return response()->json([
                     'success' => false,
@@ -145,6 +149,7 @@ class AdminOnlineStatusController extends Controller
             // Memorizza l'ultima attività nella cache
             Cache::put('admin-online-' . $userId, now(), now()->addMinutes(5));
             
+            // Log per debug
             Log::debug('AdminOnlineStatus: heartbeat ricevuto', [
                 'user_id' => $userId,
                 'user_name' => $admin->name,
@@ -181,6 +186,9 @@ class AdminOnlineStatusController extends Controller
         $currentUserId = $adminAuthenticated ? Auth::guard('admin')->id() : null;
         $admin = $adminAuthenticated ? Auth::guard('admin')->user() : null;
         
+        // Per debug, mettiamo sempre l'admin corrente come online
+        Cache::put('admin-online-' . $currentUserId, now(), now()->addMinutes(5));
+        
         return response()->json([
             'success' => true,
             'onlineAdmins' => $currentUserId ? [$currentUserId] : [],
@@ -190,7 +198,8 @@ class AdminOnlineStatusController extends Controller
             'auth_info' => [
                 'admin_authenticated' => $adminAuthenticated,
                 'user_id' => $currentUserId,
-                'is_admin' => $admin ? $admin->is_admin : false,
+                'is_super_admin' => $admin ? $admin->is_super_admin : false,
+                'role' => $admin ? $admin->role : null,
                 'user_name' => $admin ? $admin->name : null,
                 'session_id' => session()->getId(),
                 'guard_used' => 'admin'

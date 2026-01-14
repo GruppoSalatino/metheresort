@@ -13,13 +13,15 @@ class TrackAdminActivity
     {
         $response = $next($request);
         
+        // Usa la guardia 'admin'
         if (Auth::guard('admin')->check()) {
             $admin = Auth::guard('admin')->user();
             $userId = $admin->id;
             
-            // Usa 'admin-online-' invece di 'user-online-'
+            // Memorizza ultima attività (usa 'admin-online-' per coerenza)
             Cache::put('admin-online-' . $userId, now(), now()->addMinutes(5));
             
+            // Memorizza dettagli attività
             Cache::put('admin-activity-' . $userId, [
                 'route' => $request->route() ? $request->route()->getName() : 'unknown',
                 'method' => $request->method(),

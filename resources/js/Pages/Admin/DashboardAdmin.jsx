@@ -1522,14 +1522,14 @@ const DashboardAdmin = () => {
                                 {[
                                     { 
                                         label: 'Utenti Totali', 
-                                        value: users.length,  // CORRETTO: usa users direttamente
+                                        value: users.length, 
                                         icon: 'bi-people-fill', 
                                         bg: 'bg-primary',
                                         description: 'Utenti registrati'
                                     },
                                     { 
                                         label: 'Amministratori', 
-                                        value: admins.length,  // CORRETTO: usa admins direttamente
+                                        value: admins.length, 
                                         icon: 'bi-shield-check', 
                                         bg: 'bg-success',
                                         description: 'Admin registrati'
