@@ -77,12 +77,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/api/health', fn () => response()->json(['status' => 'online', 'timestamp' => now()]));
     
     // API PER ONLINE STATUS (ACCESSIBILI SOLO AD AUTHENTICATED ADMINS)
-    Route::middleware(['auth:admin', \App\Http\Middleware\TrackAdminActivity::class])->prefix('api')->name('api.')->group(function () {
+    // API PER DEBUG (senza auth per test)
+    Route::get('/api/debug-status', [AdminOnlineStatusController::class, 'simpleStatus']);
+    
+    // API PER ONLINE STATUS (ACCESSIBILI SOLO AD AUTHENTICATED ADMINS)
+    Route::middleware(['auth:admin'])->prefix('api')->name('api.')->group(function () {
         Route::get('/online-status', [AdminOnlineStatusController::class, 'getOnlineAdmins'])->name('online.status');
         Route::post('/heartbeat', [AdminOnlineStatusController::class, 'heartbeat'])->name('heartbeat');
-        Route::get('/online-status/stream', [AdminOnlineStatusController::class, 'streamOnlineStatus'])->name('online.status.stream');
-        Route::get('/admin-activity', [AdminOnlineStatusController::class, 'getAdminActivity'])->name('admin.activity');
-        Route::post('/reset-online-status', [AdminOnlineStatusController::class, 'resetOnlineStatus'])->name('reset.online.status');
+        Route::get('/simple-status', [AdminOnlineStatusController::class, 'simpleStatus'])->name('simple.status');
     });
 });
 
