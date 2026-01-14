@@ -107,14 +107,96 @@ const DashboardAdmin = () => {
         }
     }, []);
 
-    // useEffect per determinare gli admin online
+    // useEffect per determinare gli admin online - VERSIONE REALE
     useEffect(() => {
-        // Per semplicità, consideriamo solo l'admin corrente come online
+        let intervalId;
+        let eventSource;
+        let isMounted = true;
+
+        const fetchOnlineAdmins = async () => {
+            try {
+                if (!isMounted) return;
+                
+                const response = await fetch('/api/admin/online-status', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
+                    },
+                    credentials: 'same-origin'
+                });
+
+                if (!isMounted) return;
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (isMounted && data.onlineAdmins) {
+                        setOnlineAdmins(data.onlineAdmins);
+                    }
+                }
+            } catch (error) {
+                console.error('Errore nel fetch online admins:', error);
+                // Fallback: se l'API non risponde, considera solo l'admin corrente
+                if (isMounted && auth?.user?.id) {
+                    setOnlineAdmins([auth.user.id]);
+                }
+            }
+        };
+
+        const setupRealTimeUpdates = () => {
+            // Polling fallback
+            fetchOnlineAdmins(); // Fetch iniziale
+            intervalId = setInterval(fetchOnlineAdmins, 30000); // Polling ogni 30 secondi
+        };
+
+        // Setup heartbeat per mantenere lo stato online dell'admin corrente
+        const setupHeartbeat = () => {
+            const sendHeartbeat = async () => {
+                try {
+                    await fetch('/api/admin/heartbeat', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
+                        },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({ userId: auth?.user?.id })
+                    });
+                } catch (error) {
+                    console.error('Heartbeat error:', error);
+                }
+            };
+
+            // Invia heartbeat immediatamente e poi ogni 60 secondi
+            sendHeartbeat();
+            const heartbeatInterval = setInterval(sendHeartbeat, 60000);
+
+            return () => clearInterval(heartbeatInterval);
+        };
+
         if (auth?.user?.id) {
-            setOnlineAdmins([auth.user.id]);
+            setupRealTimeUpdates();
+            const cleanupHeartbeat = setupHeartbeat();
+
+            // Gestione visibilità pagina
+            const handleVisibilityChange = () => {
+                if (document.visibilityState === 'visible') {
+                    fetchOnlineAdmins();
+                    sendHeartbeat?.(); // Invia heartbeat quando la pagina diventa visibile
+                }
+            };
+
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+
+            return () => {
+                isMounted = false;
+                if (intervalId) clearInterval(intervalId);
+                if (eventSource) eventSource.close();
+                cleanupHeartbeat?.();
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+            };
         }
     }, [auth?.user?.id]);
-
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -122,29 +204,6 @@ const DashboardAdmin = () => {
         }
     }, [deletedEvents]);
 
-    const getAdminStatus = (admin) => {
-        if (admin.id === auth?.user?.id) {
-            return {
-                badge: 'bg-success',
-                text: 'Online',
-                description: 'Tu (online)'
-            };
-        }
-        
-        if (admin.is_active) {
-            return {
-                badge: 'bg-success',
-                text: 'Attivo',
-                description: 'Account attivo'
-            };
-        }
-        
-        return {
-            badge: 'bg-secondary',
-            text: 'Inattivo',
-            description: 'Account disattivato'
-        };
-    };
 
     const handleTabChange = (tab) => {
         setActiveTab(tab);
@@ -728,10 +787,6 @@ const DashboardAdmin = () => {
         return new Date(b.created_at) - new Date(a.created_at);
     });
     
-    const sortedAdminUsers = [...admins].sort((a, b) => {
-        return new Date(b.created_at) - new Date(a.created_at);
-    });
-    
     const recentRegularUsers = sortedRegularUsers.slice(0, 5);
     const recentActivities = activities.filter(activity => activity.isRecent && !activity.deleted);
     const pastActivities = activities.filter(activity => !activity.isRecent && !activity.deleted);
@@ -994,7 +1049,7 @@ const DashboardAdmin = () => {
         totalUsers: users.length,
         adminUsers: admins.length,
         activeUsers: users.length,
-        onlineAdmins: 1, 
+        onlineAdmins: onlineAdmins.length, 
         activeAdmins: admins.filter(admin => admin.is_active).length,
         inactiveAdmins: admins.filter(admin => !admin.is_active).length
     };
@@ -1774,32 +1829,39 @@ const DashboardAdmin = () => {
                                                     <th width="60">#</th>
                                                     <th>Nome</th>
                                                     <th>Email</th>
-                                                    <th width="100">Stato</th>
-                                                    <th width="120">Ultimo Login</th>
+                                                    <th width="140">Stato</th>
                                                     <th width="100">Registrato il</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 {admins.map((admin, index) => {
-                                                    const status = getAdminStatus(admin);
+                                                    const isOnline = onlineAdmins.includes(admin.id);
+                                                    const isCurrentUser = admin.id === auth?.user?.id;
+                                                    
                                                     return (
-                                                        <tr key={admin.id} className={admin.id === auth?.user?.id ? 'table-active' : ''}>
+                                                        <tr key={admin.id} className={isCurrentUser ? 'table-active' : ''}>
                                                             <td className="text-muted">{index + 1}</td>
                                                             <td>
                                                                 <div className="d-flex align-items-center">
                                                                     <div 
-                                                                        className="avatar-sm me-2 rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                                                                        className="avatar-sm me-2 rounded-circle d-flex align-items-center justify-content-center text-white fw-bold position-relative"
                                                                         style={{ 
-                                                                            background: admin.id === auth?.user?.id ? '#0d6efd' : getAvatarColor(admin.id, admin.name),
+                                                                            background: isCurrentUser ? '#0d6efd' : getAvatarColor(admin.id, admin.name),
                                                                             width: '36px',
                                                                             height: '36px'
                                                                         }}
                                                                     >
                                                                         {admin.name.charAt(0).toUpperCase()}
+                                                                        {isOnline && (
+                                                                            <span className="position-absolute bottom-0 end-0 translate-middle badge border border-white bg-success p-0" 
+                                                                                style={{ width: '10px', height: '10px' }}>
+                                                                                <span className="visually-hidden">Online</span>
+                                                                            </span>
+                                                                        )}
                                                                     </div>
                                                                     <div>
                                                                         <div className="fw-medium">{admin.name}</div>
-                                                                        {admin.id === auth?.user?.id && (
+                                                                        {isCurrentUser && (
                                                                             <small className="text-primary">(Tu)</small>
                                                                         )}
                                                                     </div>
@@ -1809,32 +1871,27 @@ const DashboardAdmin = () => {
                                                                 {admin.email}
                                                             </td>
                                                             <td>
-                                                                <span className={`badge ${status.badge}`} title={status.description}>
-                                                                    {status.text}
-                                                                </span>
-                                                                {/* Mostra "Online" solo se è l'utente corrente */}
-                                                                {admin.id === auth?.user?.id && (
-                                                                    <div className="mt-1">
-                                                                        {onlineAdmins.includes(admin.id) && (
+                                                                {/* Stato Attivo/Inattivo */}
+                                                                <div className="d-flex flex-column gap-1">
+                                                                    <span className={`badge ${admin.is_active ? 'bg-success' : 'bg-secondary'}`}>
+                                                                        {admin.is_active ? 'Attivo' : 'Inattivo'}
+                                                                    </span>
+                                                                    
+                                                                    {/* Stato Online/Offline */}
+                                                                    <div className="d-flex align-items-center gap-1">
+                                                                        <span className={`badge ${isOnline ? 'bg-success' : 'bg-secondary'} badge-sm`}>
+                                                                            <i className="bi bi-circle-fill me-1" style={{ fontSize: '6px' }}></i>
+                                                                            {isOnline ? 'Online' : 'Offline'}
+                                                                        </span>
+                                                                        
+                                                                        {/* Indicatore dell'utente corrente */}
+                                                                        {isCurrentUser && isOnline && (
                                                                             <small className="text-success">
-                                                                                <i className="bi bi-circle-fill me-1" style={{ fontSize: '8px' }}></i>
-                                                                                Online
+                                                                                <i className="bi bi-check-circle"></i>
                                                                             </small>
                                                                         )}
                                                                     </div>
-                                                                )}
-                                                            </td>
-                                                            <td>
-                                                                {admin.last_login_at ? (
-                                                                    <>
-                                                                        <div className="small">{new Date(admin.last_login_at).toLocaleDateString('it-IT')}</div>
-                                                                        <small className="text-muted">
-                                                                            {new Date(admin.last_login_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
-                                                                        </small>
-                                                                    </>
-                                                                ) : (
-                                                                    <span className="text-muted">Mai</span>
-                                                                )}
+                                                                </div>
                                                             </td>
                                                             <td>
                                                                 <div className="small">{new Date(admin.created_at).toLocaleDateString('it-IT')}</div>
@@ -1854,14 +1911,15 @@ const DashboardAdmin = () => {
                                 <div className="d-flex justify-content-between align-items-center">
                                     <small className="text-muted">
                                         <i className="bi bi-info-circle me-1"></i>
-                                        Mostrando {sortedAdminUsers.length} amministratori • 
+                                        Mostrando {admins.length} amministratori 
                                         <span className="text-success ms-2">
                                             <i className="bi bi-circle-fill me-1" style={{ fontSize: '8px' }}></i>
                                             Online: {onlineAdmins.length}
                                         </span>
-                                    </small>
-                                    <small className="text-muted">
-                                        Per registrare un nuovo admin: <a href="/admin/register-admin">/admin/register-admin</a>
+                                        <span className="ms-2">
+                                            <i className="bi bi-person-check me-1"></i>
+                                            Attivi: {admins.filter(a => a.is_active).length}
+                                        </span>
                                     </small>
                                 </div>
                             </div>

@@ -30,6 +30,7 @@ class Kernel extends HttpKernel
             \Illuminate\Session\Middleware\StartSession::class,
             // Middleware per autenticazione delle sessioni
             \Illuminate\Session\Middleware\AuthenticateSession::class,
+            \App\Http\Middleware\TrackAdminActivity::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
