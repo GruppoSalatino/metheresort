@@ -62,39 +62,39 @@ Route::middleware(['web'])->group(function () {
     Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
 });
 
-// --- ADMIN ---
-// Rotte pubbliche per il primo setup
-Route::prefix('admin')->group(function () {
-    // Creazione primo admin (pubblica solo se non ci sono admin nel sistema)
-    Route::get('/register-admin', [AuthAdminController::class, 'showCreateFirstAdminForm'])->name('admin.create-first');
-    Route::post('/register-admin', [AuthAdminController::class, 'createFirstAdmin'])->name('admin.store-first');
+// --- ADMIN - ROTTE PUBBLICHE ---
+Route::prefix('admin')->name('admin.')->group(function () {
+    // LOGIN (pubblica)
+    Route::get('/login', [AuthAdminController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthAdminController::class, 'login'])->name('login.submit');
     
-    // Login (pubblica, ma controlla se esistono admin)
-    Route::get('/login-admin', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
-    Route::post('/login-admin', [AuthAdminController::class, 'login'])->name('admin.login.submit');
+    // REGISTRAZIONE PRIMO ADMIN (pubblica - solo se non ci sono admin)
+    Route::get('/first-register', [AuthAdminController::class, 'showFirstRegisterForm'])->name('first.register');
+    Route::post('/first-register', [AuthAdminController::class, 'storeFirstAdmin'])->name('first.register.submit');
 });
 
-// Area admin PROTETTA (tutte le route richiedono autenticazione admin)
-Route::middleware(['auth:admin', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    // Dashboard
-    Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');
+// --- ADMIN - ROTTE PROTETTE ---
+Route::middleware(['auth:admin'])->prefix('admin')->name('admin.')->group(function () {
+    // Dashboard principale
     Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
     
-    // Registrazione nuovi admin (solo per super admin autenticati)
-    Route::get('/register-new', [AuthAdminController::class, 'showRegisterNewAdminForm'])->name('register.new.form');
-    Route::post('/register-new', [AuthAdminController::class, 'registerNewAdmin'])->name('register.new.submit');
+    // Logout
+    Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
     
-    // Gestione admin (solo per super admin)
-    Route::prefix('admins')->name('admins.')->group(function () {
+    // REGISTRAZIONE NUOVI ADMIN (protetta - solo super admin)
+    Route::middleware(['super.admin'])->group(function () {
+        Route::get('/new-register', [AuthAdminController::class, 'showNewRegisterForm'])->name('new.register.form');
+        Route::post('/new-register', [AuthAdminController::class, 'storeNewAdmin'])->name('new.register.submit');
+    });
+    
+    // GESTIONE ADMINISTRATORI (solo super admin)
+    Route::middleware(['super.admin'])->prefix('admins')->name('admins.')->group(function () {
         Route::get('/', [AuthAdminController::class, 'listAdmins'])->name('index');
         Route::post('/{admin}/toggle-status', [AuthAdminController::class, 'toggleAdminStatus'])->name('toggleStatus');
         Route::put('/{admin}', [AuthAdminController::class, 'updateAdmin'])->name('update');
         Route::delete('/{admin}', [AuthAdminController::class, 'deleteAdmin'])->name('destroy');
         Route::put('/{admin}/restore', [AuthAdminController::class, 'restoreAdmin'])->name('restore');
     });
-    
-    // Logout
-    Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
     
     // DEBUG
     Route::get('/check-events', [DashboardAdminController::class, 'checkEventsStatus'])->name('events.check');
@@ -130,4 +130,12 @@ Route::middleware(['auth:admin', 'admin'])->prefix('admin')->name('admin.')->gro
         Route::get('/', [SettingsController::class, 'index'])->name('index');
         Route::post('/', [SettingsController::class, 'store'])->name('store');
     });
+});
+
+// Redirect da /admin a /admin/dashboard se autenticato, altrimenti a /admin/login
+Route::get('/admin', function () {
+    if (Auth::guard('admin')->check()) {
+        return redirect()->route('admin.dashboard');
+    }
+    return redirect()->route('admin.login');
 });

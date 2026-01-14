@@ -28,11 +28,9 @@ class AuthAdminController extends Controller
         $adminExists = Admin::count() > 0;
         
         if (!$adminExists) {
-            // Se non ci sono admin, usa lo stesso componente ma con contesto diverso
-            return Inertia::render('Admin/RegisterAdmin', [
-                'isFirstAdmin' => true,
-                'message' => 'Nessun amministratore trovato. Crea il primo account amministratore per il sistema.'
-            ]);
+            // Se non ci sono admin, reindirizza alla creazione del primo admin
+            return redirect()->route('admin.first.register')
+                ->with('info', 'Nessun amministratore trovato. Crea il primo account amministratore.');
         }
         
         return Inertia::render('Admin/LoginAdmin');
@@ -44,10 +42,8 @@ class AuthAdminController extends Controller
         // Verifica se esiste almeno un admin
         $adminExists = Admin::count() > 0;
         if (!$adminExists) {
-            return Inertia::render('Admin/LoginAdmin', [
-                'isFirstAdmin' => true,
-                'error' => 'Nessun amministratore trovato. Crea il primo account amministratore.'
-            ]);
+            return redirect()->route('admin.first.register')
+                ->with('error', 'Nessun amministratore trovato. Crea il primo account amministratore.');
         }
 
         // Validazione dei campi
@@ -113,8 +109,8 @@ class AuthAdminController extends Controller
     // SEZIONE CREAZIONE PRIMO ADMIN (pubblica)
     // ======================
     
-    // Mostra form per creare il primo admin (non autenticato)
-    public function showCreateFirstAdminForm()
+    // Mostra form per creare il primo admin (PUBBLICA)
+    public function showFirstRegisterForm()
     {
         // Se ci sono già admin, reindirizza al login
         if (Admin::count() > 0) {
@@ -133,8 +129,8 @@ class AuthAdminController extends Controller
         ]);
     }
 
-    // Crea il primo admin (non autenticato)
-    public function createFirstAdmin(Request $request)
+    // Crea il primo admin (PUBBLICA)
+    public function storeFirstAdmin(Request $request)
     {
         // Se ci sono già admin, impedisci la creazione
         if (Admin::count() > 0) {
@@ -164,8 +160,8 @@ class AuthAdminController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
-                'role' => 'admin',
-                'is_super_admin' => true, // Il primo admin è sempre super admin
+                'role' => 'super_admin',
+                'is_super_admin' => true,
                 'is_active' => true,
             ]);
 
@@ -197,37 +193,42 @@ class AuthAdminController extends Controller
     // SEZIONE REGISTRAZIONE NUOVI ADMIN (protetta)
     // ======================
     
-    // Mostra form di registrazione (solo per super admin autenticati)
-    public function showRegisterNewAdminForm()
+    // Mostra form di registrazione per nuovi admin (PROTETTA)
+    public function showNewRegisterForm()
     {
-        // Verifica che l'admin sia autenticato e super admin
+        // Verifica che l'admin sia autenticato
         if (!Auth::guard('admin')->check()) {
             return redirect()->route('admin.login')
                 ->with('error', 'Devi effettuare il login per accedere a questa pagina.');
         }
 
-        if (!Auth::guard('admin')->user()->isSuperAdmin()) {
+        $currentAdmin = Auth::guard('admin')->user();
+        
+        // Verifica che sia super admin
+        if (!$currentAdmin->is_super_admin) {
             return redirect()->route('admin.dashboard')
                 ->with('error', 'Solo i Super Admin possono registrare nuovi amministratori.');
         }
 
         return Inertia::render('Admin/RegisterAdmin', [
             'isFirstAdmin' => false,
-            'currentAdmin' => Auth::guard('admin')->user()
+            'currentAdmin' => $currentAdmin
         ]);
     }
 
-    // Registra nuovo admin (solo per super admin autenticati)
-    public function registerNewAdmin(Request $request)
+    // Registra nuovo admin (PROTETTA)
+    public function storeNewAdmin(Request $request)
     {
-        // Verifica che l'admin corrente sia super admin
+        // Verifica che l'admin corrente sia autenticato
         if (!Auth::guard('admin')->check()) {
             return redirect()->route('admin.login')
                 ->with('error', 'Devi effettuare il login per accedere a questa funzione.');
         }
 
         $currentAdmin = Auth::guard('admin')->user();
-        if (!$currentAdmin->isSuperAdmin()) {
+        
+        // Verifica che sia super admin
+        if (!$currentAdmin->is_super_admin) {
             return redirect()->route('admin.dashboard')
                 ->with('error', 'Solo i Super Admin possono registrare nuovi amministratori.');
         }
@@ -236,8 +237,8 @@ class AuthAdminController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:admins,email',
             'password' => 'required|string|min:8|confirmed',
-            'role' => 'required|in:admin,manager,editor',
-            'is_super_admin' => 'boolean',
+            'role' => 'required|in:super_admin,admin,manager,editor',
+            'is_active' => 'boolean',
         ], [
             'email.unique' => 'Questa email è già registrata come amministratore.',
             'password.min' => 'La password deve essere di almeno 8 caratteri.',
@@ -257,8 +258,8 @@ class AuthAdminController extends Controller
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
                 'role' => $request->role,
-                'is_super_admin' => $request->boolean('is_super_admin', false),
-                'is_active' => true,
+                'is_super_admin' => $request->role === 'super_admin',
+                'is_active' => $request->boolean('is_active', true),
             ]);
 
             // Log dell'attività
@@ -266,7 +267,7 @@ class AuthAdminController extends Controller
                 'by_admin_id' => $currentAdmin->id,
                 'new_admin_id' => $admin->id,
                 'email' => $admin->email,
-                'is_super_admin' => $admin->is_super_admin,
+                'role' => $admin->role,
             ]);
 
             return redirect()->route('admin.dashboard')
@@ -285,7 +286,49 @@ class AuthAdminController extends Controller
         }
     }
 
-    // Attiva/Disattiva admin (API)
+    // ======================
+    // GESTIONE LISTA ADMIN
+    // ======================
+    
+    // Lista amministratori
+    public function listAdmins()
+    {
+        if (!Auth::guard('admin')->check()) {
+            return redirect()->route('admin.login');
+        }
+
+        $currentAdmin = Auth::guard('admin')->user();
+        
+        if (!$currentAdmin->is_super_admin) {
+            return redirect()->route('admin.dashboard')
+                ->with('error', 'Solo i Super Admin possono visualizzare la lista degli amministratori.');
+        }
+
+        $admins = Admin::withTrashed()
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($admin) {
+                return [
+                    'id' => $admin->id,
+                    'name' => $admin->name,
+                    'email' => $admin->email,
+                    'role' => $admin->role,
+                    'role_label' => $this->getRoleLabel($admin->role),
+                    'is_super_admin' => (bool) $admin->is_super_admin,
+                    'is_active' => (bool) $admin->is_active,
+                    'created_at' => $admin->created_at,
+                    'updated_at' => $admin->updated_at,
+                    'deleted_at' => $admin->deleted_at,
+                ];
+            });
+
+        return Inertia::render('Admin/Admins/Index', [
+            'admins' => $admins,
+            'currentAdmin' => $currentAdmin
+        ]);
+    }
+
+    // Attiva/Disattiva admin
     public function toggleAdminStatus($id)
     {
         if (!Auth::guard('admin')->check()) {
@@ -293,7 +336,7 @@ class AuthAdminController extends Controller
         }
 
         $currentAdmin = Auth::guard('admin')->user();
-        if (!$currentAdmin->isSuperAdmin()) {
+        if (!$currentAdmin->is_super_admin) {
             return response()->json(['error' => 'Non autorizzato'], 403);
         }
 
@@ -307,7 +350,6 @@ class AuthAdminController extends Controller
         $admin->is_active = !$admin->is_active;
         $admin->save();
 
-        // Log dell'attività
         \Log::info('Stato admin cambiato', [
             'by_admin_id' => $currentAdmin->id,
             'admin_id' => $admin->id,
@@ -329,7 +371,7 @@ class AuthAdminController extends Controller
         }
 
         $currentAdmin = Auth::guard('admin')->user();
-        if (!$currentAdmin->isSuperAdmin()) {
+        if (!$currentAdmin->is_super_admin) {
             return redirect()->back()->with('error', 'Non autorizzato');
         }
 
@@ -342,7 +384,6 @@ class AuthAdminController extends Controller
 
         $admin->delete();
 
-        // Log dell'attività
         \Log::info('Admin eliminato (soft delete)', [
             'by_admin_id' => $currentAdmin->id,
             'admin_id' => $admin->id,
@@ -360,14 +401,13 @@ class AuthAdminController extends Controller
         }
 
         $currentAdmin = Auth::guard('admin')->user();
-        if (!$currentAdmin->isSuperAdmin()) {
+        if (!$currentAdmin->is_super_admin) {
             return redirect()->back()->with('error', 'Non autorizzato');
         }
 
         $admin = Admin::withTrashed()->findOrFail($id);
         $admin->restore();
 
-        // Log dell'attività
         \Log::info('Admin ripristinato', [
             'by_admin_id' => $currentAdmin->id,
             'admin_id' => $admin->id,
@@ -377,7 +417,7 @@ class AuthAdminController extends Controller
         return redirect()->back()->with('success', 'Amministratore ripristinato');
     }
 
-    // Modifica admin (API)
+    // Modifica admin
     public function updateAdmin(Request $request, $id)
     {
         if (!Auth::guard('admin')->check()) {
@@ -385,30 +425,41 @@ class AuthAdminController extends Controller
         }
 
         $currentAdmin = Auth::guard('admin')->user();
-        if (!$currentAdmin->isSuperAdmin()) {
+        if (!$currentAdmin->is_super_admin) {
             return response()->json(['error' => 'Non autorizzato'], 403);
         }
 
         $admin = Admin::findOrFail($id);
+        
+        // Impedisci di modificare se stesso se stai cambiando il ruolo
+        if ($admin->id === $currentAdmin->id && $request->has('role')) {
+            return response()->json(['error' => 'Non puoi modificare il tuo ruolo'], 400);
+        }
 
         $validator = Validator::make($request->all(), [
             'name' => 'sometimes|string|max:255',
             'email' => 'sometimes|email|unique:admins,email,' . $id,
-            'role' => 'sometimes|in:admin,manager,editor',
-            'is_super_admin' => 'sometimes|boolean',
+            'role' => 'sometimes|in:super_admin,admin,manager,editor',
+            'is_active' => 'sometimes|boolean',
         ]);
 
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 422);
         }
 
-        $admin->update($request->only(['name', 'email', 'role', 'is_super_admin']));
+        $data = $request->only(['name', 'email', 'role', 'is_active']);
+        
+        // Se il ruolo è super_admin, imposta anche is_super_admin
+        if (isset($data['role'])) {
+            $data['is_super_admin'] = $data['role'] === 'super_admin';
+        }
 
-        // Log dell'attività
+        $admin->update($data);
+
         \Log::info('Admin aggiornato', [
             'by_admin_id' => $currentAdmin->id,
             'admin_id' => $admin->id,
-            'changes' => $request->all()
+            'changes' => $data
         ]);
 
         return response()->json([
@@ -428,6 +479,7 @@ class AuthAdminController extends Controller
     private function getRoleLabel($role)
     {
         $roles = [
+            'super_admin' => 'Super Admin',
             'admin' => 'Amministratore',
             'manager' => 'Manager',
             'editor' => 'Editor'
