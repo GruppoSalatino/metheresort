@@ -12,12 +12,11 @@ use Illuminate\Support\Facades\Log;
 class AdminOnlineStatusController extends Controller
 {
     /**
-     * Ottieni la lista degli admin online
+     * Ottieni la lista degli admin online - VERSIONE CORRETTA
      */
     public function getOnlineAdmins(Request $request)
     {
         try {
-            // Usa la guardia 'admin'
             if (!Auth::guard('admin')->check()) {
                 return response()->json([
                     'success' => false,
@@ -32,7 +31,7 @@ class AdminOnlineStatusController extends Controller
             // Memorizza nella cache che l'admin corrente è online
             Cache::put('admin-online-' . $currentUserId, now(), now()->addMinutes(2));
             
-            // Recupera tutti gli admin dalla tabella admins
+            // Recupera tutti gli admin
             $admins = Admin::select('id', 'name', 'email', 'is_active', 'last_login_at', 'role', 'is_super_admin')
                 ->get();
             
@@ -43,22 +42,34 @@ class AdminOnlineStatusController extends Controller
             foreach ($admins as $admin) {
                 $lastSeen = Cache::get('admin-online-' . $admin->id);
                 
-                // Considera online se visto negli ultimi 2 minuti
-                if ($lastSeen && now()->diffInSeconds($lastSeen) < 120 && $admin->is_active) {
+                // Se l'admin non è attivo, è SEMPRE disconnesso
+                if (!$admin->is_active) {
+                    $disconnectedAdmins[] = $admin->id;
+                    continue;
+                }
+                
+                // Se non c'è cache o è scaduta da più di 5 minuti, è disconnesso
+                if (!$lastSeen || now()->diffInMinutes($lastSeen) > 5) {
+                    $disconnectedAdmins[] = $admin->id;
+                    continue;
+                }
+                
+                // Se visto negli ultimi 2 minuti, è online
+                if (now()->diffInSeconds($lastSeen) < 120) {
                     $onlineAdmins[] = $admin->id;
-                } else if ($admin->is_active) {
-                    $offlineAdmins[] = $admin->id; // Loggato ma non online
                 } else {
-                    $disconnectedAdmins[] = $admin->id; // Account disattivato o logout
+                    // Se visto tra 2 e 5 minuti fa, è offline (ma ancora loggato)
+                    $offlineAdmins[] = $admin->id;
                 }
             }
             
             // DEBUG: Log dettagliato
-            Log::info('Stato admin aggiornato', [
+            Log::info('Stato admin aggiornato - VERSIONE MIGLIORATA', [
                 'total_admins' => $admins->count(),
                 'online_admins' => count($onlineAdmins),
                 'offline_admins' => count($offlineAdmins),
                 'disconnected_admins' => count($disconnectedAdmins),
+                'disconnected_details' => $disconnectedAdmins,
                 'current_user_id' => $currentUserId,
                 'current_user_online' => in_array($currentUserId, $onlineAdmins)
             ]);
@@ -78,7 +89,8 @@ class AdminOnlineStatusController extends Controller
                     'online_count' => count($onlineAdmins),
                     'offline_count' => count($offlineAdmins),
                     'disconnected_count' => count($disconnectedAdmins),
-                    'cache_ttl_minutes' => 2
+                    'cache_ttl_online_minutes' => 2,
+                    'cache_ttl_disconnected_minutes' => 5
                 ]
             ]);
             

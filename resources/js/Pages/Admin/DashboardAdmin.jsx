@@ -73,6 +73,7 @@ const DashboardAdmin = () => {
         newPassword_confirmation: ''
     });
     const [onlineAdmins, setOnlineAdmins] = useState([]);
+    const [disconnectedAdmins, setDisconnectedAdmins] = useState([]);
 
     const processedUsersRef = useRef(new Set());
 
@@ -107,10 +108,17 @@ const DashboardAdmin = () => {
         }
     }, []);
 
+    const getCsrfToken = () => {
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+        console.log('CSRF Token trovato:', token ? 'Sì' : 'No');
+        return token;
+    };
+
     const updateOnlineStatus = async () => {
         if (!auth?.user?.id) return;
         
         try {
+            console.log('Chiamando /admin/api/online-status...');
             const response = await fetch('/admin/api/online-status', {
                 method: 'GET',
                 headers: {
@@ -120,29 +128,68 @@ const DashboardAdmin = () => {
                 credentials: 'include'
             });
             
+            console.log('Response status online-status:', response.status);
+            
             if (response.ok) {
                 const data = await response.json();
-                console.log('Stato admin:', {
-                    online: data.onlineAdmins?.length || 0,
-                    offline: data.offlineAdmins?.length || 0,
-                    disconnected: data.disconnectedAdmins?.length || 0
-                });
+                console.log('Stato admin completo:', data);
                 
                 if (data.success) {
-                    // Usa onlineAdmins per mostrare chi è online
                     setOnlineAdmins(data.onlineAdmins || []);
                     
-                    // Puoi anche salvare gli altri stati se vuoi
-                    if (data.offlineAdmins) {
-                        console.log('Admin offline:', data.offlineAdmins);
+                    // DEBUG: Log dettagliato
+                    console.log('Stato admin dettagliato:', {
+                        online: data.onlineAdmins?.length || 0,
+                        offline: data.offlineAdmins?.length || 0,
+                        disconnected: data.disconnectedAdmins?.length || 0,
+                        totale: data.totalAdmins || 0
+                    });
+                    
+                    if (data.offlineAdmins && data.offlineAdmins.length > 0) {
+                        console.log('Admin offline IDs:', data.offlineAdmins);
                     }
-                    if (data.disconnectedAdmins) {
-                        console.log('Admin disconnessi:', data.disconnectedAdmins);
+                    if (data.disconnectedAdmins && data.disconnectedAdmins.length > 0) {
+                        console.log('Admin disconnessi IDs:', data.disconnectedAdmins);
                     }
                 }
+            } else {
+                console.error('Errore API online-status:', response.status);
             }
         } catch (error) {
             console.error('Errore update online status:', error);
+        }
+    };
+
+    const sendHeartbeat = async () => {
+        if (!auth?.user?.id) return;
+        
+        try {
+            const csrfToken = getCsrfToken();
+            
+            // IMPORTANTE: Se non c'è CSRF token, non inviare la richiesta
+            if (!csrfToken) {
+                console.warn('CSRF token mancante, salto heartbeat');
+                return;
+            }
+            
+            const response = await fetch('/admin/api/heartbeat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest',
+                },
+                credentials: 'include',
+                body: JSON.stringify({})
+            });
+            
+            console.log('Heartbeat response status:', response.status);
+            
+            if (!response.ok) {
+                console.error('Errore heartbeat:', response.status);
+            }
+        } catch (error) {
+            console.error('Errore heartbeat:', error);
         }
     };
 
@@ -172,36 +219,11 @@ const DashboardAdmin = () => {
                 sendHeartbeat();
             }, 60000); // Ogni 60 secondi
             
-            // Aggiorna quando la pagina diventa visibile
-            const handleVisibilityChange = () => {
-                if (document.visibilityState === 'visible') {
-                    console.log('Pagina visibile, aggiorno stato online');
-                    updateOnlineStatus();
-                    sendHeartbeat();
-                }
-            };
-            
-            document.addEventListener('visibilitychange', handleVisibilityChange);
-            
-            // Aggiungi evento per aggiornare CSRF token quando la pagina è attiva
-            const handleFocus = () => {
-                // Verifica se il CSRF token è ancora valido
-                const csrfToken = getCsrfToken();
-                if (!csrfToken) {
-                    console.warn('CSRF token perso, ricarico pagina');
-                    window.location.reload();
-                }
-            };
-            
-            window.addEventListener('focus', handleFocus);
-            
             // Cleanup
             return () => {
                 console.log('Cleanup online status');
                 if (intervalId) clearInterval(intervalId);
                 if (heartbeatInterval) clearInterval(heartbeatInterval);
-                document.removeEventListener('visibilitychange', handleVisibilityChange);
-                window.removeEventListener('focus', handleFocus);
             };
         }
     }, [auth?.user?.id]);
@@ -1917,6 +1939,7 @@ const DashboardAdmin = () => {
                                             <tbody>
                                                 {admins.map((admin, index) => {
                                                     const isOnline = onlineAdmins.includes(admin.id);
+                                                    const isDisconnected = disconnectedAdmins.includes(admin.id);
                                                     const isCurrentUser = admin.id === auth?.user?.id;
                                                     const isActive = admin.is_active;
                                                     
@@ -1931,7 +1954,7 @@ const DashboardAdmin = () => {
                                                                             background: isCurrentUser ? '#0d6efd' : getAvatarColor(admin.id, admin.name),
                                                                             width: '36px',
                                                                             height: '36px',
-                                                                            opacity: isActive ? 1 : 0.6
+                                                                            opacity: isDisconnected || !isActive ? 0.6 : 1
                                                                         }}
                                                                     >
                                                                         {admin.name.charAt(0).toUpperCase()}
@@ -1954,9 +1977,9 @@ const DashboardAdmin = () => {
                                                                 {admin.email}
                                                             </td>
                                                             <td>
-                                                                {/* STATO ACCOUNT - Attivo/Inattivo */}
+                                                                {/* STATO ACCOUNT */}
                                                                 <div className="d-flex flex-column gap-1">
-                                                                    <span className={`badge ${isActive ? 'bg-success' : 'bg-secondary'}`}>
+                                                                    <span className={`badge ${isActive ? 'bg-success' : 'bg-danger'}`}>
                                                                         {isActive ? (
                                                                             <>
                                                                                 <i className="bi bi-check-circle me-1"></i>
@@ -1972,35 +1995,28 @@ const DashboardAdmin = () => {
                                                                 </div>
                                                             </td>
                                                             <td>
-                                                                {/* STATO CONNESSIONE - Online/Offline/Disconnesso */}
+                                                                {/* STATO CONNESSIONE */}
                                                                 <div className="d-flex flex-column gap-1">
-                                                                    {isActive ? (
-                                                                        <span className={`badge ${isOnline ? 'bg-success' : 'bg-secondary'}`}>
-                                                                            {isOnline ? (
-                                                                                <>
-                                                                                    <i className="bi bi-wifi me-1"></i>
-                                                                                    Online nel pannello
-                                                                                </>
-                                                                            ) : (
-                                                                                <>
-                                                                                    <i className="bi bi-wifi-off me-1"></i>
-                                                                                    Offline
-                                                                                </>
-                                                                            )}
+                                                                    {!isActive ? (
+                                                                        <span className="badge bg-danger">
+                                                                            <i className="bi bi-power me-1"></i>
+                                                                            Disconnesso (Account disattivato)
                                                                         </span>
-                                                                    ) : (
+                                                                    ) : isDisconnected ? (
                                                                         <span className="badge bg-danger">
                                                                             <i className="bi bi-power me-1"></i>
                                                                             Disconnesso
                                                                         </span>
-                                                                    )}
-                                                                    
-                                                                    {/* Timestamp ultima attività per debug */}
-                                                                    {isCurrentUser && isOnline && (
-                                                                        <small className="text-muted">
-                                                                            <i className="bi bi-clock-history me-1"></i>
-                                                                            Attivo ora
-                                                                        </small>
+                                                                    ) : isOnline ? (
+                                                                        <span className="badge bg-success">
+                                                                            <i className="bi bi-wifi me-1"></i>
+                                                                            Online nel pannello
+                                                                        </span>
+                                                                    ) : (
+                                                                        <span className="badge bg-secondary">
+                                                                            <i className="bi bi-wifi-off me-1"></i>
+                                                                            Offline (loggato)
+                                                                        </span>
                                                                     )}
                                                                 </div>
                                                             </td>
