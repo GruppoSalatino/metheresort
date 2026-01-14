@@ -42,14 +42,18 @@ class AdminOnlineStatusController extends Controller
                 ], 401);
             }
             
-            Log::debug('AdminOnlineStatus: getOnlineAdmins chiamata', [
-                'user_id' => $currentUserId,
-                'user_name' => $currentAdmin->name,
-                'ip' => $request->ip()
-            ]);
+            // Log solo in modalità debug
+            if (config('app.debug')) {
+                Log::debug('AdminOnlineStatus: getOnlineAdmins chiamata', [
+                    'user_id' => $currentUserId,
+                    'user_name' => $currentAdmin->name,
+                    'ip' => $request->ip()
+                ]);
+            }
             
-            // Memorizza nella cache che l'admin corrente è online
-            Cache::put('admin-online-' . $currentUserId, now(), now()->addMinutes(3)); // Ridotto a 3 minuti
+            // IMPORTANTE: Memorizza nella cache che l'admin corrente è online
+            // TTL ridotto a 90 secondi (1.5 minuti) invece di 3-5 minuti
+            Cache::put('admin-online-' . $currentUserId, now(), now()->addSeconds(90));
             
             // Recupera tutti gli admin dalla tabella admins
             $admins = Admin::select('id', 'name', 'email', 'is_active', 'last_login_at', 'role', 'is_super_admin')
@@ -61,21 +65,26 @@ class AdminOnlineStatusController extends Controller
             foreach ($admins as $admin) {
                 $lastSeen = Cache::get('admin-online-' . $admin->id);
                 
-                // Considera online se visto negli ultimi 2 minuti (anziché 3)
-                if ($lastSeen && now()->diffInSeconds($lastSeen) < 120) {
+                // IMPORTANTE: Considera online solo se visto negli ultimi 60 secondi
+                // (ridotto da 120 secondi)
+                if ($lastSeen && now()->diffInSeconds($lastSeen) < 60) {
                     $onlineAdmins[] = $admin->id;
                     $onlineDetails[$admin->id] = [
                         'name' => $admin->name,
                         'last_seen' => $lastSeen->toISOString(),
+                        'seconds_ago' => now()->diffInSeconds($lastSeen),
                         'is_active' => $admin->is_active
                     ];
+                } else {
+                    // Se l'admin non è online da più di 60 secondi, pulisci la cache
+                    Cache::forget('admin-online-' . $admin->id);
                 }
             }
             
             // Se nessuno è online, aggiungi l'admin corrente
             if (empty($onlineAdmins) && $currentUserId) {
                 $onlineAdmins[] = $currentUserId;
-                Cache::put('admin-online-' . $currentUserId, now(), now()->addMinutes(3));
+                Cache::put('admin-online-' . $currentUserId, now(), now()->addSeconds(90));
             }
             
             return response()->json([
@@ -91,8 +100,8 @@ class AdminOnlineStatusController extends Controller
                 'cache_info' => [
                     'driver' => config('cache.default'),
                     'online_count' => count($onlineAdmins),
-                    'current_user_cache_key' => 'admin-online-' . $currentUserId,
-                    'current_user_cache_exists' => Cache::has('admin-online-' . $currentUserId)
+                    'ttl_seconds' => 60,
+                    'description' => 'Un admin è considerato online solo se attivo negli ultimi 60 secondi'
                 ]
             ]);
             
@@ -135,26 +144,33 @@ class AdminOnlineStatusController extends Controller
             $userId = $admin->id;
             
             // Verifica se è una richiesta di exit (quando l'utente chiude la pagina)
-            $isExitRequest = $request->has('exit') || $request->input('exit') === 'true';
+            $isExitRequest = $request->has('exit') || 
+                            $request->input('exit') === 'true' ||
+                            $request->query('exit') === 'true';
             
             if ($isExitRequest) {
-                // Quando l'utente esce, rimuovi immediatamente dalla cache
+                // Quando l'utente esce, rimuovi IMMEDIATAMENTE dalla cache
                 Cache::forget('admin-online-' . $userId);
+                
                 Log::info('AdminOnlineStatus: admin uscito dal pannello', [
                     'user_id' => $userId,
                     'user_name' => $admin->name,
-                    'timestamp' => now()->toISOString()
+                    'timestamp' => now()->toISOString(),
+                    'ip' => $request->ip()
                 ]);
             } else {
-                // Memorizza l'ultima attività nella cache (2 minuti anziché 5)
-                Cache::put('admin-online-' . $userId, now(), now()->addMinutes(2));
+                // Memorizza l'ultima attività nella cache (90 secondi)
+                Cache::put('admin-online-' . $userId, now(), now()->addSeconds(90));
                 
-                Log::debug('AdminOnlineStatus: heartbeat ricevuto', [
-                    'user_id' => $userId,
-                    'user_name' => $admin->name,
-                    'timestamp' => now()->toISOString(),
-                    'is_exit' => false
-                ]);
+                // Log solo in modalità debug per evitare spam
+                if (config('app.debug')) {
+                    Log::debug('AdminOnlineStatus: heartbeat ricevuto', [
+                        'user_id' => $userId,
+                        'user_name' => $admin->name,
+                        'timestamp' => now()->toISOString(),
+                        'is_exit' => false
+                    ]);
+                }
             }
             
             return response()->json([
@@ -163,7 +179,8 @@ class AdminOnlineStatusController extends Controller
                 'user_id' => $userId,
                 'is_exit' => $isExitRequest,
                 'timestamp' => now()->toISOString(),
-                'cache_key' => 'admin-online-' . $userId
+                'cache_key' => 'admin-online-' . $userId,
+                'cache_ttl' => $isExitRequest ? 'removed' : '90 seconds'
             ]);
             
         } catch (\Exception $e) {

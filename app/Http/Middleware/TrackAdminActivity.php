@@ -18,18 +18,20 @@ class TrackAdminActivity
             $admin = Auth::guard('admin')->user();
             $userId = $admin->id;
             
-            // Memorizza ultima attività (usa 'admin-online-' per coerenza)
-            Cache::put('admin-online-' . $userId, now(), now()->addMinutes(5));
+            // IMPORTANTE: Memorizza ultima attività (solo 90 secondi)
+            Cache::put('admin-online-' . $userId, now(), now()->addSeconds(90));
             
-            // Memorizza dettagli attività
-            Cache::put('admin-activity-' . $userId, [
-                'route' => $request->route() ? $request->route()->getName() : 'unknown',
-                'method' => $request->method(),
-                'timestamp' => now()->toISOString(),
-                'ip' => $request->ip(),
-                'user_agent' => $request->userAgent(),
-                'url' => $request->fullUrl()
-            ], now()->addMinutes(10));
+            // Memorizza dettagli attività (solo se non esiste già)
+            if (!Cache::has('admin-activity-' . $userId)) {
+                Cache::put('admin-activity-' . $userId, [
+                    'route' => $request->route() ? $request->route()->getName() : 'unknown',
+                    'method' => $request->method(),
+                    'timestamp' => now()->toISOString(),
+                    'ip' => $request->ip(),
+                    'user_agent' => $request->userAgent(),
+                    'url' => $request->fullUrl()
+                ], now()->addMinutes(10));
+            }
         }
         
         return $response;

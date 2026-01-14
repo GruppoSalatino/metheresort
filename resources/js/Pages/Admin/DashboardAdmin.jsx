@@ -111,6 +111,7 @@ const DashboardAdmin = () => {
     useEffect(() => {
         let intervalId;
         let heartbeatInterval;
+        let cleanupTimeout;
         
         // Funzione per ottenere CSRF token
         const getCsrfToken = () => {
@@ -122,7 +123,7 @@ const DashboardAdmin = () => {
             if (!auth?.user?.id) return;
             
             try {
-                console.log('Chiamando /admin/api/online-status...');
+                console.log('[DEBUG] Chiamando /admin/api/online-status...');
                 const response = await fetch('/admin/api/online-status', {
                     method: 'GET',
                     headers: {
@@ -132,37 +133,43 @@ const DashboardAdmin = () => {
                     credentials: 'include'
                 });
                 
-                console.log('Response status:', response.status);
+                console.log('[DEBUG] Response status:', response.status);
                 
                 if (response.ok) {
                     const data = await response.json();
-                    console.log('Online status data:', data);
+                    console.log('[DEBUG] Online status data:', {
+                        success: data.success,
+                        onlineAdmins: data.onlineAdmins,
+                        totalAdmins: data.totalAdmins,
+                        currentUserId: data.currentUserId,
+                        isOnline: data.isOnline
+                    });
+                    
                     if (data.success && data.onlineAdmins) {
                         setOnlineAdmins(data.onlineAdmins);
                     }
                 } else {
-                    console.error('Errore API:', response.status, response.statusText);
-                    // Fallback: usa solo l'admin corrente come online
+                    console.error('[DEBUG] Errore API:', response.status, response.statusText);
+                    // Fallback: usa solo l'admin corrente
                     if (auth?.user?.id) {
                         setOnlineAdmins([auth.user.id]);
                     }
                 }
             } catch (error) {
-                console.error('Errore update online status:', error);
-                // Fallback: usa l'utente corrente
+                console.error('[DEBUG] Errore update online status:', error);
+                // Fallback
                 if (auth?.user?.id) {
                     setOnlineAdmins([auth.user.id]);
                 }
             }
         };
         
-        // Funzione per inviare heartbeat - Mantiene lo stato online
+        // Funzione per inviare heartbeat - SOLO UNA VOLTA AL MINUTO
         const sendHeartbeat = async () => {
             if (!auth?.user?.id) return;
             
             try {
                 const csrfToken = getCsrfToken();
-                console.log('Invio heartbeat con CSRF:', csrfToken ? 'Presente' : 'Mancante');
                 
                 const response = await fetch('/admin/api/heartbeat', {
                     method: 'POST',
@@ -175,19 +182,46 @@ const DashboardAdmin = () => {
                     body: JSON.stringify({})
                 });
                 
-                console.log('Heartbeat response status:', response.status);
-                
                 if (!response.ok) {
-                    console.error('Errore heartbeat:', response.status, response.statusText);
+                    console.error('[DEBUG] Errore heartbeat:', response.status, response.statusText);
                 }
             } catch (error) {
-                console.error('Errore heartbeat:', error);
+                console.error('[DEBUG] Errore heartbeat:', error);
             }
         };
         
-        // Inizializza - MODIFICA QUESTA PARTE
-        if (auth?.user?.id) { // Rimuovi la condizione auth.user.is_admin
-            console.log('Setup online status per admin:', auth.user.id);
+        // Funzione per inviare segnale di uscita
+        const sendExitSignal = async () => {
+            if (!auth?.user?.id) return;
+            
+            try {
+                const csrfToken = getCsrfToken();
+                
+                // Usa navigator.sendBeacon per essere sicuro che vada anche quando la pagina si chiude
+                const blob = new Blob([JSON.stringify({ exit: true })], { type: 'application/json' });
+                
+                if (navigator.sendBeacon) {
+                    navigator.sendBeacon('/admin/api/heartbeat', blob);
+                } else {
+                    // Fallback per browser che non supportano sendBeacon
+                    await fetch('/admin/api/heartbeat?exit=true', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                        },
+                        body: JSON.stringify({ exit: true }),
+                        keepalive: true
+                    });
+                }
+            } catch (error) {
+                console.error('[DEBUG] Errore invio exit signal:', error);
+            }
+        };
+        
+        // Inizializza
+        if (auth?.user?.id) {
+            console.log('[DEBUG] Setup online status per admin:', auth.user.id);
             
             // Prima chiamata con delay per attendere il caricamento della pagina
             setTimeout(() => {
@@ -195,14 +229,14 @@ const DashboardAdmin = () => {
                 sendHeartbeat();
             }, 1000);
             
-            // Setup intervalli
-            intervalId = setInterval(updateOnlineStatus, 30000); // Ogni 30 secondi
-            heartbeatInterval = setInterval(sendHeartbeat, 60000); // Ogni 60 secondi
+            // Setup intervalli - RIDOTTI
+            intervalId = setInterval(updateOnlineStatus, 60000); // Solo ogni 60 secondi
+            heartbeatInterval = setInterval(sendHeartbeat, 120000); // Solo ogni 120 secondi (2 minuti)
             
             // Aggiorna quando la pagina diventa visibile
             const handleVisibilityChange = () => {
                 if (document.visibilityState === 'visible') {
-                    console.log('Pagina visibile, aggiorno stato online');
+                    console.log('[DEBUG] Pagina visibile, aggiorno stato online');
                     updateOnlineStatus();
                     sendHeartbeat();
                 }
@@ -210,24 +244,42 @@ const DashboardAdmin = () => {
             
             document.addEventListener('visibilitychange', handleVisibilityChange);
             
-            // Invia heartbeat anche quando l'utente interagisce con la pagina
+            // Invia heartbeat quando l'utente interagisce con la pagina (ma con debounce)
+            let activityTimeout;
             const handleUserActivity = () => {
-                sendHeartbeat();
+                clearTimeout(activityTimeout);
+                activityTimeout = setTimeout(() => {
+                    sendHeartbeat();
+                }, 30000); // Aspetta 30 secondi di inattività prima di inviare heartbeat
             };
             
-            window.addEventListener('mousemove', handleUserActivity);
-            window.addEventListener('keydown', handleUserActivity);
-            window.addEventListener('click', handleUserActivity);
+            window.addEventListener('mousemove', handleUserActivity, { passive: true });
+            window.addEventListener('keydown', handleUserActivity, { passive: true });
+            window.addEventListener('click', handleUserActivity, { passive: true });
+            
+            // Gestione dell'uscita dalla pagina
+            const handleBeforeUnload = () => {
+                sendExitSignal();
+            };
+            
+            window.addEventListener('beforeunload', handleBeforeUnload);
             
             // Cleanup
             return () => {
-                console.log('Cleanup online status');
+                console.log('[DEBUG] Cleanup online status');
                 if (intervalId) clearInterval(intervalId);
                 if (heartbeatInterval) clearInterval(heartbeatInterval);
+                if (activityTimeout) clearTimeout(activityTimeout);
+                if (cleanupTimeout) clearTimeout(cleanupTimeout);
+                
                 document.removeEventListener('visibilitychange', handleVisibilityChange);
                 window.removeEventListener('mousemove', handleUserActivity);
                 window.removeEventListener('keydown', handleUserActivity);
                 window.removeEventListener('click', handleUserActivity);
+                window.removeEventListener('beforeunload', handleBeforeUnload);
+                
+                // Invia segnale di uscita quando il componente viene smontato
+                sendExitSignal();
             };
         }
     }, [auth?.user?.id]);
