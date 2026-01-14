@@ -728,7 +728,7 @@ const DashboardAdmin = () => {
         return new Date(b.created_at) - new Date(a.created_at);
     });
     
-    const sortedAdminUsers = [...adminUsers].sort((a, b) => {
+    const sortedAdminUsers = [...admins].sort((a, b) => {
         return new Date(b.created_at) - new Date(a.created_at);
     });
     
@@ -1757,10 +1757,10 @@ const DashboardAdmin = () => {
                     {activeTab === "admins" && (
                         <div className="card border-0 shadow-sm">
                             <div className="card-header">
-                                <h5 className="mb-0">Amministratori ({sortedAdminUsers.length})</h5>
+                                <h5 className="mb-0">Amministratori ({admins.length})</h5>
                             </div>
                             <div className="card-body p-0">
-                                {sortedAdminUsers.length === 0 ? (
+                                {admins.length === 0 ? ( 
                                     <div className="text-center py-5">
                                         <i className="bi bi-shield-slash display-4 text-muted mb-3"></i>
                                         <p className="text-muted mb-0">Nessun amministratore registrato</p>
@@ -1780,7 +1780,7 @@ const DashboardAdmin = () => {
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                {sortedAdminUsers.map((admin, index) => {
+                                                {admins.map((admin, index) => {
                                                     const status = getAdminStatus(admin);
                                                     return (
                                                         <tr key={admin.id} className={admin.id === auth?.user?.id ? 'table-active' : ''}>
