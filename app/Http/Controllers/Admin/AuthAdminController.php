@@ -31,11 +31,6 @@ class AuthAdminController extends Controller
         $validator = Validator::make($request->all(), [
             'email' => 'required|email',
             'password' => 'required|min:6',
-        ], [
-            'email.required' => 'L\'email è obbligatoria',
-            'email.email' => 'Inserisci un\'email valida',
-            'password.required' => 'La password è obbligatoria',
-            'password.min' => 'La password deve avere almeno 6 caratteri',
         ]);
         
         if ($validator->fails()) {
@@ -56,15 +51,16 @@ class AuthAdminController extends Controller
             [
                 'email' => $request->email, 
                 'password' => $request->password
-            ],
-            $request->filled('remember')
+            ]
         )) {
             $request->session()->regenerate();
             
+            // AGGIORNA: Salva l'ora del login e resetta il logout
             $admin->last_login_at = now();
+            $admin->last_logout_at = null; // Resetta il logout
             $admin->save();
             
-            // Aggiungi l'admin alla cache online immediatamente
+            // Aggiungi alla cache online
             Cache::put('admin-online-' . $admin->id, now(), now()->addMinutes(2));
             
             return redirect()->route('admin.dashboard')
@@ -154,17 +150,43 @@ class AuthAdminController extends Controller
     public function logout(Request $request)
     {
         $adminId = Auth::guard('admin')->id();
+        $admin = Auth::guard('admin')->user();
         
-        // Rimuovi dalla cache quando l'admin fa logout
-        if ($adminId) {
-            Cache::forget('admin-online-' . $adminId);
-            Cache::forget('admin-activity-' . $adminId);
+        \Log::info('=== LOGOUT ADMIN START ===', [
+            'admin_id' => $adminId,
+            'admin_name' => $admin ? $admin->name : 'Unknown',
+            'session_id' => session()->getId()
+        ]);
+        
+        // IMPORTANTE: Salva l'ora del logout nel database
+        if ($admin) {
+            $admin->last_logout_at = now();
+            $admin->save();
+            \Log::info('Salvato last_logout_at per admin', ['admin_id' => $adminId, 'time' => now()]);
         }
         
+        // Rimuovi dalla cache
+        if ($adminId) {
+            try {
+                Cache::forget('admin-online-' . $adminId);
+                Cache::forget('admin-activity-' . $adminId);
+                \Log::info('Cache pulita per admin', ['admin_id' => $adminId]);
+            } catch (\Exception $cacheError) {
+                \Log::warning('Errore pulizia cache', [
+                    'error' => $cacheError->getMessage(),
+                    'admin_id' => $adminId
+                ]);
+            }
+        }
+        
+        // Logout
         Auth::guard('admin')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         
-        return redirect()->route('admin.login')->with('success', 'Logout eseguito');
+        \Log::info('=== LOGOUT ADMIN COMPLETED ===', ['admin_id' => $adminId]);
+        
+        return redirect()->route('admin.login')
+            ->with('success', 'Logout eseguito. Stato: Disconnesso');
     }
 }

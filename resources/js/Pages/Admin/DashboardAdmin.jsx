@@ -118,7 +118,6 @@ const DashboardAdmin = () => {
         if (!auth?.user?.id) return;
         
         try {
-            console.log('Chiamando /admin/api/online-status...');
             const response = await fetch('/admin/api/online-status', {
                 method: 'GET',
                 headers: {
@@ -128,32 +127,25 @@ const DashboardAdmin = () => {
                 credentials: 'include'
             });
             
-            console.log('Response status online-status:', response.status);
-            
             if (response.ok) {
                 const data = await response.json();
                 console.log('Stato admin completo:', data);
                 
                 if (data.success) {
+                    // Usa i nuovi campi
                     setOnlineAdmins(data.onlineAdmins || []);
                     
-                    // DEBUG: Log dettagliato
                     console.log('Stato admin dettagliato:', {
                         online: data.onlineAdmins?.length || 0,
                         offline: data.offlineAdmins?.length || 0,
-                        disconnected: data.disconnectedAdmins?.length || 0,
+                        loggedOut: data.loggedOutAdmins?.length || 0,
                         totale: data.totalAdmins || 0
                     });
                     
-                    if (data.offlineAdmins && data.offlineAdmins.length > 0) {
-                        console.log('Admin offline IDs:', data.offlineAdmins);
-                    }
-                    if (data.disconnectedAdmins && data.disconnectedAdmins.length > 0) {
-                        console.log('Admin disconnessi IDs:', data.disconnectedAdmins);
+                    if (data.loggedOutAdmins && data.loggedOutAdmins.length > 0) {
+                        console.log('Admin disconnessi IDs:', data.loggedOutAdmins);
                     }
                 }
-            } else {
-                console.error('Errore API online-status:', response.status);
             }
         } catch (error) {
             console.error('Errore update online status:', error);
@@ -1608,21 +1600,21 @@ const DashboardAdmin = () => {
                                         value: onlineAdmins.length,
                                         icon: 'bi-wifi', 
                                         bg: 'bg-success',
-                                        description: 'Nel pannello ora'
+                                        description: 'Navigando attivamente'
                                     },
                                     { 
                                         label: 'Admin Offline', 
-                                        value: Math.max(0, admins.filter(a => a.is_active).length - onlineAdmins.length),
-                                        icon: 'bi-wifi-off', 
-                                        bg: 'bg-secondary',
-                                        description: 'Loggati ma non attivi'
+                                        value: admins.filter(a => a.last_login_at && (!a.last_logout_at || new Date(a.last_login_at) > new Date(a.last_logout_at)) && a.is_active).length - onlineAdmins.length,
+                                        icon: 'bi-person-check', 
+                                        bg: 'bg-warning',
+                                        description: 'Sessione attiva'
                                     },
                                     { 
                                         label: 'Admin Disconnessi', 
-                                        value: admins.filter(a => !a.is_active).length,
+                                        value: admins.filter(a => !a.is_active || (a.last_logout_at && a.last_login_at && new Date(a.last_logout_at) >= new Date(a.last_login_at))).length,
                                         icon: 'bi-power', 
                                         bg: 'bg-danger',
-                                        description: 'Account disattivati'
+                                        description: 'Fatto logout'
                                     },
                                 ].map((stat, idx) => (
                                     <div key={idx} className="col-12 col-sm-6 col-md-4 col-lg-3">
@@ -1932,16 +1924,38 @@ const DashboardAdmin = () => {
                                                     <th>Nome</th>
                                                     <th>Email</th>
                                                     <th width="160">Stato Account</th>
-                                                    <th width="140">Stato Connessione</th>
-                                                    <th width="100">Registrato il</th>
+                                                    <th width="180">Stato Sessione</th>
+                                                    <th width="100">Ultimo Accesso</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 {admins.map((admin, index) => {
                                                     const isOnline = onlineAdmins.includes(admin.id);
-                                                    const isDisconnected = disconnectedAdmins.includes(admin.id);
                                                     const isCurrentUser = admin.id === auth?.user?.id;
                                                     const isActive = admin.is_active;
+                                                    
+                                                    // Determina lo stato sessione in base ai dati
+                                                    let sessionStatus = 'unknown';
+                                                    let sessionBadgeClass = 'bg-secondary';
+                                                    let sessionIcon = 'bi-question-circle';
+                                                    let sessionText = 'Stato sconosciuto';
+                                                    
+                                                    if (isOnline) {
+                                                        sessionStatus = 'online';
+                                                        sessionBadgeClass = 'bg-success';
+                                                        sessionIcon = 'bi-wifi';
+                                                        sessionText = 'Online nel pannello';
+                                                    } else if (admin.last_login_at && (!admin.last_logout_at || new Date(admin.last_login_at) > new Date(admin.last_logout_at))) {
+                                                        sessionStatus = 'logged_in';
+                                                        sessionBadgeClass = 'bg-warning text-dark';
+                                                        sessionIcon = 'bi-person-check';
+                                                        sessionText = 'Loggato (non online)';
+                                                    } else {
+                                                        sessionStatus = 'logged_out';
+                                                        sessionBadgeClass = 'bg-danger';
+                                                        sessionIcon = 'bi-power';
+                                                        sessionText = 'Disconnesso';
+                                                    }
                                                     
                                                     return (
                                                         <tr key={admin.id} className={isCurrentUser ? 'table-active' : ''}>
@@ -1954,7 +1968,7 @@ const DashboardAdmin = () => {
                                                                             background: isCurrentUser ? '#0d6efd' : getAvatarColor(admin.id, admin.name),
                                                                             width: '36px',
                                                                             height: '36px',
-                                                                            opacity: isDisconnected || !isActive ? 0.6 : 1
+                                                                            opacity: isActive ? 1 : 0.6
                                                                         }}
                                                                     >
                                                                         {admin.name.charAt(0).toUpperCase()}
@@ -1977,54 +1991,47 @@ const DashboardAdmin = () => {
                                                                 {admin.email}
                                                             </td>
                                                             <td>
-                                                                {/* STATO ACCOUNT */}
-                                                                <div className="d-flex flex-column gap-1">
-                                                                    <span className={`badge ${isActive ? 'bg-success' : 'bg-danger'}`}>
-                                                                        {isActive ? (
-                                                                            <>
-                                                                                <i className="bi bi-check-circle me-1"></i>
-                                                                                Account Attivo
-                                                                            </>
-                                                                        ) : (
-                                                                            <>
-                                                                                <i className="bi bi-x-circle me-1"></i>
-                                                                                Account Disattivato
-                                                                            </>
-                                                                        )}
-                                                                    </span>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                {/* STATO CONNESSIONE */}
-                                                                <div className="d-flex flex-column gap-1">
-                                                                    {!isActive ? (
-                                                                        <span className="badge bg-danger">
-                                                                            <i className="bi bi-power me-1"></i>
-                                                                            Disconnesso (Account disattivato)
-                                                                        </span>
-                                                                    ) : isDisconnected ? (
-                                                                        <span className="badge bg-danger">
-                                                                            <i className="bi bi-power me-1"></i>
-                                                                            Disconnesso
-                                                                        </span>
-                                                                    ) : isOnline ? (
-                                                                        <span className="badge bg-success">
-                                                                            <i className="bi bi-wifi me-1"></i>
-                                                                            Online nel pannello
-                                                                        </span>
+                                                                {/* STATO ACCOUNT - Attivo/Inattivo */}
+                                                                <span className={`badge ${isActive ? 'bg-success' : 'bg-secondary'}`}>
+                                                                    {isActive ? (
+                                                                        <>
+                                                                            <i className="bi bi-check-circle me-1"></i>
+                                                                            Account Attivo
+                                                                        </>
                                                                     ) : (
-                                                                        <span className="badge bg-secondary">
-                                                                            <i className="bi bi-wifi-off me-1"></i>
-                                                                            Offline (loggato)
-                                                                        </span>
+                                                                        <>
+                                                                            <i className="bi bi-x-circle me-1"></i>
+                                                                            Account Disattivato
+                                                                        </>
                                                                     )}
-                                                                </div>
+                                                                </span>
                                                             </td>
                                                             <td>
-                                                                <div className="small">{new Date(admin.created_at).toLocaleDateString('it-IT')}</div>
-                                                                <small className="text-muted">
-                                                                    {new Date(admin.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
-                                                                </small>
+                                                                {/* STATO SESSIONE */}
+                                                                <span className={`badge ${sessionBadgeClass}`}>
+                                                                    <i className={`bi ${sessionIcon} me-1`}></i>
+                                                                    {sessionText}
+                                                                </span>
+                                                                
+                                                                {/* Timestamp ultimo logout */}
+                                                                {sessionStatus === 'logged_out' && admin.last_logout_at && (
+                                                                    <small className="d-block text-muted mt-1">
+                                                                        <i className="bi bi-clock-history me-1"></i>
+                                                                        Disconnesso: {new Date(admin.last_logout_at).toLocaleString('it-IT')}
+                                                                    </small>
+                                                                )}
+                                                            </td>
+                                                            <td>
+                                                                {admin.last_login_at ? (
+                                                                    <>
+                                                                        <div className="small">{new Date(admin.last_login_at).toLocaleDateString('it-IT')}</div>
+                                                                        <small className="text-muted">
+                                                                            {new Date(admin.last_login_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                        </small>
+                                                                    </>
+                                                                ) : (
+                                                                    <span className="text-muted">Mai</span>
+                                                                )}
                                                             </td>
                                                         </tr>
                                                     );
@@ -2034,42 +2041,9 @@ const DashboardAdmin = () => {
                                     </div>
                                 )}
                             </div>
-                            <div className="card-footer bg-white border-top-0">
-                                <div className="d-flex justify-content-between align-items-center">
-                                    <small className="text-muted">
-                                        <i className="bi bi-info-circle me-1"></i>
-                                        Legenda stati: 
-                                        <span className="ms-2">
-                                            <span className="badge bg-success me-1">
-                                                <i className="bi bi-wifi"></i> Online
-                                            </span>
-                                            <span className="badge bg-secondary me-1">
-                                                <i className="bi bi-wifi-off"></i> Offline
-                                            </span>
-                                            <span className="badge bg-danger me-1">
-                                                <i className="bi bi-power"></i> Disconnesso
-                                            </span>
-                                        </span>
-                                    </small>
-                                    <div className="d-flex gap-2">
-                                        <button 
-                                            className="btn btn-sm btn-outline-primary"
-                                            onClick={() => {
-                                                toast.info("Aggiornamento stato online...", {
-                                                    position: "top-right",
-                                                    autoClose: 1000,
-                                                });
-                                                updateOnlineStatus();
-                                            }}
-                                        >
-                                            <i className="bi bi-arrow-clockwise"></i>
-                                            Aggiorna
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     )}
+
 
                     {/* Activity Tab */}
                     {activeTab === "activity" && (
