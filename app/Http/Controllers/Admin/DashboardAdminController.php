@@ -138,6 +138,7 @@ class DashboardAdminController extends Controller
             ];
             
             $currentAdmin = Auth::guard('admin')->user();
+            $admins = Admin::orderBy('created_at', 'desc')->get();
             
             return Inertia::render('Admin/DashboardAdmin', [
                 'users' => $users,
@@ -148,6 +149,7 @@ class DashboardAdminController extends Controller
                 'eventTypes' => $eventTypes,
                 'eventStatuses' => $eventStatuses,
                 'settings' => $settings,
+                'admins' => $admins,
                 'auth' => [
                     'user' => [
                         'id' => $currentAdmin->id,

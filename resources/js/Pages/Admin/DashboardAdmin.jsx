@@ -1677,94 +1677,56 @@ const DashboardAdmin = () => {
 
                     {/* Admins Tab */}
                     {activeTab === "admins" && (
-                        <div className="d-flex flex-wrap gap-3 justify-content-start">
-                            {admins.length === 0 ? (
-                                <div className="w-100 text-center py-5">
-                                    <i className="bi bi-shield-check display-4 text-muted mb-3"></i>
-                                    <p className="text-muted">Nessun amministratore trovato</p>
-                                    <button 
-                                        className="btn btn-primary mt-3"
-                                        onClick={() => window.location.href = '/admin/register-admin'}
-                                    >
-                                        <i className="bi bi-plus-circle me-2"></i>
-                                        Aggiungi Amministratore
-                                    </button>
-                                </div>
-                            ) : (
-                                admins.map((admin) => (
-                                    <div 
-                                        key={admin.id} 
-                                        className="flex-grow-1 flex-shrink-0" 
-                                        style={{ minWidth: '250px', maxWidth: '100%', flexBasis: 'calc(33.333% - 1rem)' }}
-                                    >
-                                        <div className="card border-0 mb-3 shadow-sm hover-shadow transition-all">
-                                            <div className="card-header d-flex align-items-center justify-content-between py-3 bg-white">
-                                                <div className="d-flex align-items-center gap-3">
-                                                    <div 
-                                                        className="avatar-md rounded-circle d-flex align-items-center justify-content-center text-white fw-bold fs-5"
-                                                        style={{ 
-                                                            background: getAvatarColor(admin.id, admin.name), 
-                                                            width: '45px', 
-                                                            height: '45px' 
-                                                        }}
-                                                    >
-                                                        {admin.name.charAt(0).toUpperCase()}
-                                                    </div>
-                                                    <div className="d-flex flex-column">
-                                                        <h6 className="mb-0 fw-bold text-truncate" style={{ maxWidth: '150px' }}>{admin.name}</h6>
-                                                        <small className="text-muted text-truncate" style={{ maxWidth: '150px' }}>{admin.email}</small>
-                                                    </div>
-                                                </div>
-                                                <span className={`badge ${admin.is_active ? 'bg-success' : 'bg-secondary'}`}>
-                                                    {admin.is_active ? 'Attivo' : 'Non attivo'}
-                                                </span>
-                                            </div>
-
-                                            <div className="card-body">
-                                                <div className="d-flex justify-content-between mb-3">
-                                                    <div>
-                                                        <small className="text-muted">Registrato:</small>
-                                                        <div className="fw-medium">
-                                                            {new Date(admin.created_at).toLocaleDateString('it-IT')}
-                                                        </div>
-                                                        <small className="text-muted d-block">
-                                                            {new Date(admin.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
-                                                        </small>
-                                                    </div>
-                                                    <div>
-                                                        <small className="text-muted">ID:</small>
-                                                        <div className="fw-medium">#{admin.id}</div>
-                                                    </div>
-                                                </div>
-                                                <div className="d-flex justify-content-between">
-                                                    <div>
-                                                        <small className="text-muted">Ruolo:</small>
-                                                        <div className={`fw-medium ${admin.role === 'super_admin' ? 'text-danger' : 'text-primary'}`}>
-                                                            {admin.role === 'super_admin' ? 'Super Admin' : 'Admin'}
-                                                        </div>
-                                                    </div>
-                                                    <div>
-                                                        <small className="text-muted">Stato:</small>
-                                                        <div className={`fw-medium ${admin.is_active ? 'text-success' : 'text-secondary'}`}>
-                                                            {admin.is_active ? (
-                                                                <>
-                                                                    <i className="bi bi-check-circle me-1"></i>
-                                                                    Attivo
-                                                                </>
-                                                            ) : (
-                                                                <>
-                                                                    <i className="bi bi-x-circle me-1"></i>
-                                                                    Non attivo
-                                                                </>
-                                                            )}
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                        <div className="card border-0 shadow-sm">
+                            <div className="card-header d-flex justify-content-between align-items-center">
+                                <h5 className="mb-0">Amministratori ({admins.length})</h5>
+                                <a href="/admin/register-admin" className="btn btn-primary btn-sm">
+                                    <i className="bi bi-plus-circle me-1"></i>
+                                    Nuovo Admin
+                                </a>
+                            </div>
+                            <div className="card-body p-0">
+                                {admins.length === 0 ? (
+                                    <div className="text-center py-4">
+                                        <p className="text-muted">Nessun amministratore registrato</p>
                                     </div>
-                                ))
-                            )}
+                                ) : (
+                                    <div className="table-responsive">
+                                        <table className="table table-hover mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Nome</th>
+                                                    <th>Email</th>
+                                                    <th>Stato</th>
+                                                    <th>Registrato il</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {admins.map((admin) => (
+                                                    <tr key={admin.id}>
+                                                        <td>
+                                                            <div className="d-flex align-items-center">
+                                                                <div className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2"
+                                                                    style={{ width: '32px', height: '32px' }}>
+                                                                    {admin.name.charAt(0).toUpperCase()}
+                                                                </div>
+                                                                {admin.name}
+                                                            </div>
+                                                        </td>
+                                                        <td>{admin.email}</td>
+                                                        <td>
+                                                            <span className={`badge ${admin.is_active ? 'bg-success' : 'bg-secondary'}`}>
+                                                                {admin.is_active ? 'Attivo' : 'Non attivo'}
+                                                            </span>
+                                                        </td>
+                                                        <td>{new Date(admin.created_at).toLocaleDateString('it-IT')}</td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     )}
 

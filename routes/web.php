@@ -65,43 +65,24 @@ Route::middleware(['web'])->group(function () {
 // --- ADMIN - ROTTE PUBBLICHE ---
 Route::prefix('admin')->name('admin.')->group(function () {
     // LOGIN (pubblica)
-    Route::get('/login', [AuthAdminController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [AuthAdminController::class, 'login'])->name('login.submit');
+    Route::get('/login-admin', [AuthAdminController::class, 'showLoginForm'])->name('login');
+    Route::post('/login-admin', [AuthAdminController::class, 'login'])->name('login.submit');
     
-    // REGISTRAZIONE PRIMO ADMIN (pubblica - solo se non ci sono admin)
-    Route::get('/first-register', [AuthAdminController::class, 'showFirstRegisterForm'])->name('first.register');
-    Route::post('/first-register', [AuthAdminController::class, 'storeFirstAdmin'])->name('first.register.submit');
+    // REGISTER (pubblica - chiunque può registrarsi)
+    Route::get('/register-admin', [AuthAdminController::class, 'showRegisterForm'])->name('register');
+    Route::post('/register-admin', [AuthAdminController::class, 'register'])->name('register.submit');
 });
 
 // --- ADMIN - ROTTE PROTETTE ---
 Route::middleware(['auth:admin'])->prefix('admin')->name('admin.')->group(function () {
-    // Dashboard principale
+    // Dashboard
     Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
     
     // Logout
     Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
     
-    // REGISTRAZIONE NUOVI ADMIN (protetta - solo super admin)
-    Route::middleware(['super.admin'])->group(function () {
-        Route::get('/new-register', [AuthAdminController::class, 'showNewRegisterForm'])->name('new.register.form');
-        Route::post('/new-register', [AuthAdminController::class, 'storeNewAdmin'])->name('new.register.submit');
-    });
-    
-    // GESTIONE ADMINISTRATORI (solo super admin)
-    Route::middleware(['super.admin'])->prefix('admins')->name('admins.')->group(function () {
-        Route::get('/', [AuthAdminController::class, 'listAdmins'])->name('index');
-        Route::post('/{admin}/toggle-status', [AuthAdminController::class, 'toggleAdminStatus'])->name('toggleStatus');
-        Route::put('/{admin}', [AuthAdminController::class, 'updateAdmin'])->name('update');
-        Route::delete('/{admin}', [AuthAdminController::class, 'deleteAdmin'])->name('destroy');
-        Route::put('/{admin}/restore', [AuthAdminController::class, 'restoreAdmin'])->name('restore');
-    });
-    
     // DEBUG
     Route::get('/check-events', [DashboardAdminController::class, 'checkEventsStatus'])->name('events.check');
-    
-    // API
-    Route::get('/cookie-stats/data', [CookieConsentController::class, 'getStats'])->name('cookie.stats.data');
-    Route::get('/cookie-export', [CookieConsentController::class, 'export'])->name('cookie.export');
     
     // Profilo
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
@@ -130,12 +111,4 @@ Route::middleware(['auth:admin'])->prefix('admin')->name('admin.')->group(functi
         Route::get('/', [SettingsController::class, 'index'])->name('index');
         Route::post('/', [SettingsController::class, 'store'])->name('store');
     });
-});
-
-// Redirect da /admin a /admin/dashboard se autenticato, altrimenti a /admin/login
-Route::get('/admin', function () {
-    if (Auth::guard('admin')->check()) {
-        return redirect()->route('admin.dashboard');
-    }
-    return redirect()->route('admin.login');
 });
