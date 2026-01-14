@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Cache; // AGGIUNGI QUESTA RIGA
 use Inertia\Inertia;
 
 class AuthAdminController extends Controller
@@ -41,7 +42,6 @@ class AuthAdminController extends Controller
             return back()->withErrors($validator)->withInput();
         }
         
-        // Usa il modello Admin
         $admin = Admin::where('email', $request->email)->first();
         
         if (!$admin) {
@@ -52,7 +52,6 @@ class AuthAdminController extends Controller
             return back()->withErrors(['email' => 'Account disattivato'])->withInput();
         }
         
-        // ATTENTO: Qui usiamo la guardia 'admin' e non passiamo is_active
         if (Auth::guard('admin')->attempt(
             [
                 'email' => $request->email, 
@@ -64,6 +63,9 @@ class AuthAdminController extends Controller
             
             $admin->last_login_at = now();
             $admin->save();
+            
+            // Aggiungi l'admin alla cache online immediatamente
+            Cache::put('admin-online-' . $admin->id, now(), now()->addMinutes(2));
             
             return redirect()->route('admin.dashboard')
                 ->with('success', 'Accesso eseguito con successo');
@@ -78,7 +80,6 @@ class AuthAdminController extends Controller
     
     public function showRegisterForm()
     {
-        // Se già loggato, vai alla dashboard
         if (Auth::guard('admin')->check()) {
             return redirect()->route('admin.dashboard');
         }
@@ -96,10 +97,10 @@ class AuthAdminController extends Controller
                 'string',
                 'min:8',
                 'confirmed',
-                'regex:/[a-z]/',      // almeno una lettera minuscola
-                'regex:/[A-Z]/',      // almeno una lettera maiuscola  
-                'regex:/[0-9]/',      // almeno un numero
-                'regex:/[@$!%*#?&]/', // almeno un carattere speciale
+                'regex:/[a-z]/',
+                'regex:/[A-Z]/',  
+                'regex:/[0-9]/',
+                'regex:/[@$!%*#?&]/',
             ],
         ], [
             'name.required' => 'Il nome è obbligatorio',
@@ -131,6 +132,9 @@ class AuthAdminController extends Controller
             ]);
             
             Auth::guard('admin')->login($admin);
+            
+            // Aggiungi l'admin alla cache online immediatamente
+            Cache::put('admin-online-' . $admin->id, now(), now()->addMinutes(2));
             
             return redirect()->route('admin.dashboard')
                 ->with('success', 'Registrazione completata con successo!');
