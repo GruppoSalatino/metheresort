@@ -1524,7 +1524,7 @@ const DashboardAdmin = () => {
                                                             </tr>
                                                         </thead>
                                                         <tbody>
-                                                            {users.slice(0, 5).map((user, index) => (
+                                                            {recentRegularUsers.map((user, index) => (
                                                                 <tr key={user.id}>
                                                                     <td className="text-muted">{index + 1}</td>
                                                                     <td>
