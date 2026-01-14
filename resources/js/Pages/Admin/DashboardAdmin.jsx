@@ -1409,17 +1409,53 @@ const DashboardAdmin = () => {
                             {/* Stats Cards: layout a colonne più fluido */}
                             <div className="row g-3 mb-2 text-center">
                                 {[
-                                    { label: 'Utenti Totali', value: stats.totalUsers, icon: 'bi-people-fill', bg: 'bg-primary' },
-                                    { label: 'Utenti Attivi', value: stats.activeUsers, icon: 'bi-person-check-fill', bg: 'bg-success' },
-                                    { label: 'Amministratori', value: stats.adminUsers, icon: 'bi-shield-fill', bg: 'bg-danger' },
+                                    { 
+                                        label: 'Utenti Totali', 
+                                        value: stats.totalUsers, 
+                                        icon: 'bi-people-fill', 
+                                        bg: 'bg-primary',
+                                        description: 'Utenti registrati'
+                                    },
+                                    { 
+                                        label: 'Amministratori', 
+                                        value: stats.adminUsers, 
+                                        icon: 'bi-shield-check', 
+                                        bg: 'bg-success',
+                                        description: 'Admin totali'
+                                    },
+                                    { 
+                                        label: 'Admin Attivi', 
+                                        value: stats.activeAdmins, 
+                                        icon: 'bi-shield-fill', 
+                                        bg: 'bg-info',
+                                        description: 'Online ora'
+                                    },
+                                    { 
+                                        label: 'Admin Inattivi', 
+                                        value: stats.inactiveAdmins, 
+                                        icon: 'bi-shield-x', 
+                                        bg: 'bg-warning',
+                                        description: 'Non attivi'
+                                    },
+                                    { 
+                                        label: 'Utenti Attivi', 
+                                        value: stats.activeUsers, 
+                                        icon: 'bi-person-check-fill', 
+                                        bg: 'bg-purple',
+                                        description: 'Utenti attivi'
+                                    }
                                 ].map((stat, idx) => (
                                     <div key={idx} className="col-12 col-sm-6 col-md-4 col-lg-2-4">
-                                        <div className="card shadow-sm py-4">
-                                            <div className={`mx-auto ${stat.bg} text-white rounded-circle d-flex align-items-center justify-content-center mb-3`} style={{ width: '60px', height: '60px' }}>
-                                                <i className={`bi ${stat.icon} fs-3`}></i>
+                                        <div className="card shadow-sm border-0 h-100">
+                                            <div className="card-body p-3 p-md-4 text-center">
+                                                <div className={`${stat.bg} rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3`} 
+                                                    style={{ width: '60px', height: '60px' }}>
+                                                    <i className={`bi ${stat.icon} fs-3 text-white`}></i>
+                                                </div>
+                                                <h3 className="fw-bold mb-1">{stat.value}</h3>
+                                                <h6 className="fw-semibold mb-1">{stat.label}</h6>
+                                                <small className="text-muted">{stat.description}</small>
                                             </div>
-                                            <h4 className="fw-bold mb-1">{stat.value}</h4>
-                                            <small className="text-muted">{stat.label}</small>
                                         </div>
                                     </div>
                                 ))}
