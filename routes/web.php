@@ -8,7 +8,6 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminOnlineStatusController;
-use App\Http\Controllers\CookieConsentController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -58,10 +57,10 @@ Route::middleware('auth')->group(function () {
 });
 
 // --- COOKIE CONSENT (PUBBLICO) ---
-Route::middleware(['web'])->group(function () {
-    Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
-    Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
-});
+// Route::middleware(['web'])->group(function () {
+//     Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
+//     Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
+// });
 
 // --- ADMIN - ROTTE PUBBLICHE ---
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -73,23 +72,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/register-admin', [AuthAdminController::class, 'showRegisterForm'])->name('register');
     Route::post('/register-admin', [AuthAdminController::class, 'register'])->name('register.submit');
     
-    // API PUBBLICHE (per SSR o test)
-    Route::get('/api/health', fn () => response()->json(['status' => 'online', 'timestamp' => now()]));
-    
-    // API PER ONLINE STATUS (ACCESSIBILI SOLO AD AUTHENTICATED ADMINS)
-    // API PER DEBUG (senza auth per test)
-    Route::get('/api/debug-status', [AdminOnlineStatusController::class, 'simpleStatus']);
-    
-    // API PER ONLINE STATUS (ACCESSIBILI SOLO AD AUTHENTICATED ADMINS)
-    Route::middleware(['auth:admin'])->prefix('api')->name('api.')->group(function () {
-        Route::get('/online-status', [AdminOnlineStatusController::class, 'getOnlineAdmins'])->name('online.status');
-        Route::post('/heartbeat', [AdminOnlineStatusController::class, 'heartbeat'])->name('heartbeat');
-        Route::get('/simple-status', [AdminOnlineStatusController::class, 'simpleStatus'])->name('simple.status');
-    });
+    // API DEBUG PUBBLICHE
+    Route::get('/api/debug', [AdminOnlineStatusController::class, 'debug'])->name('api.debug');
 });
 
-// --- ADMIN - ROTTE PROTETTE ---
-Route::middleware(['auth:admin', \App\Http\Middleware\TrackAdminActivity::class])->prefix('admin')->name('admin.')->group(function () {
+// --- ADMIN - ROTTE PROTETTE (solo per admin autenticati) ---
+Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->prefix('admin')->name('admin.')->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
     
@@ -101,6 +89,13 @@ Route::middleware(['auth:admin', \App\Http\Middleware\TrackAdminActivity::class]
     
     // Profilo
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
+    
+    // API ONLINE STATUS (protette)
+    Route::prefix('api')->name('api.')->group(function () {
+        Route::get('/online-status', [AdminOnlineStatusController::class, 'getOnlineAdmins'])->name('online.status');
+        Route::post('/heartbeat', [AdminOnlineStatusController::class, 'heartbeat'])->name('heartbeat');
+        Route::get('/simple-status', [AdminOnlineStatusController::class, 'simpleStatus'])->name('simple.status');
+    });
     
     // Gestione utenti normali
     Route::prefix('users')->name('users.')->group(function () {

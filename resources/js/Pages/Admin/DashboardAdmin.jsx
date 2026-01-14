@@ -111,102 +111,114 @@ const DashboardAdmin = () => {
     useEffect(() => {
         let intervalId;
         let heartbeatInterval;
-        let isMounted = true;
-
+        
+        // Funzione per ottenere CSRF token
         const getCsrfToken = () => {
-            return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || 
-                document.querySelector('input[name="_token"]')?.value ||
-                '';
+            return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
         };
-
-        const fetchOnlineAdmins = async () => {
+        
+        // Funzione per aggiornare lo stato online
+        const updateOnlineStatus = async () => {
+            if (!auth?.user?.id) return;
+            
             try {
-                if (!isMounted) return;
-                
+                console.log('Chiamando /admin/api/online-status...');
                 const response = await fetch('/admin/api/online-status', {
                     method: 'GET',
                     headers: {
                         'Accept': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest',
                     },
-                    credentials: 'same-origin'
+                    credentials: 'include' // IMPORTANTE: include cookies per auth
                 });
-
-                if (!isMounted) return;
-
+                
+                console.log('Response status:', response.status);
+                
                 if (response.ok) {
                     const data = await response.json();
-                    if (isMounted && data.onlineAdmins) {
+                    console.log('Online status data:', data);
+                    if (data.success && data.onlineAdmins) {
                         setOnlineAdmins(data.onlineAdmins);
+                    }
+                } else {
+                    console.error('Errore API:', response.status, response.statusText);
+                    // Fallback
+                    if (auth?.user?.id) {
+                        setOnlineAdmins([auth.user.id]);
                     }
                 }
             } catch (error) {
-                console.error('Errore nel fetch online admins:', error);
-                // Fallback: se l'API non risponde, considera solo l'admin corrente
-                if (isMounted && auth?.user?.id) {
+                console.error('Errore update online status:', error);
+                // Fallback: usa l'utente corrente
+                if (auth?.user?.id) {
                     setOnlineAdmins([auth.user.id]);
                 }
             }
         };
-
+        
+        // Funzione per inviare heartbeat
         const sendHeartbeat = async () => {
+            if (!auth?.user?.id) return;
+            
             try {
                 const csrfToken = getCsrfToken();
-                await fetch('/admin/api/heartbeat', {
+                console.log('Invio heartbeat con CSRF:', csrfToken ? 'Presente' : 'Mancante');
+                
+                const response = await fetch('/admin/api/heartbeat', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'X-CSRF-TOKEN': csrfToken,
                         'X-Requested-With': 'XMLHttpRequest',
                     },
-                    credentials: 'same-origin',
-                    body: JSON.stringify({ userId: auth?.user?.id })
+                    credentials: 'include',
+                    body: JSON.stringify({})
                 });
+                
+                console.log('Heartbeat response status:', response.status);
+                
+                if (!response.ok) {
+                    console.error('Errore heartbeat:', response.status, response.statusText);
+                }
             } catch (error) {
-                console.error('Heartbeat error:', error);
+                console.error('Errore heartbeat:', error);
             }
         };
-
-        const setupHeartbeat = () => {
-            // Invia heartbeat immediatamente e poi ogni 60 secondi
-            if (auth?.user?.id) {
-                sendHeartbeat();
-                heartbeatInterval = setInterval(sendHeartbeat, 60000);
-            }
-
-            return () => {
-                if (heartbeatInterval) clearInterval(heartbeatInterval);
-            };
-        };
-
-        if (auth?.user?.id) {
-            // Setup iniziale
-            fetchOnlineAdmins();
-            setupHeartbeat();
+        
+        // Inizializza
+        if (auth?.user?.id && auth.user.is_admin) {
+            console.log('Setup online status per admin:', auth.user.id);
             
-            // Polling ogni 30 secondi
-            intervalId = setInterval(fetchOnlineAdmins, 30000);
-
-            // Gestione visibilità pagina
+            // Prima chiamata con delay per attendere il caricamento della pagina
+            setTimeout(() => {
+                updateOnlineStatus();
+                sendHeartbeat();
+            }, 1000);
+            
+            // Setup intervalli
+            intervalId = setInterval(updateOnlineStatus, 30000); // Ogni 30 secondi
+            heartbeatInterval = setInterval(sendHeartbeat, 60000); // Ogni 60 secondi
+            
+            // Aggiorna quando la pagina diventa visibile
             const handleVisibilityChange = () => {
                 if (document.visibilityState === 'visible') {
-                    fetchOnlineAdmins();
-                    if (auth?.user?.id) {
-                        sendHeartbeat();
-                    }
+                    console.log('Pagina visibile, aggiorno stato online');
+                    updateOnlineStatus();
+                    sendHeartbeat();
                 }
             };
-
+            
             document.addEventListener('visibilitychange', handleVisibilityChange);
-
+            
+            // Cleanup
             return () => {
-                isMounted = false;
+                console.log('Cleanup online status');
                 if (intervalId) clearInterval(intervalId);
                 if (heartbeatInterval) clearInterval(heartbeatInterval);
                 document.removeEventListener('visibilitychange', handleVisibilityChange);
             };
         }
-    }, [auth?.user?.id]);
+    }, [auth?.user?.id, auth?.user?.is_admin]);
 
     useEffect(() => {
         if (typeof window !== 'undefined') {

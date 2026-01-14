@@ -41,9 +41,15 @@ return [
             'provider' => 'users',
         ],
 
-        'admin' => [
+        'api' => [
+            'driver' => 'token',
+            'provider' => 'users',
+            'hash' => false,
+        ],
+
+        'admin' => [ 
             'driver' => 'session',
-            'provider' => 'admins',
+            'provider' => 'users',
         ],
     ],
 

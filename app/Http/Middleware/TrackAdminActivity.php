@@ -9,15 +9,14 @@ use Illuminate\Support\Facades\Cache;
 
 class TrackAdminActivity
 {
-    /**
-     * Handle an incoming request.
-     */
     public function handle(Request $request, Closure $next)
     {
         $response = $next($request);
         
-        if (Auth::check() && Auth::user()->is_admin) {
-            $userId = Auth::id();
+        // Usa la guardia 'admin'
+        if (Auth::guard('admin')->check()) {
+            $admin = Auth::guard('admin')->user();
+            $userId = $admin->id;
             
             // Memorizza ultima attività
             Cache::put('user-online-' . $userId, now(), now()->addMinutes(5));

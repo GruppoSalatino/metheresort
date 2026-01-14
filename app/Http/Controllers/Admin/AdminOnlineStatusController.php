@@ -12,35 +12,62 @@ use Illuminate\Support\Facades\Log;
 class AdminOnlineStatusController extends Controller
 {
     /**
+     * API Debug pubblica - test endpoint
+     */
+    public function debug(Request $request)
+    {
+        return response()->json([
+            'success' => true,
+            'message' => 'API Admin Online Status - Debug',
+            'timestamp' => now()->toISOString(),
+            'debug' => [
+                'php_version' => PHP_VERSION,
+                'laravel_version' => app()->version(),
+                'cache_driver' => config('cache.default'),
+                'session_driver' => config('session.driver'),
+                'admin_authenticated' => Auth::guard('admin')->check(),
+                'user_id' => Auth::guard('admin')->check() ? Auth::guard('admin')->id() : null,
+                'is_admin' => Auth::guard('admin')->check() ? Auth::guard('admin')->user()->is_admin : false,
+                'web_authenticated' => Auth::check(),
+                'web_user_id' => Auth::check() ? Auth::id() : null,
+                'request_ip' => $request->ip(),
+                'request_method' => $request->method(),
+                'request_url' => $request->fullUrl()
+            ]
+        ]);
+    }
+    
+    /**
      * Ottieni la lista degli admin online
      */
     public function getOnlineAdmins(Request $request)
     {
         try {
-            Log::info('API getOnlineAdmins chiamata', [
-                'user_id' => $request->user() ? $request->user()->id : null,
-                'is_admin' => $request->user() ? $request->user()->is_admin : false,
-                'ip' => $request->ip()
-            ]);
-            
-            // Per sicurezza, controlla che l'utente sia admin
-            if (!$request->user() || !$request->user()->is_admin) {
+            // Usa la guardia 'admin' invece di 'web'
+            if (!Auth::guard('admin')->check()) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Accesso non autorizzato',
+                    'message' => 'Admin non autenticato',
                     'onlineAdmins' => []
-                ], 403);
+                ], 401);
             }
             
-            // Per ora, ritorna solo l'admin corrente come online
-            $currentUserId = $request->user()->id;
+            $admin = Auth::guard('admin')->user();
+            $currentUserId = $admin->id;
+            
+            Log::info('AdminOnlineStatus: getOnlineAdmins chiamata', [
+                'user_id' => $currentUserId,
+                'user_name' => $admin->name,
+                'is_admin' => $admin->is_admin,
+                'ip' => $request->ip()
+            ]);
             
             // Memorizza nella cache che l'admin corrente è online
             Cache::put('user-online-' . $currentUserId, now(), now()->addMinutes(5));
             
             // Recupera tutti gli admin
             $admins = User::where('is_admin', true)
-                ->select('id', 'name', 'email', 'is_active')
+                ->select('id', 'name', 'email', 'is_active', 'last_login_at')
                 ->get();
             
             $onlineAdmins = [];
@@ -60,8 +87,9 @@ class AdminOnlineStatusController extends Controller
                 Cache::put('user-online-' . $currentUserId, now(), now()->addMinutes(5));
             }
             
-            Log::info('Online admins trovati', [
+            Log::info('AdminOnlineStatus: online admins trovati', [
                 'onlineAdmins' => $onlineAdmins,
+                'total_admins' => $admins->count(),
                 'current_user_id' => $currentUserId
             ]);
             
@@ -72,21 +100,27 @@ class AdminOnlineStatusController extends Controller
                 'isOnline' => in_array($currentUserId, $onlineAdmins),
                 'totalAdmins' => $admins->count(),
                 'activeAdmins' => $admins->where('is_active', true)->count(),
-                'timestamp' => now()->toISOString()
+                'inactiveAdmins' => $admins->where('is_active', false)->count(),
+                'timestamp' => now()->toISOString(),
+                'cache_info' => [
+                    'driver' => config('cache.default'),
+                    'online_count' => count($onlineAdmins)
+                ]
             ]);
             
         } catch (\Exception $e) {
-            Log::error('Errore in getOnlineAdmins', [
+            Log::error('AdminOnlineStatus: errore in getOnlineAdmins', [
                 'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
+                'trace' => $e->getTraceAsString(),
+                'user_id' => Auth::guard('admin')->check() ? Auth::guard('admin')->id() : null
             ]);
             
-            // Fallback: ritorna solo l'admin corrente
-            $currentUserId = $request->user() ? $request->user()->id : null;
+            // Fallback: ritorna solo l'admin corrente se autenticato
+            $currentUserId = Auth::guard('admin')->check() ? Auth::guard('admin')->id() : null;
             
             return response()->json([
                 'success' => false,
-                'message' => 'Errore nel recupero dello stato online: ' . $e->getMessage(),
+                'message' => 'Errore temporaneo del server',
                 'onlineAdmins' => $currentUserId ? [$currentUserId] : [],
                 'currentUserId' => $currentUserId,
                 'isOnline' => true,
@@ -101,33 +135,44 @@ class AdminOnlineStatusController extends Controller
     public function heartbeat(Request $request)
     {
         try {
-            if (!$request->user() || !$request->user()->is_admin) {
+            // Usa la guardia 'admin'
+            if (!Auth::guard('admin')->check()) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Accesso non autorizzato'
-                ], 403);
+                    'message' => 'Admin non autenticato'
+                ], 401);
             }
             
-            $userId = $request->user()->id;
+            $admin = Auth::guard('admin')->user();
+            $userId = $admin->id;
             
-            // Memorizza l'ultima attività
+            // Memorizza l'ultima attività nella cache
             Cache::put('user-online-' . $userId, now(), now()->addMinutes(5));
+            
+            // Log per debug
+            Log::debug('AdminOnlineStatus: heartbeat ricevuto', [
+                'user_id' => $userId,
+                'user_name' => $admin->name,
+                'timestamp' => now()->toISOString()
+            ]);
             
             return response()->json([
                 'success' => true,
                 'message' => 'Heartbeat ricevuto',
                 'user_id' => $userId,
-                'timestamp' => now()->toISOString()
+                'timestamp' => now()->toISOString(),
+                'cache_key' => 'user-online-' . $userId
             ]);
+            
         } catch (\Exception $e) {
-            Log::error('Errore in heartbeat', [
+            Log::error('AdminOnlineStatus: errore in heartbeat', [
                 'error' => $e->getMessage(),
-                'user_id' => $request->user() ? $request->user()->id : null
+                'user_id' => Auth::guard('admin')->check() ? Auth::guard('admin')->id() : null
             ]);
             
             return response()->json([
                 'success' => false,
-                'message' => 'Errore heartbeat'
+                'message' => 'Errore temporaneo del server'
             ], 500);
         }
     }
@@ -137,7 +182,9 @@ class AdminOnlineStatusController extends Controller
      */
     public function simpleStatus(Request $request)
     {
-        $currentUserId = $request->user() ? $request->user()->id : null;
+        $adminAuthenticated = Auth::guard('admin')->check();
+        $currentUserId = $adminAuthenticated ? Auth::guard('admin')->id() : null;
+        $admin = $adminAuthenticated ? Auth::guard('admin')->user() : null;
         
         return response()->json([
             'success' => true,
@@ -145,9 +192,13 @@ class AdminOnlineStatusController extends Controller
             'currentUserId' => $currentUserId,
             'isOnline' => true,
             'timestamp' => now()->toISOString(),
-            'debug' => [
-                'authenticated' => (bool) $request->user(),
-                'is_admin' => $request->user() ? $request->user()->is_admin : false
+            'auth_info' => [
+                'admin_authenticated' => $adminAuthenticated,
+                'user_id' => $currentUserId,
+                'is_admin' => $admin ? $admin->is_admin : false,
+                'user_name' => $admin ? $admin->name : null,
+                'session_id' => session()->getId(),
+                'guard_used' => 'admin'
             ]
         ]);
     }
