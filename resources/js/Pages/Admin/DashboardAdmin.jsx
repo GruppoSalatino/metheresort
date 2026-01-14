@@ -129,7 +129,7 @@ const DashboardAdmin = () => {
                         'Accept': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest',
                     },
-                    credentials: 'include' // IMPORTANTE: include cookies per auth
+                    credentials: 'include'
                 });
                 
                 console.log('Response status:', response.status);
@@ -142,7 +142,7 @@ const DashboardAdmin = () => {
                     }
                 } else {
                     console.error('Errore API:', response.status, response.statusText);
-                    // Fallback
+                    // Fallback: usa solo l'admin corrente come online
                     if (auth?.user?.id) {
                         setOnlineAdmins([auth.user.id]);
                     }
@@ -156,7 +156,7 @@ const DashboardAdmin = () => {
             }
         };
         
-        // Funzione per inviare heartbeat
+        // Funzione per inviare heartbeat - Mantiene lo stato online
         const sendHeartbeat = async () => {
             if (!auth?.user?.id) return;
             
@@ -185,8 +185,8 @@ const DashboardAdmin = () => {
             }
         };
         
-        // Inizializza
-        if (auth?.user?.id && auth.user.is_admin) {
+        // Inizializza - MODIFICA QUESTA PARTE
+        if (auth?.user?.id) { // Rimuovi la condizione auth.user.is_admin
             console.log('Setup online status per admin:', auth.user.id);
             
             // Prima chiamata con delay per attendere il caricamento della pagina
@@ -210,15 +210,72 @@ const DashboardAdmin = () => {
             
             document.addEventListener('visibilitychange', handleVisibilityChange);
             
+            // Invia heartbeat anche quando l'utente interagisce con la pagina
+            const handleUserActivity = () => {
+                sendHeartbeat();
+            };
+            
+            window.addEventListener('mousemove', handleUserActivity);
+            window.addEventListener('keydown', handleUserActivity);
+            window.addEventListener('click', handleUserActivity);
+            
             // Cleanup
             return () => {
                 console.log('Cleanup online status');
                 if (intervalId) clearInterval(intervalId);
                 if (heartbeatInterval) clearInterval(heartbeatInterval);
                 document.removeEventListener('visibilitychange', handleVisibilityChange);
+                window.removeEventListener('mousemove', handleUserActivity);
+                window.removeEventListener('keydown', handleUserActivity);
+                window.removeEventListener('click', handleUserActivity);
             };
         }
-    }, [auth?.user?.id, auth?.user?.is_admin]);
+    }, [auth?.user?.id]);
+
+    //  useEffect per gestire quando l'utente chiude la pagina
+    useEffect(() => {
+        const handleBeforeUnload = () => {
+            // Quando l'utente chiude la pagina, invia una richiesta per segnalare che sta uscendo
+            navigator.sendBeacon?.('/admin/api/heartbeat?exit=true');
+        };
+
+        window.addEventListener('beforeunload', handleBeforeUnload);
+
+        return () => {
+            window.removeEventListener('beforeunload', handleBeforeUnload);
+        };
+    }, []);
+
+    // Gestione dell'uscita dalla pagina
+    useEffect(() => {
+        const sendExitSignal = async () => {
+            try {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+                await fetch('/admin/api/heartbeat?exit=true', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                    },
+                    body: JSON.stringify({ exit: true }),
+                    keepalive: true // Important for beforeunload
+                });
+            } catch (error) {
+                console.error('Errore invio exit signal:', error);
+            }
+        };
+
+        const handleBeforeUnload = (event) => {
+            // Non bloccare la chiusura, solo invia il segnale
+            sendExitSignal();
+        };
+
+        window.addEventListener('beforeunload', handleBeforeUnload);
+
+        return () => {
+            window.removeEventListener('beforeunload', handleBeforeUnload);
+        };
+    }, []);
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -1535,18 +1592,18 @@ const DashboardAdmin = () => {
                                         description: 'Admin registrati'
                                     },
                                     { 
-                                        label: 'Admin Attivi', 
-                                        value: admins.filter(admin => admin.is_active).length,  // Conta gli admin attivi
-                                        icon: 'bi-shield-fill', 
-                                        bg: 'bg-info',
-                                        description: 'Account attivi'
+                                        label: 'Admin Online', 
+                                        value: onlineAdmins.length,
+                                        icon: 'bi-wifi', 
+                                        bg: 'bg-success',
+                                        description: 'Attualmente nel pannello'
                                     },
                                     { 
-                                        label: 'Admin Inattivi', 
-                                        value: admins.filter(admin => !admin.is_active).length,  // Conta gli admin inattivi
-                                        icon: 'bi-shield-x', 
-                                        bg: 'bg-warning',
-                                        description: 'Account disattivati'
+                                        label: 'Admin Offline', 
+                                        value: admins.length - onlineAdmins.length,
+                                        icon: 'bi-wifi-off', 
+                                        bg: 'bg-secondary',
+                                        description: 'Non nel pannello'
                                     },
                                 ].map((stat, idx) => (
                                     <div key={idx} className="col-12 col-sm-6 col-md-4 col-lg-3">
@@ -1835,6 +1892,10 @@ const DashboardAdmin = () => {
                         <div className="card border-0 shadow-sm">
                             <div className="card-header">
                                 <h5 className="mb-0">Amministratori ({admins.length})</h5>
+                                <small className="text-muted">
+                                    <i className="bi bi-info-circle me-1"></i>
+                                    Stati aggiornati in tempo reale
+                                </small>
                             </div>
                             <div className="card-body p-0">
                                 {admins.length === 0 ? ( 
@@ -1884,7 +1945,7 @@ const DashboardAdmin = () => {
                                                                     <div>
                                                                         <div className="fw-medium">{admin.name}</div>
                                                                         {isCurrentUser && (
-                                                                            <small className="text-primary">(Tu)</small>
+                                                                            <small className="text-primary fw-bold">(Tu)</small>
                                                                         )}
                                                                     </div>
                                                                 </div>
@@ -1893,24 +1954,26 @@ const DashboardAdmin = () => {
                                                                 {admin.email}
                                                             </td>
                                                             <td>
-                                                                {/* Stato Attivo/Inattivo */}
                                                                 <div className="d-flex flex-column gap-1">
+                                                                    {/* Stato Attivo/Inattivo */}
                                                                     <span className={`badge ${admin.is_active ? 'bg-success' : 'bg-secondary'}`}>
                                                                         {admin.is_active ? 'Attivo' : 'Inattivo'}
+                                                                        {!admin.is_active && ' (Disattivato)'}
                                                                     </span>
                                                                     
                                                                     {/* Stato Online/Offline */}
                                                                     <div className="d-flex align-items-center gap-1">
-                                                                        <span className={`badge ${isOnline ? 'bg-success' : 'bg-secondary'} badge-sm`}>
-                                                                            <i className="bi bi-circle-fill me-1" style={{ fontSize: '6px' }}></i>
-                                                                            {isOnline ? 'Online' : 'Offline'}
+                                                                        <span className={`badge ${isOnline ? 'bg-success' : 'bg-secondary'}`}>
+                                                                            <i className={`bi ${isOnline ? 'bi-circle-fill' : 'bi-circle'} me-1`} style={{ fontSize: '6px' }}></i>
+                                                                            {isOnline ? 'Online nel pannello' : 'Offline'}
                                                                         </span>
                                                                         
-                                                                        {/* Indicatore dell'utente corrente */}
+                                                                        {/* Indicatore tempo reale */}
                                                                         {isCurrentUser && isOnline && (
-                                                                            <small className="text-success">
-                                                                                <i className="bi bi-check-circle"></i>
-                                                                            </small>
+                                                                            <span className="badge bg-info">
+                                                                                <i className="bi bi-broadcast me-1"></i>
+                                                                                Connesso
+                                                                            </span>
                                                                         )}
                                                                     </div>
                                                                 </div>
@@ -1942,7 +2005,45 @@ const DashboardAdmin = () => {
                                             <i className="bi bi-person-check me-1"></i>
                                             Attivi: {admins.filter(a => a.is_active).length}
                                         </span>
+                                        <span className="ms-2">
+                                            <i className="bi bi-person-x me-1"></i>
+                                            Inattivi: {admins.filter(a => !a.is_active).length}
+                                        </span>
                                     </small>
+                                    <button 
+                                        className="btn btn-sm btn-outline-primary"
+                                        onClick={() => {
+                                            const updateOnlineStatus = async () => {
+                                                try {
+                                                    const response = await fetch('/admin/api/online-status', {
+                                                        method: 'GET',
+                                                        headers: {
+                                                            'Accept': 'application/json',
+                                                            'X-Requested-With': 'XMLHttpRequest',
+                                                        },
+                                                        credentials: 'include'
+                                                    });
+                                                    
+                                                    if (response.ok) {
+                                                        const data = await response.json();
+                                                        if (data.success && data.onlineAdmins) {
+                                                            setOnlineAdmins(data.onlineAdmins);
+                                                            toast.success("Stato online aggiornato", {
+                                                                position: "top-right",
+                                                                autoClose: 2000,
+                                                            });
+                                                        }
+                                                    }
+                                                } catch (error) {
+                                                    console.error('Errore aggiornamento:', error);
+                                                }
+                                            };
+                                            updateOnlineStatus();
+                                        }}
+                                    >
+                                        <i className="bi bi-arrow-clockwise"></i>
+                                        Aggiorna
+                                    </button>
                                 </div>
                             </div>
                         </div>

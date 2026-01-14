@@ -149,6 +149,14 @@ class AuthAdminController extends Controller
     
     public function logout(Request $request)
     {
+        $adminId = Auth::guard('admin')->id();
+        
+        // Rimuovi dalla cache quando l'admin fa logout
+        if ($adminId) {
+            Cache::forget('admin-online-' . $adminId);
+            Cache::forget('admin-activity-' . $adminId);
+        }
+        
         Auth::guard('admin')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
