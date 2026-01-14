@@ -72,6 +72,7 @@ const DashboardAdmin = () => {
         newPassword: '',
         newPassword_confirmation: ''
     });
+    const [onlineAdmins, setOnlineAdmins] = useState([]);
 
     const processedUsersRef = useRef(new Set());
 
@@ -106,11 +107,44 @@ const DashboardAdmin = () => {
         }
     }, []);
 
+    // useEffect per determinare gli admin online
+    useEffect(() => {
+        // Per semplicità, consideriamo solo l'admin corrente come online
+        if (auth?.user?.id) {
+            setOnlineAdmins([auth.user.id]);
+        }
+    }, [auth?.user?.id]);
+
+
     useEffect(() => {
         if (typeof window !== 'undefined') {
             localStorage.setItem('deletedEvents', JSON.stringify(deletedEvents));
         }
     }, [deletedEvents]);
+
+    const getAdminStatus = (admin) => {
+        if (admin.id === auth?.user?.id) {
+            return {
+                badge: 'bg-success',
+                text: 'Online',
+                description: 'Tu (online)'
+            };
+        }
+        
+        if (admin.is_active) {
+            return {
+                badge: 'bg-success',
+                text: 'Attivo',
+                description: 'Account attivo'
+            };
+        }
+        
+        return {
+            badge: 'bg-secondary',
+            text: 'Inattivo',
+            description: 'Account disattivato'
+        };
+    };
 
     const handleTabChange = (tab) => {
         setActiveTab(tab);
@@ -957,12 +991,12 @@ const DashboardAdmin = () => {
     }, []);
     
     const stats = {
-        totalUsers: regularUsers.length,
-        adminUsers: adminUsers.length,
-        activeUsers: regularUsers.length,
-        totalRegularUsers: regularUsers.length,
-        activeAdmins: adminUsers.filter(admin => admin.is_active).length,
-        inactiveAdmins: adminUsers.filter(admin => !admin.is_active).length
+        totalUsers: users.length,
+        adminUsers: admins.length,
+        activeUsers: users.length,
+        onlineAdmins: 1, 
+        activeAdmins: admins.filter(admin => admin.is_active).length,
+        inactiveAdmins: admins.filter(admin => !admin.is_active).length
     };
     
     const showHamburger = windowWidth < 768;
@@ -1406,46 +1440,39 @@ const DashboardAdmin = () => {
                     {/* Dashboard Tab */}
                     {activeTab === "dashboard" && (
                         <>
-                            {/* Stats Cards: layout a colonne più fluido */}
-                            <div className="row g-3 mb-2 text-center">
+                            {/* Stats Cards */}
+                            <div className="row g-3 mb-4">
                                 {[
                                     { 
                                         label: 'Utenti Totali', 
-                                        value: stats.totalUsers, 
+                                        value: users.length,  // CORRETTO: usa users direttamente
                                         icon: 'bi-people-fill', 
                                         bg: 'bg-primary',
                                         description: 'Utenti registrati'
                                     },
                                     { 
                                         label: 'Amministratori', 
-                                        value: stats.adminUsers, 
+                                        value: admins.length,  // CORRETTO: usa admins direttamente
                                         icon: 'bi-shield-check', 
                                         bg: 'bg-success',
-                                        description: 'Admin totali'
+                                        description: 'Admin registrati'
                                     },
                                     { 
                                         label: 'Admin Attivi', 
-                                        value: stats.activeAdmins, 
+                                        value: admins.filter(admin => admin.is_active).length,  // Conta gli admin attivi
                                         icon: 'bi-shield-fill', 
                                         bg: 'bg-info',
-                                        description: 'Online ora'
+                                        description: 'Account attivi'
                                     },
                                     { 
                                         label: 'Admin Inattivi', 
-                                        value: stats.inactiveAdmins, 
+                                        value: admins.filter(admin => !admin.is_active).length,  // Conta gli admin inattivi
                                         icon: 'bi-shield-x', 
                                         bg: 'bg-warning',
-                                        description: 'Non attivi'
+                                        description: 'Account disattivati'
                                     },
-                                    { 
-                                        label: 'Utenti Attivi', 
-                                        value: stats.activeUsers, 
-                                        icon: 'bi-person-check-fill', 
-                                        bg: 'bg-purple',
-                                        description: 'Utenti attivi'
-                                    }
                                 ].map((stat, idx) => (
-                                    <div key={idx} className="col-12 col-sm-6 col-md-4 col-lg-2-4">
+                                    <div key={idx} className="col-12 col-sm-6 col-md-4 col-lg-3">
                                         <div className="card shadow-sm border-0 h-100">
                                             <div className="card-body p-3 p-md-4 text-center">
                                                 <div className={`${stat.bg} rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3`} 
@@ -1461,15 +1488,14 @@ const DashboardAdmin = () => {
                                 ))}
                             </div>
 
-
-                            {/* Tabella + Grafico: layout ottimizzato */}
+                            {/* Tabella + Grafico */}
                             <div className="row g-3">
                                 {/* Ultimi Utenti Registrati */}
                                 <div className="col-12 col-lg-7">
                                     <div className="card shadow-sm h-100">
                                         <div className="card-header d-flex justify-content-between align-items-center">
                                             <h5 className="mb-0">Ultimi Utenti Registrati</h5>
-                                            {sortedRegularUsers.length > 0 && (
+                                            {users.length > 0 && (
                                                 <button 
                                                     className="btn btn-sm btn-primary"
                                                     onClick={() => handleTabChange("users")}
@@ -1480,7 +1506,7 @@ const DashboardAdmin = () => {
                                             )}
                                         </div>
                                         <div className="card-body p-0">
-                                            {recentRegularUsers.length === 0 ? (
+                                            {users.length === 0 ? (
                                                 <div className="text-center py-4">
                                                     <i className="bi bi-people display-4 text-muted mb-3"></i>
                                                     <p className="text-muted mb-0">Nessun utente registrato</p>
@@ -1490,7 +1516,7 @@ const DashboardAdmin = () => {
                                                     <table className="table table-hover mb-0">
                                                         <thead>
                                                             <tr>
-                                                                <th>#</th>
+                                                                <th width="60">#</th>
                                                                 <th>Nome</th>
                                                                 <th className="d-none d-md-table-cell">Email</th>
                                                                 <th className="d-none d-sm-table-cell">Registrazione</th>
@@ -1498,7 +1524,7 @@ const DashboardAdmin = () => {
                                                             </tr>
                                                         </thead>
                                                         <tbody>
-                                                            {recentRegularUsers.map((user, index) => (
+                                                            {users.slice(0, 5).map((user, index) => (
                                                                 <tr key={user.id}>
                                                                     <td className="text-muted">{index + 1}</td>
                                                                     <td>
@@ -1542,7 +1568,7 @@ const DashboardAdmin = () => {
                                 <div className="col-12 col-lg-5">
                                     <div className="card shadow-sm h-100">
                                         <div className="card-header">
-                                            <h5 className="mb-0">Statistiche Utenti</h5>
+                                            <h5 className="mb-0">Statistiche Sistema</h5>
                                         </div>
                                         <div className="card-body d-flex flex-column justify-content-center">
                                             <div className="chart-labels">
@@ -1550,40 +1576,56 @@ const DashboardAdmin = () => {
                                                     <span className="color-dot bg-primary rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
                                                     <div>
                                                         <div className="fw-medium">Utenti Normali</div>
-                                                        <div className="text-muted">{stats.totalUsers} utenti</div>
+                                                        <div className="text-muted">{users.length} utenti</div>
                                                     </div>
                                                 </div>
                                                 <div className="d-flex align-items-center mb-2">
-                                                    <span className="color-dot bg-danger rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
+                                                    <span className="color-dot bg-success rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
                                                     <div>
                                                         <div className="fw-medium">Amministratori</div>
-                                                        <div className="text-muted">{stats.adminUsers} utenti</div>
+                                                        <div className="text-muted">{admins.length} amministratori</div>
+                                                    </div>
+                                                </div>
+                                                <div className="d-flex align-items-center mb-2">
+                                                    <span className="color-dot bg-info rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
+                                                    <div>
+                                                        <div className="fw-medium">Admin Attivi</div>
+                                                        <div className="text-muted">{admins.filter(admin => admin.is_active).length} attivi</div>
+                                                    </div>
+                                                </div>
+                                                <div className="d-flex align-items-center">
+                                                    <span className="color-dot bg-warning rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
+                                                    <div>
+                                                        <div className="fw-medium">Admin Inattivi</div>
+                                                        <div className="text-muted">{admins.filter(admin => !admin.is_active).length} inattivi</div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div className="mt-4 pt-3 border-top">
                                                 <div className="d-flex justify-content-between mb-2">
-                                                    <small className="text-muted">Distribuzione utenti:</small>
-                                                    <small className="text-muted">{stats.totalUsers + stats.adminUsers} totali</small>
+                                                    <small className="text-muted">Distribuzione totale:</small>
+                                                    <small className="text-muted">{users.length + admins.length} account</small>
                                                 </div>
-                                                <div className="progress" style={{ height: '10px' }}>
+                                                <div className="progress" style={{ height: '12px', borderRadius: '6px' }}>
                                                     <div 
                                                         className="progress-bar bg-primary" 
-                                                        style={{ width: `${stats.totalUsers > 0 ? (stats.totalUsers / (stats.totalUsers + stats.adminUsers)) * 100 : 0}%` }}
+                                                        style={{ width: `${users.length > 0 ? (users.length / (users.length + admins.length)) * 100 : 0}%` }}
+                                                        title={`Utenti: ${users.length}`}
                                                     ></div>
                                                     <div 
-                                                        className="progress-bar bg-danger" 
-                                                        style={{ width: `${stats.adminUsers > 0 ? (stats.adminUsers / (stats.totalUsers + stats.adminUsers)) * 100 : 0}%` }}
+                                                        className="progress-bar bg-success" 
+                                                        style={{ width: `${admins.length > 0 ? (admins.length / (users.length + admins.length)) * 100 : 0}%` }}
+                                                        title={`Amministratori: ${admins.length}`}
                                                     ></div>
                                                 </div>
                                                 <div className="d-flex justify-content-between mt-2">
                                                     <small className="text-muted">
                                                         <span className="color-dot bg-primary d-inline-block me-1 rounded-circle" style={{ width: '10px', height: '10px' }}></span>
-                                                        Utenti ({stats.totalUsers})
+                                                        Utenti ({users.length})
                                                     </small>
                                                     <small className="text-muted">
-                                                        <span className="color-dot bg-danger d-inline-block me-1 rounded-circle" style={{ width: '10px', height: '10px' }}></span>
-                                                        Admin ({stats.adminUsers})
+                                                        <span className="color-dot bg-success d-inline-block me-1 rounded-circle" style={{ width: '10px', height: '10px' }}></span>
+                                                        Admin ({admins.length})
                                                     </small>
                                                 </div>
                                             </div>
@@ -1714,54 +1756,114 @@ const DashboardAdmin = () => {
                     {/* Admins Tab */}
                     {activeTab === "admins" && (
                         <div className="card border-0 shadow-sm">
-                            <div className="card-header d-flex justify-content-between align-items-center">
-                                <h5 className="mb-0">Amministratori ({admins.length})</h5>
-                                <a href="/admin/register-admin" className="btn btn-primary btn-sm">
-                                    <i className="bi bi-plus-circle me-1"></i>
-                                    Nuovo Admin
-                                </a>
+                            <div className="card-header">
+                                <h5 className="mb-0">Amministratori ({sortedAdminUsers.length})</h5>
                             </div>
                             <div className="card-body p-0">
-                                {admins.length === 0 ? (
-                                    <div className="text-center py-4">
-                                        <p className="text-muted">Nessun amministratore registrato</p>
+                                {sortedAdminUsers.length === 0 ? (
+                                    <div className="text-center py-5">
+                                        <i className="bi bi-shield-slash display-4 text-muted mb-3"></i>
+                                        <p className="text-muted mb-0">Nessun amministratore registrato</p>
+                                        <small className="text-muted">Il sistema richiede almeno un amministratore</small>
                                     </div>
                                 ) : (
                                     <div className="table-responsive">
                                         <table className="table table-hover mb-0">
-                                            <thead>
+                                            <thead className="table-light">
                                                 <tr>
+                                                    <th width="60">#</th>
                                                     <th>Nome</th>
                                                     <th>Email</th>
-                                                    <th>Stato</th>
-                                                    <th>Registrato il</th>
+                                                    <th width="100">Stato</th>
+                                                    <th width="120">Ultimo Login</th>
+                                                    <th width="100">Registrato il</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                {admins.map((admin) => (
-                                                    <tr key={admin.id}>
-                                                        <td>
-                                                            <div className="d-flex align-items-center">
-                                                                <div className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2"
-                                                                    style={{ width: '32px', height: '32px' }}>
-                                                                    {admin.name.charAt(0).toUpperCase()}
+                                                {sortedAdminUsers.map((admin, index) => {
+                                                    const status = getAdminStatus(admin);
+                                                    return (
+                                                        <tr key={admin.id} className={admin.id === auth?.user?.id ? 'table-active' : ''}>
+                                                            <td className="text-muted">{index + 1}</td>
+                                                            <td>
+                                                                <div className="d-flex align-items-center">
+                                                                    <div 
+                                                                        className="avatar-sm me-2 rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                                                                        style={{ 
+                                                                            background: admin.id === auth?.user?.id ? '#0d6efd' : getAvatarColor(admin.id, admin.name),
+                                                                            width: '36px',
+                                                                            height: '36px'
+                                                                        }}
+                                                                    >
+                                                                        {admin.name.charAt(0).toUpperCase()}
+                                                                    </div>
+                                                                    <div>
+                                                                        <div className="fw-medium">{admin.name}</div>
+                                                                        {admin.id === auth?.user?.id && (
+                                                                            <small className="text-primary">(Tu)</small>
+                                                                        )}
+                                                                    </div>
                                                                 </div>
-                                                                {admin.name}
-                                                            </div>
-                                                        </td>
-                                                        <td>{admin.email}</td>
-                                                        <td>
-                                                            <span className={`badge ${admin.is_active ? 'bg-success' : 'bg-secondary'}`}>
-                                                                {admin.is_active ? 'Attivo' : 'Non attivo'}
-                                                            </span>
-                                                        </td>
-                                                        <td>{new Date(admin.created_at).toLocaleDateString('it-IT')}</td>
-                                                    </tr>
-                                                ))}
+                                                            </td>
+                                                            <td className="text-truncate" style={{ maxWidth: '200px' }} title={admin.email}>
+                                                                {admin.email}
+                                                            </td>
+                                                            <td>
+                                                                <span className={`badge ${status.badge}`} title={status.description}>
+                                                                    {status.text}
+                                                                </span>
+                                                                {/* Mostra "Online" solo se è l'utente corrente */}
+                                                                {admin.id === auth?.user?.id && (
+                                                                    <div className="mt-1">
+                                                                        {onlineAdmins.includes(admin.id) && (
+                                                                            <small className="text-success">
+                                                                                <i className="bi bi-circle-fill me-1" style={{ fontSize: '8px' }}></i>
+                                                                                Online
+                                                                            </small>
+                                                                        )}
+                                                                    </div>
+                                                                )}
+                                                            </td>
+                                                            <td>
+                                                                {admin.last_login_at ? (
+                                                                    <>
+                                                                        <div className="small">{new Date(admin.last_login_at).toLocaleDateString('it-IT')}</div>
+                                                                        <small className="text-muted">
+                                                                            {new Date(admin.last_login_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                        </small>
+                                                                    </>
+                                                                ) : (
+                                                                    <span className="text-muted">Mai</span>
+                                                                )}
+                                                            </td>
+                                                            <td>
+                                                                <div className="small">{new Date(admin.created_at).toLocaleDateString('it-IT')}</div>
+                                                                <small className="text-muted">
+                                                                    {new Date(admin.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                </small>
+                                                            </td>
+                                                        </tr>
+                                                    );
+                                                })}
                                             </tbody>
                                         </table>
                                     </div>
                                 )}
+                            </div>
+                            <div className="card-footer bg-white border-top-0">
+                                <div className="d-flex justify-content-between align-items-center">
+                                    <small className="text-muted">
+                                        <i className="bi bi-info-circle me-1"></i>
+                                        Mostrando {sortedAdminUsers.length} amministratori • 
+                                        <span className="text-success ms-2">
+                                            <i className="bi bi-circle-fill me-1" style={{ fontSize: '8px' }}></i>
+                                            Online: {onlineAdmins.length}
+                                        </span>
+                                    </small>
+                                    <small className="text-muted">
+                                        Per registrare un nuovo admin: <a href="/admin/register-admin">/admin/register-admin</a>
+                                    </small>
+                                </div>
                             </div>
                         </div>
                     )}
