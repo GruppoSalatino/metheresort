@@ -75,6 +75,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
     
     // API PUBBLICHE (per SSR o test)
     Route::get('/api/health', fn () => response()->json(['status' => 'online', 'timestamp' => now()]));
+    
+    // API PER ONLINE STATUS (ACCESSIBILI SOLO AD AUTHENTICATED ADMINS)
+    Route::middleware(['auth:admin', \App\Http\Middleware\TrackAdminActivity::class])->prefix('api')->name('api.')->group(function () {
+        Route::get('/online-status', [AdminOnlineStatusController::class, 'getOnlineAdmins'])->name('online.status');
+        Route::post('/heartbeat', [AdminOnlineStatusController::class, 'heartbeat'])->name('heartbeat');
+        Route::get('/online-status/stream', [AdminOnlineStatusController::class, 'streamOnlineStatus'])->name('online.status.stream');
+        Route::get('/admin-activity', [AdminOnlineStatusController::class, 'getAdminActivity'])->name('admin.activity');
+        Route::post('/reset-online-status', [AdminOnlineStatusController::class, 'resetOnlineStatus'])->name('reset.online.status');
+    });
 });
 
 // --- ADMIN - ROTTE PROTETTE ---
@@ -109,7 +118,6 @@ Route::middleware(['auth:admin', \App\Http\Middleware\TrackAdminActivity::class]
         Route::delete('/{event}/force', [DashboardAdminController::class, 'forceDelete'])->name('forceDelete');
         Route::post('/empty-trash', [DashboardAdminController::class, 'emptyTrash'])->name('emptyTrash');
         Route::get('/fix-images', [DashboardAdminController::class, 'fixExistingImages'])->name('fix.images');
-        Route::get('/api/online-admins', [AdminOnlineStatusController::class, 'getOnlineAdmins'])->name('api.online.admins');
     });
     
     // Impostazioni
@@ -117,13 +125,9 @@ Route::middleware(['auth:admin', \App\Http\Middleware\TrackAdminActivity::class]
         Route::get('/', [SettingsController::class, 'index'])->name('index');
         Route::post('/', [SettingsController::class, 'store'])->name('store');
     });
-    
-    // API ONLINE STATUS
-    Route::prefix('api')->name('api.')->group(function () {
-        Route::get('/online-status', [AdminOnlineStatusController::class, 'getOnlineAdmins'])->name('online.status');
-        Route::post('/heartbeat', [AdminOnlineStatusController::class, 'heartbeat'])->name('heartbeat');
-        Route::get('/online-status/stream', [AdminOnlineStatusController::class, 'streamOnlineStatus'])->name('online.status.stream');
-        Route::get('/admin-activity', [AdminOnlineStatusController::class, 'getAdminActivity'])->name('admin.activity');
-        Route::post('/reset-online-status', [AdminOnlineStatusController::class, 'resetOnlineStatus'])->name('reset.online.status');
-    });
 });
+
+// --- ROTTE DI FALLBACK (404) ---
+Route::fallback(function () {
+    return Inertia::render('Errors/404', ['status' => 404]);
+})->where('any', '.*');

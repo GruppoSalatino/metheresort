@@ -107,21 +107,27 @@ const DashboardAdmin = () => {
         }
     }, []);
 
-    // useEffect per determinare gli admin online - VERSIONE REALE
+    // useEffect per determinare gli admin online
     useEffect(() => {
         let intervalId;
-        let eventSource;
+        let heartbeatInterval;
         let isMounted = true;
+
+        const getCsrfToken = () => {
+            return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || 
+                document.querySelector('input[name="_token"]')?.value ||
+                '';
+        };
 
         const fetchOnlineAdmins = async () => {
             try {
                 if (!isMounted) return;
                 
-                const response = await fetch('/api/admin/online-status', {
+                const response = await fetch('/admin/api/online-status', {
                     method: 'GET',
                     headers: {
                         'Accept': 'application/json',
-                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
+                        'X-Requested-With': 'XMLHttpRequest',
                     },
                     credentials: 'same-origin'
                 });
@@ -143,46 +149,51 @@ const DashboardAdmin = () => {
             }
         };
 
-        const setupRealTimeUpdates = () => {
-            // Polling fallback
-            fetchOnlineAdmins(); // Fetch iniziale
-            intervalId = setInterval(fetchOnlineAdmins, 30000); // Polling ogni 30 secondi
+        const sendHeartbeat = async () => {
+            try {
+                const csrfToken = getCsrfToken();
+                await fetch('/admin/api/heartbeat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                        'X-Requested-With': 'XMLHttpRequest',
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ userId: auth?.user?.id })
+                });
+            } catch (error) {
+                console.error('Heartbeat error:', error);
+            }
         };
 
-        // Setup heartbeat per mantenere lo stato online dell'admin corrente
         const setupHeartbeat = () => {
-            const sendHeartbeat = async () => {
-                try {
-                    await fetch('/api/admin/heartbeat', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '',
-                        },
-                        credentials: 'same-origin',
-                        body: JSON.stringify({ userId: auth?.user?.id })
-                    });
-                } catch (error) {
-                    console.error('Heartbeat error:', error);
-                }
-            };
-
             // Invia heartbeat immediatamente e poi ogni 60 secondi
-            sendHeartbeat();
-            const heartbeatInterval = setInterval(sendHeartbeat, 60000);
+            if (auth?.user?.id) {
+                sendHeartbeat();
+                heartbeatInterval = setInterval(sendHeartbeat, 60000);
+            }
 
-            return () => clearInterval(heartbeatInterval);
+            return () => {
+                if (heartbeatInterval) clearInterval(heartbeatInterval);
+            };
         };
 
         if (auth?.user?.id) {
-            setupRealTimeUpdates();
-            const cleanupHeartbeat = setupHeartbeat();
+            // Setup iniziale
+            fetchOnlineAdmins();
+            setupHeartbeat();
+            
+            // Polling ogni 30 secondi
+            intervalId = setInterval(fetchOnlineAdmins, 30000);
 
             // Gestione visibilità pagina
             const handleVisibilityChange = () => {
                 if (document.visibilityState === 'visible') {
                     fetchOnlineAdmins();
-                    sendHeartbeat?.(); // Invia heartbeat quando la pagina diventa visibile
+                    if (auth?.user?.id) {
+                        sendHeartbeat();
+                    }
                 }
             };
 
@@ -191,8 +202,7 @@ const DashboardAdmin = () => {
             return () => {
                 isMounted = false;
                 if (intervalId) clearInterval(intervalId);
-                if (eventSource) eventSource.close();
-                cleanupHeartbeat?.();
+                if (heartbeatInterval) clearInterval(heartbeatInterval);
                 document.removeEventListener('visibilitychange', handleVisibilityChange);
             };
         }
