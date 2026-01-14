@@ -58,63 +58,70 @@ Route::middleware('auth')->group(function () {
 
 // --- COOKIE CONSENT (PUBBLICO) ---
 Route::middleware(['web'])->group(function () {
-    // Route per salvare i consensi (accesso pubblico)
     Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
-    
-    // Route API per compatibilità
     Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
 });
 
 // --- ADMIN ---
-// Login admin
+// Rotte pubbliche per il primo setup
 Route::prefix('admin')->group(function () {
-    Route::get('/login', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
-    Route::post('/login', [AuthAdminController::class, 'login']);
+    // Creazione primo admin (pubblica solo se non ci sono admin nel sistema)
+    Route::get('/register-admin', [AuthAdminController::class, 'showCreateFirstAdminForm'])->name('admin.create-first');
+    Route::post('/register-admin', [AuthAdminController::class, 'createFirstAdmin'])->name('admin.store-first');
+    
+    // Login (pubblica, ma controlla se esistono admin)
+    Route::get('/login-admin', [AuthAdminController::class, 'showLoginForm'])->name('admin.login');
+    Route::post('/login-admin', [AuthAdminController::class, 'login'])->name('admin.login.submit');
 });
 
-// Area admin protetta
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    // Dashboard principale
+// Area admin PROTETTA (tutte le route richiedono autenticazione admin)
+Route::middleware(['auth:admin', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    // Dashboard
     Route::get('/', [DashboardAdminController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
     
-    // DEBUG route per controllare eventi
-    Route::get('/check-events', [DashboardAdminController::class, 'checkEventsStatus'])->name('events.check');
+    // Registrazione nuovi admin (solo per super admin autenticati)
+    Route::get('/register-new', [AuthAdminController::class, 'showRegisterNewAdminForm'])->name('register.new.form');
+    Route::post('/register-new', [AuthAdminController::class, 'registerNewAdmin'])->name('register.new.submit');
     
-    // Logout admin
+    // Gestione admin (solo per super admin)
+    Route::prefix('admins')->name('admins.')->group(function () {
+        Route::get('/', [AuthAdminController::class, 'listAdmins'])->name('index');
+        Route::post('/{admin}/toggle-status', [AuthAdminController::class, 'toggleAdminStatus'])->name('toggleStatus');
+        Route::put('/{admin}', [AuthAdminController::class, 'updateAdmin'])->name('update');
+        Route::delete('/{admin}', [AuthAdminController::class, 'deleteAdmin'])->name('destroy');
+        Route::put('/{admin}/restore', [AuthAdminController::class, 'restoreAdmin'])->name('restore');
+    });
+    
+    // Logout
     Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
     
-    // API statistiche cookie
-    Route::get('/cookie-stats/data', [CookieConsentController::class, 'getStats'])->name('cookie.stats.data');
+    // DEBUG
+    Route::get('/check-events', [DashboardAdminController::class, 'checkEventsStatus'])->name('events.check');
     
-    // Export dati cookie
+    // API
+    Route::get('/cookie-stats/data', [CookieConsentController::class, 'getStats'])->name('cookie.stats.data');
     Route::get('/cookie-export', [CookieConsentController::class, 'export'])->name('cookie.export');
     
-    // Gestione profilo
+    // Profilo
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
     
-    // Gestione utenti
+    // Gestione utenti normali
     Route::prefix('users')->name('users.')->group(function () {
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
         Route::put('/{user}/promote', [UserController::class, 'promote'])->name('promote');
         Route::put('/{user}/demote', [UserController::class, 'demote'])->name('demote');
     });
     
-    // Gestione eventi - ROUTE CORRETTE
+    // Gestione eventi
     Route::prefix('events')->name('events.')->group(function () {
-        // Route per ottenere eventi (API)
         Route::get('/api', [DashboardAdminController::class, 'getEvents'])->name('api.index');
-        
-        // Route per gestione eventi - IMPORTANTE: CORREZIONE QUI
         Route::post('/', [DashboardAdminController::class, 'storeEvent'])->name('store');
-        Route::put('/{event}', [DashboardAdminController::class, 'updateEvent'])->name('update'); // SOLO PUT
+        Route::put('/{event}', [DashboardAdminController::class, 'updateEvent'])->name('update');
         Route::delete('/{event}', [DashboardAdminController::class, 'destroy'])->name('destroy');
-        
-        // Route per cestino
         Route::put('/{event}/restore', [DashboardAdminController::class, 'restore'])->name('restore');
         Route::delete('/{event}/force', [DashboardAdminController::class, 'forceDelete'])->name('forceDelete');
         Route::post('/empty-trash', [DashboardAdminController::class, 'emptyTrash'])->name('emptyTrash');
-        
-        // Route per fix immagini
         Route::get('/fix-images', [DashboardAdminController::class, 'fixExistingImages'])->name('fix.images');
     });
     

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Event;
 use App\Models\EventPoster;
+use App\Models\Admin;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Cache;
@@ -24,11 +25,27 @@ class DashboardAdminController extends Controller
     public function index()
     {
         try {
-            $users = User::select('id', 'name', 'email', 'is_admin', 'created_at', 'updated_at')
+            $users = User::select('id', 'name', 'email', 'created_at', 'updated_at')
                 ->orderBy('created_at', 'desc')
                 ->get();
             
-            // Recupera TUTTI gli eventi per l'admin (anche bozze e cancellati)
+            // Aggiungi questa sezione per gli amministratori
+            $admins = Admin::select('id', 'name', 'email', 'role', 'is_active', 'created_at', 'updated_at')
+                ->orderBy('created_at', 'desc')
+                ->get()
+                ->map(function ($admin) {
+                    return [
+                        'id' => $admin->id,
+                        'name' => $admin->name,
+                        'email' => $admin->email,
+                        'role' => $admin->role,
+                        'is_active' => (bool) $admin->is_active,
+                        'is_admin' => true, // Flag per identificare come admin nel frontend
+                        'created_at' => $admin->created_at,
+                        'updated_at' => $admin->updated_at,
+                    ];
+                });
+            
             $events = Event::with(['poster', 'creator', 'updater'])
                 ->whereNull('deleted_at')
                 ->orderByRaw("
@@ -98,7 +115,7 @@ class DashboardAdminController extends Controller
             
             $settings = [
                 'site_name' => Cache::get('site_name', config('app.name', 'Admin Panel')),
-                'admin_email' => Cache::get('admin_email', auth()->user()->email),
+                'admin_email' => Cache::get('admin_email', auth()->guard('admin')->user()->email),
                 'timezone' => Cache::get('timezone', config('app.timezone', 'UTC')),
                 'items_per_page' => Cache::get('items_per_page', 10),
             ];
@@ -120,8 +137,11 @@ class DashboardAdminController extends Controller
                 'in_arrivo' => 'In Arrivo'
             ];
             
+            $currentAdmin = Auth::guard('admin')->user();
+            
             return Inertia::render('Admin/DashboardAdmin', [
                 'users' => $users,
+                'admins' => $admins, // Aggiunto questo
                 'events' => $events,
                 'deletedEvents' => $deletedEvents,
                 'posters' => $posters,
@@ -130,10 +150,12 @@ class DashboardAdminController extends Controller
                 'settings' => $settings,
                 'auth' => [
                     'user' => [
-                        'id' => auth()->id(),
-                        'name' => auth()->user()->name,
-                        'email' => auth()->user()->email,
-                        'is_admin' => auth()->user()->is_admin,
+                        'id' => $currentAdmin->id,
+                        'name' => $currentAdmin->name,
+                        'email' => $currentAdmin->email,
+                        'role' => $currentAdmin->role,
+                        'is_super_admin' => $currentAdmin->is_super_admin,
+                        'is_active' => $currentAdmin->is_active,
                     ]
                 ]
             ]);
@@ -149,7 +171,7 @@ class DashboardAdminController extends Controller
                 ->with('error', 'Errore nel caricamento della dashboard: ' . $e->getMessage());
         }
     }
-    
+        
     /**
      * Ottiene l'etichetta del tipo evento
      */

@@ -28,7 +28,6 @@ class AuthController extends Controller
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
-            'is_admin' => false,
         ]);
 
         return redirect()->route('login')->with('success', 'Registrazione completata, puoi fare il login.');
@@ -48,14 +47,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            $user = Auth::user();
-
-            if ($user->is_admin) {
-                Auth::logout();
-
-                return Inertia::render('Errors/403-Forbidden');
-            }
-
+            
             // Reindirizza con i dati dell'utente già caricati
             return redirect()->intended(route('user.area-privata'));
         }

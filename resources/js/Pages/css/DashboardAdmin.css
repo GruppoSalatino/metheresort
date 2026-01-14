@@ -2948,7 +2948,7 @@ body.modal-open {
     color: var(--primary-color) !important;
 }
 
-.theme-toggle.btn-outline-secondary {
+.theme-toggle.btn-outline-dark {
     border-color: var(--border-color) !important;
     color: var(--text-muted) !important;
     width: 40px !important;

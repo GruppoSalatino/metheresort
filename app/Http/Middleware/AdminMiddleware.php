@@ -9,33 +9,24 @@ use Symfony\Component\HttpFoundation\Response;
 
 class AdminMiddleware
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
-     * @return mixed
-     */
     public function handle(Request $request, Closure $next)
     {
-        // 1. Verifica se l'utente è autenticato
-        if (!Auth::check()) {
+        // 1. Verifica se l'admin è autenticato usando la guard 'admin'
+        if (!Auth::guard('admin')->check()) {
             return redirect()->route('admin.login')->withErrors([
                 'message' => 'Devi effettuare il login per accedere all\'area amministrativa.'
             ]);
         }
 
-        // 2. Verifica se l'utente è un amministratore
-        if (!Auth::user()->is_admin) {
-            // Logout per sicurezza
-            Auth::logout();
-            
-            // Invalida la sessione
+        // 2. Verifica se l'admin è attivo
+        $admin = Auth::guard('admin')->user();
+        if (!$admin->is_active) {
+            Auth::guard('admin')->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
             
             return redirect()->route('admin.login')->withErrors([
-                'message' => 'Accesso negato. Solo gli amministratori possono accedere a questa area.'
+                'message' => 'Account disattivato. Contatta un super amministratore.'
             ]);
         }
 

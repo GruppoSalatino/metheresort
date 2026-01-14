@@ -31,11 +31,12 @@ class Event extends Model
 
     protected $casts = [
         'date' => 'date',
-        'is_featured' => 'boolean',
+        'time' => 'datetime',
         'max_attendees' => 'integer',
         'price' => 'decimal:2',
-        'metadata' => 'array',
-        'published_at' => 'datetime'
+        'is_featured' => 'boolean',
+        'published_at' => 'datetime',
+        'metadata' => 'array'
     ];
 
     protected $appends = [

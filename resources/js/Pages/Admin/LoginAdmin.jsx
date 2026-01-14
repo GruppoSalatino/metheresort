@@ -77,7 +77,7 @@ const LoginAdmin = () => {
         e.preventDefault();
         setLoading(true);
         
-        router.post("/admin/login", formData, {
+        router.post("/admin/login-admin", formData, {
             onStart: () => setLoading(true),
             onFinish: () => setLoading(false),
             preserveScroll: true,

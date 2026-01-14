@@ -9,7 +9,9 @@ const initializeDarkMode = () => {
     if (typeof window === 'undefined') return false;
     
     const savedDarkMode = localStorage.getItem('darkMode');
-    const isDark = savedDarkMode === 'true';
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    const isDark = savedDarkMode === 'true'; // Rimuoviamo il fallback a prefersDark
     
     if (isDark) {
         document.body.classList.add('dark-mode');
@@ -24,7 +26,7 @@ const initializeDarkMode = () => {
 
 const DashboardAdmin = () => {
     const { props } = usePage();
-    const { users = [], flash, auth, settings: initialSettings, events: initialEvents = [] } = props;
+    const { users = [], admins = [], flash, auth, settings: initialSettings, events: initialEvents = [] } = props;
     
     const [activeTab, setActiveTab] = useState("dashboard");
     const [isOffcanvasOpen, setIsOffcanvasOpen] = useState(false);
@@ -72,7 +74,6 @@ const DashboardAdmin = () => {
     });
 
     const processedUsersRef = useRef(new Set());
-    const eventToastRef = useRef(false); // REF PER EVITARE DOPPI TOAST
 
     // Effetti per gestione responsive e localStorage
     useEffect(() => {
@@ -92,16 +93,12 @@ const DashboardAdmin = () => {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    // CARICA EVENTI ELIMINATI - Fix: non sovrascrivere se già caricati
     useEffect(() => {
         if (typeof window !== 'undefined') {
             const saved = localStorage.getItem('deletedEvents');
             if (saved) {
                 try {
-                    const parsed = JSON.parse(saved);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        setDeletedEvents(parsed);
-                    }
+                    setDeletedEvents(JSON.parse(saved));
                 } catch (e) {
                     console.error('Errore nel caricamento eventi eliminati:', e);
                 }
@@ -109,9 +106,8 @@ const DashboardAdmin = () => {
         }
     }, []);
 
-    // SALVA EVENTI ELIMINATI
     useEffect(() => {
-        if (typeof window !== 'undefined' && deletedEvents.length > 0) {
+        if (typeof window !== 'undefined') {
             localStorage.setItem('deletedEvents', JSON.stringify(deletedEvents));
         }
     }, [deletedEvents]);
@@ -124,7 +120,6 @@ const DashboardAdmin = () => {
         }
     };
 
-    // INIZIALIZZA ATTIVITÀ - Fix: carica solo attività non già processate
     const [activities, setActivities] = useState(() => {
         if (typeof window === 'undefined') return [];
         
@@ -136,16 +131,7 @@ const DashboardAdmin = () => {
                     activity !== null && activity !== undefined && !activity.deleted
                 );
                 
-                // Filtra attività utenti che potrebbero essere già state mostrate
-                const activitiesWithUserFilter = validActivities.filter(activity => {
-                    if (activity.type === 'user_registered' && activity.user) {
-                        const userIdentifier = `${activity.user}_${activity.timestamp}`;
-                        return !processedUsersRef.current.has(userIdentifier);
-                    }
-                    return true;
-                });
-                
-                return activitiesWithUserFilter.map(activity => ({
+                return validActivities.map(activity => ({
                     ...activity,
                     ...(activity.timestamp && {
                         date: new Date(activity.timestamp).toLocaleDateString('it-IT'),
@@ -161,7 +147,18 @@ const DashboardAdmin = () => {
         return [];
     });
 
-    // SALVA ATTIVITÀ
+    useEffect(() => {
+        const userRegisteredActivities = activities.filter(
+            activity => activity.type === 'user_registered'
+        );
+        
+        userRegisteredActivities.forEach(activity => {
+            if (activity.user) {
+                processedUsersRef.current.add(activity.user);
+            }
+        });
+    }, []);
+
     useEffect(() => {
         if (typeof window === 'undefined') return;
         
@@ -180,33 +177,15 @@ const DashboardAdmin = () => {
         localStorage.setItem('adminActivities', JSON.stringify(activitiesToSave));
     }, [activities]);
 
-    // GESTIONE UTENTI E ATTIVITÀ - Fix: mostra solo utenti VERAMENTE nuovi
     useEffect(() => {
         const regularUsers = users.filter(user => !user.is_admin);
         
-        // Crea una mappa degli utenti attuali per confronto rapido
-        const currentUserMap = new Map();
-        regularUsers.forEach(user => {
-            const userIdentifier = `${user.name}_${user.email}_${user.created_at}`;
-            currentUserMap.set(userIdentifier, user);
-        });
-        
-        // Trova solo utenti realmente nuovi (non già processati)
         regularUsers.forEach(user => {
             const userName = user.name;
             const userEmail = user.email;
-            const userIdentifier = `${userName}_${userEmail}_${user.created_at}`;
+            const userIdentifier = `${userName}_${userEmail}`;
             
-            // Verifica se l'utente è nuovo (non processato E non troppo vecchio)
-            const userCreatedAt = new Date(user.created_at);
-            const now = new Date();
-            const timeDiff = now.getTime() - userCreatedAt.getTime();
-            const hoursDiff = timeDiff / (1000 * 60 * 60);
-            
-            // Considera "nuovi" solo utenti registrati nelle ultime 24 ore
-            const isRecent = hoursDiff <= 24;
-            
-            if (!processedUsersRef.current.has(userIdentifier) && isRecent) {
+            if (!processedUsersRef.current.has(userIdentifier)) {
                 const userDate = new Date(user.created_at);
                 const newActivity = {
                     id: Date.now() + Math.random(),
@@ -236,9 +215,8 @@ const DashboardAdmin = () => {
             }
         });
         
-        // Rimuovi utenti che non esistono più
         const currentUserIdentifiers = regularUsers.map(user => 
-            `${user.name}_${user.email}_${user.created_at}`
+            `${user.name}_${user.email}`
         );
         
         Array.from(processedUsersRef.current).forEach(identifier => {
@@ -253,7 +231,6 @@ const DashboardAdmin = () => {
     const handleOpenEventModal = (event = null) => {
         setImageUploading(false);
         setImagePreview(null);
-        eventToastRef.current = false; // Reset toast ref
         if (event) {
             const eventDate = event.date ? new Date(event.date).toISOString().split('T')[0] : '';
             
@@ -392,7 +369,6 @@ const DashboardAdmin = () => {
         };
     }, [eventForm.image_preview, imagePreview]);
 
-    // FIX: EVITA DOPPI TOAST PER EVENTI
     const handleSaveEvent = async (e) => {
         e.preventDefault();
         
@@ -476,8 +452,7 @@ const DashboardAdmin = () => {
         const method = 'post';
         
         setIsLoading(true);
-        eventToastRef.current = false; // Reset ref
-
+        
         try {
             await router[method](url, formData, {
                 preserveScroll: true,
@@ -486,17 +461,23 @@ const DashboardAdmin = () => {
                     'Content-Type': 'multipart/form-data',
                 },
                 onSuccess: () => {
-                    // FIX: Mostra toast solo se non già mostrato
-                    if (!eventToastRef.current) {
-                        toast.success(
-                            editingEvent ? "Evento aggiornato con successo!" : "Evento creato con successo!",
-                            { 
-                                position: "top-right", 
-                                autoClose: 3000,
-                            }
-                        );
-                        eventToastRef.current = true;
-                    }
+                    // Aggiungi attività al log
+                    const newActivity = {
+                        id: Date.now(),
+                        type: editingEvent ? 'event_updated' : 'event_created',
+                        title: editingEvent ? 'Evento aggiornato' : 'Evento creato',
+                        description: editingEvent 
+                            ? `L'evento "${eventForm.title}" è stato modificato`
+                            : `Un nuovo evento "${eventForm.title}" è stato creato`,
+                        user: auth?.user?.name || 'Admin',
+                        timestamp: new Date().toISOString(),
+                        date: new Date().toLocaleDateString('it-IT'),
+                        time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                        icon: editingEvent ? 'bi-calendar-check' : 'bi-calendar2-plus',
+                        isRecent: true
+                    };
+                    
+                    setActivities(prev => [newActivity, ...prev]);
                     
                     setShowEventModal(false);
                     
@@ -525,74 +506,76 @@ const DashboardAdmin = () => {
                         URL.revokeObjectURL(eventForm.image_preview);
                     }
                     
-                    // Refresh con ritardo
+                    // Invece di reload, fai una nuova richiesta per aggiornare gli eventi
+                    // ma preserva le attività locali
                     setTimeout(() => {
-                        router.reload({ 
-                            only: ['events'],
-                            preserveScroll: true 
+                        router.get(window.location.pathname, {}, {
+                            preserveState: true,
+                            preserveScroll: true,
+                            onSuccess: () => {
+                                // Mostra toast dopo il refresh
+                                toast.success(
+                                    editingEvent ? "Evento aggiornato con successo!" : "Evento creato con successo!",
+                                    { 
+                                        position: "top-right", 
+                                        autoClose: 3000,
+                                    }
+                                );
+                            }
                         });
-                    }, 800);
+                    }, 300);
                 },
                 onError: (errors) => {
-                    // FIX: Mostra errori solo una volta
-                    if (!eventToastRef.current) {
-                        if (errors && typeof errors === 'object') {
-                            if (errors.errors) {
-                                Object.entries(errors.errors).forEach(([field, errorMessages]) => {
-                                    if (Array.isArray(errorMessages)) {
-                                        errorMessages.forEach(error => {
-                                            toast.error(`${field}: ${error}`, {
-                                                position: "top-right",
-                                                autoClose: 5000,
-                                            });
-                                        });
-                                    }
-                                });
-                            } else if (errors.message) {
-                                toast.error(errors.message, {
-                                    position: "top-right",
-                                    autoClose: 5000,
-                                });
-                            } else {
-                                Object.values(errors).forEach(error => {
-                                    if (typeof error === 'string') {
-                                        toast.error(error, {
+                    // Gestione errori di validazione Laravel
+                    if (errors && typeof errors === 'object') {
+                        if (errors.errors) {
+                            Object.entries(errors.errors).forEach(([field, errorMessages]) => {
+                                if (Array.isArray(errorMessages)) {
+                                    errorMessages.forEach(error => {
+                                        toast.error(`${field}: ${error}`, {
                                             position: "top-right",
                                             autoClose: 5000,
                                         });
-                                    }
-                                });
-                            }
-                        } else if (typeof errors === 'string') {
-                            toast.error(errors, {
+                                    });
+                                }
+                            });
+                        } else if (errors.message) {
+                            toast.error(errors.message, {
                                 position: "top-right",
                                 autoClose: 5000,
                             });
                         } else {
-                            toast.error("Si è verificato un errore sconosciuto", {
-                                position: "top-right",
-                                autoClose: 5000,
+                            Object.values(errors).forEach(error => {
+                                if (typeof error === 'string') {
+                                    toast.error(error, {
+                                        position: "top-right",
+                                        autoClose: 5000,
+                                    });
+                                }
                             });
                         }
-                        eventToastRef.current = true;
+                    } else if (typeof errors === 'string') {
+                        toast.error(errors, {
+                            position: "top-right",
+                            autoClose: 5000,
+                        });
+                    } else {
+                        toast.error("Si è verificato un errore sconosciuto", {
+                            position: "top-right",
+                            autoClose: 5000,
+                        });
                     }
                 },
                 onFinish: () => {
                     setIsLoading(false);
-                    setTimeout(() => {
-                        eventToastRef.current = false;
-                    }, 1000);
                 }
             });
             
         } catch (error) {
-            if (!eventToastRef.current) {
-                toast.error("Errore nella richiesta: " + (error.message || "Sconosciuto"), {
-                    position: "top-right",
-                    autoClose: 5000,
-                });
-                eventToastRef.current = true;
-            }
+            toast.error("Errore nella richiesta: " + (error.message || "Sconosciuto"), {
+                position: "top-right",
+                autoClose: 5000,
+            });
             
             setIsLoading(false);
         }
@@ -734,46 +717,13 @@ const DashboardAdmin = () => {
         }
     }, [flash]);
     
-    // FIX: TOGGLE DARK MODE - Reset corretto
     const toggleDarkMode = () => {
         const newMode = !isDarkMode;
         setIsDarkMode(newMode);
-        
-        // Rimuovi tutte le classi dark-mode esistenti
-        document.body.classList.remove('dark-mode', 'dark-theme', 'dark');
-        document.documentElement.classList.remove('dark-mode', 'dark-theme', 'dark');
-        
-        // Imposta nuovo tema
-        if (newMode) {
-            document.body.classList.add('dark-mode');
-            document.documentElement.setAttribute('data-theme', 'dark');
-            document.documentElement.classList.add('dark-mode');
-        } else {
-            document.body.classList.remove('dark-mode');
-            document.documentElement.setAttribute('data-theme', 'light');
-            document.documentElement.classList.remove('dark-mode');
-        }
-        
-        // Salva in localStorage
+        document.body.classList.toggle('dark-mode', newMode);
+        document.documentElement.setAttribute('data-theme', newMode ? 'dark' : 'light');
         localStorage.setItem('darkMode', newMode.toString());
-        
-        // Forza re-render di componenti dipendenti dal tema
-        window.dispatchEvent(new Event('theme-change'));
     };
-    
-    // FIX: Inizializzazione tema all'avvio
-    useEffect(() => {
-        const savedDarkMode = localStorage.getItem('darkMode');
-        if (savedDarkMode === 'true') {
-            setIsDarkMode(true);
-            document.body.classList.add('dark-mode');
-            document.documentElement.setAttribute('data-theme', 'dark');
-        } else {
-            setIsDarkMode(false);
-            document.body.classList.remove('dark-mode');
-            document.documentElement.setAttribute('data-theme', 'light');
-        }
-    }, []);
     
     const toggleSidebarMobile = () => {
         setIsSidebarMobileOpen(!isSidebarMobileOpen);
@@ -802,7 +752,7 @@ const DashboardAdmin = () => {
                 onSuccess: () => {
                     const userToDeleteObj = regularUsers.find(u => u.id === userId);
                     if (userToDeleteObj) {
-                        const userIdentifier = `${userToDeleteObj.name}_${userToDeleteObj.email}_${userToDeleteObj.created_at}`;
+                        const userIdentifier = `${userToDeleteObj.name}_${userToDeleteObj.email}`;
                         processedUsersRef.current.delete(userIdentifier);
                     }
                     
@@ -997,14 +947,11 @@ const DashboardAdmin = () => {
         }
     }, [auth?.user]);
     
-    // FIX: Cleanup tema al unmount
     useEffect(() => {
         return () => {
-            const savedDarkMode = localStorage.getItem('darkMode');
-            if (savedDarkMode === 'false') {
+            if (document.body.classList.contains('dark-mode')) {
                 document.body.classList.remove('dark-mode');
                 document.documentElement.setAttribute('data-theme', 'light');
-                document.documentElement.classList.remove('dark-mode');
             }
         };
     }, []);
@@ -1014,6 +961,8 @@ const DashboardAdmin = () => {
         adminUsers: adminUsers.length,
         activeUsers: regularUsers.length,
         totalRegularUsers: regularUsers.length,
+        activeAdmins: adminUsers.filter(admin => admin.is_active).length,
+        inactiveAdmins: adminUsers.filter(admin => !admin.is_active).length
     };
     
     const showHamburger = windowWidth < 768;
@@ -1050,10 +999,10 @@ const DashboardAdmin = () => {
         
         if (isLoading) return;
         
-        // Reset tema prima del logout
         document.body.classList.remove('dark-mode');
         document.documentElement.setAttribute('data-theme', 'light');
-        document.documentElement.classList.remove('dark-mode');
+        document.documentElement.style.cssText = '';
+        document.body.style.cssText = '';
         
         router.post('/admin/logout', {}, {
             onStart: () => setIsLoading(true),
@@ -1094,7 +1043,7 @@ const DashboardAdmin = () => {
 
     return (
         <div className={`dashboard-admin ${isDarkMode ? "dark-mode" : ""}`}>
-            {/* Toast Container - FIX: gestisci tema */}
+            {/* Toast Container */}
             <ToastContainer
                 position="top-right"
                 autoClose={3000}
@@ -1244,15 +1193,13 @@ const DashboardAdmin = () => {
                     )}
                 </div>
                 <div className="header-right">
-                    {/* FIX: Bottone tema migliorato */}
                     <button 
                         className="theme-toggle btn btn-outline-secondary btn-sm rounded-circle" 
                         onClick={toggleDarkMode} 
-                        aria-label={isDarkMode ? "Passa a tema chiaro" : "Passa a tema scuro"}
+                        aria-label="Cambia tema"
                         disabled={isLoading}
-                        title={isDarkMode ? "Tema scuro attivo" : "Tema chiaro attivo"}
                     >
-                        <i className={`bi ${isDarkMode ? "sun" : "moon"}`}></i>
+                        <i className={`bi bi-${isDarkMode ? "sun" : "moon"}`}></i>
                     </button>
                     
                     {/* User Profile Dropdown Bootstrap */}
@@ -1464,9 +1411,9 @@ const DashboardAdmin = () => {
                                 {[
                                     { label: 'Utenti Totali', value: stats.totalUsers, icon: 'bi-people-fill', bg: 'bg-primary' },
                                     { label: 'Utenti Attivi', value: stats.activeUsers, icon: 'bi-person-check-fill', bg: 'bg-success' },
-                                    { label: 'Amministratori', value: stats.adminUsers, icon: 'bi-shield-fill', bg: 'bg-danger' }
+                                    { label: 'Amministratori', value: stats.adminUsers, icon: 'bi-shield-fill', bg: 'bg-danger' },
                                 ].map((stat, idx) => (
-                                    <div key={idx} className="col-12 col-sm-6 col-md-4">
+                                    <div key={idx} className="col-12 col-sm-6 col-md-4 col-lg-2-4">
                                         <div className="card shadow-sm py-4">
                                             <div className={`mx-auto ${stat.bg} text-white rounded-circle d-flex align-items-center justify-content-center mb-3`} style={{ width: '60px', height: '60px' }}>
                                                 <i className={`bi ${stat.icon} fs-3`}></i>
@@ -1731,47 +1678,87 @@ const DashboardAdmin = () => {
                     {/* Admins Tab */}
                     {activeTab === "admins" && (
                         <div className="d-flex flex-wrap gap-3 justify-content-start">
-                            {sortedAdminUsers.length === 0 ? (
+                            {admins.length === 0 ? (
                                 <div className="w-100 text-center py-5">
                                     <i className="bi bi-shield-check display-4 text-muted mb-3"></i>
                                     <p className="text-muted">Nessun amministratore trovato</p>
+                                    <button 
+                                        className="btn btn-primary mt-3"
+                                        onClick={() => window.location.href = '/admin/register-admin'}
+                                    >
+                                        <i className="bi bi-plus-circle me-2"></i>
+                                        Aggiungi Amministratore
+                                    </button>
                                 </div>
                             ) : (
-                                sortedAdminUsers.map((admin) => (
+                                admins.map((admin) => (
                                     <div 
                                         key={admin.id} 
                                         className="flex-grow-1 flex-shrink-0" 
                                         style={{ minWidth: '250px', maxWidth: '100%', flexBasis: 'calc(33.333% - 1rem)' }}
                                     >
-                                        <div className="card border-0 mb-3">
-                                            <div className="card-header d-flex align-items-center justify-content-between py-2">
+                                        <div className="card border-0 mb-3 shadow-sm hover-shadow transition-all">
+                                            <div className="card-header d-flex align-items-center justify-content-between py-3 bg-white">
                                                 <div className="d-flex align-items-center gap-3">
                                                     <div 
                                                         className="avatar-md rounded-circle d-flex align-items-center justify-content-center text-white fw-bold fs-5"
                                                         style={{ 
-                                                            background: avatarColors[admin.id] || getAvatarColor(admin.id, admin.name), 
-                                                            width: '40px', 
-                                                            height: '40px' 
+                                                            background: getAvatarColor(admin.id, admin.name), 
+                                                            width: '45px', 
+                                                            height: '45px' 
                                                         }}
                                                     >
                                                         {admin.name.charAt(0).toUpperCase()}
                                                     </div>
                                                     <div className="d-flex flex-column">
-                                                        <h6 className="mb-0 fw-bold text-truncate">{admin.name}</h6>
-                                                        <small className="text-muted text-truncate">{admin.email}</small>
+                                                        <h6 className="mb-0 fw-bold text-truncate" style={{ maxWidth: '150px' }}>{admin.name}</h6>
+                                                        <small className="text-muted text-truncate" style={{ maxWidth: '150px' }}>{admin.email}</small>
                                                     </div>
                                                 </div>
-                                                <span className="badge bg-danger">Admin</span>
+                                                <span className={`badge ${admin.is_active ? 'bg-success' : 'bg-secondary'}`}>
+                                                    {admin.is_active ? 'Attivo' : 'Non attivo'}
+                                                </span>
                                             </div>
 
-                                            <div className="card-body d-flex justify-content-between">
-                                                <div>
-                                                    <small className="text-muted">Registrato:</small>
-                                                    <div className="fw-medium">{new Date(admin.created_at).toLocaleDateString('it-IT')}</div>
+                                            <div className="card-body">
+                                                <div className="d-flex justify-content-between mb-3">
+                                                    <div>
+                                                        <small className="text-muted">Registrato:</small>
+                                                        <div className="fw-medium">
+                                                            {new Date(admin.created_at).toLocaleDateString('it-IT')}
+                                                        </div>
+                                                        <small className="text-muted d-block">
+                                                            {new Date(admin.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                        </small>
+                                                    </div>
+                                                    <div>
+                                                        <small className="text-muted">ID:</small>
+                                                        <div className="fw-medium">#{admin.id}</div>
+                                                    </div>
                                                 </div>
-                                                <div>
-                                                    <small className="text-muted">ID:</small>
-                                                    <div className="fw-medium">#{admin.id}</div>
+                                                <div className="d-flex justify-content-between">
+                                                    <div>
+                                                        <small className="text-muted">Ruolo:</small>
+                                                        <div className={`fw-medium ${admin.role === 'super_admin' ? 'text-danger' : 'text-primary'}`}>
+                                                            {admin.role === 'super_admin' ? 'Super Admin' : 'Admin'}
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <small className="text-muted">Stato:</small>
+                                                        <div className={`fw-medium ${admin.is_active ? 'text-success' : 'text-secondary'}`}>
+                                                            {admin.is_active ? (
+                                                                <>
+                                                                    <i className="bi bi-check-circle me-1"></i>
+                                                                    Attivo
+                                                                </>
+                                                            ) : (
+                                                                <>
+                                                                    <i className="bi bi-x-circle me-1"></i>
+                                                                    Non attivo
+                                                                </>
+                                                            )}
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -3187,10 +3174,20 @@ const DashboardAdmin = () => {
             </main>
         </div>
     );
-    
 };
 
 // Helper functions
+// const getIconForTab = (tab) => {
+//     const icons = {
+//         dashboard: "speedometer2",
+//         users: "people",
+//         admins: "shield-check",
+//         activity: "activity",
+//         settings: "gear"
+//     };
+//     return icons[tab] || "circle";
+// };
+
 const getTabName = (tab) => {
     const names = {
         dashboard: "Dashboard",
