@@ -127,14 +127,11 @@ const DashboardAdmin = () => {
     }, []);
 
     const fetchOnlineAdmins = async () => {
-        try {
-            console.log('Fetching online admins...');
-            
+        try {            
             // Recupera il token CSRF
             const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
             
-            
-            const response = await fetch('/api/admin/online-status', {  // oppure '/api/admin/online-status'
+            const response = await fetch('/admin/api/online-status', { 
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -147,17 +144,8 @@ const DashboardAdmin = () => {
             
             const data = await response.json();
             
-            console.log('Stato admin completo:', data);
-            
             if (data.success) {
                 setOnlineAdmins(data.onlineAdmins || []);
-                
-                console.log('Stato admin dettagliato:', {
-                    online: data.onlineAdmins?.length || 0,
-                    offline: data.offlineAdmins?.length || 0,
-                    loggedOut: data.loggedOutAdmins?.length || 0,
-                    totale: data.totalAdmins || 0
-                });
             }
         } catch (error) {
             console.error('Errore nel fetch online admins:', error);
@@ -165,8 +153,6 @@ const DashboardAdmin = () => {
     };
 
     const setupOnlineStatus = () => {
-        console.log('Setup online status per admin');
-        
         // Heartbeat ogni 60 secondi
         const heartbeatInterval = setInterval(async () => {
             try {
@@ -195,49 +181,37 @@ const DashboardAdmin = () => {
         }
     };
 
-    const updateOnlineStatus = async () => {
-        if (!auth?.user?.id) return;
+    // const updateOnlineStatus = async () => {
+    //     if (!auth?.user?.id) return;
         
-        try {
-            const response = await fetch('/admin/api/online-status', {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/json',
-                    'X-Requested-With': 'XMLHttpRequest',
-                },
-                credentials: 'include'
-            });
+    //     try {
+    //         const response = await fetch('/admin/api/online-status', {
+    //             method: 'GET',
+    //             headers: {
+    //                 'Accept': 'application/json',
+    //                 'X-Requested-With': 'XMLHttpRequest',
+    //             },
+    //             credentials: 'include'
+    //         });
             
-            if (response.ok) {
-                const data = await response.json();
-                console.log('Stato admin completo:', data);
-                
-                if (data.success) {
-                    // Usa i nuovi campi
-                    setOnlineAdmins(data.onlineAdmins || []);
-                    
-                    console.log('Stato admin dettagliato:', {
-                        online: data.onlineAdmins?.length || 0,
-                        offline: data.offlineAdmins?.length || 0,
-                        loggedOut: data.loggedOutAdmins?.length || 0,
-                        totale: data.totalAdmins || 0
-                    });
-                    
-                    if (data.loggedOutAdmins && data.loggedOutAdmins.length > 0) {
-                        console.log('Admin disconnessi IDs:', data.loggedOutAdmins);
-                    }
-                }
-            }
-        } catch (error) {
-            console.error('Errore update online status:', error);
-        }
-    };
+    //         if (response.ok) {
+    //             const data = await response.json();
+
+    //             if (data.success) {
+    //                 // Usa i nuovi campi
+    //                 setOnlineAdmins(data.onlineAdmins || []);
+    //             }
+    //         }
+    //     } catch (error) {
+    //         console.error('Errore update online status:', error);
+    //     }
+    // };
 
     const sendHeartbeat = async (exit = false) => {
         try {
             const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
             
-            const response = await fetch('/api/admin/heartbeat', {
+            const response = await fetch('/admin/api/heartbeat', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -257,39 +231,35 @@ const DashboardAdmin = () => {
     };
 
     // useEffect per determinare gli admin online
-    useEffect(() => {
-        let intervalId;
-        let heartbeatInterval;
+    // useEffect(() => {
+    //     let intervalId;
+    //     let heartbeatInterval;
         
-        // Inizializza
-        if (auth?.user?.id) {
-            console.log('Setup online status per admin:', auth.user.id);
+    //     // Inizializza
+    //     if (auth?.user?.id) {
             
-            // Prima chiamata con delay
-            setTimeout(() => {
-                updateOnlineStatus();
-                sendHeartbeat();
-            }, 1000);
+    //         // Prima chiamata con delay
+    //         setTimeout(() => {
+    //             updateOnlineStatus();
+    //             sendHeartbeat();
+    //         }, 1000);
             
-            // Setup intervalli
-            intervalId = setInterval(() => {
-                console.log('Interval updateOnlineStatus chiamato');
-                updateOnlineStatus();
-            }, 30000); // Ogni 30 secondi
+    //         // Setup intervalli
+    //         intervalId = setInterval(() => {
+    //             updateOnlineStatus();
+    //         }, 30000); // Ogni 30 secondi
             
-            heartbeatInterval = setInterval(() => {
-                console.log('Interval sendHeartbeat chiamato');
-                sendHeartbeat();
-            }, 60000); // Ogni 60 secondi
+    //         heartbeatInterval = setInterval(() => {
+    //             sendHeartbeat();
+    //         }, 60000); // Ogni 60 secondi
             
-            // Cleanup
-            return () => {
-                console.log('Cleanup online status');
-                if (intervalId) clearInterval(intervalId);
-                if (heartbeatInterval) clearInterval(heartbeatInterval);
-            };
-        }
-    }, [auth?.user?.id]);
+    //         // Cleanup
+    //         return () => {
+    //             if (intervalId) clearInterval(intervalId);
+    //             if (heartbeatInterval) clearInterval(heartbeatInterval);
+    //         };
+    //     }
+    // }, [auth?.user?.id]);
 
     //  useEffect per gestire quando l'utente chiude la pagina
     useEffect(() => {
