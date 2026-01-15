@@ -9,10 +9,8 @@ const RegisterAdmin = () => {
     const { flash, errors: serverErrors } = props;
 
     const [formData, setFormData] = useState({
-        first_name: "",
-        last_name: "",
+        name: "",
         email: "",
-        phone: "",
         password: "",
         password_confirmation: ""
     });
@@ -36,13 +34,52 @@ const RegisterAdmin = () => {
     });
 
     useEffect(() => {
+        console.log("Flash messages ricevuti:", flash);
+        
         if (flash?.success) {
-            toast.success(flash.success, { autoClose: 3000 });
+            toast.success(flash.success, { 
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+            });
+            
+            // Se c'è un successo, reindirizza alla dashboard immediatamente
+            // Il login dovrebbe essere già avvenuto nel backend
+            console.log("Registrazione successo, reindirizzamento in corso...");
+            setTimeout(() => {
+                window.location.href = '/admin/dashboard'; // Usa redirect diretto
+            }, 1000);
         }
+        
         if (flash?.error) {
-            toast.error(flash.error, { autoClose: 5000 });
+            toast.error(flash.error, { 
+                position: "top-right",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+            });
         }
     }, [flash]);
+
+    // Effetto per gli errori del server (errors)
+    useEffect(() => {
+        if (serverErrors && Object.keys(serverErrors).length > 0) {
+            console.log("Errori dal server:", serverErrors);
+            
+            // Se c'è un errore generico dal backend
+            if (serverErrors.message || serverErrors.error) {
+                toast.error(serverErrors.message || serverErrors.error, {
+                    position: "top-right",
+                    autoClose: 5000,
+                });
+            }
+        }
+    }, [serverErrors]);
 
     // Calcola forza password e regole
     useEffect(() => {
@@ -99,7 +136,7 @@ const RegisterAdmin = () => {
 
         setPasswordStrength({
             level,
-            strength: score * 20, // Converti a percentuale (0-100)
+            strength: score * 20,
             class: strengthClass,
             message
         });
@@ -108,18 +145,11 @@ const RegisterAdmin = () => {
     const validateForm = () => {
         const errors = {};
         
-        // Nome
-        if (!formData.first_name.trim()) {
-            errors.first_name = "Nome obbligatorio";
-        } else if (formData.first_name.trim().length < 2) {
-            errors.first_name = "Minimo 2 caratteri";
-        }
-        
-        // Cognome
-        if (!formData.last_name.trim()) {
-            errors.last_name = "Cognome obbligatorio";
-        } else if (formData.last_name.trim().length < 2) {
-            errors.last_name = "Minimo 2 caratteri";
+        // Nome completo
+        if (!formData.name.trim()) {
+            errors.name = "Nome completo obbligatorio";
+        } else if (formData.name.trim().length < 2) {
+            errors.name = "Minimo 2 caratteri";
         }
         
         // Email
@@ -127,11 +157,6 @@ const RegisterAdmin = () => {
             errors.email = "Email obbligatoria";
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
             errors.email = "Email non valida";
-        }
-        
-        // Telefono (opzionale)
-        if (formData.phone && !/^[\d\s\-\+\(\)]{8,15}$/.test(formData.phone)) {
-            errors.phone = "Telefono non valido";
         }
         
         // Password
@@ -156,13 +181,6 @@ const RegisterAdmin = () => {
         
         setValidationErrors(errors);
         
-        // Log per debugging
-        console.log("Validazione form:", {
-            errors,
-            passwordRules,
-            allRulesValid: Object.values(passwordRules).every(rule => rule)
-        });
-        
         return Object.keys(errors).length === 0;
     };
 
@@ -184,60 +202,23 @@ const RegisterAdmin = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        
-        console.log("Submit avviato", {
-            formData,
-            passwordRules,
-            passwordStrength
-        });
-        
-        // Prima valida il form
-        const isValid = validateForm();
-        console.log("Form valido?", isValid);
-        
-        if (!isValid) {
-            console.log("Validazione fallita, non invio");
-            return;
-        }
-        
+
+        if (!validateForm()) return;
+
         setLoading(true);
-        
-        console.log("Invio dati al server...");
-        
-        router.post("/admin/register-admin", formData, {
-            onStart: () => {
-                console.log("Richiesta iniziata");
-                setLoading(true);
-            },
-            onFinish: () => {
-                console.log("Richiesta completata");
-                setLoading(false);
-            },
-            onSuccess: (page) => {
-                console.log("Registrazione successo", page);
-                // Se il backend restituisce success, il toast sarà mostrato automaticamente
-            },
-            onError: (errors) => {
-                console.log("Errore dal server:", errors);
-                if (errors) {
-                    setValidationErrors(errors);
-                    // Mostra toast solo se c'è un errore generico
-                    if (errors.message || errors.error) {
-                        toast.error(errors.message || errors.error || "Errore durante la registrazione");
-                    }
-                }
-            },
-            preserveScroll: true,
-            preserveState: true
+
+        router.post('/admin/register-admin', formData, {
+            onFinish: () => setLoading(false),
         });
     };
+
 
     return (
         <div className="auth-container">
             <ToastContainer
                 position="top-right"
                 autoClose={3000}
-                hideProgressBar
+                hideProgressBar={false}
                 newestOnTop
                 closeOnClick
                 pauseOnFocusLoss={false}
@@ -255,61 +236,33 @@ const RegisterAdmin = () => {
                 </div>
 
                 <form onSubmit={handleSubmit}>
-                    {/* Nome e Cognome */}
+                    {/* Nome Completo e Email */}
                     <div className="form-grid">
                         <div className="form-group">
                             <label className="form-label">
-                                Nome <span className="required">*</span>
+                                Nome Completo <span className="required">*</span>
                             </label>
                             <div className="input-wrapper has-icon">
                                 <i className="bi bi-person"></i>
                                 <input
                                     type="text"
-                                    name="first_name"
-                                    className={`form-input ${(validationErrors.first_name || serverErrors?.first_name) ? "is-invalid" : ""}`}
-                                    value={formData.first_name}
+                                    name="name"
+                                    className={`form-input ${(validationErrors.name || serverErrors?.name) ? "is-invalid" : ""}`}
+                                    value={formData.name}
                                     onChange={handleChange}
                                     disabled={loading}
-                                    placeholder="Nome"
+                                    placeholder="Nome e Cognome"
                                     required
                                 />
                             </div>
-                            {(validationErrors.first_name || serverErrors?.first_name) && (
+                            {(validationErrors.name || serverErrors?.name) && (
                                 <div className="error-message">
                                     <i className="bi bi-exclamation-circle"></i>
-                                    {validationErrors.first_name || serverErrors?.first_name}
+                                    {validationErrors.name || serverErrors?.name}
                                 </div>
                             )}
                         </div>
-
-                        <div className="form-group">
-                            <label className="form-label">
-                                Cognome <span className="required">*</span>
-                            </label>
-                            <div className="input-wrapper has-icon">
-                                <i className="bi bi-person"></i>
-                                <input
-                                    type="text"
-                                    name="last_name"
-                                    className={`form-input ${(validationErrors.last_name || serverErrors?.last_name) ? "is-invalid" : ""}`}
-                                    value={formData.last_name}
-                                    onChange={handleChange}
-                                    disabled={loading}
-                                    placeholder="Cognome"
-                                    required
-                                />
-                            </div>
-                            {(validationErrors.last_name || serverErrors?.last_name) && (
-                                <div className="error-message">
-                                    <i className="bi bi-exclamation-circle"></i>
-                                    {validationErrors.last_name || serverErrors?.last_name}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Email e Telefono */}
-                    <div className="form-grid">
+                        
                         <div className="form-group">
                             <label className="form-label">
                                 Email <span className="required">*</span>
@@ -334,77 +287,112 @@ const RegisterAdmin = () => {
                                 </div>
                             )}
                         </div>
+                    </div>
 
+                    {/* Password e Conferma Password affiancate */}
+                    <div className="form-grid">
                         <div className="form-group">
                             <label className="form-label">
-                                Telefono
+                                Password <span className="required">*</span>
                             </label>
-                            <div className="input-wrapper has-icon">
-                                <i className="bi bi-phone"></i>
+                            <div className="input-wrapper has-icon has-suffix">
+                                <i className="bi bi-key"></i>
                                 <input
-                                    type="tel"
-                                    name="phone"
-                                    className={`form-input ${validationErrors.phone ? "is-invalid" : ""}`}
-                                    value={formData.phone}
+                                    type={showPassword ? "text" : "password"}
+                                    name="password"
+                                    className={`form-input ${(validationErrors.password || serverErrors?.password) ? "is-invalid" : ""}`}
+                                    value={formData.password}
                                     onChange={handleChange}
                                     disabled={loading}
-                                    placeholder="+39 123 456789"
+                                    placeholder="Crea password sicura"
+                                    required
                                 />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="password-toggle"
+                                    tabIndex={-1}
+                                    disabled={loading}
+                                >
+                                    <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
+                                </button>
                             </div>
-                            {validationErrors.phone && (
+                            
+                            {/* Forza password */}
+                            {formData.password && (
+                                <div className="password-strength">
+                                    <div className="strength-bar">
+                                        <div 
+                                            className={`strength-fill ${passwordStrength.class}`}
+                                            style={{ width: `${passwordStrength.strength}%` }}
+                                        ></div>
+                                    </div>
+                                    <div className="strength-text">
+                                        <span>Sicurezza</span>
+                                        <span className={passwordStrength.class}>{passwordStrength.message}</span>
+                                    </div>
+                                </div>
+                            )}
+                            
+                            {(validationErrors.password || serverErrors?.password) && (
                                 <div className="error-message">
                                     <i className="bi bi-exclamation-circle"></i>
-                                    {validationErrors.phone}
+                                    {validationErrors.password || serverErrors?.password}
+                                </div>
+                            )}
+                        </div>
+                        
+                        <div className="form-group">
+                            <label className="form-label">
+                                Conferma Password <span className="required">*</span>
+                            </label>
+                            <div className="input-wrapper has-icon has-suffix">
+                                <i className="bi bi-key-fill"></i>
+                                <input
+                                    type={showConfirmPassword ? "text" : "password"}
+                                    name="password_confirmation"
+                                    className={`form-input ${(validationErrors.password_confirmation || serverErrors?.password_confirmation) ? "is-invalid" : ""}`}
+                                    value={formData.password_confirmation}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                    placeholder="Ripeti la password"
+                                    required
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                    className="password-toggle"
+                                    tabIndex={-1}
+                                    disabled={loading}
+                                >
+                                    <i className={`bi ${showConfirmPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
+                                </button>
+                            </div>
+                            
+                            {/* Verifica corrispondenza */}
+                            {formData.password && formData.password_confirmation && (
+                                <div className={`password-match ${formData.password === formData.password_confirmation ? 'match' : 'no-match'}`}>
+                                    <i className={`bi ${formData.password === formData.password_confirmation ? 'bi-check-circle' : 'bi-exclamation-circle'}`}></i>
+                                    <span>
+                                        {formData.password === formData.password_confirmation 
+                                            ? "Password uguali" 
+                                            : "Password diverse"}
+                                    </span>
+                                </div>
+                            )}
+                            
+                            {(validationErrors.password_confirmation || serverErrors?.password_confirmation) && (
+                                <div className="error-message">
+                                    <i className="bi bi-exclamation-circle"></i>
+                                    {validationErrors.password_confirmation || serverErrors?.password_confirmation}
                                 </div>
                             )}
                         </div>
                     </div>
 
-                    {/* Password */}
-                    <div className="form-group full-width">
-                        <label className="form-label">
-                            Password <span className="required">*</span>
-                        </label>
-                        <div className="input-wrapper has-icon has-suffix">
-                            <i className="bi bi-key"></i>
-                            <input
-                                type={showPassword ? "text" : "password"}
-                                name="password"
-                                className={`form-input ${(validationErrors.password || serverErrors?.password) ? "is-invalid" : ""}`}
-                                value={formData.password}
-                                onChange={handleChange}
-                                disabled={loading}
-                                placeholder="Crea una password sicura"
-                                required
-                            />
-                            <button
-                                type="button"
-                                onClick={() => setShowPassword(!showPassword)}
-                                className="password-toggle"
-                                tabIndex={-1}
-                                disabled={loading}
-                            >
-                                <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
-                            </button>
-                        </div>
-                        
-                        {/* Forza password */}
-                        {formData.password && (
-                            <div className="password-strength">
-                                <div className="strength-bar">
-                                    <div 
-                                        className={`strength-fill ${passwordStrength.class}`}
-                                    ></div>
-                                </div>
-                                <div className="strength-text">
-                                    <span>Sicurezza password</span>
-                                    <span className={passwordStrength.class}>{passwordStrength.message}</span>
-                                </div>
-                            </div>
-                        )}
-                        
-                        {/* Regole password */}
-                        {formData.password && (
+                    {/* Regole password (full width sotto le password) */}
+                    {formData.password && (
+                        <div className="form-group full-width">
                             <div className="password-rules">
                                 <div className={`password-rule ${passwordRules.length ? 'valid' : 'invalid'}`}>
                                     <i className={`bi ${passwordRules.length ? 'bi-check' : 'bi-x'}`}></i>
@@ -427,63 +415,8 @@ const RegisterAdmin = () => {
                                     <span>Un carattere speciale</span>
                                 </div>
                             </div>
-                        )}
-                        
-                        {(validationErrors.password || serverErrors?.password) && (
-                            <div className="error-message">
-                                <i className="bi bi-exclamation-circle"></i>
-                                {validationErrors.password || serverErrors?.password}
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Conferma Password */}
-                    <div className="form-group full-width">
-                        <label className="form-label">
-                            Conferma Password <span className="required">*</span>
-                        </label>
-                        <div className="input-wrapper has-icon has-suffix">
-                            <i className="bi bi-key-fill"></i>
-                            <input
-                                type={showConfirmPassword ? "text" : "password"}
-                                name="password_confirmation"
-                                className={`form-input ${(validationErrors.password_confirmation || serverErrors?.password_confirmation) ? "is-invalid" : ""}`}
-                                value={formData.password_confirmation}
-                                onChange={handleChange}
-                                disabled={loading}
-                                placeholder="Ripeti la password"
-                                required
-                            />
-                            <button
-                                type="button"
-                                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                className="password-toggle"
-                                tabIndex={-1}
-                                disabled={loading}
-                            >
-                                <i className={`bi ${showConfirmPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
-                            </button>
                         </div>
-                        
-                        {/* Verifica corrispondenza */}
-                        {formData.password && formData.password_confirmation && (
-                            <div className={`password-match ${formData.password === formData.password_confirmation ? 'match' : 'no-match'}`}>
-                                <i className={`bi ${formData.password === formData.password_confirmation ? 'bi-check-circle' : 'bi-exclamation-circle'}`}></i>
-                                <span>
-                                    {formData.password === formData.password_confirmation 
-                                        ? "Password uguali" 
-                                        : "Password diverse"}
-                                </span>
-                            </div>
-                        )}
-                        
-                        {(validationErrors.password_confirmation || serverErrors?.password_confirmation) && (
-                            <div className="error-message">
-                                <i className="bi bi-exclamation-circle"></i>
-                                {validationErrors.password_confirmation || serverErrors?.password_confirmation}
-                            </div>
-                        )}
-                    </div>
+                    )}
 
                     {/* Submit */}
                     <button
@@ -516,7 +449,7 @@ const RegisterAdmin = () => {
                     {/* Note */}
                     <div className="alert">
                         <i className="bi bi-info-circle"></i>
-                        <p>Tutti i campi contrassegnati con * sono obbligatori</p>
+                        <p>Dopo la registrazione sarai automaticamente loggato e reindirizzato alla dashboard</p>
                     </div>
                 </form>
             </div>

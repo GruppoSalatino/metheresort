@@ -21,7 +21,7 @@ class Admin extends Authenticatable
         'is_active',
         'is_super_admin',
         'last_login_at',
-        'last_logout_at', // AGGIUNGI
+        'last_logout_at',
         'remember_token',
     ];
     
@@ -34,7 +34,7 @@ class Admin extends Authenticatable
         'is_active' => 'boolean',
         'is_super_admin' => 'boolean',
         'last_login_at' => 'datetime',
-        'last_logout_at' => 'datetime', // AGGIUNGI
+        'last_logout_at' => 'datetime', 
     ];
     
     // AGGIUNGI: Helper per verificare se è loggato attualmente
