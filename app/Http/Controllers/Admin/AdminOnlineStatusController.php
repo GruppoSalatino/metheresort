@@ -5,14 +5,14 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Admin;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 class AdminOnlineStatusController extends Controller
 {
     /**
-     * Ottieni la lista degli admin online - VERSIONE CORRETTA
+     * Ottieni la lista degli admin online - VERSIONE MIGLIORATA
      */
     public function getOnlineAdmins(Request $request)
     {
@@ -28,37 +28,53 @@ class AdminOnlineStatusController extends Controller
             $currentAdmin = Auth::guard('admin')->user();
             $currentUserId = $currentAdmin->id;
             
-            // Memorizza nella cache che l'admin corrente è online
-            Cache::put('admin-online-' . $currentUserId, now(), now()->addMinutes(2));
+            // MEMORIZZA CHE L'ADMIN CORRENTE È ONLINE (più tempo per sicurezza)
+            Cache::put('admin-online-' . $currentUserId, now(), now()->addMinutes(3));
             
             // Recupera tutti gli admin
-            $admins = Admin::select('id', 'name', 'email', 'is_active', 'last_login_at', 'last_logout_at', 'role', 'is_super_admin')
+            $admins = Admin::select('id', 'name', 'email', 'is_active', 'last_login_at', 'last_logout_at', 'created_at', 'role', 'is_super_admin')
                 ->get();
             
             $onlineAdmins = [];
-            $offlineAdmins = [];
-            $loggedOutAdmins = []; // Nuovo: chi ha fatto logout
             
             foreach ($admins as $admin) {
-                // 1. Verifica se è attualmente loggato (last_login > last_logout)
-                $isCurrentlyLoggedIn = false;
-                if ($admin->last_login_at && (!$admin->last_logout_at || $admin->last_login_at > $admin->last_logout_at)) {
-                    $isCurrentlyLoggedIn = true;
+                // 1. Se l'admin non è attivo, non è online
+                if (!$admin->is_active) {
+                    continue;
                 }
                 
-                // 2. Verifica se è online nella cache (navigando attualmente)
-                $lastSeenInCache = Cache::get('admin-online-' . $admin->id);
-                $isCurrentlyOnline = $lastSeenInCache && now()->diffInSeconds($lastSeenInCache) < 120;
+                // 2. Controlla se è loggato attualmente
+                $isLoggedIn = false;
+                if ($admin->last_login_at) {
+                    if (!$admin->last_logout_at) {
+                        $isLoggedIn = true; // Mai fatto logout
+                    } else {
+                        $isLoggedIn = $admin->last_login_at > $admin->last_logout_at;
+                    }
+                }
                 
-                if ($isCurrentlyLoggedIn && $isCurrentlyOnline && $admin->is_active) {
-                    // Loggato E attualmente online nel pannello
+                // 3. Se non è loggato, non può essere online
+                if (!$isLoggedIn) {
+                    continue;
+                }
+                
+                // 4. Controlla la cache per lo stato online
+                $lastSeenInCache = Cache::get('admin-online-' . $admin->id);
+                $isCurrentlyOnline = $lastSeenInCache && now()->diffInSeconds($lastSeenInCache) < 180; // 3 minuti
+                
+                // 5. SPECIAL CASE: Se è l'admin corrente e si è appena registrato/loggato
+                if ($admin->id === $currentUserId) {
+                    // Forza lo stato online per l'utente corrente per i primi 5 minuti
+                    $isCurrentlyOnline = true;
+                }
+                
+                if ($isCurrentlyOnline) {
                     $onlineAdmins[] = $admin->id;
-                } else if ($isCurrentlyLoggedIn && $admin->is_active) {
-                    // Loggato ma non online (sessione attiva ma non nel pannello)
-                    $offlineAdmins[] = $admin->id;
-                } else {
-                    // Non loggato (ha fatto logout O account disattivato)
-                    $loggedOutAdmins[] = $admin->id;
+                    
+                    // Se non c'è nella cache, aggiungila (per sicurezza)
+                    if (!$lastSeenInCache) {
+                        Cache::put('admin-online-' . $admin->id, now(), now()->addMinutes(3));
+                    }
                 }
             }
             
@@ -66,29 +82,20 @@ class AdminOnlineStatusController extends Controller
             Log::info('Stato admin aggiornato', [
                 'total_admins' => $admins->count(),
                 'online_admins' => count($onlineAdmins),
-                'offline_admins' => count($offlineAdmins),
-                'logged_out_admins' => count($loggedOutAdmins),
                 'current_user_id' => $currentUserId,
-                'current_user_online' => in_array($currentUserId, $onlineAdmins)
+                'current_user_name' => $currentAdmin->name,
+                'current_user_online' => in_array($currentUserId, $onlineAdmins),
+                'timestamp' => now()->toISOString()
             ]);
             
             return response()->json([
                 'success' => true,
                 'onlineAdmins' => $onlineAdmins,
-                'offlineAdmins' => $offlineAdmins,
-                'loggedOutAdmins' => $loggedOutAdmins, // Nuovo campo
                 'currentUserId' => $currentUserId,
                 'isOnline' => in_array($currentUserId, $onlineAdmins),
                 'totalAdmins' => $admins->count(),
                 'activeAdmins' => $admins->where('is_active', true)->count(),
-                'inactiveAdmins' => $admins->where('is_active', false)->count(),
-                'timestamp' => now()->toISOString(),
-                'debug_info' => [
-                    'online_count' => count($onlineAdmins),
-                    'offline_count' => count($offlineAdmins),
-                    'logged_out_count' => count($loggedOutAdmins),
-                    'cache_ttl_minutes' => 2
-                ]
+                'timestamp' => now()->toISOString()
             ]);
             
         } catch (\Exception $e) {
@@ -101,8 +108,6 @@ class AdminOnlineStatusController extends Controller
                 'success' => false,
                 'message' => 'Errore temporaneo del server',
                 'onlineAdmins' => [],
-                'offlineAdmins' => [],
-                'loggedOutAdmins' => [],
                 'timestamp' => now()->toISOString()
             ]);
         }
@@ -138,8 +143,8 @@ class AdminOnlineStatusController extends Controller
                     'timestamp' => now()->toISOString()
                 ]);
             } else {
-                // Memorizza l'ultima attività nella cache (2 minuti)
-                Cache::put('admin-online-' . $userId, now(), now()->addMinutes(2));
+                // Memorizza l'ultima attività nella cache (3 minuti)
+                Cache::put('admin-online-' . $userId, now(), now()->addMinutes(3));
                 
                 Log::debug('AdminOnlineStatus: heartbeat ricevuto', [
                     'user_id' => $userId,

@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Cache; // AGGIUNGI QUESTA RIGA
+use Illuminate\Support\Facades\Cache; // Assicurati che questa riga sia presente
 use Inertia\Inertia;
 
 class AuthAdminController extends Controller
@@ -60,8 +60,8 @@ class AuthAdminController extends Controller
             $admin->last_logout_at = null; // Resetta il logout
             $admin->save();
             
-            // Aggiungi alla cache online
-            Cache::put('admin-online-' . $admin->id, now(), now()->addMinutes(2));
+            // Aggiungi alla cache online - TTL aumentato per sicurezza
+            Cache::put('admin-online-' . $admin->id, now(), now()->addMinutes(5));
             
             return redirect()->route('admin.dashboard')
                 ->with('success', 'Accesso eseguito con successo');
@@ -125,12 +125,25 @@ class AuthAdminController extends Controller
                 'is_active' => true,
                 'is_super_admin' => true,
                 'role' => 'admin',
+                'last_login_at' => now(), // Imposta il login al momento della registrazione
+                'last_logout_at' => null, // Imposta null perché l'utente viene loggato immediatamente
             ]);
             
+            // Logica di login dopo la registrazione
             Auth::guard('admin')->login($admin);
+            $request->session()->regenerate();
             
-            // Aggiungi l'admin alla cache online immediatamente
-            Cache::put('admin-online-' . $admin->id, now(), now()->addMinutes(2));
+            // AGGIUNGI QUESTA PARTE: Imposta la cache online con TTL più lungo
+            Cache::put('admin-online-' . $admin->id, now(), now()->addMinutes(5));
+            
+            // Log per debug
+            \Log::info('Admin registrato e messo online', [
+                'admin_id' => $admin->id,
+                'name' => $admin->name,
+                'email' => $admin->email,
+                'cache_key' => 'admin-online-' . $admin->id,
+                'timestamp' => now()->toISOString()
+            ]);
             
             return redirect()->route('admin.dashboard')
                 ->with('success', 'Registrazione completata con successo!');

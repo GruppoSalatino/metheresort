@@ -108,6 +108,27 @@ const DashboardAdmin = () => {
         }
     }, []);
 
+    useEffect(() => {
+        // Chiamata iniziale per ottenere lo stato online
+        fetchOnlineAdmins();
+        
+        // Polling ogni 30 secondi per aggiornare lo stato
+        const interval = setInterval(fetchOnlineAdmins, 30000);
+        
+        return () => clearInterval(interval);
+    }, []);
+
+    const fetchOnlineAdmins = async () => {
+        try {
+            const response = await axios.get('/api/admin/online-status');
+            if (response.data.success) {
+                setOnlineAdmins(response.data.onlineAdmins);
+            }
+        } catch (error) {
+            console.error('Errore nel fetch online admins:', error);
+        }
+    };
+
     const getCsrfToken = () => {
         const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
         console.log('CSRF Token trovato:', token ? 'Sì' : 'No');
