@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { router, usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import "../css/AdminAuth.css";
 
 const RegisterAdmin = () => {
     const { props } = usePage();
@@ -202,7 +203,13 @@ const RegisterAdmin = () => {
     };
 
     return (
-        <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
+        <div className="admin-auth-container">
+            <div className="decorative-shapes">
+                <div className="shape shape-1"></div>
+                <div className="shape shape-2"></div>
+                <div className="shape shape-3"></div>
+            </div>
+            
             <ToastContainer
                 position="top-right"
                 autoClose={3000}
@@ -216,19 +223,19 @@ const RegisterAdmin = () => {
                 theme="light"
             />
             
-            <div className="bg-white p-4 p-md-5 rounded-4 shadow-lg" style={{ maxWidth: "500px", width: "100%" }}>
-                <div className="text-center mb-4">
-                    <div className="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center p-3 mb-3">
-                        <i className="bi bi-person-plus text-primary fs-1"></i>
+            <div className="auth-card register">
+                <div className="auth-header">
+                    <div className="auth-icon">
+                        <i className="bi bi-person-plus"></i>
                     </div>
-                    <h2 className="fw-bold mb-2">Registrazione Admin</h2>
-                    <p className="text-muted mb-0">Crea un nuovo account amministratore</p>
+                    <h2>Registrazione Admin</h2>
+                    <p>Crea un nuovo account amministratore</p>
                 </div>
 
                 <form onSubmit={handleSubmit}>
                     {/* Nome */}
-                    <div className="mb-4">
-                        <label className="form-label fw-semibold">
+                    <div className="form-group">
+                        <label className="form-label">
                             <i className="bi bi-person me-1"></i>
                             Nome completo <span className="text-danger">*</span>
                         </label>
@@ -248,7 +255,7 @@ const RegisterAdmin = () => {
                             />
                         </div>
                         {(validationErrors.name || serverErrors?.name) && (
-                            <div className="invalid-feedback d-block mt-1">
+                            <div className="invalid-feedback">
                                 <i className="bi bi-exclamation-circle me-1"></i>
                                 {validationErrors.name || serverErrors?.name}
                             </div>
@@ -256,8 +263,8 @@ const RegisterAdmin = () => {
                     </div>
 
                     {/* Email */}
-                    <div className="mb-4">
-                        <label className="form-label fw-semibold">
+                    <div className="form-group">
+                        <label className="form-label">
                             <i className="bi bi-envelope me-1"></i>
                             Email <span className="text-danger">*</span>
                         </label>
@@ -277,7 +284,7 @@ const RegisterAdmin = () => {
                             />
                         </div>
                         {(validationErrors.email || serverErrors?.email) && (
-                            <div className="invalid-feedback d-block mt-1">
+                            <div className="invalid-feedback">
                                 <i className="bi bi-exclamation-circle me-1"></i>
                                 {validationErrors.email || serverErrors?.email}
                             </div>
@@ -285,8 +292,8 @@ const RegisterAdmin = () => {
                     </div>
 
                     {/* Password */}
-                    <div className="mb-4">
-                        <label className="form-label fw-semibold">
+                    <div className="form-group">
+                        <label className="form-label">
                             <i className="bi bi-key me-1"></i>
                             Password <span className="text-danger">*</span>
                         </label>
@@ -317,29 +324,30 @@ const RegisterAdmin = () => {
                         
                         {/* Forza password */}
                         {formData.password && (
-                            <div className="mt-2">
-                                <div className="d-flex justify-content-between align-items-center mb-1">
+                            <div className="password-strength">
+                                <div className="strength-header">
                                     <small className={passwordStrength.color}>
                                         <i className="bi bi-shield me-1"></i>
                                         Forza: {passwordStrength.message}
                                     </small>
                                     <small className="text-muted">{passwordStrength.score}/5</small>
                                 </div>
-                                <div className="progress" style={{ height: "6px" }}>
+                                <div className="progress">
                                     <div 
                                         className={`progress-bar ${passwordStrength.progressColor}`}
                                         style={{ width: `${passwordStrength.score * 20}%` }}
                                         role="progressbar"
                                     ></div>
                                 </div>
-                                <small className="text-muted mt-1 d-block">
+                                <small className="text-muted mt-2 d-block">
+                                    <i className="bi bi-info-circle me-1"></i>
                                     La password deve contenere: lettere maiuscole, minuscole, numeri e caratteri speciali
                                 </small>
                             </div>
                         )}
                         
                         {(validationErrors.password || serverErrors?.password) && (
-                            <div className="invalid-feedback d-block mt-1">
+                            <div className="invalid-feedback">
                                 <i className="bi bi-exclamation-circle me-1"></i>
                                 {validationErrors.password || serverErrors?.password}
                             </div>
@@ -347,8 +355,8 @@ const RegisterAdmin = () => {
                     </div>
 
                     {/* Conferma Password */}
-                    <div className="mb-4">
-                        <label className="form-label fw-semibold">
+                    <div className="form-group">
+                        <label className="form-label">
                             <i className="bi bi-key-fill me-1"></i>
                             Conferma Password <span className="text-danger">*</span>
                         </label>
@@ -379,7 +387,7 @@ const RegisterAdmin = () => {
                         
                         {/* Verifica corrispondenza */}
                         {formData.password && formData.password_confirmation && (
-                            <div className="mt-1">
+                            <div className="mt-2">
                                 {formData.password === formData.password_confirmation ? (
                                     <small className="text-success">
                                         <i className="bi bi-check-circle me-1"></i>
@@ -395,7 +403,7 @@ const RegisterAdmin = () => {
                         )}
                         
                         {(validationErrors.password_confirmation || serverErrors?.password_confirmation) && (
-                            <div className="invalid-feedback d-block mt-1">
+                            <div className="invalid-feedback">
                                 <i className="bi bi-exclamation-circle me-1"></i>
                                 {validationErrors.password_confirmation || serverErrors?.password_confirmation}
                             </div>
@@ -405,7 +413,7 @@ const RegisterAdmin = () => {
                     {/* Submit */}
                     <button
                         type="submit"
-                        className="btn btn-primary w-100 py-2 fw-semibold"
+                        className="btn btn-submit w-100"
                         disabled={loading}
                     >
                         {loading ? (
@@ -422,9 +430,9 @@ const RegisterAdmin = () => {
                     </button>
 
                     {/* Link a login */}
-                    <div className="text-center mt-4 pt-3 border-top">
+                    <div className="auth-links">
                         <p className="text-muted mb-2">Hai già un account?</p>
-                        <a href="/admin/login-admin" className="btn btn-outline-secondary">
+                        <a href="/admin/login-admin" className="btn-link">
                             <i className="bi bi-box-arrow-in-right me-1"></i>
                             Vai al Login
                         </a>

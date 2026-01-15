@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { router, usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import "../css/AdminAuth.css";
 
 const LoginAdmin = () => {
     const { props } = usePage();
@@ -111,7 +112,12 @@ const LoginAdmin = () => {
     };
 
     return (
-        <div className="d-flex justify-content-center align-items-center min-vh-100 bg-light">
+        <div className="admin-auth-container">
+            <div className="decorative-shapes">
+                <div className="shape shape-1"></div>
+                <div className="shape shape-2"></div>
+            </div>
+
             <ToastContainer
                 position="top-right"
                 autoClose={3000}
@@ -125,18 +131,18 @@ const LoginAdmin = () => {
                 theme="light"
             />
 
-            <form onSubmit={handleSubmit} className="bg-white p-4 p-md-5 rounded-4 shadow-lg" style={{ maxWidth: "450px", width: "100%" }}>
-                <div className="text-center mb-4">
-                    <div className="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center p-3 mb-3">
-                        <i className="bi bi-shield-check text-primary fs-1"></i>
+            <form onSubmit={handleSubmit} className="auth-card">
+                <div className="auth-header">
+                    <div className="auth-icon">
+                        <i className="bi bi-shield-check"></i>
                     </div>
-                    <h2 className="fw-bold mb-2">Login Admin</h2>
-                    <p className="text-muted mb-0">Accedi al pannello di amministrazione</p>
+                    <h2>Login Admin</h2>
+                    <p>Accedi al pannello di amministrazione</p>
                 </div>
 
                 {/* Email */}
-                <div className="mb-4">
-                    <label className="form-label fw-semibold">
+                <div className="form-group">
+                    <label className="form-label">
                         <i className="bi bi-envelope me-1"></i>
                         Email <span className="text-danger">*</span>
                     </label>
@@ -156,7 +162,7 @@ const LoginAdmin = () => {
                         />
                     </div>
                     {(validationErrors.email || serverErrors?.email) && (
-                        <div className="invalid-feedback d-block mt-1">
+                        <div className="invalid-feedback">
                             <i className="bi bi-exclamation-circle me-1"></i>
                             {validationErrors.email || serverErrors?.email}
                         </div>
@@ -164,8 +170,8 @@ const LoginAdmin = () => {
                 </div>
 
                 {/* Password */}
-                <div className="mb-4">
-                    <label className="form-label fw-semibold">
+                <div className="form-group">
+                    <label className="form-label">
                         <i className="bi bi-key me-1"></i>
                         Password <span className="text-danger">*</span>
                     </label>
@@ -194,7 +200,7 @@ const LoginAdmin = () => {
                         </button>
                     </div>
                     {(validationErrors.password || serverErrors?.password) && (
-                        <div className="invalid-feedback d-block mt-1">
+                        <div className="invalid-feedback">
                             <i className="bi bi-exclamation-circle me-1"></i>
                             {validationErrors.password || serverErrors?.password}
                         </div>
@@ -202,7 +208,7 @@ const LoginAdmin = () => {
                 </div>
 
                 {/* Remember me */}
-                <div className="mb-4 form-check">
+                <div className="form-group form-check">
                     <input
                         type="checkbox"
                         className="form-check-input"
@@ -220,7 +226,7 @@ const LoginAdmin = () => {
                 {/* Submit button */}
                 <button
                     type="submit"
-                    className="btn btn-primary w-100 py-2 fw-semibold"
+                    className="btn btn-submit w-100"
                     disabled={loading}
                 >
                     {loading ? (
@@ -237,9 +243,9 @@ const LoginAdmin = () => {
                 </button>
 
                 {/* Link a register */}
-                <div className="text-center mt-4 pt-3 border-top">
+                <div className="auth-links">
                     <p className="text-muted mb-2">Non hai un account admin?</p>
-                    <a href="/admin/register-admin" className="btn btn-outline-primary">
+                    <a href="/admin/register-admin" className="btn-link">
                         <i className="bi bi-person-plus me-1"></i>
                         Registrati come Admin
                     </a>
@@ -247,10 +253,12 @@ const LoginAdmin = () => {
 
                 {/* Note */}
                 <div className="mt-4">
-                    <small className="text-muted">
-                        <i className="bi bi-info-circle me-1"></i>
-                        Assicurati di utilizzare le credenziali corrette fornite dall'amministratore del sistema.
-                    </small>
+                    <div className="alert alert-info">
+                        <i className="bi bi-info-circle me-2"></i>
+                        <small>
+                            Assicurati di utilizzare le credenziali corrette fornite dall'amministratore del sistema.
+                        </small>
+                    </div>
                 </div>
             </form>
         </div>
