@@ -157,7 +157,6 @@ const DashboardAdmin = () => {
         const heartbeatInterval = setInterval(async () => {
             try {
                 const response = await sendHeartbeat(false);
-                console.log('Heartbeat response status:', response);
             } catch (error) {
                 console.error('Errore heartbeat:', error);
             }
@@ -1865,7 +1864,14 @@ const DashboardAdmin = () => {
                                                     </small>
                                                     <small className="text-muted">
                                                         <span className="color-dot bg-danger d-inline-block me-1 rounded-circle" style={{ width: '10px', height: '10px' }}></span>
-                                                        Admin Inattivi ({admins.filter(admin => !admin.is_active).length})
+                                                        Admin Disconnessi ({admins.filter(a => {
+                                                            if (!a.is_active) return true;
+                                                            if (!a.last_login_at) return true;
+                                                            if (a.last_logout_at && new Date(a.last_logout_at) >= new Date(a.last_login_at)) {
+                                                                return true;
+                                                            }
+                                                            return false;
+                                                        }).length})
                                                     </small>
                                                 </div>
                                             </div>

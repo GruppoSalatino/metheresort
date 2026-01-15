@@ -18,54 +18,28 @@ const LoginAdmin = () => {
     const [loading, setLoading] = useState(false);
     const [validationErrors, setValidationErrors] = useState({});
 
-    // Reset stili
-    useEffect(() => {
-        document.body.classList.remove('dark-mode');
-        document.documentElement.setAttribute('data-theme', 'light');
-        document.documentElement.style.cssText = '';
-        document.body.style.cssText = '';
-    }, []);
-
-    // Mostra toast
     useEffect(() => {
         if (flash?.success) {
-            toast.success(flash.success, {
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-            });
+            toast.success(flash.success, { autoClose: 3000 });
         }
         if (flash?.error) {
-            toast.error(flash.error, {
-                position: "top-right",
-                autoClose: 5000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-            });
+            toast.error(flash.error, { autoClose: 5000 });
         }
     }, [flash]);
 
-    // Validazione client-side
     const validateForm = () => {
         const errors = {};
         
-        // Email validation
         if (!formData.email.trim()) {
-            errors.email = "L'email è obbligatoria";
+            errors.email = "Email obbligatoria";
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-            errors.email = "Inserisci un'email valida";
+            errors.email = "Email non valida";
         }
         
-        // Password validation
         if (!formData.password) {
-            errors.password = "La password è obbligatoria";
+            errors.password = "Password obbligatoria";
         } else if (formData.password.length < 6) {
-            errors.password = "La password deve avere almeno 6 caratteri";
+            errors.password = "Minimo 6 caratteri";
         }
         
         setValidationErrors(errors);
@@ -79,7 +53,6 @@ const LoginAdmin = () => {
             [name]: type === 'checkbox' ? checked : value
         }));
         
-        // Rimuovi errore quando l'utente inizia a scrivere
         if (validationErrors[name]) {
             setValidationErrors(prev => ({
                 ...prev,
@@ -103,7 +76,6 @@ const LoginAdmin = () => {
             preserveScroll: true,
             preserveState: true,
             onError: (errors) => {
-                // Gestisci errori dal server
                 if (errors) {
                     setValidationErrors(errors);
                 }
@@ -112,23 +84,16 @@ const LoginAdmin = () => {
     };
 
     return (
-        <div className="admin-auth-container">
-            <div className="decorative-shapes">
-                <div className="shape shape-1"></div>
-                <div className="shape shape-2"></div>
-            </div>
-
+        <div className="auth-container">
             <ToastContainer
                 position="top-right"
                 autoClose={3000}
-                hideProgressBar={false}
+                hideProgressBar
                 newestOnTop
                 closeOnClick
-                rtl={false}
-                pauseOnFocusLoss
-                draggable
-                pauseOnHover
-                theme="light"
+                pauseOnFocusLoss={false}
+                draggable={false}
+                pauseOnHover={false}
             />
 
             <form onSubmit={handleSubmit} className="auth-card">
@@ -143,17 +108,14 @@ const LoginAdmin = () => {
                 {/* Email */}
                 <div className="form-group">
                     <label className="form-label">
-                        <i className="bi bi-envelope me-1"></i>
                         Email <span className="required">*</span>
                     </label>
-                    <div className="input-group">
-                        <span className="input-group-text">
-                            <i className="bi bi-envelope-fill"></i>
-                        </span>
+                    <div className="input-wrapper has-icon">
+                        <i className="bi bi-envelope"></i>
                         <input
                             type="email"
                             name="email"
-                            className={`form-control ${(validationErrors.email || serverErrors?.email) ? "is-invalid" : ""}`}
+                            className={`form-input ${(validationErrors.email || serverErrors?.email) ? "is-invalid" : ""}`}
                             value={formData.email}
                             onChange={handleChange}
                             disabled={loading}
@@ -162,8 +124,8 @@ const LoginAdmin = () => {
                         />
                     </div>
                     {(validationErrors.email || serverErrors?.email) && (
-                        <div className="invalid-feedback">
-                            <i className="bi bi-exclamation-circle me-1"></i>
+                        <div className="error-message">
+                            <i className="bi bi-exclamation-circle"></i>
                             {validationErrors.email || serverErrors?.email}
                         </div>
                     )}
@@ -172,27 +134,24 @@ const LoginAdmin = () => {
                 {/* Password */}
                 <div className="form-group">
                     <label className="form-label">
-                        <i className="bi bi-key me-1"></i>
                         Password <span className="required">*</span>
                     </label>
-                    <div className="input-group">
-                        <span className="input-group-text">
-                            <i className="bi bi-key-fill"></i>
-                        </span>
+                    <div className="input-wrapper has-icon has-suffix">
+                        <i className="bi bi-key"></i>
                         <input
                             type={showPassword ? "text" : "password"}
                             name="password"
-                            className={`form-control ${(validationErrors.password || serverErrors?.password) ? "is-invalid" : ""}`}
+                            className={`form-input ${(validationErrors.password || serverErrors?.password) ? "is-invalid" : ""}`}
                             value={formData.password}
                             onChange={handleChange}
                             disabled={loading}
-                            placeholder="Inserisci la tua password"
+                            placeholder="La tua password"
                             required
                         />
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="btn btn-outline-secondary"
+                            className="password-toggle"
                             tabIndex={-1}
                             disabled={loading}
                         >
@@ -200,43 +159,43 @@ const LoginAdmin = () => {
                         </button>
                     </div>
                     {(validationErrors.password || serverErrors?.password) && (
-                        <div className="invalid-feedback">
-                            <i className="bi bi-exclamation-circle me-1"></i>
+                        <div className="error-message">
+                            <i className="bi bi-exclamation-circle"></i>
                             {validationErrors.password || serverErrors?.password}
                         </div>
                     )}
                 </div>
 
                 {/* Remember me */}
-                <div className="form-check">
+                <div className="checkbox-wrapper">
                     <input
                         type="checkbox"
-                        className="form-check-input"
+                        className="checkbox-input"
                         id="remember"
                         name="remember"
                         checked={formData.remember}
                         onChange={handleChange}
                         disabled={loading}
                     />
-                    <label className="form-check-label" htmlFor="remember">
-                        Ricordami su questo dispositivo
+                    <label className="checkbox-label" htmlFor="remember">
+                        Ricordami
                     </label>
                 </div>
 
                 {/* Submit button */}
                 <button
                     type="submit"
-                    className="btn btn-submit"
+                    className="btn-submit"
                     disabled={loading}
                 >
                     {loading ? (
                         <>
-                            <span className="spinner-border spinner-border-sm me-2" role="status"></span>
-                            Accesso in corso...
+                            <div className="spinner"></div>
+                            Accesso...
                         </>
                     ) : (
                         <>
-                            <i className="bi bi-box-arrow-in-right me-2"></i>
+                            <i className="bi bi-box-arrow-in-right"></i>
                             Accedi
                         </>
                     )}
@@ -244,19 +203,17 @@ const LoginAdmin = () => {
 
                 {/* Link a register */}
                 <div className="auth-links">
-                    <p className="text-muted mb-2">Non hai un account admin?</p>
+                    <p>Non hai un account?</p>
                     <a href="/admin/register-admin" className="btn-link">
-                        <i className="bi bi-person-plus me-1"></i>
-                        Registrati come Admin
+                        <i className="bi bi-person-plus"></i>
+                        Registrati
                     </a>
                 </div>
 
                 {/* Note */}
-                <div className="alert-info">
+                <div className="alert">
                     <i className="bi bi-info-circle"></i>
-                    <small>
-                        Assicurati di utilizzare le credenziali corrette fornite dall'amministratore del sistema.
-                    </small>
+                    <p>Utilizza le credenziali fornite dall'amministratore</p>
                 </div>
             </form>
         </div>
