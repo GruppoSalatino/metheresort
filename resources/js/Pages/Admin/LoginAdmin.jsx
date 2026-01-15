@@ -144,7 +144,7 @@ const LoginAdmin = () => {
                 <div className="form-group">
                     <label className="form-label">
                         <i className="bi bi-envelope me-1"></i>
-                        Email <span className="text-danger">*</span>
+                        Email <span className="required">*</span>
                     </label>
                     <div className="input-group">
                         <span className="input-group-text">
@@ -173,7 +173,7 @@ const LoginAdmin = () => {
                 <div className="form-group">
                     <label className="form-label">
                         <i className="bi bi-key me-1"></i>
-                        Password <span className="text-danger">*</span>
+                        Password <span className="required">*</span>
                     </label>
                     <div className="input-group">
                         <span className="input-group-text">
@@ -208,7 +208,7 @@ const LoginAdmin = () => {
                 </div>
 
                 {/* Remember me */}
-                <div className="form-group form-check">
+                <div className="form-check">
                     <input
                         type="checkbox"
                         className="form-check-input"
@@ -226,7 +226,7 @@ const LoginAdmin = () => {
                 {/* Submit button */}
                 <button
                     type="submit"
-                    className="btn btn-submit w-100"
+                    className="btn btn-submit"
                     disabled={loading}
                 >
                     {loading ? (
@@ -252,13 +252,11 @@ const LoginAdmin = () => {
                 </div>
 
                 {/* Note */}
-                <div className="mt-4">
-                    <div className="alert alert-info">
-                        <i className="bi bi-info-circle me-2"></i>
-                        <small>
-                            Assicurati di utilizzare le credenziali corrette fornite dall'amministratore del sistema.
-                        </small>
-                    </div>
+                <div className="alert-info">
+                    <i className="bi bi-info-circle"></i>
+                    <small>
+                        Assicurati di utilizzare le credenziali corrette fornite dall'amministratore del sistema.
+                    </small>
                 </div>
             </form>
         </div>

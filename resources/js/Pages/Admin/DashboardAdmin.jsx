@@ -1619,7 +1619,7 @@ const DashboardAdmin = () => {
                     {/* Dashboard Tab */}
                     {activeTab === "dashboard" && (
                         <>
-                            {/* Stats Cards */}
+                            {/* Stats Cards - 3 per riga */}
                             <div className="row g-3 mb-4">
                                 {[
                                     { 
@@ -1627,38 +1627,65 @@ const DashboardAdmin = () => {
                                         value: users.length, 
                                         icon: 'bi-people-fill', 
                                         bg: 'bg-primary',
-                                        description: 'Utenti registrati'
+                                        description: 'Utenti registrati',
+                                        colClass: 'col-12 col-md-6 col-lg-4'
                                     },
                                     { 
                                         label: 'Amministratori', 
                                         value: admins.length, 
                                         icon: 'bi-shield-check', 
                                         bg: 'bg-warning',
-                                        description: 'Admin registrati'
+                                        description: 'Admin registrati',
+                                        colClass: 'col-12 col-md-6 col-lg-4'
                                     },
                                     { 
                                         label: 'Admin Online', 
                                         value: onlineAdmins.length,
                                         icon: 'bi-wifi', 
                                         bg: 'bg-success',
-                                        description: 'Navigando attivamente'
+                                        description: 'Navigando attivamente',
+                                        colClass: 'col-12 col-md-6 col-lg-4'
                                     },
                                     { 
                                         label: 'Admin Offline', 
-                                        value: admins.filter(a => a.last_login_at && (!a.last_logout_at || new Date(a.last_login_at) > new Date(a.last_logout_at)) && a.is_active).length - onlineAdmins.length,
+                                        value: admins.filter(a => {
+                                            // Admin loggati ma non online (sessione attiva ma non naviga)
+                                            if (!a.is_active) return false;
+                                            const isLoggedIn = a.last_login_at && (!a.last_logout_at || new Date(a.last_login_at) > new Date(a.last_logout_at));
+                                            return isLoggedIn && !onlineAdmins.includes(a.id);
+                                        }).length,
                                         icon: 'bi-wifi-off', 
                                         bg: 'bg-secondary',
-                                        description: 'Sessione attiva'
+                                        description: 'Sessione attiva',
+                                        colClass: 'col-12 col-md-6 col-lg-4'
                                     },
                                     { 
                                         label: 'Admin Disconnessi', 
-                                        value: admins.filter(a => !a.is_active || (a.last_logout_at && a.last_login_at && new Date(a.last_logout_at) >= new Date(a.last_login_at))).length,
+                                        value: admins.filter(a => {
+                                            // Admin che hanno fatto logout o account disattivato
+                                            if (!a.is_active) return true;
+                                            // Se ha last_logout_at > last_login_at o entrambi nulli
+                                            if (!a.last_login_at) return true;
+                                            if (a.last_logout_at && new Date(a.last_logout_at) >= new Date(a.last_login_at)) {
+                                                return true;
+                                            }
+                                            return false;
+                                        }).length,
                                         icon: 'bi-power', 
                                         bg: 'bg-danger',
-                                        description: 'Fatto logout'
+                                        description: 'Fatto logout',
+                                        colClass: 'col-12 col-md-6 col-lg-4'
+                                    },
+                                    { 
+                                        label: 'Admin Attivi', 
+                                        value: admins.filter(admin => admin.is_active).length,
+                                        icon: 'bi-person-check', 
+                                        bg: 'bg-info',
+                                        description: 'Account abilitati',
+                                        colClass: 'col-12 col-md-6 col-lg-4'
                                     },
                                 ].map((stat, idx) => (
-                                    <div key={idx} className="col-12 col-sm-6 col-md-4 col-lg-3">
+                                    <div key={idx} className={stat.colClass}>
                                         <div className="card shadow-sm border-0 h-100">
                                             <div className="card-body p-3 p-md-4 text-center">
                                                 <div className={`${stat.bg} rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3`} 
@@ -1768,22 +1795,40 @@ const DashboardAdmin = () => {
                                                 <div className="d-flex align-items-center mb-2">
                                                     <span className="color-dot bg-success rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
                                                     <div>
-                                                        <div className="fw-medium">Amministratori</div>
-                                                        <div className="text-muted">{admins.length} amministratori</div>
+                                                        <div className="fw-medium">Admin Online</div>
+                                                        <div className="text-muted">{onlineAdmins.length} attualmente connessi</div>
                                                     </div>
                                                 </div>
                                                 <div className="d-flex align-items-center mb-2">
-                                                    <span className="color-dot bg-info rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
+                                                    <span className="color-dot bg-secondary rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
                                                     <div>
-                                                        <div className="fw-medium">Admin Attivi</div>
-                                                        <div className="text-muted">{admins.filter(admin => admin.is_active).length} attivi</div>
+                                                        <div className="fw-medium">Admin Offline</div>
+                                                        <div className="text-muted">{admins.filter(a => {
+                                                            if (!a.is_active) return false;
+                                                            const isLoggedIn = a.last_login_at && (!a.last_logout_at || new Date(a.last_login_at) > new Date(a.last_logout_at));
+                                                            return isLoggedIn && !onlineAdmins.includes(a.id);
+                                                        }).length} sessione attiva</div>
+                                                    </div>
+                                                </div>
+                                                <div className="d-flex align-items-center mb-2">
+                                                    <span className="color-dot bg-danger rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
+                                                    <div>
+                                                        <div className="fw-medium">Admin Disconnessi</div>
+                                                        <div className="text-muted">{admins.filter(a => {
+                                                            if (!a.is_active) return true;
+                                                            if (!a.last_login_at) return true;
+                                                            if (a.last_logout_at && new Date(a.last_logout_at) >= new Date(a.last_login_at)) {
+                                                                return true;
+                                                            }
+                                                            return false;
+                                                        }).length} fatti logout</div>
                                                     </div>
                                                 </div>
                                                 <div className="d-flex align-items-center">
-                                                    <span className="color-dot bg-warning rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
+                                                    <span className="color-dot bg-info rounded-circle me-2" style={{ width: '12px', height: '12px', display: 'inline-block' }}></span>
                                                     <div>
-                                                        <div className="fw-medium">Admin Inattivi</div>
-                                                        <div className="text-muted">{admins.filter(admin => !admin.is_active).length} inattivi</div>
+                                                        <div className="fw-medium">Admin Attivi</div>
+                                                        <div className="text-muted">{admins.filter(admin => admin.is_active).length} account abilitati</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1800,18 +1845,27 @@ const DashboardAdmin = () => {
                                                     ></div>
                                                     <div 
                                                         className="progress-bar bg-success" 
-                                                        style={{ width: `${admins.length > 0 ? (admins.length / (users.length + admins.length)) * 100 : 0}%` }}
-                                                        title={`Amministratori: ${admins.length}`}
+                                                        style={{ width: `${admins.filter(admin => admin.is_active).length > 0 ? (admins.filter(admin => admin.is_active).length / (users.length + admins.length)) * 100 : 0}%` }}
+                                                        title={`Admin Attivi: ${admins.filter(admin => admin.is_active).length}`}
+                                                    ></div>
+                                                    <div 
+                                                        className="progress-bar bg-danger" 
+                                                        style={{ width: `${admins.filter(admin => !admin.is_active).length > 0 ? (admins.filter(admin => !admin.is_active).length / (users.length + admins.length)) * 100 : 0}%` }}
+                                                        title={`Admin Inattivi: ${admins.filter(admin => !admin.is_active).length}`}
                                                     ></div>
                                                 </div>
-                                                <div className="d-flex justify-content-between mt-2">
+                                                <div className="d-flex flex-wrap justify-content-between mt-2 gap-2">
                                                     <small className="text-muted">
                                                         <span className="color-dot bg-primary d-inline-block me-1 rounded-circle" style={{ width: '10px', height: '10px' }}></span>
                                                         Utenti ({users.length})
                                                     </small>
                                                     <small className="text-muted">
                                                         <span className="color-dot bg-success d-inline-block me-1 rounded-circle" style={{ width: '10px', height: '10px' }}></span>
-                                                        Admin ({admins.length})
+                                                        Admin Attivi ({admins.filter(admin => admin.is_active).length})
+                                                    </small>
+                                                    <small className="text-muted">
+                                                        <span className="color-dot bg-danger d-inline-block me-1 rounded-circle" style={{ width: '10px', height: '10px' }}></span>
+                                                        Admin Inattivi ({admins.filter(admin => !admin.is_active).length})
                                                     </small>
                                                 </div>
                                             </div>

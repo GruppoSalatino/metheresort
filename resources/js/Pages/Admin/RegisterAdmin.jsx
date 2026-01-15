@@ -2,15 +2,17 @@ import React, { useState, useEffect } from "react";
 import { router, usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "../css/AdminAuth.css";
+import "./AdminAuth.css";
 
 const RegisterAdmin = () => {
     const { props } = usePage();
     const { flash, errors: serverErrors } = props;
 
     const [formData, setFormData] = useState({
-        name: "",
+        first_name: "",
+        last_name: "",
         email: "",
+        phone: "",
         password: "",
         password_confirmation: ""
     });
@@ -131,10 +133,17 @@ const RegisterAdmin = () => {
         const errors = {};
         
         // Nome validation
-        if (!formData.name.trim()) {
-            errors.name = "Il nome è obbligatorio";
-        } else if (formData.name.trim().length < 2) {
-            errors.name = "Il nome deve avere almeno 2 caratteri";
+        if (!formData.first_name.trim()) {
+            errors.first_name = "Il nome è obbligatorio";
+        } else if (formData.first_name.trim().length < 2) {
+            errors.first_name = "Il nome deve avere almeno 2 caratteri";
+        }
+        
+        // Cognome validation
+        if (!formData.last_name.trim()) {
+            errors.last_name = "Il cognome è obbligatorio";
+        } else if (formData.last_name.trim().length < 2) {
+            errors.last_name = "Il cognome deve avere almeno 2 caratteri";
         }
         
         // Email validation
@@ -142,6 +151,11 @@ const RegisterAdmin = () => {
             errors.email = "L'email è obbligatoria";
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
             errors.email = "Inserisci un'email valida";
+        }
+        
+        // Telefono validation (opzionale)
+        if (formData.phone && !/^[\d\s\-\+\(\)]{8,15}$/.test(formData.phone)) {
+            errors.phone = "Inserisci un numero di telefono valido";
         }
         
         // Password validation
@@ -208,6 +222,7 @@ const RegisterAdmin = () => {
                 <div className="shape shape-1"></div>
                 <div className="shape shape-2"></div>
                 <div className="shape shape-3"></div>
+                <div className="shape shape-4"></div>
             </div>
             
             <ToastContainer
@@ -233,69 +248,132 @@ const RegisterAdmin = () => {
                 </div>
 
                 <form onSubmit={handleSubmit}>
-                    {/* Nome */}
-                    <div className="form-group">
-                        <label className="form-label">
-                            <i className="bi bi-person me-1"></i>
-                            Nome completo <span className="text-danger">*</span>
-                        </label>
-                        <div className="input-group">
-                            <span className="input-group-text">
-                                <i className="bi bi-person-fill"></i>
-                            </span>
-                            <input
-                                type="text"
-                                name="name"
-                                className={`form-control ${(validationErrors.name || serverErrors?.name) ? "is-invalid" : ""}`}
-                                value={formData.name}
-                                onChange={handleChange}
-                                disabled={loading}
-                                placeholder="Nome e cognome"
-                                required
-                            />
-                        </div>
-                        {(validationErrors.name || serverErrors?.name) && (
-                            <div className="invalid-feedback">
-                                <i className="bi bi-exclamation-circle me-1"></i>
-                                {validationErrors.name || serverErrors?.name}
+                    {/* Riga 1: Nome e Cognome */}
+                    <div className="form-grid">
+                        {/* Nome */}
+                        <div className="form-group">
+                            <label className="form-label">
+                                <i className="bi bi-person me-1"></i>
+                                Nome <span className="required">*</span>
+                            </label>
+                            <div className="input-group">
+                                <span className="input-group-text">
+                                    <i className="bi bi-person-fill"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    name="first_name"
+                                    className={`form-control ${(validationErrors.first_name || serverErrors?.first_name) ? "is-invalid" : ""}`}
+                                    value={formData.first_name}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                    placeholder="Mario"
+                                    required
+                                />
                             </div>
-                        )}
+                            {(validationErrors.first_name || serverErrors?.first_name) && (
+                                <div className="invalid-feedback">
+                                    <i className="bi bi-exclamation-circle me-1"></i>
+                                    {validationErrors.first_name || serverErrors?.first_name}
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Cognome */}
+                        <div className="form-group">
+                            <label className="form-label">
+                                <i className="bi bi-person me-1"></i>
+                                Cognome <span className="required">*</span>
+                            </label>
+                            <div className="input-group">
+                                <span className="input-group-text">
+                                    <i className="bi bi-person-fill"></i>
+                                </span>
+                                <input
+                                    type="text"
+                                    name="last_name"
+                                    className={`form-control ${(validationErrors.last_name || serverErrors?.last_name) ? "is-invalid" : ""}`}
+                                    value={formData.last_name}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                    placeholder="Rossi"
+                                    required
+                                />
+                            </div>
+                            {(validationErrors.last_name || serverErrors?.last_name) && (
+                                <div className="invalid-feedback">
+                                    <i className="bi bi-exclamation-circle me-1"></i>
+                                    {validationErrors.last_name || serverErrors?.last_name}
+                                </div>
+                            )}
+                        </div>
                     </div>
 
-                    {/* Email */}
-                    <div className="form-group">
-                        <label className="form-label">
-                            <i className="bi bi-envelope me-1"></i>
-                            Email <span className="text-danger">*</span>
-                        </label>
-                        <div className="input-group">
-                            <span className="input-group-text">
-                                <i className="bi bi-envelope-fill"></i>
-                            </span>
-                            <input
-                                type="email"
-                                name="email"
-                                className={`form-control ${(validationErrors.email || serverErrors?.email) ? "is-invalid" : ""}`}
-                                value={formData.email}
-                                onChange={handleChange}
-                                disabled={loading}
-                                placeholder="admin@example.com"
-                                required
-                            />
-                        </div>
-                        {(validationErrors.email || serverErrors?.email) && (
-                            <div className="invalid-feedback">
-                                <i className="bi bi-exclamation-circle me-1"></i>
-                                {validationErrors.email || serverErrors?.email}
+                    {/* Riga 2: Email e Telefono */}
+                    <div className="form-grid">
+                        {/* Email */}
+                        <div className="form-group">
+                            <label className="form-label">
+                                <i className="bi bi-envelope me-1"></i>
+                                Email <span className="required">*</span>
+                            </label>
+                            <div className="input-group">
+                                <span className="input-group-text">
+                                    <i className="bi bi-envelope-fill"></i>
+                                </span>
+                                <input
+                                    type="email"
+                                    name="email"
+                                    className={`form-control ${(validationErrors.email || serverErrors?.email) ? "is-invalid" : ""}`}
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                    placeholder="admin@example.com"
+                                    required
+                                />
                             </div>
-                        )}
+                            {(validationErrors.email || serverErrors?.email) && (
+                                <div className="invalid-feedback">
+                                    <i className="bi bi-exclamation-circle me-1"></i>
+                                    {validationErrors.email || serverErrors?.email}
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Telefono */}
+                        <div className="form-group">
+                            <label className="form-label">
+                                <i className="bi bi-phone me-1"></i>
+                                Telefono <small className="text-muted">(opzionale)</small>
+                            </label>
+                            <div className="input-group">
+                                <span className="input-group-text">
+                                    <i className="bi bi-phone-fill"></i>
+                                </span>
+                                <input
+                                    type="tel"
+                                    name="phone"
+                                    className={`form-control ${validationErrors.phone ? "is-invalid" : ""}`}
+                                    value={formData.phone}
+                                    onChange={handleChange}
+                                    disabled={loading}
+                                    placeholder="+39 123 456 7890"
+                                />
+                            </div>
+                            {validationErrors.phone && (
+                                <div className="invalid-feedback">
+                                    <i className="bi bi-exclamation-circle me-1"></i>
+                                    {validationErrors.phone}
+                                </div>
+                            )}
+                        </div>
                     </div>
 
-                    {/* Password */}
-                    <div className="form-group">
+                    {/* Password - Full Width */}
+                    <div className="form-group full-width">
                         <label className="form-label">
                             <i className="bi bi-key me-1"></i>
-                            Password <span className="text-danger">*</span>
+                            Password <span className="required">*</span>
                         </label>
                         <div className="input-group">
                             <span className="input-group-text">
@@ -308,7 +386,7 @@ const RegisterAdmin = () => {
                                 value={formData.password}
                                 onChange={handleChange}
                                 disabled={loading}
-                                placeholder="Almeno 8 caratteri"
+                                placeholder="Almeno 8 caratteri con maiuscole, minuscole, numeri e simboli"
                                 required
                             />
                             <button
@@ -341,7 +419,7 @@ const RegisterAdmin = () => {
                                 </div>
                                 <small className="text-muted mt-2 d-block">
                                     <i className="bi bi-info-circle me-1"></i>
-                                    La password deve contenere: lettere maiuscole, minuscole, numeri e caratteri speciali
+                                    Sicurezza password: maiuscole, minuscole, numeri e caratteri speciali
                                 </small>
                             </div>
                         )}
@@ -354,11 +432,11 @@ const RegisterAdmin = () => {
                         )}
                     </div>
 
-                    {/* Conferma Password */}
-                    <div className="form-group">
+                    {/* Conferma Password - Full Width */}
+                    <div className="form-group full-width">
                         <label className="form-label">
                             <i className="bi bi-key-fill me-1"></i>
-                            Conferma Password <span className="text-danger">*</span>
+                            Conferma Password <span className="required">*</span>
                         </label>
                         <div className="input-group">
                             <span className="input-group-text">
@@ -387,18 +465,13 @@ const RegisterAdmin = () => {
                         
                         {/* Verifica corrispondenza */}
                         {formData.password && formData.password_confirmation && (
-                            <div className="mt-2">
-                                {formData.password === formData.password_confirmation ? (
-                                    <small className="text-success">
-                                        <i className="bi bi-check-circle me-1"></i>
-                                        Le password corrispondono
-                                    </small>
-                                ) : (
-                                    <small className="text-danger">
-                                        <i className="bi bi-exclamation-circle me-1"></i>
-                                        Le password non corrispondono
-                                    </small>
-                                )}
+                            <div className={`password-match ${formData.password === formData.password_confirmation ? 'match' : 'no-match'}`}>
+                                <i className={`bi ${formData.password === formData.password_confirmation ? 'bi-check-circle' : 'bi-exclamation-circle'}`}></i>
+                                <span>
+                                    {formData.password === formData.password_confirmation 
+                                        ? "Le password corrispondono" 
+                                        : "Le password non corrispondono"}
+                                </span>
                             </div>
                         )}
                         
@@ -413,7 +486,7 @@ const RegisterAdmin = () => {
                     {/* Submit */}
                     <button
                         type="submit"
-                        className="btn btn-submit w-100"
+                        className="btn btn-submit"
                         disabled={loading}
                     >
                         {loading ? (
@@ -439,13 +512,12 @@ const RegisterAdmin = () => {
                     </div>
 
                     {/* Note */}
-                    <div className="mt-4">
-                        <div className="alert alert-info">
-                            <i className="bi bi-info-circle me-2"></i>
-                            <small>
-                                Dopo la registrazione, verrai automaticamente loggato e reindirizzato alla dashboard di amministrazione.
-                            </small>
-                        </div>
+                    <div className="alert-info">
+                        <i className="bi bi-info-circle"></i>
+                        <small>
+                            Dopo la registrazione, verrai automaticamente loggato e reindirizzato alla dashboard di amministrazione. 
+                            Riceverai una email di conferma all'indirizzo fornito.
+                        </small>
                     </div>
                 </form>
             </div>
