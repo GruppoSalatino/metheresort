@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { router, usePage } from "@inertiajs/react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "./AdminAuth.css";
+import "../css/AdminAuth.css";
 
 const RegisterAdmin = () => {
     const { props } = usePage();
