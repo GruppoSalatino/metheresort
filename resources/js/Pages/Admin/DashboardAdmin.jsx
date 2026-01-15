@@ -112,27 +112,87 @@ const DashboardAdmin = () => {
         // Chiamata iniziale per ottenere lo stato online
         fetchOnlineAdmins();
         
+        // Setup per l'online status dell'admin corrente
+        setupOnlineStatus();
+        
         // Polling ogni 30 secondi per aggiornare lo stato
         const interval = setInterval(fetchOnlineAdmins, 30000);
         
-        return () => clearInterval(interval);
+        // Cleanup function
+        return () => {
+            clearInterval(interval);
+            // Quando il componente si smonta, invia segnale di exit
+            sendExitSignal();
+        };
     }, []);
 
     const fetchOnlineAdmins = async () => {
         try {
-            const response = await axios.get('/api/admin/online-status');
-            if (response.data.success) {
-                setOnlineAdmins(response.data.onlineAdmins);
+            console.log('Fetching online admins...');
+            
+            // Recupera il token CSRF
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            
+            
+            const response = await fetch('/api/admin/online-status', {  // oppure '/api/admin/online-status'
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    ...(token && { 'X-CSRF-TOKEN': token })
+                },
+                credentials: 'same-origin'
+            });
+            
+            const data = await response.json();
+            
+            console.log('Stato admin completo:', data);
+            
+            if (data.success) {
+                setOnlineAdmins(data.onlineAdmins || []);
+                
+                console.log('Stato admin dettagliato:', {
+                    online: data.onlineAdmins?.length || 0,
+                    offline: data.offlineAdmins?.length || 0,
+                    loggedOut: data.loggedOutAdmins?.length || 0,
+                    totale: data.totalAdmins || 0
+                });
             }
         } catch (error) {
             console.error('Errore nel fetch online admins:', error);
         }
     };
 
-    const getCsrfToken = () => {
-        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-        console.log('CSRF Token trovato:', token ? 'Sì' : 'No');
-        return token;
+    const setupOnlineStatus = () => {
+        console.log('Setup online status per admin');
+        
+        // Heartbeat ogni 60 secondi
+        const heartbeatInterval = setInterval(async () => {
+            try {
+                const response = await sendHeartbeat(false);
+                console.log('Heartbeat response status:', response);
+            } catch (error) {
+                console.error('Errore heartbeat:', error);
+            }
+        }, 60000);
+        
+        // Invia heartbeat immediatamente
+        setTimeout(() => {
+            sendHeartbeat(false).catch(console.error);
+        }, 1000);
+        
+        return () => clearInterval(heartbeatInterval);
+    };
+
+    const sendExitSignal = async () => {
+        try {
+            // Usa la funzione sendHeartbeat esistente con exit=true
+            await sendHeartbeat(true);
+            console.log('Exit signal sent');
+        } catch (error) {
+            console.error('Errore invio exit signal:', error);
+        }
     };
 
     const updateOnlineStatus = async () => {
@@ -173,36 +233,26 @@ const DashboardAdmin = () => {
         }
     };
 
-    const sendHeartbeat = async () => {
-        if (!auth?.user?.id) return;
-        
+    const sendHeartbeat = async (exit = false) => {
         try {
-            const csrfToken = getCsrfToken();
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
             
-            // IMPORTANTE: Se non c'è CSRF token, non inviare la richiesta
-            if (!csrfToken) {
-                console.warn('CSRF token mancante, salto heartbeat');
-                return;
-            }
-            
-            const response = await fetch('/admin/api/heartbeat', {
+            const response = await fetch('/api/admin/heartbeat', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest',
+                    ...(token && { 'X-CSRF-TOKEN': token })
                 },
-                credentials: 'include',
-                body: JSON.stringify({})
+                credentials: 'same-origin',
+                body: JSON.stringify({ exit })
             });
             
-            console.log('Heartbeat response status:', response.status);
-            
-            if (!response.ok) {
-                console.error('Errore heartbeat:', response.status);
-            }
+            return await response.json();
         } catch (error) {
             console.error('Errore heartbeat:', error);
+            return null;
         }
     };
 
