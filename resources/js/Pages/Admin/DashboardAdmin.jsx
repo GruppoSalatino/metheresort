@@ -1592,7 +1592,7 @@ const DashboardAdmin = () => {
                                         label: 'Amministratori', 
                                         value: admins.length, 
                                         icon: 'bi-shield-check', 
-                                        bg: 'bg-success',
+                                        bg: 'bg-warning',
                                         description: 'Admin registrati'
                                     },
                                     { 
@@ -1605,8 +1605,8 @@ const DashboardAdmin = () => {
                                     { 
                                         label: 'Admin Offline', 
                                         value: admins.filter(a => a.last_login_at && (!a.last_logout_at || new Date(a.last_login_at) > new Date(a.last_logout_at)) && a.is_active).length - onlineAdmins.length,
-                                        icon: 'bi-person-check', 
-                                        bg: 'bg-warning',
+                                        icon: 'bi-wifi-off', 
+                                        bg: 'bg-secondary',
                                         description: 'Sessione attiva'
                                     },
                                     { 
@@ -1909,7 +1909,7 @@ const DashboardAdmin = () => {
                                 </small>
                             </div>
                             <div className="card-body p-0">
-                                {admins.length === 0 ? ( 
+                                {admins.length === 0 ? (
                                     <div className="text-center py-5">
                                         <i className="bi bi-shield-slash display-4 text-muted mb-3"></i>
                                         <p className="text-muted mb-0">Nessun amministratore registrato</p>
@@ -1923,9 +1923,9 @@ const DashboardAdmin = () => {
                                                     <th width="60">#</th>
                                                     <th>Nome</th>
                                                     <th>Email</th>
-                                                    <th width="160">Stato Account</th>
-                                                    <th width="180">Stato Sessione</th>
-                                                    <th width="100">Ultimo Accesso</th>
+                                                    <th width="200">Stato Account</th>
+                                                    <th width="150">Registrato il</th>
+                                                    <th width="120">Ultimo Accesso</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -1933,29 +1933,7 @@ const DashboardAdmin = () => {
                                                     const isOnline = onlineAdmins.includes(admin.id);
                                                     const isCurrentUser = admin.id === auth?.user?.id;
                                                     const isActive = admin.is_active;
-                                                    
-                                                    // Determina lo stato sessione in base ai dati
-                                                    let sessionStatus = 'unknown';
-                                                    let sessionBadgeClass = 'bg-secondary';
-                                                    let sessionIcon = 'bi-question-circle';
-                                                    let sessionText = 'Stato sconosciuto';
-                                                    
-                                                    if (isOnline) {
-                                                        sessionStatus = 'online';
-                                                        sessionBadgeClass = 'bg-success';
-                                                        sessionIcon = 'bi-wifi';
-                                                        sessionText = 'Online nel pannello';
-                                                    } else if (admin.last_login_at && (!admin.last_logout_at || new Date(admin.last_login_at) > new Date(admin.last_logout_at))) {
-                                                        sessionStatus = 'logged_in';
-                                                        sessionBadgeClass = 'bg-warning text-dark';
-                                                        sessionIcon = 'bi-person-check';
-                                                        sessionText = 'Loggato (non online)';
-                                                    } else {
-                                                        sessionStatus = 'logged_out';
-                                                        sessionBadgeClass = 'bg-danger';
-                                                        sessionIcon = 'bi-power';
-                                                        sessionText = 'Disconnesso';
-                                                    }
+                                                    const isLoggedIn = admin.last_login_at && (!admin.last_logout_at || new Date(admin.last_login_at) > new Date(admin.last_logout_at));
                                                     
                                                     return (
                                                         <tr key={admin.id} className={isCurrentUser ? 'table-active' : ''}>
@@ -1972,7 +1950,7 @@ const DashboardAdmin = () => {
                                                                         }}
                                                                     >
                                                                         {admin.name.charAt(0).toUpperCase()}
-                                                                        {isOnline && (
+                                                                        {isOnline && isActive && isLoggedIn && (
                                                                             <span className="position-absolute bottom-0 end-0 translate-middle badge border border-white bg-success p-0" 
                                                                                 style={{ width: '10px', height: '10px' }}>
                                                                                 <span className="visually-hidden">Online</span>
@@ -1992,45 +1970,76 @@ const DashboardAdmin = () => {
                                                             </td>
                                                             <td>
                                                                 {/* STATO ACCOUNT - Attivo/Inattivo */}
-                                                                <span className={`badge ${isActive ? 'bg-success' : 'bg-secondary'}`}>
-                                                                    {isActive ? (
-                                                                        <>
-                                                                            <i className="bi bi-check-circle me-1"></i>
-                                                                            Account Attivo
-                                                                        </>
-                                                                    ) : (
-                                                                        <>
-                                                                            <i className="bi bi-x-circle me-1"></i>
-                                                                            Account Disattivato
-                                                                        </>
+                                                                <div className="d-flex flex-column">
+                                                                    <span className={`badge ${isActive ? 'bg-success' : 'bg-secondary'}`}>
+                                                                        {isActive ? (
+                                                                            <>
+                                                                                <i className="bi bi-check-circle me-1"></i>
+                                                                                Account Attivo
+                                                                            </>
+                                                                        ) : (
+                                                                            <>
+                                                                                <i className="bi bi-x-circle me-1"></i>
+                                                                                Account Disattivato
+                                                                            </>
+                                                                        )}
+                                                                    </span>
+                                                                    
+                                                                    {/* BADGE STATO SESSIONE SOTTO LO STATO ACCOUNT */}
+                                                                    {isActive && (
+                                                                        <div className="mt-1">
+                                                                            {isLoggedIn ? (
+                                                                                <span className={`badge ${isOnline ? 'bg-success' : 'bg-secondary'}`}>
+                                                                                    {isOnline ? (
+                                                                                        <>
+                                                                                            <i className="bi bi-wifi me-1"></i>
+                                                                                            Online
+                                                                                        </>
+                                                                                    ) : (
+                                                                                        <>
+                                                                                            <i className="bi bi-power me-1"></i>
+                                                                                            Offline
+                                                                                        </>
+                                                                                    )}
+                                                                                </span>
+                                                                            ) : (
+                                                                                <span className="badge bg-danger">
+                                                                                    <i className="bi bi-box-arrow-right me-1"></i>
+                                                                                    Logout
+                                                                                </span>
+                                                                            )}
+                                                                        </div>
                                                                     )}
-                                                                </span>
+                                                                </div>
                                                             </td>
                                                             <td>
-                                                                {/* STATO SESSIONE */}
-                                                                <span className={`badge ${sessionBadgeClass}`}>
-                                                                    <i className={`bi ${sessionIcon} me-1`}></i>
-                                                                    {sessionText}
-                                                                </span>
-                                                                
-                                                                {/* Timestamp ultimo logout */}
-                                                                {sessionStatus === 'logged_out' && admin.last_logout_at && (
-                                                                    <small className="d-block text-muted mt-1">
-                                                                        <i className="bi bi-clock-history me-1"></i>
-                                                                        Disconnesso: {new Date(admin.last_logout_at).toLocaleString('it-IT')}
-                                                                    </small>
-                                                                )}
-                                                            </td>
-                                                            <td>
-                                                                {admin.last_login_at ? (
+                                                                {/* DATA DI REGISTRAZIONE */}
+                                                                {admin.created_at ? (
                                                                     <>
-                                                                        <div className="small">{new Date(admin.last_login_at).toLocaleDateString('it-IT')}</div>
+                                                                        <div className="small">{new Date(admin.created_at).toLocaleDateString('it-IT')}</div>
                                                                         <small className="text-muted">
-                                                                            {new Date(admin.last_login_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                            {new Date(admin.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
                                                                         </small>
                                                                     </>
                                                                 ) : (
-                                                                    <span className="text-muted">Mai</span>
+                                                                    <span className="text-muted">Data non disponibile</span>
+                                                                )}
+                                                            </td>
+                                                            <td>
+                                                                {/* ULTIMO ACCESSO AL PANNELO (solo se is_active è true) */}
+                                                                {isActive ? (
+                                                                    admin.last_login_at ? (
+                                                                        <>
+                                                                            <div className="small">{new Date(admin.last_login_at).toLocaleDateString('it-IT')}</div>
+                                                                            <small className="text-muted">
+                                                                                {new Date(admin.last_login_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                            </small>
+                                                                        </>
+                                                                    ) : (
+                                                                        <span className="text-muted">Mai</span>
+                                                                    )
+                                                                ) : (
+                                                                    <span className="text-muted">-</span>
                                                                 )}
                                                             </td>
                                                         </tr>
