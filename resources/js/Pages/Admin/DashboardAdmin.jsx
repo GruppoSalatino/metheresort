@@ -2361,7 +2361,7 @@ const DashboardAdmin = () => {
                                                     title="Cestino"
                                                 >
                                                     <i className="bi bi-trash"></i>
-                                                    <span className="ms-1 d-none d-md-inline">Cestino</span>
+                                                    <span className="ms-1 d-none d-xl-inline">Cestino</span>
                                                     {deletedEvents.length > 0 && (
                                                         <span className="badge bg-danger ms-1">{deletedEvents.length}</span>
                                                     )}
@@ -2372,7 +2372,7 @@ const DashboardAdmin = () => {
                                                     disabled={isLoading}
                                                 >
                                                     <i className="bi bi-plus-circle me-1"></i>
-                                                    Nuovo Evento
+                                                    <span className="d-none d-xl-inline">Nuovo Evento</span>
                                                 </button>
                                             </div>
                                         </div>
@@ -2505,9 +2505,9 @@ const DashboardAdmin = () => {
                                                                         'bg-secondary'
                                                                     }`}>
                                                                         {event.status_label || 
-                                                                         (event.status === 'pubblicato' ? 'Pubblicato' :
-                                                                          event.status === 'bozza' ? 'Bozza' :
-                                                                          event.status === 'cancellato' ? 'Cancellato' : event.status)}
+                                                                        (event.status === 'pubblicato' ? 'Pubblicato' :
+                                                                        event.status === 'bozza' ? 'Bozza' :
+                                                                        event.status === 'cancellato' ? 'Cancellato' : event.status)}
                                                                     </span>
                                                                 </td>
                                                                 <td className="pe-3">
@@ -3121,7 +3121,7 @@ const DashboardAdmin = () => {
                                 </div>
                             )}
                         </>
-                    )}                    
+                    )}
 
                     {/* Settings Tab */}
                     {activeTab === "settings" && (

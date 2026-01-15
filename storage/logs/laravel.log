@@ -34428,3 +34428,396 @@ Did you mean one of these?
 [2026-01-15 09:37:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:37:26.550939Z"} 
 [2026-01-15 09:37:26] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:37:26.571261Z"} 
 [2026-01-15 09:37:56] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:37:56.491813Z"} 
+[2026-01-15 09:45:20] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:45:20.275704Z"} 
+[2026-01-15 09:45:21] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:45:21.885284Z"} 
+[2026-01-15 09:45:22] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:45:22.886028Z"} 
+[2026-01-15 09:45:51] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:45:51.894162Z"} 
+[2026-01-15 09:46:22] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:46:22.202185Z"} 
+[2026-01-15 09:46:22] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:46:22.225141Z"} 
+[2026-01-15 09:46:52] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:46:52.221308Z"} 
+[2026-01-15 09:47:22] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:47:22.203317Z"} 
+[2026-01-15 09:47:22] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:47:22.229048Z"} 
+[2026-01-15 09:47:51] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:47:51.903357Z"} 
+[2026-01-15 09:48:22] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:48:22.207134Z"} 
+[2026-01-15 09:48:22] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:48:22.237512Z"} 
+[2026-01-15 09:48:52] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:48:52.206706Z"} 
+[2026-01-15 09:49:21] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:49:21.894147Z"} 
+[2026-01-15 09:49:21] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:49:21.923673Z"} 
+[2026-01-15 09:49:52] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:49:52.214578Z"} 
+[2026-01-15 09:50:22] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:50:22.204297Z"} 
+[2026-01-15 09:50:22] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:50:22.217932Z"} 
+[2026-01-15 09:51:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:51:11.215211Z"} 
+[2026-01-15 09:51:22] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:51:22.203970Z"} 
+[2026-01-15 09:51:25] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:51:25.328056Z"} 
+[2026-01-15 09:51:51] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:51:51.901510Z"} 
+[2026-01-15 09:52:22] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:52:22.202697Z"} 
+[2026-01-15 09:52:22] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:52:22.224005Z"} 
+[2026-01-15 09:52:52] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:52:52.210182Z"} 
+[2026-01-15 09:53:21] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:53:21.889003Z"} 
+[2026-01-15 09:53:21] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:53:21.902600Z"} 
+[2026-01-15 09:53:52] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:53:52.207404Z"} 
+[2026-01-15 09:54:22] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:54:22.188817Z"} 
+[2026-01-15 09:54:22] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:54:22.203096Z"} 
+[2026-01-15 09:54:52] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:54:52.212622Z"} 
+[2026-01-15 09:55:53] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:55:53.202146Z"} 
+[2026-01-15 09:55:53] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:55:53.229263Z"} 
+[2026-01-15 09:56:54] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:56:54.206647Z"} 
+[2026-01-15 09:56:54] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:56:54.231715Z"} 
+[2026-01-15 09:57:55] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:57:55.212069Z"} 
+[2026-01-15 09:57:55] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:57:55.238295Z"} 
+[2026-01-15 09:58:18] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:58:18.278214Z"} 
+[2026-01-15 09:58:18] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:58:18.302515Z"} 
+[2026-01-15 09:58:20] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:58:20.192400Z"} 
+[2026-01-15 09:58:23] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:58:23.289416Z"} 
+[2026-01-15 09:58:23] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:58:23.320582Z"} 
+[2026-01-15 09:58:25] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:58:25.418315Z"} 
+[2026-01-15 09:58:28] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:58:28.518616Z"} 
+[2026-01-15 09:58:30] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:58:30.126633Z"} 
+[2026-01-15 09:58:30] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:58:30.970557Z"} 
+[2026-01-15 09:58:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:58:31.447305Z"} 
+[2026-01-15 09:58:39] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:58:39.824249Z"} 
+[2026-01-15 09:58:39] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:58:39.902036Z"} 
+[2026-01-15 09:58:42] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:58:42.445309Z"} 
+[2026-01-15 09:58:43] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:58:43.402059Z"} 
+[2026-01-15 09:59:15] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:59:15.583721Z"} 
+[2026-01-15 09:59:28] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:59:28.228471Z"} 
+[2026-01-15 09:59:28] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T08:59:28.770193Z"} 
+[2026-01-15 09:59:29] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:59:29.825038Z"} 
+[2026-01-15 09:59:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T08:59:47.914598Z"} 
+[2026-01-15 10:00:01] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:00:01.024621Z"} 
+[2026-01-15 10:00:02] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:00:02.282163Z"} 
+[2026-01-15 10:00:02] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:00:02.312809Z"} 
+[2026-01-15 10:00:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:00:03.303198Z"} 
+[2026-01-15 10:00:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:00:11.934672Z"} 
+[2026-01-15 10:00:12] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:00:12.912186Z"} 
+[2026-01-15 10:00:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:00:26.650119Z"} 
+[2026-01-15 10:00:26] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:00:26.679683Z"} 
+[2026-01-15 10:00:27] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:00:27.654665Z"} 
+[2026-01-15 10:00:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:00:37.061031Z"} 
+[2026-01-15 10:00:37] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:00:37.086351Z"} 
+[2026-01-15 10:00:38] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:00:38.052731Z"} 
+[2026-01-15 10:00:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:00:57.013839Z"} 
+[2026-01-15 10:00:57] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:00:57.031055Z"} 
+[2026-01-15 10:00:58] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:00:58.009029Z"} 
+[2026-01-15 10:00:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:00:59.178487Z"} 
+[2026-01-15 10:00:59] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:00:59.208842Z"} 
+[2026-01-15 10:01:00] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:01:00.169339Z"} 
+[2026-01-15 10:01:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:01:11.933491Z"} 
+[2026-01-15 10:01:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:01:26.666232Z"} 
+[2026-01-15 10:01:29] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:01:29.188709Z"} 
+[2026-01-15 10:01:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:01:37.054706Z"} 
+[2026-01-15 10:01:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:01:57.029532Z"} 
+[2026-01-15 10:01:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:01:59.184993Z"} 
+[2026-01-15 10:01:59] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:01:59.211307Z"} 
+[2026-01-15 10:02:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:02:11.935720Z"} 
+[2026-01-15 10:02:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:02:26.665492Z"} 
+[2026-01-15 10:02:29] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:02:29.184192Z"} 
+[2026-01-15 10:02:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:02:37.062308Z"} 
+[2026-01-15 10:02:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:02:57.010130Z"} 
+[2026-01-15 10:02:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:02:59.190061Z"} 
+[2026-01-15 10:02:59] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:02:59.214327Z"} 
+[2026-01-15 10:03:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:03:11.924201Z"} 
+[2026-01-15 10:03:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:03:26.658188Z"} 
+[2026-01-15 10:03:29] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:03:29.187842Z"} 
+[2026-01-15 10:03:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:03:37.055044Z"} 
+[2026-01-15 10:03:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:03:57.207197Z"} 
+[2026-01-15 10:03:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:03:59.180242Z"} 
+[2026-01-15 10:03:59] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:03:59.197578Z"} 
+[2026-01-15 10:04:12] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:04:12.206385Z"} 
+[2026-01-15 10:04:27] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:04:27.203808Z"} 
+[2026-01-15 10:04:29] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:04:29.198114Z"} 
+[2026-01-15 10:04:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:04:37.209453Z"} 
+[2026-01-15 10:04:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:04:57.023182Z"} 
+[2026-01-15 10:04:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:04:59.190583Z"} 
+[2026-01-15 10:04:59] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:04:59.220307Z"} 
+[2026-01-15 10:05:12] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:05:12.206421Z"} 
+[2026-01-15 10:05:27] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:05:27.212503Z"} 
+[2026-01-15 10:05:29] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:05:29.199010Z"} 
+[2026-01-15 10:05:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:05:37.193458Z"} 
+[2026-01-15 10:05:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:05:57.212908Z"} 
+[2026-01-15 10:05:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:05:59.199874Z"} 
+[2026-01-15 10:05:59] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:05:59.232608Z"} 
+[2026-01-15 10:06:12] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:06:12.216386Z"} 
+[2026-01-15 10:07:00] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:07:00.197771Z"} 
+[2026-01-15 10:07:00] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:07:00.228693Z"} 
+[2026-01-15 10:07:00] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:07:00.255042Z"} 
+[2026-01-15 10:07:00] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:07:00.285821Z"} 
+[2026-01-15 10:07:00] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:07:00.309472Z"} 
+[2026-01-15 10:08:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:08:01.215114Z"} 
+[2026-01-15 10:08:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:08:01.241534Z"} 
+[2026-01-15 10:08:01] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:08:01.273248Z"} 
+[2026-01-15 10:08:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:08:01.297564Z"} 
+[2026-01-15 10:08:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:08:01.326266Z"} 
+[2026-01-15 10:08:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:08:01.348541Z"} 
+[2026-01-15 10:09:02] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:09:02.217084Z"} 
+[2026-01-15 10:09:02] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:09:02.248220Z"} 
+[2026-01-15 10:09:02] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:09:02.283178Z"} 
+[2026-01-15 10:09:02] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:09:02.300776Z"} 
+[2026-01-15 10:09:02] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:09:02.317540Z"} 
+[2026-01-15 10:09:02] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:09:02.334264Z"} 
+[2026-01-15 10:10:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:10:03.216230Z"} 
+[2026-01-15 10:10:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:10:03.235375Z"} 
+[2026-01-15 10:10:03] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:10:03.249183Z"} 
+[2026-01-15 10:10:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:10:03.260641Z"} 
+[2026-01-15 10:10:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:10:03.272483Z"} 
+[2026-01-15 10:10:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:10:03.284029Z"} 
+[2026-01-15 10:11:04] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:04.210949Z"} 
+[2026-01-15 10:11:04] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:04.227888Z"} 
+[2026-01-15 10:11:04] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:11:04.263144Z"} 
+[2026-01-15 10:11:04] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:04.293624Z"} 
+[2026-01-15 10:11:04] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:04.326759Z"} 
+[2026-01-15 10:11:04] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:04.353903Z"} 
+[2026-01-15 10:11:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:31.222823Z"} 
+[2026-01-15 10:11:31] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:11:31.250139Z"} 
+[2026-01-15 10:11:33] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:33.193664Z"} 
+[2026-01-15 10:11:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:47.111656Z"} 
+[2026-01-15 10:11:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:47.144700Z"} 
+[2026-01-15 10:11:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:47.172220Z"} 
+[2026-01-15 10:11:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:47.207739Z"} 
+[2026-01-15 10:11:47] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:11:47.255426Z"} 
+[2026-01-15 10:11:48] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:48.119495Z"} 
+[2026-01-15 10:11:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:57.060318Z"} 
+[2026-01-15 10:11:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:11:59.179252Z"} 
+[2026-01-15 10:12:12] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:12:12.205675Z"} 
+[2026-01-15 10:12:17] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:12:17.209961Z"} 
+[2026-01-15 10:12:27] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:12:27.197886Z"} 
+[2026-01-15 10:12:32] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:12:32.212487Z"} 
+[2026-01-15 10:12:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:12:37.206733Z"} 
+[2026-01-15 10:12:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:12:47.207992Z"} 
+[2026-01-15 10:12:47] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:12:47.235697Z"} 
+[2026-01-15 10:12:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:12:57.198469Z"} 
+[2026-01-15 10:12:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:12:59.206058Z"} 
+[2026-01-15 10:13:17] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:13:17.210700Z"} 
+[2026-01-15 10:13:25] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:13:25.079314Z"} 
+[2026-01-15 10:13:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:13:26.665814Z"} 
+[2026-01-15 10:13:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:13:31.227318Z"} 
+[2026-01-15 10:13:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:13:37.069564Z"} 
+[2026-01-15 10:13:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:13:47.116134Z"} 
+[2026-01-15 10:13:47] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:13:47.132020Z"} 
+[2026-01-15 10:13:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:13:57.028402Z"} 
+[2026-01-15 10:13:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:13:59.176187Z"} 
+[2026-01-15 10:14:12] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:14:12.007172Z"} 
+[2026-01-15 10:14:18] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:14:18.614450Z"} 
+[2026-01-15 10:14:27] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:14:27.050705Z"} 
+[2026-01-15 10:14:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:14:31.266555Z"} 
+[2026-01-15 10:14:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:14:37.063876Z"} 
+[2026-01-15 10:14:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:14:47.132008Z"} 
+[2026-01-15 10:14:47] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:14:47.159972Z"} 
+[2026-01-15 10:14:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:14:57.027041Z"} 
+[2026-01-15 10:14:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:14:59.188139Z"} 
+[2026-01-15 10:15:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:15:11.933345Z"} 
+[2026-01-15 10:15:17] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:15:17.133733Z"} 
+[2026-01-15 10:15:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:15:26.659431Z"} 
+[2026-01-15 10:15:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:15:31.228149Z"} 
+[2026-01-15 10:15:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:15:37.062705Z"} 
+[2026-01-15 10:15:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:15:47.133102Z"} 
+[2026-01-15 10:15:47] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:15:47.167439Z"} 
+[2026-01-15 10:15:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:15:57.025663Z"} 
+[2026-01-15 10:15:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:15:59.189068Z"} 
+[2026-01-15 10:16:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:16:11.933165Z"} 
+[2026-01-15 10:16:17] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:16:17.134606Z"} 
+[2026-01-15 10:16:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:16:26.657274Z"} 
+[2026-01-15 10:16:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:16:31.213673Z"} 
+[2026-01-15 10:16:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:16:37.047992Z"} 
+[2026-01-15 10:16:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:16:47.155583Z"} 
+[2026-01-15 10:16:47] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:16:47.172791Z"} 
+[2026-01-15 10:16:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:16:57.034540Z"} 
+[2026-01-15 10:16:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:16:59.204311Z"} 
+[2026-01-15 10:17:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:17:11.967898Z"} 
+[2026-01-15 10:17:17] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:17:17.135610Z"} 
+[2026-01-15 10:17:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:17:26.660599Z"} 
+[2026-01-15 10:17:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:17:31.229043Z"} 
+[2026-01-15 10:17:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:17:37.059579Z"} 
+[2026-01-15 10:17:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:17:47.136626Z"} 
+[2026-01-15 10:17:47] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:17:47.165677Z"} 
+[2026-01-15 10:17:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:17:57.019459Z"} 
+[2026-01-15 10:17:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:17:59.188265Z"} 
+[2026-01-15 10:18:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:18:11.946822Z"} 
+[2026-01-15 10:18:17] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:18:17.211961Z"} 
+[2026-01-15 10:18:27] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:18:27.201356Z"} 
+[2026-01-15 10:18:32] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:18:32.191647Z"} 
+[2026-01-15 10:18:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:18:37.211204Z"} 
+[2026-01-15 10:18:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:18:47.195744Z"} 
+[2026-01-15 10:18:47] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:18:47.220532Z"} 
+[2026-01-15 10:18:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:18:57.212673Z"} 
+[2026-01-15 10:18:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:18:59.206071Z"} 
+[2026-01-15 10:19:12] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:19:12.218103Z"} 
+[2026-01-15 10:20:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:20:11.234034Z"} 
+[2026-01-15 10:20:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:20:11.255532Z"} 
+[2026-01-15 10:20:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:20:11.266942Z"} 
+[2026-01-15 10:20:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:20:11.277942Z"} 
+[2026-01-15 10:20:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:20:11.290400Z"} 
+[2026-01-15 10:20:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:20:11.302381Z"} 
+[2026-01-15 10:20:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:20:11.316621Z"} 
+[2026-01-15 10:20:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:20:57.268548Z"} 
+[2026-01-15 10:20:57] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:20:57.309340Z"} 
+[2026-01-15 10:20:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:20:59.206205Z"} 
+[2026-01-15 10:21:02] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:02.254827Z"} 
+[2026-01-15 10:21:02] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:21:02.273927Z"} 
+[2026-01-15 10:21:04] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:04.232302Z"} 
+[2026-01-15 10:21:06] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:06.097914Z"} 
+[2026-01-15 10:21:06] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:06.124755Z"} 
+[2026-01-15 10:21:06] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:06.141396Z"} 
+[2026-01-15 10:21:06] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:06.156824Z"} 
+[2026-01-15 10:21:06] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:06.171091Z"} 
+[2026-01-15 10:21:06] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:06.184959Z"} 
+[2026-01-15 10:21:06] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:06.199701Z"} 
+[2026-01-15 10:21:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:11.968079Z"} 
+[2026-01-15 10:21:27] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:27.206063Z"} 
+[2026-01-15 10:21:32] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:32.203837Z"} 
+[2026-01-15 10:21:33] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:21:33.203225Z"} 
+[2026-01-15 10:21:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:37.211698Z"} 
+[2026-01-15 10:21:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:47.218018Z"} 
+[2026-01-15 10:21:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:57.216157Z"} 
+[2026-01-15 10:21:58] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:58.195561Z"} 
+[2026-01-15 10:21:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:21:59.205793Z"} 
+[2026-01-15 10:22:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:03.216632Z"} 
+[2026-01-15 10:22:03] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:22:03.235276Z"} 
+[2026-01-15 10:22:12] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:12.229632Z"} 
+[2026-01-15 10:22:30] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:30.262701Z"} 
+[2026-01-15 10:22:30] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:22:30.298410Z"} 
+[2026-01-15 10:22:32] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:32.193067Z"} 
+[2026-01-15 10:22:32] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:32.230263Z"} 
+[2026-01-15 10:22:32] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:22:32.255233Z"} 
+[2026-01-15 10:22:34] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:34.191582Z"} 
+[2026-01-15 10:22:38] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:38.283997Z"} 
+[2026-01-15 10:22:38] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:22:38.327078Z"} 
+[2026-01-15 10:22:40] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:40.214317Z"} 
+[2026-01-15 10:22:40] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:40.232803Z"} 
+[2026-01-15 10:22:40] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:22:40.253185Z"} 
+[2026-01-15 10:22:40] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:40.962808Z"} 
+[2026-01-15 10:22:40] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:40.999493Z"} 
+[2026-01-15 10:22:41] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:41.107543Z"} 
+[2026-01-15 10:22:41] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:41.223830Z"} 
+[2026-01-15 10:22:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:47.498897Z"} 
+[2026-01-15 10:22:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:57.215361Z"} 
+[2026-01-15 10:22:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:57.320657Z"} 
+[2026-01-15 10:22:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:22:59.187068Z"} 
+[2026-01-15 10:23:02] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:02.213410Z"} 
+[2026-01-15 10:23:10] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:23:10.265461Z"} 
+[2026-01-15 10:23:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:11.925380Z"} 
+[2026-01-15 10:23:27] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:27.213400Z"} 
+[2026-01-15 10:23:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:31.206565Z"} 
+[2026-01-15 10:23:32] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:32.201112Z"} 
+[2026-01-15 10:23:33] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:33.196416Z"} 
+[2026-01-15 10:23:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:37.195292Z"} 
+[2026-01-15 10:23:39] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:39.195437Z"} 
+[2026-01-15 10:23:41] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:41.190781Z"} 
+[2026-01-15 10:23:41] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:23:41.217991Z"} 
+[2026-01-15 10:23:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:47.216799Z"} 
+[2026-01-15 10:23:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:57.216728Z"} 
+[2026-01-15 10:23:58] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:58.201347Z"} 
+[2026-01-15 10:23:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:23:59.205233Z"} 
+[2026-01-15 10:24:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:24:03.206816Z"} 
+[2026-01-15 10:24:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:24:11.212430Z"} 
+[2026-01-15 10:24:12] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:24:12.206122Z"} 
+[2026-01-15 10:24:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:24:31.205694Z"} 
+[2026-01-15 10:24:33] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:24:33.195690Z"} 
+[2026-01-15 10:24:39] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:24:39.206459Z"} 
+[2026-01-15 10:24:41] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:24:41.196934Z"} 
+[2026-01-15 10:24:41] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:24:41.221073Z"} 
+[2026-01-15 10:24:58] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:24:58.205477Z"} 
+[2026-01-15 10:25:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:03.206460Z"} 
+[2026-01-15 10:25:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:11.213640Z"} 
+[2026-01-15 10:25:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:11.237350Z"} 
+[2026-01-15 10:25:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:11.265201Z"} 
+[2026-01-15 10:25:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:11.292664Z"} 
+[2026-01-15 10:25:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:11.316789Z"} 
+[2026-01-15 10:25:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:11.342409Z"} 
+[2026-01-15 10:25:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:25:11.370296Z"} 
+[2026-01-15 10:25:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:31.204966Z"} 
+[2026-01-15 10:25:33] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:33.195564Z"} 
+[2026-01-15 10:25:39] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:39.206425Z"} 
+[2026-01-15 10:25:41] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:41.196249Z"} 
+[2026-01-15 10:25:58] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:25:58.205796Z"} 
+[2026-01-15 10:26:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:03.206164Z"} 
+[2026-01-15 10:26:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:11.215292Z"} 
+[2026-01-15 10:26:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:11.244384Z"} 
+[2026-01-15 10:26:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:11.267649Z"} 
+[2026-01-15 10:26:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:11.282082Z"} 
+[2026-01-15 10:26:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:26:11.306318Z"} 
+[2026-01-15 10:26:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:11.320299Z"} 
+[2026-01-15 10:26:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:11.333287Z"} 
+[2026-01-15 10:26:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:11.344308Z"} 
+[2026-01-15 10:26:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:31.205985Z"} 
+[2026-01-15 10:26:33] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:33.196476Z"} 
+[2026-01-15 10:26:39] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:39.206802Z"} 
+[2026-01-15 10:26:41] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:26:41.195740Z"} 
+[2026-01-15 10:27:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:11.214385Z"} 
+[2026-01-15 10:27:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:11.241265Z"} 
+[2026-01-15 10:27:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:11.269388Z"} 
+[2026-01-15 10:27:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:27:11.290641Z"} 
+[2026-01-15 10:27:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:11.306032Z"} 
+[2026-01-15 10:27:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:11.321620Z"} 
+[2026-01-15 10:27:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:11.336055Z"} 
+[2026-01-15 10:27:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:11.350380Z"} 
+[2026-01-15 10:27:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:11.366564Z"} 
+[2026-01-15 10:27:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:31.208159Z"} 
+[2026-01-15 10:27:33] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:33.197535Z"} 
+[2026-01-15 10:27:34] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:34.448136Z"} 
+[2026-01-15 10:27:34] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:34.471049Z"} 
+[2026-01-15 10:27:34] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:34.484752Z"} 
+[2026-01-15 10:27:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:37.210191Z"} 
+[2026-01-15 10:27:39] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:39.187189Z"} 
+[2026-01-15 10:27:41] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:41.207145Z"} 
+[2026-01-15 10:27:41] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:27:41.233202Z"} 
+[2026-01-15 10:27:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:47.218577Z"} 
+[2026-01-15 10:27:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:57.216701Z"} 
+[2026-01-15 10:27:58] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:58.197341Z"} 
+[2026-01-15 10:27:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:27:59.199734Z"} 
+[2026-01-15 10:28:03] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:28:03.206631Z"} 
+[2026-01-15 10:28:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:28:11.213429Z"} 
+[2026-01-15 10:28:12] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:28:12.192004Z"} 
+[2026-01-15 10:28:27] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:28:27.217158Z"} 
+[2026-01-15 10:28:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:28:31.207255Z"} 
+[2026-01-15 10:28:32] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:28:32.194696Z"} 
+[2026-01-15 10:28:33] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:28:33.195772Z"} 
+[2026-01-15 10:28:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:28:37.198181Z"} 
+[2026-01-15 10:28:39] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:28:39.200614Z"} 
+[2026-01-15 10:28:41] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:28:41.207978Z"} 
+[2026-01-15 10:28:41] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:28:41.237611Z"} 
+[2026-01-15 10:28:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:28:47.209897Z"} 
+[2026-01-15 10:29:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:29:11.215752Z"} 
+[2026-01-15 10:29:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:29:11.240451Z"} 
+[2026-01-15 10:29:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:29:11.269201Z"} 
+[2026-01-15 10:29:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:29:11.294453Z"} 
+[2026-01-15 10:29:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:29:11.320804Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.664533Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.694061Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.730080Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.756038Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.775509Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.792245Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.807230Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.820768Z"} 
+[2026-01-15 10:30:01] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:30:01.835130Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.847590Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.859619Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.872587Z"} 
+[2026-01-15 10:30:01] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:01.889128Z"} 
+[2026-01-15 10:30:02] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:02.210094Z"} 
+[2026-01-15 10:30:10] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:30:10.230267Z"} 
+[2026-01-15 10:30:11] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:11.920161Z"} 
+[2026-01-15 10:30:25] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:25.481597Z"} 
+[2026-01-15 10:30:25] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:30:25.504869Z"} 
+[2026-01-15 10:30:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:26.479016Z"} 
+[2026-01-15 10:30:26] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:26.658375Z"} 
+[2026-01-15 10:30:28] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:28.282209Z"} 
+[2026-01-15 10:30:28] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:30:28.303637Z"} 
+[2026-01-15 10:30:29] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:29.275558Z"} 
+[2026-01-15 10:30:30] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:30.219814Z"} 
+[2026-01-15 10:30:31] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:31.235951Z"} 
+[2026-01-15 10:30:32] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:32.236342Z"} 
+[2026-01-15 10:30:37] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:37.060239Z"} 
+[2026-01-15 10:30:38] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:38.213580Z"} 
+[2026-01-15 10:30:40] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:40.230645Z"} 
+[2026-01-15 10:30:47] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:47.129020Z"} 
+[2026-01-15 10:30:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:57.010240Z"} 
+[2026-01-15 10:30:57] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:57.214904Z"} 
+[2026-01-15 10:30:58] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:30:58.278356Z"} 
+[2026-01-15 10:30:59] local.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":1,"user_name":"Alessandro Rigido","timestamp":"2026-01-15T09:30:59.185931Z"} 
+[2026-01-15 10:31:01] local.INFO: === LOGOUT ADMIN START === {"admin_id":1,"admin_name":"Alessandro Rigido","session_id":"ewn2wswsV1MH4Rw1qalmz595uxLLt8L1F5UK3Ulv"} 
+[2026-01-15 10:31:01] local.INFO: Salvato last_logout_at per admin {"admin_id":1,"time":"2026-01-15 10:31:01"} 
+[2026-01-15 10:31:01] local.INFO: Cache pulita per admin {"admin_id":1} 
+[2026-01-15 10:31:01] local.INFO: === LOGOUT ADMIN COMPLETED === {"admin_id":1} 
+[2026-01-15 10:31:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Alessandro Rigido","current_user_online":true,"timestamp":"2026-01-15T09:31:11.565342Z"} 
