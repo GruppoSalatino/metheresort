@@ -14,7 +14,6 @@ export default function About() {
         const handleLangChange = (e) => {
             if (e.detail?.welcomeTranslations) {
                 setTranslations(e.detail.welcomeTranslations);
-                // Reset animazioni quando cambia lingua
                 setSubtitleTyped("");
                 setTitleTyped("");
                 animationStarted.current = false;
@@ -26,7 +25,7 @@ export default function About() {
             window.removeEventListener("languageChanged", handleLangChange);
     }, []);
 
-    // Intersection Observer per rilevare quando la sezione è visibile
+    // Intersection Observer
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -39,7 +38,7 @@ export default function About() {
                 });
             },
             {
-                threshold: 0.3, // Trigger quando il 30% della sezione è visibile
+                threshold: 0.3,
                 rootMargin: "0px 0px -100px 0px"
             }
         );
@@ -60,7 +59,6 @@ export default function About() {
         const subtitleText = translations.welcome || "Methe Resort";
         const titleText = translations.luxury_housing || "Luxury housing";
         
-        // Animazione per subtitle
         let subtitleIndex = 0;
         const subtitleInterval = setInterval(() => {
             if (subtitleIndex <= subtitleText.length) {
@@ -68,10 +66,9 @@ export default function About() {
                 subtitleIndex++;
             } else {
                 clearInterval(subtitleInterval);
-                // Inizia animazione title dopo subtitle
                 startTitleAnimation(titleText);
             }
-        }, 50); // Velocità scrittura subtitle
+        }, 50);
 
         const startTitleAnimation = (titleText) => {
             let titleIndex = 0;
@@ -82,7 +79,7 @@ export default function About() {
                 } else {
                     clearInterval(titleInterval);
                 }
-            }, 50); // Velocità scrittura title (più veloce)
+            }, 50);
         };
     };
 
@@ -118,6 +115,7 @@ export default function About() {
 
                         <a href="#villette" className="about-button">
                             {translations.discover_more || "Discover More"}
+                            <i className="bi bi-arrow-right"></i>
                         </a>
                     </div>
                 </div>

@@ -1,4 +1,3 @@
-
 /* RESET E BASE */
 * {
   box-sizing: border-box;
@@ -123,11 +122,12 @@ html {
   max-width: 95%;
 }
 
-/* BOTTONE MODERNO */
+/* BOTTONE MODERNO CON ICONA BOOTSTRAP */
 .about-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.75rem;
   padding: 1.125rem 2.5rem;
   font-weight: 500;
   font-size: var(--font-size-sm);
@@ -144,7 +144,17 @@ html {
   min-width: min(200px, 100%);
   height: 56px;
   cursor: pointer;
-  gap: var(--spacing-xs);
+  line-height: 1;
+}
+
+/* Icona Bootstrap - freccia a destra */
+.about-button .bi-arrow-right {
+  font-size: 1.25rem;
+  transition: transform 0.3s ease;
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
+  margin-top: -1px; /* Piccola correzione per allineamento perfetto */
 }
 
 .about-button:hover {
@@ -154,15 +164,7 @@ html {
   box-shadow: 0 8px 25px rgba(143, 165, 125, 0.25);
 }
 
-.about-button::after {
-  content: '→';
-  position: relative;
-  top: -5px;
-  font-size: 2em;
-  transition: transform 0.3s ease;
-}
-
-.about-button:hover::after {
+.about-button:hover .bi-arrow-right {
   transform: translateX(4px);
 }
 
@@ -255,9 +257,9 @@ html {
   
   .about-image-wrapper {
     grid-area: image;
-    min-height: 350px; /* Leggermente ridotta */
+    min-height: 350px;
     max-height: 350px;
-    max-width: 75%; /* Più stretta */
+    max-width: 75%;
     margin: 0 auto;
     overflow: hidden;
   }
@@ -405,6 +407,11 @@ html {
     margin: 0 auto;
     height: 48px;
     padding: 0.875rem 1.5rem;
+    gap: 0.5rem;
+  }
+  
+  .about-button .bi-arrow-right {
+    font-size: 1.1rem;
   }
 }
 
@@ -467,6 +474,11 @@ html {
     width: 100%;
     max-width: 260px;
     margin: 0 auto;
+    gap: 0.5rem;
+  }
+  
+  .about-button .bi-arrow-right {
+    font-size: 1rem;
   }
 }
 
@@ -530,11 +542,11 @@ html {
     max-width: 240px;
     min-width: unset;
     margin: 0 auto;
+    gap: 0.4rem;
   }
   
-  .about-button::after {
-    font-size: 1.5em;
-    bottom: 6px;
+  .about-button .bi-arrow-right {
+    font-size: 0.9rem;
   }
 }
 
@@ -587,8 +599,14 @@ html {
     font-size: 0.65rem;
     max-width: 220px;
     margin: 0 auto;
+    gap: 0.3rem;
+  }
+  
+  .about-button .bi-arrow-right {
+    font-size: 0.8rem;
   }
 }
+
 /* 10. ORIENTAMENTO LANDSCAPE */
 @media (max-height: 600px) and (orientation: landscape) {
   .about-section {
@@ -674,13 +692,17 @@ html {
   .about-button:active {
     transform: scale(0.98);
   }
+  
+  .about-button:active .bi-arrow-right {
+    transform: translateX(2px);
+  }
 }
 
 /* Animazioni typing */
 .typing-animation {
     position: relative;
     display: inline-block;
-    min-height: 1.2em; /* Evita che l'elemento collassi */
+    min-height: 1.2em;
 }
 
 .cursor {
@@ -693,7 +715,7 @@ html {
 
 .about-title .cursor {
     color: var(--color-salvia);
-    font-size: 3.5rem; /* Uguale alla grandezza del titolo */
+    font-size: 3.5rem;
     line-height: 1;
     vertical-align: middle;
 }
