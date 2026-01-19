@@ -45,9 +45,6 @@ const resetCssOnPageChange = () => {
     
     // Reset event listeners se necessario
     window.removeEventListener('scroll', () => {});
-    
-    // Log per debug (opzionale)
-    console.log('CSS reset on page change');
 };
 
 // Componente wrapper per il reset CSS
