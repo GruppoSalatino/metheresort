@@ -192,7 +192,6 @@ const CookieConsent = () => {
 
   return (
     <>
-      <div className="cookie-overlay"></div>
       <div className="cookie-box-wrapper">
         <div className="cookie-box">
           <div className="cookie-box-header">

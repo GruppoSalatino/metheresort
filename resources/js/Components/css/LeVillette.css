@@ -298,7 +298,7 @@
     transform: translateX(-50%);
     width: 0;
     height: 2px;
-    background: var(--color-salvia);
+    background: var(--color-azzurro);
     transition: width 0.4s ease 0.2s;
 }
 
@@ -313,7 +313,7 @@
 }
 
 .villette-text h3 a:hover {
-    color: var(--color-salvia);
+    color: var(--color-azzurro);
 }
 
 .villette-text p {
@@ -331,7 +331,7 @@
     margin-top: var(--spacing-md);
 }
 
-/* BOTTONE MODERNO PER VILLETTE - CORRETTO */
+/* BOTTONE MODERNO PER VILLETTE */
 .villette-link {
     display: inline-flex;
     align-items: center;
@@ -340,7 +340,7 @@
     font-weight: 500;
     font-size: var(--font-size-sm);
     color: var(--color-white);
-    background-color: var(--color-salvia);
+    background-color: var(--color-azzurro);
     text-decoration: none;
     transition: var(--transition-smooth);
     border: none;
@@ -373,7 +373,7 @@
 }
 
 .villette-link:hover {
-    background-color: var(--color-sage);
+    background-color: var(--color-azzurro-hover);
     color: var(--color-white);
     transform: translateY(-3px);
     box-shadow: 0 12px 30px rgba(142, 182, 182, 0.3);
@@ -525,8 +525,9 @@
     }
 }
 
-/* Mobile Landscape (576px - 767px) */
-@media (max-width: 767px) and (min-width: 576px) {
+/* ========== RESPONSIVE FIX PER DISPOSITIVI FINO A 575px ========== */
+/* Mobile (fino a 767px) - questo include anche 575px */
+@media (max-width: 767px) {
     .villette-section {
         padding: 3.5rem 0;
     }
@@ -561,32 +562,84 @@
         gap: 30px;
         max-width: 500px;
         margin: 0 auto;
-        padding: 0 15px;
+        padding: 0 20px;
+    }
+    
+    .villette-card {
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto;
+        transform: translateY(30px) scale(0.98);
+    }
+    
+    .villette-card.visible {
+        transform: translateY(0) scale(1);
     }
     
     .villette-img {
-        padding-top: 65%;
+        padding-top: 70%;
     }
     
     .villette-card:hover .villette-img {
-        padding-top: 70%;
+        padding-top: 75%;
     }
     
     .villette-text {
         padding: 25px 20px;
     }
     
+    .villette-text h3 {
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+    }
+    
+    .villette-text p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+    
     .villette-link {
-        padding: 0.75rem 1.5rem;
-        font-size: 0.75rem;
-        height: 42px;
+        padding: 0.875rem 1.75rem;
+        font-size: 0.8rem;
+        height: 44px;
         min-width: min(160px, 100%);
         letter-spacing: 0.08em;
     }
 }
 
-/* Mobile Portrait (480px - 575px) */
-@media (max-width: 575px) and (min-width: 480px) {
+/* Specifico per 576px - 767px (Mobile Landscape) */
+@media (max-width: 767px) and (min-width: 576px) {
+    .villette-grid {
+        padding: 0 30px;
+    }
+    
+    .villette-card {
+        max-width: 400px;
+    }
+    
+    .villette-text {
+        padding: 30px 25px;
+    }
+    
+    .villette-text h3 {
+        font-size: 1.35rem;
+    }
+    
+    .villette-text p {
+        font-size: 1rem;
+    }
+    
+    .villette-link {
+        padding: 0.875rem 2rem;
+        font-size: 0.85rem;
+        height: 46px;
+        min-width: min(180px, 100%);
+    }
+}
+
+/* Specifico per 480px - 575px (Mobile Portrait Medio) */
+@media (max-width: 575px) {
     .villette-section {
         padding: 3rem 0;
     }
@@ -598,6 +651,7 @@
     
     .villette-subtitle {
         font-size: 1rem;
+        margin-bottom: var(--spacing-md);
     }
     
     .villette-lines span:first-child {
@@ -611,6 +665,24 @@
     .villette-grid {
         gap: 25px;
         padding: 0 15px;
+        max-width: 400px;
+    }
+    
+    .villette-card {
+        max-width: 320px;
+        transform: translateY(25px) scale(0.97);
+    }
+    
+    .villette-card.visible {
+        transform: translateY(0) scale(1);
+    }
+    
+    .villette-img {
+        padding-top: 68%;
+    }
+    
+    .villette-card:hover .villette-img {
+        padding-top: 72%;
     }
     
     .villette-text {
@@ -619,18 +691,18 @@
     
     .villette-text h3 {
         font-size: 1.2rem;
-        margin-bottom: var(--spacing-sm);
+        margin-bottom: 12px;
     }
     
     .villette-text p {
         font-size: 0.9rem;
         line-height: 1.6;
-        margin-bottom: var(--spacing-md);
+        margin-bottom: 18px;
     }
     
     .villette-link {
         padding: 0.625rem 1.25rem;
-        font-size: 0.7rem;
+        font-size: 0.75rem;
         height: 40px;
         min-width: min(140px, 100%);
         letter-spacing: 0.06em;
@@ -642,7 +714,7 @@
 }
 
 /* Small Mobile (375px - 479px) */
-@media (max-width: 479px) and (min-width: 375px) {
+@media (max-width: 479px) {
     .villette-section {
         padding: 2.5rem 0;
     }
@@ -669,7 +741,21 @@
     
     .villette-grid {
         gap: 20px;
-        padding: 0 15px;
+        padding: 0 10px;
+        max-width: 350px;
+    }
+    
+    .villette-card {
+        max-width: 280px;
+        transform: translateY(20px) scale(0.96);
+    }
+    
+    .villette-img {
+        padding-top: 65%;
+    }
+    
+    .villette-card:hover .villette-img {
+        padding-top: 70%;
     }
     
     .villette-text {
@@ -687,7 +773,7 @@
     
     .villette-link {
         padding: 0.5rem 1rem;
-        font-size: 0.65rem;
+        font-size: 0.7rem;
         height: 38px;
         min-width: min(130px, 100%);
     }
@@ -700,7 +786,7 @@
 /* Extra Small Mobile (fino a 374px) */
 @media (max-width: 374px) {
     .villette-section {
-        padding: 2rem 15px;
+        padding: 2rem 10px;
     }
     
     .villette-title {
@@ -725,7 +811,13 @@
     
     .villette-grid {
         gap: 15px;
-        padding: 0;
+        padding: 0 5px;
+        max-width: 300px;
+    }
+    
+    .villette-card {
+        max-width: 260px;
+        transform: translateY(15px) scale(0.95);
     }
     
     .villette-text {
@@ -743,13 +835,33 @@
     
     .villette-link {
         padding: 0.5rem 0.875rem;
-        font-size: 0.6rem;
+        font-size: 0.65rem;
         height: 36px;
         min-width: min(120px, 100%);
     }
     
     .villette-link::after {
         font-size: 1.2em;
+    }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .villette-card:hover {
+        transform: none;
+    }
+    
+    .villette-link:hover {
+        transform: none;
+    }
+    
+    .villette-link:active {
+        background-color: var(--color-azzurro-hover);
+        transform: scale(0.98);
+    }
+    
+    .villette-img:hover .villette-overlay {
+        opacity: 0.7;
     }
 }
 

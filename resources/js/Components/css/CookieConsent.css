@@ -1,11 +1,6 @@
 /* Import font Playfair Display */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap');
 
-/* Overlay (desktop nascosto, mobile visibile) */
-.cookie-overlay {
-    display: none;
-}
-
 .cookie-box-wrapper {
     position: fixed;
     bottom: 1rem;
