@@ -157,7 +157,7 @@ html {
 .about-button::after {
   content: '→';
   position: relative;
-  bottom: 8px;
+  top: -5px;
   font-size: 2em;
   transition: transform 0.3s ease;
 }

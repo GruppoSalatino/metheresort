@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import "./css/About.css";
+import './css/About.css'
 
 export default function About() {
     const [translations, setTranslations] = useState({});

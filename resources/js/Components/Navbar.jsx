@@ -545,7 +545,7 @@ const Navbar = () => {
                         className="btn-close"
                         data-bs-dismiss="offcanvas"
                         aria-label="Chiudi menu"
-                    ><i class="bi bi-x" style={{fontSize: '30px'}}></i></button>
+                    ><i className="bi bi-x" style={{fontSize: '30px'}}></i></button>
                 </div>
                 <div className="offcanvas-body pt-0">
                     {/* Lingua mobile */}
