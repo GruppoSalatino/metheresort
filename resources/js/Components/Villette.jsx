@@ -144,6 +144,7 @@ function Villette() {
                                     >
                                         {translations.villette_view_details ||
                                             "Scopri di più"}
+                                        <i className="bi bi-arrow-right"></i>
                                     </Link>
                                 </div>
                             </div>
