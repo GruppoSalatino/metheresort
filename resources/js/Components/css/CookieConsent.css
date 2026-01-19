@@ -6,10 +6,6 @@
     --color-azzurro-hover: #5a8a8a;
     --color-azzurro-light: #a8c9c9;
     --color-azzurro-soft: rgba(142, 182, 182, 0.1);
-    --color-white: #ffffff;
-    --color-black: #2c3e50;
-    --color-gray: #5d6d7e;
-    --color-gray-light: #e9ecef;
     --color-gradient-bg: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
 }
 

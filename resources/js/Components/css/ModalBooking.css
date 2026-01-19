@@ -2,9 +2,9 @@
 :root {
   --color1: #ffffff; /* testi principali chiari */
   --color2: #304c67; /* blu scuro */
-  --color3: #466992; /* blu intermedio / accent */
+  --color3: #466992; /* blu intermedi */
   --color4: #c8d7e0; /* sfondi chiari / bordi */
-  --color-accent: #9f8357; /* oro per accenti */
+  --color-salvia: #9f8357; /* oro per accenti */
   --color-light: #f8fafc;
   --color-border: rgba(200, 215, 224, 0.4);
   --gradient-primary: linear-gradient(135deg, #304c67 0%, #2a4158 100%);
@@ -84,7 +84,7 @@
   left: 0;
   width: 60px;
   height: 2px;
-  background: var(--color-accent);
+  background: var(--color-salvia);
   border-radius: 1px;
 }
 

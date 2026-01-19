@@ -443,7 +443,7 @@
 
 .footer-section.light-variant .footer-card {
     background-color: #fff;
-    border-top: 4px solid var(--color-accent);
+    border-top: 4px solid var(--color-salvia);
 }
 
 .footer-section.light-variant .footer-col h3 {
@@ -451,7 +451,7 @@
 }
 
 .footer-section.light-variant .footer-col h3::after {
-    background: var(--color-accent);
+    background: var(--color-salvia);
 }
 
 .footer-section.light-variant .footer-col ul li a {
@@ -460,11 +460,11 @@
 }
 
 .footer-section.light-variant .footer-col ul li a:hover {
-    color: var(--color-accent);
+    color: var(--color-salvia);
 }
 
 .footer-section.light-variant .footer-col ul li::before {
-    background-color: var(--color-accent);
+    background-color: var(--color-salvia);
 }
 
 .footer-section.light-variant .contact-list a,

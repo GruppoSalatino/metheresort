@@ -12,6 +12,7 @@ import Footer from "../Components/Footer";
 import CtaBookingBtn from "../Components/CtaBookingBtn";
 // import AuthBtn from "../Components/AuthBtn";
 import CookieConsent from '../Components/CookieConsent';
+import '../Components/css/variabili.css'
 
 export default function Welcome() {
     return (
