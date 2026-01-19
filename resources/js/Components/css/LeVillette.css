@@ -37,13 +37,11 @@
     }
 }
 
+/* SEZIONE PRINCIPALE */
 .villette-section {
-    padding: var(--spacing-xxl) 0;
+    padding: 5rem 0;
     background: var(--color-gradient-bg) !important;
     font-family: "Playfair Display", serif;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 1s ease, transform 1s ease;
     position: relative;
     overflow: hidden;
 }
@@ -61,50 +59,22 @@
     pointer-events: none;
 }
 
-.villette-section.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
+/* TITOLO E LINEE */
 .villette-title-container {
     position: relative;
-    margin-bottom: var(--spacing-xl);
+    margin-bottom: 3rem;
     text-align: center;
     padding: 0 15px;
 }
 
 .villette-title {
-    font-size: var(--font-size-xxl);
+    font-size: 2.5rem;
     font-weight: 700;
     color: var(--color-secondary);
-    margin-bottom: var(--spacing-sm);
-    opacity: 0;
-    transform: translateY(-20px);
+    margin-bottom: 1rem;
     text-transform: uppercase;
     letter-spacing: 2px;
     line-height: 1.2;
-    transition: opacity 1s ease 0.3s, transform 1s ease 0.3s;
-}
-
-.villette-section.visible .villette-title {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.villette-subtitle {
-    font-size: var(--font-size-lg);
-    color: var(--color-gray);
-    font-weight: 300;
-    margin-bottom: var(--spacing-lg);
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s;
-    padding: 0 20px;
-}
-
-.villette-section.visible .villette-subtitle {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .villette-lines {
@@ -112,16 +82,8 @@
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    margin-bottom: var(--spacing-xl);
-    opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+    margin-bottom: 2rem;
     padding: 0 15px;
-}
-
-.villette-lines.visible {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .villette-lines span:first-child {
@@ -138,30 +100,23 @@
     border-radius: 2px;
 }
 
-/* GRID SISTEMATO */
-.villette-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--spacing-lg);
-    margin: 0 auto;
-    max-width: 1400px;
-    padding: 0 15px;
-}
-
+/* CARD STYLES - SEMPLIFICATO */
 .villette-card {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     height: 100%;
     overflow: hidden;
     background-color: var(--color-white);
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-    transition: var(--transition-smooth) !important;
-    opacity: 0;
-    transform: translateY(40px) scale(0.95) !important;
+    transition: all 0.3s ease !important;
     position: relative;
-    border-radius: 0% !important;
+    border-radius: 0 !important;
     border: 1px solid rgba(142, 182, 182, 0.1);
+    width: 100%;
+    margin-bottom: 1.5rem;
+    opacity: 1 !important; /* RIMOSSO opacity: 0 */
+    transform: none !important; /* RIMOSSO transform iniziale */
+    visibility: visible !important; /* GARANTISCE VISIBILITÀ */
 }
 
 .villette-card::before {
@@ -181,26 +136,20 @@
     opacity: 1;
 }
 
-.villette-card.visible {
-    opacity: 1;
-    transform: translateY(0) scale(1) !important;
-}
-
 .villette-img {
     display: block;
     width: 100%;
-    padding-top: 75%;
+    padding-top: 75%; /* Aspect ratio 4:3 */
     background-size: cover;
     background-position: center;
     position: relative;
     overflow: hidden;
     clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%) !important;
-    transition: all 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) !important;
+    transition: all 0.5s ease !important;
 }
 
 .villette-card:hover .villette-img {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%) !important;
-    padding-top: 80% !important;
 }
 
 .villette-overlay {
@@ -226,7 +175,7 @@
     font-size: 2.5rem;
     color: #fff !important;
     transform: translateY(20px) scale(0.9);
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.4s ease;
 }
 
 .villette-img:hover .villette-overlay span {
@@ -234,7 +183,7 @@
 }
 
 .villette-text {
-    padding: var(--spacing-xl) var(--spacing-lg);
+    padding: 2rem 1.5rem;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -245,12 +194,12 @@
 }
 
 .villette-text h3 {
-    font-size: var(--font-size-lg);
-    margin-bottom: var(--spacing-md);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
     font-weight: 600;
     color: var(--color-black);
     position: relative;
-    padding-bottom: var(--spacing-sm);
+    padding-bottom: 0.5rem;
 }
 
 .villette-text h3::after {
@@ -272,7 +221,7 @@
 .villette-text h3 a {
     text-decoration: none;
     color: var(--color-black);
-    transition: var(--transition-fast);
+    transition: color 0.3s ease;
 }
 
 .villette-text h3 a:hover {
@@ -280,9 +229,9 @@
 }
 
 .villette-text p {
-    font-size: var(--font-size-base);
+    font-size: 1rem;
     color: var(--color-gray);
-    margin-bottom: var(--spacing-lg);
+    margin-bottom: 1.5rem;
     flex-grow: 1;
     line-height: 1.7;
     font-weight: 300;
@@ -291,42 +240,41 @@
 .villette-link-wrapper {
     display: flex;
     justify-content: center;
-    margin-top: var(--spacing-md);
+    margin-top: 1rem;
 }
 
-/* BOTTONE MODERNO PER VILLETTE CON ICONA BOOTSTRAP */
+/* BOTTONE */
 .villette-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    padding: 1.125rem 2.5rem;
+    padding: 1rem 2rem;
     font-weight: 500;
-    font-size: var(--font-size-sm);
+    font-size: 0.875rem;
     color: #fff !important;
     background-color: var(--color-azzurro);
     text-decoration: none;
-    transition: var(--transition-smooth);
+    transition: all 0.3s ease;
     border: none;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     position: relative;
     overflow: hidden;
     width: fit-content;
-    min-width: min(200px, 100%);
-    height: 56px;
+    min-width: 180px;
+    height: 48px;
     cursor: pointer;
     z-index: 1;
     line-height: 1;
 }
 
 .villette-link .bi-arrow-right {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     transition: transform 0.3s ease;
     display: inline-block;
     line-height: 1;
     vertical-align: middle;
-    margin-top: -1px;
 }
 
 .villette-link::before {
@@ -348,77 +296,42 @@
 .villette-link:hover {
     background-color: var(--color-azzurro-hover);
     color: #fff !important;
-    transform: translateY(-3px);
-    box-shadow: 0 12px 30px rgba(142, 182, 182, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(142, 182, 182, 0.25);
 }
 
 .villette-link:hover .bi-arrow-right {
-    transform: translateX(5px);
+    transform: translateX(4px);
 }
 
-/* Delay per animazioni delle card */
-.villette-card:nth-child(1) { transition-delay: 0.1s; }
-.villette-card:nth-child(2) { transition-delay: 0.2s; }
-.villette-card:nth-child(3) { transition-delay: 0.3s; }
-.villette-card:nth-child(4) { transition-delay: 0.4s; }
-.villette-card:nth-child(5) { transition-delay: 0.5s; }
+/* ========== RESPONSIVE DESIGN ========== */
 
-/* ========== RESPONSIVE DESIGN SISTEMATO ========== */
-
-/* Desktop Large (1440px e oltre) */
-@media (min-width: 1440px) {
-    .villette-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--spacing-xl);
-        max-width: 1400px;
-        padding: 0;
-    }
-    
-    .villette-title {
-        font-size: 3.5rem;
-    }
-    
-    .villette-text {
-        padding: var(--spacing-xl) var(--spacing-xl);
-    }
-    
-    .villette-link .bi-arrow-right {
-        font-size: 1.3rem;
-    }
-}
-
-/* Desktop Standard (1200px - 1439px) */
-@media (max-width: 1439px) and (min-width: 1200px) {
+/* Desktop Large (1400px e oltre) */
+@media (min-width: 1400px) {
     .villette-section {
-        padding: var(--spacing-xl) 0;
+        padding: 6rem 0;
     }
     
     .villette-title {
-        font-size: 2.8rem;
-    }
-    
-    .villette-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 30px;
-        padding: 0;
+        font-size: 3rem;
     }
     
     .villette-text {
-        padding: 30px 25px;
+        padding: 2.5rem 2rem;
     }
     
-    .villette-link {
-        padding: 1rem 2.25rem;
-        height: 52px;
-    }
-    
-    .villette-link .bi-arrow-right {
-        font-size: 1.2rem;
+    /* Centra le ultime 2 card su desktop */
+    .row .col-lg-4:nth-child(4),
+    .row .col-lg-4:nth-child(5) {
+        width: 33.333%;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
     }
 }
 
-/* Tablet Landscape (992px - 1199px) */
-@media (max-width: 1199px) and (min-width: 992px) {
+/* Desktop (992px - 1399px) */
+@media (max-width: 1399px) and (min-width: 992px) {
     .villette-section {
         padding: 5rem 0;
     }
@@ -427,51 +340,20 @@
         font-size: 2.5rem;
     }
     
-    .villette-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-        padding: 0;
-    }
-    
-    .villette-text h3 {
-        font-size: 1.4rem;
-    }
-    
-    .villette-text {
-        padding: 25px 20px;
-    }
-    
-    .villette-link {
-        padding: 0.875rem 2rem;
-        font-size: 0.85rem;
-        height: 48px;
-        min-width: min(180px, 100%);
-        gap: 0.5rem;
-    }
-    
-    .villette-link .bi-arrow-right {
-        font-size: 1.1rem;
+    /* 3 colonne su desktop */
+    .row .col-lg-4 {
+        width: 33.333%;
     }
 }
 
-/* Tablet Portrait (768px - 991px) */
+/* Tablet (768px - 991px) */
 @media (max-width: 991px) and (min-width: 768px) {
     .villette-section {
         padding: 4rem 0;
     }
     
     .villette-title {
-        font-size: 2.3rem;
-    }
-    
-    .villette-subtitle {
-        font-size: 1.3rem;
-    }
-    
-    .villette-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px;
-        padding: 0;
+        font-size: 2.2rem;
     }
     
     .villette-lines span:first-child {
@@ -483,154 +365,49 @@
     }
     
     .villette-text {
-        padding: 25px 20px;
+        padding: 1.75rem 1.5rem;
     }
     
     .villette-text h3 {
         font-size: 1.3rem;
     }
     
-    .villette-text p {
-        font-size: 0.95rem;
-    }
-    
     .villette-link {
-        padding: 0.75rem 1.75rem;
+        padding: 0.875rem 1.75rem;
+        min-width: 160px;
         height: 44px;
-        min-width: min(170px, 100%);
         font-size: 0.8rem;
-        gap: 0.5rem;
-    }
-    
-    .villette-link .bi-arrow-right {
-        font-size: 1rem;
     }
 }
 
-/* ========== RESPONSIVE FIX PER DISPOSITIVI FINO A 575px ========== */
-/* Mobile (fino a 767px) - questo include anche 575px */
-@media (max-width: 767px) {
+/* Mobile (576px - 767px) */
+@media (max-width: 767px) and (min-width: 576px) {
     .villette-section {
         padding: 3.5rem 0;
     }
     
     .villette-title {
         font-size: 2rem;
-        letter-spacing: 1px;
-        margin-bottom: var(--spacing-xs);
-    }
-    
-    .villette-subtitle {
-        font-size: 1.1rem;
-        margin-bottom: var(--spacing-md);
-    }
-    
-    .villette-lines {
-        margin-bottom: var(--spacing-lg);
-    }
-    
-    .villette-lines span:first-child {
-        width: 140px;
-        height: 3px;
-    }
-    
-    .villette-lines span:last-child {
-        width: 100px;
-        height: 2.5px;
-    }
-    
-    .villette-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        max-width: 500px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-    
-    .villette-card {
-        width: 100%;
-        max-width: 350px;
-        margin: 0 auto;
-        transform: translateY(30px) scale(0.98);
-    }
-    
-    .villette-card.visible {
-        transform: translateY(0) scale(1);
-    }
-    
-    .villette-img {
-        padding-top: 70%;
-    }
-    
-    .villette-card:hover .villette-img {
-        padding-top: 75%;
-    }
-    
-    .villette-text {
-        padding: 25px 20px;
-    }
-    
-    .villette-text h3 {
-        font-size: 1.3rem;
-        margin-bottom: 15px;
-    }
-    
-    .villette-text p {
-        font-size: 0.95rem;
-        line-height: 1.6;
-        margin-bottom: 20px;
-    }
-    
-    .villette-link {
-        padding: 0.875rem 1.75rem;
-        font-size: 0.8rem;
-        height: 44px;
-        min-width: min(160px, 100%);
-        letter-spacing: 0.08em;
-        gap: 0.5rem;
-    }
-    
-    .villette-link .bi-arrow-right {
-        font-size: 0.95rem;
-    }
-}
-
-/* Specifico per 576px - 767px (Mobile Landscape) */
-@media (max-width: 767px) and (min-width: 576px) {
-    .villette-grid {
-        padding: 0 30px;
     }
     
     .villette-card {
         max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
     }
     
     .villette-text {
-        padding: 30px 25px;
-    }
-    
-    .villette-text h3 {
-        font-size: 1.35rem;
-    }
-    
-    .villette-text p {
-        font-size: 1rem;
+        padding: 1.5rem 1.25rem;
     }
     
     .villette-link {
-        padding: 0.875rem 2rem;
-        font-size: 0.85rem;
-        height: 46px;
-        min-width: min(180px, 100%);
-        gap: 0.5rem;
-    }
-    
-    .villette-link .bi-arrow-right {
-        font-size: 1rem;
+        padding: 0.75rem 1.5rem;
+        min-width: 150px;
+        height: 42px;
     }
 }
 
-/* Specifico per 480px - 575px (Mobile Portrait Medio) */
+/* Mobile Small (sotto 576px) */
 @media (max-width: 575px) {
     .villette-section {
         padding: 3rem 0;
@@ -638,208 +415,38 @@
     
     .villette-title {
         font-size: 1.8rem;
-        letter-spacing: 0.5px;
-    }
-    
-    .villette-subtitle {
-        font-size: 1rem;
-        margin-bottom: var(--spacing-md);
     }
     
     .villette-lines span:first-child {
-        width: 130px;
+        width: 140px;
     }
     
     .villette-lines span:last-child {
-        width: 90px;
-    }
-    
-    .villette-grid {
-        gap: 25px;
-        padding: 0 15px;
-        max-width: 400px;
+        width: 100px;
     }
     
     .villette-card {
         max-width: 320px;
-        transform: translateY(25px) scale(0.97);
-    }
-    
-    .villette-card.visible {
-        transform: translateY(0) scale(1);
-    }
-    
-    .villette-img {
-        padding-top: 68%;
-    }
-    
-    .villette-card:hover .villette-img {
-        padding-top: 72%;
+        margin-left: auto;
+        margin-right: auto;
     }
     
     .villette-text {
-        padding: 20px 18px;
+        padding: 1.25rem 1rem;
     }
     
     .villette-text h3 {
         font-size: 1.2rem;
-        margin-bottom: 12px;
     }
     
     .villette-text p {
-        font-size: 0.9rem;
-        line-height: 1.6;
-        margin-bottom: 18px;
+        font-size: 0.95rem;
     }
     
     .villette-link {
         padding: 0.625rem 1.25rem;
-        font-size: 0.75rem;
+        min-width: 140px;
         height: 40px;
-        min-width: min(140px, 100%);
-        letter-spacing: 0.06em;
-        gap: 0.4rem;
-    }
-    
-    .villette-link .bi-arrow-right {
-        font-size: 0.9rem;
-    }
-}
-
-/* Small Mobile (375px - 479px) */
-@media (max-width: 479px) {
-    .villette-section {
-        padding: 2.5rem 0;
-    }
-    
-    .villette-title {
-        font-size: 1.6rem;
-    }
-    
-    .villette-subtitle {
-        font-size: 0.95rem;
-    }
-    
-    .villette-lines {
-        margin-bottom: var(--spacing-md);
-    }
-    
-    .villette-lines span:first-child {
-        width: 120px;
-    }
-    
-    .villette-lines span:last-child {
-        width: 80px;
-    }
-    
-    .villette-grid {
-        gap: 20px;
-        padding: 0 10px;
-        max-width: 350px;
-    }
-    
-    .villette-card {
-        max-width: 280px;
-        transform: translateY(20px) scale(0.96);
-    }
-    
-    .villette-img {
-        padding-top: 65%;
-    }
-    
-    .villette-card:hover .villette-img {
-        padding-top: 70%;
-    }
-    
-    .villette-text {
-        padding: 18px 15px;
-    }
-    
-    .villette-text h3 {
-        font-size: 1.1rem;
-    }
-    
-    .villette-text p {
-        font-size: 0.85rem;
-        line-height: 1.5;
-    }
-    
-    .villette-link {
-        padding: 0.5rem 1rem;
-        font-size: 0.7rem;
-        height: 38px;
-        min-width: min(130px, 100%);
-        gap: 0.3rem;
-    }
-    
-    .villette-link .bi-arrow-right {
-        font-size: 0.8rem;
-    }
-    
-    .villette-overlay span {
-        font-size: 2rem;
-    }
-}
-
-/* Extra Small Mobile (fino a 374px) */
-@media (max-width: 374px) {
-    .villette-section {
-        padding: 2rem 10px;
-    }
-    
-    .villette-title {
-        font-size: 1.4rem;
-    }
-    
-    .villette-subtitle {
-        font-size: 0.9rem;
-        margin-bottom: var(--spacing-sm);
-        padding: 0 10px;
-    }
-    
-    .villette-lines span:first-child {
-        width: 110px;
-        height: 2.5px;
-    }
-    
-    .villette-lines span:last-child {
-        width: 70px;
-        height: 2px;
-    }
-    
-    .villette-grid {
-        gap: 15px;
-        padding: 0 5px;
-        max-width: 300px;
-    }
-    
-    .villette-card {
-        max-width: 260px;
-        transform: translateY(15px) scale(0.95);
-    }
-    
-    .villette-text {
-        padding: 15px 12px;
-    }
-    
-    .villette-text h3 {
-        font-size: 1rem;
-    }
-    
-    .villette-text p {
-        font-size: 0.8rem;
-        margin-bottom: var(--spacing-sm);
-    }
-    
-    .villette-link {
-        padding: 0.5rem 0.875rem;
-        font-size: 0.65rem;
-        height: 36px;
-        min-width: min(120px, 100%);
-        gap: 0.25rem;
-    }
-    
-    .villette-link .bi-arrow-right {
         font-size: 0.75rem;
     }
 }
@@ -871,9 +478,6 @@
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
     .villette-section,
-    .villette-title,
-    .villette-subtitle,
-    .villette-lines,
     .villette-card,
     .villette-link,
     .villette-overlay span,
@@ -881,15 +485,5 @@
     .villette-link .bi-arrow-right {
         transition: none !important;
         animation: none !important;
-    }
-    
-    .villette-section {
-        opacity: 1;
-        transform: none;
-    }
-    
-    .villette-card {
-        opacity: 1;
-        transform: none;
     }
 }
