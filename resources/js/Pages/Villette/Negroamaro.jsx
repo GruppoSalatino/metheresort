@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import { Head } from "@inertiajs/react";
 import Navbar from "../../Components/Navbar";
 import ModalBooking from "../../Components/ModalBooking";
@@ -21,305 +21,405 @@ const translationsMap = {
   de: deVillette,
 };
 
-
 const Negroamaro = () => {
-    const [translations, setTranslations] = useState(translationsMap.it || {});
-    const [lightbox, setLightbox] = useState({ open: false, src: "" });
-    const [currentLocale, setCurrentLocale] = useState("it");
-    const sliderRef = useRef(null);
+  const [translations, setTranslations] = useState(translationsMap.it || {});
+  const [lightbox, setLightbox] = useState({ 
+    open: false, 
+    src: "", 
+    currentIndex: 0 
+  });
+  const [currentLocale, setCurrentLocale] = useState("it");
 
-    // Carica traduzioni in base alla lingua
-    const loadTranslations = (locale) => {
-        setTranslations(translationsMap[locale] || {});
-        setCurrentLocale(locale);
+  // Immagini galleria
+  const images = [
+    "/images/negroamaro/01-thb.jpg",
+    "/images/negroamaro/02-thb.jpg",
+    "/images/negroamaro/03-thb.jpg",
+    "/images/negroamaro/04-thb.jpg",
+    "/images/negroamaro/05-thb.jpg",
+    "/images/negroamaro/06-thb.jpg",
+    "/images/negroamaro/07-thb.jpg",
+    "/images/negroamaro/08-thb.jpg",
+    "/images/negroamaro/09-thb.jpg",
+    "/images/negroamaro/10-thb.jpg",
+    "/images/negroamaro/11-thb.jpg",
+    "/images/negroamaro/12-thb.jpg",
+  ];
+
+  // Calcola rotazioni per polaroid
+  const getRotation = (index) => {
+    const rotations = [-3, 2, -1, 1, -2, 3, -1, 0, 2, -3, 1, 2];
+    return rotations[index % rotations.length];
+  };
+
+  // Carica traduzioni in base alla lingua
+  const loadTranslations = (locale) => {
+    setTranslations(translationsMap[locale] || {});
+    setCurrentLocale(locale);
+  };
+
+  // Ascolta evento cambio lingua globale
+  useEffect(() => {
+    const handleLangChange = (e) => {
+      const locale = e.detail?.locale;
+      if (!locale) return;
+      loadTranslations(locale);
     };
 
-    // Ascolta evento cambio lingua globale
-    useEffect(() => {
-        const handleLangChange = (e) => {
-            const locale = e.detail?.locale;
-            if (!locale) return;
-            loadTranslations(locale);
-        };
+    window.addEventListener("languageChanged", handleLangChange);
+    return () =>
+      window.removeEventListener("languageChanged", handleLangChange);
+  }, []);
 
-        window.addEventListener("languageChanged", handleLangChange);
-        return () =>
-            window.removeEventListener("languageChanged", handleLangChange);
-    }, []);
+  const openLightbox = (src, index) => {
+    setLightbox({ 
+      open: true, 
+      src, 
+      currentIndex: index 
+    });
+    document.body.style.overflow = "hidden";
+  };
 
-    // Immagini slider
-    const images = [
-        "/images/negroamaro/01-thb.jpg",
-        "/images/negroamaro/02-thb.jpg",
-        "/images/negroamaro/03-thb.jpg",
-        "/images/negroamaro/04-thb.jpg",
-        "/images/negroamaro/05-thb.jpg",
-        "/images/negroamaro/06-thb.jpg",
-        "images/negroamaro/07-thb.jpg",
-        "/images/negroamaro/08-thb.jpg",
-        "/images/negroamaro/09-thb.jpg",
-        "/images/negroamaro/10-thb.jpg",
-        "/images/negroamaro/11-thb.jpg",
-        "/images/negroamaro/12-thb.jpg",
-    ];
+  const closeLightbox = (e) => {
+    if (e) e.stopPropagation();
+    setLightbox({ open: false, src: "", currentIndex: 0 });
+    document.body.style.overflow = "auto";
+  };
 
-    // Slider infinito
-    useEffect(() => {
-        if (!sliderRef.current) return;
-        const slider = sliderRef.current;
-        let scrollAmount = 0;
-        const speed = 1;
-        let requestId;
+  const handleLightboxClick = (e) => {
+    if (e.target.classList.contains('villette-lightbox') || 
+        e.target.classList.contains('lightbox-close')) {
+      closeLightbox(e);
+    }
+  };
 
-        const animate = () => {
-            scrollAmount += speed;
-            if (scrollAmount >= slider.scrollWidth / 3) scrollAmount = 0;
-            slider.scrollLeft = scrollAmount;
-            requestId = requestAnimationFrame(animate);
-        };
+  const navigateLightbox = (direction) => {
+    let newIndex = lightbox.currentIndex + direction;
+    if (newIndex < 0) newIndex = images.length - 1;
+    if (newIndex >= images.length) newIndex = 0;
+    
+    setLightbox({ 
+      open: true, 
+      src: images[newIndex], 
+      currentIndex: newIndex 
+    });
+  };
 
-        animate();
-
-        const pause = () => cancelAnimationFrame(requestId);
-        const resume = () => animate();
-
-        slider.addEventListener("mouseenter", pause);
-        slider.addEventListener("mouseleave", resume);
-
-        return () => {
-            cancelAnimationFrame(requestId);
-            slider.removeEventListener("mouseenter", pause);
-            slider.removeEventListener("mouseleave", resume);
-        };
-    }, []);
-
-    const openLightbox = (src) => setLightbox({ open: true, src });
-    const closeLightbox = (e) => {
-        e.stopPropagation();
-        setLightbox({ open: false, src: "" });
+  // ESC chiude lightbox
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === 'Escape' && lightbox.open) {
+        closeLightbox();
+      }
     };
+    
+    document.addEventListener('keydown', handleEsc);
+    return () => document.removeEventListener('keydown', handleEsc);
+  }, [lightbox.open]);
 
-    return (
-        <>
-            <Head title="Methe Resort - Negroamaro" />
-            <Navbar />
-            <ModalBooking />
-            <CtaBookingBtn />
-            <CookieConsent />
+  // Pre-carica immagini
+  useEffect(() => {
+    images.forEach(src => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
 
-            {/* HERO */}
-            <section
-                className="section-hero"
-                style={{ backgroundImage: "url('/images/negroamaro.jpg')" }}
-            >
-                <div className="villetta-hero-overlay"></div>
-                <div className="villetta-hero-content text-center">
-                    <h1>
-                        {translations.negroamaro_hero_title ||
-                            "Villetta Negroamaro"}
-                    </h1>
-                    <p className="subtitle">
-                        {translations.negroamaro_hero_subtitle ||
-                            "Un’oasi immersa nella natura pugliese"}
-                    </p>
+  return (
+    <>
+      <Head title="Methe Resort - Villetta Negroamaro" />
+      <Navbar />
+      <ModalBooking />
+      <CtaBookingBtn />
+      <CookieConsent />
+
+      {/* HERO */}
+      <section
+        className="section-hero"
+        style={{ backgroundImage: "url('/images/negroamaro.jpg')" }}
+      >
+        <div className="villetta-hero-overlay"></div>
+        <div className="villetta-hero-content text-center">
+          <h1>
+            {translations.negroamaro_hero_title || "Villetta Negroamaro"}
+          </h1>
+          <p className="subtitle">
+            {translations.negroamaro_hero_subtitle || "Un'oasi immersa nella natura pugliese"}
+          </p>
+        </div>
+      </section>
+
+      {/* CARDS CARATTERISTICHE */}
+      <section className="villetta-services py-5" style={{ background: 'linear-gradient(135deg, #f9f5f0 0%, #f2ede5 100%)' }}>
+        <div className="container">
+          <div className="text-center mb-5">
+            <h2 className="villette-title">
+              {translations.negroamaro_caratteristiche_title || "Caratteristiche"}
+            </h2>
+            <div className="villette-lines mx-auto">
+              <span></span>
+              <span></span>
+            </div>
+            <p className="villette-subtitle">
+              {translations.negroamaro_caratteristiche_desc || "Tutto il comfort che desideri per la tua vacanza"}
+            </p>
+          </div>
+
+          <div className="row g-4 justify-content-center">
+            <div className="col-md-6 col-lg-4">
+              <div className="villetta-card text-center h-100">
+                <div className="card-icon mb-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="50"
+                    height="50"
+                    fill="#bfad89"
+                    className="bi bi-brightness-high"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708" />
+                  </svg>
                 </div>
-            </section>
+                <h4 className="card-title">
+                  {translations.negroamaro_card1_title || "Ambiente Luminoso"}
+                </h4>
+                <p className="card-text">
+                  {translations.negroamaro_card1_text || "Ambienti luminosi e spaziosi, arredati con cura per offrirti il massimo comfort durante il tuo soggiorno."}
+                </p>
+              </div>
+            </div>
 
-            {/* CARDS */}
-            <section className="villetta-services py-5">
-                <div className="container">
-                    <div className="text-center mb-5">
-                        <h2 className="section-title">
-                            {translations.negroamaro_caratteristiche_title ||
-                                "Caratteristiche"}
-                        </h2>
-                        <p className="section-subtitle">
-                            {translations.negroamaro_caratteristiche_desc || ""}
-                        </p>
-                    </div>
-
-                    <div className="row g-4 justify-content-center">
-                        <div className="col-md-6 col-lg-4">
-                            <div className="villetta-card text-center h-100">
-                                <div className="card-icon mb-3">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="50"
-                                        height="50"
-                                        fill="#bfad89"
-                                        className="bi bi-brightness-high"
-                                        viewBox="0 0 16 16"
-                                    >
-                                        <path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708" />
-                                    </svg>
-                                </div>
-                                <h4 className="card-title">
-                                    {translations.negroamaro_card1_title || ""}
-                                </h4>
-                                <p className="card-text">
-                                    {translations.negroamaro_card1_text || ""}
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="col-md-6 col-lg-4">
-                            <div className="villetta-card text-center h-100">
-                                <div className="card-icon mb-3">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="50"
-                                        height="50"
-                                        fill="#bfad89"
-                                        className="bi bi-lamp"
-                                        viewBox="0 0 16 16"
-                                    >
-                                        <path
-                                            fill-rule="evenodd"
-                                            d="M5.04.303A.5.5 0 0 1 5.5 0h5c.2 0 .38.12.46.303l3 7a.5.5 0 0 1-.363.687h-.002q-.225.044-.45.081a33 33 0 0 1-4.645.425V13.5a.5.5 0 1 1-1 0V8.495a33 33 0 0 1-4.645-.425q-.225-.036-.45-.08h-.003a.5.5 0 0 1-.362-.688l3-7ZM3.21 7.116A31 31 0 0 0 8 7.5a31 31 0 0 0 4.791-.384L10.171 1H5.83z"
-                                        />
-                                        <path d="M6.493 12.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.3 1.3 0 0 0-.37.265.3.3 0 0 0-.052.075l-.001.004-.004.01V14l.002.008.016.033a.6.6 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.6.6 0 0 0 .146-.15l.015-.033L12 14v-.004a.3.3 0 0 0-.057-.09 1.3 1.3 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465s-2.462-.172-3.34-.465c-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411" />
-                                    </svg>
-                                </div>
-                                <h4 className="card-title">
-                                    {translations.negroamaro_card2_title || ""}
-                                </h4>
-                                <ul className="card-text list-unstyled mb-0">
-                                    {Array.from({ length: 7 }, (_, i) => (
-                                        <li key={i}>
-                                            {translations[
-                                                `negroamaro_card2_item${i + 1}`
-                                            ] || ""}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+            <div className="col-md-6 col-lg-4">
+              <div className="villetta-card text-center h-100">
+                <div className="card-icon mb-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="50"
+                    height="50"
+                    fill="#bfad89"
+                    className="bi bi-lamp"
+                    viewBox="0 0 16 16"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.04.303A.5.5 0 0 1 5.5 0h5c.2 0 .38.12.46.303l3 7a.5.5 0 0 1-.363.687h-.002q-.225.044-.45.081a33 33 0 0 1-4.645.425V13.5a.5.5 0 1 1-1 0V8.495a33 33 0 0 1-4.645-.425q-.225-.036-.45-.08h-.003a.5.5 0 0 1-.362-.688l3-7ZM3.21 7.116A31 31 0 0 0 8 7.5a31 31 0 0 0 4.791-.384L10.171 1H5.83z"
+                    />
+                    <path d="M6.493 12.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.3 1.3 0 0 0-.37.265.3.3 0 0 0-.052.075l-.001.004-.004.01V14l.002.008.016.033a.6.6 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.6.6 0 0 0 .146-.15l.015-.033L12 14v-.004a.3.3 0 0 0-.057-.09 1.3 1.3 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465s-2.462-.172-3.34-.465c-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411" />
+                  </svg>
                 </div>
-            </section>
+                <h4 className="card-title">
+                  {translations.negroamaro_card2_title || "Servizi Inclusi"}
+                </h4>
+                <ul className="card-text list-unstyled mb-0">
+                  {Array.from({ length: 7 }, (_, i) => (
+                    <li key={i} className="mb-1">
+                      • {translations[`negroamaro_card2_item${i + 1}`] || 
+                        ["Wi-Fi gratuito", "Aria condizionata", "TV satellitare", 
+                         "Cucina attrezzata", "Bagno privato", "Terrazzo", 
+                         "Parcheggio privato"][i]}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
-            {/* INTERNI / ESTERNI */}
-            <section className="villetta-image-text py-5">
-                <div className="container">
-                    <div className="row align-items-center mb-5">
-                        <div className="col-lg-6 mb-4 mb-lg-0">
-                            <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
-                                <img
-                                    src="/images/negroamaro/01-thb.jpg"
-                                    alt="Villetta Negroamaro esterno"
-                                    className="img-fluid w-100"
-                                />
-                            </div>
-                        </div>
-                        <div className="col-lg-6">
-                            <div className="text-content ps-lg-5">
-                                <h3 className="mb-4">
-                                    {translations.negroamaro_title_esterni ||
-                                        "Villetta Negroamaro - Esterno"}
-                                </h3>
-                                <p className="mb-0">
-                                    {translations.negroamaro_subtitle_esterni ||
-                                        "Una vista panoramica della Villetta Negroamaro immersa nel verde."}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="row align-items-center flex-lg-row-reverse">
-                        <div className="col-lg-6 mb-4 mb-lg-0">
-                            <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
-                                <img
-                                    src="images/negroamaro/04-thb.jpg"
-                                    alt="Villetta Negroamaro interno"
-                                    className="img-fluid w-100"
-                                />
-                            </div>
-                        </div>
-                        <div className="col-lg-6">
-                            <div className="text-content pe-lg-5">
-                                <h3 className="mb-4">
-                                    {translations.negroamaro_title_interni ||
-                                        "Interni e Comfort"}
-                                </h3>
-                                <p className="mb-0">
-                                    {translations.negroamaro_subtitle_interni ||
-                                        "Interni arredati con stile e comfort moderni."}
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+            <div className="col-md-6 col-lg-4">
+              <div className="villetta-card text-center h-100">
+                <div className="card-icon mb-3">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="50"
+                    height="50"
+                    fill="#bfad89"
+                    className="bi bi-tree"
+                    viewBox="0 0 16 16"
+                  >
+                    <path d="M8.416.223a.5.5 0 0 0-.832 0l-3 4.5A.5.5 0 0 0 5 5.5h.098L3.076 8.735A.5.5 0 0 0 3.5 9.5h.191l-1.638 3.276a.5.5 0 0 0 .447.724H7V16h2v-2.5h4.5a.5.5 0 0 0 .447-.724L12.31 9.5h.191a.5.5 0 0 0 .424-.765L10.902 5.5H11a.5.5 0 0 0 .416-.777l-3-4.5zM6.437 4.758A.5.5 0 0 0 6 4.5h-.066L8 1.401 10.066 4.5H10a.5.5 0 0 0-.424.765L11.598 8.5H11.5a.5.5 0 0 0-.447.724L12.69 12.5H3.309l1.638-3.276A.5.5 0 0 0 4.5 8.5h-.098l2.022-3.235a.5.5 0 0 0 .013-.507z"/>
+                  </svg>
                 </div>
-            </section>
+                <h4 className="card-title">
+                  {translations.negroamaro_card3_title || "Giardino Privato"}
+                </h4>
+                <p className="card-text">
+                  {translations.negroamaro_card3_text || "Goditi il relax nel tuo giardino privato, perfetto per colazioni all'aperto e momenti di tranquillità."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <Testimonials />
+      {/* INTERNI / ESTERNI */}
+      <section className="villetta-image-text py-5" style={{ background: 'linear-gradient(135deg, #fdfaf6 0%, #f9f6f1 100%)' }}>
+        <div className="container">
+          <div className="text-center mb-5">
+            <h2 className="villette-title">
+              {translations.negroamaro_gallery_title || "Gli Spazi"}
+            </h2>
+            <div className="villette-lines mx-auto">
+              <span></span>
+              <span></span>
+            </div>
+          </div>
 
-            {/* SLIDER FOTO */}
-            <section className="foto-slider py-5">
-                <div className="slider-header">
-                    <h2 className="text-center">
-                        {translations.foto_title || "Foto"}
-                    </h2>
-                    <div className="foto-lines">
-                        <span></span>
-                        <span></span>
+          <div className="row align-items-center mb-5">
+            <div className="col-lg-6 mb-4 mb-lg-0">
+              <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
+                <img
+                  src="/images/negroamaro/01-thb.jpg"
+                  alt="Villetta Negroamaro esterno"
+                  className="img-fluid w-100"
+                  style={{ height: '400px', objectFit: 'cover' }}
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="text-content ps-lg-5">
+                <h3 className="mb-4">
+                  {translations.negroamaro_title_esterni || "L'Esterno"}
+                </h3>
+                <p className="mb-0 fs-5">
+                  {translations.negroamaro_subtitle_esterni || 
+                    "La Villetta Negroamaro si trova in una posizione privilegiata, circondata dalla tipica vegetazione mediterranea. Il giardino privato offre un angolo di pace perfetto per godersi il sole pugliese."}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="row align-items-center flex-lg-row-reverse">
+            <div className="col-lg-6 mb-4 mb-lg-0">
+              <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
+                <img
+                  src="/images/negroamaro/04-thb.jpg"
+                  alt="Villetta Negroamaro interno"
+                  className="img-fluid w-100"
+                  style={{ height: '400px', objectFit: 'cover' }}
+                />
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div className="text-content pe-lg-5">
+                <h3 className="mb-4">
+                  {translations.negroamaro_title_interni || "Gli Interni"}
+                </h3>
+                <p className="mb-0 fs-5">
+                  {translations.negroamaro_subtitle_interni || 
+                    "Interni moderni e accoglienti, arredati con gusto e attenzione ai dettagli. Ogni ambiente è stato pensato per garantire il massimo comfort durante il vostro soggiorno."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Testimonials />
+
+      {/* GALLERIA FOTO POLAROID */}
+      <section className="py-5" style={{ background: 'linear-gradient(135deg, #f9f5f0 0%, #f2ede5 100%)' }}>
+        <div className="container">
+          <div className="text-center mb-5">
+            <h2 className="villette-title">
+              {translations.negroamaro_foto_title || "Galleria Fotografica"}
+            </h2>
+            <div className="villette-lines mx-auto">
+              <span></span>
+              <span></span>
+            </div>
+            <p className="villette-subtitle">
+              {translations.negroamaro_foto_subtitle || "Scopri tutti gli angoli della Villetta Negroamaro"}
+            </p>
+          </div>
+
+          {/* Galleria Polaroid */}
+          <div className="villette-polaroid-gallery">
+            {images.map((src, index) => (
+              <div 
+                className="villette-polaroid"
+                style={{
+                  '--rotation': `${getRotation(index)}deg`,
+                  '--delay': `${index * 0.07}s`
+                }}
+                key={index}
+                onClick={() => openLightbox(src, index)}
+              >
+                <div className="villette-polaroid-inner">
+                  <img
+                    src={src}
+                    alt={`Villetta Negroamaro - Foto ${index + 1}`}
+                    loading="lazy"
+                    className="villette-polaroid-image"
+                  />
+                  <div className="villette-polaroid-caption">
+                    <div className="villette-polaroid-date">Negroamaro {index + 1}</div>
+                    <div className="polaroid-stain">
+                        <i className="bi bi-camera2"></i>
                     </div>
-
-                    <div
-                        className="slider-container d-flex overflow-hidden"
-                        ref={sliderRef}
-                        style={{ gap: "20px" }}
-                    >
-                        {[...images, ...images, ...images].map((src, i) => (
-                            <div
-                                key={i}
-                                className="foto-slide"
-                                style={{
-                                    minWidth: "260px",
-                                    cursor: "pointer",
-                                    position: "relative",
-                                }}
-                                onClick={() => openLightbox(src)}
-                            >
-                                <img
-                                    src={src}
-                                    alt={`Negroamaro ${i + 1}`}
-                                    className="img-fluid"
-                                    loading="lazy"
-                                />
-                                <div className="overlay">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="40"
-                                        height="40"
-                                        fill="#fff"
-                                        className="bi bi-card-image"
-                                        viewBox="0 0 16 16"
-                                    >
-                                        <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
-                                        <path d="M1.5 2A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2zm13 1a.5.5 0 0 1 .5.5v6l-3.775-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12v.54L1 12.5v-9a.5.5 0 0 1 .5-.5z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                  </div>
+                  <div className="villette-polaroid-shadow"></div>
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
 
-                {lightbox.open && (
-                    <div className="lightbox" onClick={closeLightbox}>
-                        <img src={lightbox.src} alt="Lightbox" />
-                        <button
-                            className="lightbox-close"
-                            onClick={closeLightbox}
-                        >
-                            ×
-                        </button>
-                    </div>
-                )}
-            </section>
+        {/* Lightbox */}
+        {lightbox.open && (
+          <div 
+            className="villette-lightbox" 
+            onClick={handleLightboxClick}
+          >
+            <button className="lightbox-close" onClick={closeLightbox}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            
+            <div className="villette-lightbox-content">
+              <img 
+                src={lightbox.src} 
+                alt="Villetta Negroamaro"
+                className="villette-lightbox-image"
+              />
+            </div>
+            
+            {/* Navigazione lightbox */}
+            <div className="lightbox-navigation">
+              <button 
+                className="nav-btn prev-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigateLightbox(-1);
+                }}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              
+              <div className="image-counter">
+                {lightbox.currentIndex + 1} / {images.length}
+              </div>
+              
+              <button 
+                className="nav-btn next-btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigateLightbox(1);
+                }}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
 
-            <Footer />
-        </>
-    );
+      <Footer />
+    </>
+  );
 };
 
 export default Negroamaro;

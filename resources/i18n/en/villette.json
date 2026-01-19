@@ -17,6 +17,8 @@
     "malvasia_subtitle_esterni": "A panoramic view of Villetta Malvasia, nestled among the green olive trees and vineyards of Puglia. The property is designed to offer privacy and comfort, with manicured outdoor spaces and a private garden where you can relax.",
     "malvasia_title_interni": "Interior and Comfort",
     "malvasia_subtitle_interni": "The interiors of Villetta Malvasia are furnished with style and functionality, combining the elegance of Apulian tradition with all modern comforts. Bright spaces, meticulously designed furnishings, and perfect air conditioning ensure an unforgettable stay.",
+    "malvasia_foto_title": "Photo",
+    "malvasia_foto_subtitle": "Discover all the corners of Villetta Malvasia",
 
     "minutolo_hero_title": "Minutolo Villa",
     "minutolo_hero_subtitle": "An oasis immersed in the nature of Apulia",
@@ -36,6 +38,8 @@
     "minutolo_subtitle_esterni": "A panoramic view of Minutolo Villa surrounded by olive trees and Apulian vineyards. The property is designed to offer privacy and comfort, with well-kept outdoor spaces and a private garden for moments of pure relaxation.",
     "minutolo_title_interni": "Interiors and Comfort",
     "minutolo_subtitle_interni": "The interiors of Minutolo Villa are furnished with style and functionality, combining the elegance of Apulian tradition with modern comforts. Bright spaces, carefully selected furnishings and perfect climate control ensure an unforgettable stay.",
+    "minutolo_foto_title": "Photo",
+    "minutolo_foto_subtitle": "Discover all the corners of Villetta Minutolo",
 
     "verdeca_hero_title": " Verdeca Villa",
     "verdeca_hero_subtitle": "An oasis immersed in Apulian nature",
@@ -53,6 +57,8 @@
     "verdeca_card2_item7": "Private hot tub",
     "verdeca_title_interni": "Interiors and Comfort",
     "verdeca_subtitle_interni": "The interiors of Villetta Verdeca are furnished with style and functionality, combining the elegance of Apulian tradition with all modern comforts. Bright spaces, carefully selected furnishings and perfect climate control ensure an unforgettable stay.",
+    "verdeca_foto_title": "Photo",
+    "verdeca_foto_subtitle": "Discover all the corners of Villetta Verdeca",
 
     "negroamaro_hero_title": "Villetta Negroamaro",
     "negroamaro_hero_subtitle": "An oasis immersed in Apulian nature",
@@ -72,6 +78,8 @@
     "negroamaro_subtitle_esterni": "A panoramic view of Villetta Negroamaro surrounded by olive trees and Apulian vineyards. The property is designed to offer privacy and comfort, with well-kept outdoor spaces and a private garden for relaxing moments.",
     "negroamaro_title_interni": "Interiors and Comfort",
     "negroamaro_subtitle_interni": "The interiors of Villetta Negroamaro are furnished with style and functionality, combining the elegance of Apulian tradition with all modern comforts. Bright spaces, carefully selected furnishings and perfect climate control ensure an unforgettable stay.",
+    "negroamaro_foto_title": "Photo",
+    "negroamaro_foto_subtitle": "Discover all the corners of Villetta Negroamaro",
 
     "primitivo_hero_title": "Villa Primitivo",
     "primitivo_hero_subtitle": "An oasis surrounded by Apulian nature",
@@ -91,6 +99,6 @@
     "primitivo_subtitle_esterni": "A panoramic view of Villa Primitivo surrounded by olive trees and Apulian vineyards. The villa is designed to offer privacy and comfort, with well-maintained outdoor spaces and a private garden for moments of pure relaxation.",
     "primitivo_title_interni": "Interiors and Comfort",
     "primitivo_subtitle_interni": "The interiors of Villa Primitivo are stylishly and functionally furnished, blending the elegance of Apulian tradition with all modern comforts. Bright spaces, carefully selected furnishings, and perfect climate control ensure an unforgettable stay.",
-
-    "foto_title": "Photos"
+    "primitivo_foto_title": "Photo",
+    "primitivo_foto_subtitle": "Discover all the corners of Villetta Primitivo"
 }

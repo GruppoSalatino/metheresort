@@ -1,0 +1,845 @@
+/* src/css/FotoPolaroid.css */
+
+:root {
+    /* 🌊 PALETTA azzurro/AZZURRO */
+    --color-azzurro: #8eb6b6;
+    --color-azzurro-light: #a8c9c9;
+    --color-azzurro-dark: #5a8a8a;
+    --color-azzurro-soft: rgba(142, 182, 182, 0.1);
+    --color-azzurro-semi: rgba(142, 182, 182, 0.2);
+    --color-gradient-bg: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.foto-polaroid {
+  padding: 80px 20px;
+  background: var(--color-gradient-bg);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Header */
+.polaroid-header {
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.polaroid-header h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.polaroid-subtitle {
+  font-size: 1.1rem;
+  color: #5d6d7e;
+  text-align: center;
+  font-style: italic;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+.polaroid-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.polaroid-lines span:first-child {
+  width: 180px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--color-azzurro), transparent);
+  border-radius: 2px;
+}
+
+.polaroid-lines span:last-child {
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-azzurro), transparent);
+  border-radius: 2px;
+}
+
+/* Galleria Polaroid */
+.polaroid-gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+  min-height: 800px;
+  z-index: 1;
+}
+
+.polaroid {
+  position: relative;
+  width: 300px;
+  height: 360px;
+  margin: 0 auto;
+  opacity: 0;
+  animation: dropIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) var(--delay) forwards;
+  cursor: pointer;
+  transform-origin: center center;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.polaroid-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: white;
+  padding: 20px 20px 70px 20px;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.1),
+    0 5px 15px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-radius: 4px;
+  transform: rotate(var(--rotation)) translateY(0);
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+}
+
+.polaroid:hover .polaroid-inner {
+  transform: rotate(calc(var(--rotation) * 0.3)) translateY(-15px);
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.15),
+    0 10px 25px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.polaroid.selected .polaroid-inner {
+  transform: scale(1.8) rotate(0deg) !important;
+  z-index: 1000;
+  box-shadow: 
+    0 50px 100px rgba(0, 0, 0, 0.3),
+    0 20px 40px rgba(0, 0, 0, 0.25),
+    0 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Nastro adesivo in azzurro */
+.tape {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  width: 100px;
+  height: 30px;
+  background: rgba(142, 182, 182, 0.85);
+  transform: translateX(-50%) rotate(-5deg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+  opacity: 0.9;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.polaroid:hover .tape {
+  transform: translateX(-50%) rotate(-8deg);
+  opacity: 1;
+  background: rgba(142, 182, 182, 0.95);
+  box-shadow: 0 4px 12px rgba(142, 182, 182, 0.3);
+}
+
+/* Immagine Polaroid */
+.polaroid-image {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+  filter: sepia(0.1) contrast(1.05) brightness(1.02);
+  transition: all 0.5s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.polaroid:hover .polaroid-image {
+  filter: sepia(0) contrast(1.1) brightness(1.05);
+  transform: scale(1.03);
+}
+
+/* Didascalia Polaroid */
+.polaroid-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 20px 25px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.95));
+  text-align: center;
+  font-family: 'Caveat', cursive, sans-serif;
+  overflow: hidden;
+}
+
+.polaroid-date {
+  font-size: 1rem;
+  color: #5d6d7e;
+  font-style: italic;
+  position: relative;
+  z-index: 2;
+}
+
+/* MACCHIA DI CAFFÈ azzurro - MODERNIZZATA */
+.polaroid-stain {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  width: 50px;
+  height: 50px;
+  background: var(--color-azzurro-soft);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  border: 1px solid rgba(142, 182, 182, 0.2);
+  backdrop-filter: blur(2px);
+}
+
+/* Effetto macchia organica */
+.polaroid-stain::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(142, 182, 182, 0.25) 0%,
+    rgba(142, 182, 182, 0.15) 30%,
+    rgba(142, 182, 182, 0.05) 60%,
+    transparent 80%
+  );
+  border-radius: 50%;
+  animation: stainPulse 4s ease-in-out infinite;
+}
+
+/* Effetto texture aggiuntivo */
+.polaroid-stain::after {
+  content: '';
+  position: absolute;
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(
+    circle at 70% 70%,
+    rgba(142, 182, 182, 0.2) 0%,
+    rgba(142, 182, 182, 0.1) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+/* Icona al centro - Bootstrap Icon */
+.polaroid-stain i {
+  font-size: 1.4rem;
+  color: var(--color-azzurro-dark);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+  opacity: 0.7;
+}
+
+/* Effetti hover sulla macchia */
+.polaroid:hover .polaroid-stain {
+  background: var(--color-azzurro-semi);
+  transform: rotate(15deg) scale(1.15);
+  box-shadow: 
+    0 5px 15px rgba(142, 182, 182, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  border-color: rgba(142, 182, 182, 0.3);
+}
+
+.polaroid:hover .polaroid-stain i {
+  color: var(--color-azzurro-dark);
+  opacity: 0.9;
+  transform: scale(1.2) rotate(-15deg);
+  filter: drop-shadow(0 2px 3px rgba(255, 255, 255, 0.5));
+}
+
+/* Animazione pulsante per la macchia */
+@keyframes stainPulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+/* Ombra */
+.polaroid-shadow {
+  position: absolute;
+  bottom: -15px;
+  left: 10%;
+  width: 80%;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  filter: blur(8px);
+  transform: rotate(var(--rotation));
+  transition: all 0.5s ease;
+  z-index: -1;
+}
+
+.polaroid:hover .polaroid-shadow {
+  filter: blur(12px);
+  transform: rotate(calc(var(--rotation) * 0.3));
+  bottom: -20px;
+}
+
+/* Effetto glow azzurro */
+.polaroid-glow {
+  position: absolute;
+  inset: -10px;
+  background: radial-gradient(
+    circle at center,
+    rgba(142, 182, 182, 0.15) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.polaroid:hover .polaroid-glow {
+  opacity: 1;
+}
+
+/* Elementi decorativi azzurro */
+.decorative-element {
+  position: absolute;
+  background: rgba(142, 182, 182, 0.05);
+  border: 1px solid rgba(142, 182, 182, 0.1);
+  pointer-events: none;
+  z-index: 0;
+  backdrop-filter: blur(2px);
+}
+
+.decor-1 {
+  top: 10%;
+  left: 5%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  animation: float 20s infinite ease-in-out;
+  background: radial-gradient(
+    circle at center,
+    rgba(142, 182, 182, 0.08) 0%,
+    transparent 70%
+  );
+}
+
+.decor-2 {
+  bottom: 15%;
+  right: 8%;
+  width: 100px;
+  height: 100px;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  animation: float 25s infinite ease-in-out reverse;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(142, 182, 182, 0.06) 0%,
+    transparent 70%
+  );
+}
+
+.decor-3 {
+  top: 50%;
+  left: 10%;
+  width: 80px;
+  height: 80px;
+  border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%;
+  animation: float 30s infinite ease-in-out;
+  background: radial-gradient(
+    circle at center,
+    rgba(142, 182, 182, 0.07) 0%,
+    transparent 70%
+  );
+}
+
+/* Lightbox Polaroid - Immagine a tutto schermo */
+.polaroid-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.2s ease forwards;
+}
+
+.lightbox-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  animation: zoomIn 0.3s ease forwards;
+  cursor: default;
+}
+
+/* Pulsante chiudi in azzurro */
+.lightbox-close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(142, 182, 182, 0.2);
+  border: 1px solid rgba(142, 182, 182, 0.3);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  z-index: 10001;
+  font-size: 1.5rem;
+}
+
+.lightbox-close:hover {
+  background: rgba(142, 182, 182, 0.3);
+  transform: rotate(90deg) scale(1.1);
+  border-color: rgba(142, 182, 182, 0.4);
+}
+
+/* Navigazione lightbox in azzurro */
+.lightbox-navigation {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: rgba(142, 182, 182, 0.15);
+  padding: 12px 25px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(142, 182, 182, 0.2);
+  z-index: 10001;
+}
+
+.nav-btn {
+  background: rgba(142, 182, 182, 0.25);
+  border: 1px solid rgba(142, 182, 182, 0.3);
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(142, 182, 182, 0.35);
+  transform: scale(1.1);
+  border-color: rgba(142, 182, 182, 0.4);
+}
+
+.image-counter {
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  min-width: 60px;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Animazioni */
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-100px) rotate(var(--rotation));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rotation));
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-20px) rotate(120deg);
+  }
+  66% {
+    transform: translateY(10px) rotate(240deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .polaroid-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding: 30px;
+  }
+  
+  .polaroid {
+    width: 280px;
+    height: 340px;
+  }
+  
+  .polaroid-image {
+    height: 220px;
+  }
+  
+  .polaroid-stain {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .polaroid-stain i {
+    font-size: 1.3rem;
+  }
+  
+  .lightbox-close {
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+  }
+  
+  .lightbox-navigation {
+    bottom: 25px;
+    padding: 10px 20px;
+    gap: 25px;
+  }
+  
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .image-counter {
+    font-size: 0.95rem;
+    min-width: 55px;
+  }
+}
+
+@media (max-width: 768px) {
+  .foto-polaroid {
+    padding: 60px 15px;
+  }
+  
+  .polaroid-header h2 {
+    font-size: 2.2rem;
+  }
+  
+  .polaroid-subtitle {
+    font-size: 1rem;
+  }
+  
+  .polaroid-gallery {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 30px 20px;
+  }
+  
+  .polaroid {
+    width: 260px;
+    height: 320px;
+  }
+  
+  .polaroid-image {
+    height: 210px;
+  }
+  
+  .polaroid-stain {
+    width: 40px;
+    height: 40px;
+    bottom: 12px;
+    right: 12px;
+  }
+  
+  .polaroid-stain i {
+    font-size: 1.2rem;
+  }
+  
+  .lightbox-close {
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+  
+  .lightbox-navigation {
+    bottom: 20px;
+    padding: 8px 16px;
+    gap: 20px;
+  }
+  
+  .nav-btn {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .nav-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .image-counter {
+    font-size: 0.9rem;
+    min-width: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .foto-polaroid {
+    padding: 50px 10px;
+  }
+  
+  .polaroid-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .polaroid-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .polaroid-lines span:first-child {
+    width: 150px;
+  }
+  
+  .polaroid-lines span:last-child {
+    width: 100px;
+  }
+  
+  .polaroid {
+    width: 240px;
+    height: 300px;
+  }
+  
+  .polaroid-image {
+    height: 190px;
+  }
+  
+  .polaroid-stain {
+    width: 35px;
+    height: 35px;
+    bottom: 10px;
+    right: 10px;
+  }
+  
+  .polaroid-stain i {
+    font-size: 1rem;
+  }
+  
+  .polaroid-date {
+    font-size: 0.9rem;
+  }
+  
+  .lightbox-close {
+    top: 8px;
+    right: 8px;
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+  }
+  
+  .lightbox-navigation {
+    bottom: 15px;
+    padding: 6px 12px;
+    gap: 15px;
+  }
+  
+  .nav-btn {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .nav-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .image-counter {
+    font-size: 0.85rem;
+    min-width: 40px;
+  }
+}
+
+@media (max-width: 360px) {
+  .polaroid {
+    width: 220px;
+    height: 280px;
+  }
+  
+  .polaroid-image {
+    height: 170px;
+  }
+  
+  .polaroid-stain {
+    width: 30px;
+    height: 30px;
+    bottom: 8px;
+    right: 8px;
+  }
+  
+  .polaroid-stain i {
+    font-size: 0.9rem;
+  }
+  
+  .lightbox-content {
+    padding: 10px;
+  }
+}
+
+/* Transizioni ottimizzate per prestazioni */
+.polaroid,
+.polaroid-inner,
+.polaroid-image,
+.lightbox-image {
+  will-change: transform, opacity;
+}
+
+/* Miglioramenti accessibilità */
+.lightbox-close:focus,
+.nav-btn:focus {
+  outline: 2px solid rgba(142, 182, 182, 0.5);
+  outline-offset: 2px;
+}
+
+/* Supporto preferenze riduzione movimento */
+@media (prefers-reduced-motion: reduce) {
+  .polaroid,
+  .polaroid-inner,
+  .polaroid-image,
+  .decorative-element,
+  .lightbox-image,
+  .lightbox-close,
+  .nav-btn {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .polaroid {
+    animation: none;
+    opacity: 1;
+  }
+  
+  .polaroid-stain::before {
+    animation: none;
+  }
+  
+  .lightbox-image {
+    animation: none;
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Ottimizzazioni per dispositivi touch */
+@media (hover: none) and (pointer: coarse) {
+  .polaroid:hover .polaroid-inner {
+    transform: rotate(var(--rotation)) translateY(0);
+  }
+  
+  .polaroid:active .polaroid-inner {
+    transform: rotate(calc(var(--rotation) * 0.3)) translateY(-10px);
+  }
+  
+  .lightbox-close:active,
+  .nav-btn:active {
+    transform: scale(0.95);
+  }
+  
+  .polaroid:active .polaroid-stain {
+    transform: rotate(10deg) scale(1.1);
+  }
+}
+
+/* Stampanti */
+@media print {
+  .foto-polaroid {
+    background: white;
+    padding: 20px 0;
+    min-height: auto;
+  }
+  
+  .polaroid-gallery {
+    display: block;
+    column-count: 2;
+    column-gap: 20px;
+  }
+  
+  .polaroid {
+    break-inside: avoid;
+    margin-bottom: 30px;
+    animation: none;
+    opacity: 1;
+  }
+  
+  .polaroid-inner {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .polaroid-stain {
+    display: none;
+  }
+  
+  .lightbox-close,
+  .lightbox-navigation,
+  .decorative-element {
+    display: none !important;
+  }
+}

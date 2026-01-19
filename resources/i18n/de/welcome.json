@@ -20,7 +20,7 @@
 
     "welcome": "Methe Resort",
     "luxury_housing": "Luxusunterkünfte",
-    "description_about": "5 Einzelhäuser mit großen Badezimmern, privatem Garten mit Jacuzzi, Klimaanlage, superschnellem WLAN und Frühstück im Zimmer. Sie werden sich rundum verwöhnt fühlen.",
+    "description_about": "5 Einzelhäuser mit großen Badezimmern, privatem Garten mit Jacuzzi, Klimaanlage, superschnellem WLAN und Frühstück wird am Pool serviert. Sie werden sich rundum verwöhnt fühlen.",
     "discover_more": "Mehr entdecken",
 
     "service1_title": "Voll ausgestattete Apartments",
@@ -58,7 +58,7 @@
     "villette_negroamaro_desc": "Villen mit Privatgarten und Meerblick.",
     "villette_primitivo_name": "Villetta Primitivo",
     "villette_primitivo_desc": "Diskreter Luxus, moderne Räume und exklusiver Komfort.",
-    "villette_view_details": "Raumdetails ansehen",
+    "villette_view_details": "Mehr entdecken",
 
     "testimonies_title": "Bewertungen",
     "testimonial1_name": "Claudia",
@@ -90,6 +90,7 @@
     "testimonial9_text": "Das Resort ist sehr, sehr schön. Die Villen mit Blick auf den Weinberg sind perfekt für alle, die Entspannung und Natur suchen. Jede verfügt über einen privaten Jacuzzi und einen wunderschönen Infinity-Pool mit Blick auf den Weinberg, um einen atemberaubenden Sonnenuntergang zu genießen. Die Besitzerin war sehr freundlich und servierte das Frühstück direkt in der Villa. Wird zurückkehren",
 
     "foto_title": "Fotos",
+    "foto_subtitle": "Entdecken Sie unsere Fotos",
 
     "footer_links_title": "Links",
     "footer_home": "Startseite",

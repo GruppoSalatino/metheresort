@@ -17,6 +17,8 @@
     "malvasia_subtitle_esterni": "Vue panoramique sur Villetta Malvasia, nichée au cœur des oliviers et des vignes des Pouilles. La propriété est conçue pour offrir intimité et confort, avec des espaces extérieurs soignés et un jardin privé propice à la détente.",
     "malvasia_title_interni": "Intérieur et confort",
     "malvasia_subtitle_interni": "Les intérieurs de Villetta Malvasia sont aménagés avec style et fonctionnalité, alliant l'élégance de la tradition des Pouilles au confort moderne. Des espaces lumineux, un mobilier soigneusement conçu et une climatisation performante garantissent un séjour inoubliable.",
+    "malvasia_foto_title": "Photo",
+    "malvasia_foto_subtitle": "Découvrez tous les recoins de Villetta Malvasia",
 
     "minutolo_hero_title": "Villa Minutolo",
     "minutolo_hero_subtitle": "Une oasis immergée dans la nature des Pouilles",
@@ -36,6 +38,8 @@
     "minutolo_subtitle_esterni": "Une vue panoramique de la Villa Minutolo entourée d’oliviers et de vignobles des Pouilles. La structure est conçue pour offrir intimité et confort, avec des espaces extérieurs soignés et un jardin privé pour des moments de détente.",
     "minutolo_title_interni": "Intérieurs et confort",
     "minutolo_subtitle_interni": "Les intérieurs de la Villa Minutolo sont aménagés avec style et fonctionnalité, alliant l’élégance de la tradition des Pouilles à tout le confort moderne. Espaces lumineux, mobilier soigné et climatisation parfaite garantissent un séjour inoubliable.",
+    "minutolo_foto_title": "Photo",
+    "minutolo_foto_subtitle": "Découvrez tous les recoins de Villetta Minutolo",
 
     "verdeca_hero_title": "Villa Verdeca",
     "verdeca_hero_subtitle": "Une oasis immergée dans la nature des Pouilles",
@@ -53,6 +57,8 @@
     "verdeca_card2_item7": "Bain à remous privé",
     "verdeca_title_interni": "Intérieurs et confort",
     "verdeca_subtitle_interni": "Les intérieurs de la Villetta Verdeca sont aménagés avec style et fonctionnalité, alliant l’élégance de la tradition des Pouilles à tout le confort moderne. Espaces lumineux, mobilier soigné et climatisation parfaite garantissent un séjour inoubliable.",
+    "verdeca_foto_title": "Photo",
+    "verdeca_foto_subtitle": "Découvrez tous les recoins de Villetta Verdeca",
 
     "negroamaro_hero_title": "Villetta Negroamaro",
     "negroamaro_hero_subtitle": "Une oasis immergée dans la nature des Pouilles",
@@ -72,6 +78,8 @@
     "negroamaro_subtitle_esterni": "Vue panoramique sur la Villetta Negroamaro, entourée d’oliviers et de vignobles des Pouilles. La propriété est conçue pour offrir intimité et confort, avec des espaces extérieurs soignés et un jardin privé propice à la détente.",
     "negroamaro_title_interni": "Intérieurs et confort",
     "negroamaro_subtitle_interni": "Les intérieurs de la Villetta Negroamaro sont aménagés avec style et fonctionnalité, alliant l’élégance de la tradition des Pouilles à tout le confort moderne. Espaces lumineux, mobilier soigné et climatisation parfaite garantissent un séjour inoubliable.",
+    "negroamaro_foto_title": "Photo",
+    "negroamaro_foto_subtitle": "Découvrez tous les recoins de Villetta Negroamaro",
 
     "primitivo_hero_title": "Villa Primitivo",
     "primitivo_hero_subtitle": "Une oasis au cœur de la nature des Pouilles",
@@ -91,5 +99,6 @@
     "primitivo_subtitle_esterni": "Vue panoramique de la Villa Primitivo entourée d'oliviers et de vignobles des Pouilles. La villa est conçue pour offrir intimité et confort, avec des espaces extérieurs soignés et un jardin privé propice à la détente.",
     "primitivo_title_interni": "Intérieurs et Confort",
     "primitivo_subtitle_interni": "Les intérieurs de la Villa Primitivo sont aménagés avec élégance et fonctionnalité, alliant la tradition des Pouilles à tout le confort moderne. Des espaces lumineux, un mobilier soigné et une climatisation parfaite garantissent un séjour inoubliable.",
-    "foto_title": "Photos"
+    "primitivo_foto_title": "Photo",
+    "primitivo_foto_subtitle": "Découvrez tous les recoins de Villetta Primitivo"
 }

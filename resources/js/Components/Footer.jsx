@@ -152,11 +152,10 @@ const Footer = () => {
                 {/* BOTTOM SECTION */}
                 <div className="footer-bottom d-flex justify-content-between flex-wrap gap-2">
                     <div>
-                        {translations.footer_copyright || "© Methe Resort 2025"}
+                        {translations.footer_copyright}
                     </div>
                     <div>
-                        {translations.footer_designed_by ||
-                            "Designed by Methe Team"}
+                        {translations.footer_designed_by}
                     </div>
                 </div>
             </div>

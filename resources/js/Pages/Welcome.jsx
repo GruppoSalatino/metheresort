@@ -7,7 +7,7 @@ import About from "../Components/About";
 import Services from "../Components/Services";
 import Villette from "../Components/Villette";
 import Testimonials from "../Components/Testimonies";
-import FotoSlider from "../Components/FotoSlider";
+import FotoPolaroid from "../Components/FotoSlider";
 import Footer from "../Components/Footer";
 import CtaBookingBtn from "../Components/CtaBookingBtn";
 // import AuthBtn from "../Components/AuthBtn";
@@ -24,7 +24,7 @@ export default function Welcome() {
             <Services />
             <Villette />
             <Testimonials />
-            <FotoSlider />
+            <FotoPolaroid />
             <Footer />
             <CtaBookingBtn />
             {/* <AuthBtn /> */}

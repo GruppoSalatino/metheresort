@@ -20,7 +20,7 @@
 
     "welcome": "Methe Resort",
     "luxury_housing": "Luxury accommodations",
-    "description_about": "5 standalone houses with large bathrooms, private garden with jacuzzi, air conditioning, superfast Wi-Fi, and breakfast in room. You will feel pampered.",
+    "description_about": "5 standalone houses with large bathrooms, private garden with jacuzzi, air conditioning, superfast Wi-Fi, and breakfast served by the pool. You will feel pampered.",
     "discover_more": "Discover more",
 
     "service1_title": "Fully equipped apartments",
@@ -43,7 +43,7 @@
     "villette_negroamaro_desc": "Villas with private garden and sea view.",
     "villette_primitivo_name": "Villetta Primitivo",
     "villette_primitivo_desc": "Discreet luxury, modern spaces, and exclusive comfort.",
-    "villette_view_details": "View room details",
+    "villette_view_details": "Discover more",
 
     "booking title": "Book your stay",
     "checkin": "Check-in",
@@ -90,6 +90,8 @@
     "testimonial9_text": "The resort is very very beautiful. The villas overlooking the vineyard are perfect for those seeking relaxation and nature. Each has a private jacuzzi and a beautiful infinity pool overlooking the vineyard to enjoy a breathtaking sunset. The owner was very kind serving breakfast directly to the villa. Will return",
 
     "foto_title": "Photos",
+    "foto_subtitle": "Discover our photos",
+
 
     "footer_reception_hours": "Reception hours: From 08:00 to 20:00 (Summer), from 08:00 to 18:00 (Winter). Check-out by 11:00, check-in from 15:00 to 18:00.",
     "footer_links_title": "Links",

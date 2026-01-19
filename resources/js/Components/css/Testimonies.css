@@ -2,14 +2,12 @@
     /* 🌊 PALETTA PRINCIPALE - Blu/Nature Elegante */
     --color-primary: #ffffff; /* Testi principali */
     --color-secondary: #1a3c4f; /* Testi secondari - Blu scuro elegante */
-    --color-accent: #c5a572; /* Bottone prenota - Oro sabbia caldo */
-    --color-accent-hover: #b29463; /* Hover - Oro più profondo */
 }
 
 /* ===================== Testimonianze Section ===================== */
 .testimony-section {
     padding: 80px 20px;
-    background: linear-gradient(135deg, #fdfaf6 0%, #f9f6f1 100%);
+    background-color: var(--color-primary);
     font-family: "Playfair Display", serif;
 }
 
@@ -22,37 +20,30 @@
     font-size: 2.8rem;
     font-weight: 700; /* Aumentato per più enfasi */
     color: var(--color-secondary);
+    text-transform: uppercase;
     margin-bottom: 15px;
 }
 
 .testimonials-lines {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
 }
 
 .testimonials-lines span:first-child {
-    width: 150px;
-    height: 4px;
-    background: linear-gradient(
-        90deg,
-        var(--color-accent),
-        var(--color-accent-hover)
-    );
-    border-radius: 2px;
+  width: 180px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--color-salvia), transparent);
+  border-radius: 2px;
 }
 
 .testimonials-lines span:last-child {
-    width: 100px;
-    height: 4px;
-    background: linear-gradient(
-        90deg,
-        var(--color-accent),
-        var(--color-accent-hover)
-    );
-    border-radius: 2px;
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-salvia), transparent);
+  border-radius: 2px;
 }
 
 /* Slider container */
@@ -109,7 +100,7 @@
     transform: translateX(-50%);
     width: 60px;
     height: 60px;
-    background: var(--color-accent);
+    background: var(--color-salvia);
     border-radius: 50%;
     box-shadow: 0 10px 25px rgba(26, 60, 79, 0.2);
     display: flex;
@@ -120,7 +111,7 @@
 }
 
 .testimonial-card:hover .quote-circle {
-    background: var(--color-accent-hover);
+    background: var(--color-sage-hover);
     transform: translateX(-50%) scale(1.05);
 }
 
@@ -162,17 +153,17 @@
 
 .slick-dots li button:before {
     font-size: 12px;
-    color: var(--color-accent);
+    color: var(--color-salvia);
     opacity: 0.5;
 }
 
 .slick-dots li.slick-active button:before {
-    color: var(--color-accent-hover);
+    color: var(--color-sage-hover);
     opacity: 1;
 }
 
 .slick-dots li button:hover:before {
-    color: var(--color-accent);
+    color: var(--color-salvia);
 }
 
 /* ===================== Responsive ===================== */

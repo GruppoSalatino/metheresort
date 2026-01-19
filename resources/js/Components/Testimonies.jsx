@@ -38,7 +38,7 @@ const Testimonials = () => {
     <section className="testimony-section">
       <div className="container">
         <div className="section-header text-center">
-          <h2>{translations.testimonies_title || "Testimonianze"}</h2>
+          <h2>{translations.testimonies_title}</h2>
           <div className="testimonials-lines">
             <span></span>
             <span></span>

@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
-import { Link } from "@inertiajs/react"; // Importa Link di Inertia
-import "./css/Villette.css";
+import React, { useEffect, useState, useRef } from "react";
+import { Link } from "@inertiajs/react";
+import "./css/LeVillette.css";
 
 // Dati delle villette (chiave per traduzioni e immagini)
 const villetteData = [
@@ -11,8 +11,14 @@ const villetteData = [
     { key: "primitivo", img: "primitivo.jpg", url: "/primitivo" },
 ];
 
-function Villette({ translations: initialTranslations, baseUrl = "" }) {
+function Villette() {
     const [translations, setTranslations] = useState({});
+    const [isVisible, setIsVisible] = useState(false);
+    const sectionRef = useRef(null);
+    const titleRef = useRef(null);
+    const subtitleRef = useRef(null);
+    const linesRef = useRef(null);
+    const cardRefs = useRef([]);
 
     useEffect(() => {
         const handleLangChange = (e) => {
@@ -22,69 +28,123 @@ function Villette({ translations: initialTranslations, baseUrl = "" }) {
         };
 
         window.addEventListener("languageChanged", handleLangChange);
-        return () =>
+        
+        // Intersection Observer per le animazioni
+        const observerOptions = {
+            root: null,
+            rootMargin: '50px 0px',
+            threshold: 0.1
+        };
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !isVisible) {
+                    setIsVisible(true);
+                    
+                    // Attiva gli elementi in sequenza
+                    setTimeout(() => {
+                        if (titleRef.current) {
+                            titleRef.current.classList.add('visible');
+                        }
+                        if (subtitleRef.current) {
+                            subtitleRef.current.classList.add('visible');
+                        }
+                    }, 300);
+                    
+                    setTimeout(() => {
+                        if (linesRef.current) {
+                            linesRef.current.classList.add('visible');
+                        }
+                    }, 600);
+                    
+                    // Attiva le card con delay progressivo
+                    cardRefs.current.forEach((cardRef, index) => {
+                        if (cardRef) {
+                            setTimeout(() => {
+                                cardRef.classList.add('visible');
+                            }, 900 + (index * 150));
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        if (sectionRef.current) {
+            sectionObserver.observe(sectionRef.current);
+        }
+
+        return () => {
             window.removeEventListener("languageChanged", handleLangChange);
-    }, []);
+            if (sectionRef.current) {
+                sectionObserver.unobserve(sectionRef.current);
+            }
+        };
+    }, [isVisible]);
+
+    // Testi per titolo e sottotitolo
+    const titleText = translations.villette_title;
 
     return (
-        <section id="villette" className="villette-section">
+        <section 
+            id="villette" 
+            className={`villette-section ${isVisible ? 'visible' : ''}`}
+            ref={sectionRef}
+        >
             <div className="container">
-                <div className="row justify-content-center mb-5">
-                    <div className="col-md-7 text-center">
-                        <h2 className="villette-title">
-                            {translations.villette_title || "Le Villette"}
-                        </h2>
-                        <div className="villette-lines">
-                            <span></span>
-                            <span></span>
-                        </div>
+                <div className="villette-title-container">
+                    <h2 
+                        className="villette-title"
+                        ref={titleRef}
+                    >
+                        {titleText}
+                    </h2>
+                    
+                    <div 
+                        className={`villette-lines ${isVisible ? 'visible' : ''}`}
+                        ref={linesRef}
+                    >
+                        <span></span>
+                        <span></span>
                     </div>
                 </div>
 
-                <div className="row">
-                    {villetteData.map((v) => (
-                        <div className="col-sm-6 col-lg-4 mb-4" key={v.key}>
-                            <div className="villette-card">
-                                {/* MODIFICA QUI: usa Link di Inertia */}
-                                <Link
-                                    href={v.url} // "/malvasia", "/minutolo", ecc.
-                                    className="villette-img"
-                                    style={{
-                                        backgroundImage: `url('images/${v.img}')`,
-                                    }}
-                                >
-                                    <div className="villette-overlay">
-                                        <span className="icon-search2"></span>
-                                    </div>
-                                </Link>
-                                <div className="villette-text">
-                                    <h3>
-                                        {/* MODIFICA QUI: usa Link di Inertia */}
-                                        <Link href={v.url}>
-                                            {translations[
-                                                `villette_${v.key}_name`
-                                            ] ||
-                                                v.key.charAt(0).toUpperCase() +
-                                                    v.key.slice(1)}
-                                        </Link>
-                                    </h3>
-                                    <p>
-                                        {translations[
-                                            `villette_${v.key}_desc`
-                                        ] || ""}
-                                    </p>
-                                    <hr className="villette-hr" />
-                                    <div className="villette-link-wrapper">
-                                        {/* MODIFICA QUI: usa Link di Inertia */}
-                                        <Link
-                                            href={v.url}
-                                            className="villette-link"
-                                        >
-                                            {translations.villette_view_details ||
-                                                "Visualizza i dettagli della camera"}{" "}
-                                            <span className="arrow">→</span>
-                                        </Link>
-                                    </div>
+                <div className="villette-grid">
+                    {villetteData.map((v, index) => (
+                        <div 
+                            className="villette-card"
+                            key={v.key}
+                            ref={el => cardRefs.current[index] = el}
+                        >
+                            <Link
+                                href={v.url}
+                                className="villette-img"
+                                style={{
+                                    backgroundImage: `url('/images/${v.img}')`,
+                                }}
+                            >
+                                <div className="villette-overlay">
+                                    <span className="bi bi-zoom-in"></span>
+                                </div>
+                            </Link>
+                            <div className="villette-text">
+                                <h3>
+                                    <Link href={v.url}>
+                                        {translations[`villette_${v.key}_name`] ||
+                                            v.key.charAt(0).toUpperCase() + v.key.slice(1)}
+                                    </Link>
+                                </h3>
+                                <p>
+                                    {translations[`villette_${v.key}_desc`] || 
+                                        "Una villa esclusiva immersa nella campagna, perfetta per una vacanza rilassante."}
+                                </p>
+                                <div className="villette-link-wrapper">
+                                    <Link
+                                        href={v.url}
+                                        className="villette-link"
+                                    >
+                                        {translations.villette_view_details ||
+                                            "Scopri di più"}
+                                    </Link>
                                 </div>
                             </div>
                         </div>

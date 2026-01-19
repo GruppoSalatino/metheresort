@@ -4,106 +4,608 @@
   --color2: #304c67; /* blu scuro */
   --color3: #466992; /* blu intermedio / accent */
   --color4: #c8d7e0; /* sfondi chiari / bordi */
+  --color-accent: #9f8357; /* oro per accenti */
+  --color-light: #f8fafc;
+  --color-border: rgba(200, 215, 224, 0.4);
+  --gradient-primary: linear-gradient(135deg, #304c67 0%, #2a4158 100%);
+  --gradient-hover: linear-gradient(135deg, #2a4158 0%, #466992 100%);
+  --shadow-soft: 0 8px 32px rgba(48, 76, 103, 0.08);
+  --shadow-medium: 0 12px 40px rgba(48, 76, 103, 0.12);
+  --shadow-heavy: 0 20px 60px rgba(48, 76, 103, 0.18);
 }
 
 /* --- MODALE --- */
 .custom-modal {
-  background: var(--color4);
-  border: 1px solid var(--color3);
-  border-radius: 20px;
+  background: var(--color1);
+  border: none;
+  border-radius: 32px;
   font-family: "Playfair Display", serif;
-  padding: 25px 30px 30px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  padding: 0;
+  box-shadow: var(--shadow-heavy);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--color-border);
+}
+
+.custom-modal:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--gradient-primary);
+  z-index: 10;
 }
 
 /* --- HEADER MODALE --- */
 .modal-header {
-  border-bottom: none;
+  border-bottom: 1px solid var(--color-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 0;
+  padding: 40px 45px 30px;
+  position: relative;
+  background: var(--color-light);
+}
+
+.modal-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.modal-title-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--gradient-primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(48, 76, 103, 0.15);
 }
 
 .modal-title {
   font-weight: 700;
-  font-size: 1.5rem;
+  font-size: 2rem;
   color: var(--color2);
+  letter-spacing: -0.5px;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  position: relative;
+  padding-bottom: 8px;
 }
 
-.btn-close-white {
-  filter: brightness(1.2);
+.modal-title:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 1px;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-light);
+  border: 1px solid var(--color-border);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.btn-close:hover {
+  background: var(--color1);
+  border-color: var(--color3);
+  transform: rotate(90deg);
+  box-shadow: 0 4px 12px rgba(70, 105, 146, 0.15);
+}
+
+.btn-close:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(70, 105, 146, 0.2);
+}
+
+.close-icon {
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+
+.close-icon:before,
+.close-icon:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color3);
+  border-radius: 1px;
+}
+
+.close-icon:before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.close-icon:after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* --- BODY MODALE --- */
+.modal-body {
+  padding: 40px 45px;
 }
 
 /* --- FORM --- */
 .booking-form {
-  margin-top: 15px;
+  margin-top: 10px;
+}
+
+/* --- GRID INPUT --- */
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+  .input-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* --- FORM GROUP --- */
+.form-group {
+  position: relative;
 }
 
 /* --- LABEL --- */
 .form-label {
+  color: var(--color2);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
   color: var(--color3);
-  font-size: 0.9rem;
-  font-weight: 500;
-  margin-bottom: 6px;
+}
+
+.label-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- INPUT CONTAINER --- */
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 20px;
+  color: var(--color3);
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--color3);
+  stroke-width: 1.5;
+  fill: none;
+  transition: stroke 0.3s ease;
 }
 
 /* --- INPUT --- */
 .booking-input {
   background: var(--color1);
   color: var(--color2);
-  border: 1px solid var(--color4);
-  border-radius: 12px;
-  padding: 12px 16px;
-  font-size: 1rem;
-  transition: all 0.3s ease;
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  padding: 20px 24px 20px 56px;
+  font-size: 1.1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+  letter-spacing: 0.2px;
 }
 
 .booking-input:hover {
-  border-color: var(--color3);
+  border-color: rgba(70, 105, 146, 0.6);
+  box-shadow: 0 8px 24px rgba(70, 105, 146, 0.12);
 }
 
 .booking-input:focus {
   border-color: var(--color3);
-  box-shadow: 0 0 10px var(--color3);
+  box-shadow: 0 0 0 4px rgba(70, 105, 146, 0.1), 0 12px 32px rgba(70, 105, 146, 0.15);
   outline: none;
+  transform: translateY(-2px);
+}
+
+.booking-input::placeholder {
+  color: rgba(70, 105, 146, 0.5);
+  font-weight: 400;
+}
+
+/* Date input styling */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  right: 0;
+  cursor: pointer;
+}
+
+.date-placeholder {
+  color: rgba(70, 105, 146, 0.6);
+}
+
+/* --- INPUT NUMBER STYLING --- */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+  margin: 0;
+  height: 40px;
+  width: 28px;
+}
+
+.number-controls {
+  position: absolute;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.number-btn {
+  background: var(--color-light);
+  border: 1px solid var(--color-border);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color3);
+  font-size: 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 300;
+}
+
+.number-btn:hover {
+  background: var(--color1);
+  border-color: var(--color3);
+  color: var(--color2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(70, 105, 146, 0.1);
+}
+
+.number-btn:active {
+  transform: translateY(0);
+}
+
+/* --- FOOTER MODALE --- */
+.modal-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 35px 45px 45px;
+  display: flex;
+  justify-content: center;
+  background: var(--color-light);
 }
 
 /* --- BOTTONE PRENOTA --- */
 .booking-btn {
-    width: 100%;
-    background: linear-gradient(90deg, var(--color2), var(--color3));
-    color: var(--color1);
-    padding: 14px 30px;
-    border-radius: 35px;
-    border: none;
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: all 0.35s ease;
-    box-shadow: 0 6px 18px rgba(48, 76, 103, 0.35);
-    position: relative;
-    overflow: hidden;
+  width: auto;
+  min-width: 280px;
+  background: var(--gradient-primary);
+  color: white;
+  padding: 22px 48px;
+  border-radius: 60px;
+  border: none;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-medium);
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
 }
 
-/* Hover bottone */
+.booking-btn:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.25), 
+    transparent
+  );
+  transition: left 0.7s ease;
+}
+
 .booking-btn:hover {
-    background: linear-gradient(90deg, var(--color3), var(--color2));
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 10px 28px rgba(48, 76, 103, 0.6);
-    color: var(--color1);
+  background: var(--gradient-hover);
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-heavy);
+  letter-spacing: 1.5px;
 }
 
-/* Focus bottone */
+.booking-btn:hover:before {
+  left: 100%;
+}
+
+.booking-btn:active {
+  transform: translateY(-1px);
+}
+
 .booking-btn:focus {
   outline: none;
-  box-shadow: 0 0 12px var(--color3);
+  box-shadow: 0 0 0 4px rgba(70, 105, 146, 0.25), var(--shadow-medium);
+}
+
+.booking-btn-icon {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.4s ease;
+}
+
+.booking-btn:hover .booking-btn-icon {
+  transform: translateX(6px);
+}
+
+/* --- ICONE SVG --- */
+.icon-calendar,
+.icon-home,
+.icon-user,
+.icon-child {
+  stroke: var(--color3);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.icon-arrow {
+  stroke: white;
+  stroke-width: 2;
+  fill: none;
+}
+
+.icon-book {
+  stroke: white;
+  stroke-width: 1.5;
+  fill: none;
+  padding: 7px;
 }
 
 /* --- RESPONSIVE --- */
+@media (max-width: 1200px) {
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-left: 35px;
+    padding-right: 35px;
+  }
+  
+  .modal-header {
+    padding-top: 35px;
+    padding-bottom: 25px;
+  }
+  
+  .modal-body {
+    padding-top: 35px;
+    padding-bottom: 35px;
+  }
+  
+  .modal-footer {
+    padding-top: 30px;
+    padding-bottom: 40px;
+  }
+}
+
+@media (max-width: 992px) {
+  .custom-modal {
+    margin: 25px;
+    border-radius: 28px;
+  }
+
+ 
+  
+  .modal-header {
+    padding: 30px 30px 20px;
+  }
+  
+  .modal-body {
+    padding: 30px 30px 25px;
+  }
+  
+  .modal-footer {
+    padding: 25px 30px 35px;
+  }
+  
+  .modal-title {
+    font-size: 1.3rem;
+  }
+  
+  .modal-title-icon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .booking-btn {
+    min-width: 250px;
+    padding: 20px 42px;
+    font-size: 0.8rem;
+  }
+  
+  .input-grid {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-header {
+    padding: 25px 25px 20px;
+  }
+  
+  .modal-body {
+    padding: 25px 25px 20px;
+  }
+  
+  .modal-footer {
+    padding: 20px 25px 30px;
+  }
+  
+  .modal-title {
+    font-size: 1.6rem;
+  }
+  
+  .modal-title:after {
+    width: 50px;
+  }
+  
+  .booking-btn {
+    min-width: 220px;
+    padding: 18px 38px;
+    font-size: 1.1rem;
+  }
+  
+  .input-grid {
+    gap: 22px;
+  }
+  
+  .booking-input {
+    padding: 18px 22px 18px 52px;
+    font-size: 1.05rem;
+  }
+  
+  .input-icon {
+    left: 18px;
+  }
+}
+
 @media (max-width: 576px) {
+  .custom-modal {
+    margin: 20px;
+    border-radius: 24px;
+  }
+  
+  .modal-header {
+    padding: 25px 20px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  
+  .modal-body {
+    padding: 20px 20px 15px;
+  }
+  
+  .modal-footer {
+    padding: 20px 20px 25px;
+  }
+  
+  .modal-title-wrapper {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .btn-close {
+    align-self: flex-end;
+    margin-top: -10px;
+  }
+  
+  .modal-title {
+    font-size: 1.4rem;
+  }
+  
+  .modal-title:after {
+    width: 40px;
+  }
+  
   .booking-btn {
     width: 100%;
+    min-width: auto;
+    padding: 18px 32px;
+    font-size: 1.05rem;
   }
+  
+  .input-grid {
+    gap: 20px;
+  }
+  
+  .booking-input {
+    padding: 16px 20px 16px 48px;
+    font-size: 1rem;
+    border-radius: 14px;
+  }
+  
+  .input-icon {
+    left: 16px;
+  }
+  
+  .number-controls {
+    right: 16px;
+  }
+  
+  .number-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+  }
+}
+
+/* --- ANIMAZIONE APERTURA --- */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal.fade .modal-dialog {
+  animation: modalFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
