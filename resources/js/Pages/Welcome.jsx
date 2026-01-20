@@ -7,12 +7,11 @@ import About from "../Components/About";
 import Services from "../Components/Services";
 import Villette from "../Components/Villette";
 import Testimonials from "../Components/Testimonies";
-import FotoPolaroid from "../Components/FotoSlider";
+import FotoPolaroid from "../Components/FotoPolaroid";
 import Footer from "../Components/Footer";
 import CtaBookingBtn from "../Components/CtaBookingBtn";
 // import AuthBtn from "../Components/AuthBtn";
 import CookieConsent from '../Components/CookieConsent';
-import '../Components/css/variabili.css'
 
 export default function Welcome() {
     return (

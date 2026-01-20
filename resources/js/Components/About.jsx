@@ -57,7 +57,7 @@ export default function About() {
     // Funzione per animazione di scrittura
     const startTypingAnimations = () => {
         const subtitleText = translations.welcome || "Methe Resort";
-        const titleText = translations.luxury_housing || "Luxury housing";
+        const titleText = translations.luxury_housing;
         
         let subtitleIndex = 0;
         const subtitleInterval = setInterval(() => {

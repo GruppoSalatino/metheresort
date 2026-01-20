@@ -1,6 +1,6 @@
 .foto-polaroid {
   padding: 80px 20px;
-  background: var(--color-gradient-bg);
+  background: linear-gradient(135deg, #f8fafc 0%, #e9ecef 100%);
   min-height: 100vh;
   position: relative;
   overflow: hidden;
@@ -17,7 +17,7 @@
 .polaroid-header h2 {
   font-size: 3rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: #666666;
   margin-bottom: 15px;
   text-align: center;
   text-transform: uppercase;
@@ -45,14 +45,14 @@
 .polaroid-lines span:first-child {
   width: 180px;
   height: 4px;
-  background: linear-gradient(90deg, transparent, var(--color-azzurro), transparent);
+  background: linear-gradient(90deg, transparent, #8eb6b6, transparent);
   border-radius: 2px;
 }
 
 .polaroid-lines span:last-child {
   width: 120px;
   height: 3px;
-  background: linear-gradient(90deg, transparent, var(--color-azzurro), transparent);
+  background: linear-gradient(90deg, transparent, #8eb6b6, transparent);
   border-radius: 2px;
 }
 
@@ -184,7 +184,7 @@
   right: 15px;
   width: 50px;
   height: 50px;
-  background: var(--color-azzurro-soft) !important;
+  background: rgba(142, 182, 182, 0.1) !important;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -232,7 +232,7 @@
 /* Icona al centro - Bootstrap Icon */
 .polaroid-stain i {
   font-size: 1.4rem !important; 
-  color: var(--color-azzurro-dark) !important;
+  color: #5a8a8a !important;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: relative;
   z-index: 2;
@@ -242,7 +242,7 @@
 
 /* Effetti hover sulla macchia */
 .polaroid:hover .polaroid-stain {
-  background: var(--color-azzurro-semi) !important;
+  background: rgba(142, 182, 182, 0.2) !important;
   transform: rotate(15deg) scale(1.15);
   box-shadow: 
     0 5px 15px rgba(142, 182, 182, 0.3),
@@ -251,7 +251,7 @@
 }
 
 .polaroid:hover .polaroid-stain i {
-  color: var(--color-azzurro-dark);
+  color: #5a8a8a;
   opacity: 0.9;
   transform: scale(1.2) rotate(-15deg);
   filter: drop-shadow(0 2px 3px rgba(255, 255, 255, 0.5));
@@ -619,11 +619,6 @@
     height: 35px;
   }
   
-  .nav-btn svg {
-    width: 20px;
-    height: 20px;
-  }
-  
   .image-counter {
     font-size: 0.9rem;
     min-width: 50px;
@@ -694,11 +689,6 @@
     height: 30px;
   }
   
-  .nav-btn svg {
-    width: 16px;
-    height: 16px;
-  }
-  
   .image-counter {
     font-size: 0.85rem;
     min-width: 40px;
@@ -729,21 +719,6 @@
   .lightbox-content {
     padding: 10px;
   }
-}
-
-/* Transizioni ottimizzate per prestazioni */
-.polaroid,
-.polaroid-inner,
-.polaroid-image,
-.lightbox-image {
-  will-change: transform, opacity;
-}
-
-/* Miglioramenti accessibilità */
-.lightbox-close:focus,
-.nav-btn:focus {
-  outline: 2px solid rgba(142, 182, 182, 0.5);
-  outline-offset: 2px;
 }
 
 /* Supporto preferenze riduzione movimento */
@@ -823,11 +798,5 @@
   
   .polaroid-stain {
     display: none;
-  }
-  
-  .lightbox-close,
-  .lightbox-navigation,
-  .decorative-element {
-    display: none !important;
   }
 }

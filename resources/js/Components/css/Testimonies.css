@@ -1,13 +1,7 @@
-:root {
-    /* 🌊 PALETTA PRINCIPALE - Blu/Nature Elegante */
-    --color-primary: #ffffff; /* Testi principali */
-    --color-secondary: #1a3c4f; /* Testi secondari - Blu scuro elegante */
-}
-
 /* ===================== Testimonianze Section ===================== */
 .testimony-section {
     padding: 80px 20px;
-    background-color: var(--color-primary);
+    background-color: #ffffff;
     font-family: "Playfair Display", serif;
 }
 
@@ -18,8 +12,8 @@
 
 .section-header h2 {
     font-size: 2.8rem;
-    font-weight: 700; /* Aumentato per più enfasi */
-    color: var(--color-secondary);
+    font-weight: 700;
+    color: #666666;
     text-transform: uppercase;
     margin-bottom: 15px;
 }
@@ -35,14 +29,14 @@
 .testimonials-lines span:first-child {
   width: 180px;
   height: 4px;
-  background: linear-gradient(90deg, transparent, var(--color-salvia), transparent);
+  background: linear-gradient(90deg, transparent, #b2ac88, transparent);
   border-radius: 2px;
 }
 
 .testimonials-lines span:last-child {
   width: 120px;
   height: 3px;
-  background: linear-gradient(90deg, transparent, var(--color-salvia), transparent);
+  background: linear-gradient(90deg, transparent, #b2ac88, transparent);
   border-radius: 2px;
 }
 
@@ -80,7 +74,7 @@
 
 .testimonial-header h3 {
     font-size: 1.5rem;
-    color: var(--color-secondary);
+    color: #1a3c4f;
     font-weight: 700;
     margin-bottom: 4px;
 }
@@ -88,7 +82,7 @@
 .testimonial-header .country {
     display: block;
     font-size: 0.95rem;
-    color: var(--color-secondary);
+    color: #1a3c4f;
     opacity: 0.7;
 }
 
@@ -100,7 +94,7 @@
     transform: translateX(-50%);
     width: 60px;
     height: 60px;
-    background: var(--color-salvia);
+    background: #b2ac88;
     border-radius: 50%;
     box-shadow: 0 10px 25px rgba(26, 60, 79, 0.2);
     display: flex;
@@ -111,7 +105,7 @@
 }
 
 .testimonial-card:hover .quote-circle {
-    background: var(--color-sage-hover);
+    background: #7a8f6a;
     transform: translateX(-50%) scale(1.05);
 }
 
@@ -138,7 +132,7 @@
     margin-top: 40px;
     font-size: 1rem;
     line-height: 1.7;
-    color: var(--color-secondary);
+    color: #1a3c4f;
     opacity: 0.9;
     text-align: center;
     max-width: 700px;
@@ -153,17 +147,17 @@
 
 .slick-dots li button:before {
     font-size: 12px;
-    color: var(--color-salvia);
+    color: #b2ac88;
     opacity: 0.5;
 }
 
 .slick-dots li.slick-active button:before {
-    color: var(--color-sage-hover);
+    color: #7a8f6a;
     opacity: 1;
 }
 
 .slick-dots li button:hover:before {
-    color: var(--color-salvia);
+    color: #b2ac88;
 }
 
 /* ===================== Responsive ===================== */
@@ -393,33 +387,4 @@
         max-width: 320px;
         line-height: 1.55;
     }
-}
-
-/* Aggiungi questa variante se vuoi un look alternativo */
-.testimony-section.dark-variant {
-    background: linear-gradient(
-        135deg,
-        var(--color-bg-offcanvas) 0%,
-        rgba(32, 50, 65, 0.95) 100%
-    );
-}
-
-.testimony-section.dark-variant .section-header h2,
-.testimony-section.dark-variant .testimonial-header h3,
-.testimony-section.dark-variant .testimonial-header .country,
-.testimony-section.dark-variant .testimonial-text {
-    color: var(--color-primary);
-}
-
-.testimony-section.dark-variant .testimonial-card {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.15);
-}
-
-.testimony-section.dark-variant .testimonial-header .country {
-    opacity: 0.8;
-}
-
-.testimony-section.dark-variant .testimonial-text {
-    opacity: 0.9;
 }

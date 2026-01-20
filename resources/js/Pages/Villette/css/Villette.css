@@ -163,8 +163,8 @@ body {
 
 .slider-header h2 {
     font-size: 2.5rem;
-    font-weight: 700; /* Aggiunto per consistenza */
-    color: var(--color-secondary);
+    font-weight: 700;
+    color: #666666 !important;
     margin-bottom: 10px;
     text-align: center;
 }
@@ -180,22 +180,14 @@ body {
 .foto-lines span:first-child {
     width: 150px;
     height: 4px;
-    background: linear-gradient(
-        90deg,
-        var(--color-accent),
-        var(--color-accent-hover)
-    );
+    background: linear-gradient(90deg, #b2ac88, #9e997b);
     border-radius: 2px;
 }
 
 .foto-lines span:last-child {
     width: 100px;
     height: 4px;
-    background: linear-gradient(
-        90deg,
-        var(--color-accent),
-        var(--color-accent-hover)
-    );
+    background: linear-gradient(90deg, #b2ac88, #9e997b);
     border-radius: 2px;
 }
 
@@ -204,7 +196,7 @@ body {
     width: 100%;
     overflow: hidden;
     padding: 20px 0;
-    height: 220px; /* Altezza fissa per prevenire sovrapposizioni */
+    height: 220px;
 }
 
 .slider-wrapper-infinite {
@@ -215,11 +207,10 @@ body {
     position: absolute;
     top: 20px;
     left: 0;
-    /* Rimuovi transizione di default per l'animazione JS */
 }
 
 .slider-wrapper-infinite.clone {
-    left: 100%; /* Posizione iniziale del clone */
+    left: 100%;
 }
 
 .foto-slide {
@@ -264,7 +255,7 @@ body {
     align-items: center;
     opacity: 0;
     transition: opacity 0.3s ease;
-    background: rgba(26, 60, 79, 0.3); /* Usa color-secondary con opacità */
+    background: rgba(26, 60, 79, 0.3);
     pointer-events: none;
 }
 
@@ -277,7 +268,7 @@ body {
     color: #fff;
 }
 
-/* Lightbox - rimane uguale */
+/* Lightbox */
 .lightbox {
     position: fixed;
     top: 0;
@@ -306,7 +297,7 @@ body {
     position: absolute;
     top: 20px;
     right: 20px;
-    background: rgba(197, 165, 114, 0.2); /* Usa color-accent */
+    background: rgba(197, 165, 114, 0.2);
     border: 1px solid rgba(197, 165, 114, 0.3);
     width: 40px;
     height: 40px;
@@ -332,7 +323,7 @@ body {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(197, 165, 114, 0.8); /* Usa color-accent */
+    background: rgba(197, 165, 114, 0.8);
     border: none;
     width: 40px;
     height: 40px;
@@ -350,7 +341,7 @@ body {
 }
 
 .slider-nav:hover {
-    background: var(--color-accent-hover);
+    background: #9e997b;
     opacity: 1;
     transform: translateY(-50%) scale(1.1);
 }
@@ -579,15 +570,11 @@ body {
 
 /* Variante opzionale per sfondi scuri */
 .foto-slider.dark-variant {
-    background: linear-gradient(
-        135deg,
-        var(--color-bg-offcanvas) 0%,
-        rgba(32, 50, 65, 0.95) 100%
-    );
+    background: linear-gradient(135deg, #b2ac88 0%, rgba(32, 50, 65, 0.95) 100%);
 }
 
 .foto-slider.dark-variant .slider-header h2 {
-    color: var(--color-primary);
+    color: #ffffff;
 }
 
 /* Responsive */
@@ -630,7 +617,7 @@ body {
 .villette-title {
     font-size: 2.8rem;
     font-weight: 700;
-    color: var(--color-secondary);
+    color: #666666 !important;
     margin-bottom: 20px;
     letter-spacing: 1px;
     text-align: center;
@@ -656,7 +643,7 @@ body {
 .villette-lines span:first-child {
     width: 180px;
     height: 4px;
-    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    background: linear-gradient(90deg, transparent, #b2ac88, transparent);
     border-radius: 2px;
 }
 
@@ -738,22 +725,22 @@ body {
     font-size: 1.5rem;
     margin-bottom: 12px;
     font-weight: 600;
-    color: var(--color-secondary);
+    color: #666666;
 }
 
 .villette-text h3 a {
     text-decoration: none;
-    color: var(--color-secondary);
+    color: #666666;
     transition: color 0.3s;
 }
 
 .villette-text h3 a:hover {
-    color: var(--color-accent);
+    color: #b2ac88;
 }
 
 .villette-text p {
     font-size: 1rem;
-    color: var(--color-secondary);
+    color: #666666;
     opacity: 0.85;
     margin-bottom: 20px;
     flex-grow: 1;
@@ -771,7 +758,7 @@ body {
     width: 300px;
     height: 2px;
     border: none;
-    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+    background: linear-gradient(90deg, #b2ac88, #9e997b);
     margin: 0 auto 10px auto;
     border-radius: 1px;
     transition: transform 0.3s ease, width 0.3s ease;
@@ -786,7 +773,7 @@ body {
     display: inline-flex;
     align-items: center;
     font-size: 0.95rem;
-    color: var(--color-accent);
+    color: #b2ac88;
     text-decoration: none;
     font-weight: 600;
     transition: all 0.3s ease;
@@ -794,7 +781,7 @@ body {
 }
 
 .villette-link:hover {
-    color: var(--color-accent-hover);
+    color: #9e997b;
 }
 
 .villette-link .arrow {
@@ -1660,13 +1647,13 @@ body {
 
 /* ===== VARIANTE SCURA ===== */
 .villette-section.dark-variant {
-    background: linear-gradient(135deg, var(--color-bg-offcanvas) 0%, rgba(32, 50, 65, 0.95) 100%);
+    background: linear-gradient(135deg, #b2ac88 0%, rgba(32, 50, 65, 0.95) 100%);
 }
 
 .villette-section.dark-variant .villette-title,
 .villette-section.dark-variant .villette-text h3 a,
 .villette-section.dark-variant .villette-text p {
-    color: var(--color-primary);
+    color: #ffffff;
 }
 
 .villette-section.dark-variant .villette-text p {
@@ -1679,7 +1666,7 @@ body {
 }
 
 .villette-section.dark-variant .villette-hr {
-    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
+    background: linear-gradient(90deg, #b2ac88, #9e997b);
 }
 
 /* Variante scura per Polaroid */
@@ -1714,15 +1701,11 @@ body {
 
 /* Variante scura per Foto Slider */
 .foto-slider.dark-variant {
-    background: linear-gradient(
-        135deg,
-        var(--color-bg-offcanvas) 0%,
-        rgba(32, 50, 65, 0.95) 100%
-    );
+    background: linear-gradient(135deg, #b2ac88 0%, rgba(32, 50, 65, 0.95) 100%);
 }
 
 .foto-slider.dark-variant .slider-header h2 {
-    color: var(--color-primary);
+    color: #ffffff;
 }
 
 /* ===== OTTIMIZZAZIONI ===== */
@@ -1740,96 +1723,6 @@ body {
 .nav-btn:focus {
     outline: 2px solid rgba(197, 165, 114, 0.5);
     outline-offset: 2px;
-}
-
-/* Supporto preferenze riduzione movimento */
-@media (prefers-reduced-motion: reduce) {
-    .villette-polaroid,
-    .villette-polaroid-inner,
-    .villette-polaroid-image,
-    .villette-lightbox-image,
-    .lightbox-close,
-    .nav-btn,
-    .villette-card {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-    
-    .villette-polaroid {
-        animation: none;
-        opacity: 1;
-    }
-    
-    .villette-lightbox-image {
-        animation: none;
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* Ottimizzazioni per dispositivi touch */
-@media (hover: none) and (pointer: coarse) {
-    .villette-polaroid:hover .villette-polaroid-inner {
-        transform: rotate(var(--rotation)) translateY(0);
-    }
-    
-    .villette-polaroid:active .villette-polaroid-inner {
-        transform: rotate(calc(var(--rotation) * 0.3)) translateY(-5px);
-    }
-    
-    .villette-card:hover {
-        transform: translateY(0);
-    }
-    
-    .villette-card:active {
-        transform: translateY(-5px);
-    }
-    
-    .lightbox-close:active,
-    .nav-btn:active {
-        transform: scale(0.95);
-    }
-}
-
-/* Stampanti */
-@media print {
-    .villette-section {
-        background: white;
-        padding: 20px 0;
-    }
-    
-    .villette-polaroid-gallery {
-        display: block;
-        column-count: 2;
-        column-gap: 20px;
-    }
-    
-    .villette-polaroid {
-        break-inside: avoid;
-        margin-bottom: 30px;
-        animation: none;
-        opacity: 1;
-    }
-    
-    .villette-polaroid-inner {
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
-    
-    .lightbox-close,
-    .lightbox-navigation,
-    .villette-overlay {
-        display: none !important;
-    }
-}
-
-/* ===== STILI PER SLIDER ORIGINALE (se ancora presenti) ===== */
-.slider-container {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    padding: 20px 0;
-    height: 220px;
 }
 
 /* ===== FINE CSS ===== */
