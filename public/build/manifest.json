@@ -17,22 +17,22 @@
     "file": "assets/AuthPages-DnJI3UMb.css",
     "src": "_AuthPages-DnJI3UMb.css"
   },
-  "_CookieConsent-DE6YtXwc.js": {
-    "file": "assets/CookieConsent-DE6YtXwc.js",
+  "_CookieConsent-DLMuSFR5.js": {
+    "file": "assets/CookieConsent-DLMuSFR5.js",
     "name": "CookieConsent",
     "imports": [
       "resources/js/app.jsx"
     ],
     "css": [
-      "assets/CookieConsent-T13UFGK_.css"
+      "assets/CookieConsent-noyVyDoK.css"
     ]
   },
-  "_CookieConsent-T13UFGK_.css": {
-    "file": "assets/CookieConsent-T13UFGK_.css",
-    "src": "_CookieConsent-T13UFGK_.css"
+  "_CookieConsent-noyVyDoK.css": {
+    "file": "assets/CookieConsent-noyVyDoK.css",
+    "src": "_CookieConsent-noyVyDoK.css"
   },
-  "_CtaBookingBtn-CHV6FWKK.js": {
-    "file": "assets/CtaBookingBtn-CHV6FWKK.js",
+  "_CtaBookingBtn-BQl8SaG1.js": {
+    "file": "assets/CtaBookingBtn-BQl8SaG1.js",
     "name": "CtaBookingBtn",
     "imports": [
       "resources/js/app.jsx"
@@ -44,25 +44,21 @@
       "resources/i18n/it/welcome.json"
     ],
     "css": [
-      "assets/CtaBookingBtn-CYrBaPpd.css"
+      "assets/CtaBookingBtn-CsYeqpbv.css"
     ]
   },
-  "_CtaBookingBtn-CYrBaPpd.css": {
-    "file": "assets/CtaBookingBtn-CYrBaPpd.css",
-    "src": "_CtaBookingBtn-CYrBaPpd.css"
+  "_CtaBookingBtn-CsYeqpbv.css": {
+    "file": "assets/CtaBookingBtn-CsYeqpbv.css",
+    "src": "_CtaBookingBtn-CsYeqpbv.css"
   },
-  "_Testimonies-BwYJUURF.css": {
-    "file": "assets/Testimonies-BwYJUURF.css",
-    "src": "_Testimonies-BwYJUURF.css"
-  },
-  "_Testimonies-IiOxDWtG.js": {
-    "file": "assets/Testimonies-IiOxDWtG.js",
+  "_Testimonies-CISXFP8Y.js": {
+    "file": "assets/Testimonies-CISXFP8Y.js",
     "name": "Testimonies",
     "imports": [
       "resources/js/app.jsx"
     ],
     "css": [
-      "assets/Testimonies-BwYJUURF.css"
+      "assets/Testimonies-iVYQ3cPF.css"
     ],
     "assets": [
       "assets/ajax-loader-BcnMEykj.gif",
@@ -72,19 +68,23 @@
       "assets/slick-BlzDm7g2.svg"
     ]
   },
+  "_Testimonies-iVYQ3cPF.css": {
+    "file": "assets/Testimonies-iVYQ3cPF.css",
+    "src": "_Testimonies-iVYQ3cPF.css"
+  },
   "_contatti-faq-B4lwct6h.js": {
     "file": "assets/contatti-faq-B4lwct6h.js",
     "name": "contatti-faq"
   },
-  "_index-CxeVYbnE.js": {
-    "file": "assets/index-CxeVYbnE.js",
+  "_index-BxMp5Fy5.js": {
+    "file": "assets/index-BxMp5Fy5.js",
     "name": "index",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_index-DvSXp8N1.js": {
-    "file": "assets/index-DvSXp8N1.js",
+  "_index-FWMnhCAf.js": {
+    "file": "assets/index-FWMnhCAf.js",
     "name": "index",
     "imports": [
       "resources/js/app.jsx"
@@ -94,16 +94,16 @@
     "file": "assets/servizi-C-z3xpbj.js",
     "name": "servizi"
   },
-  "_villette-BwTZBCEl.css": {
-    "file": "assets/villette-BwTZBCEl.css",
-    "src": "_villette-BwTZBCEl.css"
-  },
-  "_villette-C6vvCDKn.js": {
-    "file": "assets/villette-C6vvCDKn.js",
+  "_villette-BbwQ7Wib.js": {
+    "file": "assets/villette-BbwQ7Wib.js",
     "name": "villette",
     "css": [
-      "assets/villette-BwTZBCEl.css"
+      "assets/villette-Cv0z3P4F.css"
     ]
+  },
+  "_villette-Cv0z3P4F.css": {
+    "file": "assets/villette-Cv0z3P4F.css",
+    "src": "_villette-Cv0z3P4F.css"
   },
   "node_modules/@fortawesome/fontawesome-free/webfonts/fa-brands-400.woff2": {
     "file": "assets/fa-brands-400-BfBXV7Mm.woff2",
@@ -178,59 +178,59 @@
     "isDynamicEntry": true
   },
   "resources/js/Pages/Admin/DashboardAdmin.jsx": {
-    "file": "assets/DashboardAdmin-Di3QYu6t.js",
+    "file": "assets/DashboardAdmin-CTSRuWci.js",
     "name": "DashboardAdmin",
     "src": "resources/js/Pages/Admin/DashboardAdmin.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-CxeVYbnE.js"
+      "_index-BxMp5Fy5.js"
     ],
     "css": [
       "assets/DashboardAdmin-DE1dQMZ5.css"
     ]
   },
   "resources/js/Pages/Admin/LoginAdmin.jsx": {
-    "file": "assets/LoginAdmin-Cn1T2t-W.js",
+    "file": "assets/LoginAdmin-DpXxvhEh.js",
     "name": "LoginAdmin",
     "src": "resources/js/Pages/Admin/LoginAdmin.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-CxeVYbnE.js"
+      "_index-BxMp5Fy5.js"
     ],
     "css": [
       "assets/AdminAuth-B1YEb1qy.css"
     ]
   },
   "resources/js/Pages/Admin/RegisterAdmin.jsx": {
-    "file": "assets/RegisterAdmin-BN2ReISg.js",
+    "file": "assets/RegisterAdmin-C0q7DlnE.js",
     "name": "RegisterAdmin",
     "src": "resources/js/Pages/Admin/RegisterAdmin.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-CxeVYbnE.js"
+      "_index-BxMp5Fy5.js"
     ],
     "css": [
       "assets/AdminAuth-B1YEb1qy.css"
     ]
   },
   "resources/js/Pages/Auth/AreaPrivata.jsx": {
-    "file": "assets/AreaPrivata-DHwqDUuM.js",
+    "file": "assets/AreaPrivata-BZpsfhGz.js",
     "name": "AreaPrivata",
     "src": "resources/js/Pages/Auth/AreaPrivata.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-DvSXp8N1.js"
+      "_index-FWMnhCAf.js"
     ],
     "css": [
       "assets/AreaPrivata-BNUlcjFl.css"
     ]
   },
   "resources/js/Pages/Auth/Login.jsx": {
-    "file": "assets/Login-yi-tKAiX.js",
+    "file": "assets/Login-DLuGJbLQ.js",
     "name": "Login",
     "src": "resources/js/Pages/Auth/Login.jsx",
     "isDynamicEntry": true,
@@ -240,24 +240,24 @@
     ]
   },
   "resources/js/Pages/Auth/Register.jsx": {
-    "file": "assets/Register-fhYDuJEz.js",
+    "file": "assets/Register-BuvF9dFK.js",
     "name": "Register",
     "src": "resources/js/Pages/Auth/Register.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-DvSXp8N1.js",
+      "_index-FWMnhCAf.js",
       "_AuthPages-CIBkgWDT.js"
     ]
   },
   "resources/js/Pages/Contatti.jsx": {
-    "file": "assets/Contatti-Db-QEVtE.js",
+    "file": "assets/Contatti-uYuxSmLC.js",
     "name": "Contatti",
     "src": "resources/js/Pages/Contatti.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
+      "_CtaBookingBtn-BQl8SaG1.js",
       "_contatti-faq-B4lwct6h.js"
     ],
     "css": [
@@ -265,35 +265,26 @@
     ]
   },
   "resources/js/Pages/Errors/403-Forbidden.jsx": {
-    "file": "assets/403-Forbidden-ClrNEpSu.js",
+    "file": "assets/403-Forbidden-Crh6cb3P.js",
     "name": "403-Forbidden",
     "src": "resources/js/Pages/Errors/403-Forbidden.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-DvSXp8N1.js"
+      "_index-FWMnhCAf.js"
     ],
     "css": [
       "assets/403-Forbidden-BHJzpkkA.css"
     ]
   },
-  "resources/js/Pages/Errors/404.jsx": {
-    "file": "assets/404-DrumRpQt.js",
-    "name": "404",
-    "src": "resources/js/Pages/Errors/404.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx"
-    ]
-  },
   "resources/js/Pages/FAQ.jsx": {
-    "file": "assets/FAQ-DEiOy0Tg.js",
+    "file": "assets/FAQ-Do2xVuMC.js",
     "name": "FAQ",
     "src": "resources/js/Pages/FAQ.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
+      "_CtaBookingBtn-BQl8SaG1.js",
       "_contatti-faq-B4lwct6h.js"
     ],
     "css": [
@@ -301,15 +292,15 @@
     ]
   },
   "resources/js/Pages/Servizi/Eventi.jsx": {
-    "file": "assets/Eventi-BtWN0nEp.js",
+    "file": "assets/Eventi-CMR6IQxR.js",
     "name": "Eventi",
     "src": "resources/js/Pages/Servizi/Eventi.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
-      "_CookieConsent-DE6YtXwc.js",
-      "_index-CxeVYbnE.js",
+      "_CtaBookingBtn-BQl8SaG1.js",
+      "_CookieConsent-DLMuSFR5.js",
+      "_index-BxMp5Fy5.js",
       "_servizi-C-z3xpbj.js"
     ],
     "css": [
@@ -317,28 +308,28 @@
     ]
   },
   "resources/js/Pages/Servizi/Menu.jsx": {
-    "file": "assets/Menu-DMXt81Q5.js",
+    "file": "assets/Menu-B6yDx1Gp.js",
     "name": "Menu",
     "src": "resources/js/Pages/Servizi/Menu.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
-      "_CookieConsent-DE6YtXwc.js"
+      "_CtaBookingBtn-BQl8SaG1.js",
+      "_CookieConsent-DLMuSFR5.js"
     ],
     "css": [
       "assets/Menu-BBtN0AY8.css"
     ]
   },
   "resources/js/Pages/Servizi/ResortSpa.jsx": {
-    "file": "assets/ResortSpa-DLEKLRlC.js",
+    "file": "assets/ResortSpa-BhQAh2C5.js",
     "name": "ResortSpa",
     "src": "resources/js/Pages/Servizi/ResortSpa.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
-      "_CookieConsent-DE6YtXwc.js",
+      "_CtaBookingBtn-BQl8SaG1.js",
+      "_CookieConsent-DLMuSFR5.js",
       "_servizi-C-z3xpbj.js"
     ],
     "css": [
@@ -346,15 +337,15 @@
     ]
   },
   "resources/js/Pages/Servizi/RistoranteBar.jsx": {
-    "file": "assets/RistoranteBar-DreH_1RS.js",
+    "file": "assets/RistoranteBar-BnAI9OB2.js",
     "name": "RistoranteBar",
     "src": "resources/js/Pages/Servizi/RistoranteBar.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_index-CxeVYbnE.js",
-      "_CtaBookingBtn-CHV6FWKK.js",
-      "_CookieConsent-DE6YtXwc.js",
+      "_index-BxMp5Fy5.js",
+      "_CtaBookingBtn-BQl8SaG1.js",
+      "_CookieConsent-DLMuSFR5.js",
       "_servizi-C-z3xpbj.js"
     ],
     "css": [
@@ -362,87 +353,87 @@
     ]
   },
   "resources/js/Pages/Villette/Malvasia.jsx": {
-    "file": "assets/Malvasia-CZEpTKEb.js",
+    "file": "assets/Malvasia-C9vsRMEM.js",
     "name": "Malvasia",
     "src": "resources/js/Pages/Villette/Malvasia.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
-      "_Testimonies-IiOxDWtG.js",
-      "_CookieConsent-DE6YtXwc.js",
-      "_villette-C6vvCDKn.js"
+      "_CtaBookingBtn-BQl8SaG1.js",
+      "_Testimonies-CISXFP8Y.js",
+      "_CookieConsent-DLMuSFR5.js",
+      "_villette-BbwQ7Wib.js"
     ]
   },
   "resources/js/Pages/Villette/Minutolo.jsx": {
-    "file": "assets/Minutolo-8nAwP_jw.js",
+    "file": "assets/Minutolo-BGD9eOOV.js",
     "name": "Minutolo",
     "src": "resources/js/Pages/Villette/Minutolo.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
-      "_Testimonies-IiOxDWtG.js",
-      "_CookieConsent-DE6YtXwc.js",
-      "_villette-C6vvCDKn.js"
+      "_CtaBookingBtn-BQl8SaG1.js",
+      "_Testimonies-CISXFP8Y.js",
+      "_CookieConsent-DLMuSFR5.js",
+      "_villette-BbwQ7Wib.js"
     ]
   },
   "resources/js/Pages/Villette/Negroamaro.jsx": {
-    "file": "assets/Negroamaro-nWPQN2hs.js",
+    "file": "assets/Negroamaro-Fpb4_6V7.js",
     "name": "Negroamaro",
     "src": "resources/js/Pages/Villette/Negroamaro.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
-      "_Testimonies-IiOxDWtG.js",
-      "_CookieConsent-DE6YtXwc.js",
-      "_villette-C6vvCDKn.js"
+      "_CtaBookingBtn-BQl8SaG1.js",
+      "_Testimonies-CISXFP8Y.js",
+      "_CookieConsent-DLMuSFR5.js",
+      "_villette-BbwQ7Wib.js"
     ]
   },
   "resources/js/Pages/Villette/Primitivo.jsx": {
-    "file": "assets/Primitivo-CSIt6m5E.js",
+    "file": "assets/Primitivo-Ds_kL8w2.js",
     "name": "Primitivo",
     "src": "resources/js/Pages/Villette/Primitivo.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
-      "_Testimonies-IiOxDWtG.js",
-      "_CookieConsent-DE6YtXwc.js",
-      "_villette-C6vvCDKn.js"
+      "_CtaBookingBtn-BQl8SaG1.js",
+      "_Testimonies-CISXFP8Y.js",
+      "_CookieConsent-DLMuSFR5.js",
+      "_villette-BbwQ7Wib.js"
     ]
   },
   "resources/js/Pages/Villette/Verdeca.jsx": {
-    "file": "assets/Verdeca-BKo4QH_J.js",
+    "file": "assets/Verdeca-DlTHOLDQ.js",
     "name": "Verdeca",
     "src": "resources/js/Pages/Villette/Verdeca.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
-      "_Testimonies-IiOxDWtG.js",
-      "_CookieConsent-DE6YtXwc.js",
-      "_villette-C6vvCDKn.js"
+      "_CtaBookingBtn-BQl8SaG1.js",
+      "_Testimonies-CISXFP8Y.js",
+      "_CookieConsent-DLMuSFR5.js",
+      "_villette-BbwQ7Wib.js"
     ]
   },
   "resources/js/Pages/Welcome.jsx": {
-    "file": "assets/Welcome-xuqMvjU6.js",
+    "file": "assets/Welcome-ay92ky1H.js",
     "name": "Welcome",
     "src": "resources/js/Pages/Welcome.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_CtaBookingBtn-CHV6FWKK.js",
-      "_Testimonies-IiOxDWtG.js",
-      "_CookieConsent-DE6YtXwc.js"
+      "_CtaBookingBtn-BQl8SaG1.js",
+      "_Testimonies-CISXFP8Y.js",
+      "_CookieConsent-DLMuSFR5.js"
     ],
     "css": [
-      "assets/Welcome-CjFl0Kdo.css"
+      "assets/Welcome-CtE_f8LA.css"
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-DcnX_BzJ.js",
+    "file": "assets/app-B5LWK6ey.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
@@ -455,7 +446,6 @@
       "resources/js/Pages/Auth/Register.jsx",
       "resources/js/Pages/Contatti.jsx",
       "resources/js/Pages/Errors/403-Forbidden.jsx",
-      "resources/js/Pages/Errors/404.jsx",
       "resources/js/Pages/FAQ.jsx",
       "resources/js/Pages/Servizi/Eventi.jsx",
       "resources/js/Pages/Servizi/Menu.jsx",
@@ -469,7 +459,7 @@
       "resources/js/Pages/Welcome.jsx"
     ],
     "css": [
-      "assets/app-DIjydCVI.css"
+      "assets/app-CBJ7YDS4.css"
     ],
     "assets": [
       "assets/bootstrap-icons-mSm7cUeB.woff2",
