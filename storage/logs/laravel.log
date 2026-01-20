@@ -35093,3 +35093,17 @@ Did you mean one of these?
 #27 /test.metheresort.it/artisan(13): Illuminate\\Foundation\\Application->handleCommand()
 #28 {main}
 "} 
+[2026-01-20 10:28:46] local.INFO: === WEB.PHP LOADED === {"request":"/"} 
+[2026-01-20 10:28:46] local.INFO: Web middleware group entered {"path":"/"} 
+[2026-01-20 10:28:46] local.INFO: Auth middleware group entered {"path":"/"} 
+[2026-01-20 10:28:46] local.INFO: Admin prefix group entered {"path":"/"} 
+[2026-01-20 10:28:46] local.INFO: Admin protected group entered {"path":"/"} 
+[2026-01-20 10:28:46] local.INFO: Web middleware group completed  
+[2026-01-20 10:28:46] local.INFO: === WEB.PHP COMPLETED ===  
+[2026-01-20 10:28:48] local.INFO: === WEB.PHP LOADED === {"request":"/"} 
+[2026-01-20 10:28:48] local.INFO: Web middleware group entered {"path":"/"} 
+[2026-01-20 10:28:48] local.INFO: Auth middleware group entered {"path":"/"} 
+[2026-01-20 10:28:48] local.INFO: Admin prefix group entered {"path":"/"} 
+[2026-01-20 10:28:48] local.INFO: Admin protected group entered {"path":"/"} 
+[2026-01-20 10:28:48] local.INFO: Web middleware group completed  
+[2026-01-20 10:28:48] local.INFO: === WEB.PHP COMPLETED ===  

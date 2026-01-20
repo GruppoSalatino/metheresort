@@ -9,24 +9,82 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminOnlineStatusController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
+
+// LOG INITIAL
+Log::info('=== WEB.PHP LOADED ===', ['request' => request()->path()]);
+
+// DEBUG ROUTE
+Route::get('/debug-routes', function () {
+    Log::info('Debug route hit', [
+        'request_path' => request()->path(),
+        'request_method' => request()->method(),
+        'all_routes' => collect(Route::getRoutes())->map(fn($route) => [
+            'uri' => $route->uri(),
+            'methods' => $route->methods(),
+            'action' => $route->getActionName()
+        ])->toArray()
+    ]);
+    
+    return response()->json([
+        'status' => 'debug',
+        'routes' => collect(Route::getRoutes())->map(fn($route) => [
+            'uri' => $route->uri(),
+            'methods' => $route->methods(),
+            'action' => $route->getActionName()
+        ])->values()->toArray(),
+        'current_path' => request()->path(),
+        'middleware' => Route::current() ? Route::current()->gatherMiddleware() : 'no route'
+    ]);
+});
 
 // --- GRUPPO PRINCIPALE CON MIDDLEWARE WEB ---
 Route::middleware('web')->group(function () {
+    Log::info('Web middleware group entered', ['path' => request()->path()]);
     
     // --- PAGINE PUBBLICHE ---
-    Route::get('/', fn () => Inertia::render('Welcome'))->name('home');
+    Route::get('/', function () {
+        Log::info('Home route hit', ['path' => '/']);
+        return Inertia::render('Welcome');
+    })->name('home');
     
     // Villette
-    Route::get('/malvasia', fn () => Inertia::render('Villette/Malvasia'));
-    Route::get('/minutolo', fn () => Inertia::render('Villette/Minutolo'));
-    Route::get('/verdeca', fn () => Inertia::render('Villette/Verdeca'));
-    Route::get('/negroamaro', fn () => Inertia::render('Villette/Negroamaro'));
-    Route::get('/primitivo', fn () => Inertia::render('Villette/Primitivo'));
+    Route::get('/malvasia', function () {
+        Log::info('Malvasia route hit');
+        return Inertia::render('Villette/Malvasia');
+    });
+    
+    Route::get('/minutolo', function () {
+        Log::info('Minutolo route hit');
+        return Inertia::render('Villette/Minutolo');
+    });
+    
+    Route::get('/verdeca', function () {
+        Log::info('Verdeca route hit');
+        return Inertia::render('Villette/Verdeca');
+    });
+    
+    Route::get('/negroamaro', function () {
+        Log::info('Negroamaro route hit');
+        return Inertia::render('Villette/Negroamaro');
+    });
+    
+    Route::get('/primitivo', function () {
+        Log::info('Primitivo route hit');
+        return Inertia::render('Villette/Primitivo');
+    });
     
     // Servizi
-    Route::get('/ristorante-bar', fn () => Inertia::render('Servizi/RistoranteBar'))->name('ristorante-bar');
-    Route::get('/ristorante-bar/menu', fn () => Inertia::render('Servizi/Menu'))->name('menu');
+    Route::get('/ristorante-bar', function () {
+        Log::info('RistoranteBar route hit');
+        return Inertia::render('Servizi/RistoranteBar');
+    })->name('ristorante-bar');
+    
+    Route::get('/ristorante-bar/menu', function () {
+        Log::info('Menu route hit');
+        return Inertia::render('Servizi/Menu');
+    })->name('menu');
     
     // Eventi Pubblici
     Route::get('/eventi', [EventController::class, 'index'])->name('eventi');
@@ -36,15 +94,32 @@ Route::middleware('web')->group(function () {
     Route::get('/eventi/export/ics', [EventController::class, 'exportIcs'])->name('eventi.export.ics');
     Route::get('/api/eventi/stats', [EventController::class, 'stats']);
     
-    Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
+    Route::get('/resort-spa', function () {
+        Log::info('ResortSpa route hit');
+        return Inertia::render('Servizi/ResortSpa');
+    });
     
     // Contatti e FAQ
-    Route::get('/contatti', fn () => Inertia::render('Contatti'));
-    Route::get('/faq', fn () => Inertia::render('FAQ'));
+    Route::get('/contatti', function () {
+        Log::info('Contatti route hit');
+        return Inertia::render('Contatti');
+    });
+    
+    Route::get('/faq', function () {
+        Log::info('FAQ route hit');
+        return Inertia::render('FAQ');
+    });
     
     // Termini e Condizioni e Privacy Policy
-    Route::get('/terms-of-service', fn () => Inertia::render('TerminiECondizioni'));
-    Route::get('/privacy-policy', fn () => Inertia::render('PrivacyPolicy'))->name('privacy');
+    Route::get('/terms-of-service', function () {
+        Log::info('Terms route hit');
+        return Inertia::render('TerminiECondizioni');
+    });
+    
+    Route::get('/privacy-policy', function () {
+        Log::info('Privacy route hit');
+        return Inertia::render('PrivacyPolicy');
+    })->name('privacy');
     
     // --- UTENTI NORMALE ---
     Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
@@ -56,11 +131,18 @@ Route::middleware('web')->group(function () {
     
     // Area privata utenti
     Route::middleware('auth')->group(function () {
-        Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))->name('user.area-privata');
+        Log::info('Auth middleware group entered', ['path' => request()->path()]);
+        
+        Route::get('/area-privata', function () {
+            Log::info('Area privata route hit');
+            return Inertia::render('Auth/AreaPrivata');
+        })->name('user.area-privata');
     });
     
     // --- ADMIN - ROTTE PUBBLICHE ---
     Route::prefix('admin')->name('admin.')->group(function () {
+        Log::info('Admin prefix group entered', ['path' => request()->path()]);
+        
         // LOGIN (pubblica)
         Route::get('/login-admin', [AuthAdminController::class, 'showLoginForm'])->name('login');
         Route::post('/login-admin', [AuthAdminController::class, 'login'])->name('login.submit');
@@ -75,6 +157,8 @@ Route::middleware('web')->group(function () {
     
     // --- ADMIN - ROTTE PROTETTE (solo per admin autenticati) ---
     Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->prefix('admin')->name('admin.')->group(function () {
+        Log::info('Admin protected group entered', ['path' => request()->path()]);
+        
         // Dashboard
         Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
         
@@ -123,7 +207,24 @@ Route::middleware('web')->group(function () {
     
     // --- ROTTE DI FALLBACK (404) ---
     Route::fallback(function () {
+        $path = request()->path();
+        $method = request()->method();
+        $fullUrl = request()->fullUrl();
+        
+        Log::error('404 Fallback route triggered', [
+            'path' => $path,
+            'method' => $method,
+            'full_url' => $fullUrl,
+            'user_agent' => request()->header('User-Agent'),
+            'referer' => request()->header('Referer'),
+            'ip' => request()->ip(),
+            'route_list' => collect(Route::getRoutes())->map(fn($route) => $route->uri())->toArray()
+        ]);
+        
         return Inertia::render('Errors/404', ['status' => 404]);
     })->where('any', '.*');
     
+    Log::info('Web middleware group completed');
 }); // Fine del middleware 'web'
+
+Log::info('=== WEB.PHP COMPLETED ===');
