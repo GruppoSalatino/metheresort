@@ -11,10 +11,10 @@ html {
 
 .about-section {
   width: 100%;
-  padding: 6rem 0;
-  background-color: #ffffff;
+  padding: var(--spacing-xxxl) 0;
+  background-color: var(--color-white);
   font-family: "Playfair Display", serif;
-  color: #1a1a1a;
+  color: var(--color-black);
   position: relative;
   overflow: hidden;
 }
@@ -22,7 +22,7 @@ html {
 .about-container {
   max-width: min(1400px, 95%);
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 var(--spacing-md);
   width: 100%;
 }
 
@@ -30,7 +30,7 @@ html {
 .about-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 3rem;
+  gap: var(--spacing-xl);
   align-items: center;
   justify-items: stretch;
 }
@@ -82,7 +82,7 @@ html {
 
 /* CONTENUTO A DESTRA */
 .about-content {
-  padding-left: 3rem;
+  padding-left: var(--spacing-xl);
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -91,12 +91,12 @@ html {
 
 /* SUBTITLE - MUTED COLOR */
 .about-subtitle {
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
   font-weight: 400;
-  color: #888888 !important;
+  color: var(--color-muted) !important;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  margin-bottom: 1rem;
+  margin-bottom: var(--spacing-sm);
   display: block;
   font-weight: 300;
 }
@@ -105,9 +105,9 @@ html {
 .about-title {
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 700;
-  color: #b2ac88 !important;
+  color: var(--color-salvia) !important;
   line-height: 1.1;
-  margin-bottom: 2rem;
+  margin-bottom: var(--spacing-lg);
   letter-spacing: -0.02em;
   max-width: 100%;
 }
@@ -116,8 +116,8 @@ html {
 .about-description {
   font-size: clamp(0.95rem, 2vw, 1.125rem);
   line-height: 1.7;
-  margin-bottom: 3rem;
-  color: #666666 !important;
+  margin-bottom: var(--spacing-xl);
+  color: var(--color-secondary) !important;
   font-weight: 400;
   max-width: 95%;
 }
@@ -130,9 +130,9 @@ html {
   gap: 0.75rem;
   padding: 1.125rem 2.5rem;
   font-weight: 500;
-  font-size: 0.875rem;
-  color: #ffffff;
-  background-color: #b2ac88;
+  font-size: var(--font-size-sm);
+  color: var(--color-white);
+  background-color: var(--color-salvia);
   text-decoration: none;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: none;
@@ -154,12 +154,12 @@ html {
   display: inline-block;
   line-height: 1;
   vertical-align: middle;
-  margin-top: -1px;
+  margin-top: -1px; /* Piccola correzione per allineamento perfetto */
 }
 
 .about-button:hover {
-  background-color: #7a8f6a;
-  color: #ffffff;
+  background-color: var(--color-sage);
+  color: var(--color-white);
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(143, 165, 125, 0.25);
 }
@@ -172,14 +172,70 @@ html {
    SUPER RESPONSIVE BREAKPOINTS COMPLETI
    ============================================ */
 
-/* TABLET LANDSCAPE (768px - 1024px) */
+/* 1. DESKTOP EXTRA LARGE (1440px e oltre) */
+@media (min-width: 1441px) {
+  .about-container {
+    max-width: 1400px;
+  }
+  
+  .about-grid {
+    gap: var(--spacing-xxl);
+  }
+}
+
+/* 2. DESKTOP LARGE (1200px - 1440px) */
+@media (max-width: 1440px) and (min-width: 1201px) {
+  .about-container {
+    max-width: 1200px;
+    padding: 0 var(--spacing-lg);
+  }
+  
+  .about-grid {
+    gap: var(--spacing-xl);
+  }
+  
+  .about-content {
+    padding-left: var(--spacing-lg);
+  }
+}
+
+/* 3. DESKTOP MEDIUM (1024px - 1200px) */
+@media (max-width: 1200px) and (min-width: 1025px) {
+  .about-container {
+    max-width: 100%;
+    padding: 0 var(--spacing-lg);
+  }
+  
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+  }
+  
+  .about-image-wrapper {
+    min-height: 450px;
+  }
+  
+  .about-content {
+    padding-left: var(--spacing-md);
+  }
+  
+  .about-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+  
+  .about-description {
+    font-size: clamp(1rem, 1.5vw, 1.1rem);
+  }
+}
+
+/* 4. TABLET LANDSCAPE (768px - 1024px) */
 @media (max-width: 1024px) and (min-width: 769px) {
   .about-section {
-    padding: 4rem 0;
+    padding: var(--spacing-xxl) 0;
   }
   
   .about-container {
-    padding: 0 1.5rem;
+    padding: 0 var(--spacing-lg);
   }
   
   .about-grid {
@@ -187,7 +243,7 @@ html {
     grid-template-areas: 
       "content"
       "image";
-    gap: 3rem;
+    gap: var(--spacing-xl);
   }
   
   .about-content {
@@ -221,7 +277,7 @@ html {
   
   .about-title {
     font-size: clamp(2rem, 5vw, 2.5rem);
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-md);
   }
   
   .about-description {
@@ -229,7 +285,7 @@ html {
     margin-left: auto;
     margin-right: auto;
     font-size: clamp(1rem, 2vw, 1.1rem);
-    margin-bottom: 2rem;
+    margin-bottom: var(--spacing-lg);
   }
   
   .about-button {
@@ -238,18 +294,18 @@ html {
   }
 }
 
-/* TABLET PORTRAIT (640px - 768px) */
+/* 5. TABLET PORTRAIT (640px - 768px) */
 @media (max-width: 768px) and (min-width: 641px) {
   .about-section {
-    padding: 3rem 0;
+    padding: var(--spacing-xl) 0;
   }
   
   .about-container {
-    padding: 0 1.5rem;
+    padding: 0 var(--spacing-md);
   }
   
   .about-grid {
-    gap: 2rem;
+    gap: var(--spacing-lg);
     grid-template-areas: 
       "content"
       "image";
@@ -274,36 +330,36 @@ html {
   
   .about-title {
     font-size: clamp(1.75rem, 4vw, 2.25rem);
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-md);
   }
   
   .about-description {
     font-size: clamp(0.95rem, 1.8vw, 1rem);
     line-height: 1.6;
-    margin-bottom: 2rem;
+    margin-bottom: var(--spacing-lg);
   }
   
   .about-button {
     padding: 1rem 2rem;
     height: 52px;
     min-width: 170px;
-    font-size: 0.875rem;
+    font-size: var(--font-size-xs);
     margin: 0 auto;
   }
 }
 
-/* MOBILE LARGE (480px - 640px) */
+/* 6. MOBILE LARGE (480px - 640px) */
 @media (max-width: 640px) and (min-width: 481px) {
   .about-section {
-    padding: 3rem 0;
+    padding: var(--spacing-xl) 0;
   }
   
   .about-container {
-    padding: 0 1rem;
+    padding: 0 var(--spacing-sm);
   }
   
   .about-grid {
-    gap: 1.5rem;
+    gap: var(--spacing-md);
     grid-template-areas: 
       "content"
       "image";
@@ -312,7 +368,7 @@ html {
   
   .about-content {
     grid-area: content;
-    padding: 0.5rem;
+    padding: var(--spacing-xs);
     max-width: 95%;
     margin: 0 auto;
     text-align: center;
@@ -330,19 +386,19 @@ html {
   .about-title {
     font-size: clamp(1.5rem, 4vw, 2rem);
     letter-spacing: -0.01em;
-    margin-bottom: 1rem;
+    margin-bottom: var(--spacing-sm);
   }
   
   .about-subtitle {
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     letter-spacing: 0.1em;
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--spacing-xs);
   }
   
   .about-description {
     font-size: clamp(0.9rem, 1.6vw, 0.95rem);
     line-height: 1.6;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-md);
   }
   
   .about-button {
@@ -359,18 +415,18 @@ html {
   }
 }
 
-/* MOBILE MEDIUM (375px - 480px) */
+/* 7. MOBILE MEDIUM (375px - 480px) */
 @media (max-width: 480px) and (min-width: 376px) {
   .about-section {
-    padding: 2rem 0;
+    padding: var(--spacing-lg) 0;
   }
   
   .about-container {
-    padding: 0 1rem;
+    padding: 0 var(--spacing-sm);
   }
   
   .about-grid {
-    gap: 2rem;
+    gap: var(--spacing-lg);
     grid-template-areas: 
       "content"
       "image";
@@ -379,7 +435,7 @@ html {
   
   .about-content {
     grid-area: content;
-    padding: 0.5rem;
+    padding: var(--spacing-xs);
     text-align: center;
     max-width: 100%;
     margin: 0 auto;
@@ -396,24 +452,24 @@ html {
   
   .about-title {
     font-size: clamp(1.4rem, 5vw, 1.75rem);
-    margin-bottom: 1rem;
+    margin-bottom: var(--spacing-sm);
     line-height: 1.2;
   }
   
   .about-subtitle {
-    font-size: 0.75rem;
-    margin-bottom: 0.5rem;
+    font-size: var(--font-size-xs);
+    margin-bottom: var(--spacing-xs);
   }
   
   .about-description {
     font-size: clamp(0.85rem, 1.4vw, 0.9rem);
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--spacing-md);
     line-height: 1.5;
   }
   
   .about-button {
     height: 44px;
-    font-size: 0.75rem;
+    font-size: var(--font-size-xs);
     padding: 0.75rem 1.25rem;
     width: 100%;
     max-width: 260px;
@@ -426,18 +482,18 @@ html {
   }
 }
 
-/* MOBILE SMALL (fino a 375px) */
+/* 8. MOBILE SMALL (fino a 375px) */
 @media (max-width: 375px) {
   .about-section {
-    padding: 1.5rem 0;
+    padding: var(--spacing-md) 0;
   }
   
   .about-container {
-    padding: 0 1rem;
+    padding: 0 var(--spacing-sm);
   }
   
   .about-grid {
-    gap: 1.5rem;
+    gap: var(--spacing-md);
     grid-template-areas: 
       "content"
       "image";
@@ -463,7 +519,7 @@ html {
   
   .about-title {
     font-size: clamp(1.25rem, 5vw, 1.5rem);
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--spacing-xs);
   }
   
   .about-subtitle {
@@ -474,8 +530,8 @@ html {
   .about-description {
     font-size: 0.85rem;
     line-height: 1.5;
-    margin-bottom: 1rem;
-    padding: 0 0.5rem;
+    margin-bottom: var(--spacing-sm);
+    padding: 0 var(--spacing-xs);
   }
   
   .about-button {
@@ -491,6 +547,96 @@ html {
   
   .about-button .bi-arrow-right {
     font-size: 0.9rem;
+  }
+}
+
+/* 9. DISPOSITIVI MOLTO PICCOLI (fino a 320px) */
+@media (max-width: 320px) {
+  .about-section {
+    padding: var(--spacing-sm) 0;
+  }
+  
+  .about-container {
+    padding: 0 var(--spacing-xs);
+  }
+  
+  .about-grid {
+    gap: var(--spacing-md);
+    grid-template-areas: 
+      "content"
+      "image";
+    grid-template-columns: 1fr;
+  }
+  
+  .about-content {
+    grid-area: content;
+    text-align: center;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-left: 0;
+    padding-top: 0;
+  }
+  
+  .about-image-wrapper {
+    grid-area: image;
+    min-height: 220px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  
+  .about-title {
+    font-size: 1.2rem;
+  }
+  
+  .about-description {
+    font-size: 0.8rem;
+    padding: 0;
+  }
+  
+  .about-button {
+    height: 40px;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.65rem;
+    max-width: 220px;
+    margin: 0 auto;
+    gap: 0.3rem;
+  }
+  
+  .about-button .bi-arrow-right {
+    font-size: 0.8rem;
+  }
+}
+
+/* 10. ORIENTAMENTO LANDSCAPE */
+@media (max-height: 600px) and (orientation: landscape) {
+  .about-section {
+    padding: var(--spacing-lg) 0;
+  }
+  
+  .about-image-wrapper {
+    min-height: 250px;
+  }
+  
+  .about-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+  
+  .about-description {
+    font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+    margin-bottom: var(--spacing-sm);
+  }
+}
+
+/* 11. DISPLAY AD ALTA DENSITÀ (Retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .about-section {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .about-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
   }
 }
 
@@ -514,6 +660,44 @@ html {
   animation: fadeInSlide 0.8s ease-out 0.4s both;
 }
 
+/* Utility classes per forzare i colori */
+.text-black {
+  color: var(--color-black) !important;
+}
+
+.text-muted {
+  color: var(--color-muted) !important;
+}
+
+.text-secondary {
+  color: var(--color-secondary) !important;
+}
+
+/* Prevenire overflow orizzontale */
+.about-container {
+  overflow-x: hidden;
+}
+
+/* Miglioramenti per touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .about-button:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  .about-image:hover .about-img {
+    transform: none;
+  }
+  
+  .about-button:active {
+    transform: scale(0.98);
+  }
+  
+  .about-button:active .bi-arrow-right {
+    transform: translateX(2px);
+  }
+}
+
 /* Animazioni typing */
 .typing-animation {
     position: relative;
@@ -525,19 +709,19 @@ html {
     display: inline-block;
     margin-left: 2px;
     animation: blink 1s infinite;
-    color: #b2ac88;
+    color: var(--color-salvia);
     font-weight: 300;
 }
 
 .about-title .cursor {
-    color: #b2ac88;
+    color: var(--color-salvia);
     font-size: 3.5rem;
     line-height: 1;
     vertical-align: middle;
 }
 
 .about-subtitle .cursor {
-    color: #888888;
+    color: var(--color-muted);
     font-size: 0.875rem;
     vertical-align: middle;
 }
@@ -575,29 +759,4 @@ html {
     .about-subtitle .cursor {
         font-size: 0.7rem;
     }
-}
-
-/* Prevenire overflow orizzontale */
-.about-container {
-  overflow-x: hidden;
-}
-
-/* Miglioramenti per touch devices */
-@media (hover: none) and (pointer: coarse) {
-  .about-button:hover {
-    transform: none;
-    box-shadow: none;
-  }
-  
-  .about-image:hover .about-img {
-    transform: none;
-  }
-  
-  .about-button:active {
-    transform: scale(0.98);
-  }
-  
-  .about-button:active .bi-arrow-right {
-    transform: translateX(2px);
-  }
 }

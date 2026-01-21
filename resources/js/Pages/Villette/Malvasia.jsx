@@ -139,10 +139,10 @@ const Malvasia = () => {
         <div className="villetta-hero-overlay"></div>
         <div className="villetta-hero-content text-center">
           <h1>
-            {translations.malvasia_hero_title || "Villetta Malvasia"}
+            {translations.malvasia_hero_title}
           </h1>
           <p className="subtitle">
-            {translations.malvasia_hero_subtitle || "Un'oasi immersa nella natura pugliese"}
+            {translations.malvasia_hero_subtitle}
           </p>
         </div>
       </section>
@@ -152,14 +152,14 @@ const Malvasia = () => {
         <div className="container">
           <div className="text-center mb-5">
             <h2 className="villette-title">
-              {translations.malvasia_caratteristiche_title || "Caratteristiche"}
+              {translations.malvasia_caratteristiche_title}
             </h2>
             <div className="villette-lines mx-auto">
               <span></span>
               <span></span>
             </div>
             <p className="villette-subtitle">
-              {translations.malvasia_caratteristiche_desc || "Tutto il comfort che desideri per la tua vacanza"}
+              {translations.malvasia_caratteristiche_desc}
             </p>
           </div>
 
@@ -171,7 +171,7 @@ const Malvasia = () => {
                     xmlns="http://www.w3.org/2000/svg"
                     width="50"
                     height="50"
-                    fill="#bfad89"
+                    fill="#8eb6b6"
                     className="bi bi-brightness-high"
                     viewBox="0 0 16 16"
                   >
@@ -179,10 +179,10 @@ const Malvasia = () => {
                   </svg>
                 </div>
                 <h4 className="card-title">
-                  {translations.malvasia_card1_title || "Ambiente Luminoso"}
+                  {translations.malvasia_card1_title}
                 </h4>
                 <p className="card-text">
-                  {translations.malvasia_card1_text || "Ambienti luminosi e spaziosi, arredati con cura per offrirti il massimo comfort durante il tuo soggiorno."}
+                  {translations.malvasia_card1_text}
                 </p>
               </div>
             </div>
@@ -194,7 +194,7 @@ const Malvasia = () => {
                     xmlns="http://www.w3.org/2000/svg"
                     width="50"
                     height="50"
-                    fill="#bfad89"
+                    fill="#8eb6b6"
                     className="bi bi-lamp"
                     viewBox="0 0 16 16"
                   >
@@ -206,7 +206,7 @@ const Malvasia = () => {
                   </svg>
                 </div>
                 <h4 className="card-title">
-                  {translations.malvasia_card2_title || "Servizi Inclusi"}
+                  {translations.malvasia_card2_title}
                 </h4>
                 <ul className="card-text list-unstyled mb-0">
                   {Array.from({ length: 7 }, (_, i) => (
@@ -228,7 +228,7 @@ const Malvasia = () => {
                     xmlns="http://www.w3.org/2000/svg"
                     width="50"
                     height="50"
-                    fill="#bfad89"
+                    fill="#8eb6b6"
                     className="bi bi-tree"
                     viewBox="0 0 16 16"
                   >
@@ -274,11 +274,10 @@ const Malvasia = () => {
             <div className="col-lg-6">
               <div className="text-content ps-lg-5">
                 <h3 className="mb-4">
-                  {translations.malvasia_title_esterni || "L'Esterno"}
+                  {translations.malvasia_title_esterni}
                 </h3>
                 <p className="mb-0 fs-5">
-                  {translations.malvasia_subtitle_esterni || 
-                    "La Villetta Malvasia si trova in una posizione privilegiata, circondata dalla tipica vegetazione mediterranea. Il giardino privato offre un angolo di pace perfetto per godersi il sole pugliese."}
+                  {translations.malvasia_subtitle_esterni}
                 </p>
               </div>
             </div>
@@ -298,11 +297,10 @@ const Malvasia = () => {
             <div className="col-lg-6">
               <div className="text-content pe-lg-5">
                 <h3 className="mb-4">
-                  {translations.malvasia_title_interni || "Gli Interni"}
+                  {translations.malvasia_title_interni}
                 </h3>
                 <p className="mb-0 fs-5">
-                  {translations.malvasia_subtitle_interni || 
-                    "Interni moderni e accoglienti, arredati con gusto e attenzione ai dettagli. Ogni ambiente è stato pensato per garantire il massimo comfort durante il vostro soggiorno."}
+                  {translations.malvasia_subtitle_interni}
                 </p>
               </div>
             </div>
@@ -313,18 +311,18 @@ const Malvasia = () => {
       <Testimonials />
 
       {/* GALLERIA FOTO POLAROID */}
-      <section className="py-5" style={{ background: 'linear-gradient(135deg, #f9f5f0 0%, #f2ede5 100%)' }}>
+      <section className="py-5">
         <div className="container">
           <div className="text-center mb-5">
             <h2 className="villette-title">
-              {translations.malvasia_foto_title || "Galleria Fotografica"}
+              {translations.malvasia_foto_title}
             </h2>
             <div className="villette-lines mx-auto">
               <span></span>
               <span></span>
             </div>
             <p className="villette-subtitle">
-              {translations.malvasia_foto_subtitle || "Scopri tutti gli angoli della Villetta Malvasia"}
+              {translations.malvasia_foto_subtitle}
             </p>
           </div>
 

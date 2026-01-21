@@ -1,7 +1,7 @@
 /* ===== Footer.css Moderno ed Elegante ===== */
 .footer-section {
     background: radial-gradient(circle at 50% 50%, #364247 0%, #364247 50%, #2d3438 100%);
-    color: #ffffff;
+    color: var(--color-primary);
     padding: 100px 0 40px;
     font-family: "Playfair Display", serif !important;
     position: relative;
@@ -20,7 +20,7 @@
     background-color: #ffffff;
     padding: 30px 35px;
     margin: -60px 15px 20px;
-    border-top: 4px solid #b2ac88;
+    border-top: 4px solid var(--color-salvia);
     border-radius: 12px;
     box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
     max-width: 350px;
@@ -34,7 +34,7 @@
 .footer-card:hover {
     transform: translateY(-8px) scale(1.02);
     box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
-    border-color: #7a8f6a;
+    border-color: var(--color-sage-hover);
 }
 
 .footer-card .logo-footer {
@@ -50,7 +50,7 @@
 .footer-card .footer-description {
     font-size: 0.95rem;
     line-height: 1.6;
-    color: #666666;
+    color: var(--color-secondary);
     margin-bottom: 15px;
     opacity: 0.9;
 }
@@ -60,7 +60,7 @@
     display: block;
     width: 60px;
     height: 3px;
-    background-color: #b2ac88;
+    background-color: var(--color-salvia);
     margin: 15px auto 0;
     border-radius: 2px;
     transition: width 0.3s ease, background-color 0.3s ease;
@@ -68,7 +68,7 @@
 
 .footer-card:hover .footer-description::after {
     width: 80px;
-    background-color: #7a8f6a;
+    background-color: var(--color-sage-hover);
 }
 
 /* Colonne standard del footer */
@@ -80,7 +80,7 @@
 .footer-col h3 {
     font-size: 1.3rem;
     margin-bottom: 20px;
-    color: #b2ac88;
+    color: var(--color-salvia);
     font-weight: 700;
     position: relative;
     padding-bottom: 10px;
@@ -93,7 +93,7 @@
     left: 0;
     width: 40px;
     height: 2px;
-    background: #b2ac88;
+    background: var(--color-salvia);
     transition: width 0.3s ease;
 }
 
@@ -122,7 +122,7 @@
     transform: translateY(-50%);
     width: 16px;
     height: 16px;
-    background-color: #b2ac88;
+    background-color: var(--color-salvia);
     mask-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></svg>');
     mask-repeat: no-repeat;
     mask-position: center;
@@ -130,12 +130,12 @@
 }
 
 .footer-col ul li:hover::before {
-    background-color: #7a8f6a;
+    background-color: var(--color-sage-hover);
     transform: translateY(-50%) translateX(3px);
 }
 
 .footer-col ul li a {
-    color: #ffffff;
+    color: var(--color-primary);
     text-decoration: none;
     transition: color 0.3s, transform 0.2s;
     display: inline-block;
@@ -143,7 +143,7 @@
 }
 
 .footer-col ul li a:hover {
-    color: #b2ac88;
+    color: var(--color-salvia);
     transform: translateX(4px);
 }
 
@@ -156,7 +156,7 @@
 
 .contact-list li {
     display: flex;
-    align-items: flex-start;
+    align-items: flex-start; /* Allinea dall'alto per multilinea */
     gap: 12px;
     margin-bottom: 16px;
     position: relative;
@@ -164,25 +164,25 @@
 }
 
 .contact-list li::before {
-    display: none;
+    display: none; /* Rimuove l'icona default per i contatti */
 }
 
 .contact-list svg {
     flex-shrink: 0;
     width: 20px;
     height: 20px;
-    fill: #b2ac88;
+    fill: var(--color-salvia);
     transition: all 0.3s ease;
-    margin-top: 2px;
+    margin-top: 2px; /* Allinea meglio con il testo */
 }
 
 .contact-list li:hover svg {
-    fill: #7a8f6a;
+    fill: var(--color-sage-hover);
     transform: scale(1.1);
 }
 
 .contact-list a {
-    color: #ffffff !important;
+    color: var(--color-primary) !important;
     text-decoration: none;
     opacity: 0.9;
     transition: color 0.3s ease, opacity 0.3s ease;
@@ -191,12 +191,12 @@
 }
 
 .contact-list li:hover a {
-    color: #b2ac88 !important;
+    color: var(--color-salvia) !important;
     opacity: 1;
 }
 
 .contact-list span {
-    color: #ffffff;
+    color: var(--color-primary);
     opacity: 0.9;
     transition: opacity 0.3s ease;
     line-height: 1.4;
@@ -205,6 +205,19 @@
 
 .contact-list li:hover span {
     opacity: 1;
+}
+
+/* Icone specifiche per i contatti */
+.contact-list .bi-geo-alt-fill {
+    color: var(--color-salvia);
+}
+
+.contact-list .bi-telephone-fill {
+    color: var(--color-salvia);
+}
+
+.contact-list .bi-envelope-fill {
+    color: var(--color-salvia);
 }
 
 .footer-divider {
@@ -218,7 +231,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 0.85rem;
-    color: #ffffff;
+    color: var(--color-primary);
     opacity: 0.7;
     flex-wrap: wrap;
     gap: 10px;
@@ -404,3 +417,63 @@
         height: 16px;
     }
 }
+
+/* Nuova variante colore per il footer (blu più elegante) */
+.footer-section.elegant-blue {
+    background: linear-gradient(135deg, #3a506b 0%, #2a3d5c 100%);
+}
+
+.footer-section.deep-teal {
+    background: linear-gradient(135deg, #2d5a73 0%, #1e455c 100%);
+}
+
+.footer-section.navy-gradient {
+    background: linear-gradient(135deg, #1a3c4f 0%, #0d2838 100%);
+}
+
+.footer-section.marine-blue {
+    background: linear-gradient(135deg, #2c3e50 0%, #1c2833 100%);
+}
+
+/* Variante opzionale per sfondi chiari */
+.footer-section.light-variant {
+    background: linear-gradient(135deg, #f9f7f3 0%, #f5f2ec 100%);
+    color: var(--color-secondary);
+}
+
+.footer-section.light-variant .footer-card {
+    background-color: #fff;
+    border-top: 4px solid var(--color-salvia);
+}
+
+.footer-section.light-variant .footer-col h3 {
+    color: var(--color-secondary);
+}
+
+.footer-section.light-variant .footer-col h3::after {
+    background: var(--color-salvia);
+}
+
+.footer-section.light-variant .footer-col ul li a {
+    color: var(--color-secondary);
+    opacity: 0.85;
+}
+
+.footer-section.light-variant .footer-col ul li a:hover {
+    color: var(--color-salvia);
+}
+
+.footer-section.light-variant .footer-col ul li::before {
+    background-color: var(--color-salvia);
+}
+
+.footer-section.light-variant .contact-list a,
+.footer-section.light-variant .contact-list span {
+    color: var(--color-secondary) !important;
+}
+
+.footer-section.light-variant .footer-bottom {
+    color: var(--color-secondary);
+    opacity: 0.7;
+}
+

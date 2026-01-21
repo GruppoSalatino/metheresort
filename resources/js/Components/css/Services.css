@@ -2,14 +2,14 @@
     padding: 100px 0;
     background-color: #ffffff;
     font-family: "Playfair Display", serif;
-    color: #666666;
+    color: var(--color-secondary);
     text-align: center;
 }
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
+    grid-template-columns: repeat(4, 1fr); /* Fisso 3 colonne */
+    gap: 40px; /* Gap più stretto */
     align-items: start;
     justify-items: center;
     max-width: 1200px;
@@ -22,18 +22,18 @@
     align-items: center;
     text-align: center;
     transition: transform 0.4s ease;
-    padding: 15px;
+    padding: 15px; /* Padding ridotto */
 }
 
 .service-item:hover {
-    transform: translateY(-8px);
+    transform: translateY(-8px); /* Alzamento ridotto */
 }
 
 .service-icon {
-    width: 90px;
+    width: 90px; /* Icone più piccole */
     height: 90px;
     border-radius: 50%;
-    background: rgba(178, 172, 136, 0.08);
+    background: rgba(197, 165, 114, 0.08);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -42,26 +42,26 @@
 }
 
 .service-item:hover .service-icon {
-    transform: scale(1.1);
-    background: rgba(178, 172, 136, 0.15);
+    transform: scale(1.1); /* Scala ridotta */
+    background: rgba(197, 165, 114, 0.15);
 }
 
 .service-icon svg {
-    width: 45px;
+    width: 45px; /* Icone SVG più piccole */
     height: 45px;
-    fill: #b2ac88;
+    fill: var(--color-salvia);
     transition: all 0.4s ease;
 }
 
 .service-item:hover .service-icon svg {
-    fill: #7a8f6a;
+    fill: var(--color-sage-hover);
     transform: scale(1.05);
 }
 
 .service-title {
-    font-size: 1.2rem;
+    font-size: 1.2rem; /* Titolo più piccolo */
     font-weight: 700;
-    color: #666666;
+    color: var(--color-secondary);
     margin-bottom: 12px;
     position: relative;
     padding-bottom: 10px;
@@ -73,7 +73,7 @@
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 25px;
+    width: 25px; /* Linea più corta */
     height: 2px;
     background: #A4C0D0;
     transition: width 0.3s ease;
@@ -84,14 +84,14 @@
 }
 
 .service-description {
-    font-size: 0.95rem;
+    font-size: 0.95rem; /* Testo più piccolo */
     line-height: 1.6;
-    color: #666666;
+    color: var(--color-secondary);
     opacity: 0.85;
-    max-width: 280px;
+    max-width: 280px; /* Limita la larghezza del testo */
 }
 
-/* Media Queries */
+/* Media Queries per mantenere 3 colonne finché possibile */
 @media (max-width: 1200px) {
     .services-section {
         padding: 80px 0;
@@ -128,7 +128,7 @@
     }
 
     .services-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, 1fr); /* Mantiene 3 colonne */
         gap: 30px;
         padding: 0 25px;
     }
@@ -154,9 +154,10 @@
     }
 }
 
+/* Solo quando proprio necessario passa a 2 colonne */
 @media (max-width: 768px) {
     .services-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr); /* Passa a 2 colonne */
         gap: 35px;
         padding: 0 20px;
     }
@@ -185,13 +186,14 @@
     }
 }
 
+/* Solo su mobile molto piccolo passa a 1 colonna */
 @media (max-width: 576px) {
     .services-section {
         padding: 60px 20px;
     }
 
     .services-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr; /* 1 colonna solo su mobile piccolo */
         gap: 40px;
         max-width: 400px;
         margin: 0 auto;
@@ -252,7 +254,7 @@
     }
 }
 
-/* Stili per la sezione header */
+/* Stili per la sezione header (opzionali) */
 .section-header {
     margin-bottom: 60px;
 }
@@ -260,7 +262,7 @@
 .section-header .subheading {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #7a8f6a;
+    color: var(--color-sage-hover);
     letter-spacing: 1.5px;
     text-transform: uppercase;
     margin-bottom: 12px;
@@ -269,11 +271,12 @@
 .section-header h2 {
     font-size: 2.5rem;
     font-weight: 800;
-    color: #666666;
+    color: var(--color-secondary);
     margin-bottom: 15px;
     line-height: 1.2;
 }
 
+/* Media query per header */
 @media (max-width: 992px) {
     .section-header h2 {
         font-size: 2.2rem;

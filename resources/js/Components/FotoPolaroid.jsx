@@ -110,7 +110,7 @@ const FotoPolaroid = () => {
               <div className="polaroid-caption">
                 <div className="polaroid-date">2024</div>
                 <div className="polaroid-stain">
-                  <i className="bi bi-camera2"></i>
+                  <i class="bi bi-camera2"></i>
                 </div>
               </div>
               <div className="polaroid-shadow"></div>

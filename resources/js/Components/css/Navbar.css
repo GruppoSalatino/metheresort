@@ -34,6 +34,7 @@
     top: 0;
     left: 0;
     width: 100%;
+    height: 90px;
     z-index: 999;
     font-family: "Playfair Display", serif;
     font-weight: 800;
@@ -46,11 +47,11 @@
 }
 
 #header.header-transparent {
-    background: rgba(178, 172, 136, 0.34);
+    background: var(--color-bg-transparent);
 }
 
 #header.header-scrolled {
-    background: #b2ac88 !important;
+    background: var(--color-bg-navbar) !important;
 }
 
 #header .navbar-brand img {
@@ -60,7 +61,7 @@
 
 #header .nav-link {
     font-size: 20px;
-    color: #ffffff !important;
+    color: var(--color-primary) !important;
     margin-left: 15px;
     transition: color 0.3s, background 0.3s;
 }
@@ -68,7 +69,7 @@
 #header .nav-link:hover,
 #header .nav-link:focus {
     text-decoration: none;
-    background: rgba(178, 172, 136, 0.15);
+    background: rgba(178, 172, 136, 0.15); /* Verde salvia con opacità */
     border-radius: 5px;
 }
 
@@ -87,15 +88,15 @@
         visibility: hidden;
         transition: all 0.3s ease;
         margin-top: 0.5rem;
-        background: rgba(255, 255, 255, 0.98);
-        color: #666666;
+        background: var(--color-bg-dropdown);
+        color: var(--color-secondary);
         border-radius: 5px;
         min-width: 200px;
     }
 
     #header .language-dropdown .dropdown-menu {
-        background-color: rgba(255, 255, 255, 0.98);
-        color: #666666;
+        background-color: var(--color-bg-dropdown);
+        color: var(--color-secondary);
         min-width: 120px;
     }
 }
@@ -135,7 +136,7 @@
     gap: 4px;
     font-size: 0.75rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--color-primary);
     cursor: pointer;
 }
 
@@ -143,21 +144,21 @@
     display: flex;
     align-items: center;
     font-weight: 700;
-    color: #666666;
+    color: var(--color-secondary);
     padding: 6px 12px;
     border-radius: 6px;
     transition: all 0.25s ease;
 }
 
 #header .language-dropdown .dropdown-item:hover {
-    background-color: #b2ac88;
-    color: #ffffff !important;
+    background-color: var(--color-accent);
+    color: var(--color-primary) !important;
     transform: translateX(2px);
 }
 
 #header .language-dropdown .dropdown-item.active {
-    background-color: #9e997b !important;
-    color: #ffffff !important;
+    background-color: var(--color-accent-hover) !important;
+    color: var(--color-primary) !important;
     font-weight: 800;
 }
 
@@ -165,12 +166,12 @@
    Offcanvas Mobile - VERSIONE PIÙ LARGA
 ============================== */
 .offcanvas {
-    background: #b2ac88;
-    color: #ffffff;
+    background: var(--color-bg-offcanvas);
+    color: var(--color-primary);
     backdrop-filter: blur(12px);
     font-family: "Playfair Display", serif;
-    width: 320px !important;
-    max-width: 90vw !important;
+    width: 320px !important; /* Larghezza fissa più ampia */
+    max-width: 90vw !important; /* Massimo 90% della viewport */
     height: 100vh;
     border-left: 1px solid rgba(255, 255, 255, 0.2);
     transition: transform 0.3s ease;
@@ -192,14 +193,14 @@
 }
 
 .offcanvas-title img {
-    height: 40px;
+    height: 40px; /* Logo leggermente più grande */
     max-width: 100%;
 }
 
 .offcanvas-header .btn-close {
     filter: invert(1);
     opacity: 0.8;
-    width: 36px;
+    width: 36px; /* Bottone più grande */
     height: 36px;
     background-size: 1rem;
     background-color: rgba(255, 255, 255, 0.1);
@@ -217,7 +218,7 @@
 }
 
 .offcanvas-body {
-    padding: 1.5rem 1.5rem 2rem;
+    padding: 1.5rem 1.5rem 2rem; /* Più padding per più spazio */
     display: flex;
     flex-direction: column;
     height: calc(100vh - 80px);
@@ -234,7 +235,7 @@
     align-items: center;
     gap: 8px;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--color-primary);
     cursor: pointer;
     padding: 1rem;
     border-radius: 8px;
@@ -260,9 +261,10 @@
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
+
 .offcanvas .language-dropdown-mobile .dropdown-item {
     padding: 0.9rem 1.5rem;
-    color: #666666;
+    color: var(--color-secondary);
     font-weight: 700;
     border-radius: 6px;
     transition: all 0.25s ease;
@@ -270,14 +272,14 @@
 }
 
 .offcanvas .language-dropdown-mobile .dropdown-item:hover {
-    background-color: #b2ac88;
-    color: #ffffff !important;
+    background-color: var(--color-accent); /* Verde salvia */
+    color: var(--color-primary) !important;
     transform: translateX(8px);
 }
 
 .offcanvas .language-dropdown-mobile .dropdown-item.active {
-    background-color: #9e997b;
-    color: #ffffff !important;
+    background-color: var(--color-accent-hover); /* Verde salvia più scuro */
+    color: var(--color-primary) !important;
     font-weight: 800;
 }
 
@@ -290,9 +292,9 @@
 }
 
 .offcanvas .nav-link {
-    font-size: 1.1rem !important;
-    color: #ffffff !important;
-    padding: 1rem 1.2rem !important;
+    font-size: 1.1rem !important; /* Testo più grande */
+    color: var(--color-primary) !important;
+    padding: 1rem 1.2rem !important; /* Più padding */
     border-radius: 8px;
     transition: all 0.3s ease;
     font-weight: 700;
@@ -302,7 +304,7 @@
 .offcanvas .nav-link:hover,
 .offcanvas .nav-link:focus {
     background-color: rgba(255, 255, 255, 0.15);
-    color: #ffffff !important;
+    color: var(--color-primary) !important;
     transform: translateX(8px);
     border-color: rgba(255, 255, 255, 0.2);
 }
@@ -318,11 +320,11 @@
 }
 
 .offcanvas .dropdown-item {
-    padding: 1rem 1.5rem;
-    color: #666666;
+    padding: 1rem 1.5rem; /* Più padding */
+    color: var(--color-secondary);
     text-decoration: none;
     transition: all 0.3s ease;
-    font-size: 1rem !important;
+    font-size: 1rem !important; /* Testo più grande */
     font-weight: 600;
     display: flex;
     align-items: center;
@@ -331,9 +333,9 @@
 }
 
 .offcanvas .dropdown-item:hover {
-    color: #ffffff;
-    background-color: #b2ac88;
-    border-left: 3px solid #9e997b;
+    color: var(--color-primary);
+    background-color: var(--color-accent); /* Verde salvia */
+    border-left: 3px solid var(--color-accent-hover); /* Verde salvia più scuro */
     transform: translateX(8px);
     padding-left: 1.8rem;
 }
@@ -355,8 +357,8 @@
 }
 
 .btn-accent {
-    background-color: #b2ac88;
-    color: #ffffff;
+    background-color: var(--color-accent); /* Verde salvia */
+    color: var(--color-primary);
     font-weight: 700;
     border-radius: 6px;
     padding: 0.4rem 0.9rem;
@@ -368,18 +370,18 @@
 }
 
 .btn-accent:hover {
-    background-color: #9e997b;
-    color: #ffffff;
+    background-color: var(--color-accent-hover); /* Verde salvia più scuro */
+    color: var(--color-primary);
     transform: translateY(-2px);
 }
 
 .offcanvas .btn-accent {
-    background-color: #b2ac88;
-    color: #ffffff;
+    background-color: var(--color-accent); /* Verde salvia */
+    color: var(--color-primary);
     font-weight: 700;
-    border-radius: 10px;
-    padding: 1rem 1.5rem;
-    font-size: 1.05rem;
+    border-radius: 10px; /* Più arrotondato */
+    padding: 1rem 1.5rem; /* Più grande */
+    font-size: 1.05rem; /* Testo più grande */
     transition: all 0.3s ease;
     animation: jump 2s infinite;
     width: 100%;
@@ -391,14 +393,14 @@
 }
 
 .offcanvas .btn-accent:hover {
-    background-color: #9e997b;
-    color: #ffffff;
+    background-color: var(--color-accent-hover); /* Verde salvia più scuro */
+    color: var(--color-primary);
     transform: translateY(-3px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 /* ==============================
-   BREAKPOINTS
+   BREAKPOINTS COMPLETI
 ============================== */
 @media (max-width: 1440px) {
     #header {
@@ -443,10 +445,12 @@
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
+    /* Language dropdown rimane visibile nella navbar */
     #header .language-dropdown {
         display: flex !important;
     }
 
+    /* Bottone prenota visibile */
     #header .btn-accent {
         display: inline-block !important;
     }
@@ -511,9 +515,14 @@
     }
 }
 
+/* ==============================
+   BREAKPOINTS OTTIMIZZATI PER OFFCANVAS LARGA
+============================== */
+
+/* Tablet (768px - 991px) */
 @media (max-width: 991px) {
     .offcanvas {
-        width: 340px !important;
+        width: 340px !important; /* Ancora più larga su tablet */
         max-width: 340px !important;
     }
     
@@ -552,6 +561,7 @@
     }
 }
 
+/* Tablet e mobile vertical */
 @media (max-width: 768px) {
     #header {
         padding: 0.8rem 1rem;
@@ -585,8 +595,55 @@
         font-size: 0.85rem !important;
         padding: 0.6rem 0.8rem;
     }
+    .dropdown-menu.show {
+        min-width: 180px;
+        font-size: 0.8rem;
+    }
 }
 
+/* Mobile Large (576px - 767px) */
+@media (max-width: 767px) {
+    .offcanvas {
+        width: 320px !important;
+        max-width: 90vw !important;
+    }
+    
+    .offcanvas-header {
+        padding: 1.2rem 1.2rem;
+        min-height: 80px;
+    }
+    
+    .offcanvas-title img {
+        height: 40px;
+    }
+    
+    .offcanvas-header .btn-close {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .offcanvas-body {
+        padding: 1.5rem 1.2rem 2rem;
+    }
+    
+    .offcanvas .nav-link {
+        font-size: 1.1rem !important;
+        padding: 1rem 1.2rem !important;
+    }
+    
+    .offcanvas .dropdown-item {
+        padding: 1rem 1.5rem;
+        font-size: 1rem !important;
+    }
+    
+    .offcanvas .btn-accent {
+        padding: 1rem 1.5rem;
+        font-size: 1.05rem;
+        margin-top: 1.5rem;
+    }
+}
+
+/* Mobile Landscape e piccoli tablet */
 @media (max-width: 576px) {
     #header {
         padding: 0.7rem 0.8rem;
@@ -619,6 +676,49 @@
     }
 }
 
+/* Mobile Medium (480px - 575px) */
+@media (max-width: 575px) {
+    .offcanvas {
+        width: 300px !important;
+        max-width: 90vw !important;
+    }
+    
+    .offcanvas-header {
+        padding: 1rem 1.2rem;
+        min-height: 75px;
+    }
+    
+    .offcanvas-title img {
+        height: 38px;
+    }
+    
+    .offcanvas-header .btn-close {
+        width: 34px;
+        height: 34px;
+    }
+    
+    .offcanvas-body {
+        padding: 1.2rem 1.2rem 1.8rem;
+    }
+    
+    .offcanvas .nav-link {
+        font-size: 1.05rem !important;
+        padding: 0.9rem 1.1rem !important;
+    }
+    
+    .offcanvas .dropdown-item {
+        padding: 0.9rem 1.3rem;
+        font-size: 0.95rem !important;
+    }
+    
+    .offcanvas .btn-accent {
+        padding: 0.9rem 1.3rem;
+        font-size: 1rem;
+        margin-top: 1.2rem;
+    }
+}
+
+/* Mobile portrait medio */
 @media (max-width: 480px) {
     #header {
         padding: 0.6rem 0.7rem;
@@ -649,6 +749,49 @@
     }
 }
 
+/* Mobile Small (375px - 479px) */
+@media (max-width: 479px) {
+    .offcanvas {
+        width: 280px !important;
+        max-width: 90vw !important;
+    }
+    
+    .offcanvas-header {
+        padding: 0.9rem 1rem;
+        min-height: 70px;
+    }
+    
+    .offcanvas-title img {
+        height: 36px;
+    }
+    
+    .offcanvas-header .btn-close {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .offcanvas-body {
+        padding: 1rem 1rem 1.5rem;
+    }
+    
+    .offcanvas .nav-link {
+        font-size: 1rem !important;
+        padding: 0.8rem 1rem !important;
+    }
+    
+    .offcanvas .dropdown-item {
+        padding: 0.8rem 1.1rem;
+        font-size: 0.9rem !important;
+    }
+    
+    .offcanvas .btn-accent {
+        padding: 0.8rem 1.2rem;
+        font-size: 0.95rem;
+        margin-top: 1rem;
+    }
+}
+
+/* Mobile piccolo */
 @media (max-width: 375px) {
     #header {
         padding: 0.5rem 0.6rem;
@@ -680,6 +823,51 @@
     }
 }
 
+/* Mobile Extra Small (320px - 374px) */
+@media (max-width: 374px) {
+    .offcanvas {
+        width: 260px !important;
+        max-width: 90vw !important;
+    }
+    
+    .offcanvas-header {
+        padding: 0.8rem 0.9rem;
+        min-height: 65px;
+    }
+    
+    .offcanvas-title img {
+        height: 34px;
+    }
+    
+    .offcanvas-header .btn-close {
+        width: 30px;
+        height: 30px;
+        background-size: 0.9rem;
+    }
+    
+    .offcanvas-body {
+        padding: 0.9rem 0.9rem 1.2rem;
+    }
+    
+    .offcanvas .nav-link {
+        font-size: 0.95rem !important;
+        padding: 0.7rem 0.9rem !important;
+    }
+    
+    .offcanvas .dropdown-item {
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem !important;
+    }
+    
+    .offcanvas .btn-accent {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+        margin-top: 0.8rem;
+        animation: jump 2.5s infinite;
+    }
+}
+
+/* Mobile molto piccolo */
 @media (max-width: 320px) {
     #header {
         padding: 0.4rem 0.5rem;
@@ -746,4 +934,49 @@
     .btn-accent {
         animation: jump-mobile 2.5s infinite;
     }
+}
+
+/* ==============================
+   Miglioramento accessibilità
+============================== */
+#header .nav-link:focus-visible,
+.offcanvas .nav-link:focus-visible,
+.btn-accent:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* ==============================
+   Migliore contrasto per testo secondario
+============================== */
+#header .dropdown-item,
+.offcanvas .language-dropdown-mobile .dropdown-item,
+.mobile-dropdown-menu .dropdown-item {
+    color: #1a3c4f; /* Forza colore secondario per contrasto ottimale */
+}
+
+/* ==============================
+   Scrollbar personalizzata per offcanvas
+============================== */
+.offcanvas-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.offcanvas-body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.offcanvas-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+.offcanvas-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Smooth scrolling per iOS */
+.offcanvas-body {
+    -webkit-overflow-scrolling: touch;
 }

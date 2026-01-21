@@ -1,7 +1,46 @@
+/* RESET CONTAINER PER GRID */
+.container {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (min-width: 576px) {
+    .container {
+        max-width: 540px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1320px;
+    }
+}
+
 /* SEZIONE PRINCIPALE */
 .villette-section {
     padding: 5rem 0;
-    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%) !important;
+    background: var(--color-gradient-bg) !important;
     font-family: "Playfair Display", serif;
     position: relative;
     overflow: hidden;
@@ -31,7 +70,7 @@
 .villette-title {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #666666;
+    color: var(--color-secondary);
     margin-bottom: 1rem;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -50,7 +89,7 @@
 .villette-lines span:first-child {
     width: 180px;
     height: 4px;
-    background: linear-gradient(90deg, transparent, #8eb6b6, transparent) !important;
+    background: linear-gradient(90deg, transparent, var(--color-azzurro), transparent) !important;
     border-radius: 2px;
 }
 
@@ -61,13 +100,13 @@
     border-radius: 2px;
 }
 
-/* CARD STYLES */
+/* CARD STYLES - SEMPLIFICATO */
 .villette-card {
     display: flex;
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    background-color: #ffffff;
+    background-color: var(--color-white);
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease !important;
     position: relative;
@@ -75,9 +114,9 @@
     border: 1px solid rgba(142, 182, 182, 0.1);
     width: 100%;
     margin-bottom: 1.5rem;
-    opacity: 1 !important;
-    transform: none !important;
-    visibility: visible !important;
+    opacity: 1 !important; /* RIMOSSO opacity: 0 */
+    transform: none !important; /* RIMOSSO transform iniziale */
+    visibility: visible !important; /* GARANTISCE VISIBILITÀ */
 }
 
 .villette-card::before {
@@ -100,7 +139,7 @@
 .villette-img {
     display: block;
     width: 100%;
-    padding-top: 75%;
+    padding-top: 75%; /* Aspect ratio 4:3 */
     background-size: cover;
     background-position: center;
     position: relative;
@@ -158,7 +197,7 @@
     font-size: 1.4rem;
     margin-bottom: 1rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--color-black);
     position: relative;
     padding-bottom: 0.5rem;
 }
@@ -171,7 +210,7 @@
     transform: translateX(-50%);
     width: 0;
     height: 2px;
-    background: #8eb6b6;
+    background: var(--color-azzurro);
     transition: width 0.4s ease 0.2s;
 }
 
@@ -181,17 +220,17 @@
 
 .villette-text h3 a {
     text-decoration: none;
-    color: #1a1a1a;
+    color: var(--color-black);
     transition: color 0.3s ease;
 }
 
 .villette-text h3 a:hover {
-    color: #8eb6b6;
+    color: var(--color-azzurro);
 }
 
 .villette-text p {
     font-size: 1rem;
-    color: #888888;
+    color: var(--color-gray);
     margin-bottom: 1.5rem;
     flex-grow: 1;
     line-height: 1.7;
@@ -214,7 +253,7 @@
     font-weight: 500;
     font-size: 0.875rem;
     color: #fff !important;
-    background-color: #8eb6b6;
+    background-color: var(--color-azzurro);
     text-decoration: none;
     transition: all 0.3s ease;
     border: none;
@@ -255,7 +294,7 @@
 }
 
 .villette-link:hover {
-    background-color: #5a8a8a;
+    background-color: var(--color-azzurro-hover);
     color: #fff !important;
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(142, 182, 182, 0.25);
@@ -280,6 +319,15 @@
     .villette-text {
         padding: 2.5rem 2rem;
     }
+    
+    /* Centra le ultime 2 card su desktop */
+    .row .col-lg-4:nth-child(4),
+    .row .col-lg-4:nth-child(5) {
+        width: 33.333%;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
 }
 
 /* Desktop (992px - 1399px) */
@@ -290,6 +338,11 @@
     
     .villette-title {
         font-size: 2.5rem;
+    }
+    
+    /* 3 colonne su desktop */
+    .row .col-lg-4 {
+        width: 33.333%;
     }
 }
 
@@ -409,7 +462,7 @@
     }
     
     .villette-link:active {
-        background-color: #5a8a8a;
+        background-color: var(--color-azzurro-hover);
         transform: scale(0.98);
     }
     
