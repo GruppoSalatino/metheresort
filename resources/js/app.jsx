@@ -19,6 +19,7 @@ const resolvePage = async (name) => {
     return module.default;
 };
 
+
 // ID GA4
 const GA_ID = "G-78FL2822XF"; // sostituisci con la tua chiave GA4
 
