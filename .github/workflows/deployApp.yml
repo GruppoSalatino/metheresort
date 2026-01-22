@@ -1,7 +1,5 @@
-# ⚡ Nome del workflow
-name: "⚡ Deploy Produzione"
+name: "🚀 Deploy Sito Resort to FTP"
 
-# ▶️ Trigger
 on:
   push:
     branches: [ "dev" ]
@@ -10,93 +8,33 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
 
     steps:
-      # =====================================================
-      # 1️⃣ CLONE REPOSITORY
-      # =====================================================
+      # 1️⃣ Checkout repository
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # =====================================================
-      # 2️⃣ BUILD FRONTEND (VITE)
-      # =====================================================
-      - name: ⚡ Build Assets
+      # 2️⃣ Install Node dependencies + build con npx
+      - name: 📦 Install Node & Build
         run: |
-          npm ci
-          npm run build
-          echo "✅ Build frontend completata"
+          npm install
+          npx vite build
 
-      # =====================================================
-      # 3️⃣ SETUP PHP + COMPOSER
-      # =====================================================
-      - name: 🐘 Setup PHP
-        uses: shivammathur/setup-php@v2
+      # 3️⃣ Install Composer dependencies
+      - name: 📦 Install Composer deps
+        uses: php-actions/composer@v6
         with:
-          php-version: '8.2'
-          tools: composer
-          coverage: none
+          php_version: "8.2"
+          version: "2"
 
-      # =====================================================
-      # 4️⃣ INSTALL DIPENDENZE PHP
-      # =====================================================
-      - name: 📦 Composer Install
-        run: |
-          composer install \
-            --no-dev \
-            --optimize-autoloader \
-            --no-scripts
-          echo "✅ Composer install completato"
-
-      # =====================================================
-      # 5️⃣ DEPLOY FTP (CON ESCLUSIONI)
-      # =====================================================
-      - name: 🚀 Upload FTP (ottimizzato)
+      # 4️⃣ Deploy tutta la root Laravel
+      - name: 🚀 Deploy Sito via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: test.metheresort.it
           username: metheres
           password: ${{ secrets.FTP_PASSWORD }}
-
-          # Directory locale
+          protocol: ftp
           local-dir: ./
-
-          # Directory remota
-          server-dir: /test.metheresort.it/
-
-          # ❌ CARTELLE E FILE IGNORATI (DEPLOY VELOCE)
-          exclude: |
-            **/.git*
-            **/.github/**
-            **/node_modules/**
-            **/vendor/**
-            **/storage/**
-            **/tests/**
-            **/docs/**
-            **/.env
-            **/.editorconfig
-            **/.vscode/**
-            **/.idea/**
-            **/*.log
-            **/README.md
-            **/package-lock.json
-            **/package.json
-
-          # Sicurezza: non cancellare file remoti
-          dangerous-clean-slate: false
-
-      # =====================================================
-      # 6️⃣ INFO FINALI
-      # =====================================================
-      - name: 📋 Post Deploy Info
-        run: |
-          echo "🎉 DEPLOY COMPLETATO!"
-          echo ""
-          echo "🔧 SE SERVE, ESEGUI SUL SERVER:"
-          echo "php artisan key:generate --force"
-          echo "php artisan config:clear"
-          echo "php artisan cache:clear"
-          echo "chmod -R 775 storage bootstrap/cache"
-          echo ""
-          echo "🌐 https://test.metheresort.it"
+          server-dir: /test.metheresort.it/  # root del sito
+          security: strict
