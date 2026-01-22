@@ -1,48 +1,37 @@
-# ⚡ Nome del workflow (visibile su GitHub Actions)
+# ⚡ Nome del workflow
 name: "⚡ Deploy Produzione"
 
-# ▶️ Quando parte il deploy
+# ▶️ Trigger
 on:
-  # Parte automaticamente quando fai push sul branch dev
   push:
     branches: [ "dev" ]
-
-  # Permette di avviarlo manualmente da GitHub
   workflow_dispatch:
 
-# 🧩 Job principale
 jobs:
   deploy:
-    # Sistema operativo del runner
     runs-on: ubuntu-latest
-
-    # Timeout massimo del job
     timeout-minutes: 10
 
     steps:
       # =====================================================
-      # 1️⃣ CLONE DEL REPOSITORY
+      # 1️⃣ CLONE REPOSITORY
       # =====================================================
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
       # =====================================================
-      # 2️⃣ BUILD FRONTEND (VITE / NPM)
+      # 2️⃣ BUILD FRONTEND (VITE)
       # =====================================================
       - name: ⚡ Build Assets
         run: |
-          # Installa le dipendenze Node in modo pulito
           npm ci
-
-          # Compila assets (Vite / Laravel Mix)
           npm run build
-
           echo "✅ Build frontend completata"
 
       # =====================================================
       # 3️⃣ SETUP PHP + COMPOSER
       # =====================================================
-      - name: 🐘 Setup PHP 8.2
+      - name: 🐘 Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
@@ -50,7 +39,7 @@ jobs:
           coverage: none
 
       # =====================================================
-      # 4️⃣ INSTALLAZIONE DIPENDENZE PHP (LARAVEL)
+      # 4️⃣ INSTALL DIPENDENZE PHP
       # =====================================================
       - name: 📦 Composer Install
         run: |
@@ -58,45 +47,56 @@ jobs:
             --no-dev \
             --optimize-autoloader \
             --no-scripts
-
-          echo "✅ Dipendenze PHP installate"
+          echo "✅ Composer install completato"
 
       # =====================================================
-      # 5️⃣ DEPLOY FTP
+      # 5️⃣ DEPLOY FTP (CON ESCLUSIONI)
       # =====================================================
-      - name: 🚀 Upload su FTP
+      - name: 🚀 Upload FTP (ottimizzato)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          # Host FTP
           server: test.metheresort.it
-
-          # Username FTP
           username: metheres
-
-          # Password presa dai Secrets GitHub
           password: ${{ secrets.FTP_PASSWORD }}
 
-          # Directory locale da caricare
+          # Directory locale
           local-dir: ./
 
-          # Directory remota (root del sito)
+          # Directory remota
           server-dir: /test.metheresort.it/
 
-          # Evita cancellazioni accidentali
+          # ❌ CARTELLE E FILE IGNORATI (DEPLOY VELOCE)
+          exclude: |
+            **/.git*
+            **/.github/**
+            **/node_modules/**
+            **/vendor/**
+            **/storage/**
+            **/tests/**
+            **/docs/**
+            **/.env
+            **/.editorconfig
+            **/.vscode/**
+            **/.idea/**
+            **/*.log
+            **/README.md
+            **/package-lock.json
+            **/package.json
+
+          # Sicurezza: non cancellare file remoti
           dangerous-clean-slate: false
 
       # =====================================================
-      # 6️⃣ MESSAGGIO FINALE
+      # 6️⃣ INFO FINALI
       # =====================================================
       - name: 📋 Post Deploy Info
         run: |
-          echo "🎉 DEPLOY COMPLETATO CON SUCCESSO!"
+          echo "🎉 DEPLOY COMPLETATO!"
           echo ""
-          echo "🔧 SE IL SITO VA IN ERRORE 500, ESEGUI SUL SERVER:"
+          echo "🔧 SE SERVE, ESEGUI SUL SERVER:"
           echo "php artisan key:generate --force"
-          echo "php artisan migrate --force"
           echo "php artisan config:clear"
           echo "php artisan cache:clear"
           echo "chmod -R 775 storage bootstrap/cache"
           echo ""
-          echo "🌐 URL: https://test.metheresort.it"
+          echo "🌐 https://test.metheresort.it"
