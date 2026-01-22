@@ -1,82 +1,102 @@
-name: "⚡ Deploy Veloce a Produzione"
+# ⚡ Nome del workflow (visibile su GitHub Actions)
+name: "⚡ Deploy Produzione"
 
+# ▶️ Quando parte il deploy
 on:
+  # Parte automaticamente quando fai push sul branch dev
   push:
     branches: [ "dev" ]
+
+  # Permette di avviarlo manualmente da GitHub
   workflow_dispatch:
 
+# 🧩 Job principale
 jobs:
   deploy:
+    # Sistema operativo del runner
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+
+    # Timeout massimo del job
+    timeout-minutes: 10
 
     steps:
-      # 1️⃣ Checkout codice
-      - name: 📥 Checkout codice
+      # =====================================================
+      # 1️⃣ CLONE DEL REPOSITORY
+      # =====================================================
+      - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ Setup Node.js
-      - name: ⚡ Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      # 3️⃣ Build Vite
-      - name: 🏗️ Build Assets Vite
+      # =====================================================
+      # 2️⃣ BUILD FRONTEND (VITE / NPM)
+      # =====================================================
+      - name: ⚡ Build Assets
         run: |
-          npm ci --silent
-          npm run build
-          echo "✅ Build completato in public/build/"
-          ls -la public/build/
+          # Installa le dipendenze Node in modo pulito
+          npm ci
 
-      # 4️⃣ Setup PHP
-      - name: 🐘 Setup PHP
+          # Compila assets (Vite / Laravel Mix)
+          npm run build
+
+          echo "✅ Build frontend completata"
+
+      # =====================================================
+      # 3️⃣ SETUP PHP + COMPOSER
+      # =====================================================
+      - name: 🐘 Setup PHP 8.2
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
+          tools: composer
+          coverage: none
 
-      # 5️⃣ Install Composer
-      - name: 📦 Install Composer Dependencies
+      # =====================================================
+      # 4️⃣ INSTALLAZIONE DIPENDENZE PHP (LARAVEL)
+      # =====================================================
+      - name: 📦 Composer Install
         run: |
-          composer install --no-dev --optimize-autoloader --quiet
+          composer install \
+            --no-dev \
+            --optimize-autoloader \
+            --no-scripts
 
-      # 6️⃣ Configura .env
-      - name: 🔑 Configura Environment
-        run: |
-          if [ ! -f ".env" ]; then
-            echo "⚠️  .env non trovato, creo da esempio"
-            cp .env.example .env
-            echo "APP_ENV=production" >> .env
-            echo "APP_DEBUG=false" >> .env
-            echo "APP_URL=https://test.metheresort.it" >> .env
-          fi
+          echo "✅ Dipendenze PHP installate"
 
-      # 7️⃣ Deploy FTP
-      - name: 🚀 Upload al Server
+      # =====================================================
+      # 5️⃣ DEPLOY FTP
+      # =====================================================
+      - name: 🚀 Upload su FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
+          # Host FTP
           server: test.metheresort.it
-          username: metheres
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          local-dir: ./
-          server-dir: /test.metheresort.it/
-          state-name: .ftp-deploy-state
-          log-level: normal
 
-      # 8️⃣ Istruzioni post-deploy
-      - name: 📋 Istruzioni per fix errori
+          # Username FTP
+          username: metheres
+
+          # Password presa dai Secrets GitHub
+          password: ${{ secrets.FTP_PASSWORD }}
+
+          # Directory locale da caricare
+          local-dir: ./
+
+          # Directory remota (root del sito)
+          server-dir: /test.metheresort.it/
+
+          # Evita cancellazioni accidentali
+          dangerous-clean-slate: false
+
+      # =====================================================
+      # 6️⃣ MESSAGGIO FINALE
+      # =====================================================
+      - name: 📋 Post Deploy Info
         run: |
-          echo "✅ Deploy completato!"
+          echo "🎉 DEPLOY COMPLETATO CON SUCCESSO!"
           echo ""
-          echo "🔧 SE IL SITO DA' ERRORE 500:"
-          echo "1. Connettiti al server via SSH/FTP"
-          echo "2. Assicurati che .env esista e sia configurato"
-          echo "3. Esegui questi comandi nella root del sito:"
+          echo "🔧 SE IL SITO VA IN ERRORE 500, ESEGUI SUL SERVER:"
+          echo "php artisan key:generate --force"
+          echo "php artisan migrate --force"
+          echo "php artisan config:clear"
+          echo "php artisan cache:clear"
+          echo "chmod -R 775 storage bootstrap/cache"
           echo ""
-          echo "   php artisan key:generate --force"
-          echo "   chmod -R 775 storage bootstrap/cache"
-          echo "   php artisan config:clear"
-          echo "   php artisan cache:clear"
-          echo ""
-          echo "📱 Visita: https://test.metheresort.it"
+          echo "🌐 URL: https://test.metheresort.it"
