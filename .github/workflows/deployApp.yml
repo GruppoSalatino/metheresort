@@ -49,14 +49,19 @@ jobs:
           echo "📁 Contenuto della cartella public/build:"
           ls -la public/build/
           
-          # Verifica che il manifest esista
-          if [ -f "public/build/manifest.json" ]; then
-            echo "✅ Manifest.json generato correttamente"
+          # Verifica che il manifest esista (Vite 6+ lo mette in .vite/manifest.json)
+          if [ -f "public/build/.vite/manifest.json" ]; then
+            echo "✅ Manifest.json generato correttamente in .vite/"
+            # Copia il manifest nella root per compatibilità
+            cp public/build/.vite/manifest.json public/build/manifest.json
+            echo "📊 Dimensione manifest: $(wc -l < public/build/manifest.json) linee"
+          elif [ -f "public/build/manifest.json" ]; then
+            echo "✅ Manifest.json generato correttamente nella root"
             echo "📊 Dimensione manifest: $(wc -l < public/build/manifest.json) linee"
           else
-            echo "❌ ERRORE: Manifest.json non generato!"
-            echo "📁 Files in public/build:"
-            ls -la public/build/ || true
+            echo "❌ ERRORE: Manifest.json non trovato!"
+            echo "📁 Cerca ricorsivamente:"
+            find public/build -name "*.json" -type f
             exit 1
           fi
           
