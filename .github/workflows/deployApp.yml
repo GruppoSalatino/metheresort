@@ -5,6 +5,10 @@ on:
     branches: [ "dev" ]
   workflow_dispatch:
 
+env:
+  NODE_VERSION: '22.16.0'
+  PHP_VERSION: '8.2.30'
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -13,22 +17,151 @@ jobs:
       # 1️⃣ Checkout repository
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
-
-      # 2️⃣ Install Node dependencies + build con npx
-      - name: 📦 Install Node & Build
-        run: |
-          npm install
-          npx vite build
-
-      # 3️⃣ Install Composer dependencies
-      - name: 📦 Install Composer deps
-        uses: php-actions/composer@v6
         with:
-          php_version: "8.2"
-          version: "2"
+          fetch-depth: 0
 
-      # 4️⃣ Deploy tutta la root Laravel
-      - name: 🚀 Deploy Sito via FTP
+      # 2️⃣ Setup Node.js
+      - name: ⚙️ Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      # 3️⃣ Install Node dependencies con cache
+      - name: 📦 Install Node Dependencies
+        run: |
+          npm ci --silent --no-audit --prefer-offline
+          
+      # 4️⃣ Build assets in modalità produzione
+      - name: 🏗️ Build Assets for Production
+        run: |
+          # Pulisci cache e build precedenti
+          rm -rf public/build
+          rm -rf node_modules/.vite
+          
+          # Imposta variabile d'ambiente per produzione
+          export NODE_ENV=production
+          
+          # Esegui il build
+          npm run build
+          
+          # Verifica che il build sia stato creato correttamente
+          echo "📁 Contenuto della cartella public/build:"
+          ls -la public/build/
+          
+          # Verifica che il manifest esista
+          if [ -f "public/build/manifest.json" ]; then
+            echo "✅ Manifest.json generato correttamente"
+            echo "📊 Dimensione manifest: $(wc -l < public/build/manifest.json) linee"
+          else
+            echo "❌ ERRORE: Manifest.json non generato!"
+            echo "📁 Files in public/build:"
+            ls -la public/build/ || true
+            exit 1
+          fi
+          
+          # Verifica che non ci siano riferimenti a localhost nei file buildati
+          echo "🔍 Verifica riferimenti a localhost:"
+          if grep -r "localhost:5173" public/build/ --include="*.js" --include="*.css"; then
+            echo "⚠️  ATTENZIONE: Trovati riferimenti a localhost nei file buildati!"
+            exit 1
+          else
+            echo "✅ Nessun riferimento a localhost trovato"
+          fi
+
+      # 5️⃣ Setup PHP
+      - name: ⚙️ Setup PHP ${{ env.PHP_VERSION }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql, fileinfo, tokenizer
+          tools: composer:v2
+          coverage: none
+
+      # 6️⃣ Cache Composer dependencies
+      - name: 💾 Cache Composer dependencies
+        uses: actions/cache@v3
+        with:
+          path: vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      # 7️⃣ Install Composer dependencies (senza dev)
+      - name: 📦 Install Composer Dependencies (Production)
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts
+          
+      # 8️⃣ Setup ambiente Laravel per produzione
+      - name: ⚙️ Setup Laravel Production Environment
+        run: |
+          # Copia .env.example se .env non esiste (per build)
+          if [ ! -f ".env" ]; then
+            cp .env.example .env
+          fi
+          
+          # Configura variabili per produzione (solo per build)
+          echo "APP_ENV=production" >> .env
+          echo "APP_DEBUG=false" >> .env
+          
+          # Pulisci cache configurazione
+          php artisan config:clear || true
+          php artisan route:clear || true
+          php artisan view:clear || true
+
+      # 9️⃣ Escludi file non necessari per produzione
+      - name: 🧹 Cleanup files non necessari
+        run: |
+          # Rimuovi directory non necessarie per il deploy
+          rm -rf node_modules
+          rm -rf vendor/aws
+          rm -rf vendor/composer
+          rm -rf vendor/doctrine
+          rm -rf vendor/egulias
+          rm -rf vendor/fakerphp
+          rm -rf vendor/fruitcake
+          rm -rf vendor/hamcrest
+          rm -rf vendor/laravel
+          rm -rf vendor/league
+          rm -rf vendor/mockery
+          rm -rf vendor/monolog
+          rm -rf vendor/myclabs
+          rm -rf vendor/nesbot
+          rm -rf vendor/nikic
+          rm -rf vendor/paragonie
+          rm -rf vendor/phar-io
+          rm -rf vendor/phpunit
+          rm -rf vendor/psr
+          rm -rf vendor/psy
+          rm -rf vendor/ramsey
+          rm -rf vendor/scrivo
+          rm -rf vendor/sebastian
+          rm -rf vendor/swiftmailer
+          rm -rf vendor/symfony
+          rm -rf vendor/tijsverkoyen
+          rm -rf vendor/vlucas
+          rm -rf vendor/voku
+          
+          # Pulisci altri file non necessari
+          rm -rf .github
+          rm -rf .git
+          rm -rf .editorconfig
+          rm -rf .styleci.yml
+          rm -rf .php_cs.dist
+          rm -rf package-lock.json
+          rm -rf composer.lock
+          rm -rf vite.config.js
+          rm -rf postcss.config.js
+          rm -rf tailwind.config.js
+          
+          # Mantieni solo i file necessari
+          echo "📁 Struttura finale prima del deploy:"
+          find . -type f -name "*.php" | head -20
+          echo "..."
+          du -sh .
+
+      # 🔟 Deploy via FTP
+      - name: 🚀 Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: test.metheresort.it
@@ -36,5 +169,30 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           local-dir: ./
-          server-dir: /test.metheresort.it/  # root del sito
+          server-dir: /test.metheresort.it/
           security: strict
+          exclude: |
+            **/.git*
+            **/.github/*
+            **/node_modules/**
+            **/tests/**
+            **/*.md
+            **/*.log
+            **/.env.example
+            **/vite.config.js
+            **/*.config.js
+          log-level: verbose
+
+      # 🔢 Post-deploy actions (opzionale)
+      - name: 📝 Post-deploy Summary
+        run: |
+          echo "✅ Deploy completato con successo!"
+          echo "📅 Data: $(date)"
+          echo "🌐 Ambiente: Production"
+          echo "🔗 URL: https://test.metheresort.it"
+          echo ""
+          echo "📊 Build Info:"
+          echo "- Node: ${{ env.NODE_VERSION }}"
+          echo "- PHP: ${{ env.PHP_VERSION }}"
+          echo "- APP_ENV: production"
+          echo "- APP_DEBUG: false"
