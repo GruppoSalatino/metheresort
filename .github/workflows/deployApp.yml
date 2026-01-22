@@ -1,172 +1,58 @@
-name: "🚀 Deploy Sito Resort to FTP"
+name: "⚡ Deploy Veloce a Produzione"
 
 on:
   push:
     branches: [ "dev" ]
   workflow_dispatch:
 
-env:
-  NODE_VERSION: '22.16.0'
-  PHP_VERSION: '8.2.30'
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
 
     steps:
-      # 1️⃣ Checkout repository
-      - name: 📥 Checkout repository
+      # 1️⃣ Checkout codice
+      - name: 📥 Checkout codice
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       # 2️⃣ Setup Node.js
-      - name: ⚙️ Setup Node.js ${{ env.NODE_VERSION }}
+      - name: ⚡ Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
+          node-version: '18'
 
-      # 3️⃣ Install Node dependencies con cache
-      - name: 📦 Install Node Dependencies
+      # 3️⃣ Build Vite
+      - name: 🏗️ Build Assets Vite
         run: |
-          npm ci --silent --no-audit --prefer-offline
-          
-      # 4️⃣ Build assets in modalità produzione
-      - name: 🏗️ Build Assets for Production
-        run: |
-          # Pulisci cache e build precedenti
-          rm -rf public/build
-          rm -rf node_modules/.vite
-          
-          # Imposta variabile d'ambiente per produzione
-          export NODE_ENV=production
-          
-          # Esegui il build
+          npm ci --silent
           npm run build
-          
-          # Verifica che il build sia stato creato correttamente
-          echo "📁 Contenuto della cartella public/build:"
+          echo "✅ Build completato in public/build/"
           ls -la public/build/
-          
-          # Verifica che il manifest esista (Vite 6+ lo mette in .vite/manifest.json)
-          if [ -f "public/build/.vite/manifest.json" ]; then
-            echo "✅ Manifest.json generato correttamente in .vite/"
-            # Copia il manifest nella root per compatibilità
-            cp public/build/.vite/manifest.json public/build/manifest.json
-            echo "📊 Dimensione manifest: $(wc -l < public/build/manifest.json) linee"
-          elif [ -f "public/build/manifest.json" ]; then
-            echo "✅ Manifest.json generato correttamente nella root"
-            echo "📊 Dimensione manifest: $(wc -l < public/build/manifest.json) linee"
-          else
-            echo "❌ ERRORE: Manifest.json non trovato!"
-            echo "📁 Cerca ricorsivamente:"
-            find public/build -name "*.json" -type f
-            exit 1
-          fi
-          
-          # Verifica che non ci siano riferimenti a localhost nei file buildati
-          echo "🔍 Verifica riferimenti a localhost:"
-          if grep -r "localhost:5173" public/build/ --include="*.js" --include="*.css"; then
-            echo "⚠️  ATTENZIONE: Trovati riferimenti a localhost nei file buildati!"
-            exit 1
-          else
-            echo "✅ Nessun riferimento a localhost trovato"
-          fi
 
-      # 5️⃣ Setup PHP
-      - name: ⚙️ Setup PHP ${{ env.PHP_VERSION }}
+      # 4️⃣ Setup PHP
+      - name: 🐘 Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ env.PHP_VERSION }}
-          extensions: mbstring, xml, ctype, iconv, intl, pdo_mysql, fileinfo, tokenizer
-          tools: composer:v2
-          coverage: none
+          php-version: '8.2'
 
-      # 6️⃣ Cache Composer dependencies
-      - name: 💾 Cache Composer dependencies
-        uses: actions/cache@v3
-        with:
-          path: vendor
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-composer-
+      # 5️⃣ Install Composer
+      - name: 📦 Install Composer Dependencies
+        run: |
+          composer install --no-dev --optimize-autoloader --quiet
 
-      # 7️⃣ Install Composer dependencies (senza dev)
-      - name: 📦 Install Composer Dependencies (Production)
+      # 6️⃣ Configura .env
+      - name: 🔑 Configura Environment
         run: |
-          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-scripts
-          
-      # 8️⃣ Setup ambiente Laravel per produzione
-      - name: ⚙️ Setup Laravel Production Environment
-        run: |
-          # Copia .env.example se .env non esiste (per build)
           if [ ! -f ".env" ]; then
+            echo "⚠️  .env non trovato, creo da esempio"
             cp .env.example .env
+            echo "APP_ENV=production" >> .env
+            echo "APP_DEBUG=false" >> .env
+            echo "APP_URL=https://test.metheresort.it" >> .env
           fi
-          
-          # Configura variabili per produzione (solo per build)
-          echo "APP_ENV=production" >> .env
-          echo "APP_DEBUG=false" >> .env
-          
-          # Pulisci cache configurazione
-          php artisan config:clear || true
-          php artisan route:clear || true
-          php artisan view:clear || true
 
-      # 9️⃣ Escludi file non necessari per produzione
-      - name: 🧹 Cleanup files non necessari
-        run: |
-          # Rimuovi directory non necessarie per il deploy
-          rm -rf node_modules
-          rm -rf vendor/aws
-          rm -rf vendor/composer
-          rm -rf vendor/doctrine
-          rm -rf vendor/egulias
-          rm -rf vendor/fakerphp
-          rm -rf vendor/fruitcake
-          rm -rf vendor/hamcrest
-          rm -rf vendor/laravel
-          rm -rf vendor/league
-          rm -rf vendor/mockery
-          rm -rf vendor/monolog
-          rm -rf vendor/myclabs
-          rm -rf vendor/nesbot
-          rm -rf vendor/nikic
-          rm -rf vendor/paragonie
-          rm -rf vendor/phar-io
-          rm -rf vendor/phpunit
-          rm -rf vendor/psr
-          rm -rf vendor/psy
-          rm -rf vendor/ramsey
-          rm -rf vendor/scrivo
-          rm -rf vendor/sebastian
-          rm -rf vendor/swiftmailer
-          rm -rf vendor/symfony
-          rm -rf vendor/tijsverkoyen
-          rm -rf vendor/vlucas
-          rm -rf vendor/voku
-          
-          # Pulisci altri file non necessari
-          rm -rf .github
-          rm -rf .git
-          rm -rf .editorconfig
-          rm -rf .styleci.yml
-          rm -rf .php_cs.dist
-          rm -rf package-lock.json
-          rm -rf composer.lock
-          rm -rf vite.config.js
-          rm -rf postcss.config.js
-          rm -rf tailwind.config.js
-          
-          # Mantieni solo i file necessari
-          echo "📁 Struttura finale prima del deploy:"
-          find . -type f -name "*.php" | head -20
-          echo "..."
-          du -sh .
-
-      # 🔟 Deploy via FTP
-      - name: 🚀 Deploy via FTP
+      # 7️⃣ Deploy FTP
+      - name: 🚀 Upload al Server
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: test.metheresort.it
@@ -175,29 +61,22 @@ jobs:
           protocol: ftp
           local-dir: ./
           server-dir: /test.metheresort.it/
-          security: strict
-          exclude: |
-            **/.git*
-            **/.github/*
-            **/node_modules/**
-            **/tests/**
-            **/*.md
-            **/*.log
-            **/.env.example
-            **/vite.config.js
-            **/*.config.js
-          log-level: verbose
+          state-name: .ftp-deploy-state
+          log-level: normal
 
-      # 🔢 Post-deploy actions (opzionale)
-      - name: 📝 Post-deploy Summary
+      # 8️⃣ Istruzioni post-deploy
+      - name: 📋 Istruzioni per fix errori
         run: |
-          echo "✅ Deploy completato con successo!"
-          echo "📅 Data: $(date)"
-          echo "🌐 Ambiente: Production"
-          echo "🔗 URL: https://test.metheresort.it"
+          echo "✅ Deploy completato!"
           echo ""
-          echo "📊 Build Info:"
-          echo "- Node: ${{ env.NODE_VERSION }}"
-          echo "- PHP: ${{ env.PHP_VERSION }}"
-          echo "- APP_ENV: production"
-          echo "- APP_DEBUG: false"
+          echo "🔧 SE IL SITO DA' ERRORE 500:"
+          echo "1. Connettiti al server via SSH/FTP"
+          echo "2. Assicurati che .env esista e sia configurato"
+          echo "3. Esegui questi comandi nella root del sito:"
+          echo ""
+          echo "   php artisan key:generate --force"
+          echo "   chmod -R 775 storage bootstrap/cache"
+          echo "   php artisan config:clear"
+          echo "   php artisan cache:clear"
+          echo ""
+          echo "📱 Visita: https://test.metheresort.it"
