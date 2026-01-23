@@ -10,6 +10,10 @@ export default defineConfig({
         }),
         react(),
     ],
+    build: {
+        manifest: true,
+        outDir: 'public/build',
+    },
     server: {
         watch: {
             usePolling: true, // Aiuta su Windows se ci sono problemi di file system
