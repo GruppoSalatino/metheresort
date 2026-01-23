@@ -153,6 +153,11 @@
     "file": "assets/logo-methe-resort-DrZq66MU.png",
     "src": "public/images/logo-methe-resort.png"
   },
+  "resources/css/app.css": {
+    "file": "assets/app-BEJ4O08J.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
   "resources/i18n/de/welcome.json": {
     "file": "assets/welcome-QLkpNpwD.js",
     "name": "welcome",

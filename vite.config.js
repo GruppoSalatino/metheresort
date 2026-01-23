@@ -7,16 +7,12 @@ export default defineConfig({
         laravel({
             input: ['resources/js/app.jsx', 'resources/css/app.css'],
             refresh: true,
+            buildDirectory: 'build', // <- forza il manifest in public/build
         }),
         react(),
     ],
     build: {
-        manifest: true,
-        outDir: 'public/build',
-    },
-    server: {
-        watch: {
-            usePolling: true, // Aiuta su Windows se ci sono problemi di file system
-        },
+        outDir: 'public/build',  // <- qui metti tutto in public/build
+        emptyOutDir: true,       // <- pulisce la cartella prima di build
     },
 });
