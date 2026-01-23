@@ -10,23 +10,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1️⃣ Checkout repository
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # 2️⃣ Install Composer dependencies
+      # Composer install
       - name: 📦 Install Composer deps
         run: composer install --no-dev --optimize-autoloader
 
-      # 3️⃣ Install Node dependencies
-      - name: 📦 Install Node dependencies
-        run: npm ci
+      # Node install + build
+      - name: 📦 Install Node & Build
+        run: |
+          npm ci
+          npm run build
 
-      # 4️⃣ Build assets Vite per produzione
-      - name: ⚡ Build Vite assets
-        run: npm run build
-
-      # 5️⃣ Deploy tutta la root Laravel via FTP
+      # Deploy completo via FTP
       - name: 🚀 Deploy Sito via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -34,6 +31,11 @@ jobs:
           username: metheres
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
-          local-dir: ./       # cartella locale da caricare
-          server-dir: /test.metheresort.it/  # root del sito sul server
+          local-dir: ./            # tutto il progetto
+          server-dir: /test.metheresort.it/
           security: strict
+          exclude: |
+            node_modules
+            .github
+            tests
+            resources/js
