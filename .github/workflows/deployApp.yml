@@ -13,17 +13,16 @@ jobs:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      # Composer install
-      - name: 📦 Install Composer deps
-        run: composer install --no-dev --optimize-autoloader
-
-      # Node install + build
       - name: 📦 Install Node & Build
         run: |
           npm ci
           npm run build
 
-      # Deploy completo via FTP
+      - name: 📦 Install Composer deps
+        uses: php-actions/composer@v6
+        with:
+          php_version: "8.2"
+
       - name: 🚀 Deploy Sito via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -31,6 +30,9 @@ jobs:
           username: metheres
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
-          local-dir: ./            # tutto il progetto
+          local-dir: ./  # pubblica tutta la root del progetto
           server-dir: /test.metheresort.it/
-          security: strict
+          exclude: |
+            node_modules
+            resources/js
+            resources/css
