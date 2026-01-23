@@ -34,8 +34,3 @@ jobs:
           local-dir: ./            # tutto il progetto
           server-dir: /test.metheresort.it/
           security: strict
-          exclude: |
-            node_modules
-            .github
-            tests
-            resources/js
