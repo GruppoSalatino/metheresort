@@ -30,5 +30,13 @@ jobs:
           username: metheres
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
+<<<<<<< HEAD
           local-dir: ./  # pubblica tutta la root del progetto
           server-dir: /test.metheresort.it/
+=======
+          local-dir: ./
+          server-dir: /test.metheresort.it/  # root del sito
+          security: strict
+
+          
+>>>>>>> febc6a1a (Modifica sito)
