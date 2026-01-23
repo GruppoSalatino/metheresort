@@ -32,7 +32,3 @@ jobs:
           protocol: ftp
           local-dir: ./  # pubblica tutta la root del progetto
           server-dir: /test.metheresort.it/
-          exclude: |
-            node_modules
-            resources/js
-            resources/css
