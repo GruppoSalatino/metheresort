@@ -52,6 +52,7 @@ jobs:
 
       - name: ⚡ Build Frontend
         run: |
+          npm ci
           npm run build
           echo "✅ Build completato"
 
