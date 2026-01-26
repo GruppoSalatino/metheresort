@@ -273,7 +273,7 @@ const Primitivo = () => {
 
           <div className="row align-items-center mb-5">
             <div className="col-lg-6 mb-4 mb-lg-0">
-              <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
+              <div className="image-wrapper overflow-hidden shadow-lg">
                 <img
                   src="/images/primitivo/01-thb.jpg"
                   alt="Villetta Primitivo esterno"
@@ -297,7 +297,7 @@ const Primitivo = () => {
 
           <div className="row align-items-center flex-lg-row-reverse">
             <div className="col-lg-6 mb-4 mb-lg-0">
-              <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
+              <div className="image-wrapper overflow-hidden shadow-lg">
                 <img
                   src="/images/primitivo/03-thb.jpg"
                   alt="Villetta Primitivo interno"
