@@ -132,51 +132,65 @@ const Eventi = () => {
     return '20:00';
   };
 
+  const normalizeDate = (date) => {
+    const d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    return d;
+  };
+
+
   // Funzione per ottenere il colore del badge in base allo stato
   const getEventBadgeColor = (event) => {
+    // EVENTO PASSATO (priorità massima)
+    if (event.date && normalizeDate(event.date) < normalizeDate(new Date())) {
+      return 'eventi-past-badge';
+    }
+
+    // EVENTO IN ARRIVO (manuale)
     if (event.status === 'in_arrivo') return 'eventi-upcoming-badge';
+
     if (event.is_featured) return 'eventi-featured-badge';
-    
+
     if (!event.date) return 'eventi-scheduled-badge';
-    
-    const eventDate = new Date(event.date);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    
-    const eventDateMidnight = new Date(eventDate);
-    eventDateMidnight.setHours(0, 0, 0, 0);
-    
-    const diffDays = Math.floor((eventDateMidnight - today) / (1000 * 60 * 60 * 24));
-    
-    if (diffDays <= 0) return 'eventi-today-badge';
-    if (diffDays === 1) return 'eventi-soon-badge';
+
+    const diffDays =
+      (normalizeDate(event.date) - normalizeDate(new Date())) /
+      (1000 * 60 * 60 * 24);
+
+    if (diffDays === 0) return 'eventi-today-badge';
     if (diffDays <= 3) return 'eventi-soon-badge';
     if (diffDays <= 7) return 'eventi-upcoming-badge';
+
     return 'eventi-scheduled-badge';
   };
 
+
   // Funzione per ottenere il testo del badge
   const getEventBadgeText = (event) => {
+    // EVENTO PASSATO (priorità massima)
+    if (event.date && normalizeDate(event.date) < normalizeDate(new Date())) {
+      return 'Passato';
+    }
+
+    // EVENTO IN ARRIVO (manuale)
     if (event.status === 'in_arrivo') return 'Prossimamente';
+
     if (event.is_featured) return 'In Evidenza';
-    
+
     if (!event.date) return 'Pianificato';
-    
-    const eventDate = new Date(event.date);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    
-    const eventDateMidnight = new Date(eventDate);
-    eventDateMidnight.setHours(0, 0, 0, 0);
-    
-    const diffDays = Math.floor((eventDateMidnight - today) / (1000 * 60 * 60 * 24));
-    
-    if (diffDays <= 0) return 'Oggi';
+
+    const diffDays =
+      (normalizeDate(event.date) - normalizeDate(new Date())) /
+      (1000 * 60 * 60 * 24);
+
+    if (diffDays === 0) return 'Oggi';
     if (diffDays === 1) return 'Domani';
     if (diffDays <= 3) return 'Prossimamente';
     if (diffDays <= 7) return 'In Arrivo';
+
     return 'Pianificato';
   };
+
 
   // Funzione per ottenere l'icona in base al tipo di evento
   const getEventIcon = (type) => {

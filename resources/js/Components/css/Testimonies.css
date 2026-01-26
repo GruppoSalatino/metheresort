@@ -1,7 +1,7 @@
 /* ===================== Testimonianze Section ===================== */
 .testimony-section {
     padding: 80px 20px;
-    background-color: var(--color-primary);
+    background-color: #f4f9fc;
     font-family: "Playfair Display", serif;
 }
 
@@ -29,14 +29,14 @@
 .testimonials-lines span:first-child {
   width: 180px;
   height: 4px;
-  background: linear-gradient(90deg, transparent, var(--color-salvia), transparent);
+  background: linear-gradient(90deg, transparent, var(--color-azzurro), transparent);
   border-radius: 2px;
 }
 
 .testimonials-lines span:last-child {
   width: 120px;
   height: 3px;
-  background: linear-gradient(90deg, transparent, var(--color-salvia), transparent);
+  background: linear-gradient(90deg, transparent, rgba(142, 182, 182, 0.5), transparent);
   border-radius: 2px;
 }
 

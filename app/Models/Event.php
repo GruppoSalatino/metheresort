@@ -31,7 +31,7 @@ class Event extends Model
 
     protected $casts = [
         'date' => 'date',
-        'time' => 'datetime',
+        'time' => 'string',
         'max_attendees' => 'integer',
         'price' => 'decimal:2',
         'is_featured' => 'boolean',

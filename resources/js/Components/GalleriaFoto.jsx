@@ -1,8 +1,8 @@
-// src/Components/FotoPolaroid.jsx
+// src/Components/GalleriaFoto.jsx
 import React, { useState, useEffect, useRef } from "react";
-import './css/FotoPolaroid.css';
+import './css/GalleriaFoto.css';
 
-const FotoPolaroid = () => {
+const GalleriaFoto = () => {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const galleryRef = useRef(null);
@@ -60,98 +60,95 @@ const FotoPolaroid = () => {
     });
   }, []);
 
-  // Calcola rotazioni casuali ma bilanciate
-  const getRotation = (index) => {
-    const rotations = [-4, -2, 1, -3, 2, -1, 3, 0, -2];
-    return rotations[index % rotations.length];
-  };
-
-  // Gestione click fuori dalla lightbox
-  const handleLightboxClick = (e) => {
-    if (e.target.classList.contains('lightbox') || 
-        e.target.classList.contains('lightbox-close')) {
-      closeLightbox();
-    }
+  // Navigazione lightbox
+  const navigateLightbox = (direction) => {
+    setSelectedIndex((prevIndex) => {
+      const newIndex = prevIndex + direction;
+      if (newIndex < 0) return images.length - 1;
+      if (newIndex >= images.length) return 0;
+      return newIndex;
+    });
   };
 
   return (
-    <section className="foto-polaroid">
-      <div className="polaroid-header text-center">
-        <h2 data-i18n="foto_title">{translations.foto_title}</h2>
-        <div className="polaroid-lines">
-          <span></span>
-          <span></span>
-        </div>
-        <p className="polaroid-subtitle" data-i18n="foto_subtitle">{translations.foto_subtitle}</p>
-      </div>
-
-      <div className="polaroid-gallery" ref={galleryRef}>
-        {images.map((src, index) => (
-          <div 
-            className={`polaroid ${hoveredIndex === index ? 'hovered' : ''} ${selectedIndex === index ? 'selected' : ''}`}
-            style={{
-              '--rotation': `${getRotation(index)}deg`,
-              '--delay': `${index * 0.1}s`,
-              '--x-pos': `${(index % 3) * 33}%`,
-              '--y-pos': `${Math.floor(index / 3) * 40}%`
-            }}
-            key={index}
-            onMouseEnter={() => setHoveredIndex(index)}
-            onMouseLeave={() => setHoveredIndex(null)}
-            onClick={() => openLightbox(index)}
-          >
-            <div className="polaroid-inner">
-              <img
-                src={src}
-                alt={`Foto ${index + 1}`}
-                loading="lazy"
-                className="polaroid-image"
-              />
-              <div className="polaroid-caption">
-                <div className="polaroid-date">2024</div>
-                <div className="polaroid-stain">
-                  <i class="bi bi-camera2"></i>
-                </div>
-              </div>
-              <div className="polaroid-shadow"></div>
-            </div>
-            <div className="polaroid-glow"></div>
+    <section className="py-5">
+      <div className="container">
+        <div className="text-center mb-5">
+          <h2 className="galleria-foto-title">
+            {translations.foto_title || "Galleria Fotografica"}
+          </h2>
+          <div className="galleria-foto-lines mx-auto">
+            <span></span>
+            <span></span>
           </div>
-        ))}
-        
-        {/* Elementi decorativi */}
-        <div className="decorative-element decor-1"></div>
-        <div className="decorative-element decor-2"></div>
-        <div className="decorative-element decor-3"></div>
+          <p className="galleria-foto-subtitle">
+            {translations.foto_subtitle || "Scopri la bellezza della nostra struttura attraverso le immagini"}
+          </p>
+        </div>
+
+        {/* Galleria Foto */}
+        <div className="galleria-foto-container">
+          {images.map((src, index) => (
+            <div 
+              className="galleria-foto-item"
+              style={{
+                '--delay': `${index * 0.1}s`
+              }}
+              key={index}
+              onClick={() => openLightbox(index)}
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(null)}
+            >
+              <div className="galleria-foto-inner">
+                <img
+                  src={src}
+                  alt={`Casa vacanze - Foto ${index + 1}`}
+                  loading="lazy"
+                  className="galleria-foto-image"
+                />
+                <div className="galleria-foto-caption">
+                  <div className="galleria-foto-date">Foto {index + 1}</div>
+                  <div className="galleria-foto-icon">
+                    <i className="bi bi-camera2"></i>
+                  </div>
+                </div>
+                <div className="galleria-foto-shadow"></div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Lightbox */}
       {selectedIndex !== null && (
         <div 
-          className="polaroid-lightbox lightbox" 
-          onClick={handleLightboxClick}
+          className="galleria-foto-lightbox" 
+          onClick={(e) => {
+            if (e.target.classList.contains('galleria-foto-lightbox')) closeLightbox();
+          }}
         >
-          <button className="lightbox-close" onClick={closeLightbox}>
+          <button className="galleria-foto-lightbox-close" onClick={closeLightbox}>
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
           </button>
           
-          <div className="lightbox-content">
+          <div className="galleria-foto-lightbox-content">
             <img 
               src={images[selectedIndex]} 
-              alt={`Foto ${selectedIndex + 1}`}
-              className="lightbox-image"
+              alt={`Casa vacanze - Foto ${selectedIndex + 1}`}
+              className="galleria-foto-lightbox-image"
             />
           </div>
           
-          <div className="lightbox-navigation">
+          {/* Navigazione lightbox */}
+          <div className="galleria-foto-lightbox-navigation">
             <button 
-              className="nav-btn prev-btn"
+              className="galleria-foto-lightbox-btn galleria-foto-lightbox-prev"
               onClick={(e) => {
                 e.stopPropagation();
-                setSelectedIndex((selectedIndex - 1 + images.length) % images.length);
+                navigateLightbox(-1);
               }}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -159,15 +156,15 @@ const FotoPolaroid = () => {
               </svg>
             </button>
             
-            <div className="image-counter">
+            <div className="galleria-foto-lightbox-counter">
               {selectedIndex + 1} / {images.length}
             </div>
             
             <button 
-              className="nav-btn next-btn"
+              className="galleria-foto-lightbox-btn galleria-foto-lightbox-next"
               onClick={(e) => {
                 e.stopPropagation();
-                setSelectedIndex((selectedIndex + 1) % images.length);
+                navigateLightbox(1);
               }}
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -181,4 +178,4 @@ const FotoPolaroid = () => {
   );
 };
 
-export default FotoPolaroid;
+export default GalleriaFoto;

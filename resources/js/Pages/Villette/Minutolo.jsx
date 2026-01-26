@@ -149,22 +149,23 @@ const Minutolo = () => {
       </section>
 
       {/* CARDS CARATTERISTICHE */}
-      <section className="villetta-services py-5" style={{ background: 'linear-gradient(135deg, #f9f5f0 0%, #f2ede5 100%)' }}>
+      <section className="villetta-services py-5">
         <div className="container">
           <div className="text-center mb-5">
             <h2 className="villette-title">
-              {translations.minutolo_caratteristiche_title || "Caratteristiche"}
+              {translations.minutolo_caratteristiche_title}
             </h2>
             <div className="villette-lines mx-auto">
               <span></span>
               <span></span>
             </div>
             <p className="villette-subtitle">
-              {translations.minutolo_caratteristiche_desc || "Tutto il comfort che desideri per la tua vacanza"}
+              {translations.minutolo_caratteristiche_desc}
             </p>
           </div>
 
           <div className="row g-4 justify-content-center">
+            {/* CARD 1 */}
             <div className="col-md-6 col-lg-4">
               <div className="villetta-card text-center h-100">
                 <div className="card-icon mb-3">
@@ -172,7 +173,7 @@ const Minutolo = () => {
                     xmlns="http://www.w3.org/2000/svg"
                     width="50"
                     height="50"
-                    fill="#bfad89"
+                    fill="#8eb6b6"
                     className="bi bi-brightness-high"
                     viewBox="0 0 16 16"
                   >
@@ -180,22 +181,23 @@ const Minutolo = () => {
                   </svg>
                 </div>
                 <h4 className="card-title">
-                  {translations.minutolo_card1_title || "Ambiente Luminoso"}
+                  {translations.minutolo_card1_title}
                 </h4>
                 <p className="card-text">
-                  {translations.minutolo_card1_text || "Ambienti luminosi e spaziosi, arredati con cura per offrirti il massimo comfort durante il tuo soggiorno."}
+                  {translations.minutolo_card1_text}
                 </p>
               </div>
             </div>
 
+            {/* CARD 2 - Con margini ridotti */}
             <div className="col-md-6 col-lg-4">
-              <div className="villetta-card text-center h-100">
-                <div className="card-icon mb-3">
+              <div className="villetta-card text-center h-100 d-flex flex-column">
+                <div className="card-icon mb-2"> {/* Ridotto da mb-3 a mb-2 */}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="50"
                     height="50"
-                    fill="#bfad89"
+                    fill="#8eb6b6"
                     className="bi bi-lamp"
                     viewBox="0 0 16 16"
                   >
@@ -206,22 +208,25 @@ const Minutolo = () => {
                     <path d="M6.493 12.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.3 1.3 0 0 0-.37.265.3.3 0 0 0-.052.075l-.001.004-.004.01V14l.002.008.016.033a.6.6 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.6.6 0 0 0 .146-.15l.015-.033L12 14v-.004a.3.3 0 0 0-.057-.09 1.3 1.3 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465s-2.462-.172-3.34-.465c-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411" />
                   </svg>
                 </div>
-                <h4 className="card-title">
-                  {translations.minutolo_card2_title || "Servizi Inclusi"}
+                <h4 className="card-title mb-3"> {/* Aggiunto mb-3 per consistenza */}
+                  {translations.minutolo_card2_title}
                 </h4>
-                <ul className="card-text list-unstyled mb-0">
-                  {Array.from({ length: 7 }, (_, i) => (
-                    <li key={i} className="mb-1">
-                      • {translations[`minutolo_card2_item${i + 1}`] || 
-                        ["Wi-Fi gratuito", "Aria condizionata", "TV satellitare", 
-                         "Cucina attrezzata", "Bagno privato", "Terrazzo", 
-                         "Parcheggio privato"][i]}
-                    </li>
-                  ))}
-                </ul>
+                <div className="card-text mt-auto"> {/* mt-auto per spingere il contenuto verso l'alto */}
+                  <ul className="list-unstyled mb-0">
+                    {Array.from({ length: 7 }, (_, i) => (
+                      <li key={i} className="py-1"> {/* Cambiato da mb-1 a py-1 per spazi uniformi */}
+                        • {translations[`minutolo_card2_item${i + 1}`] || 
+                          ["Wi-Fi gratuito", "Aria condizionata", "TV satellitare", 
+                          "Cucina attrezzata", "Bagno privato", "Terrazzo", 
+                          "Parcheggio privato"][i]}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
 
+            {/* CARD 3 */}
             <div className="col-md-6 col-lg-4">
               <div className="villetta-card text-center h-100">
                 <div className="card-icon mb-3">
@@ -229,7 +234,7 @@ const Minutolo = () => {
                     xmlns="http://www.w3.org/2000/svg"
                     width="50"
                     height="50"
-                    fill="#bfad89"
+                    fill="#8eb6b6"
                     className="bi bi-tree"
                     viewBox="0 0 16 16"
                   >
@@ -249,7 +254,7 @@ const Minutolo = () => {
       </section>
 
       {/* INTERNI / ESTERNI */}
-      <section className="villetta-image-text py-5" style={{ background: 'linear-gradient(135deg, #fdfaf6 0%, #f9f6f1 100%)' }}>
+      <section className="villetta-image-text py-5">
         <div className="container">
           <div className="text-center mb-5">
             <h2 className="villette-title">
@@ -263,7 +268,7 @@ const Minutolo = () => {
 
           <div className="row align-items-center mb-5">
             <div className="col-lg-6 mb-4 mb-lg-0">
-              <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
+              <div className="image-wrapper overflow-hidden shadow-lg">
                 <img
                   src="/images/minutolo/10-thb.jpg"
                   alt="Villetta Minutolo esterno"
@@ -287,7 +292,7 @@ const Minutolo = () => {
 
           <div className="row align-items-center flex-lg-row-reverse">
             <div className="col-lg-6 mb-4 mb-lg-0">
-              <div className="image-wrapper rounded-4 overflow-hidden shadow-lg">
+              <div className="image-wrapper overflow-hidden shadow-lg">
                 <img
                   src="/images/minutolo/02-thb.jpg"
                   alt="Villetta Minutolo interno"
@@ -313,48 +318,48 @@ const Minutolo = () => {
 
       <Testimonials />
 
-      {/* GALLERIA FOTO POLAROID */}
-      <section className="py-5" style={{ background: 'linear-gradient(135deg, #f9f5f0 0%, #f2ede5 100%)' }}>
+      {/* GALLERIA FOTO VILLETTA */}
+      <section className="py-5">
         <div className="container">
           <div className="text-center mb-5">
             <h2 className="villette-title">
-              {translations.minutolo_foto_title || "Galleria Fotografica"}
+              {translations.minutolo_foto_title}
             </h2>
             <div className="villette-lines mx-auto">
               <span></span>
               <span></span>
             </div>
             <p className="villette-subtitle">
-              {translations.minutolo_foto_subtitle || "Scopri tutti gli angoli della Villetta Minutolo"}
+              {translations.minutolo_foto_subtitle}
             </p>
           </div>
 
-          {/* Galleria Polaroid */}
-          <div className="villette-polaroid-gallery">
+          {/* Galleria Villette Foto */}
+          <div className="villette-galleria-foto">
             {images.map((src, index) => (
               <div 
-                className="villette-polaroid"
+                className="villette-galleria-item"
                 style={{
                   '--rotation': `${getRotation(index)}deg`,
-                  '--delay': `${index * 0.07}s`
+                  '--delay': `${index * 0.1}s`
                 }}
                 key={index}
                 onClick={() => openLightbox(src, index)}
               >
-                <div className="villette-polaroid-inner">
+                <div className="villette-galleria-inner">
                   <img
                     src={src}
-                    alt={`Villetta Minutolo - Foto ${index + 1}`}
+                    alt={`Villetta minutolo - Foto ${index + 1}`}
                     loading="lazy"
-                    className="villette-polaroid-image"
+                    className="villette-galleria-image"
                   />
-                  <div className="villette-polaroid-caption">
-                    <div className="villette-polaroid-date">Minutolo {index + 1}</div>
-                    <div className="polaroid-stain">
-                        <i class="bi bi-camera2"></i>
+                  <div className="villette-galleria-caption">
+                    <div className="villette-galleria-date">Minutolo {index + 1}</div>
+                    <div className="villette-galleria-icon">
+                        <i className="bi bi-camera2"></i>
                     </div>
                   </div>
-                  <div className="villette-polaroid-shadow"></div>
+                  <div className="villette-galleria-shadow"></div>
                 </div>
               </div>
             ))}
@@ -367,7 +372,7 @@ const Minutolo = () => {
             className="villette-lightbox" 
             onClick={handleLightboxClick}
           >
-            <button className="lightbox-close" onClick={closeLightbox}>
+            <button className="villette-lightbox-close" onClick={closeLightbox}>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -377,15 +382,15 @@ const Minutolo = () => {
             <div className="villette-lightbox-content">
               <img 
                 src={lightbox.src} 
-                alt="Villetta Minutolo"
+                alt="Villetta minutolo"
                 className="villette-lightbox-image"
               />
             </div>
             
             {/* Navigazione lightbox */}
-            <div className="lightbox-navigation">
+            <div className="villette-lightbox-navigation">
               <button 
-                className="nav-btn prev-btn"
+                className="villette-lightbox-btn villette-lightbox-prev"
                 onClick={(e) => {
                   e.stopPropagation();
                   navigateLightbox(-1);
@@ -396,12 +401,12 @@ const Minutolo = () => {
                 </svg>
               </button>
               
-              <div className="image-counter">
+              <div className="villette-lightbox-counter">
                 {lightbox.currentIndex + 1} / {images.length}
               </div>
               
               <button 
-                className="nav-btn next-btn"
+                className="villette-lightbox-btn villette-lightbox-next"
                 onClick={(e) => {
                   e.stopPropagation();
                   navigateLightbox(1);

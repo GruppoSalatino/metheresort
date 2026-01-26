@@ -6,19 +6,20 @@ body {
 }
 
 /* ============================
-   HERO SECTION
+   HERO SECTION - MODERNO
 ============================ */
 .section-hero {
     position: relative;
     width: 100%;
     height: 100vh;
-    padding: 140px 20px;
+    padding: 140px 40px;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     display: flex;
     align-items: center;
     justify-content: center;
+    background-attachment: fixed;
 }
 
 .villetta-hero-overlay {
@@ -26,9 +27,9 @@ body {
     inset: 0;
     background: linear-gradient(
         180deg,
-        rgba(0, 0, 0, 0.6) 0%,
-        rgba(0, 0, 0, 0.35) 40%,
-        rgba(0, 0, 0, 0.5) 100%
+        rgba(0, 0, 0, 0.7) 0%,
+        rgba(0, 0, 0, 0.3) 50%,
+        rgba(0, 0, 0, 0.6) 100%
     );
     z-index: 1;
 }
@@ -37,591 +38,56 @@ body {
     position: relative;
     z-index: 2;
     color: #fff;
+    max-width: 800px;
+    text-align: center;
 }
 
 .villetta-hero-content h1 {
-    font-size: 4rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-    text-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+    font-size: 6rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-family: "Playfair Display", serif;
 }
 
 .villetta-hero-content .subtitle {
     font-size: 1.5rem;
-    font-weight: 300;
+    font-weight: 400;
+    opacity: 0.9;
+    letter-spacing: 0.02em;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 /* ============================
-   CARDS SECTION
+   CARDS SECTION - MINIMAL
 ============================ */
 .villetta-services {
-    background: #fdfcfb;
-}
-
-.section-title {
-    font-size: 2.8rem;
-    font-weight: 500;
-    color: #2b2b2b;
-}
-
-.section-subtitle {
-    font-size: 1.1rem;
-    color: #555;
-    margin-top: 10px;
-}
-
-.villetta-card {
-    background: #fff;
-    border-radius: 20px;
-    padding: 30px 20px;
-    transition: all 0.4s ease;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-}
-
-.villetta-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-}
-
-.card-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-    transition: transform 0.3s ease;
-}
-
-.villetta-card:hover .card-icon {
-    transform: scale(1.2) rotate(5deg);
-}
-
-.card-title {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: #2b2b2b;
-    margin-bottom: 10px;
-}
-
-.card-text {
-    font-size: 1rem;
-    color: #555;
-    line-height: 1.6;
-}
-
-/* ============================
-   NUOVA SEZIONE IMMAGINI + TESTO
-============================ */
-.villetta-image-text {
-    background: #f9f7f3;
-}
-
-.villetta-image-text .image-wrapper {
-    transition: transform 0.5s ease;
-}
-
-.villetta-image-text .image-wrapper:hover {
-    transform: scale(1.02);
-}
-
-.villetta-image-text .image-wrapper img {
-    height: 400px;
-    object-fit: cover;
-}
-
-.villetta-image-text h3 {
-    font-size: 2rem;
-    font-weight: 600;
-    color: #2b2b2b;
-    position: relative;
-    padding-bottom: 15px;
-}
-
-.villetta-image-text h3::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 60px;
-    height: 3px;
-    background-color: #bfad89;
-}
-
-.villetta-image-text p {
-    font-size: 1.1rem;
-    line-height: 1.7;
-    color: #555;
-}
-
-/* FotoSlider.css - VERSIONE CORRETTA */
-.foto-slider {
-    padding: 60px 0;
-    background: linear-gradient(135deg, #fdfaf6 0%, #f9f6f1 100%);
-    overflow: hidden;
-    font-family: "Playfair Display", serif;
-    position: relative;
-}
-
-.slider-header h2 {
-    font-size: 2.5rem;
-    font-weight: 700; /* Aggiunto per consistenza */
-    color: var(--color-secondary);
-    margin-bottom: 10px;
-    text-align: center;
-}
-
-.foto-lines {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 50px;
-}
-
-.foto-lines span:first-child {
-    width: 150px;
-    height: 4px;
-    background: linear-gradient(
-        90deg,
-        var(--color-accent),
-        var(--color-accent-hover)
-    );
-    border-radius: 2px;
-}
-
-.foto-lines span:last-child {
-    width: 100px;
-    height: 4px;
-    background: linear-gradient(
-        90deg,
-        var(--color-accent),
-        var(--color-accent-hover)
-    );
-    border-radius: 2px;
-}
-
-.slider-container {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    padding: 20px 0;
-    height: 220px; /* Altezza fissa per prevenire sovrapposizioni */
-}
-
-.slider-wrapper-infinite {
-    display: flex;
-    gap: 20px;
-    user-select: none;
-    will-change: transform;
-    position: absolute;
-    top: 20px;
-    left: 0;
-    /* Rimuovi transizione di default per l'animazione JS */
-}
-
-.slider-wrapper-infinite.clone {
-    left: 100%; /* Posizione iniziale del clone */
-}
-
-.foto-slide {
-    position: relative;
-    flex: 0 0 auto;
-    width: 260px;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 15px 35px rgba(26, 60, 79, 0.15);
-    cursor: pointer;
-    border: 1px solid rgba(197, 165, 114, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease,
-        border-color 0.3s ease;
-}
-
-.foto-slide:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(26, 60, 79, 0.25);
-    border-color: rgba(197, 165, 114, 0.3);
-}
-
-.foto-slide img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-}
-
-.foto-slide:hover img {
-    transform: scale(1.05);
-}
-
-.foto-slide .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    background: rgba(26, 60, 79, 0.3); /* Usa color-secondary con opacità */
-    pointer-events: none;
-}
-
-.foto-slide:hover .overlay {
-    opacity: 1;
-}
-
-.icon-foto {
-    font-size: 2rem;
-    color: #fff;
-}
-
-/* Lightbox - rimane uguale */
-.lightbox {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.85);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-    opacity: 0;
-    animation: fadeIn 0.3s ease forwards;
-}
-
-.lightbox img {
-    max-width: 90%;
-    max-height: 90%;
-    border-radius: 12px;
-    object-fit: contain;
-    transform: scale(0.9);
-    animation: scaleIn 0.3s ease 0.1s forwards;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: rgba(197, 165, 114, 0.2); /* Usa color-accent */
-    border: 1px solid rgba(197, 165, 114, 0.3);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    color: white;
-    font-size: 1.5rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.lightbox-close:hover {
-    background: rgba(197, 165, 114, 0.4);
-    border-color: rgba(197, 165, 114, 0.5);
-    transform: scale(1.1);
-}
-
-/* Navigazione */
-.slider-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(197, 165, 114, 0.8); /* Usa color-accent */
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    z-index: 10;
-    transition: all 0.3s ease;
-    opacity: 0.7;
-    font-size: 1.5rem;
-    color: white;
-    font-weight: bold;
-}
-
-.slider-nav:hover {
-    background: var(--color-accent-hover);
-    opacity: 1;
-    transform: translateY(-50%) scale(1.1);
-}
-
-.slider-nav.prev {
-    left: 10px;
-}
-
-.slider-nav.next {
-    right: 10px;
-}
-
-/* Animazioni */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes scaleIn {
-    from {
-        transform: scale(0.9);
-    }
-    to {
-        transform: scale(1);
-    }
-}
-
-/* Responsive */
-@media (min-width: 2560px) {
-    .foto-slider {
-        padding: 80px 0;
-    }
-
-    .slider-header h2 {
-        font-size: 3.5rem;
-    }
-
-    .foto-slide {
-        width: 320px;
-    }
-
-    .foto-slide img {
-        height: 220px;
-    }
-
-    .slider-wrapper-infinite {
-        gap: 30px;
-    }
-
-    .slider-container {
-        height: 260px;
-    }
-
-    .slider-nav {
-        width: 50px;
-        height: 50px;
-        font-size: 1.8rem;
-    }
-
-    .slider-nav.prev {
-        left: 20px;
-    }
-
-    .slider-nav.next {
-        right: 20px;
-    }
-}
-
-
-@media (max-width: 992px) {
-    .slider-header h2 {
-        font-size: 2rem;
-    }
-
-    .slider-container {
-        height: 200px;
-        padding: 15px 0;
-    }
-
-    .foto-slide {
-        width: 220px;
-    }
-
-    .foto-slide img {
-        height: 150px;
-    }
-
-    .slider-wrapper-infinite {
-        gap: 15px;
-        top: 15px;
-    }
-}
-
-@media (max-width: 768px) {
-    .slider-nav {
-        display: none;
-    }
-
-    .foto-slider {
-        padding: 40px 0;
-    }
-
-    .slider-header h2 {
-        font-size: 1.8rem;
-    }
-
-    .foto-slide {
-        width: 180px;
-    }
-
-    .foto-slide img {
-        height: 130px;
-    }
-
-    .slider-wrapper-infinite {
-        gap: 15px;
-    }
-
-    .slider-container {
-        height: 170px;
-    }
-
-    .foto-lines {
-        margin-bottom: 35px;
-    }
-
-    .foto-lines span:first-child {
-        width: 120px;
-    }
-
-    .foto-lines span:last-child {
-        width: 80px;
-    }
-}
-
-@media (max-width: 576px) {
-    .foto-slider {
-        padding: 35px 0;
-    }
-
-    .slider-header h2 {
-        font-size: 1.6rem;
-    }
-
-    .foto-slide {
-        width: 160px;
-    }
-
-    .foto-slide img {
-        height: 110px;
-    }
-
-    .slider-wrapper-infinite {
-        gap: 12px;
-    }
-
-    .slider-container {
-        height: 140px;
-    }
-
-    .foto-lines {
-        margin-bottom: 30px;
-    }
-
-    .foto-lines span:first-child {
-        width: 110px;
-        height: 3px;
-    }
-
-    .foto-lines span:last-child {
-        width: 75px;
-        height: 3px;
-    }
-}
-
-@media (max-width: 400px) {
-    .foto-slider {
-        padding: 30px 0;
-    }
-
-    .slider-header h2 {
-        font-size: 1.4rem;
-    }
-
-    .foto-slide {
-        width: 140px;
-    }
-
-    .foto-slide img {
-        height: 95px;
-    }
-
-    .slider-wrapper-infinite {
-        gap: 10px;
-    }
-
-    .slider-container {
-        height: 125px;
-    }
-}
-
-/* Variante opzionale per sfondi scuri */
-.foto-slider.dark-variant {
-    background: linear-gradient(
-        135deg,
-        var(--color-bg-offcanvas) 0%,
-        rgba(32, 50, 65, 0.95) 100%
-    );
-}
-
-.foto-slider.dark-variant .slider-header h2 {
-    color: var(--color-primary);
-}
-
-/* Responsive */
-@media (max-width: 992px) {
-    .villetta-image-text .text-content {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        margin-top: 30px;
-    }
-
-    .villetta-image-text h3 {
-        font-size: 1.8rem;
-    }
-}
-
-@media (max-width: 768px) {
-    .section-hero {
-        height: 75vh;
-        padding: 100px 15px;
-    }
-    .villetta-hero-content h1 {
-        font-size: 2.6rem;
-    }
-    .villetta-hero-content .subtitle {
-        font-size: 1.2rem;
-    }
-
-    .villetta-image-text .image-wrapper img {
-        height: 300px;
-    }
-}
-
-/* ===== SEZIONE VILLETTE GENERICA ===== */
-.villette-section {
-    padding: 80px 0;
-    background: linear-gradient(135deg, #fdfaf6 0%, #f9f6f1 100%);
-    font-family: "Playfair Display", serif;
+    background-color: #fbfbfb;
+    opacity: 0.8;
+    background-image: radial-gradient(circle at center center, #fbfbfb, #fbfbfb), repeating-radial-gradient(circle at center center, #fbfbfb, #fbfbfb, 10px, transparent 50px, transparent 50px);
+    background-blend-mode: multiply;
 }
 
 .villette-title {
-    font-size: 3rem;
+    font-size: 2.5rem;
     font-weight: 700;
-    text-transform: uppercase;
     color: var(--color-secondary);
-    margin-bottom: 20px;
-    letter-spacing: 1px;
-    text-align: center;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.2;
 }
 
 .villette-subtitle {
     font-size: 1.1rem;
-    color: #7a6b5a;
-    text-align: center;
-    margin-bottom: 40px;
-    opacity: 0.8;
+    color: #666;
+    font-weight: 300;
+    margin-bottom: 60px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
     font-style: italic;
 }
 
@@ -630,304 +96,222 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 6px;
-    margin-bottom: 50px;
+    margin-bottom: 2rem;
+    padding: 0 15px;
 }
 
 .villette-lines span:first-child {
     width: 180px;
     height: 4px;
-    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    background: linear-gradient(90deg, transparent, var(--color-azzurro), transparent) !important;
     border-radius: 2px;
 }
 
 .villette-lines span:last-child {
     width: 120px;
     height: 3px;
-    background: linear-gradient(90deg, transparent, rgba(197, 165, 114, 0.5), transparent);
+    background: linear-gradient(90deg, transparent, rgba(142, 182, 182, 0.5), transparent) !important;
     border-radius: 2px;
 }
 
-/* ===== CARDS VILLETTE ===== */
-.villette-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-    border-radius: 12px;
-    overflow: hidden;
-    background-color: #fff;
-    box-shadow: 0 12px 30px rgba(26, 60, 79, 0.08);
-    border: 1px solid rgba(197, 165, 114, 0.1);
-    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
-}
-
-.villette-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 18px 40px rgba(26, 60, 79, 0.15);
-    border-color: rgba(197, 165, 114, 0.2);
-}
-
-.villette-img {
-    display: block;
-    width: 100%;
-    padding-top: 65%;
-    background-size: cover;
-    background-position: center;
+.villetta-card {
+    background: #ffffff;
+    padding: 48px 32px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #f0f0f0;
     position: relative;
-    transition: transform 0.4s ease;
-}
-
-.villette-img:hover {
-    transform: scale(1.05);
-}
-
-.villette-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
+    overflow: hidden;
     height: 100%;
-    background: rgba(197, 165, 114, 0.25);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.villetta-card:hover {
+    transform: translateY(-8px);
+    border-color: #e0e0e0;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+.card-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    border-radius: 12px;
+    margin-bottom: 32px;
+    height: 64px;
 }
 
-.villette-img:hover .villette-overlay {
-    opacity: 1;
-}
-
-.villette-overlay span {
-    font-size: 2.2rem;
-    color: #fff;
-}
-
-.villette-text {
-    padding: 25px 20px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-grow: 1;
-}
-
-.villette-text h3 {
-    font-size: 1.5rem;
-    margin-bottom: 12px;
-    font-weight: 600;
-    color: var(--color-secondary);
-}
-
-.villette-text h3 a {
-    text-decoration: none;
-    color: var(--color-secondary);
-    transition: color 0.3s;
-}
-
-.villette-text h3 a:hover {
-    color: var(--color-accent);
-}
-
-.villette-text p {
-    font-size: 1rem;
-    color: var(--color-secondary);
-    opacity: 0.85;
-    margin-bottom: 20px;
-    flex-grow: 1;
-    line-height: 1.6;
-}
-
-/* Centrare il link sotto la descrizione */
-.villette-link-wrapper {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-}
-
-.villette-hr {
-    width: 300px;
-    height: 2px;
-    border: none;
-    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
-    margin: 0 auto 10px auto;
-    border-radius: 1px;
-    transition: transform 0.3s ease, width 0.3s ease;
-}
-
-.villette-card:hover .villette-hr {
-    transform: scaleX(1.1);
-    width: 320px;
-}
-
-.villette-link {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.95rem;
-    color: var(--color-accent);
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    gap: 5px;
-}
-
-.villette-link:hover {
-    color: var(--color-accent-hover);
-}
-
-.villette-link .arrow {
-    display: inline-block;
+.card-icon svg {
+    width: 48px;
+    height: 48px;
+    color: #2c3e50;
     transition: transform 0.3s ease;
 }
 
-.villette-link:hover .arrow {
-    transform: translateX(4px);
-}
-
-/* ===== GALLERIA POLAROID PER VILLETTE ===== */
-.villette-polaroid-gallery {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px;
-    min-height: 600px;
-    z-index: 1;
-}
-
-.villette-polaroid {
-    position: relative;
-    width: 280px;
-    height: 340px;
-    margin: 0 auto;
-    opacity: 0;
-    animation: villetteDropIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) var(--delay) forwards;
-    cursor: pointer;
-    transform-origin: center center;
-    z-index: 1;
-    transition: all 0.4s ease;
-}
-
-.villette-polaroid-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background: white;
-    padding: 15px 15px 60px 15px;
-    box-shadow: 
-        0 15px 35px rgba(0, 0, 0, 0.1),
-        0 5px 15px rgba(0, 0, 0, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    border-radius: 4px;
-    transform: rotate(var(--rotation)) translateY(0);
-    transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    overflow: hidden;
-}
-
-.villette-polaroid:hover .villette-polaroid-inner {
-    transform: rotate(calc(var(--rotation) * 0.3)) translateY(-10px);
-    box-shadow: 
-        0 25px 50px rgba(0, 0, 0, 0.15),
-        0 10px 25px rgba(0, 0, 0, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-/* Macchia di caffè/stampa con icona */
-.polaroid-stain {
-    position: absolute;
-    bottom: 10px;
-    right: 15px;
-    width: 40px;
-    height: 40px;
-    background: rgba(139, 107, 70, 0.08);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1;
-    transition: all 0.3s ease;
-}
-
-.polaroid-stain i {
-    font-size: 1.2rem;
-    color: rgba(139, 107, 70, 0.6);
-    transition: all 0.3s ease;
-}
-
-.villette-polaroid:hover .polaroid-stain {
-    background: rgba(139, 107, 70, 0.15);
-    transform: rotate(15deg) scale(1.1);
-}
-
-.villette-polaroid:hover .polaroid-stain i {
-    color: rgba(139, 107, 70, 0.8);
+.villetta-card:hover .card-icon svg {
     transform: scale(1.1);
+    color: #1a1a1a;
 }
 
-/* Immagine Polaroid */
-.villette-polaroid-image {
+.card-title {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.card-text.list-unstyled li {
+    padding: 6px 0;
+    color: #555;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #f5f5f5;
+    transition: all 0.2s ease;
+}
+
+.card-text.list-unstyled li:last-child {
+    border-bottom: none;
+}
+
+.card-text.list-unstyled li:hover {
+    color: #1a1a1a;
+    padding-left: 4px;
+}
+
+/* ============================
+   SEZIONE IMMAGINI + TESTO
+============================ */
+.villetta-image-text {
+    background: #ffffff;
+    padding: 100px 0;
+}
+
+.villetta-image-text .image-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+.villetta-image-text .image-wrapper img {
     width: 100%;
-    height: 200px;
+    height: 500px;
     object-fit: cover;
-    display: block;
-    border-radius: 2px;
-    filter: sepia(0.1) contrast(1.05) brightness(1.02);
-    transition: all 0.5s ease;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.6s ease;
 }
 
-.villette-polaroid:hover .villette-polaroid-image {
-    filter: sepia(0) contrast(1.1) brightness(1.05);
+.villetta-image-text .image-wrapper:hover img {
     transform: scale(1.03);
 }
 
-/* Didascalia Polaroid */
-.villette-polaroid-caption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 15px 15px 20px;
-    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.95));
-    text-align: center;
-    overflow: hidden;
+.villetta-image-text h3 {
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+    font-family: "Playfair Display", serif;
 }
 
-.villette-polaroid-date {
-    font-size: 0.9rem;
-    color: #7a6b5a;
-    font-style: italic;
+.villetta-image-text p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #555;
+    font-weight: 300;
+}
+
+/* ============================
+   GALLERIA FOTO VILLETTA
+============================ */
+.villette-galleria-foto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    padding: 40px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.villette-galleria-item {
     position: relative;
-    z-index: 2;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease var(--delay) forwards;
 }
 
-/* Ombra Polaroid */
-.villette-polaroid-shadow {
+.villette-galleria-inner {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    padding: 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.villette-galleria-item:hover .villette-galleria-inner {
+    border-color: #d0d0d0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.villette-galleria-image {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.villette-galleria-item:hover .villette-galleria-image {
+    transform: scale(1.05);
+}
+
+.villette-galleria-caption {
+    padding: 24px;
+    background: #fff;
+}
+
+.villette-galleria-date {
+    font-size: 0.9rem;
+    color: #888;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.villette-galleria-icon {
     position: absolute;
-    bottom: -12px;
-    left: 10%;
-    width: 80%;
-    height: 25px;
-    background: rgba(0, 0, 0, 0.08);
-    border-radius: 50%;
-    filter: blur(6px);
-    transform: rotate(var(--rotation));
-    transition: all 0.5s ease;
-    z-index: -1;
+    bottom: 24px;
+    right: 24px;
+    color: var(--color-azzurro-dark);
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
 }
 
-.villette-polaroid:hover .villette-polaroid-shadow {
+.villette-galleria-item:hover .villette-galleria-icon {
+    color: var(--color-azzurro-dark);
+}
+
+.villette-galleria-shadow {
+    position: absolute;
+    bottom: -10px;
+    left: 10px;
+    right: 10px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.05);
     filter: blur(10px);
-    transform: rotate(calc(var(--rotation) * 0.3));
-    bottom: -15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
 
-/* ===== LIGHTBOX POLAROID ===== */
+.villette-galleria-item:hover .villette-galleria-shadow {
+    opacity: 1;
+}
+
+/* LIGHTBOX MODERNO */
 .villette-lightbox {
     position: fixed;
     top: 0;
@@ -939,865 +323,311 @@ body {
     justify-content: center;
     align-items: center;
     z-index: 9999;
-    backdrop-filter: blur(5px);
-    animation: villetteFadeIn 0.2s ease forwards;
-}
-
-.villette-lightbox-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    backdrop-filter: blur(10px);
 }
 
 .villette-lightbox-image {
-    max-width: 100%;
-    max-height: 100%;
+    max-width: 90%;
+    max-height: 90%;
     object-fit: contain;
-    animation: villetteZoomIn 0.3s ease forwards;
-    cursor: default;
 }
 
-/* ===== ANIMAZIONI ===== */
-@keyframes villetteDropIn {
-    from {
-        opacity: 0;
-        transform: translateY(-80px) rotate(var(--rotation));
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) rotate(var(--rotation));
-    }
-}
-
-@keyframes villetteFadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes villetteZoomIn {
-    from {
-        opacity: 0;
-        transform: scale(0.9);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* ===== NAVIGAZIONE LIGHTBOX ===== */
-.lightbox-navigation {
+.villette-lightbox-close {
     position: fixed;
-    bottom: 30px;
+    top: 40px;
+    right: 40px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 12px;
+    transition: opacity 0.3s ease;
+}
+
+.villette-lightbox-close:hover {
+    opacity: 0.7;
+}
+
+.villette-lightbox-navigation {
+    position: fixed;
+    bottom: 40px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 30px;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 12px 25px;
-    border-radius: 50px;
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 16px 32px;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 10001;
+    border-radius: 8px;
 }
 
-.nav-btn {
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    color: white;
+.villette-lightbox-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    width: 48px;
+    height: 48px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
+    border-radius: 50%;
 }
 
-.nav-btn:hover {
-    background: rgba(255, 255, 255, 0.25);
-    transform: scale(1.1);
+.villette-lightbox-btn:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.1);
 }
 
-.image-counter {
-    color: white;
-    font-size: 1rem;
-    font-weight: 500;
+.villette-lightbox-counter {
+    color: #fff;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
     min-width: 60px;
     text-align: center;
 }
 
-.lightbox-close {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    color: white;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    backdrop-filter: blur(5px);
-    z-index: 10001;
-    font-size: 1.5rem;
+/* ============================
+   ANIMATIONS
+============================ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.lightbox-close:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: rotate(90deg) scale(1.1);
-    border-color: rgba(255, 255, 255, 0.3);
-}
-
-/* ===== RESPONSIVE DESIGN ===== */
+/* ============================
+   RESPONSIVE
+============================ */
 @media (max-width: 1200px) {
-    /* Hero */
     .section-hero {
-        height: 100vh;
-        padding: 120px 20px;
+        padding: 120px 32px;
     }
-
-    /* Villette Cards */
-    .villette-section {
-        padding: 70px 0;
+    
+    .villetta-hero-content h1 {
+        font-size: 3.5rem;
     }
-
-    .villette-text h3 {
-        font-size: 1.4rem;
-    }
-
-    .villette-text {
-        padding: 22px 18px;
-    }
-
-    .villette-hr {
-        width: 280px;
-    }
-
-    .villette-card:hover .villette-hr {
-        width: 300px;
-    }
-
-    /* Polaroid */
-    .villette-polaroid-gallery {
+    
+    .villette-galleria-gallery {
         grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-        padding: 30px;
-    }
-    
-    .villette-polaroid {
-        width: 260px;
-        height: 320px;
-    }
-    
-    .villette-polaroid-image {
-        height: 180px;
-    }
-
-    /* Lightbox */
-    .lightbox-close {
-        top: 15px;
-        right: 15px;
-        width: 45px;
-        height: 45px;
-    }
-    
-    .lightbox-navigation {
-        bottom: 25px;
-        padding: 10px 20px;
-        gap: 25px;
-    }
-    
-    .nav-btn {
-        width: 40px;
-        height: 40px;
-    }
-    
-    .image-counter {
-        font-size: 0.95rem;
-        min-width: 55px;
+        gap: 32px;
+        padding: 32px;
     }
 }
 
 @media (max-width: 992px) {
-    /* Hero */
     .section-hero {
-        height: 75vh;
-        padding: 100px 15px;
+        padding: 100px 24px;
+        height: 80vh;
     }
     
     .villetta-hero-content h1 {
-        font-size: 2.6rem;
+        font-size: 3rem;
     }
     
     .villetta-hero-content .subtitle {
         font-size: 1.2rem;
     }
-
-    /* Cards */
+    
     .section-title {
-        font-size: 2.2rem;
+        font-size: 2.5rem;
     }
-
+    
     .villetta-image-text .image-wrapper img {
-        height: 300px;
+        height: 400px;
     }
-
-    /* Villette Cards */
-    .villette-section {
-        padding: 60px 0;
+    
+    .villette-galleria-gallery {
+        grid-template-columns: 1fr;
+        max-width: 500px;
     }
-
-    .villette-title {
-        font-size: 2.2rem;
-    }
-
-    .villette-text h3 {
-        font-size: 1.3rem;
-    }
-
-    .villette-text p {
-        font-size: 0.95rem;
-    }
-
-    .villette-text {
-        padding: 20px 16px;
-    }
-
-    .villette-hr {
-        width: 250px;
-    }
-
-    .villette-card:hover .villette-hr {
-        width: 270px;
-    }
-
-    .villette-link {
-        font-size: 0.9rem;
-    }
-
-    .villetta-image-text .text-content {
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        margin-top: 30px;
-    }
-
-    .villetta-image-text h3 {
-        font-size: 1.8rem;
+    
+    .villette-galleria-image {
+        height: 280px;
     }
 }
 
 @media (max-width: 768px) {
-    /* Hero */
     .section-hero {
-        height: 65vh;
-        padding: 80px 15px;
+        padding: 80px 20px;
+        height: 70vh;
+        background-attachment: scroll;
     }
     
     .villetta-hero-content h1 {
-        font-size: 2.2rem;
+        font-size: 2.5rem;
     }
     
     .villetta-hero-content .subtitle {
         font-size: 1.1rem;
     }
-
-    /* Villette Cards */
-    .villette-section {
-        padding: 50px 0;
+    
+    .villetta-services,
+    .villetta-image-text {
+        padding: 80px 0;
     }
-
-    .villette-title {
+    
+    .section-title {
         font-size: 2rem;
     }
-
-    .villette-lines {
-        margin-bottom: 40px;
-    }
-
-    .villette-lines span:first-child {
-        width: 130px;
-    }
-
-    .villette-lines span:last-child {
-        width: 90px;
-    }
-
-    .villette-text h3 {
-        font-size: 1.2rem;
-    }
-
-    .villette-text p {
-        font-size: 0.9rem;
-    }
-
-    .villette-text {
-        padding: 18px 14px;
-    }
-
-    .villette-hr {
-        width: 220px;
-    }
-
-    .villette-card:hover .villette-hr {
-        width: 240px;
-    }
-
-    .villette-link {
-        font-size: 0.85rem;
-    }
-
-    /* Polaroid */
-    .villette-polaroid-gallery {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        padding: 20px;
+    
+    .villetta-image-text h3 {
+        font-size: 1.8rem;
     }
     
-    .villette-polaroid {
-        width: 240px;
-        height: 300px;
+    .villetta-card {
+        padding: 40px 24px;
     }
     
-    .villette-polaroid-image {
-        height: 170px;
+    .lightbox-close {
+        top: 20px;
+        right: 20px;
     }
-
-    /* Lightbox */
+    
     .lightbox-navigation {
         bottom: 20px;
-        padding: 10px 20px;
-        gap: 20px;
+        padding: 12px 24px;
+        gap: 24px;
     }
     
     .nav-btn {
         width: 40px;
         height: 40px;
-    }
-    
-    .image-counter {
-        font-size: 0.9rem;
-        min-width: 50px;
-    }
-    
-    .lightbox-close {
-        top: 15px;
-        right: 15px;
-        width: 40px;
-        height: 40px;
-        font-size: 1.3rem;
-    }
-
-    /* Foto Slider */
-    .slider-nav {
-        display: none;
-    }
-
-    .foto-slider {
-        padding: 40px 0;
-    }
-
-    .slider-header h2 {
-        font-size: 1.8rem;
-    }
-
-    .foto-slide {
-        width: 180px;
-    }
-
-    .foto-slide img {
-        height: 130px;
-    }
-
-    .slider-wrapper-infinite {
-        gap: 15px;
-    }
-
-    .slider-container {
-        height: 170px;
-    }
-
-    .foto-lines {
-        margin-bottom: 35px;
-    }
-
-    .foto-lines span:first-child {
-        width: 120px;
-    }
-
-    .foto-lines span:last-child {
-        width: 80px;
     }
 }
 
 @media (max-width: 576px) {
-    /* Hero */
     .section-hero {
+        padding: 60px 16px;
         height: 60vh;
-        padding: 60px 15px;
     }
     
     .villetta-hero-content h1 {
-        font-size: 1.8rem;
+        font-size: 2rem;
     }
     
     .villetta-hero-content .subtitle {
         font-size: 1rem;
     }
-
-    /* Cards */
+    
+    .villetta-services,
+    .villetta-image-text {
+        padding: 60px 0;
+    }
+    
     .section-title {
         font-size: 1.8rem;
     }
-
-    .section-subtitle {
-        font-size: 1rem;
+    
+    .villetta-image-text h3 {
+        font-size: 1.6rem;
     }
-
+    
+    .villetta-image-text .image-wrapper img {
+        height: 300px;
+    }
+    
     .villetta-card {
-        padding: 20px 15px;
+        padding: 32px 20px;
     }
-
+    
     .card-title {
         font-size: 1.2rem;
     }
-
-    .card-text {
-        font-size: 0.9rem;
-    }
-
-    /* Villette Cards */
-    .villette-section {
-        padding: 40px 0;
-    }
-
-    .villette-title {
-        font-size: 1.8rem;
-    }
-
-    .villette-lines {
-        margin-bottom: 35px;
-    }
-
-    .villette-lines span:first-child {
-        width: 120px;
-    }
-
-    .villette-lines span:last-child {
-        width: 80px;
-    }
-
-    .villette-text h3 {
-        font-size: 1.1rem;
-    }
-
-    .villette-text p {
-        font-size: 0.85rem;
-        line-height: 1.5;
-    }
-
-    .villette-text {
-        padding: 16px 12px;
-    }
-
-    .villette-hr {
-        width: 200px;
-    }
-
-    .villette-card:hover .villette-hr {
-        width: 220px;
-    }
-
-    .villette-link {
-        font-size: 0.8rem;
-    }
-
-    .villette-overlay span {
-        font-size: 1.8rem;
-    }
-
-    /* Polaroid */
-    .villette-polaroid {
-        width: 220px;
-        height: 280px;
+    
+    .villette-galleria-gallery {
+        gap: 24px;
+        padding: 24px 16px;
     }
     
-    .villette-polaroid-image {
-        height: 160px;
-    }
-
-    /* Lightbox */
-    .lightbox-navigation {
-        bottom: 15px;
-        padding: 8px 15px;
-        gap: 15px;
+    .villette-galleria-image {
+        height: 240px;
     }
     
-    .nav-btn {
-        width: 35px;
-        height: 35px;
-    }
-    
-    .nav-btn svg {
-        width: 18px;
-        height: 18px;
-    }
-    
-    .image-counter {
-        font-size: 0.85rem;
-        min-width: 45px;
-    }
-    
-    .lightbox-close {
-        top: 10px;
-        right: 10px;
-        width: 35px;
-        height: 35px;
-        font-size: 1.2rem;
-    }
-
-    /* Foto Slider */
-    .foto-slider {
-        padding: 35px 0;
-    }
-
-    .slider-header h2 {
-        font-size: 1.6rem;
-    }
-
-    .foto-slide {
-        width: 160px;
-    }
-
-    .foto-slide img {
-        height: 110px;
-    }
-
-    .slider-wrapper-infinite {
-        gap: 12px;
-    }
-
-    .slider-container {
-        height: 140px;
-    }
-
-    .foto-lines {
-        margin-bottom: 30px;
-    }
-
-    .foto-lines span:first-child {
-        width: 110px;
-        height: 3px;
-    }
-
-    .foto-lines span:last-child {
-        width: 75px;
-        height: 3px;
+    .villette-galleria-caption {
+        padding: 20px;
     }
 }
 
 @media (max-width: 400px) {
-    /* Hero */
-    .section-hero {
-        height: 55vh;
-        padding: 50px 10px;
-    }
-    
     .villetta-hero-content h1 {
+        font-size: 1.8rem;
+    }
+    
+    .section-title {
         font-size: 1.6rem;
     }
     
-    .villetta-hero-content .subtitle {
-        font-size: 0.9rem;
-    }
-
-    /* Villette Cards */
-    .villette-section {
-        padding: 35px 0;
-    }
-
-    .villette-title {
-        font-size: 1.6rem;
-    }
-
-    .villette-lines {
-        gap: 5px;
-    }
-
-    .villette-lines span:first-child {
-        width: 110px;
-        height: 3px;
-    }
-
-    .villette-lines span:last-child {
-        width: 75px;
-        height: 3px;
-    }
-
-    .villette-text h3 {
-        font-size: 1rem;
-    }
-
-    .villette-text p {
-        font-size: 0.8rem;
-    }
-
-    .villette-text {
-        padding: 14px 10px;
-    }
-
-    .villette-hr {
-        width: 180px;
-    }
-
-    .villette-card:hover .villette-hr {
-        width: 200px;
-    }
-
-    .villette-link {
-        font-size: 0.75rem;
-    }
-
-    /* Polaroid */
-    .villette-polaroid {
-        width: 200px;
-        height: 260px;
-    }
-    
-    .villette-polaroid-image {
-        height: 150px;
-    }
-
-    .villette-lightbox-content {
-        padding: 10px;
-    }
-
-    /* Foto Slider */
-    .foto-slider {
-        padding: 30px 0;
-    }
-
-    .slider-header h2 {
-        font-size: 1.4rem;
-    }
-
-    .foto-slide {
-        width: 140px;
-    }
-
-    .foto-slide img {
-        height: 95px;
-    }
-
-    .slider-wrapper-infinite {
-        gap: 10px;
-    }
-
-    .slider-container {
-        height: 125px;
+    .villette-galleria-image {
+        height: 200px;
     }
 }
 
-@media (max-width: 360px) {
-    .villette-polaroid {
-        width: 180px;
-        height: 240px;
-    }
-    
-    .villette-polaroid-image {
-        height: 140px;
-    }
-    
-    .villette-polaroid-date {
-        font-size: 0.8rem;
-    }
+/* ============================
+   UTILITY CLASSES
+============================ */
+.text-center {
+    text-align: center;
 }
 
-/* ===== VARIANTE SCURA ===== */
-.villette-section.dark-variant {
-    background: linear-gradient(135deg, var(--color-bg-offcanvas) 0%, rgba(32, 50, 65, 0.95) 100%);
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.villette-section.dark-variant .villette-title,
-.villette-section.dark-variant .villette-text h3 a,
-.villette-section.dark-variant .villette-text p {
-    color: var(--color-primary);
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 0.25rem !important; }
+.mb-2 { margin-bottom: 0.5rem !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+.mb-4 { margin-bottom: 1.5rem !important; }
+.mb-5 { margin-bottom: 3rem !important; }
+
+/* ============================
+   TESTIMONIALS SECTION
+============================ */
+/* Aggiungi questi stili se non esistono già */
+.testimonials-section {
+    background: #fafafa;
+    padding: 100px 0;
 }
 
-.villette-section.dark-variant .villette-text p {
-    opacity: 0.9;
+/* ============================
+   FOOTER
+============================ */
+/* Mantieni il footer pulito */
+footer {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 80px 0 40px;
 }
 
-.villette-section.dark-variant .villette-card {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.15);
-}
-
-.villette-section.dark-variant .villette-hr {
-    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover));
-}
-
-/* Variante scura per Polaroid */
-.villette-section.dark-variant .villette-polaroid-inner {
-    background: #2a3c4a;
-    border-color: rgba(255, 255, 255, 0.1);
-}
-
-.villette-section.dark-variant .villette-polaroid-caption {
-    background: linear-gradient(to bottom, transparent, rgba(42, 60, 74, 0.95));
-}
-
-.villette-section.dark-variant .villette-polaroid-date {
-    color: rgba(255, 255, 255, 0.6);
-}
-
-.villette-section.dark-variant .polaroid-stain {
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.villette-section.dark-variant .polaroid-stain i {
-    color: rgba(255, 255, 255, 0.4);
-}
-
-.villette-section.dark-variant .villette-polaroid:hover .polaroid-stain {
-    background: rgba(255, 255, 255, 0.08);
-}
-
-.villette-section.dark-variant .villette-polaroid:hover .polaroid-stain i {
-    color: rgba(255, 255, 255, 0.6);
-}
-
-/* Variante scura per Foto Slider */
-.foto-slider.dark-variant {
-    background: linear-gradient(
-        135deg,
-        var(--color-bg-offcanvas) 0%,
-        rgba(32, 50, 65, 0.95) 100%
-    );
-}
-
-.foto-slider.dark-variant .slider-header h2 {
-    color: var(--color-primary);
-}
-
-/* ===== OTTIMIZZAZIONI ===== */
-/* Transizioni ottimizzate per prestazioni */
-.villette-polaroid,
-.villette-polaroid-inner,
-.villette-polaroid-image,
-.villette-lightbox-image,
-.villette-card {
-    will-change: transform, opacity;
-}
-
-/* Miglioramenti accessibilità */
-.lightbox-close:focus,
-.nav-btn:focus {
-    outline: 2px solid rgba(197, 165, 114, 0.5);
-    outline-offset: 2px;
-}
-
-/* Supporto preferenze riduzione movimento */
+/* ============================
+   ACCESSIBILITA'
+============================ */
 @media (prefers-reduced-motion: reduce) {
-    .villette-polaroid,
-    .villette-polaroid-inner,
-    .villette-polaroid-image,
-    .villette-lightbox-image,
-    .lightbox-close,
-    .nav-btn,
-    .villette-card {
+    * {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-    
-    .villette-polaroid {
-        animation: none;
-        opacity: 1;
-    }
-    
-    .villette-lightbox-image {
-        animation: none;
-        opacity: 1;
-        transform: scale(1);
-    }
 }
 
-/* Ottimizzazioni per dispositivi touch */
-@media (hover: none) and (pointer: coarse) {
-    .villette-polaroid:hover .villette-polaroid-inner {
-        transform: rotate(var(--rotation)) translateY(0);
-    }
-    
-    .villette-polaroid:active .villette-polaroid-inner {
-        transform: rotate(calc(var(--rotation) * 0.3)) translateY(-5px);
-    }
-    
-    .villette-card:hover {
-        transform: translateY(0);
-    }
-    
-    .villette-card:active {
-        transform: translateY(-5px);
-    }
-    
-    .lightbox-close:active,
-    .nav-btn:active {
-        transform: scale(0.95);
+/* ============================
+   HOVER STATES OTTIMIZZATI
+============================ */
+@media (hover: none) {
+    .villetta-card:hover,
+    .villette-galleria:hover .villette-galleria-inner,
+    .villetta-image-text .image-wrapper:hover img {
+        transform: none !important;
     }
 }
-
-/* Stampanti */
-@media print {
-    .villette-section {
-        background: white;
-        padding: 20px 0;
-    }
-    
-    .villette-polaroid-gallery {
-        display: block;
-        column-count: 2;
-        column-gap: 20px;
-    }
-    
-    .villette-polaroid {
-        break-inside: avoid;
-        margin-bottom: 30px;
-        animation: none;
-        opacity: 1;
-    }
-    
-    .villette-polaroid-inner {
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
-    
-    .lightbox-close,
-    .lightbox-navigation,
-    .villette-overlay {
-        display: none !important;
-    }
-}
-
-/* ===== STILI PER SLIDER ORIGINALE (se ancora presenti) ===== */
-.slider-container {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    padding: 20px 0;
-    height: 220px;
-}
-
-/* ===== FINE CSS ===== */
