@@ -1,40 +1,4 @@
-# name: "🚀 Deploy Sito Resort to FTP"
-
-# on:
-#   push:
-#     branches: [ "dev" ]
-#   workflow_dispatch:
-
-# jobs:
-#   deploy:
-#     runs-on: ubuntu-latest
-
-#     steps:
-#       - name: 📥 Checkout repository
-#         uses: actions/checkout@v4
-
-#       - name: 📦 Install Node & Build
-#         run: |
-#           npm ci
-#           npm run build
-
-#       - name: 📦 Install Composer deps
-#         uses: php-actions/composer@v6
-#         with:
-#           php_version: "8.2"
-
-#       - name: 🚀 Deploy Sito via FTP
-#         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-#         with:
-#           server: test.metheresort.it
-#           username: metheres
-#           password: ${{ secrets.FTP_PASSWORD }}
-#           protocol: ftp
-#           local-dir: ./  # pubblica tutta la root del progetto
-#           server-dir: /test.metheresort.it/
-#           security: strict
-
-name: "⚡ Deploy Sito Methe"
+name: "🚀 Deploy Sito Resort to FTP"
 
 on:
   push:
@@ -44,65 +8,28 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10  # Massimo 10 minuti
 
     steps:
-      # 1️⃣ Checkout SENZA .git
-      - name: 📥 Checkout pulito
+      - name: 📥 Checkout repository
         uses: actions/checkout@v4
-        with:
-          path: ./source  # Checkout in sottocartella
 
-      # 2️⃣ Build frontend
-      - name: ⚡ Build Vite
-        working-directory: ./source
+      - name: 📦 Install Node & Build
         run: |
-          npm ci --silent
+          npm ci
           npm run build
-          echo "✅ Build completato"
 
-      # 3️⃣ Prepara file per deploy (ESCLUDI tutto il non necessario)
-      - name: 🧹 Prepara deploy leggero
-        run: |
-          # Copia solo file necessari
-          mkdir -p deploy
-          cp -r source/app deploy/
-          cp -r source/bootstrap deploy/
-          cp -r source/config deploy/
-          cp -r source/database deploy/
-          cp -r source/public deploy/
-          cp -r source/resources deploy/
-          cp -r source/routes deploy/
-          cp source/artisan deploy/
-          cp source/composer.json deploy/
-          
-          # NON copiare .env - deve già esistere sul server!
-          # NON copiare cache locale
-          # NON copiare node_modules
-          # NON copiare vendor
-          
-          echo "📁 Struttura preparata:"
-          find deploy -type f | head -20
+      - name: 📦 Install Composer deps
+        uses: php-actions/composer@v6
+        with:
+          php_version: "8.2"
 
-      # 4️⃣ Deploy FTP VELOCE (solo file essenziali)
-      - name: 🚀 Upload FTP
+      - name: 🚀 Deploy Sito via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: test.metheresort.it
           username: metheres
           password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./deploy
+          protocol: ftp
+          local-dir: ./  # pubblica tutta la root del progetto
           server-dir: /test.metheresort.it/
-          # NESSUN exclude necessario perché abbiamo già filtrato
-
-      # 5️⃣ Istruzioni post-deploy
-      - name: 📋 Istruzioni Finali
-        run: |
-          echo "✅ Deploy completato!"
-          echo ""
-          echo "🔧 SE IL SITO NON FUNZIONA, fai sul server:"
-          echo "1. Verifica che .env esista nella root"
-          echo "2. php artisan key:generate --force"
-          echo "3. chmod -R 755 storage bootstrap/cache"
-          echo ""
-          echo "🌐 Visita: https://test.metheresort.it"
+          security: strict
