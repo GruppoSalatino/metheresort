@@ -23,114 +23,126 @@ const Eventi = () => {
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
   
-  // Funzione per ottenere la data di oggi (gennaio 2026)
-  const getToday = () => {
-    // Se il backend invia già la data corrente, usa quella
-    // Altrimenti usa la data del browser (che potrebbe essere diversa)
-    return new Date(); // Gennaio 2026
+  // Data di oggi (gennaio 2026)
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  
+  // Normalizza date (rimuove ore/minuti/secondi)
+  const normalizeDate = (dateString) => {
+    if (!dateString) return null;
+    const date = new Date(dateString);
+    date.setHours(0, 0, 0, 0);
+    return date;
   };
   
-  // Filtra eventi visibili
-  const getVisibleEvents = (events) => {
-    const today = getToday();
-    today.setHours(0, 0, 0, 0);
-    
-    return events.filter(event => {
-      // Solo eventi pubblicati o in_arrivo
-      if (!['pubblicato', 'in_arrivo'].includes(event.status)) {
-        return false;
-      }
-      
-      return true;
-    });
-  };
+  // Filtra eventi visibili (pubblicati o in_arrivo)
+  const visibleEvents = events.filter(event => 
+    ['pubblicato', 'in_arrivo'].includes(event.status)
+  );
   
-  const visibleEvents = getVisibleEvents(events);
+  // Separa gli eventi
+  const inArrivoEvents = visibleEvents.filter(event => 
+    event.status === 'in_arrivo'
+  );
   
-  // Separa gli eventi in arrivo da quelli pubblicati
-  const upcomingEvents = visibleEvents.filter(event => event.status === 'in_arrivo');
-  const publishedEvents = visibleEvents.filter(event => event.status === 'pubblicato');
+  const pubblicatoEvents = visibleEvents.filter(event => 
+    event.status === 'pubblicato'
+  );
   
-  // Funzione per normalizzare le date (rimuove ore/minuti/secondi)
-  const normalizeDate = (date) => {
-    if (!date) return null;
-    const d = new Date(date);
-    d.setHours(0, 0, 0, 0);
-    return d;
-  };
-  
-  // Funzione per identificare eventi passati (data < oggi)
-  const getPastEvents = (events) => {
-    const today = getToday();
-    today.setHours(0, 0, 0, 0);
-    
-    return events.filter(event => {
-      // Solo eventi pubblicati
-      if (event.status !== 'pubblicato') {
-        return false;
-      }
-      
-      // Deve avere una data
-      if (!event.date) {
-        return false;
-      }
-      
-      // La data deve essere passata rispetto a oggi (gennaio 2026)
-      const eventDate = normalizeDate(event.date);
-      return eventDate < today;
-    });
-  };
-  
-  // Funzione per identificare eventi futuri (data >= oggi)
-  const getFutureEvents = (events) => {
-    const today = getToday();
-    today.setHours(0, 0, 0, 0);
-    
-    return events.filter(event => {
-      // Solo eventi pubblicati
-      if (event.status !== 'pubblicato') {
-        return false;
-      }
-      
-      // Deve avere una data
-      if (!event.date) {
-        return false;
-      }
-      
-      // La data deve essere futura o oggi rispetto a oggi (gennaio 2026)
-      const eventDate = normalizeDate(event.date);
-      return eventDate >= today;
-    });
-  };
-  
-  // Ordina gli eventi in arrivo per data di creazione (più recenti prima)
-  const sortedUpcomingEvents = [...upcomingEvents].sort((a, b) => {
-    return new Date(b.created_at) - new Date(a.created_at);
+  // Eventi futuri (data >= oggi)
+  const futureEvents = pubblicatoEvents.filter(event => {
+    if (!event.date) return false;
+    const eventDate = normalizeDate(event.date);
+    return eventDate >= today;
   });
   
-  // Eventi pubblicati futuri (data >= gennaio 2026)
-  const futureEvents = getFutureEvents(publishedEvents);
+  // Eventi passati (data < oggi)
+  const pastEvents = pubblicatoEvents.filter(event => {
+    if (!event.date) return false;
+    const eventDate = normalizeDate(event.date);
+    return eventDate < today;
+  });
+  
+  // Ordina eventi
+  const sortedInArrivoEvents = [...inArrivoEvents].sort((a, b) => 
+    new Date(b.created_at) - new Date(a.created_at)
+  );
+  
   const sortedFutureEvents = [...futureEvents].sort((a, b) => {
-    const dateA = a.date ? new Date(a.date) : new Date('9999-12-31');
-    const dateB = b.date ? new Date(b.date) : new Date('9999-12-31');
-    return dateA - dateB; // Più vicini prima
+    const dateA = a.date ? normalizeDate(a.date) : new Date('9999-12-31');
+    const dateB = b.date ? normalizeDate(b.date) : new Date('9999-12-31');
+    return dateA - dateB;
   });
   
-  // Eventi passati (data < gennaio 2026)
-  const pastEvents = getPastEvents(publishedEvents);
   const sortedPastEvents = [...pastEvents].sort((a, b) => {
-    const dateA = a.date ? new Date(a.date) : new Date(0);
-    const dateB = b.date ? new Date(b.date) : new Date(0);
-    return dateB - dateA; // Più recenti prima
+    const dateA = a.date ? normalizeDate(a.date) : new Date(0);
+    const dateB = b.date ? normalizeDate(b.date) : new Date(0);
+    return dateB - dateA;
   });
   
-  // Cambio lingua
-  const loadTranslations = (locale) => {
-    setTranslations(translationsMap[locale] || translationsMap.it);
-    setCurrentLocale(locale);
+  // Funzione per calcolare tempo passato
+  const getTimePassedText = (eventDate) => {
+    if (!eventDate) return '';
+    
+    const event = normalizeDate(eventDate);
+    const diffTime = Math.abs(today - event);
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    const diffMonths = Math.floor(diffDays / 30);
+    const diffYears = Math.floor(diffDays / 365);
+    
+    if (diffYears > 0) {
+      return diffYears === 1 ? '1 anno fa' : `${diffYears} anni fa`;
+    } else if (diffMonths > 0) {
+      return diffMonths === 1 ? '1 mese fa' : `${diffMonths} mesi fa`;
+    } else if (diffDays > 0) {
+      return diffDays === 1 ? '1 giorno fa' : `${diffDays} giorni fa`;
+    } else {
+      return 'Oggi';
+    }
   };
-
-  // Funzione per aggiungere evento al calendario Google
+  
+  // Calcola giorni rimanenti per eventi futuri
+  const getDaysRemaining = (eventDate) => {
+    if (!eventDate) return null;
+    const event = normalizeDate(eventDate);
+    const diffTime = event - today;
+    return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  };
+  
+  // Formatta data
+  const formatEventDate = (dateString) => {
+    if (!dateString) return 'Data da definire';
+    try {
+      const date = new Date(dateString);
+      if (isNaN(date.getTime())) return 'Data da definire';
+      
+      return date.toLocaleDateString('it-IT', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    } catch (error) {
+      return 'Data da definire';
+    }
+  };
+  
+  // Formatta ora
+  const formatEventTime = (timeString) => {
+    if (!timeString) return '--:--';
+    if (typeof timeString === 'string' && timeString.match(/^\d{2}:\d{2}$/)) {
+      return timeString;
+    }
+    if (typeof timeString === 'string' && timeString.includes(':')) {
+      const parts = timeString.split(':');
+      if (parts.length >= 2) {
+        return `${parts[0].padStart(2, '0')}:${parts[1].padStart(2, '0')}`;
+      }
+    }
+    return '20:00';
+  };
+  
+  // Aggiungi al calendario Google
   const addToCalendar = (event) => {
     if (!event.date) {
       toast.warning('Questo evento non ha una data definita!', {
@@ -147,135 +159,8 @@ const Eventi = () => {
     
     window.open(googleCalendarUrl, '_blank');
   };
-
-  // Funzione per formattare la data
-  const formatEventDate = (dateString) => {
-    if (!dateString) return 'Data da definire';
-    
-    try {
-      const date = new Date(dateString);
-      if (isNaN(date.getTime())) {
-        return 'Data da definire';
-      }
-      
-      return date.toLocaleDateString('it-IT', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-    } catch (error) {
-      console.error('Errore formattazione data:', error);
-      return 'Data da definire';
-    }
-  };
-
-  // Funzione per formattare l'orario
-  const formatEventTime = (timeString) => {
-    if (!timeString) return '--:--';
-    
-    // Se è già nel formato HH:MM
-    if (typeof timeString === 'string' && timeString.match(/^\d{2}:\d{2}$/)) {
-      return timeString;
-    }
-    
-    // Se è nel formato HH:MM:SS, prendi solo HH:MM
-    if (typeof timeString === 'string' && timeString.includes(':')) {
-      const parts = timeString.split(':');
-      if (parts.length >= 2) {
-        return `${parts[0].padStart(2, '0')}:${parts[1].padStart(2, '0')}`;
-      }
-    }
-    
-    return '20:00';
-  };
-
-  // Funzione per calcolare quanto tempo è passato
-  const getTimePassedText = (eventDate) => {
-    if (!eventDate) return '';
-    
-    const today = getToday();
-    const event = new Date(eventDate);
-    
-    const diffTime = Math.abs(today - event);
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    const diffMonths = Math.floor(diffDays / 30);
-    const diffYears = Math.floor(diffDays / 365);
-    
-    if (diffYears > 0) {
-      return diffYears === 1 ? '1 anno fa' : `${diffYears} anni fa`;
-    } else if (diffMonths > 0) {
-      return diffMonths === 1 ? '1 mese fa' : `${diffMonths} mesi fa`;
-    } else if (diffDays > 0) {
-      return diffDays === 1 ? '1 giorno fa' : `${diffDays} giorni fa`;
-    } else {
-      return 'Oggi';
-    }
-  };
-
-  // Funzione per ottenere il colore del badge in base allo stato
-  const getEventBadgeColor = (event) => {
-    const today = getToday();
-    today.setHours(0, 0, 0, 0);
-    const eventDate = normalizeDate(event.date);
-    
-    // EVENTO PASSATO (data < oggi)
-    if (eventDate && eventDate < today) {
-      const diffDays = Math.floor((today - eventDate) / (1000 * 60 * 60 * 24));
-      
-      if (diffDays <= 7) return 'eventi-past-recent-badge';
-      if (diffDays <= 30) return 'eventi-past-month-badge';
-      if (diffDays <= 90) return 'eventi-past-season-badge';
-      return 'eventi-past-old-badge';
-    }
-    
-    // EVENTO IN ARRIVO (manuale)
-    if (event.status === 'in_arrivo') return 'eventi-upcoming-badge';
-
-    if (event.is_featured) return 'eventi-featured-badge';
-
-    if (!event.date) return 'eventi-scheduled-badge';
-
-    // EVENTO FUTURO (data >= oggi)
-    const diffDays = Math.floor((eventDate - today) / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) return 'eventi-today-badge';
-    if (diffDays <= 3) return 'eventi-soon-badge';
-    if (diffDays <= 7) return 'eventi-upcoming-badge';
-
-    return 'eventi-scheduled-badge';
-  };
-
-  // Funzione per ottenere il testo del badge
-  const getEventBadgeText = (event) => {
-    const today = getToday();
-    today.setHours(0, 0, 0, 0);
-    const eventDate = normalizeDate(event.date);
-    
-    // EVENTO PASSATO (data < oggi)
-    if (eventDate && eventDate < today) {
-      return getTimePassedText(event.date);
-    }
-    
-    // EVENTO IN ARRIVO (manuale)
-    if (event.status === 'in_arrivo') return 'Prossimamente';
-
-    if (event.is_featured) return 'In Evidenza';
-
-    if (!event.date) return 'Pianificato';
-
-    // EVENTO FUTURO (data >= oggi)
-    const diffDays = Math.floor((eventDate - today) / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) return 'Oggi';
-    if (diffDays === 1) return 'Domani';
-    if (diffDays <= 3) return 'Prossimamente';
-    if (diffDays <= 7) return 'In Arrivo';
-
-    return 'Pianificato';
-  };
-
-  // Funzione per ottenere l'icona in base al tipo di evento
+  
+  // Icone e colori
   const getEventIcon = (type) => {
     const icons = {
       concerto: 'bi-music-note-beamed',
@@ -292,8 +177,7 @@ const Eventi = () => {
     };
     return icons[type] || 'bi-calendar-event';
   };
-
-  // Funzione per ottenere il colore dell'icona
+  
   const getEventIconColor = (type) => {
     const colors = {
       concerto: '#ff6b6b',
@@ -310,8 +194,7 @@ const Eventi = () => {
     };
     return colors[type] || '#8395a7';
   };
-
-  // Funzione per ottenere il tipo evento come stringa
+  
   const getEventTypeLabel = (event) => {
     return event.type_label || 
            (event.type === 'concerto' ? 'Concerto' :
@@ -325,18 +208,61 @@ const Eventi = () => {
             event.type === 'osservazione_stelle' ? 'Osservazione Stelle' :
             event.type === 'decorazioni' ? 'Decorazioni' : 'Evento');
   };
-
+  
+  // Badge color e testo
+  const getEventBadgeColor = (event) => {
+    if (event.status === 'in_arrivo') return 'eventi-inarrivo-badge';
+    if (event.is_featured) return 'eventi-featured-badge';
+    
+    if (!event.date) return 'eventi-scheduled-badge';
+    
+    const eventDate = normalizeDate(event.date);
+    if (eventDate < today) {
+      const diffDays = Math.floor((today - eventDate) / (1000 * 60 * 60 * 24));
+      if (diffDays <= 7) return 'eventi-past-recent-badge';
+      if (diffDays <= 30) return 'eventi-past-month-badge';
+      if (diffDays <= 90) return 'eventi-past-season-badge';
+      return 'eventi-past-old-badge';
+    } else {
+      const daysRemaining = getDaysRemaining(event.date);
+      if (daysRemaining === 0) return 'eventi-today-badge';
+      if (daysRemaining <= 3) return 'eventi-soon-badge';
+      if (daysRemaining <= 7) return 'eventi-future-week-badge';
+      return 'eventi-future-badge';
+    }
+  };
+  
+  const getEventBadgeText = (event) => {
+    if (event.status === 'in_arrivo') return 'In Arrivo';
+    if (event.is_featured) return 'In Evidenza';
+    if (!event.date) return 'Pianificato';
+    
+    const eventDate = normalizeDate(event.date);
+    if (eventDate < today) {
+      return getTimePassedText(event.date);
+    } else {
+      const daysRemaining = getDaysRemaining(event.date);
+      if (daysRemaining === 0) return 'Oggi';
+      if (daysRemaining === 1) return 'Domani';
+      if (daysRemaining <= 3) return 'Tra pochi giorni';
+      if (daysRemaining <= 7) return 'Questa settimana';
+      return 'Prossimamente';
+    }
+  };
+  
+  // Cambio lingua
   useEffect(() => {
     const handleLangChange = (e) => {
       const locale = e.detail?.locale;
       if (locale) {
-        loadTranslations(locale);
+        setTranslations(translationsMap[locale] || translationsMap.it);
+        setCurrentLocale(locale);
       }
     };
     window.addEventListener("languageChanged", handleLangChange);
     return () => window.removeEventListener("languageChanged", handleLangChange);
   }, []);
-
+  
   return (
     <div className="eventi-page">
       <Head title="Methe Resort - Eventi" />
@@ -344,24 +270,24 @@ const Eventi = () => {
       <ModalBooking />
       <CtaBookingBtn />
       <CookieConsent />
-
+      
       {/* Hero Section */}
       <section className="eventi-hero">
         <div className="container text-center mt-4">
-          <h1 className="eventi-hero-title">{translations.eventi_hero_title}</h1>
-          <p className="eventi-hero-subtitle">{translations.eventi_hero_subtitle}</p>
+          <h1 className="eventi-hero-title">{translations.eventi_hero_title || "Eventi Methe Resort"}</h1>
+          <p className="eventi-hero-subtitle">{translations.eventi_hero_subtitle || "Scopri i nostri eventi esclusivi"}</p>
         </div>
       </section>
-
-      {/* Eventi in Arrivo (manuali) */}
-      {sortedUpcomingEvents.length > 0 && (
-        <section className="eventi-upcoming-section py-5">
+      
+      {/* Eventi In Arrivo */}
+      {sortedInArrivoEvents.length > 0 && (
+        <section className="eventi-inarrivo-section py-5">
           <div className="container">
             <div className="row justify-content-center">
               <div className="col-lg-10">
                 <h2 className="eventi-section-title text-center mb-3">
                   <i className="bi bi-hourglass-split me-2"></i>
-                  Eventi in Arrivo
+                  Eventi In Arrivo
                 </h2>
                 <div className="eventi-double-lines text-center mb-4">
                   <span></span><span></span>
@@ -371,13 +297,13 @@ const Eventi = () => {
                 </p>
                 
                 <div className="row">
-                  {sortedUpcomingEvents.map((event) => (
+                  {sortedInArrivoEvents.map((event) => (
                     <div key={event.id} className="col-md-6 mb-4">
-                      <div className="eventi-upcoming-card">
+                      <div className="eventi-card eventi-inarrivo-card">
                         <div className="row g-0 h-100">
-                          {/* Colonna Immagine */}
+                          {/* Immagine */}
                           <div className="col-md-5">
-                            <div className="eventi-upcoming-image h-100">
+                            <div className="eventi-card-image h-100">
                               {event.image_url || event.poster_url ? (
                                 <img 
                                   src={event.image_url || event.poster_url} 
@@ -388,7 +314,7 @@ const Eventi = () => {
                                     e.target.onerror = null;
                                     e.target.style.display = 'none';
                                     e.target.parentElement.innerHTML = `
-                                      <div class="eventi-upcoming-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
+                                      <div class="eventi-card-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
                                         <i class="${getEventIcon(event.type)} fs-1"></i>
                                         <small class="mt-2">Locandina non disponibile</small>
                                       </div>
@@ -396,7 +322,7 @@ const Eventi = () => {
                                   }}
                                 />
                               ) : (
-                                <div className="eventi-upcoming-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
+                                <div className="eventi-card-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
                                   <i className={getEventIcon(event.type)}></i>
                                   <small className="mt-2">Locandina non disponibile</small>
                                 </div>
@@ -404,30 +330,30 @@ const Eventi = () => {
                             </div>
                           </div>
                           
-                          {/* Colonna Info */}
+                          {/* Contenuto */}
                           <div className="col-md-7">
-                            <div className="eventi-upcoming-content p-3 h-100 d-flex flex-column">
+                            <div className="eventi-card-content p-3 h-100 d-flex flex-column">
                               <div className="mb-2">
                                 <span className={`eventi-badge ${getEventBadgeColor(event)}`}>
                                   {getEventBadgeText(event)}
                                 </span>
                               </div>
                               
-                              <h3 className="eventi-upcoming-title mb-2">{event.title}</h3>
+                              <h3 className="eventi-card-title mb-2">{event.title}</h3>
                               
-                              <div className="eventi-upcoming-type mb-3">
+                              <div className="eventi-card-type mb-3">
                                 <i className={`bi ${getEventIcon(event.type)} me-1`} 
                                    style={{ color: getEventIconColor(event.type) }}></i>
                                 <span>{getEventTypeLabel(event)}</span>
                               </div>
                               
-                              <p className="eventi-upcoming-desc flex-grow-1">
+                              <p className="eventi-card-desc flex-grow-1">
                                 {event.description && event.description.length > 120 
                                   ? `${event.description.substring(0, 120)}...` 
                                   : event.description || 'Nessuna descrizione disponibile'}
                               </p>
                               
-                              <div className="eventi-upcoming-details mt-3 pt-3 border-top">
+                              <div className="eventi-card-details mt-3 pt-3 border-top">
                                 <div className="row">
                                   <div className="col-6">
                                     <small className="text-muted d-block">Data</small>
@@ -462,10 +388,10 @@ const Eventi = () => {
           </div>
         </section>
       )}
-
-      {/* Eventi Futuri (data >= gennaio 2026) */}
+      
+      {/* Eventi Futuri (in programma) */}
       {sortedFutureEvents.length > 0 && (
-        <section className="eventi-published-section py-5">
+        <section className="eventi-future-section py-5">
           <div className="container">
             <h2 className="eventi-section-title text-center mb-3">
               <i className="bi bi-calendar3 me-2"></i>
@@ -478,11 +404,11 @@ const Eventi = () => {
             <div className="row">
               {sortedFutureEvents.map((event) => (
                 <div key={event.id} className="col-md-6 mb-4">
-                  <div className="eventi-published-card">
+                  <div className="eventi-card eventi-future-card">
                     <div className="row g-0 h-100">
-                      {/* Colonna Immagine */}
+                      {/* Immagine */}
                       <div className="col-md-5">
-                        <div className="eventi-published-image h-100 position-relative">
+                        <div className="eventi-card-image h-100 position-relative">
                           {event.image_url || event.poster_url ? (
                             <img 
                               src={event.image_url || event.poster_url} 
@@ -493,7 +419,7 @@ const Eventi = () => {
                                 e.target.onerror = null;
                                 e.target.style.display = 'none';
                                 e.target.parentElement.innerHTML = `
-                                  <div class="eventi-published-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
+                                  <div class="eventi-card-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
                                     <i class="${getEventIcon(event.type)} fs-1"></i>
                                     <small class="mt-2">Locandina non disponibile</small>
                                   </div>
@@ -501,7 +427,7 @@ const Eventi = () => {
                               }}
                             />
                           ) : (
-                            <div className="eventi-published-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
+                            <div className="eventi-card-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
                               <i className={getEventIcon(event.type)}></i>
                               <small className="mt-2">Locandina non disponibile</small>
                             </div>
@@ -515,9 +441,9 @@ const Eventi = () => {
                         </div>
                       </div>
                       
-                      {/* Colonna Info */}
+                      {/* Contenuto */}
                       <div className="col-md-7">
-                        <div className="eventi-published-content p-3 h-100 d-flex flex-column">
+                        <div className="eventi-card-content p-3 h-100 d-flex flex-column">
                           <div className="d-flex justify-content-between align-items-start mb-2">
                             <span className={`eventi-badge ${getEventBadgeColor(event)}`}>
                               {getEventBadgeText(event)}
@@ -528,9 +454,9 @@ const Eventi = () => {
                             </span>
                           </div>
                           
-                          <h3 className="eventi-published-title mb-2">{event.title}</h3>
+                          <h3 className="eventi-card-title mb-2">{event.title}</h3>
                           
-                          <div className="eventi-published-details flex-grow-1">
+                          <div className="eventi-card-details flex-grow-1">
                             <div className="mb-2">
                               <i className="bi bi-calendar-date me-2"></i>
                               <strong>Data:</strong> {formatEventDate(event.date)}
@@ -584,10 +510,10 @@ const Eventi = () => {
           </div>
         </section>
       )}
-
-      {/* Messaggio se non ci sono eventi futuri */}
-      {sortedFutureEvents.length === 0 && sortedUpcomingEvents.length === 0 && (
-        <section className="eventi-published-section py-5">
+      
+      {/* Messaggio se non ci sono eventi futuri o in arrivo */}
+      {sortedInArrivoEvents.length === 0 && sortedFutureEvents.length === 0 && (
+        <section className="eventi-future-section py-5">
           <div className="container">
             <h2 className="eventi-section-title text-center mb-3">
               <i className="bi bi-calendar3 me-2"></i>
@@ -605,8 +531,8 @@ const Eventi = () => {
           </div>
         </section>
       )}
-
-      {/* Eventi Passati (data < gennaio 2026) */}
+      
+      {/* Eventi Passati */}
       {sortedPastEvents.length > 0 && (
         <section className="eventi-past-section py-5">
           <div className="container">
@@ -626,7 +552,7 @@ const Eventi = () => {
                 <div className="row">
                   {sortedPastEvents.slice(0, 6).map((event) => (
                     <div key={`past-${event.id}`} className="col-md-4 mb-4">
-                      <div className="eventi-past-card">
+                      <div className="eventi-card eventi-past-card">
                         {/* Immagine */}
                         <div className="eventi-past-image">
                           {event.image_url || event.poster_url ? (
@@ -659,7 +585,7 @@ const Eventi = () => {
                         </div>
                         
                         {/* Contenuto */}
-                        <div className="eventi-past-content p-3">
+                        <div className="eventi-card-content p-3">
                           <div className="d-flex justify-content-between align-items-start mb-2">
                             <span className="eventi-past-date text-muted">
                               <i className="bi bi-calendar-date me-1"></i>
@@ -671,9 +597,9 @@ const Eventi = () => {
                             </span>
                           </div>
                           
-                          <h4 className="eventi-past-title mb-2">{event.title}</h4>
+                          <h4 className="eventi-card-title mb-2">{event.title}</h4>
                           
-                          <p className="eventi-past-desc">
+                          <p className="eventi-card-desc">
                             {event.description && event.description.length > 100 
                               ? `${event.description.substring(0, 100)}...` 
                               : event.description || 'Nessuna descrizione disponibile'}
@@ -728,7 +654,7 @@ const Eventi = () => {
           </div>
         </section>
       )}
-
+      
       {/* Informazioni Utili */}
       <section className="eventi-info-section py-5">
         <div className="container">
@@ -737,7 +663,7 @@ const Eventi = () => {
               <div className="eventi-info-box text-center p-4">
                 <h3 className="eventi-info-titolo mb-4">
                   <i className="bi bi-info-circle me-2"></i>
-                  {translations.eventi_info_title}
+                  {translations.eventi_info_title || "Informazioni Utili"}
                 </h3>
                 <div className="row">
                   {translations.info_items?.map((item, idx) => (
@@ -755,7 +681,7 @@ const Eventi = () => {
                 <div className="mt-4">
                   <p className="eventi-info-note">
                     <i className="bi bi-exclamation-circle me-2"></i>
-                    {translations.eventi_info_note}
+                    {translations.eventi_info_note || "Per maggiori informazioni contattaci."}
                   </p>
                 </div>
               </div>
@@ -763,7 +689,7 @@ const Eventi = () => {
           </div>
         </div>
       </section>
-
+      
       <Footer />
     </div>
   );

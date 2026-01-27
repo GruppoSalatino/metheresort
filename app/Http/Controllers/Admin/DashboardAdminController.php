@@ -68,15 +68,7 @@ class DashboardAdminController extends Controller
                     return $this->formatEventForFrontend($event, $today);
                 });
             
-            // Separa gli eventi in categorie per il frontend
-            $upcomingEvents = $events->filter(function($event) {
-                return $event['status'] === 'in_arrivo';
-            })->values();
-            
-            $futureEvents = $events->filter(function($event) {
-                return $event['status'] === 'pubblicato' && $event['is_future'];
-            })->values();
-            
+            // Separa gli eventi in categorie per il frontend - RIMOSSA LA LOGICA "IN PROGRAMMA"
             $pastEvents = $events->filter(function($event) {
                 return $event['status'] === 'pubblicato' && $event['is_past'];
             })->values();
@@ -138,8 +130,6 @@ class DashboardAdminController extends Controller
                 'users' => $users,
                 'admins' => $admins,
                 'events' => $events,
-                'upcomingEvents' => $upcomingEvents,
-                'futureEvents' => $futureEvents,
                 'pastEvents' => $pastEvents,
                 'deletedEvents' => $deletedEvents,
                 'posters' => $posters,
@@ -345,7 +335,7 @@ class DashboardAdminController extends Controller
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput()
-                ->with('error', 'Errore di validazione dei dati: ' . implode(', ', $validator->errors()->all()));
+                ->with('error', 'Errore di validazione dei dati: ' . implando(', ', $validator->errors()->all()));
         }
         
         try {
