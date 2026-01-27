@@ -127,6 +127,7 @@ class DashboardAdminController extends Controller
                 'cena' => 'Cena',
                 'osservazione_stelle' => 'Stelle in Vigna',
                 'festa' => 'Festa',
+                'decorazioni' => 'Decor in Vigna',
                 'altro' => 'Altro'
             ];
             
@@ -243,7 +244,7 @@ class DashboardAdminController extends Controller
             'date' => 'required|date',
             'time' => 'required|date_format:H:i',
             'location' => 'required|string|max:500',
-            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,altro',
+            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,decorazioni,altro',
             'max_attendees' => 'nullable|integer|min:1',
             'price' => 'nullable|numeric|min:0|max:999999.99',
             'poster_id' => 'nullable|exists:event_posters,id',
@@ -448,7 +449,7 @@ class DashboardAdminController extends Controller
             'date' => 'required|date',
             'time' => 'required|date_format:H:i',
             'location' => 'required|string|max:500',
-            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,altro',
+            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,decorazioni,altro',
             'max_attendees' => 'nullable|integer|min:1',
             'price' => 'nullable|numeric|min:0|max:999999.99',
             'poster_id' => 'nullable|exists:event_posters,id',
