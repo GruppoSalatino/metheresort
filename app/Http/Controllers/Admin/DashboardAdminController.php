@@ -47,21 +47,46 @@ class DashboardAdminController extends Controller
                     ];
                 });
             
+            // Ottieni la data di oggi per filtrare eventi passati e futuri
+            $today = Carbon::today();
+            
             $events = Event::with(['poster', 'creator', 'updater'])
                 ->whereNull('deleted_at')
                 ->orderByRaw("
                     CASE 
-                        WHEN status = 'pubblicato' THEN 1
-                        WHEN status = 'in_arrivo' THEN 2
-                        WHEN status = 'bozza' THEN 3
-                        WHEN status = 'cancellato' THEN 4
-                        ELSE 5
+                        WHEN status = 'pubblicato' AND date >= ? THEN 1
+                        WHEN status = 'pubblicato' AND date < ? THEN 2
+                        WHEN status = 'in_arrivo' THEN 3
+                        WHEN status = 'bozza' THEN 4
+                        WHEN status = 'cancellato' THEN 5
+                        ELSE 6
                     END
-                ")
+                ", [$today->format('Y-m-d'), $today->format('Y-m-d')])
                 ->orderBy('date', 'asc')
                 ->orderBy('created_at', 'desc')
                 ->get()
-                ->map(function ($event) {
+                ->map(function ($event) use ($today) {
+                    // Determina se l'evento è passato, futuro o in arrivo
+                    $isPast = false;
+                    $isFuture = false;
+                    $isUpcomingManual = false;
+                    
+                    if ($event->date) {
+                        $eventDate = Carbon::parse($event->date);
+                        $isPast = $eventDate < $today;
+                        $isFuture = $eventDate >= $today;
+                    }
+                    
+                    if ($event->status === 'in_arrivo') {
+                        $isUpcomingManual = true;
+                    }
+                    
+                    // Calcola giorni rimanenti o passati
+                    $daysDiff = null;
+                    if ($event->date) {
+                        $daysDiff = $today->diffInDays(Carbon::parse($event->date), false);
+                    }
+                    
                     return [
                         'id' => $event->id,
                         'title' => $event->title,
@@ -76,6 +101,10 @@ class DashboardAdminController extends Controller
                         'status' => $event->status,
                         'status_label' => $this->getStatusLabel($event->status),
                         'is_featured' => $event->is_featured,
+                        'is_past' => $isPast, // Nuovo campo: evento passato
+                        'is_future' => $isFuture, // Nuovo campo: evento futuro
+                        'is_upcoming_manual' => $isUpcomingManual, // Nuovo campo: evento in arrivo manuale
+                        'days_diff' => $daysDiff, // Nuovo campo: giorni rimanenti/passati
                         'poster_id' => $event->poster_id,
                         'created_by' => $event->created_by,
                         'updated_by' => $event->updated_by,
@@ -86,6 +115,23 @@ class DashboardAdminController extends Controller
                         'metadata' => $event->metadata,
                     ];
                 });
+            
+            // Separa gli eventi in categorie per il frontend
+            $upcomingEvents = $events->filter(function($event) {
+                return $event['is_upcoming_manual'] && $event['status'] === 'in_arrivo';
+            })->values();
+            
+            $publishedEvents = $events->filter(function($event) {
+                return $event['status'] === 'pubblicato' && !$event['is_upcoming_manual'];
+            })->values();
+            
+            $pastEvents = $events->filter(function($event) {
+                return $event['status'] === 'pubblicato' && $event['is_past'];
+            })->values();
+            
+            $futureEvents = $events->filter(function($event) {
+                return $event['status'] === 'pubblicato' && $event['is_future'];
+            })->values();
             
             $deletedEvents = Event::onlyTrashed()
                 ->with(['poster', 'creator', 'updater'])
@@ -125,9 +171,9 @@ class DashboardAdminController extends Controller
                 'concerto' => 'Concerto',
                 'aperitivo' => 'Aperitivo',
                 'cena' => 'Cena',
-                'osservazione_stelle' => 'Stelle in Vigna',
+                'osservazione_stelle' => 'Osservazione Stelle',
                 'festa' => 'Festa',
-                'decorazioni' => 'Decor in Vigna',
+                'decorazioni' => 'Decorazioni',
                 'altro' => 'Altro'
             ];
             
@@ -139,18 +185,20 @@ class DashboardAdminController extends Controller
             ];
             
             $currentAdmin = Auth::guard('admin')->user();
-            $admins = Admin::orderBy('created_at', 'desc')->get();
             
             return Inertia::render('Admin/DashboardAdmin', [
                 'users' => $users,
-                'admins' => $admins, // Aggiunto questo
+                'admins' => $admins,
                 'events' => $events,
+                'upcomingEvents' => $upcomingEvents, // Eventi in arrivo (manuali)
+                'publishedEvents' => $publishedEvents, // Tutti gli eventi pubblicati
+                'pastEvents' => $pastEvents, // Eventi passati
+                'futureEvents' => $futureEvents, // Eventi futuri
                 'deletedEvents' => $deletedEvents,
                 'posters' => $posters,
                 'eventTypes' => $eventTypes,
                 'eventStatuses' => $eventStatuses,
                 'settings' => $settings,
-                'admins' => $admins,
                 'auth' => [
                     'user' => [
                         'id' => $currentAdmin->id,
@@ -184,8 +232,9 @@ class DashboardAdminController extends Controller
             'concerto' => 'Concerto',
             'aperitivo' => 'Aperitivo',
             'cena' => 'Cena',
-            'osservazione_stelle' => 'Stelle in Vigna',
+            'osservazione_stelle' => 'Osservazione Stelle',
             'festa' => 'Festa',
+            'decorazioni' => 'Decorazioni',
             'altro' => 'Altro'
         ];
         
@@ -213,10 +262,39 @@ class DashboardAdminController extends Controller
     public function getEvents()
     {
         try {
+            $today = Carbon::today();
+            
             $events = Event::with(['poster', 'creator'])
                 ->whereNull('deleted_at')
                 ->orderBy('created_at', 'desc')
-                ->get();
+                ->get()
+                ->map(function ($event) use ($today) {
+                    // Aggiungi campi aggiuntivi per il frontend
+                    $isPast = false;
+                    if ($event->date) {
+                        $eventDate = Carbon::parse($event->date);
+                        $isPast = $eventDate < $today;
+                    }
+                    
+                    return [
+                        'id' => $event->id,
+                        'title' => $event->title,
+                        'description' => $event->description,
+                        'date' => $event->date ? $event->date->format('Y-m-d') : null,
+                        'time' => $event->time,
+                        'location' => $event->location,
+                        'type' => $event->type,
+                        'type_label' => $this->getTypeLabel($event->type),
+                        'status' => $event->status,
+                        'status_label' => $this->getStatusLabel($event->status),
+                        'is_featured' => $event->is_featured,
+                        'is_past' => $isPast,
+                        'image_url' => $event->image_url,
+                        'poster_url' => $event->poster_url,
+                        'created_at' => $event->created_at,
+                        'updated_at' => $event->updated_at,
+                    ];
+                });
             
             return response()->json([
                 'success' => true,
@@ -775,22 +853,50 @@ class DashboardAdminController extends Controller
     public function checkEventsStatus()
     {
         try {
+            $today = Carbon::today();
+            
             $events = Event::all();
             $published = $events->where('status', 'pubblicato')->count();
             $draft = $events->where('status', 'bozza')->count();
             $upcoming = $events->where('status', 'in_arrivo')->count();
             $cancelled = $events->where('status', 'cancellato')->count();
+            
+            // Eventi pubblicati futuri
+            $futureEvents = $events->filter(function($event) use ($today) {
+                return $event->status === 'pubblicato' && 
+                       $event->date && 
+                       Carbon::parse($event->date) >= $today;
+            })->count();
+            
+            // Eventi pubblicati passati
+            $pastEvents = $events->filter(function($event) use ($today) {
+                return $event->status === 'pubblicato' && 
+                       $event->date && 
+                       Carbon::parse($event->date) < $today;
+            })->count();
+            
             $withImages = $events->filter(function($event) {
                 return !empty($event->metadata) && isset($event->metadata['image_file']);
             })->count();
             
-            $detailed = $events->map(function($event) {
+            $detailed = $events->map(function($event) use ($today) {
+                $isPast = false;
+                $daysDiff = null;
+                
+                if ($event->date) {
+                    $eventDate = Carbon::parse($event->date);
+                    $isPast = $eventDate < $today;
+                    $daysDiff = $today->diffInDays($eventDate, false);
+                }
+                
                 return [
                     'id' => $event->id,
                     'title' => $event->title,
                     'status' => $event->status,
                     'date' => $event->date ? $event->date->format('Y-m-d') : null,
                     'deleted_at' => $event->deleted_at,
+                    'is_past' => $isPast,
+                    'days_diff' => $daysDiff,
                     'has_image' => !empty($event->metadata) && isset($event->metadata['image_file']),
                     'image_file' => $event->metadata['image_file'] ?? null,
                     'image_url' => $event->image_url,
@@ -803,6 +909,8 @@ class DashboardAdminController extends Controller
                 'data' => [
                     'total' => $events->count(),
                     'pubblicato' => $published,
+                    'pubblicato_futuri' => $futureEvents,
+                    'pubblicato_passati' => $pastEvents,
                     'bozza' => $draft,
                     'in_arrivo' => $upcoming,
                     'cancellato' => $cancelled,
@@ -815,6 +923,90 @@ class DashboardAdminController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+    
+    /**
+     * API per ottenere eventi per la pagina pubblica
+     */
+    public function getPublicEvents()
+    {
+        try {
+            $today = Carbon::today();
+            
+            $events = Event::with(['poster'])
+                ->whereNull('deleted_at')
+                ->whereIn('status', ['pubblicato', 'in_arrivo'])
+                ->orderByRaw("
+                    CASE 
+                        WHEN status = 'in_arrivo' THEN 1
+                        WHEN status = 'pubblicato' AND date >= ? THEN 2
+                        WHEN status = 'pubblicato' AND date < ? THEN 3
+                        ELSE 4
+                    END
+                ", [$today->format('Y-m-d'), $today->format('Y-m-d')])
+                ->orderBy('date', 'asc')
+                ->orderBy('created_at', 'desc')
+                ->get()
+                ->map(function ($event) use ($today) {
+                    // Determina lo stato dell'evento per il frontend
+                    $isPast = false;
+                    $isFuture = false;
+                    $isUpcomingManual = false;
+                    
+                    if ($event->date) {
+                        $eventDate = Carbon::parse($event->date);
+                        $isPast = $eventDate < $today;
+                        $isFuture = $eventDate >= $today;
+                    }
+                    
+                    if ($event->status === 'in_arrivo') {
+                        $isUpcomingManual = true;
+                    }
+                    
+                    // Calcola giorni rimanenti o passati
+                    $daysDiff = null;
+                    if ($event->date) {
+                        $daysDiff = $today->diffInDays(Carbon::parse($event->date), false);
+                    }
+                    
+                    return [
+                        'id' => $event->id,
+                        'title' => $event->title,
+                        'description' => $event->description,
+                        'date' => $event->date ? $event->date->format('Y-m-d') : null,
+                        'time' => $event->time,
+                        'location' => $event->location,
+                        'type' => $event->type,
+                        'type_label' => $this->getTypeLabel($event->type),
+                        'max_attendees' => $event->max_attendees,
+                        'price' => $event->price,
+                        'status' => $event->status,
+                        'status_label' => $this->getStatusLabel($event->status),
+                        'is_featured' => $event->is_featured,
+                        'is_past' => $isPast,
+                        'is_future' => $isFuture,
+                        'is_upcoming_manual' => $isUpcomingManual,
+                        'days_diff' => $daysDiff,
+                        'poster_id' => $event->poster_id,
+                        'created_at' => $event->created_at,
+                        'updated_at' => $event->updated_at,
+                        'image_url' => $event->image_url,
+                        'poster_url' => $event->poster_url,
+                        'metadata' => $event->metadata,
+                    ];
+                });
+            
+            return response()->json([
+                'success' => true,
+                'data' => $events
+            ]);
+            
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nel recupero degli eventi pubblici'
             ], 500);
         }
     }

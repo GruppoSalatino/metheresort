@@ -23,47 +23,68 @@ const Eventi = () => {
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
   
-  // Categorizza gli eventi - LOGICA SEMPLIFICATA
-  const categorizeEvents = (events) => {
+  // Filtra eventi visibili
+  const getVisibleEvents = (events) => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     
     return events.filter(event => {
-      // SOLO eventi pubblicati o "in_arrivo"
+      // Solo eventi pubblicati o in_arrivo
       if (!['pubblicato', 'in_arrivo'].includes(event.status)) {
         return false;
       }
       
-      // Se è "in_arrivo", mostra sempre
-      if (event.status === 'in_arrivo') {
-        return true;
-      }
-      
-      // Se è "pubblicato", mostra sempre (il backend già filtra)
-      if (event.status === 'pubblicato') {
-        return true;
-      }
-      
-      return false;
+      return true;
     });
   };
   
-  const visibleEvents = categorizeEvents(events);
+  const visibleEvents = getVisibleEvents(events);
   
   // Separa gli eventi in arrivo da quelli pubblicati
   const upcomingEvents = visibleEvents.filter(event => event.status === 'in_arrivo');
   const publishedEvents = visibleEvents.filter(event => event.status === 'pubblicato');
   
-  // Ordina gli eventi pubblicati per data
+  // Identifica eventi passati
+  const getPastEvents = (events) => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    return events.filter(event => {
+      // Solo eventi pubblicati
+      if (event.status !== 'pubblicato') {
+        return false;
+      }
+      
+      // Deve avere una data
+      if (!event.date) {
+        return false;
+      }
+      
+      // La data deve essere passata
+      const eventDate = new Date(event.date);
+      eventDate.setHours(0, 0, 0, 0);
+      return eventDate < today;
+    });
+  };
+  
+  // Ordina gli eventi pubblicati per data (futuri prima)
   const sortedPublishedEvents = [...publishedEvents].sort((a, b) => {
     const dateA = a.date ? new Date(a.date) : new Date('9999-12-31');
     const dateB = b.date ? new Date(b.date) : new Date('9999-12-31');
     return dateA - dateB;
   });
   
-  // Ordina gli eventi in arrivo per data di creazione
+  // Ordina gli eventi in arrivo per data di creazione (più recenti prima)
   const sortedUpcomingEvents = [...upcomingEvents].sort((a, b) => {
     return new Date(b.created_at) - new Date(a.created_at);
+  });
+  
+  // Eventi passati
+  const pastEvents = getPastEvents(events);
+  const sortedPastEvents = [...pastEvents].sort((a, b) => {
+    const dateA = a.date ? new Date(a.date) : new Date(0);
+    const dateB = b.date ? new Date(b.date) : new Date(0);
+    return dateB - dateA; // Più recenti prima
   });
   
   // Cambio lingua
@@ -133,19 +154,27 @@ const Eventi = () => {
   };
 
   const normalizeDate = (date) => {
+    if (!date) return null;
     const d = new Date(date);
     d.setHours(0, 0, 0, 0);
     return d;
   };
 
-
   // Funzione per ottenere il colore del badge in base allo stato
   const getEventBadgeColor = (event) => {
-    // EVENTO PASSATO (priorità massima)
-    if (event.date && normalizeDate(event.date) < normalizeDate(new Date())) {
-      return 'eventi-past-badge';
+    const today = normalizeDate(new Date());
+    const eventDate = normalizeDate(event.date);
+    
+    // EVENTO PASSATO
+    if (eventDate && eventDate < today) {
+      const diffDays = Math.floor((today - eventDate) / (1000 * 60 * 60 * 24));
+      
+      if (diffDays <= 7) return 'eventi-past-recent-badge';
+      if (diffDays <= 30) return 'eventi-past-month-badge';
+      if (diffDays <= 90) return 'eventi-past-season-badge';
+      return 'eventi-past-old-badge';
     }
-
+    
     // EVENTO IN ARRIVO (manuale)
     if (event.status === 'in_arrivo') return 'eventi-upcoming-badge';
 
@@ -153,9 +182,7 @@ const Eventi = () => {
 
     if (!event.date) return 'eventi-scheduled-badge';
 
-    const diffDays =
-      (normalizeDate(event.date) - normalizeDate(new Date())) /
-      (1000 * 60 * 60 * 24);
+    const diffDays = Math.floor((eventDate - today) / (1000 * 60 * 60 * 24));
 
     if (diffDays === 0) return 'eventi-today-badge';
     if (diffDays <= 3) return 'eventi-soon-badge';
@@ -164,14 +191,24 @@ const Eventi = () => {
     return 'eventi-scheduled-badge';
   };
 
-
   // Funzione per ottenere il testo del badge
   const getEventBadgeText = (event) => {
-    // EVENTO PASSATO (priorità massima)
-    if (event.date && normalizeDate(event.date) < normalizeDate(new Date())) {
-      return 'Passato';
+    const today = normalizeDate(new Date());
+    const eventDate = normalizeDate(event.date);
+    
+    // EVENTO PASSATO
+    if (eventDate && eventDate < today) {
+      const diffDays = Math.floor((today - eventDate) / (1000 * 60 * 60 * 24));
+      
+      if (diffDays === 0) return 'Ieri';
+      if (diffDays === 1) return '2 giorni fa';
+      if (diffDays <= 7) return 'Questa settimana';
+      if (diffDays <= 30) return 'Questo mese';
+      if (diffDays <= 90) return 'Questa stagione';
+      if (diffDays <= 365) return 'Quest\'anno';
+      return 'Più di un anno fa';
     }
-
+    
     // EVENTO IN ARRIVO (manuale)
     if (event.status === 'in_arrivo') return 'Prossimamente';
 
@@ -179,9 +216,7 @@ const Eventi = () => {
 
     if (!event.date) return 'Pianificato';
 
-    const diffDays =
-      (normalizeDate(event.date) - normalizeDate(new Date())) /
-      (1000 * 60 * 60 * 24);
+    const diffDays = Math.floor((eventDate - today) / (1000 * 60 * 60 * 24));
 
     if (diffDays === 0) return 'Oggi';
     if (diffDays === 1) return 'Domani';
@@ -191,16 +226,19 @@ const Eventi = () => {
     return 'Pianificato';
   };
 
-
   // Funzione per ottenere l'icona in base al tipo di evento
   const getEventIcon = (type) => {
     const icons = {
       concerto: 'bi-music-note-beamed',
-      matrimonio: 'bi-emoji-heart-eyes',
+      matrimonio: 'bi-heart',
       degustazione: 'bi-cup-straw',
       conferenza: 'bi-mic',
       workshop: 'bi-tools',
       festa: 'bi-balloon',
+      aperitivo: 'bi-cup',
+      cena: 'bi-egg-fried',
+      osservazione_stelle: 'bi-stars',
+      decorazioni: 'bi-flower1',
       altro: 'bi-calendar-event'
     };
     return icons[type] || 'bi-calendar-event';
@@ -215,6 +253,10 @@ const Eventi = () => {
       conferenza: '#54a0ff',
       workshop: '#48dbfb',
       festa: '#f368e0',
+      aperitivo: '#ffd166',
+      cena: '#ef476f',
+      osservazione_stelle: '#118ab2',
+      decorazioni: '#06d6a0',
       altro: '#8395a7'
     };
     return colors[type] || '#8395a7';
@@ -228,7 +270,11 @@ const Eventi = () => {
             event.type === 'degustazione' ? 'Degustazione' :
             event.type === 'conferenza' ? 'Conferenza' :
             event.type === 'workshop' ? 'Workshop' :
-            event.type === 'festa' ? 'Festa' : 'Evento');
+            event.type === 'festa' ? 'Festa' :
+            event.type === 'aperitivo' ? 'Aperitivo' :
+            event.type === 'cena' ? 'Cena' :
+            event.type === 'osservazione_stelle' ? 'Osservazione Stelle' :
+            event.type === 'decorazioni' ? 'Decorazioni' : 'Evento');
   };
 
   useEffect(() => {
@@ -252,7 +298,6 @@ const Eventi = () => {
 
       {/* Hero Section */}
       <section className="eventi-hero">
-        <div className="eventi-hero-overlay"></div>
         <div className="container text-center mt-4">
           <h1 className="eventi-hero-title">{translations.eventi_hero_title}</h1>
           <p className="eventi-hero-subtitle">{translations.eventi_hero_subtitle}</p>
@@ -266,7 +311,7 @@ const Eventi = () => {
             <div className="row justify-content-center">
               <div className="col-lg-10">
                 <h2 className="eventi-section-title text-center mb-3">
-                  <i className="bi bi-hourglass-split text-warning me-2"></i>
+                  <i className="bi bi-hourglass-split me-2"></i>
                   Eventi in Arrivo
                 </h2>
                 <div className="eventi-double-lines text-center mb-4">
@@ -295,8 +340,8 @@ const Eventi = () => {
                                     e.target.style.display = 'none';
                                     e.target.parentElement.innerHTML = `
                                       <div class="eventi-upcoming-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
-                                        <i class="${getEventIcon(event.type)} fs-1 text-muted"></i>
-                                        <small class="mt-2 text-muted">Locandina non disponibile</small>
+                                        <i class="${getEventIcon(event.type)} fs-1"></i>
+                                        <small class="mt-2">Locandina non disponibile</small>
                                       </div>
                                     `;
                                   }}
@@ -304,7 +349,7 @@ const Eventi = () => {
                               ) : (
                                 <div className="eventi-upcoming-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
                                   <i className={getEventIcon(event.type)}></i>
-                                  <small className="mt-2 text-muted">Locandina non disponibile</small>
+                                  <small className="mt-2">Locandina non disponibile</small>
                                 </div>
                               )}
                             </div>
@@ -369,7 +414,7 @@ const Eventi = () => {
         </section>
       )}
 
-      {/* Eventi Pubblicati */}
+      {/* Eventi Pubblicati (futuri) */}
       <section className="eventi-published-section py-5">
         <div className="container">
           <h2 className="eventi-section-title text-center mb-3">
@@ -380,7 +425,11 @@ const Eventi = () => {
             <span></span><span></span>
           </div>
           
-          {sortedPublishedEvents.length === 0 ? (
+          {sortedPublishedEvents.filter(event => {
+            const eventDate = normalizeDate(event.date);
+            const today = normalizeDate(new Date());
+            return !eventDate || eventDate >= today;
+          }).length === 0 ? (
             <div className="text-center py-5">
               <i className="bi bi-calendar-x display-4 text-muted mb-3"></i>
               <h4 className="text-muted mb-3">Nessun evento in programma al momento</h4>
@@ -388,7 +437,13 @@ const Eventi = () => {
             </div>
           ) : (
             <div className="row">
-              {sortedPublishedEvents.map((event) => (
+              {sortedPublishedEvents
+                .filter(event => {
+                  const eventDate = normalizeDate(event.date);
+                  const today = normalizeDate(new Date());
+                  return !eventDate || eventDate >= today;
+                })
+                .map((event) => (
                 <div key={event.id} className="col-md-6 mb-4">
                   <div className="eventi-published-card">
                     <div className="row g-0 h-100">
@@ -406,8 +461,8 @@ const Eventi = () => {
                                 e.target.style.display = 'none';
                                 e.target.parentElement.innerHTML = `
                                   <div class="eventi-published-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
-                                    <i class="${getEventIcon(event.type)} fs-1 text-muted"></i>
-                                    <small class="mt-2 text-muted">Locandina non disponibile</small>
+                                    <i class="${getEventIcon(event.type)} fs-1"></i>
+                                    <small class="mt-2">Locandina non disponibile</small>
                                   </div>
                                 `;
                               }}
@@ -415,7 +470,7 @@ const Eventi = () => {
                           ) : (
                             <div className="eventi-published-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
                               <i className={getEventIcon(event.type)}></i>
-                              <small className="mt-2 text-muted">Locandina non disponibile</small>
+                              <small className="mt-2">Locandina non disponibile</small>
                             </div>
                           )}
                           {event.is_featured && (
@@ -444,31 +499,31 @@ const Eventi = () => {
                           
                           <div className="eventi-published-details flex-grow-1">
                             <div className="mb-2">
-                              <i className="bi bi-calendar-date text-primary me-2"></i>
+                              <i className="bi bi-calendar-date me-2"></i>
                               <strong>Data:</strong> {formatEventDate(event.date)}
                             </div>
                             <div className="mb-2">
-                              <i className="bi bi-clock text-primary me-2"></i>
+                              <i className="bi bi-clock me-2"></i>
                               <strong>Ora:</strong> {formatEventTime(event.time)}
                             </div>
                             <div className="mb-2">
-                              <i className="bi bi-geo-alt text-primary me-2"></i>
+                              <i className="bi bi-geo-alt me-2"></i>
                               <strong>Location:</strong> {event.location}
                             </div>
                             {event.price > 0 ? (
                               <div className="mb-2">
-                                <i className="bi bi-tag text-primary me-2"></i>
+                                <i className="bi bi-tag me-2"></i>
                                 <strong>Prezzo:</strong> € {Number(event.price).toFixed(2)}
                               </div>
                             ) : (
                               <div className="mb-2">
-                                <i className="bi bi-gift text-primary me-2"></i>
+                                <i className="bi bi-gift me-2"></i>
                                 <strong>Ingresso:</strong> Gratuito
                               </div>
                             )}
                             {event.max_attendees && (
                               <div className="mb-3">
-                                <i className="bi bi-people text-primary me-2"></i>
+                                <i className="bi bi-people me-2"></i>
                                 <strong>Posti disponibili:</strong> {event.max_attendees}
                               </div>
                             )}
@@ -496,6 +551,129 @@ const Eventi = () => {
           )}
         </div>
       </section>
+
+      {/* Eventi Passati */}
+      {sortedPastEvents.length > 0 && (
+        <section className="eventi-past-section py-5">
+          <div className="container">
+            <div className="row justify-content-center">
+              <div className="col-lg-10">
+                <h2 className="eventi-section-title text-center mb-3">
+                  <i className="bi bi-clock-history me-2"></i>
+                  Eventi Passati
+                </h2>
+                <div className="eventi-double-lines text-center mb-4">
+                  <span></span><span></span>
+                </div>
+                <p className="text-center text-muted mb-5">
+                  Rivivi i momenti speciali che abbiamo condiviso insieme
+                </p>
+                
+                <div className="row">
+                  {sortedPastEvents.slice(0, 6).map((event) => (
+                    <div key={`past-${event.id}`} className="col-md-4 mb-4">
+                      <div className="eventi-past-card">
+                        {/* Immagine */}
+                        <div className="eventi-past-image">
+                          {event.image_url || event.poster_url ? (
+                            <img 
+                              src={event.image_url || event.poster_url} 
+                              alt={event.title}
+                              className="img-fluid"
+                              onError={(e) => {
+                                e.target.onerror = null;
+                                e.target.style.display = 'none';
+                                e.target.parentElement.innerHTML = `
+                                  <div class="eventi-past-placeholder d-flex flex-column align-items-center justify-content-center">
+                                    <i class="${getEventIcon(event.type)} fs-1"></i>
+                                    <small class="mt-2">Immagine non disponibile</small>
+                                  </div>
+                                `;
+                              }}
+                            />
+                          ) : (
+                            <div className="eventi-past-placeholder d-flex flex-column align-items-center justify-content-center">
+                              <i className={getEventIcon(event.type)}></i>
+                              <small className="mt-2">Immagine non disponibile</small>
+                            </div>
+                          )}
+                          <div className="eventi-past-overlay">
+                            <span className={`eventi-badge ${getEventBadgeColor(event)}`}>
+                              {getEventBadgeText(event)}
+                            </span>
+                          </div>
+                        </div>
+                        
+                        {/* Contenuto */}
+                        <div className="eventi-past-content p-3">
+                          <div className="d-flex justify-content-between align-items-start mb-2">
+                            <span className="eventi-past-date text-muted">
+                              <i className="bi bi-calendar-date me-1"></i>
+                              {formatEventDate(event.date)}
+                            </span>
+                            <span className="eventi-type-badge">
+                              <i className={`bi ${getEventIcon(event.type)} me-1`}></i>
+                              {getEventTypeLabel(event)}
+                            </span>
+                          </div>
+                          
+                          <h4 className="eventi-past-title mb-2">{event.title}</h4>
+                          
+                          <p className="eventi-past-desc">
+                            {event.description && event.description.length > 100 
+                              ? `${event.description.substring(0, 100)}...` 
+                              : event.description || 'Nessuna descrizione disponibile'}
+                          </p>
+                          
+                          <div className="eventi-past-details">
+                            <div className="mb-1">
+                              <i className="bi bi-geo-alt me-1"></i>
+                              <small>{event.location}</small>
+                            </div>
+                            {event.price > 0 && (
+                              <div className="mb-1">
+                                <i className="bi bi-tag me-1"></i>
+                                <small>€ {Number(event.price).toFixed(2)}</small>
+                              </div>
+                            )}
+                          </div>
+                          
+                          <button 
+                            className="btn btn-view-details btn-sm w-100 mt-3"
+                            onClick={() => toast.info('La galleria degli eventi passati sarà presto disponibile!', {
+                              position: "top-right",
+                              autoClose: 3000,
+                            })}
+                          >
+                            <i className="bi bi-images me-1"></i>
+                            Vedi Galleria
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                
+                {/* Bottone per vedere tutti gli eventi passati */}
+                {sortedPastEvents.length > 6 && (
+                  <div className="text-center mt-5">
+                    <button 
+                      className="btn btn-view-all-past"
+                      onClick={() => toast.info('La galleria completa degli eventi passati sarà presto disponibile!', {
+                        position: "top-right",
+                        autoClose: 3000,
+                      })}
+                    >
+                      <i className="bi bi-arrow-right-circle me-2"></i>
+                      Vedi Tutti gli Eventi Passati ({sortedPastEvents.length})
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Informazioni Utili */}
       <section className="eventi-info-section py-5">

@@ -3,6 +3,7 @@
   min-height: 100vh;
   background: linear-gradient(135deg, #f9f7f3 0%, #f9f7f3 100%);
   color: #4a4a4a;
+  font-family: "Playfair Display", serif;
 }
 
 /* Hero Section */
@@ -35,6 +36,7 @@
   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
   color: #f9f7f3;
   letter-spacing: 1px;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-hero-subtitle {
@@ -45,6 +47,7 @@
   color: #f9f7f3;
   font-weight: 300;
   line-height: 1.4;
+  font-family: "Playfair Display", serif;
 }
 
 /* Sezioni */
@@ -55,25 +58,30 @@
   position: relative;
   padding-bottom: 0.5rem;
   margin-bottom: 1.5rem;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-double-lines {
-  position: relative;
-  margin: 0 auto 3rem;
-  max-width: 200px;
-}
-
-.eventi-double-lines span {
-  display: block;
-  height: 3px;
-  background: linear-gradient(90deg, #b9936c, #dac292);
-  margin: 5px auto;
-  width: 100px;
-  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2rem;
+  padding: 0 15px;
 }
 
 .eventi-double-lines span:first-child {
-  width: 150px;
+  width: 180px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--color-azzurro), transparent);
+  border-radius: 2px;
+}
+
+.eventi-double-lines span:last-child {
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(142, 182, 182, 0.5), transparent);
+  border-radius: 2px;
 }
 
 /* Badges */
@@ -88,6 +96,7 @@
   vertical-align: baseline;
   border-radius: 20px;
   letter-spacing: 0.5px;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-upcoming-badge {
@@ -114,18 +123,35 @@
   border: 1px solid rgba(185, 147, 108, 0.3);
 }
 
-.eventi-past-badge {
-  background-color: #adb5bd;
-  color: #343a40;
-  border: 1px solid #868e96;
-  opacity: 0.85;
-}
-
-
 .eventi-scheduled-badge {
   background: linear-gradient(135deg, #dac292 0%, #a8946a 100%);
   color: #4a4a4a;
   border: 1px solid rgba(218, 194, 146, 0.3);
+}
+
+/* Badges per eventi passati */
+.eventi-past-recent-badge {
+  background: linear-gradient(135deg, #adb5bd 0%, #868e96 100%);
+  color: white;
+  border: 1px solid #868e96;
+}
+
+.eventi-past-month-badge {
+  background: linear-gradient(135deg, #868e96 0%, #6c757d 100%);
+  color: white;
+  border: 1px solid #6c757d;
+}
+
+.eventi-past-season-badge {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+  color: white;
+  border: 1px solid #495057;
+}
+
+.eventi-past-old-badge {
+  background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+  color: white;
+  border: 1px solid #343a40;
 }
 
 .eventi-type-badge {
@@ -136,6 +162,7 @@
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 600;
+  font-family: "Playfair Display", serif;
 }
 
 /* Card Eventi in Arrivo */
@@ -211,6 +238,7 @@
   color: #4a4a4a;
   line-height: 1.3;
   margin-bottom: 0.75rem;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-upcoming-type {
@@ -221,6 +249,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-upcoming-desc {
@@ -229,6 +258,7 @@
   line-height: 1.6;
   flex-grow: 1;
   margin-bottom: 1.5rem;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-upcoming-details {
@@ -242,11 +272,13 @@
   font-weight: 600;
   display: block;
   margin-bottom: 0.25rem;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-upcoming-details span {
   color: #4a4a4a;
   font-weight: 500;
+  font-family: "Playfair Display", serif;
 }
 
 /* Card Eventi Pubblicati */
@@ -313,6 +345,7 @@
   align-items: center;
   gap: 0.4rem;
   letter-spacing: 0.5px;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-published-placeholder {
@@ -340,6 +373,7 @@
   color: #4a4a4a;
   line-height: 1.3;
   margin-bottom: 1rem;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-published-details {
@@ -348,6 +382,7 @@
   line-height: 1.6;
   flex-grow: 1;
   margin-bottom: 1.5rem;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-published-details i {
@@ -361,12 +396,108 @@
   color: #4a4a4a;
   font-weight: 600;
   margin-right: 0.5rem;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-published-details div {
   margin-bottom: 0.75rem;
   display: flex;
   align-items: center;
+}
+
+/* Card Eventi Passati */
+.eventi-past-section {
+  background: linear-gradient(135deg, #f5f1e8 0%, #e8e2d3 100%);
+}
+
+.eventi-past-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(74, 74, 74, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 100%;
+  border: 1px solid rgba(218, 194, 146, 0.2);
+}
+
+.eventi-past-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(74, 74, 74, 0.15);
+  border-color: rgba(185, 147, 108, 0.3);
+}
+
+.eventi-past-image {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f9f7f3 0%, #f5f1e8 100%);
+}
+
+.eventi-past-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.eventi-past-card:hover .eventi-past-image img {
+  transform: scale(1.05);
+}
+
+.eventi-past-overlay {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+.eventi-past-placeholder {
+  height: 100%;
+  color: #b9936c;
+  padding: 2rem;
+}
+
+.eventi-past-placeholder i {
+  font-size: 2.5rem;
+  opacity: 0.7;
+}
+
+.eventi-past-content {
+  background: white;
+  padding: 1.5rem;
+}
+
+.eventi-past-date {
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: "Playfair Display", serif;
+}
+
+.eventi-past-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #4a4a4a;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+  font-family: "Playfair Display", serif;
+}
+
+.eventi-past-desc {
+  color: #6c6c6c;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  font-family: "Playfair Display", serif;
+}
+
+.eventi-past-details {
+  color: #8a8a8a;
+  font-size: 0.85rem;
+  font-family: "Playfair Display", serif;
+}
+
+.eventi-past-details i {
+  width: 16px;
+  text-align: center;
 }
 
 /* Informazioni Utili */
@@ -393,6 +524,7 @@
   text-align: center;
   position: relative;
   padding-bottom: 1rem;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-info-titolo::after {
@@ -439,6 +571,7 @@
   font-weight: 700;
   color: #4a4a4a;
   margin-bottom: 1rem;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-info-item p {
@@ -446,6 +579,7 @@
   font-size: 1rem;
   line-height: 1.6;
   margin: 0;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-info-note {
@@ -458,6 +592,7 @@
   margin-top: 2rem;
   font-size: 1.05rem;
   line-height: 1.6;
+  font-family: "Playfair Display", serif;
 }
 
 .eventi-info-note i {
@@ -470,7 +605,7 @@
   background-color: var(--color-azzurro);
   color: white;
   border: none;
-  border-radius: 0; /* Angoli squadrati */
+  border-radius: 0;
   padding: 0.5rem 1.2rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -481,13 +616,13 @@
   position: relative;
   overflow: hidden;
   text-transform: uppercase;
-  font-family: 'Inter', sans-serif;
+  font-family: "Playfair Display", serif;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   height: auto;
-  min-height: 36px; /* Altezza minima per btn-sm */
+  min-height: 36px;
 }
 
 .btn-add-calendar:before {
@@ -546,7 +681,6 @@
   display: none;
 }
 
-/* Icona all'interno del bottone */
 .btn-add-calendar i {
   font-size: 0.9rem;
   transition: transform 0.3s ease;
@@ -554,6 +688,54 @@
 
 .btn-add-calendar:hover i {
   transform: translateX(2px);
+}
+
+/* Bottone Vedi Galleria */
+.btn-view-details {
+  background-color: #f9f7f3;
+  color: #4a4a4a;
+  border: 1px solid #dac292;
+  border-radius: 0;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-family: "Playfair Display", serif;
+}
+
+.btn-view-details:hover {
+  background-color: #dac292;
+  color: #4a4a4a;
+  border-color: #b9936c;
+  transform: translateY(-2px);
+}
+
+.btn-view-details:active {
+  transform: translateY(0);
+}
+
+/* Bottone Vedi Tutti gli Eventi Passati */
+.btn-view-all-past {
+  background-color: #4a4a4a;
+  color: white;
+  border: 2px solid #4a4a4a;
+  border-radius: 0;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  font-family: "Playfair Display", serif;
+}
+
+.btn-view-all-past:hover {
+  background-color: transparent;
+  color: #4a4a4a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(74, 74, 74, 0.15);
+}
+
+.btn-view-all-past:active {
+  transform: translateY(0);
 }
 
 /* ===== RESPONSIVE STYLES ===== */
@@ -580,6 +762,10 @@
   .eventi-upcoming-image,
   .eventi-published-image {
     min-height: 240px;
+  }
+  
+  .eventi-past-image {
+    height: 180px;
   }
 }
 
@@ -610,7 +796,8 @@
   }
   
   .eventi-upcoming-card,
-  .eventi-published-card {
+  .eventi-published-card,
+  .eventi-past-card {
     margin-bottom: 2rem;
   }
   
@@ -619,8 +806,13 @@
     min-height: 220px;
   }
   
+  .eventi-past-image {
+    height: 160px;
+  }
+  
   .eventi-upcoming-title,
-  .eventi-published-title {
+  .eventi-published-title,
+  .eventi-past-title {
     font-size: 1.5rem;
   }
   
@@ -687,7 +879,8 @@
   }
   
   .eventi-upcoming-section,
-  .eventi-published-section {
+  .eventi-published-section,
+  .eventi-past-section {
     padding: 3rem 0;
   }
   
@@ -705,7 +898,8 @@
   }
   
   .eventi-upcoming-content,
-  .eventi-published-content {
+  .eventi-published-content,
+  .eventi-past-content {
     padding: 1.5rem;
   }
   
@@ -714,8 +908,13 @@
     font-size: 1.4rem;
   }
   
+  .eventi-past-title {
+    font-size: 1.3rem;
+  }
+  
   .eventi-upcoming-desc,
-  .eventi-published-details {
+  .eventi-published-details,
+  .eventi-past-desc {
     font-size: 0.9rem;
   }
   
@@ -728,6 +927,10 @@
   .eventi-featured-tag {
     font-size: 0.7rem;
     padding: 0.3rem 0.8rem;
+  }
+  
+  .eventi-past-image {
+    height: 140px;
   }
 }
 
@@ -767,7 +970,8 @@
   }
   
   .eventi-upcoming-section,
-  .eventi-published-section {
+  .eventi-published-section,
+  .eventi-past-section {
     padding: 2.5rem 0;
   }
   
@@ -812,7 +1016,8 @@
   }
   
   .eventi-upcoming-content,
-  .eventi-published-content {
+  .eventi-published-content,
+  .eventi-past-content {
     padding: 1.2rem;
   }
   
@@ -821,26 +1026,32 @@
     font-size: 1.3rem;
   }
   
+  .eventi-past-title {
+    font-size: 1.2rem;
+  }
+  
   .eventi-upcoming-details,
   .eventi-published-details {
     margin-bottom: 1rem;
   }
   
-  .eventi-upcoming-details .row,
-  .eventi-published-details div {
-    flex-wrap: wrap;
+  .eventi-past-image {
+    height: 130px;
   }
   
-  .eventi-upcoming-details .col-6,
-  .eventi-published-details div {
-    width: 100%;
-    margin-bottom: 0.5rem;
+  .eventi-past-card {
+    margin-bottom: 1.5rem;
   }
 
   .btn-add-calendar {
     padding: 0.35rem 0.8rem;
     font-size: 0.75rem;
     min-height: 30px;
+  }
+  
+  .btn-view-all-past {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
   }
 }
 
@@ -868,7 +1079,8 @@
   }
   
   .eventi-upcoming-section,
-  .eventi-published-section {
+  .eventi-published-section,
+  .eventi-past-section {
     padding: 2rem 0;
   }
   
@@ -907,8 +1119,13 @@
     max-height: 180px;
   }
   
+  .eventi-past-image {
+    height: 120px;
+  }
+  
   .eventi-upcoming-content,
-  .eventi-published-content {
+  .eventi-published-content,
+  .eventi-past-content {
     padding: 1rem;
   }
   
@@ -918,8 +1135,13 @@
     margin-bottom: 0.5rem;
   }
   
+  .eventi-past-title {
+    font-size: 1.1rem;
+  }
+  
   .eventi-upcoming-desc,
-  .eventi-published-details {
+  .eventi-published-details,
+  .eventi-past-desc {
     font-size: 0.85rem;
   }
   
@@ -939,16 +1161,6 @@
     top: 10px;
     right: 10px;
   }
-  
-  /* Bottone responsive */
-  .btn {
-    font-size: 0.9rem;
-    padding: 0.5rem 0.8rem;
-  }
-  
-  .btn i {
-    font-size: 0.9rem;
-  }
 }
 
 /* Mobile - Extra Small (sotto 320px) */
@@ -966,7 +1178,8 @@
   }
   
   .eventi-upcoming-title,
-  .eventi-published-title {
+  .eventi-published-title,
+  .eventi-past-title {
     font-size: 1.1rem;
   }
   
@@ -979,8 +1192,8 @@
     font-size: 0.65rem;
   }
   
-  .btn {
-    font-size: 0.8rem;
-    padding: 0.4rem 0.6rem;
+  .btn-add-calendar {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
   }
 }
