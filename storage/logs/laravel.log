@@ -35485,3 +35485,12 @@ Did you mean this?
 [2026-01-26 09:22:11] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-26T08:22:11.671596Z"} 
 [2026-01-26 09:23:12] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-26T08:23:12.629130Z"} 
 [2026-01-26 09:23:44] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-26T08:23:44.366135Z"} 
+[2026-01-27 08:09:37] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-27"} 
+[2026-01-27 08:09:39] local.INFO: Evento elaborato {"id":1,"title":"Cena Conviviale","status":"pubblicato","date":"2025-08-28","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-27 08:09:39] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Cena Conviviale"]} 
+[2026-01-27 08:10:02] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-27"} 
+[2026-01-27 08:10:02] local.INFO: Evento elaborato {"id":1,"title":"Cena Conviviale","status":"pubblicato","date":"2025-08-28","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-27 08:10:02] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Cena Conviviale"]} 
+[2026-01-27 08:10:14] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-27"} 
+[2026-01-27 08:10:14] local.INFO: Evento elaborato {"id":1,"title":"Cena Conviviale","status":"pubblicato","date":"2025-08-28","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-27 08:10:14] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Cena Conviviale"]} 

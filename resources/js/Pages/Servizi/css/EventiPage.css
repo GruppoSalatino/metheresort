@@ -465,6 +465,97 @@
   margin-right: 0.75rem;
 }
 
+/* Bottone Aggiungi al Calendario */
+.btn-add-calendar {
+  background-color: var(--color-azzurro);
+  color: white;
+  border: none;
+  border-radius: 0; /* Angoli squadrati */
+  padding: 0.5rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: auto;
+  min-height: 36px; /* Altezza minima per btn-sm */
+}
+
+.btn-add-calendar:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.2), 
+      transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.btn-add-calendar:hover {
+  background-color: var(--color-azzurro-dark);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  border-color: var(--color-azzurro-dark);
+}
+
+.btn-add-calendar:hover:before {
+  left: 100%;
+}
+
+.btn-add-calendar:active {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-add-calendar:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--color-azzurro-rgb, 70, 105, 146), 0.25);
+}
+
+.btn-add-calendar:disabled {
+  background-color: #adb5bd;
+  color: #6c757d;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  border-color: #adb5bd;
+}
+
+.btn-add-calendar:disabled:hover {
+  background-color: #adb5bd;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-add-calendar:disabled:before {
+  display: none;
+}
+
+/* Icona all'interno del bottone */
+.btn-add-calendar i {
+  font-size: 0.9rem;
+  transition: transform 0.3s ease;
+}
+
+.btn-add-calendar:hover i {
+  transform: translateX(2px);
+}
+
 /* ===== RESPONSIVE STYLES ===== */
 
 /* Tablet - Large (992px - 1200px) */
@@ -559,6 +650,12 @@
   .eventi-published-image {
     min-height: 200px;
     max-height: 200px;
+  }
+
+  .btn-add-calendar {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    min-height: 32px;
   }
 }
 
@@ -738,6 +835,12 @@
   .eventi-published-details div {
     width: 100%;
     margin-bottom: 0.5rem;
+  }
+
+  .btn-add-calendar {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.75rem;
+    min-height: 30px;
   }
 }
 

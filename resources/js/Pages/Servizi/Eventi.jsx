@@ -348,7 +348,7 @@ const Eventi = () => {
                               
                               <div className="mt-3">
                                 <button 
-                                  className="btn btn-sm btn-primary w-100"
+                                  className="btn btn-add-calendar btn-sm w-100"
                                   onClick={() => addToCalendar(event)}
                                   disabled={!event.date}
                                 >
@@ -477,7 +477,7 @@ const Eventi = () => {
                           <div className="mt-auto pt-3 border-top">
                             <div className="d-flex gap-2">
                               <button 
-                                className="btn btn-primary flex-grow-1"
+                                className="btn btn-add-calendar flex-grow-1"
                                 onClick={() => addToCalendar(event)}
                                 disabled={!event.date}
                               >
