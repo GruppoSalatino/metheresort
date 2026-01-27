@@ -118,6 +118,7 @@ class DashboardAdminController extends Controller
                 'altro' => 'Altro'
             ];
             
+            
             $eventStatuses = [
                 'bozza' => 'Bozza',
                 'pubblicato' => 'Pubblicato',
