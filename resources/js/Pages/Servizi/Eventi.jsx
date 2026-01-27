@@ -170,9 +170,9 @@ const Eventi = () => {
       workshop: 'bi-tools',
       festa: 'bi-balloon',
       aperitivo: 'bi-cup',
-      cena: 'bi-egg-fried',
+      cena: 'bi bi-fork-knife',
       osservazione_stelle: 'bi-stars',
-      decorazioni: 'bi-flower1',
+      decorazioni: 'bi bi-flower1',
       altro: 'bi-calendar-event'
     };
     return icons[type] || 'bi-calendar-event';
