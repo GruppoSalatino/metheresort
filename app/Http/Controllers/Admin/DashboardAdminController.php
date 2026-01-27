@@ -335,7 +335,7 @@ class DashboardAdminController extends Controller
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput()
-                ->with('error', 'Errore di validazione dei dati: ' . implando(', ', $validator->errors()->all()));
+                ->with('error', 'Errore di validazione dei dati: ' . implode(', ', $validator->errors()->all()));
         }
         
         try {
