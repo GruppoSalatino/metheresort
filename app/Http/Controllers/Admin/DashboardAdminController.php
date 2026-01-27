@@ -120,6 +120,7 @@ class DashboardAdminController extends Controller
                 'osservazione_stelle' => 'Osservazione Stelle',
                 'festa' => 'Festa',
                 'decorazioni' => 'Decorazioni',
+                'matrimonio' => 'Matrimonio',
                 'altro' => 'Altro'
             ];
             
@@ -323,7 +324,7 @@ class DashboardAdminController extends Controller
             'date' => 'required|date',
             'time' => 'required|date_format:H:i',
             'location' => 'required|string|max:500',
-            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,decorazioni,altro',
+            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,decorazioni,matrimonio,altro',
             'max_attendees' => 'nullable|integer|min:1',
             'price' => 'nullable|numeric|min:0|max:999999.99',
             'poster_id' => 'nullable|exists:event_posters,id',
@@ -528,7 +529,7 @@ class DashboardAdminController extends Controller
             'date' => 'required|date',
             'time' => 'required|date_format:H:i',
             'location' => 'required|string|max:500',
-            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,decorazioni,altro',
+            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,decorazioni,matrimonio,altro',
             'max_attendees' => 'nullable|integer|min:1',
             'price' => 'nullable|numeric|min:0|max:999999.99',
             'poster_id' => 'nullable|exists:event_posters,id',
