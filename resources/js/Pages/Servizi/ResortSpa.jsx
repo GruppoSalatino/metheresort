@@ -56,7 +56,7 @@ const ResortSpa = () => {
           <div className="spa-hero-content">
             <h1 className="spa-hero-title">{translations.spa_hero_title || "Oasi di Benessere"}</h1>
             <p className="spa-hero-subtitle">
-              {translations.spa_hero_subtitle || "Un santuario dedicato al tuo equilibrio interiore, dove ogni trattamento è un viaggio verso l'armonia"}
+              {translations.spa_hero_subtitle}
             </p>
           </div>
         </div>
@@ -70,14 +70,14 @@ const ResortSpa = () => {
               <div className="spa-intro-text">
                 <h2 className="spa-section-title mb-4">
                   <span className="spa-title-accent">{translations.spa_title_accent}</span>
-                  {translations.spa_intro_title || "Filosofia del Benessere"}
+                  {translations.spa_intro_title}
                 </h2>
                 <div className="spa-title-underline"></div>
                 <p className="spa-intro-paragraph">
-                  {translations.spa_intro_paragraph_1 || "Nel cuore del Methe Resort, la nostra spa è concepita come un santuario dove corpo, mente e spirito ritrovano il loro equilibrio naturale. Ogni dettaglio, dall'architettura ai trattamenti, è studiato per creare un'esperienza di totale rigenerazione."}
+                  {translations.spa_intro_paragraph_1}
                 </p>
                 <p className="spa-intro-paragraph">
-                  {translations.spa_intro_paragraph_2 || "Ispirati dalle antiche tradizioni termali e arricchiti dalle più moderne tecnologie del benessere, i nostri terapeuti creano percorsi personalizzati che si adattano alle esigenze di ogni ospite."}
+                  {translations.spa_intro_paragraph_2}
                 </p>
               </div>
             </div>

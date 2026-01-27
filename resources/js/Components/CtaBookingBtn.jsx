@@ -23,6 +23,7 @@ const CtaBookingBtn = () => {
             className="booking-floating"
             data-bs-toggle="modal"
             data-bs-target="#prenotaModal"
+            aria-label={translations.PRENOTA_ORA || "Prenota Ora"}
         >
             {translations.PRENOTA_ORA || "Prenota Ora"}
         </button>

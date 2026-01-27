@@ -2,7 +2,7 @@
 .custom-modal {
   background: var(--color1);
   border: none;
-  border-radius: 32px;
+  border-radius: 0; /* Rimuove bordi rotondi */
   font-family: "Playfair Display", serif;
   padding: 0;
   box-shadow: var(--shadow-heavy);
@@ -17,18 +17,18 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 6px;
-  background: var(--gradient-primary);
+  height: 8px; /* Più spesso */
+  background: var(--color-azzurro); /* Usa il colore azzurro */
   z-index: 10;
 }
 
 /* --- HEADER MODALE --- */
 .modal-header {
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 2px solid var(--color-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 40px 45px 30px;
+  padding: 35px 40px 25px;
   position: relative;
   background: var(--color-light);
 }
@@ -40,25 +40,26 @@
 }
 
 .modal-title-icon {
-  width: 40px;
-  height: 40px;
-  background: var(--gradient-primary);
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  background: var(--color-azzurro); /* Usa colore azzurro */
+  border-radius: 0; /* Angoli squadrati */
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 12px rgba(48, 76, 103, 0.15);
+  transition: transform 0.3s ease;
 }
 
 .modal-title {
   font-weight: 700;
-  font-size: 2rem;
+  font-size: 1.8rem;
   color: var(--color2);
-  letter-spacing: -0.5px;
+  letter-spacing: 0.5px;
   margin: 0;
   font-family: "Playfair Display", serif;
   position: relative;
-  padding-bottom: 8px;
+  padding-bottom: 12px;
 }
 
 .modal-title:after {
@@ -66,10 +67,14 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 60px;
-  height: 2px;
-  background: var(--color-salvia);
-  border-radius: 1px;
+  width: 80px;
+  height: 3px;
+  background: var(--color-azzurro); /* Usa colore azzurro */
+  transition: width 0.3s ease;
+}
+
+.modal-header:hover .modal-title:after {
+  width: 120px;
 }
 
 .btn-close {
@@ -80,23 +85,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: 0; /* Angoli squadrati */
   background: var(--color-light);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-border);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
 }
 
 .btn-close:hover {
   background: var(--color1);
-  border-color: var(--color3);
+  border-color: var(--color-azzurro); /* Usa colore azzurro */
   transform: rotate(90deg);
   box-shadow: 0 4px 12px rgba(70, 105, 146, 0.15);
-}
-
-.btn-close:focus {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(70, 105, 146, 0.2);
 }
 
 .close-icon {
@@ -127,7 +127,7 @@
 
 /* --- BODY MODALE --- */
 .modal-body {
-  padding: 40px 45px;
+  padding: 35px 40px;
 }
 
 /* --- FORM --- */
@@ -139,15 +139,8 @@
 .input-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
-  margin-bottom: 40px;
-}
-
-@media (max-width: 768px) {
-  .input-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
+  gap: 28px;
+  margin-bottom: 35px;
 }
 
 /* --- FORM GROUP --- */
@@ -158,15 +151,14 @@
 /* --- LABEL --- */
 .form-label {
   color: var(--color2);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: 12px;
   display: flex;
   align-items: center;
   gap: 10px;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  font-size: 0.85rem;
   color: var(--color3);
 }
 
@@ -197,23 +189,14 @@
   justify-content: center;
 }
 
-.input-icon svg {
-  width: 100%;
-  height: 100%;
-  stroke: var(--color3);
-  stroke-width: 1.5;
-  fill: none;
-  transition: stroke 0.3s ease;
-}
-
 /* --- INPUT --- */
 .booking-input {
   background: var(--color1);
   color: var(--color2);
   border: 2px solid var(--color-border);
-  border-radius: 16px;
-  padding: 20px 24px 20px 56px;
-  font-size: 1.1rem;
+  border-radius: 0; /* Angoli squadrati */
+  padding: 18px 24px 18px 56px;
+  font-size: 1.05rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   width: 100%;
   font-family: 'Inter', sans-serif;
@@ -223,20 +206,15 @@
 }
 
 .booking-input:hover {
-  border-color: rgba(70, 105, 146, 0.6);
+  border-color: var(--color-azzurro); /* Usa colore azzurro */
   box-shadow: 0 8px 24px rgba(70, 105, 146, 0.12);
 }
 
 .booking-input:focus {
-  border-color: var(--color3);
-  box-shadow: 0 0 0 4px rgba(70, 105, 146, 0.1), 0 12px 32px rgba(70, 105, 146, 0.15);
+  border-color: var(--color-azzurro); /* Usa colore azzurro */
+  box-shadow: 0 0 0 3px rgba(70, 105, 146, 0.1), 0 12px 32px rgba(70, 105, 146, 0.15);
   outline: none;
   transform: translateY(-2px);
-}
-
-.booking-input::placeholder {
-  color: rgba(70, 105, 146, 0.5);
-  font-weight: 400;
 }
 
 /* Date input styling */
@@ -249,19 +227,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 
-.date-placeholder {
-  color: rgba(70, 105, 146, 0.6);
-}
-
-/* --- INPUT NUMBER STYLING --- */
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  opacity: 1;
-  margin: 0;
-  height: 40px;
-  width: 28px;
-}
-
+/* --- INPUT NUMBER CONTROLS --- */
 .number-controls {
   position: absolute;
   right: 20px;
@@ -271,7 +237,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .number-btn {
   background: var(--color-light);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-border);
   width: 36px;
   height: 36px;
   display: flex;
@@ -279,28 +245,23 @@ input[type="number"]::-webkit-outer-spin-button {
   justify-content: center;
   color: var(--color3);
   font-size: 1.2rem;
-  border-radius: 10px;
+  border-radius: 0; /* Angoli squadrati */
   cursor: pointer;
   transition: all 0.2s ease;
-  font-weight: 300;
+  font-weight: 500;
 }
 
 .number-btn:hover {
-  background: var(--color1);
-  border-color: var(--color3);
-  color: var(--color2);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(70, 105, 146, 0.1);
-}
-
-.number-btn:active {
-  transform: translateY(0);
+  background: var(--color-azzurro); /* Usa colore azzurro */
+  border-color: var(--color-azzurro);
+  color: white;
+  transform: translateY(-2px);
 }
 
 /* --- FOOTER MODALE --- */
 .modal-footer {
-  border-top: 1px solid var(--color-border);
-  padding: 35px 45px 45px;
+  border-top: 2px solid var(--color-border);
+  padding: 30px 40px 40px;
   display: flex;
   justify-content: center;
   background: var(--color-light);
@@ -310,14 +271,14 @@ input[type="number"]::-webkit-outer-spin-button {
 .booking-btn {
   width: auto;
   min-width: 280px;
-  background: var(--gradient-primary);
+  background: var(--color-azzurro); /* Usa colore azzurro */
   color: white;
-  padding: 22px 48px;
-  border-radius: 60px;
+  padding: 20px 45px;
+  border-radius: 0; /* Angoli squadrati */
   border: none;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  letter-spacing: 0.8px;
+  letter-spacing: 1px;
   cursor: pointer;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: var(--shadow-medium);
@@ -329,7 +290,6 @@ input[type="number"]::-webkit-outer-spin-button {
   gap: 16px;
   font-family: 'Inter', sans-serif;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
 }
 
 .booking-btn:before {
@@ -341,18 +301,18 @@ input[type="number"]::-webkit-outer-spin-button {
   height: 100%;
   background: linear-gradient(90deg, 
     transparent, 
-    rgba(255, 255, 255, 0.25), 
+    rgba(255, 255, 255, 0.3), 
     transparent
   );
   transition: left 0.7s ease;
 }
 
 .booking-btn:hover {
-  background: var(--gradient-hover);
-  color: #ffffff;
+  background: var(--color-azzurro-dark); /* Usa colore scuro per hover */
+  color: white;
   transform: translateY(-3px);
   box-shadow: var(--shadow-heavy);
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
 }
 
 .booking-btn:hover:before {
@@ -363,14 +323,9 @@ input[type="number"]::-webkit-outer-spin-button {
   transform: translateY(-1px);
 }
 
-.booking-btn:focus {
-  outline: none;
-  box-shadow: 0 0 0 4px rgba(70, 105, 146, 0.25), var(--shadow-medium);
-}
-
 .booking-btn-icon {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   transition: transform 0.4s ease;
 }
 
@@ -383,7 +338,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .icon-home,
 .icon-user,
 .icon-child {
-  stroke: var(--color3);
+  stroke: var(--color-azzurro); /* Usa colore azzurro */
   stroke-width: 1.5;
   fill: none;
 }
@@ -398,75 +353,53 @@ input[type="number"]::-webkit-outer-spin-button {
   stroke: white;
   stroke-width: 1.5;
   fill: none;
-  padding: 7px;
 }
 
 /* --- RESPONSIVE --- */
-@media (max-width: 1200px) {
+@media (max-width: 992px) {
+  .custom-modal {
+    margin: 20px;
+  }
+
   .modal-header,
   .modal-body,
   .modal-footer {
-    padding-left: 35px;
-    padding-right: 35px;
+    padding-left: 30px;
+    padding-right: 30px;
   }
   
   .modal-header {
-    padding-top: 35px;
-    padding-bottom: 25px;
+    padding-top: 30px;
+    padding-bottom: 20px;
   }
   
   .modal-body {
-    padding-top: 35px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+  
+  .modal-footer {
+    padding-top: 25px;
     padding-bottom: 35px;
   }
   
-  .modal-footer {
-    padding-top: 30px;
-    padding-bottom: 40px;
-  }
-}
-
-@media (max-width: 992px) {
-  .custom-modal {
-    margin: 25px;
-    border-radius: 28px;
-  }
-
- 
-  
-  .modal-header {
-    padding: 30px 30px 20px;
-  }
-  
-  .modal-body {
-    padding: 30px 30px 25px;
-  }
-  
-  .modal-footer {
-    padding: 25px 30px 35px;
-  }
-  
   .modal-title {
-    font-size: 1.3rem;
-  }
-  
-  .modal-title-icon {
-    width: 36px;
-    height: 36px;
+    font-size: 1.6rem;
   }
   
   .booking-btn {
     min-width: 250px;
-    padding: 20px 42px;
-    font-size: 0.8rem;
-  }
-  
-  .input-grid {
-    gap: 25px;
+    padding: 18px 40px;
+    font-size: 1.05rem;
   }
 }
 
 @media (max-width: 768px) {
+  .input-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
   .modal-header {
     padding: 25px 25px 20px;
   }
@@ -480,37 +413,24 @@ input[type="number"]::-webkit-outer-spin-button {
   }
   
   .modal-title {
-    font-size: 1.6rem;
-  }
-  
-  .modal-title:after {
-    width: 50px;
+    font-size: 1.5rem;
   }
   
   .booking-btn {
     min-width: 220px;
-    padding: 18px 38px;
-    font-size: 1.1rem;
-  }
-  
-  .input-grid {
-    gap: 22px;
+    padding: 16px 35px;
+    font-size: 1rem;
   }
   
   .booking-input {
-    padding: 18px 22px 18px 52px;
-    font-size: 1.05rem;
-  }
-  
-  .input-icon {
-    left: 18px;
+    padding: 16px 20px 16px 52px;
+    font-size: 1rem;
   }
 }
 
 @media (max-width: 576px) {
   .custom-modal {
-    margin: 20px;
-    border-radius: 24px;
+    margin: 15px;
   }
   
   .modal-header {
@@ -543,24 +463,18 @@ input[type="number"]::-webkit-outer-spin-button {
   }
   
   .modal-title:after {
-    width: 40px;
+    width: 60px;
   }
   
   .booking-btn {
     width: 100%;
     min-width: auto;
-    padding: 18px 32px;
-    font-size: 1.05rem;
-  }
-  
-  .input-grid {
-    gap: 20px;
+    padding: 16px 30px;
+    font-size: 0.95rem;
   }
   
   .booking-input {
-    padding: 16px 20px 16px 48px;
-    font-size: 1rem;
-    border-radius: 14px;
+    padding: 14px 18px 14px 48px;
   }
   
   .input-icon {
@@ -570,26 +484,20 @@ input[type="number"]::-webkit-outer-spin-button {
   .number-controls {
     right: 16px;
   }
-  
-  .number-btn {
-    width: 32px;
-    height: 32px;
-    font-size: 1.1rem;
-  }
 }
 
 /* --- ANIMAZIONE APERTURA --- */
-@keyframes modalFadeIn {
+@keyframes modalSlideIn {
   from {
     opacity: 0;
-    transform: translateY(30px) scale(0.95);
+    transform: translateY(-30px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .modal.fade .modal-dialog {
-  animation: modalFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
