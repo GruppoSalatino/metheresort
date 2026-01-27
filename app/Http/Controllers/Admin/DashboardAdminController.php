@@ -68,7 +68,13 @@ class DashboardAdminController extends Controller
                     return $this->formatEventForFrontend($event, $today);
                 });
             
-            // Separa gli eventi in categorie per il frontend - RIMOSSA LA LOGICA "IN PROGRAMMA"
+            // Separa gli eventi in categorie per il frontend
+            $programEvents = $events->filter(function($event) {
+                // Eventi in programma: pubblicati con data futura O in_arrivo
+                return ($event['status'] === 'pubblicato' && $event['is_future']) || 
+                    $event['status'] === 'in_arrivo';
+            })->values();
+
             $pastEvents = $events->filter(function($event) {
                 return $event['status'] === 'pubblicato' && $event['is_past'];
             })->values();
@@ -114,10 +120,8 @@ class DashboardAdminController extends Controller
                 'osservazione_stelle' => 'Osservazione Stelle',
                 'festa' => 'Festa',
                 'decorazioni' => 'Decorazioni',
-                'matrimonio' => 'Matrimonio',
                 'altro' => 'Altro'
             ];
-            
             
             $eventStatuses = [
                 'bozza' => 'Bozza',
@@ -132,6 +136,7 @@ class DashboardAdminController extends Controller
                 'users' => $users,
                 'admins' => $admins,
                 'events' => $events,
+                'programEvents' => $programEvents,
                 'pastEvents' => $pastEvents,
                 'deletedEvents' => $deletedEvents,
                 'posters' => $posters,
@@ -318,7 +323,7 @@ class DashboardAdminController extends Controller
             'date' => 'required|date',
             'time' => 'required|date_format:H:i',
             'location' => 'required|string|max:500',
-            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,decorazioni,matrimonio,altro',
+            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,decorazioni,altro',
             'max_attendees' => 'nullable|integer|min:1',
             'price' => 'nullable|numeric|min:0|max:999999.99',
             'poster_id' => 'nullable|exists:event_posters,id',
@@ -523,7 +528,7 @@ class DashboardAdminController extends Controller
             'date' => 'required|date',
             'time' => 'required|date_format:H:i',
             'location' => 'required|string|max:500',
-            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,decorazioni,matrimonio,altro',
+            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,decorazioni,altro',
             'max_attendees' => 'nullable|integer|min:1',
             'price' => 'nullable|numeric|min:0|max:999999.99',
             'poster_id' => 'nullable|exists:event_posters,id',
