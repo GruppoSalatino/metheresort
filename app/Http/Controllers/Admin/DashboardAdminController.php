@@ -30,6 +30,7 @@ class DashboardAdminController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->get();
             
+            // Aggiungi questa sezione per gli amministratori
             $admins = Admin::select('id', 'name', 'email', 'role', 'is_active', 'created_at', 'updated_at')
                 ->orderBy('created_at', 'desc')
                 ->get()
@@ -40,44 +41,51 @@ class DashboardAdminController extends Controller
                         'email' => $admin->email,
                         'role' => $admin->role,
                         'is_active' => (bool) $admin->is_active,
-                        'is_admin' => true,
+                        'is_admin' => true, // Flag per identificare come admin nel frontend
                         'created_at' => $admin->created_at,
                         'updated_at' => $admin->updated_at,
                     ];
                 });
             
-            // Data corrente (gennaio 2026)
-            $today = Carbon::now()->setTimezone(config('app.timezone', 'UTC'));
-            
             $events = Event::with(['poster', 'creator', 'updater'])
-                ->whereNull('deleted_at') // IMPORTANTE: esclude gli eventi eliminati
+                ->whereNull('deleted_at')
                 ->orderByRaw("
                     CASE 
-                        WHEN status = 'in_arrivo' THEN 1
-                        WHEN status = 'pubblicato' AND date >= ? THEN 2
-                        WHEN status = 'pubblicato' AND date < ? THEN 3
-                        WHEN status = 'bozza' THEN 4
-                        WHEN status = 'cancellato' THEN 5
-                        ELSE 6
+                        WHEN status = 'pubblicato' THEN 1
+                        WHEN status = 'in_arrivo' THEN 2
+                        WHEN status = 'bozza' THEN 3
+                        WHEN status = 'cancellato' THEN 4
+                        ELSE 5
                     END
-                ", [$today->format('Y-m-d'), $today->format('Y-m-d')])
+                ")
                 ->orderBy('date', 'asc')
                 ->orderBy('created_at', 'desc')
                 ->get()
-                ->map(function ($event) use ($today) {
-                    return $this->formatEventForFrontend($event, $today);
+                ->map(function ($event) {
+                    return [
+                        'id' => $event->id,
+                        'title' => $event->title,
+                        'description' => $event->description,
+                        'date' => $event->date ? $event->date->format('Y-m-d') : null,
+                        'time' => $event->time,
+                        'location' => $event->location,
+                        'type' => $event->type,
+                        'type_label' => $this->getTypeLabel($event->type),
+                        'max_attendees' => $event->max_attendees,
+                        'price' => $event->price,
+                        'status' => $event->status,
+                        'status_label' => $this->getStatusLabel($event->status),
+                        'is_featured' => $event->is_featured,
+                        'poster_id' => $event->poster_id,
+                        'created_by' => $event->created_by,
+                        'updated_by' => $event->updated_by,
+                        'created_at' => $event->created_at,
+                        'updated_at' => $event->updated_at,
+                        'image_url' => $event->image_url,
+                        'poster_url' => $event->poster_url,
+                        'metadata' => $event->metadata,
+                    ];
                 });
-            
-            // Separa gli eventi in categorie per il frontend
-            $programEvents = $events->filter(function($event) {
-                // Eventi in programma: pubblicati con data futura O in_arrivo
-                return ($event['status'] === 'pubblicato' && $event['is_future']) || 
-                    $event['status'] === 'in_arrivo';
-            })->values();
-
-            $pastEvents = $events->filter(function($event) {
-                return $event['status'] === 'pubblicato' && $event['is_past'];
-            })->values();
             
             $deletedEvents = Event::onlyTrashed()
                 ->with(['poster', 'creator', 'updater'])
@@ -99,10 +107,6 @@ class DashboardAdminController extends Controller
                         'image_url' => $event->image_url,
                         'poster_url' => $event->poster_url,
                         'deleted_at' => $event->deleted_at ? $event->deleted_at->format('Y-m-d H:i:s') : null,
-                        'created_at' => $event->created_at ? $event->created_at->format('Y-m-d H:i:s') : null,
-                        'updated_at' => $event->updated_at ? $event->updated_at->format('Y-m-d H:i:s') : null,
-                        // Aggiungi anche l'URL dell'immagine se necessario
-                        'image_url' => $event->poster ? asset('images/events/' . $event->poster->image_path) : null,
                     ];
                 });
             
@@ -121,9 +125,9 @@ class DashboardAdminController extends Controller
                 'concerto' => 'Concerto',
                 'aperitivo' => 'Aperitivo',
                 'cena' => 'Cena',
-                'osservazione_stelle' => 'Osservazione Stelle',
+                'osservazione_stelle' => 'Stelle in Vigna',
                 'festa' => 'Festa',
-                'decorazioni' => 'Decorazioni',
+                'decorazioni' => 'Decor in Vigna',
                 'matrimonio' => 'Matrimonio',
                 'altro' => 'Altro'
             ];
@@ -136,18 +140,18 @@ class DashboardAdminController extends Controller
             ];
             
             $currentAdmin = Auth::guard('admin')->user();
+            $admins = Admin::orderBy('created_at', 'desc')->get();
             
             return Inertia::render('Admin/DashboardAdmin', [
                 'users' => $users,
-                'admins' => $admins,
+                'admins' => $admins, // Aggiunto questo
                 'events' => $events,
-                'programEvents' => $programEvents,
-                'pastEvents' => $pastEvents,
                 'deletedEvents' => $deletedEvents,
                 'posters' => $posters,
                 'eventTypes' => $eventTypes,
                 'eventStatuses' => $eventStatuses,
                 'settings' => $settings,
+                'admins' => $admins,
                 'auth' => [
                     'user' => [
                         'id' => $currentAdmin->id,
@@ -171,88 +175,7 @@ class DashboardAdminController extends Controller
                 ->with('error', 'Errore nel caricamento della dashboard: ' . $e->getMessage());
         }
     }
-    
-    /**
-     * Formatta un evento per il frontend
-     */
-    private function formatEventForFrontend($event, $today)
-    {
-        // Determina se l'evento è passato, futuro o in arrivo
-        $isPast = false;
-        $isFuture = false;
-        $daysDiff = null;
-        $timePassedText = '';
         
-        if ($event->date) {
-            $eventDate = Carbon::parse($event->date);
-            $isPast = $eventDate < $today;
-            $isFuture = $eventDate >= $today;
-            $daysDiff = $today->diffInDays($eventDate, false);
-            
-            // Calcola quanto tempo è passato per gli eventi passati
-            if ($isPast) {
-                $diffDays = $today->diffInDays($eventDate);
-                $diffMonths = $today->diffInMonths($eventDate);
-                $diffYears = $today->diffInYears($eventDate);
-                
-                if ($diffYears > 0) {
-                    $timePassedText = $diffYears . ' ' . ($diffYears === 1 ? 'anno fa' : 'anni fa');
-                } elseif ($diffMonths > 0) {
-                    $timePassedText = $diffMonths . ' ' . ($diffMonths === 1 ? 'mese fa' : 'mesi fa');
-                } elseif ($diffDays > 0) {
-                    $timePassedText = $diffDays . ' ' . ($diffDays === 1 ? 'giorno fa' : 'giorni fa');
-                } else {
-                    $timePassedText = 'Oggi';
-                }
-            }
-        }
-        
-        // Ottieni URL immagine
-        $imageUrl = null;
-        $posterUrl = null;
-        
-        if ($event->poster && $event->poster->image_path) {
-            $posterUrl = asset('images/events/' . $event->poster->image_path);
-        }
-        
-        if (!empty($event->metadata) && isset($event->metadata['image_file'])) {
-            $imageUrl = asset('images/events/' . $event->metadata['image_file']);
-        }
-        
-        // Usa l'URL del poster se disponibile, altrimenti l'URL dell'immagine
-        $displayImageUrl = $posterUrl ?: $imageUrl;
-        
-        return [
-            'id' => $event->id,
-            'title' => $event->title,
-            'description' => $event->description,
-            'date' => $event->date ? $event->date->format('Y-m-d') : null,
-            'date_full' => $event->date ? $event->date->format('d/m/Y') : null,
-            'time' => $event->time,
-            'location' => $event->location,
-            'type' => $event->type,
-            'type_label' => $this->getTypeLabel($event->type),
-            'max_attendees' => $event->max_attendees,
-            'price' => $event->price,
-            'status' => $event->status,
-            'status_label' => $this->getStatusLabel($event->status),
-            'is_featured' => $event->is_featured,
-            'is_past' => $isPast,
-            'is_future' => $isFuture,
-            'is_upcoming_manual' => $event->status === 'in_arrivo',
-            'days_diff' => $daysDiff,
-            'time_passed_text' => $timePassedText,
-            'poster_id' => $event->poster_id,
-            'created_by' => $event->created_by,
-            'updated_by' => $event->updated_by,
-            'created_at' => $event->created_at->format('Y-m-d H:i:s'),
-            'updated_at' => $event->updated_at->format('Y-m-d H:i:s'),
-            'image_url' => $displayImageUrl,
-            'poster_url' => $posterUrl,
-            'metadata' => $event->metadata,
-        ];
-    }
-    
     /**
      * Ottiene l'etichetta del tipo evento
      */
@@ -262,9 +185,10 @@ class DashboardAdminController extends Controller
             'concerto' => 'Concerto',
             'aperitivo' => 'Aperitivo',
             'cena' => 'Cena',
-            'osservazione_stelle' => 'Osservazione Stelle',
+            'osservazione_stelle' => 'Stelle in Vigna',
             'festa' => 'Festa',
-            'decorazioni' => 'Decorazioni',
+            'decorazioni' => 'Decor in Vigna',
+            'matrimonio' => 'Matrimonio',
             'altro' => 'Altro'
         ];
         
@@ -292,15 +216,10 @@ class DashboardAdminController extends Controller
     public function getEvents()
     {
         try {
-            $today = Carbon::now()->setTimezone(config('app.timezone', 'UTC'));
-            
             $events = Event::with(['poster', 'creator'])
                 ->whereNull('deleted_at')
                 ->orderBy('created_at', 'desc')
-                ->get()
-                ->map(function ($event) use ($today) {
-                    return $this->formatEventForFrontend($event, $today);
-                });
+                ->get();
             
             return response()->json([
                 'success' => true,
@@ -727,22 +646,15 @@ class DashboardAdminController extends Controller
     {
         try {
             $event = Event::findOrFail($id);
-            $event->delete(); // Questo dovrebbe fare il soft delete
+            $event->delete();
             
-            Log::info('Evento spostato nel cestino', [
-                'event_id' => $id, 
-                'title' => $event->title,
-                'deleted_at' => $event->deleted_at
-            ]);
+            Log::info('Evento spostato nel cestino', ['event_id' => $id, 'title' => $event->title]);
             
             return redirect()->back()
                 ->with('success', 'Evento spostato nel cestino!');
                 
         } catch (\Exception $e) {
-            Log::error('Errore eliminazione evento', [
-                'event_id' => $id, 
-                'error' => $e->getMessage()
-            ]);
+            Log::error('Errore eliminazione evento', ['event_id' => $id, 'error' => $e->getMessage()]);
             return redirect()->back()
                 ->with('error', 'Errore nell\'eliminazione: ' . $e->getMessage());
         }
@@ -866,69 +778,22 @@ class DashboardAdminController extends Controller
     public function checkEventsStatus()
     {
         try {
-            $today = Carbon::now()->setTimezone(config('app.timezone', 'UTC'));
-            
             $events = Event::all();
             $published = $events->where('status', 'pubblicato')->count();
             $draft = $events->where('status', 'bozza')->count();
             $upcoming = $events->where('status', 'in_arrivo')->count();
             $cancelled = $events->where('status', 'cancellato')->count();
-            
-            // Eventi pubblicati futuri (data >= oggi)
-            $futureEvents = $events->filter(function($event) use ($today) {
-                return $event->status === 'pubblicato' && 
-                       $event->date && 
-                       Carbon::parse($event->date) >= $today;
-            })->count();
-            
-            // Eventi pubblicati passati (data < oggi)
-            $pastEvents = $events->filter(function($event) use ($today) {
-                return $event->status === 'pubblicato' && 
-                       $event->date && 
-                       Carbon::parse($event->date) < $today;
-            })->count();
-            
             $withImages = $events->filter(function($event) {
                 return !empty($event->metadata) && isset($event->metadata['image_file']);
             })->count();
             
-            $detailed = $events->map(function($event) use ($today) {
-                $isPast = false;
-                $daysDiff = null;
-                $timePassedText = '';
-                
-                if ($event->date) {
-                    $eventDate = Carbon::parse($event->date);
-                    $isPast = $eventDate < $today;
-                    $daysDiff = $today->diffInDays($eventDate, false);
-                    
-                    if ($isPast) {
-                        $diffDays = $today->diffInDays($eventDate);
-                        $diffMonths = $today->diffInMonths($eventDate);
-                        $diffYears = $today->diffInYears($eventDate);
-                        
-                        if ($diffYears > 0) {
-                            $timePassedText = $diffYears . ' ' . ($diffYears === 1 ? 'anno fa' : 'anni fa');
-                        } elseif ($diffMonths > 0) {
-                            $timePassedText = $diffMonths . ' ' . ($diffMonths === 1 ? 'mese fa' : 'mesi fa');
-                        } elseif ($diffDays > 0) {
-                            $timePassedText = $diffDays . ' ' . ($diffDays === 1 ? 'giorno fa' : 'giorni fa');
-                        } else {
-                            $timePassedText = 'Oggi';
-                        }
-                    }
-                }
-                
+            $detailed = $events->map(function($event) {
                 return [
                     'id' => $event->id,
                     'title' => $event->title,
                     'status' => $event->status,
                     'date' => $event->date ? $event->date->format('Y-m-d') : null,
-                    'date_full' => $event->date ? $event->date->format('d/m/Y') : null,
                     'deleted_at' => $event->deleted_at,
-                    'is_past' => $isPast,
-                    'days_diff' => $daysDiff,
-                    'time_passed_text' => $timePassedText,
                     'has_image' => !empty($event->metadata) && isset($event->metadata['image_file']),
                     'image_file' => $event->metadata['image_file'] ?? null,
                     'image_url' => $event->image_url,
@@ -941,8 +806,6 @@ class DashboardAdminController extends Controller
                 'data' => [
                     'total' => $events->count(),
                     'pubblicato' => $published,
-                    'pubblicato_futuri' => $futureEvents,
-                    'pubblicato_passati' => $pastEvents,
                     'bozza' => $draft,
                     'in_arrivo' => $upcoming,
                     'cancellato' => $cancelled,
@@ -955,45 +818,6 @@ class DashboardAdminController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => $e->getMessage()
-            ], 500);
-        }
-    }
-    
-    /**
-     * API per ottenere eventi per la pagina pubblica
-     */
-    public function getPublicEvents()
-    {
-        try {
-            $today = Carbon::now()->setTimezone(config('app.timezone', 'UTC'));
-            
-            $events = Event::with(['poster'])
-                ->whereNull('deleted_at')
-                ->whereIn('status', ['pubblicato', 'in_arrivo'])
-                ->orderByRaw("
-                    CASE 
-                        WHEN status = 'in_arrivo' THEN 1
-                        WHEN status = 'pubblicato' AND date >= ? THEN 2
-                        WHEN status = 'pubblicato' AND date < ? THEN 3
-                        ELSE 4
-                    END
-                ", [$today->format('Y-m-d'), $today->format('Y-m-d')])
-                ->orderBy('date', 'asc')
-                ->orderBy('created_at', 'desc')
-                ->get()
-                ->map(function ($event) use ($today) {
-                    return $this->formatEventForFrontend($event, $today);
-                });
-            
-            return response()->json([
-                'success' => true,
-                'data' => $events
-            ]);
-            
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Errore nel recupero degli eventi pubblici'
             ], 500);
         }
     }

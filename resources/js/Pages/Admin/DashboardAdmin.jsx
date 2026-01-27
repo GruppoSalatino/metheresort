@@ -210,7 +210,7 @@ const DashboardAdmin = () => {
         try {
             const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
             
-            await fetch('/admin/api/heartbeat', {
+            const response = await fetch('/admin/api/heartbeat', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -222,10 +222,10 @@ const DashboardAdmin = () => {
                 body: JSON.stringify({ exit })
             });
             
-            return true;
+            return await response.json();
         } catch (error) {
             console.error('Errore heartbeat:', error);
-            return false;
+            return null;
         }
     };
 
@@ -260,89 +260,50 @@ const DashboardAdmin = () => {
     //     }
     // }, [auth?.user?.id]);
 
-    // //  useEffect per gestire quando l'utente chiude la pagina
-    // useEffect(() => {
-    //     const handleBeforeUnload = () => {
-    //         // Quando l'utente chiude la pagina, invia una richiesta per segnalare che sta uscendo
-    //         navigator.sendBeacon?.('/admin/api/heartbeat?exit=true');
-    //     };
+    //  useEffect per gestire quando l'utente chiude la pagina
+    useEffect(() => {
+        const handleBeforeUnload = () => {
+            // Quando l'utente chiude la pagina, invia una richiesta per segnalare che sta uscendo
+            navigator.sendBeacon?.('/admin/api/heartbeat?exit=true');
+        };
 
-    //     window.addEventListener('beforeunload', handleBeforeUnload);
+        window.addEventListener('beforeunload', handleBeforeUnload);
 
-    //     return () => {
-    //         window.removeEventListener('beforeunload', handleBeforeUnload);
-    //     };
-    // }, []);
+        return () => {
+            window.removeEventListener('beforeunload', handleBeforeUnload);
+        };
+    }, []);
 
     // Gestione dell'uscita dalla pagina
-    // useEffect(() => {
-    //     const sendExitSignal = async () => {
-    //         try {
-    //             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-    //             await fetch('/admin/api/heartbeat?exit=true', {
-    //                 method: 'POST',
-    //                 headers: {
-    //                     'Content-Type': 'application/json',
-    //                     'X-CSRF-TOKEN': csrfToken,
-    //                 },
-    //                 body: JSON.stringify({ exit: true }),
-    //                 keepalive: true // Important for beforeunload
-    //             });
-    //         } catch (error) {
-    //             console.error('Errore invio exit signal:', error);
-    //         }
-    //     };
-
-    //     const handleBeforeUnload = (event) => {
-    //         // Non bloccare la chiusura, solo invia il segnale
-    //         sendExitSignal();
-    //     };
-
-    //     window.addEventListener('beforeunload', handleBeforeUnload);
-
-    //     return () => {
-    //         window.removeEventListener('beforeunload', handleBeforeUnload);
-    //     };
-    // }, []);
-
     useEffect(() => {
-        let heartbeatInterval;
-        let onlineStatusInterval;
-
-        // Setup per l'online status dell'admin corrente
-        const setupOnlineStatus = async () => {
-            if (!auth?.user?.id) return;
-            
-            // Invia heartbeat immediatamente
-            await sendHeartbeat(false);
-            
-            // Heartbeat ogni 60 secondi
-            heartbeatInterval = setInterval(async () => {
-                try {
-                    await sendHeartbeat(false);
-                } catch (error) {
-                    console.error('Errore heartbeat:', error);
-                }
-            }, 60000);
-            
-            // Aggiorna lista admin online ogni 30 secondi
-            onlineStatusInterval = setInterval(() => {
-                fetchOnlineAdmins();
-            }, 30000);
+        const sendExitSignal = async () => {
+            try {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+                await fetch('/admin/api/heartbeat?exit=true', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                    },
+                    body: JSON.stringify({ exit: true }),
+                    keepalive: true // Important for beforeunload
+                });
+            } catch (error) {
+                console.error('Errore invio exit signal:', error);
+            }
         };
-        
-        setupOnlineStatus();
-        
-        // Cleanup function
+
+        const handleBeforeUnload = (event) => {
+            // Non bloccare la chiusura, solo invia il segnale
+            sendExitSignal();
+        };
+
+        window.addEventListener('beforeunload', handleBeforeUnload);
+
         return () => {
-            if (heartbeatInterval) clearInterval(heartbeatInterval);
-            if (onlineStatusInterval) clearInterval(onlineStatusInterval);
-            
-            // Quando il componente si smonta, invia segnale di exit
-            sendHeartbeat(true);
+            window.removeEventListener('beforeunload', handleBeforeUnload);
         };
-    }, [auth?.user?.id]);
-
+    }, []);
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -357,13 +318,6 @@ const DashboardAdmin = () => {
             setIsSidebarMobileOpen(false);
             setIsOffcanvasOpen(false);
         }
-
-        // Aggiorna l'URL senza ricaricare la pagina
-        router.get('/admin/dashboard', { tab }, {
-            preserveState: true,
-            preserveScroll: true,
-            replace: true
-        });
     };
 
     const [activities, setActivities] = useState(() => {
@@ -752,22 +706,21 @@ const DashboardAdmin = () => {
                         URL.revokeObjectURL(eventForm.image_preview);
                     }
                     
-                    // MOSTRA UN SOLO TOAST
-                    toast.success(
-                        editingEvent ? "Evento aggiornato con successo!" : "Evento creato con successo!",
-                        { 
-                            position: "top-right", 
-                            autoClose: 3000,
-                        }
-                    );
-                    
-                    // Ricarica la pagina ma rimani sulla tab degli eventi
+                    // Invece di reload, fai una nuova richiesta per aggiornare gli eventi
+                    // ma preserva le attività locali
                     setTimeout(() => {
-                        router.get(window.location.pathname, { tab: 'events' }, {
+                        router.get(window.location.pathname, {}, {
                             preserveState: true,
                             preserveScroll: true,
                             onSuccess: () => {
-                                setActiveTab("events");
+                                // Mostra toast dopo il refresh
+                                toast.success(
+                                    editingEvent ? "Evento aggiornato con successo!" : "Evento creato con successo!",
+                                    { 
+                                        position: "top-right", 
+                                        autoClose: 3000,
+                                    }
+                                );
                             }
                         });
                     }, 300);
@@ -834,23 +787,19 @@ const DashboardAdmin = () => {
                 onStart: () => setIsLoading(true),
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
-                preserveState: false, // IMPORTANTE: permette il refresh completo
                 onSuccess: () => {
-                    toast.success("Evento spostato nel cestino", {
-                        position: "top-right",
-                        autoClose: 3000,
-                    });
-                    
-                    // Rimuovi l'evento dalla lista locale immediatamente
-                    setEvents(prev => prev.filter(e => e.id !== event.id));
-                    
-                    // Aggiungi all'array deletedEvents
                     setDeletedEvents(prev => [...prev, {
                         ...event,
                         deleted_at: new Date().toISOString()
                     }]);
                     
-                    // Aggiungi attività al log
+                    setEvents(prev => prev.filter(e => e.id !== event.id));
+                    
+                    toast.success("Evento spostato nel cestino", {
+                        position: "top-right",
+                        autoClose: 3000,
+                    });
+                    
                     const newActivity = {
                         id: Date.now(),
                         type: 'event_deleted',
@@ -865,19 +814,9 @@ const DashboardAdmin = () => {
                     };
                     
                     setActivities(prev => [newActivity, ...prev]);
-                    
-                    // Ricarica TUTTI i dati dal server
-                    router.reload({ 
-                        preserveScroll: true,
-                        onSuccess: () => {
-                            // Mostra automaticamente il cestino dopo l'eliminazione
-                            setTimeout(() => setShowTrashModal(true), 500);
-                        }
-                    });
                 },
                 onError: (error) => {
-                    console.error('Errore eliminazione evento:', error);
-                    toast.error("Errore durante l'eliminazione dell'evento: " + (error.message || "Sconosciuto"), {
+                    toast.error("Errore durante l'eliminazione dell'evento", {
                         position: "top-right",
                         autoClose: 5000,
                     });
@@ -972,7 +911,7 @@ const DashboardAdmin = () => {
                 autoClose: 5000,
             });
         }
-    }, [flash]);;
+    }, [flash]);
     
     const toggleDarkMode = () => {
         const newMode = !isDarkMode;
@@ -2582,7 +2521,7 @@ const DashboardAdmin = () => {
                                                                             <i className="bi bi-pencil"></i>
                                                                         </button>
                                                                         <button
-                                                                            className="btn btn-sm btn-info"
+                                                                            className="btn btn-sm btn-outline-info"
                                                                             onClick={() => {
                                                                                 toast.info(
                                                                                     <div className="p-2">
