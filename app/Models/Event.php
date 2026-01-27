@@ -128,10 +128,9 @@ class Event extends Model
     {
         $labels = [
             'concerto' => 'Concerto',
-            'matrimonio' => 'Matrimonio',
-            'degustazione' => 'Degustazione',
-            'conferenza' => 'Conferenza',
-            'workshop' => 'Workshop',
+            'aperitivo' => 'Aperitivo',
+            'cena' => 'Cena',
+            'osservazione_stelle' => 'Stelle in Vigna',
             'festa' => 'Festa',
             'altro' => 'Altro'
         ];

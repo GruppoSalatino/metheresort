@@ -181,10 +181,9 @@ class DashboardAdminController extends Controller
     {
         $types = [
             'concerto' => 'Concerto',
-            'matrimonio' => 'Matrimonio',
-            'degustazione' => 'Degustazione',
-            'conferenza' => 'Conferenza',
-            'workshop' => 'Workshop',
+            'aperitivo' => 'Aperitivo',
+            'cena' => 'Cena',
+            'osservazione_stelle' => 'Stelle in Vigna',
             'festa' => 'Festa',
             'altro' => 'Altro'
         ];
@@ -244,7 +243,7 @@ class DashboardAdminController extends Controller
             'date' => 'required|date',
             'time' => 'required|date_format:H:i',
             'location' => 'required|string|max:500',
-            'type' => 'required|in:concerto,matrimonio,degustazione,conferenza,workshop,festa,altro',
+            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,altro',
             'max_attendees' => 'nullable|integer|min:1',
             'price' => 'nullable|numeric|min:0|max:999999.99',
             'poster_id' => 'nullable|exists:event_posters,id',
@@ -449,7 +448,7 @@ class DashboardAdminController extends Controller
             'date' => 'required|date',
             'time' => 'required|date_format:H:i',
             'location' => 'required|string|max:500',
-            'type' => 'required|in:concerto,matrimonio,degustazione,conferenza,workshop,festa,altro',
+            'type' => 'required|in:concerto,aperitivo,cena,osservazione_stelle,festa,altro',
             'max_attendees' => 'nullable|integer|min:1',
             'price' => 'nullable|numeric|min:0|max:999999.99',
             'poster_id' => 'nullable|exists:event_posters,id',
