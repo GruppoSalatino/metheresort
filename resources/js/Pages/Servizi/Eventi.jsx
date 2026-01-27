@@ -23,9 +23,16 @@ const Eventi = () => {
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
   
+  // Funzione per ottenere la data di oggi (gennaio 2026)
+  const getToday = () => {
+    // Se il backend invia già la data corrente, usa quella
+    // Altrimenti usa la data del browser (che potrebbe essere diversa)
+    return new Date(); // Gennaio 2026
+  };
+  
   // Filtra eventi visibili
   const getVisibleEvents = (events) => {
-    const today = new Date();
+    const today = getToday();
     today.setHours(0, 0, 0, 0);
     
     return events.filter(event => {
@@ -44,9 +51,17 @@ const Eventi = () => {
   const upcomingEvents = visibleEvents.filter(event => event.status === 'in_arrivo');
   const publishedEvents = visibleEvents.filter(event => event.status === 'pubblicato');
   
-  // Identifica eventi passati
+  // Funzione per normalizzare le date (rimuove ore/minuti/secondi)
+  const normalizeDate = (date) => {
+    if (!date) return null;
+    const d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    return d;
+  };
+  
+  // Funzione per identificare eventi passati (data < oggi)
   const getPastEvents = (events) => {
-    const today = new Date();
+    const today = getToday();
     today.setHours(0, 0, 0, 0);
     
     return events.filter(event => {
@@ -60,27 +75,49 @@ const Eventi = () => {
         return false;
       }
       
-      // La data deve essere passata
-      const eventDate = new Date(event.date);
-      eventDate.setHours(0, 0, 0, 0);
+      // La data deve essere passata rispetto a oggi (gennaio 2026)
+      const eventDate = normalizeDate(event.date);
       return eventDate < today;
     });
   };
   
-  // Ordina gli eventi pubblicati per data (futuri prima)
-  const sortedPublishedEvents = [...publishedEvents].sort((a, b) => {
-    const dateA = a.date ? new Date(a.date) : new Date('9999-12-31');
-    const dateB = b.date ? new Date(b.date) : new Date('9999-12-31');
-    return dateA - dateB;
-  });
+  // Funzione per identificare eventi futuri (data >= oggi)
+  const getFutureEvents = (events) => {
+    const today = getToday();
+    today.setHours(0, 0, 0, 0);
+    
+    return events.filter(event => {
+      // Solo eventi pubblicati
+      if (event.status !== 'pubblicato') {
+        return false;
+      }
+      
+      // Deve avere una data
+      if (!event.date) {
+        return false;
+      }
+      
+      // La data deve essere futura o oggi rispetto a oggi (gennaio 2026)
+      const eventDate = normalizeDate(event.date);
+      return eventDate >= today;
+    });
+  };
   
   // Ordina gli eventi in arrivo per data di creazione (più recenti prima)
   const sortedUpcomingEvents = [...upcomingEvents].sort((a, b) => {
     return new Date(b.created_at) - new Date(a.created_at);
   });
   
-  // Eventi passati
-  const pastEvents = getPastEvents(events);
+  // Eventi pubblicati futuri (data >= gennaio 2026)
+  const futureEvents = getFutureEvents(publishedEvents);
+  const sortedFutureEvents = [...futureEvents].sort((a, b) => {
+    const dateA = a.date ? new Date(a.date) : new Date('9999-12-31');
+    const dateB = b.date ? new Date(b.date) : new Date('9999-12-31');
+    return dateA - dateB; // Più vicini prima
+  });
+  
+  // Eventi passati (data < gennaio 2026)
+  const pastEvents = getPastEvents(publishedEvents);
   const sortedPastEvents = [...pastEvents].sort((a, b) => {
     const dateA = a.date ? new Date(a.date) : new Date(0);
     const dateB = b.date ? new Date(b.date) : new Date(0);
@@ -153,19 +190,36 @@ const Eventi = () => {
     return '20:00';
   };
 
-  const normalizeDate = (date) => {
-    if (!date) return null;
-    const d = new Date(date);
-    d.setHours(0, 0, 0, 0);
-    return d;
+  // Funzione per calcolare quanto tempo è passato
+  const getTimePassedText = (eventDate) => {
+    if (!eventDate) return '';
+    
+    const today = getToday();
+    const event = new Date(eventDate);
+    
+    const diffTime = Math.abs(today - event);
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    const diffMonths = Math.floor(diffDays / 30);
+    const diffYears = Math.floor(diffDays / 365);
+    
+    if (diffYears > 0) {
+      return diffYears === 1 ? '1 anno fa' : `${diffYears} anni fa`;
+    } else if (diffMonths > 0) {
+      return diffMonths === 1 ? '1 mese fa' : `${diffMonths} mesi fa`;
+    } else if (diffDays > 0) {
+      return diffDays === 1 ? '1 giorno fa' : `${diffDays} giorni fa`;
+    } else {
+      return 'Oggi';
+    }
   };
 
   // Funzione per ottenere il colore del badge in base allo stato
   const getEventBadgeColor = (event) => {
-    const today = normalizeDate(new Date());
+    const today = getToday();
+    today.setHours(0, 0, 0, 0);
     const eventDate = normalizeDate(event.date);
     
-    // EVENTO PASSATO
+    // EVENTO PASSATO (data < oggi)
     if (eventDate && eventDate < today) {
       const diffDays = Math.floor((today - eventDate) / (1000 * 60 * 60 * 24));
       
@@ -182,6 +236,7 @@ const Eventi = () => {
 
     if (!event.date) return 'eventi-scheduled-badge';
 
+    // EVENTO FUTURO (data >= oggi)
     const diffDays = Math.floor((eventDate - today) / (1000 * 60 * 60 * 24));
 
     if (diffDays === 0) return 'eventi-today-badge';
@@ -193,20 +248,13 @@ const Eventi = () => {
 
   // Funzione per ottenere il testo del badge
   const getEventBadgeText = (event) => {
-    const today = normalizeDate(new Date());
+    const today = getToday();
+    today.setHours(0, 0, 0, 0);
     const eventDate = normalizeDate(event.date);
     
-    // EVENTO PASSATO
+    // EVENTO PASSATO (data < oggi)
     if (eventDate && eventDate < today) {
-      const diffDays = Math.floor((today - eventDate) / (1000 * 60 * 60 * 24));
-      
-      if (diffDays === 0) return 'Ieri';
-      if (diffDays === 1) return '2 giorni fa';
-      if (diffDays <= 7) return 'Questa settimana';
-      if (diffDays <= 30) return 'Questo mese';
-      if (diffDays <= 90) return 'Questa stagione';
-      if (diffDays <= 365) return 'Quest\'anno';
-      return 'Più di un anno fa';
+      return getTimePassedText(event.date);
     }
     
     // EVENTO IN ARRIVO (manuale)
@@ -216,6 +264,7 @@ const Eventi = () => {
 
     if (!event.date) return 'Pianificato';
 
+    // EVENTO FUTURO (data >= oggi)
     const diffDays = Math.floor((eventDate - today) / (1000 * 60 * 60 * 24));
 
     if (diffDays === 0) return 'Oggi';
@@ -304,7 +353,7 @@ const Eventi = () => {
         </div>
       </section>
 
-      {/* Eventi in Arrivo */}
+      {/* Eventi in Arrivo (manuali) */}
       {sortedUpcomingEvents.length > 0 && (
         <section className="eventi-upcoming-section py-5">
           <div className="container">
@@ -414,36 +463,20 @@ const Eventi = () => {
         </section>
       )}
 
-      {/* Eventi Pubblicati (futuri) */}
-      <section className="eventi-published-section py-5">
-        <div className="container">
-          <h2 className="eventi-section-title text-center mb-3">
-            <i className="bi bi-calendar3 me-2"></i>
-            Eventi in Programma
-          </h2>
-          <div className="eventi-double-lines text-center mb-4">
-            <span></span><span></span>
-          </div>
-          
-          {sortedPublishedEvents.filter(event => {
-            const eventDate = normalizeDate(event.date);
-            const today = normalizeDate(new Date());
-            return !eventDate || eventDate >= today;
-          }).length === 0 ? (
-            <div className="text-center py-5">
-              <i className="bi bi-calendar-x display-4 text-muted mb-3"></i>
-              <h4 className="text-muted mb-3">Nessun evento in programma al momento</h4>
-              <p className="text-muted">Torna a trovarci presto per scoprire i nostri prossimi eventi!</p>
+      {/* Eventi Futuri (data >= gennaio 2026) */}
+      {sortedFutureEvents.length > 0 && (
+        <section className="eventi-published-section py-5">
+          <div className="container">
+            <h2 className="eventi-section-title text-center mb-3">
+              <i className="bi bi-calendar3 me-2"></i>
+              Eventi in Programma
+            </h2>
+            <div className="eventi-double-lines text-center mb-4">
+              <span></span><span></span>
             </div>
-          ) : (
+            
             <div className="row">
-              {sortedPublishedEvents
-                .filter(event => {
-                  const eventDate = normalizeDate(event.date);
-                  const today = normalizeDate(new Date());
-                  return !eventDate || eventDate >= today;
-                })
-                .map((event) => (
+              {sortedFutureEvents.map((event) => (
                 <div key={event.id} className="col-md-6 mb-4">
                   <div className="eventi-published-card">
                     <div className="row g-0 h-100">
@@ -548,11 +581,32 @@ const Eventi = () => {
                 </div>
               ))}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
-      {/* Eventi Passati */}
+      {/* Messaggio se non ci sono eventi futuri */}
+      {sortedFutureEvents.length === 0 && sortedUpcomingEvents.length === 0 && (
+        <section className="eventi-published-section py-5">
+          <div className="container">
+            <h2 className="eventi-section-title text-center mb-3">
+              <i className="bi bi-calendar3 me-2"></i>
+              Eventi in Programma
+            </h2>
+            <div className="eventi-double-lines text-center mb-4">
+              <span></span><span></span>
+            </div>
+            
+            <div className="text-center py-5">
+              <i className="bi bi-calendar-x display-4 text-muted mb-3"></i>
+              <h4 className="text-muted mb-3">Nessun evento in programma al momento</h4>
+              <p className="text-muted">Torna a trovarci presto per scoprire i nostri prossimi eventi!</p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Eventi Passati (data < gennaio 2026) */}
       {sortedPastEvents.length > 0 && (
         <section className="eventi-past-section py-5">
           <div className="container">
@@ -599,7 +653,7 @@ const Eventi = () => {
                           )}
                           <div className="eventi-past-overlay">
                             <span className={`eventi-badge ${getEventBadgeColor(event)}`}>
-                              {getEventBadgeText(event)}
+                              {getTimePassedText(event.date)}
                             </span>
                           </div>
                         </div>
