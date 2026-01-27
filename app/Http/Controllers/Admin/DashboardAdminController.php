@@ -50,7 +50,7 @@ class DashboardAdminController extends Controller
             $today = Carbon::now()->setTimezone(config('app.timezone', 'UTC'));
             
             $events = Event::with(['poster', 'creator', 'updater'])
-                ->whereNull('deleted_at')
+                ->whereNull('deleted_at') // IMPORTANTE: esclude gli eventi eliminati
                 ->orderByRaw("
                     CASE 
                         WHEN status = 'in_arrivo' THEN 1
@@ -99,6 +99,8 @@ class DashboardAdminController extends Controller
                         'image_url' => $event->image_url,
                         'poster_url' => $event->poster_url,
                         'deleted_at' => $event->deleted_at ? $event->deleted_at->format('Y-m-d H:i:s') : null,
+                        'created_at' => $event->created_at ? $event->created_at->format('Y-m-d H:i:s') : null,
+                        'updated_at' => $event->updated_at ? $event->updated_at->format('Y-m-d H:i:s') : null,
                         // Aggiungi anche l'URL dell'immagine se necessario
                         'image_url' => $event->poster ? asset('images/events/' . $event->poster->image_path) : null,
                     ];
@@ -725,15 +727,22 @@ class DashboardAdminController extends Controller
     {
         try {
             $event = Event::findOrFail($id);
-            $event->delete();
+            $event->delete(); // Questo dovrebbe fare il soft delete
             
-            Log::info('Evento spostato nel cestino', ['event_id' => $id, 'title' => $event->title]);
+            Log::info('Evento spostato nel cestino', [
+                'event_id' => $id, 
+                'title' => $event->title,
+                'deleted_at' => $event->deleted_at
+            ]);
             
             return redirect()->back()
                 ->with('success', 'Evento spostato nel cestino!');
                 
         } catch (\Exception $e) {
-            Log::error('Errore eliminazione evento', ['event_id' => $id, 'error' => $e->getMessage()]);
+            Log::error('Errore eliminazione evento', [
+                'event_id' => $id, 
+                'error' => $e->getMessage()
+            ]);
             return redirect()->back()
                 ->with('error', 'Errore nell\'eliminazione: ' . $e->getMessage());
         }

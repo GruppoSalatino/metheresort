@@ -787,27 +787,49 @@ const DashboardAdmin = () => {
                 onStart: () => setIsLoading(true),
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
-                preserveState: false, // IMPORTANTE: permette il refresh dei dati
+                preserveState: false, // IMPORTANTE: permette il refresh completo
                 onSuccess: () => {
                     toast.success("Evento spostato nel cestino", {
                         position: "top-right",
                         autoClose: 3000,
                     });
                     
-                    // Ricarica i dati dal server
+                    // Aggiungi attività al log
+                    const newActivity = {
+                        id: Date.now(),
+                        type: 'event_deleted',
+                        title: 'Evento eliminato',
+                        description: `L'evento "${event.title}" è stato spostato nel cestino`,
+                        user: auth?.user?.name || 'Admin',
+                        timestamp: new Date().toISOString(),
+                        date: new Date().toLocaleDateString('it-IT'),
+                        time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                        icon: 'bi-trash',
+                        isRecent: true
+                    };
+                    
+                    setActivities(prev => [newActivity, ...prev]);
+                    
+                    // Ricarica TUTTI i dati dal server
                     router.reload({ 
-                        only: ['events', 'deletedEvents'],
                         preserveScroll: true,
                         onSuccess: () => {
-                            // I deletedEvents verranno aggiornati automaticamente dai props
+                            // Dopo il reload, i dati saranno aggiornati dai props
+                            toast.info("Evento spostato nel cestino. Apri il cestino per recuperarlo.", {
+                                position: "top-right",
+                                autoClose: 4000,
+                            });
+                            
+                            // Mostra automaticamente il cestino dopo l'eliminazione
                             if (props.deletedEvents && props.deletedEvents.length > 0) {
-                                setShowTrashModal(true); // Mostra automaticamente il cestino
+                                setTimeout(() => setShowTrashModal(true), 500);
                             }
                         }
                     });
                 },
                 onError: (error) => {
-                    toast.error("Errore durante l'eliminazione dell'evento", {
+                    console.error('Errore eliminazione evento:', error);
+                    toast.error("Errore durante l'eliminazione dell'evento: " + (error.message || "Sconosciuto"), {
                         position: "top-right",
                         autoClose: 5000,
                     });
@@ -821,19 +843,22 @@ const DashboardAdmin = () => {
             onStart: () => setIsLoading(true),
             onFinish: () => setIsLoading(false),
             preserveScroll: true,
-            preserveState: false,
+            preserveState: false, // Refresh completo
             onSuccess: () => {
                 toast.success("Evento recuperato dal cestino", {
                     position: "top-right",
                     autoClose: 3000,
                 });
                 
-                // Ricarica i dati dal server
+                // Ricarica tutti i dati
                 router.reload({ 
-                    only: ['events', 'deletedEvents'],
                     preserveScroll: true,
                     onSuccess: () => {
                         setShowTrashModal(false);
+                        toast.info("Evento recuperato. Torna alla lista eventi per vederlo.", {
+                            position: "top-right",
+                            autoClose: 3000,
+                        });
                     }
                 });
             }
