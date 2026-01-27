@@ -99,6 +99,8 @@ class DashboardAdminController extends Controller
                         'image_url' => $event->image_url,
                         'poster_url' => $event->poster_url,
                         'deleted_at' => $event->deleted_at ? $event->deleted_at->format('Y-m-d H:i:s') : null,
+                        // Aggiungi anche l'URL dell'immagine se necessario
+                        'image_url' => $event->poster ? asset('images/events/' . $event->poster->image_path) : null,
                     ];
                 });
             

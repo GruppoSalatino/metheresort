@@ -41,7 +41,7 @@ const DashboardAdmin = () => {
     const [showTrashModal, setShowTrashModal] = useState(false);
     const [editingEvent, setEditingEvent] = useState(null);
     const [events, setEvents] = useState(initialEvents);
-    const [deletedEvents, setDeletedEvents] = useState([]);
+    const [deletedEvents, setDeletedEvents] = useState(props.deletedEvents || []);
     const [eventForm, setEventForm] = useState({
         title: '',
         description: '',
@@ -787,33 +787,24 @@ const DashboardAdmin = () => {
                 onStart: () => setIsLoading(true),
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
+                preserveState: false, // IMPORTANTE: permette il refresh dei dati
                 onSuccess: () => {
-                    setDeletedEvents(prev => [...prev, {
-                        ...event,
-                        deleted_at: new Date().toISOString()
-                    }]);
-                    
-                    setEvents(prev => prev.filter(e => e.id !== event.id));
-                    
                     toast.success("Evento spostato nel cestino", {
                         position: "top-right",
                         autoClose: 3000,
                     });
                     
-                    const newActivity = {
-                        id: Date.now(),
-                        type: 'event_deleted',
-                        title: 'Evento eliminato',
-                        description: `L'evento "${event.title}" è stato spostato nel cestino`,
-                        user: auth?.user?.name || 'Admin',
-                        timestamp: new Date().toISOString(),
-                        date: new Date().toLocaleDateString('it-IT'),
-                        time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-                        icon: 'bi-trash',
-                        isRecent: true
-                    };
-                    
-                    setActivities(prev => [newActivity, ...prev]);
+                    // Ricarica i dati dal server
+                    router.reload({ 
+                        only: ['events', 'deletedEvents'],
+                        preserveScroll: true,
+                        onSuccess: () => {
+                            // I deletedEvents verranno aggiornati automaticamente dai props
+                            if (props.deletedEvents && props.deletedEvents.length > 0) {
+                                setShowTrashModal(true); // Mostra automaticamente il cestino
+                            }
+                        }
+                    });
                 },
                 onError: (error) => {
                     toast.error("Errore durante l'eliminazione dell'evento", {
@@ -830,23 +821,20 @@ const DashboardAdmin = () => {
             onStart: () => setIsLoading(true),
             onFinish: () => setIsLoading(false),
             preserveScroll: true,
+            preserveState: false,
             onSuccess: () => {
-                const restoredEvent = deletedEvents.find(e => e.id === eventId);
-                setDeletedEvents(prev => prev.filter(e => e.id !== eventId));
-                
-                if (restoredEvent) {
-                    setEvents(prev => [...prev, restoredEvent]);
-                    
-                    router.reload({ 
-                        only: ['events'],
-                        preserveScroll: true 
-                    });
-                }
-                
-                setShowTrashModal(false);
                 toast.success("Evento recuperato dal cestino", {
                     position: "top-right",
                     autoClose: 3000,
+                });
+                
+                // Ricarica i dati dal server
+                router.reload({ 
+                    only: ['events', 'deletedEvents'],
+                    preserveScroll: true,
+                    onSuccess: () => {
+                        setShowTrashModal(false);
+                    }
                 });
             }
         });
@@ -858,11 +846,17 @@ const DashboardAdmin = () => {
                 onStart: () => setIsLoading(true),
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
+                preserveState: false,
                 onSuccess: () => {
-                    setDeletedEvents(prev => prev.filter(e => e.id !== eventId));
                     toast.success("Evento eliminato definitivamente", {
                         position: "top-right",
                         autoClose: 3000,
+                    });
+                    
+                    // Ricarica i dati dal server
+                    router.reload({ 
+                        only: ['deletedEvents'],
+                        preserveScroll: true
                     });
                 }
             });
@@ -875,11 +869,20 @@ const DashboardAdmin = () => {
                 onStart: () => setIsLoading(true),
                 onFinish: () => setIsLoading(false),
                 preserveScroll: true,
+                preserveState: false,
                 onSuccess: () => {
-                    setDeletedEvents([]);
                     toast.success("Cestino svuotato completamente", {
                         position: "top-right",
                         autoClose: 3000,
+                    });
+                    
+                    // Ricarica i dati dal server
+                    router.reload({ 
+                        only: ['deletedEvents'],
+                        preserveScroll: true,
+                        onSuccess: () => {
+                            setShowTrashModal(false);
+                        }
                     });
                 }
             });
@@ -2357,12 +2360,12 @@ const DashboardAdmin = () => {
                                                 <button 
                                                     className="btn btn-outline-secondary btn-hover"
                                                     onClick={() => setShowTrashModal(true)}
-                                                    disabled={isLoading || deletedEvents.length === 0}
+                                                    disabled={isLoading || (props.deletedEvents && props.deletedEvents.length === 0)}
                                                     title="Cestino"
                                                 >
                                                     <i className="bi bi-trash"></i>
                                                     <span className="ms-1 d-none d-xl-inline">Cestino</span>
-                                                    {deletedEvents.length > 0 && (
+                                                    {props.deletedEvents && props.deletedEvents.length > 0 && (
                                                         <span className="badge bg-danger ms-1">{deletedEvents.length}</span>
                                                     )}
                                                 </button>
