@@ -127,7 +127,7 @@ class DashboardAdminController extends Controller
                 'cena' => 'Cena',
                 'osservazione_stelle' => 'Stelle in Vigna',
                 'festa' => 'Festa',
-                'decorazioni' => 'Decor in Vigna',
+                'decorazioni' => 'Decorazioni',
                 'matrimonio' => 'Matrimonio',
                 'altro' => 'Altro'
             ];
@@ -187,7 +187,7 @@ class DashboardAdminController extends Controller
             'cena' => 'Cena',
             'osservazione_stelle' => 'Stelle in Vigna',
             'festa' => 'Festa',
-            'decorazioni' => 'Decor in Vigna',
+            'decorazioni' => 'Decorazioni',
             'matrimonio' => 'Matrimonio',
             'altro' => 'Altro'
         ];
