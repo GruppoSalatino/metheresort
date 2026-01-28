@@ -12,18 +12,21 @@
     "imageAlt": "Villas Methe Resort",
     "paragraph1": "Réalisé dans l'une des zones les plus renommées pour la production de vin Primitif, Methe Agriresort naît avec l'intention de fusionner passé et présent.",
     "paragraph2": "Les villas, dont le blanc rappelle l'ancienne tradition du blanchiment typique des maisons méditerranéennes, offrent un confort au design moderne, immergées dans le vert d'un grand jardin.",
-    "paragraph3": "Des haies de plantes méditerranéennes, avec leurs couleurs et parfums, alternent avec des murs en pierre sèche pour offrir des cours intimes où vous pourrez vous laisser dorloter en toute saison par le chaud soleil du sud, immergé dans les eaux de jacuzzis privés."
+    "paragraph3": "Des haies de plantes méditerranéennes, avec leurs couleurs et parfums, alternent avec des murs en pierre sèche pour offrir des cours intimes où vous pourrez vous laisser dorloter en toute saison par le chaud soleil du sud, immergé dans les eaux de jacuzzis privés.",
+    "stat1": "Authenticité",
+    "stat2": "Détente",
+    "stat3": "Vue"
   },
   "categories": {
     "all": "Toutes les photos",
     "garden": "Jardin",
     "jacuzzi": "Jacuzzi",
     "pool": "Piscine",
-    "vineyard": "Vignoble",
-    "villas": "Villas"
+    "vineyard": "Vignoble"
   },
   "gallery": {
-    "viewDetails": "Voir plus"
+    "viewDetails": "Voir plus",
+    "expand": "Étendre"
   },
   "features": {
     "title": "Nos Excellences",
@@ -44,11 +47,5 @@
       "title": "Salle du Vignoble",
       "description": "Dégustations et dîners sous les étoiles"
     }
-  },
-  "cta": {
-    "title": "Prêt à Vivre Votre Oasis ?",
-    "subtitle": "Réservez dès maintenant votre expérience inoubliable parmi les vignobles",
-    "buttonGallery": "Voir la Galerie Complète",
-    "buttonBooking": "Réserver le Séjour"
   }
 }

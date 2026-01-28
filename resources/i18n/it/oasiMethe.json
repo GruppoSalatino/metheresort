@@ -12,18 +12,21 @@
     "imageAlt": "Villette Methe Resort",
     "paragraph1": "Realizzato in una delle zone più rinomate per la produzione di vino Primitivo, Methe Agriresort nasce con l'intento di fondere passato e presente.",
     "paragraph2": "Le villette, il cui bianco rimanda all'antica tradizione dell'imbiancatura tipica delle case mediterranee, offrono un comfort dal design moderno, immerse nel verde di un grande giardino.",
-    "paragraph3": "Siepi di piante mediterranee, con i loro colori e profumi, si alternano a muretti a secco per offrire cortili intimi dove potrete lasciarvi coccolare in ogni stagione dal caldo sole del sud, immersi nelle acque di jacuzzi private."
+    "paragraph3": "Siepi di piante mediterranee, con i loro colori e profumi, si alternano a muretti a secco per offrire cortili intimi dove potrete lasciarvi coccolare in ogni stagione dal caldo sole del sud, immersi nelle acque di jacuzzi private.",
+    "stat1": "Autenticità",
+    "stat2": "Relax",
+    "stat3": "Vista"
   },
   "categories": {
     "all": "Tutte le foto",
     "garden": "Giardino",
     "jacuzzi": "Jacuzzi",
     "pool": "Piscina",
-    "vineyard": "Vigneto",
-    "villas": "Villette"
+    "vineyard": "Vigneto"
   },
   "gallery": {
-    "viewDetails": "Scopri di più"
+    "viewDetails": "Scopri di più",
+    "expand": "Espandi"
   },
   "features": {
     "title": "Le Nostre Eccellenze",
@@ -44,11 +47,5 @@
       "title": "Sala del Vigneto",
       "description": "Degustazioni e cene sotto le stelle"
     }
-  },
-  "cta": {
-    "title": "Pronto a Vivere la Tua Oasi?",
-    "subtitle": "Prenota ora la tua esperienza indimenticabile tra i vigneti",
-    "buttonGallery": "Vedi la Galleria Completa",
-    "buttonBooking": "Prenota il Soggiorno"
   }
 }

@@ -62,6 +62,13 @@ const OasiPage = () => {
     },
   ];
 
+  const categoryTranslations = {
+    'giardino': translations.categories.garden,
+    'jacuzzi': translations.categories.jacuzzi,
+    'piscina': translations.categories.pool,
+    'vigneto': translations.categories.vineyard
+  };
+
   const categories = [
     { id: 'all', label: translations.categories.all, icon: 'fas fa-th' },
     { id: 'giardino', label: translations.categories.garden, icon: 'fas fa-leaf' },
@@ -219,27 +226,27 @@ const OasiPage = () => {
 
       {/* Hero Section - Immagine singola */}
       <section className="oasi-hero">
-        <div className="hero-background">
-          <div className="hero-image-single"
+        <div className="oasi-hero-background">
+          <div className="oasi-hero-image-single"
             style={{ 
               backgroundImage: `url(https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&h=1080&fit=crop)`
             }}
           />
-          <div className="hero-overlay"></div>
-          <div className="hero-gradient"></div>
+          <div className="oasi-hero-overlay"></div>
+          <div className="oasi-hero-gradient"></div>
         </div>
         
-        <div className="hero-content">
+        <div className="oasi-hero-content">
           <div className="container">
             <div className="row">
               <div className="col-lg-8">
-                <div className="hero-badge">
+                <div className="oasi-hero-badge">
                   <span>{translations.hero.badge}</span>
                 </div>
-                <h1 className="hero-title">
+                <h1 className="oasi-hero-title">
                   {translations.hero.title}
                 </h1>
-                <p className="hero-subtitle">
+                <p className="oasi-hero-subtitle">
                   {translations.hero.subtitle}
                 </p>
               </div>
@@ -289,15 +296,15 @@ const OasiPage = () => {
                 <div className="description-stats">
                   <div className="stat-item">
                     <span className="stat-number">100%</span>
-                    <span className="stat-label">Autenticità</span>
+                    <span className="stat-label">{translations.description.stat1}</span>
                   </div>
                   <div className="stat-item">
                     <span className="stat-number">24/7</span>
-                    <span className="stat-label">Relax</span>
+                    <span className="stat-label">{translations.description.stat2}</span>
                   </div>
                   <div className="stat-item">
                     <span className="stat-number">360°</span>
-                    <span className="stat-label">Vista</span>
+                    <span className="stat-label">{translations.description.stat3}</span>
                   </div>
                 </div>
               </div>
@@ -374,12 +381,12 @@ const OasiPage = () => {
                         }}
                       >
                         <i className="fas fa-expand"></i>
-                        <span>Espandi</span>
+                        <span>{translations.gallery.expand}</span>
                       </button>
                     </div>
                   </div>
                   <div className="image-category">
-                    <span>{image.category}</span>
+                    <span>{categoryTranslations[image.category] || image.category}</span>
                   </div>
                 </div>
               </div>

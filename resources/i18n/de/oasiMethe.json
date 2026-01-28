@@ -12,18 +12,21 @@
     "imageAlt": "Methe Resort Villen",
     "paragraph1": "Erbaut in einer der renommiertesten Gegenden für die Produktion von Primitivo-Wein, wurde Methe Agriresort mit der Absicht gegründet, Vergangenheit und Gegenwart zu verschmelzen.",
     "paragraph2": "Die Villen, deren Weiß an die alte Tradition des für mediterrane Häuser typischen Tünchens erinnert, bieten modernen Designkomfort und sind im Grün eines großen Gartens eingebettet.",
-    "paragraph3": "Hecken mediterraner Pflanzen mit ihren Farben und Düften wechseln sich mit Trockenmauern ab und bieten intime Innenhöfe, in denen Sie sich zu jeder Jahreszeit von der warmen Südsonne verwöhnen lassen können, eingetaucht in das Wasser privater Jacuzzis."
+    "paragraph3": "Hecken mediterraner Pflanzen mit ihren Farben und Düften wechseln sich mit Trockenmauern ab und bieten intime Innenhöfe, in denen Sie sich zu jeder Jahreszeit von der warmen Südsonne verwöhnen lassen können, eingetaucht in das Wasser privater Jacuzzis.",
+    "stat1": "Authentizität",
+    "stat2": "Entspannung",
+    "stat3": "Aussicht"
   },
   "categories": {
     "all": "Alle Fotos",
     "garden": "Garten",
     "jacuzzi": "Jacuzzi",
     "pool": "Pool",
-    "vineyard": "Weinberg",
-    "villas": "Villen"
+    "vineyard": "Weinberg"
   },
   "gallery": {
-    "viewDetails": "Mehr erfahren"
+    "viewDetails": "Mehr erfahren",
+    "expand": "Erweitern"
   },
   "features": {
     "title": "Unsere Exzellenzen",
@@ -44,11 +47,5 @@
       "title": "Weinberg-Saal",
       "description": "Weinproben und Abendessen unter den Sternen"
     }
-  },
-  "cta": {
-    "title": "Bereit für Ihre Oase?",
-    "subtitle": "Buchen Sie jetzt Ihr unvergessliches Erlebnis inmitten der Weinberge",
-    "buttonGallery": "Galerie ansehen",
-    "buttonBooking": "Aufenthalt buchen"
   }
 }

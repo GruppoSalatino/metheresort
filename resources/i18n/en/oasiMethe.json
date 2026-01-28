@@ -12,18 +12,21 @@
     "imageAlt": "Methe Resort Villas",
     "paragraph1": "Built in one of the most renowned areas for Primitivo wine production, Methe Agriresort was created with the intention of fusing past and present.",
     "paragraph2": "The villas, whose white color recalls the ancient tradition of whitewashing typical of Mediterranean houses, offer modern design comforts, immersed in the greenery of a large garden.",
-    "paragraph3": "Hedges of Mediterranean plants, with their colors and scents, alternate with dry stone walls to offer intimate courtyards where you can pamper yourself in every season by the warm southern sun, immersed in the waters of private jacuzzis."
+    "paragraph3": "Hedges of Mediterranean plants, with their colors and scents, alternate with dry stone walls to offer intimate courtyards where you can pamper yourself in every season by the warm southern sun, immersed in the waters of private jacuzzis.",
+    "stat1": "Authenticity",
+    "stat2": "Relaxation",
+    "stat3": "View"
   },
   "categories": {
     "all": "All photos",
     "garden": "Garden",
     "jacuzzi": "Jacuzzi",
     "pool": "Pool",
-    "vineyard": "Vineyard",
-    "villas": "Villas"
+    "vineyard": "Vineyard"
   },
   "gallery": {
-    "viewDetails": "View details"
+    "viewDetails": "View details",
+    "expand": "Expand"
   },
   "features": {
     "title": "Our Excellences",
@@ -44,11 +47,5 @@
       "title": "Vineyard Hall",
       "description": "Wine tastings and dinners under the stars"
     }
-  },
-  "cta": {
-    "title": "Ready to Experience Your Oasis?",
-    "subtitle": "Book now your unforgettable experience among the vineyards",
-    "buttonGallery": "View Full Gallery",
-    "buttonBooking": "Book Your Stay"
   }
 }
