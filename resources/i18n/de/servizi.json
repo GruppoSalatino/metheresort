@@ -1,49 +1,100 @@
 {
-  "eventi_page_title": "Methe Resort - Veranstaltungen",
-  "eventi_hero_title": "Veranstaltungen & Aktivitäten",
-  "eventi_hero_subtitle": "Entdecken Sie die Erlebnisse, die Ihren Aufenthalt in unserem Resort besonders machen.",
-  
-  "eventi_intro_title": "Erleben Sie Einzigartige Momente",
-  "eventi_intro_text": "Während Ihres Aufenthalts können Sie an verschiedenen Aktivitäten und Veranstaltungen teilnehmen, die Ihren Urlaub bereichern. Alle Aktivitäten sind inklusive und nur für unsere Gäste reserviert.",
-  
-  "eventi": [
-    {
-      "eventi_titolo": "Jazz-Konzert bei Sonnenuntergang",
-      "eventi_descrizione": "Live-Musik, während die Sonne über dem Meer untergeht. Jeden Samstagabend."
+  "meta": {
+    "title": "Veranstaltungen"
+  },
+  "hero": {
+    "title": "Veranstaltungen im Methe Resort",
+    "subtitle": "Entdecken Sie unsere exklusiven Veranstaltungen: Konzerte, Verkostungen, Workshops und vieles mehr im Herzen Apuliens"
+  },
+  "sections": {
+    "upcoming_events": {
+      "title": "Bevorstehende Veranstaltungen",
+      "subtitle": "Entdecken Sie die nächsten Veranstaltungen, die wir für Sie organisieren"
     },
-    {
-      "eventi_titolo": "Yoga am Strand",
-      "eventi_descrizione": "Yoga-Sitzungen bei Sonnenaufgang, um den Tag mit Energie zu beginnen."
+    "published_events": {
+      "title": "Geplante Veranstaltungen"
     },
-    {
-      "eventi_titolo": "Weinprobe mit lokalen Weinen",
-      "eventi_descrizione": "Geführte Verkostungen der besten Weine unserer Region."
+    "past_events": {
+      "title": "Vergangene Veranstaltungen",
+      "subtitle": "Erleben Sie die besonderen Momente, die wir gemeinsam geteilt haben, noch einmal"
     }
-  ],
-  
-  "eventi_dettagli": [
-    "Überprüfen Sie das schwarze Brett in der Halle für Termine und Uhrzeiten",
-    "Aktivitäten nur für Resort-Gäste",
-    "Buchung an der Rezeption empfohlen"
-  ],
-  
-  "eventi_info_title": "Nützliche Informationen",
-  "eventi_info_note": "Alle Aktivitäten sind für Resort-Gäste kostenlos. Einige erfordern möglicherweise Vorabbuchung.",
-  
-  "info_items": [
-    {
-      "eventi_titolo": "Buchungen",
-      "eventi_testo": "Wenden Sie sich an die Rezeption, um Ihre Teilnahme zu buchen."
-    },
-    {
-      "eventi_titolo": "Aktualisierungen",
-      "eventi_testo": "Das Programm wird wöchentlich in der Halle aktualisiert."
-    }
-  ],
-  
-  "eventi_gallery_title": "Besondere Momente",
-  "eventi_gallery_subtitle": "Einige Momente, die unsere Gäste während der Veranstaltungen erlebt haben",
-  
+  },
+  "events_labels": {
+    "date": "Datum",
+    "time": "Uhrzeit",
+    "location": "Ort",
+    "price": "Preis",
+    "entry": "Eintritt",
+    "free": "Kostenlos",
+    "available_seats": "Verfügbare Plätze"
+  },
+  "badges": {
+    "upcoming": "Demnächst",
+    "featured": "Hervorgehoben",
+    "scheduled": "Geplant",
+    "today": "Heute",
+    "tomorrow": "Morgen",
+    "coming_soon": "Demnächst",
+    "upcoming_soon": "In Kürze"
+  },
+  "event_types": {
+    "concert": "Konzert",
+    "wedding": "Hochzeit",
+    "tasting": "Verkostung",
+    "conference": "Konferenz",
+    "workshop": "Workshop",
+    "party": "Party",
+    "aperitif": "Aperitif",
+    "dinner": "Abendessen",
+    "stargazing": "Sterne beobachten",
+    "decorations": "Dekorationen",
+    "other": "Veranstaltung"
+  },
+  "buttons": {
+    "add_to_calendar": "Zum Kalender hinzufügen",
+    "date_undefined": "Datum noch nicht festgelegt",
+    "view_gallery": "Galerie ansehen",
+    "view_all_past": "Alle vergangenen Veranstaltungen ansehen ({count})"
+  },
+  "placeholders": {
+    "poster": "Plakat nicht verfügbar",
+    "image": "Bild nicht verfügbar",
+    "no_description": "Keine Beschreibung verfügbar",
+    "undefined": "Noch nicht festgelegt"
+  },
+  "messages": {
+    "no_events_title": "Derzeit sind keine Veranstaltungen geplant",
+    "no_events_subtitle": "Kommen Sie bald wieder, um unsere kommenden Veranstaltungen zu entdecken!"
+  },
+  "time_ago": {
+    "today": "Heute",
+    "day_singular": "Vor 1 Tag",
+    "day_plural": "Vor {days} Tagen",
+    "month_singular": "Vor 1 Monat",
+    "month_plural": "Vor {months} Monaten",
+    "year_singular": "Vor 1 Jahr",
+    "year_plural": "Vor {years} Jahren"
+  },
+  "info_section": {
+    "title": "Nützliche Informationen",
+    "items": [
+      {
+        "icon": "bi-calendar-check",
+        "title": "Buchung",
+        "text": "Für unsere Veranstaltungen wird eine frühzeitige Buchung empfohlen, insbesondere für Veranstaltungen mit begrenzter Platzzahl."
+      },
+      {
+        "icon": "bi-bell",
+        "title": "Aktualisierungen",
+        "text": "Abonnieren Sie unseren Newsletter, um alle Neuigkeiten zu kommenden Veranstaltungen im Voraus zu erhalten."
+      }
+    ],
+    "note": "Für weitere Informationen zu Veranstaltungen oder besondere Anfragen kontaktieren Sie uns bitte direkt."
+  },
+  "toast_no_date": "Diese Veranstaltung hat kein festgelegtes Datum!",
+  "toast_gallery_soon": "Die Galerie der vergangenen Veranstaltungen wird bald verfügbar sein!",
+  "toast_all_events_soon": "Die vollständige Galerie der vergangenen Veranstaltungen wird bald verfügbar sein!",
+  "date_undefined": "Datum noch nicht festgelegt", 
   
   "ristorante_page_title": "Methe Resort - Restaurant & Bar",
   "ristorante_hero_title": "Geschmack & Tradition",

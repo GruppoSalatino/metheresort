@@ -725,39 +725,6 @@ const Eventi = () => {
         </section>
       )}
 
-      {/* Informazioni Utili */}
-      <section className="eventi-info-section py-5">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-8">
-              <div className="eventi-info-box text-center p-4">
-                <h3 className="eventi-info-titolo mb-4">
-                  <i className="bi bi-info-circle me-2"></i>
-                  {translations.info_section.title}
-                </h3>
-                <div className="row">
-                  {translations.info_section.items.map((item, idx) => (
-                    <div key={idx} className="col-md-6 mb-3">
-                      <div className="eventi-info-item p-3">
-                        <i className={`bi ${item.icon} eventi-icon-info`}></i>
-                        <h5>{item.title}</h5>
-                        <p>{item.text}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4">
-                  <p className="eventi-info-note">
-                    <i className="bi bi-exclamation-circle me-2"></i>
-                    {translations.info_section.note}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <Footer />
     </div>
   );

@@ -1,48 +1,100 @@
 {
-  "eventi_page_title": "Methe Resort - Events",
-  "eventi_hero_title": "Events & Activities",
-  "eventi_hero_subtitle": "Discover the experiences that make your stay at our resort special.",
-  
-  "eventi_intro_title": "Live Unique Experiences",
-  "eventi_intro_text": "During your stay, you can participate in various activities and events designed to enrich your vacation. All activities are included and reserved for our guests.",
-  
-  "eventi": [
-    {
-      "eventi_titolo": "Sunset Jazz Concert",
-      "eventi_descrizione": "Live music as the sun sets over the sea. Every Saturday evening."
+  "meta": {
+    "title": "Events"
+  },
+  "hero": {
+    "title": "Events at Methe Resort",
+    "subtitle": "Discover our exclusive events: concerts, tastings, workshops and much more in the heart of Apulia"
+  },
+  "sections": {
+    "upcoming_events": {
+      "title": "Upcoming Events",
+      "subtitle": "Discover the next events we are organizing for you"
     },
-    {
-      "eventi_titolo": "Beach Yoga",
-      "eventi_descrizione": "Sunrise yoga sessions to start the day with energy."
+    "published_events": {
+      "title": "Scheduled Events"
     },
-    {
-      "eventi_titolo": "Local Wine Tasting",
-      "eventi_descrizione": "Guided tastings of the best wines from our region."
+    "past_events": {
+      "title": "Past Events",
+      "subtitle": "Relive the special moments we shared together"
     }
-  ],
-  
-  "eventi_dettagli": [
-    "Check the notice board in the hall for dates and times",
-    "Activities reserved for resort guests only",
-    "Booking recommended at reception"
-  ],
-  
-  "eventi_info_title": "Useful Information",
-  "eventi_info_note": "All activities are free for resort guests. Some may require advance booking.",
-  
-  "info_items": [
-    {
-      "eventi_titolo": "Bookings",
-      "eventi_testo": "Contact reception to book your participation."
-    },
-    {
-      "eventi_titolo": "Updates",
-      "eventi_testo": "The program is updated weekly in the hall."
-    }
-  ],
-  
-  "eventi_gallery_title": "Special Moments",
-  "eventi_gallery_subtitle": "Some moments our guests have experienced during events",
+  },
+  "events_labels": {
+    "date": "Date",
+    "time": "Time",
+    "location": "Location",
+    "price": "Price",
+    "entry": "Entry",
+    "free": "Free",
+    "available_seats": "Available seats"
+  },
+  "badges": {
+    "upcoming": "Coming Soon",
+    "featured": "Featured",
+    "scheduled": "Scheduled",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "coming_soon": "Coming Soon",
+    "upcoming_soon": "Upcoming"
+  },
+  "event_types": {
+    "concert": "Concert",
+    "wedding": "Wedding",
+    "tasting": "Tasting",
+    "conference": "Conference",
+    "workshop": "Workshop",
+    "party": "Party",
+    "aperitif": "Aperitif",
+    "dinner": "Dinner",
+    "stargazing": "Stargazing",
+    "decorations": "Decorations",
+    "other": "Event"
+  },
+  "buttons": {
+    "add_to_calendar": "Add to Calendar",
+    "date_undefined": "Date to be defined",
+    "view_gallery": "View Gallery",
+    "view_all_past": "View All Past Events ({count})"
+  },
+  "placeholders": {
+    "poster": "Poster not available",
+    "image": "Image not available",
+    "no_description": "No description available",
+    "undefined": "To be defined"
+  },
+  "messages": {
+    "no_events_title": "No events scheduled at the moment",
+    "no_events_subtitle": "Come back soon to discover our upcoming events!"
+  },
+  "time_ago": {
+    "today": "Today",
+    "day_singular": "1 day ago",
+    "day_plural": "{days} days ago",
+    "month_singular": "1 month ago",
+    "month_plural": "{months} months ago",
+    "year_singular": "1 year ago",
+    "year_plural": "{years} years ago"
+  },
+  "info_section": {
+    "title": "Useful Information",
+    "items": [
+      {
+        "icon": "bi-calendar-check",
+        "title": "Booking",
+        "text": "Booking in advance is recommended for our events, especially for those with limited seats."
+      },
+      {
+        "icon": "bi-bell",
+        "title": "Updates",
+        "text": "Subscribe to our newsletter to receive all the news about upcoming events in advance."
+      }
+    ],
+    "note": "For more information about events or special requests, contact us directly."
+  },
+  "toast_no_date": "This event does not have a defined date!",
+  "toast_gallery_soon": "The past events gallery will be available soon!",
+  "toast_all_events_soon": "The complete past events gallery will be available soon!",
+  "date_undefined": "Date to be defined",
   
   "ristorante_page_title": "Methe Resort - Restaurant & Bar",
   "ristorante_hero_title": "Taste & Tradition",

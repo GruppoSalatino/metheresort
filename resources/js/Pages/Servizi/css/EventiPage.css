@@ -500,106 +500,6 @@
   text-align: center;
 }
 
-/* Informazioni Utili */
-.eventi-info-section {
-  background: linear-gradient(135deg, #4a4a4a 0%, #6c6c6c 100%);
-  color: white;
-  padding: 5rem 0;
-}
-
-.eventi-info-box {
-  background: linear-gradient(135deg, rgba(249, 247, 243, 0.98), rgba(245, 241, 232, 0.98));
-  border-radius: 20px;
-  color: #4a4a4a;
-  padding: 3rem;
-  box-shadow: 0 20px 60px rgba(74, 74, 74, 0.15);
-  border: 1px solid rgba(218, 194, 146, 0.3);
-}
-
-.eventi-info-titolo {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #4a4a4a;
-  margin-bottom: 1.5rem;
-  text-align: center;
-  position: relative;
-  padding-bottom: 1rem;
-  font-family: "Playfair Display", serif;
-}
-
-.eventi-info-titolo::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 120px;
-  height: 4px;
-  background: linear-gradient(90deg, #b9936c, #dac292);
-  border-radius: 2px;
-}
-
-.eventi-info-item {
-  background: white;
-  border-radius: 16px;
-  border: 1px solid rgba(218, 194, 146, 0.3);
-  transition: all 0.4s ease;
-  height: 100%;
-  padding: 2rem;
-  text-align: center;
-}
-
-.eventi-info-item:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 40px rgba(185, 147, 108, 0.15);
-  border-color: rgba(185, 147, 108, 0.5);
-}
-
-.eventi-icon-info {
-  font-size: 3rem;
-  color: #b9936c;
-  margin-bottom: 1.5rem;
-  display: inline-block;
-  padding: 1rem;
-  background: linear-gradient(135deg, rgba(249, 247, 243, 0.8), rgba(245, 241, 232, 0.8));
-  border-radius: 50%;
-  border: 2px solid rgba(218, 194, 146, 0.5);
-}
-
-.eventi-info-item h5 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #4a4a4a;
-  margin-bottom: 1rem;
-  font-family: "Playfair Display", serif;
-}
-
-.eventi-info-item p {
-  color: #6c6c6c;
-  font-size: 1rem;
-  line-height: 1.6;
-  margin: 0;
-  font-family: "Playfair Display", serif;
-}
-
-.eventi-info-note {
-  color: #6c6c6c;
-  font-style: italic;
-  padding: 1.5rem;
-  background: linear-gradient(135deg, rgba(249, 247, 243, 0.8), rgba(245, 241, 232, 0.8));
-  border-radius: 12px;
-  border-left: 4px solid #b9936c;
-  margin-top: 2rem;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  font-family: "Playfair Display", serif;
-}
-
-.eventi-info-note i {
-  color: #b9936c;
-  margin-right: 0.75rem;
-}
-
 /* Bottone Aggiungi al Calendario */
 .btn-add-calendar {
   background-color: var(--color-azzurro);
@@ -754,11 +654,7 @@
   .eventi-section-title {
     font-size: 2.5rem;
   }
-  
-  .eventi-info-titolo {
-    font-size: 2.2rem;
-  }
-  
+
   .eventi-upcoming-image,
   .eventi-published-image {
     min-height: 240px;
@@ -791,10 +687,6 @@
     font-size: 2.2rem;
   }
   
-  .eventi-info-titolo {
-    font-size: 2rem;
-  }
-  
   .eventi-upcoming-card,
   .eventi-published-card,
   .eventi-past-card {
@@ -814,14 +706,6 @@
   .eventi-published-title,
   .eventi-past-title {
     font-size: 1.5rem;
-  }
-  
-  .eventi-info-item {
-    padding: 1.5rem;
-  }
-  
-  .eventi-info-item h5 {
-    font-size: 1.3rem;
   }
   
   /* Forza il layout a colonna singola per tablet */
@@ -882,19 +766,6 @@
   .eventi-published-section,
   .eventi-past-section {
     padding: 3rem 0;
-  }
-  
-  .eventi-info-section {
-    padding: 3rem 0;
-  }
-  
-  .eventi-info-box {
-    padding: 2rem 1.5rem;
-    margin: 0 1rem;
-  }
-  
-  .eventi-info-titolo {
-    font-size: 1.8rem;
   }
   
   .eventi-upcoming-content,
@@ -974,47 +845,7 @@
   .eventi-past-section {
     padding: 2.5rem 0;
   }
-  
-  .eventi-info-section {
-    padding: 2.5rem 0;
-  }
-  
-  .eventi-info-box {
-    padding: 1.5rem 1rem;
-    margin: 0 0.5rem;
-    border-radius: 16px;
-  }
-  
-  .eventi-info-titolo {
-    font-size: 1.6rem;
-    margin-bottom: 1rem;
-  }
-  
-  .eventi-info-titolo::after {
-    width: 100px;
-  }
-  
-  .eventi-info-item {
-    padding: 1.2rem;
-    margin-bottom: 1rem;
-  }
-  
-  .eventi-info-item h5 {
-    font-size: 1.2rem;
-  }
-  
-  .eventi-icon-info {
-    font-size: 2.2rem;
-    padding: 0.7rem;
-    margin-bottom: 1rem;
-  }
-  
-  .eventi-info-note {
-    padding: 1rem;
-    font-size: 0.95rem;
-    margin-top: 1.5rem;
-  }
-  
+
   .eventi-upcoming-content,
   .eventi-published-content,
   .eventi-past-content {
@@ -1082,30 +913,6 @@
   .eventi-published-section,
   .eventi-past-section {
     padding: 2rem 0;
-  }
-  
-  .eventi-info-section {
-    padding: 2rem 0;
-  }
-  
-  .eventi-info-box {
-    padding: 1.2rem 0.8rem;
-  }
-  
-  .eventi-info-titolo {
-    font-size: 1.4rem;
-  }
-  
-  .eventi-info-titolo::after {
-    width: 80px;
-  }
-  
-  .eventi-info-item {
-    padding: 1rem;
-  }
-  
-  .eventi-info-item h5 {
-    font-size: 1.1rem;
   }
   
   .eventi-icon-info {
@@ -1181,10 +988,6 @@
   .eventi-published-title,
   .eventi-past-title {
     font-size: 1.1rem;
-  }
-  
-  .eventi-info-titolo {
-    font-size: 1.3rem;
   }
   
   .eventi-badge,

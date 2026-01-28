@@ -1,49 +1,100 @@
 {
-  "eventi_page_title": "Methe Resort - Événements",
-  "eventi_hero_title": "Événements & Activités",
-  "eventi_hero_subtitle": "Découvrez les expériences qui rendent votre séjour dans notre resort unique.",
-  
-  "eventi_intro_title": "Vivez des Expériences Uniques",
-  "eventi_intro_text": "Pendant votre séjour, vous pourrez participer à diverses activités et événements conçus pour enrichir vos vacances. Toutes les activités sont incluses et réservées à nos clients.",
-  
-  "eventi": [
-    {
-      "eventi_titolo": "Concert Jazz au Coucher du Soleil",
-      "eventi_descrizione": "Musique live pendant que le soleil se couche sur la mer. Chaque samedi soir."
+  "meta": {
+    "title": "Événements"
+  },
+  "hero": {
+    "title": "Événements au Methe Resort",
+    "subtitle": "Découvrez nos événements exclusifs : concerts, dégustations, ateliers et bien plus au cœur des Pouilles"
+  },
+  "sections": {
+    "upcoming_events": {
+      "title": "Événements à Venir",
+      "subtitle": "Découvrez les prochains événements que nous organisons pour vous"
     },
-    {
-      "eventi_titolo": "Yoga sur la Plage",
-      "eventi_descrizione": "Sessions de yoga à l'aube pour commencer la journée avec énergie."
+    "published_events": {
+      "title": "Événements Programmés"
     },
-    {
-      "eventi_titolo": "Dégustation de Vins Locaux",
-      "eventi_descrizione": "Dégustations guidées des meilleurs vins de notre région."
+    "past_events": {
+      "title": "Événements Passés",
+      "subtitle": "Revivez les moments spéciaux que nous avons partagés ensemble"
     }
-  ],
-  
-  "eventi_dettagli": [
-    "Consultez le tableau d'affichage dans le hall pour les dates et heures",
-    "Activités réservées aux clients du resort uniquement",
-    "Réservation recommandée à la réception"
-  ],
-  
-  "eventi_info_title": "Informations Utiles",
-  "eventi_info_note": "Toutes les activités sont gratuites pour les clients du resort. Certaines peuvent nécessiter une réservation à l'avance.",
-  
-  "info_items": [
-    {
-      "eventi_titolo": "Réservations",
-      "eventi_testo": "Contactez la réception pour réserver votre participation."
-    },
-    {
-      "eventi_titolo": "Mises à Jour",
-      "eventi_testo": "Le programme est mis à jour chaque semaine dans le hall."
-    }
-  ],
-  
-  "eventi_gallery_title": "Moments Spéciaux",
-  "eventi_gallery_subtitle": "Quelques moments que nos clients ont vécu pendant les événements",
-  
+  },
+  "events_labels": {
+    "date": "Date",
+    "time": "Heure",
+    "location": "Lieu",
+    "price": "Prix",
+    "entry": "Entrée",
+    "free": "Gratuit",
+    "available_seats": "Places disponibles"
+  },
+  "badges": {
+    "upcoming": "À venir",
+    "featured": "En Vedette",
+    "scheduled": "Programmé",
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain",
+    "coming_soon": "Bientôt",
+    "upcoming_soon": "À venir"
+  },
+  "event_types": {
+    "concert": "Concert",
+    "wedding": "Mariage",
+    "tasting": "Dégustation",
+    "conference": "Conférence",
+    "workshop": "Atelier",
+    "party": "Fête",
+    "aperitif": "Apéritif",
+    "dinner": "Dîner",
+    "stargazing": "Observation des Étoiles",
+    "decorations": "Décoration",
+    "other": "Événement"
+  },
+  "buttons": {
+    "add_to_calendar": "Ajouter au Calendrier",
+    "date_undefined": "Date à définir",
+    "view_gallery": "Voir la Galerie",
+    "view_all_past": "Voir Tous les Événements Passés ({count})"
+  },
+  "placeholders": {
+    "poster": "Affiche non disponible",
+    "image": "Image non disponible",
+    "no_description": "Aucune description disponible",
+    "undefined": "À définir"
+  },
+  "messages": {
+    "no_events_title": "Aucun événement programmé pour le moment",
+    "no_events_subtitle": "Revenez bientôt pour découvrir nos prochains événements !"
+  },
+  "time_ago": {
+    "today": "Aujourd'hui",
+    "day_singular": "Il y a 1 jour",
+    "day_plural": "Il y a {days} jours",
+    "month_singular": "Il y a 1 mois",
+    "month_plural": "Il y a {months} mois",
+    "year_singular": "Il y a 1 an",
+    "year_plural": "Il y a {years} ans"
+  },
+  "info_section": {
+    "title": "Informations Utiles",
+    "items": [
+      {
+        "icon": "bi-calendar-check",
+        "title": "Réservation",
+        "text": "La réservation à l'avance est recommandée pour nos événements, surtout pour ceux avec un nombre de places limité."
+      },
+      {
+        "icon": "bi-bell",
+        "title": "Mises à Jour",
+        "text": "Inscrivez-vous à notre newsletter pour recevoir en avant-première toutes les nouveautés sur les prochains événements."
+      }
+    ],
+    "note": "Pour plus d'informations sur les événements ou pour des demandes particulières, contactez-nous directement."
+  },
+  "toast_no_date": "Cet événement n'a pas de date définie !",
+  "toast_gallery_soon": "La galerie des événements passés sera bientôt disponible !",
+  "toast_all_events_soon": "La galerie complète des événements passés sera bientôt disponible !",
+  "date_undefined": "Date à définir",
   
   "ristorante_page_title": "Methe Resort - Restaurant & Bar",
   "ristorante_hero_title": "Goût & Tradition",
