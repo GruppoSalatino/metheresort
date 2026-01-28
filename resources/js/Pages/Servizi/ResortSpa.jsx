@@ -191,7 +191,7 @@ const ResortSpa = () => {
                         <i className={`bi ${
                           index === 0 ? 'bi-water' : 
                           index === 1 ? 'bi-cloud-sun' : 
-                          index === 2 ? 'bi-fire' : 'bi-droplet-half'
+                          index === 2 ? 'fa-solid fa-spa' : 'bi-droplet-half'
                         } spa-facility-icon`}></i>
                         <div>
                           <h5>{facility.title}</h5>
@@ -229,7 +229,6 @@ const ResortSpa = () => {
                 <div className="spa-gallery-side">
                   {[
                     { src: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80", alt: "Treatment room" },
-                    { src: "https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80", alt: "Relax area" },
                     { src: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80", alt: "Pool area" }
                   ].map((image, index) => (
                     <div 

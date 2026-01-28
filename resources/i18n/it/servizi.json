@@ -244,7 +244,7 @@
   ],
   "spa_title_accent_2": "Le nostra",
   "spa_facilities_title": "Struttura",
-  "spa_facilities_intro": "Ambiente progettato per massimizzare il relax e il benessere. Togliere piscina termale, inserire vasca idromassaggio eliminare giardino delle sensazioni.",
+  "spa_facilities_intro": "Ambiente progettato per massimizzare il relax e il benessere.",
   "spa_facilities": [
     {
       "title": "Piscina Termale",
@@ -255,8 +255,8 @@
       "description": "Circuiti termali completi per detox e purificazione"
     },
     {
-      "title": "Vasca Idromassaggio",
-      "description": "Idromassaggio terapeutico per il rilassamento muscolare"
+      "title": "Giardino delle Sensazioni",
+      "description": "Percorsi sensoriali immersi nella natura"
     },
     {
       "title": "Docce Emozionali",
