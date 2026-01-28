@@ -1458,6 +1458,10 @@
 }
 
 @media (max-width: 1200px) {
+  .restaurant-hero {
+    height: 60vh;
+  }
+
   .hero-title {
     font-size: 4rem;
   }
@@ -1483,7 +1487,7 @@
 
 @media (max-width: 992px) {
   .restaurant-hero {
-    min-height: 600px;
+    height: 50vh;
   }
   
   .hero-title {
@@ -1516,6 +1520,10 @@
     height: 350px;
   }
   
+  .wine-stats-modern {
+    gap: 3rem;
+  }
+
   .wine-logo-circle {
     width: 60px;
     height: 60px;
@@ -1724,7 +1732,7 @@
 
 @media (max-width: 480px) {
   .restaurant-hero {
-    height: 70vh;
+    height: 90vh;
   }
 
   .hero-title {

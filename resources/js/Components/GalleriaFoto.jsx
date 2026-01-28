@@ -107,7 +107,7 @@ const GalleriaFoto = () => {
                   className="galleria-foto-image"
                 />
                 <div className="galleria-foto-caption">
-                  <div className="galleria-foto-date">Foto {index + 1}</div>
+                  <div className="galleria-foto-date">{translations.foto_title} {index + 1}</div>
                   <div className="galleria-foto-icon">
                     <i className="bi bi-camera2"></i>
                   </div>

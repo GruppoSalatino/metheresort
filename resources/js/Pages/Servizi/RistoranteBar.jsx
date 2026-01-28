@@ -726,7 +726,7 @@ const RistoranteBar = () => {
           <div className="wine-selection-modern mt-5">
             <div className="wine-selection-card-modern">
               <div className="row align-items-center">
-                <div className="col-lg-7">
+                <div className="col-lg-12 col-xl-7">
                   <h2 className="section-title-wine mb-4">
                     <span className="title-accent">{translations.wine_selection_accent}</span>
                     {translations.wine_selection_title}
@@ -745,7 +745,7 @@ const RistoranteBar = () => {
                   </div>
                 </div>
                 
-                <div className="col-lg-5">
+                <div className="col-lg-12 col-xl-5">
                   <div className="row">
                     {/* Immagine della cantina */}
                     <div className="col-12">

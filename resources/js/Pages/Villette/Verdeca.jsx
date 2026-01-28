@@ -237,10 +237,10 @@ const Verdeca = () => {
                   </svg>
                 </div>
                 <h4 className="card-title">
-                  {translations.verdeca_card3_title || "Giardino Privato"}
+                  {translations.verdeca_card3_title}
                 </h4>
                 <p className="card-text">
-                  {translations.verdeca_card3_text || "Goditi il relax nel tuo giardino privato, perfetto per colazioni all'aperto e momenti di tranquillità."}
+                  {translations.verdeca_card3_text}
                 </p>
               </div>
             </div>
@@ -253,7 +253,7 @@ const Verdeca = () => {
         <div className="container">
           <div className="text-center mb-5">
             <h2 className="villette-title">
-              {translations.verdeca_gallery_title || "Gli Spazi"}
+              {translations.verdeca_gallery_title}
             </h2>
             <div className="villette-lines mx-auto">
               <span></span>
@@ -275,11 +275,10 @@ const Verdeca = () => {
             <div className="col-lg-6">
               <div className="text-content ps-lg-5">
                 <h3 className="mb-4">
-                  {translations.verdeca_title_interni || "Gli Interni"}
+                  {translations.verdeca_title_interni}
                 </h3>
                 <p className="mb-0 fs-5">
-                  {translations.verdeca_subtitle_interni || 
-                    "Interni moderni e accoglienti della Villetta Verdeca, arredati con gusto e attenzione ai dettagli. Ogni ambiente è stato pensato per garantire il massimo comfort durante il vostro soggiorno."}
+                  {translations.verdeca_subtitle_interni}
                 </p>
               </div>
             </div>

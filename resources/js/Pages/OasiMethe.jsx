@@ -347,11 +347,11 @@ const OasiPage = () => {
       {/* Galleria Immagini */}
       <section className="oasi-gallery">
         <div className="container">
-          <div className="gallery-grid">
+          <div className="oasi-gallery-grid">
             {filteredImages.map((image) => (
               <div 
                 key={image.id} 
-                className={`gallery-item gallery-item-${image.cols || 1}`}
+                className={`oasi-gallery-item oasi-gallery-item-${image.cols || 1}`}
                 onMouseEnter={() => setHoveredImage(image.id)}
                 onMouseLeave={() => setHoveredImage(null)}
                 onClick={() => {
@@ -360,20 +360,20 @@ const OasiPage = () => {
                 }}
                 style={{ cursor: 'pointer' }}
               >
-                <div className="gallery-image-container">
+                <div className="oasi-gallery-image-container">
                   <img 
                     src={getImageUrl(image)}
                     alt={image.alt}
-                    className="gallery-image"
+                    className="oasi-gallery-image"
                     loading="lazy"
                     onError={() => handleImageError(image.id, image.url)}
                     onLoad={() => handleImageLoad(image.id)}
                   />
-                  <div className={`gallery-overlay ${hoveredImage === image.id ? 'active' : ''}`}>
-                    <div className="overlay-content">
-                      <h4 className="image-title">{image.alt}</h4>
+                  <div className={`oasi-gallery-overlay ${hoveredImage === image.id ? 'active' : ''}`}>
+                    <div className="oasi-overlay-content">
+                      <h4 className="oasi-image-title">{image.alt}</h4>
                       <button 
-                        className="view-button"
+                        className="oasi-view-button"
                         onClick={(e) => {
                           e.stopPropagation();
                           console.log('View button clicked for image:', image.id); // Debug log
@@ -385,7 +385,7 @@ const OasiPage = () => {
                       </button>
                     </div>
                   </div>
-                  <div className="image-category">
+                  <div className="oasi-image-category">
                     <span>{categoryTranslations[image.category] || image.category}</span>
                   </div>
                 </div>
@@ -472,15 +472,6 @@ const OasiPage = () => {
                   e.target.src = modalImage.fallbackUrl || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop';
                 }}
               />
-              <div className="modal-image-info">
-                <h3>{modalImage.alt}</h3>
-                <div className="image-meta">
-                  <span className="image-category-badge">{modalImage.category}</span>
-                  <span className="image-counter">
-                    {filteredImages.findIndex(img => img.id === modalImage.id) + 1} / {filteredImages.length}
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
