@@ -256,8 +256,8 @@
       "description": "Complete thermal circuits for detox and purification"
     },
     {
-      "title": "Hydromassage Tub",
-      "description": "Therapeutic hydromassage for muscle relaxation"
+      "title": "Garden of Sensations",
+      "description": "Sensory pathways immersed in nature"  
     },
     {
       "title": "Emotional Showers",
@@ -265,6 +265,9 @@
     }
   ],
   "spa_gallery_title": "Explore our Spa",
+  "spa_gallery_subtitle": "Discover the environments dedicated to your wellbeing",
+  "spa_gallery_next": "Next image",
+  "spa_gallery_description": "Every space in our spa is designed to offer you a complete wellness experience. From treatment rooms to the relaxation area, discover environments where every detail is cared for your total relaxation.",
   "spa_image_alt": {
     "spa_interior": "Spa interior",
     "treatment_room": "Treatment room",

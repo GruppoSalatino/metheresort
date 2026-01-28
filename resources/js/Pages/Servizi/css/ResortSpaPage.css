@@ -1,5 +1,3 @@
-/* ResortSpaPage.css*/
-
 .spa-resort-page {
   font-family: "Playfair Display", serif;
   color: #1a202c;
@@ -345,16 +343,18 @@
   font-weight: 500;
   font-size: 0.9rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  width: 100%;
+  width: auto;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .spa-btn-spa-secondary:hover {
   background-color: var(--color-azzurro-dark);
   color: white;
   border-color: var(--color-azzurro-dark);
+  transform: translateY(-2px);
 }
 
 @keyframes spa-slideDown {
@@ -399,6 +399,7 @@
   height: 100%;
   border: 1px solid #e2e8f0;
   margin-top: 1.5rem;
+  border-radius: 8px;
 }
 
 .spa-facility-item:hover {
@@ -413,6 +414,8 @@
   margin-right: 1.5rem;
   flex-shrink: 0;
   transition: color 0.3s ease;
+  width: 50px;
+  text-align: center;
 }
 
 .spa-facility-item:hover .spa-facility-icon {
@@ -433,21 +436,40 @@
   font-weight: 350;
 }
 
-/* Galleria Minimal */
+/* Galleria Migliorata */
 .spa-gallery {
   padding: 8rem 0;
   background-color: white;
+  position: relative;
+}
+
+.spa-gallery::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(138, 155, 178, 0.3), transparent);
 }
 
 .spa-gallery-container {
   overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
   border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
 }
 
 .spa-gallery-main {
-  height: 500px;
+  position: relative;
+  height: 550px;
   overflow: hidden;
+}
+
+.spa-gallery-main-inner {
+  width: 100%;
+  height: 100%;
   position: relative;
 }
 
@@ -455,27 +477,71 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .spa-gallery-main:hover img {
   transform: scale(1.05);
 }
 
+.spa-gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
+  padding: 2rem;
+  z-index: 2;
+}
+
+.spa-gallery-caption h3 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.spa-gallery-indicators {
+  display: flex;
+  gap: 8px;
+}
+
+.spa-gallery-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.spa-gallery-indicator:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.spa-gallery-indicator.active {
+  background: white;
+  transform: scale(1.2);
+}
+
 .spa-gallery-side {
-  height: 500px;
+  height: 550px;
   display: flex;
   flex-direction: column;
+  background: #f8fafc;
 }
 
 .spa-gallery-thumb {
-  height: 33.333%;
+  flex: 1;
   position: relative;
-  overflow: hidden;
   cursor: pointer;
-  border-left: 4px solid transparent;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
   border-bottom: 1px solid #e2e8f0;
+  background: white;
 }
 
 .spa-gallery-thumb:last-child {
@@ -483,17 +549,29 @@
 }
 
 .spa-gallery-thumb.spa-active {
-  border-left-color: var(--color-azzurro);
+  border-left: 4px solid var(--color-azzurro);
+  background: #f0f7ff;
+}
+
+.spa-gallery-thumb:hover {
+  background: #f0f7ff;
+}
+
+.spa-gallery-thumb-inner {
+  width: 100%;
+  height: 70%;
+  overflow: hidden;
+  position: relative;
 }
 
 .spa-gallery-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.spa-gallery-thumb:hover img {
+.spa-gallery-thumb:hover .spa-gallery-thumb-inner img {
   transform: scale(1.08);
 }
 
@@ -503,7 +581,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(138, 155, 178, 0.9);
+  background: rgba(138, 155, 178, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -517,7 +595,47 @@
 
 .spa-thumb-overlay i {
   color: white;
-  font-size: 2rem;
+  font-size: 1.8rem;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.spa-gallery-thumb:hover .spa-thumb-overlay i {
+  transform: scale(1);
+}
+
+.spa-thumb-caption {
+  height: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.spa-thumb-caption span {
+  font-weight: 500;
+  color: #1a202c;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.spa-gallery-thumb.spa-active .spa-thumb-caption span {
+  color: var(--color-azzurro);
+}
+
+.spa-gallery-description {
+  padding: 2rem;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.spa-gallery-text {
+  color: #4a5568;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin: 0;
+  font-weight: 350;
 }
 
 /* Responsive Design */
@@ -532,6 +650,11 @@
   
   .spa-treatment-card.spa-active {
     min-height: 500px;
+  }
+  
+  .spa-gallery-main,
+  .spa-gallery-side {
+    height: 500px;
   }
 }
 
@@ -562,6 +685,15 @@
   
   .spa-facility-item {
     margin-top: 1rem;
+  }
+  
+  .spa-gallery-main,
+  .spa-gallery-side {
+    height: 400px;
+  }
+  
+  .spa-gallery-caption h3 {
+    font-size: 1.5rem;
   }
 }
 
@@ -603,19 +735,45 @@
     box-shadow: none;
   }
   
+  .spa-gallery-main,
   .spa-gallery-side {
-    height: auto;
+    height: 350px;
+  }
+  
+  .spa-gallery-side {
+    flex-direction: row;
+    height: 120px;
   }
   
   .spa-gallery-thumb {
-    height: 200px;
-    border-left: none;
-    border-bottom: 1px solid #e2e8f0;
+    flex: 1;
+    border-bottom: none;
+    border-right: 1px solid #e2e8f0;
+  }
+  
+  .spa-gallery-thumb:last-child {
+    border-right: none;
   }
   
   .spa-gallery-thumb.spa-active {
     border-left: none;
-    border-bottom: 2px solid var(--color-azzurro);
+    border-top: 3px solid var(--color-azzurro);
+  }
+  
+  .spa-gallery-thumb-inner {
+    height: 100%;
+  }
+  
+  .spa-thumb-caption {
+    display: none;
+  }
+  
+  .spa-gallery-caption {
+    padding: 1.5rem;
+  }
+  
+  .spa-gallery-caption h3 {
+    font-size: 1.2rem;
   }
 }
 
@@ -651,15 +809,20 @@
   }
   
   .spa-gallery-main {
-    height: 300px;
+    height: 250px;
   }
   
   .spa-gallery-side {
-    height: auto;
+    height: 100px;
   }
   
-  .spa-gallery-thumb {
-    height: 150px;
+  .spa-gallery-description {
+    padding: 1.5rem;
+  }
+  
+  .spa-btn-spa-secondary {
+    width: 100%;
+    margin-top: 1rem;
   }
 }
 
@@ -681,6 +844,10 @@
   margin-top: 1rem !important;
 }
 
+.mt-4 {
+  margin-top: 1.5rem !important;
+}
+
 .mx-auto {
   margin-left: auto !important;
   margin-right: auto !important;
@@ -690,8 +857,22 @@
   text-align: center !important;
 }
 
+.text-lg-end {
+  text-align: right !important;
+}
+
+@media (max-width: 992px) {
+  .text-lg-end {
+    text-align: left !important;
+  }
+}
+
 .g-4 {
   gap: 1.5rem !important;
+}
+
+.g-0 {
+  gap: 0 !important;
 }
 
 .row {
@@ -738,6 +919,11 @@
   width: 58.33333333%;
 }
 
+.col-lg-8 {
+  flex: 0 0 auto;
+  width: 66.66666667%;
+}
+
 .col-md-8 {
   flex: 0 0 auto;
   width: 66.66666667%;
@@ -755,8 +941,13 @@
   
   .col-lg-5,
   .col-lg-6,
-  .col-lg-7 {
+  .col-lg-7,
+  .col-lg-8 {
     width: 100%;
+  }
+  
+  .col-lg-4 {
+    width: 33.33333333%;
   }
 }
 
@@ -796,7 +987,8 @@ html {
 .spa-treatment-card:focus,
 .spa-btn-spa-primary:focus,
 .spa-btn-spa-secondary:focus,
-.spa-show-more-btn:focus {
+.spa-show-more-btn:focus,
+.spa-gallery-indicator:focus {
   outline: 2px solid var(--color-azzurro);
   outline-offset: 2px;
 }
@@ -827,4 +1019,20 @@ html {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
   }
+}
+
+/* Animazione per il cambio immagine */
+@keyframes fadeIn {
+  from {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.spa-gallery-main img {
+  animation: fadeIn 0.5s ease-out;
 }

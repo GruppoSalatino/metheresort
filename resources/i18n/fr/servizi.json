@@ -256,8 +256,8 @@
       "description": "Circuits thermaux complets pour détox et purification"
     },
     {
-      "title": "Bain à Remous",
-      "description": "Hydromassage thérapeutique pour la relaxation musculaire"
+      "title": "Jardin des Sensations",
+      "description": "Parcours sensoriels immergés dans la nature"
     },
     {
       "title": "Douches Émotionnelles",
@@ -265,6 +265,9 @@
     }
   ],
   "spa_gallery_title": "Explorez notre Spa",
+  "spa_gallery_subtitle": "Découvrez les environnements dédiés à votre bien-être",
+  "spa_gallery_next": "Image suivante",
+  "spa_gallery_description": "Chaque espace de notre spa est conçu pour vous offrir une expérience de bien-être complète. Des cabines de traitement à la zone de détente, découvrez des environnements où chaque détail est soigné pour votre relaxation totale.",
   "spa_image_alt": {
     "spa_interior": "Intérieur du spa",
     "treatment_room": "Salle de traitement",

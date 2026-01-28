@@ -264,6 +264,9 @@
     }
   ],
   "spa_gallery_title": "Esplora la nostra Spa",
+  "spa_gallery_subtitle": "Scopri gli ambienti dedicati al tuo benessere",
+  "spa_gallery_next": "Prossima immagine",
+  "spa_gallery_description": "Ogni spazio della nostra spa è progettato per offrirti un'esperienza di benessere completa. Dalle cabine trattamenti alla zona relax, scopri ambienti dove ogni dettaglio è curato per il tuo totale relax.",
   "spa_image_alt": {
     "spa_interior": "Interno della spa",
     "treatment_room": "Sala trattamenti",

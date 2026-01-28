@@ -41,6 +41,25 @@ const ResortSpa = () => {
     return () => window.removeEventListener("languageChanged", handleLangChange);
   }, []);
 
+  // Dati per la galleria
+  const galleryImages = [
+    {
+      src: "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      alt: "spa_interior",
+      title: translations.spa_gallery_titles?.main || "Wellness Area"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      alt: "treatment_room",
+      title: translations.spa_gallery_titles?.treatment || "Treatment Room"
+    },
+    {
+      src: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      alt: "pool_area",
+      title: translations.spa_gallery_titles?.pool || "Infinity Pool"
+    }
+  ];
+
   return (
     <div className="spa-resort-page">
       <Head title={translations.spa_page_title || "Methe Resort - Spa & Benessere"} />
@@ -191,7 +210,7 @@ const ResortSpa = () => {
                         <i className={`bi ${
                           index === 0 ? 'bi-water' : 
                           index === 1 ? 'bi-cloud-sun' : 
-                          index === 2 ? 'fa-solid fa-spa' : 'bi-droplet-half'
+                          index === 2 ? 'bi-leaf-fill' : 'bi-droplet-half'
                         } spa-facility-icon`}></i>
                         <div>
                           <h5>{facility.title}</h5>
@@ -207,44 +226,90 @@ const ResortSpa = () => {
         </div>
       </section>
 
-      {/* Galleria */}
+      {/* Galleria Migliorata */}
       <section className="spa-gallery py-5">
         <div className="container">
-          <h2 className="spa-section-title text-center mb-5">
-            {translations.spa_gallery_title || "Esplora la nostra Spa"}
-          </h2>
+          <div className="text-center mb-5">
+            <h2 className="spa-section-title">
+              {translations.spa_gallery_title || "Esplora la nostra Spa"}
+            </h2>
+            <div className="spa-lines mx-auto">
+              <span></span>
+              <span></span>
+            </div>
+            <p className="spa-section-subtitle">
+              {translations.spa_gallery_subtitle || "Scopri gli ambienti dedicati al tuo benessere"}
+            </p>
+          </div>
           
           <div className="spa-gallery-container">
             <div className="row g-0">
-              <div className="col-md-8">
+              {/* Immagine principale */}
+              <div className="col-lg-8">
                 <div className="spa-gallery-main">
-                  <img 
-                    src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
-                    alt={translations.spa_image_alt?.spa_interior || "Spa interior"} 
-                    className="img-fluid"
-                  />
+                  <div className="spa-gallery-main-inner">
+                    <img 
+                      src={galleryImages[activeGallery].src} 
+                      alt={translations.spa_image_alt?.[galleryImages[activeGallery].alt] || galleryImages[activeGallery].alt} 
+                      className="img-fluid"
+                    />
+                    <div className="spa-gallery-caption">
+                      <h3>{galleryImages[activeGallery].title}</h3>
+                      <div className="spa-gallery-indicators">
+                        {galleryImages.map((_, index) => (
+                          <button
+                            key={index}
+                            className={`spa-gallery-indicator ${activeGallery === index ? 'active' : ''}`}
+                            onClick={() => setActiveGallery(index)}
+                            aria-label={`Mostra immagine ${index + 1}`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div className="col-md-4">
+              
+              {/* Thumbnails */}
+              <div className="col-lg-4">
                 <div className="spa-gallery-side">
-                  {[
-                    { src: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80", alt: "Treatment room" },
-                    { src: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80", alt: "Pool area" }
-                  ].map((image, index) => (
+                  {galleryImages.map((image, index) => (
                     <div 
                       key={index}
                       className={`spa-gallery-thumb ${activeGallery === index ? 'spa-active' : ''}`}
                       onClick={() => setActiveGallery(index)}
                     >
-                      <img 
-                        src={image.src} 
-                        alt={translations.spa_image_alt?.[index === 0 ? 'treatment_room' : index === 1 ? 'relax_area' : 'pool_area'] || image.alt} 
-                      />
-                      <div className="spa-thumb-overlay">
-                        <i className="bi bi-zoom-in"></i>
+                      <div className="spa-gallery-thumb-inner">
+                        <img 
+                          src={image.src} 
+                          alt={translations.spa_image_alt?.[image.alt] || image.alt} 
+                        />
+                        <div className="spa-thumb-overlay">
+                          <i className="bi bi-zoom-in"></i>
+                        </div>
+                      </div>
+                      <div className="spa-thumb-caption">
+                        <span>{image.title}</span>
                       </div>
                     </div>
                   ))}
+                </div>
+              </div>
+            </div>
+            
+            {/* Descrizione galleria */}
+            <div className="spa-gallery-description mt-4">
+              <div className="row align-items-center">
+                <div className="col-lg-8">
+                  <p className="spa-gallery-text">
+                    {translations.spa_gallery_description}
+                  </p>
+                </div>
+                <div className="col-lg-4 text-lg-end">
+                  <button className="spa-btn-spa-secondary" onClick={() => setActiveGallery((prev) => (prev + 1) % galleryImages.length)}>
+                    <i className="bi bi-arrow-clockwise me-2"></i>
+                    {translations.spa_gallery_next}
+                  </button>
                 </div>
               </div>
             </div>

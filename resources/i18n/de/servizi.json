@@ -256,8 +256,8 @@
       "description": "Komplette thermale Kreisläufe zur Entgiftung und Reinigung"
     },
     {
-      "title": "Whirlpool",
-      "description": "Therapeutischer Whirlpool zur Muskelentspannung"
+      "title": "Garten der Sinne",
+      "description": "Sinneswege eingebettet in die Natur"
     },
     {
       "title": "Emotionale Duschen",
@@ -265,6 +265,9 @@
     }
   ],
   "spa_gallery_title": "Entdecken Sie unsere Spa",
+  "spa_gallery_subtitle": "Entdecken Sie die für Ihr Wohlbefinden vorgesehenen Umgebungen",
+  "spa_gallery_next": "Nächstes Bild",
+  "spa_gallery_description": "Jeder Bereich unseres Spas ist darauf ausgelegt, Ihnen ein umfassendes Wellness-Erlebnis zu bieten. Von den Behandlungsräumen bis zum Entspannungsbereich entdecken Sie Umgebungen, in denen jedes Detail für Ihre totale Entspannung gepflegt wird.",
   "spa_image_alt": {
     "spa_interior": "Spa-Innenraum",
     "treatment_room": "Behandlungsraum",
