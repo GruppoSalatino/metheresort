@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "L'Oasi Methe"
+  },
+  "hero": {
+    "badge": "Esclusività",
+    "title": "L'Oasi Methe: Giardini, Vigneto e Piscina",
+    "subtitle": "Un rifugio di design immerso nel cuore del Methe"
+  },
+  "description": {
+    "title": "Fusione tra Passato e Presente",
+    "imageAlt": "Villette Methe Resort",
+    "paragraph1": "Realizzato in una delle zone più rinomate per la produzione di vino Primitivo, Methe Agriresort nasce con l'intento di fondere passato e presente.",
+    "paragraph2": "Le villette, il cui bianco rimanda all'antica tradizione dell'imbiancatura tipica delle case mediterranee, offrono un comfort dal design moderno, immerse nel verde di un grande giardino.",
+    "paragraph3": "Siepi di piante mediterranee, con i loro colori e profumi, si alternano a muretti a secco per offrire cortili intimi dove potrete lasciarvi coccolare in ogni stagione dal caldo sole del sud, immersi nelle acque di jacuzzi private."
+  },
+  "categories": {
+    "all": "Tutte le foto",
+    "garden": "Giardino",
+    "jacuzzi": "Jacuzzi",
+    "pool": "Piscina",
+    "vineyard": "Vigneto",
+    "villas": "Villette"
+  },
+  "gallery": {
+    "viewDetails": "Scopri di più"
+  },
+  "features": {
+    "title": "Le Nostre Eccellenze",
+    "subtitle": "Scopri le caratteristiche che rendono unica la tua esperienza",
+    "villas": {
+      "title": "Giardino",
+      "description": "Design moderno ispirato alla tradizione mediterranea"
+    },
+    "jacuzzi": {
+      "title": "Jacuzzi Private",
+      "description": "Relax intimo circondati dalla natura"
+    },
+    "pool": {
+      "title": "Piscina a Sfioro",
+      "description": "Vista panoramica sui vigneti a perdita d'occhio"
+    },
+    "vineyard": {
+      "title": "Sala del Vigneto",
+      "description": "Degustazioni e cene sotto le stelle"
+    }
+  },
+  "cta": {
+    "title": "Pronto a Vivere la Tua Oasi?",
+    "subtitle": "Prenota ora la tua esperienza indimenticabile tra i vigneti",
+    "buttonGallery": "Vedi la Galleria Completa",
+    "buttonBooking": "Prenota il Soggiorno"
+  }
+}

@@ -2,10 +2,10 @@
   "eventi_page_title": "Methe Resort - Events",
   "eventi_hero_title": "Events & Activities",
   "eventi_hero_subtitle": "Discover the experiences that make your stay at our resort special.",
-
+  
   "eventi_intro_title": "Live Unique Experiences",
   "eventi_intro_text": "During your stay, you can participate in various activities and events designed to enrich your vacation. All activities are included and reserved for our guests.",
-
+  
   "eventi": [
     {
       "eventi_titolo": "Sunset Jazz Concert",
@@ -13,23 +13,23 @@
     },
     {
       "eventi_titolo": "Beach Yoga",
-      "eventi_descrizione": "Sunrise yoga sessions to start your day with energy."
+      "eventi_descrizione": "Sunrise yoga sessions to start the day with energy."
     },
     {
       "eventi_titolo": "Local Wine Tasting",
       "eventi_descrizione": "Guided tastings of the best wines from our region."
     }
   ],
-
+  
   "eventi_dettagli": [
-    "Check the hall bulletin board for dates and times",
-    "Activity reserved for resort guests",
+    "Check the notice board in the hall for dates and times",
+    "Activities reserved for resort guests only",
     "Booking recommended at reception"
   ],
-
+  
   "eventi_info_title": "Useful Information",
   "eventi_info_note": "All activities are free for resort guests. Some may require advance booking.",
-
+  
   "info_items": [
     {
       "eventi_titolo": "Bookings",
@@ -40,187 +40,183 @@
       "eventi_testo": "The program is updated weekly in the hall."
     }
   ],
-
+  
   "eventi_gallery_title": "Special Moments",
-  "eventi_gallery_subtitle": "Some of the moments our guests have experienced during events",
-
+  "eventi_gallery_subtitle": "Some moments our guests have experienced during events",
+  
   "ristorante_page_title": "Methe Resort - Restaurant & Bar",
-  "ristorante_hero_title": "Taste & Elegance",
-  "ristorante_hero_subtitle": "A sensory journey between culinary tradition and innovation, where every dish tells a story of passion and territory.",
+  "ristorante_hero_title": "Taste & Tradition",
+  "ristorante_hero_subtitle": "A sensory journey where every dish tells a story of passion and territory.",
   "ristorante": "Restaurant",
   "bar": "Bar",
   "ristorante_tab": "Restaurant",
   "bar_tab": "Wine & Cocktail Bar",
-
-  "ristorante_title_accent": "Our",
-  "ristorante_intro_title": "Gourmet Restaurant",
-  "ristorante_intro_text": "Under the guidance of Chef Alessandro Rossi, our restaurant celebrates the richness of the territory through a cuisine that combines tradition and creativity. Ingredients selected directly from local producers become dishes that tell the story of our land.",
-  "chef_name": "Chef Alessandro Rossi",
-  "chef_quote": "\"True cuisine is born from respect for ingredients and passion for details.\"",
+  
+  "ristorante_title_accent": "OUR",
+  "ristorante_intro_title": "Farm Restaurant",
+  "ristorante_intro_text": "Under the guidance of our chef, we celebrate the richness of the territory through a cuisine that combines tradition and creativity. Ingredients selected directly from our fields become dishes that tell the story of our land.",
   "image_overlay_text": "Click to enlarge",
-
+  
   "specialita_title": "Our Specialties",
   "specialita_subtitle": "Iconic dishes representing the philosophy of our cuisine",
-  "specialita_della_casa": "House specialties",
-  "menu_show": "View Full Menu",
-  "menu_hide": "Hide Full Menu",
-  "menu_completo": "Full Menu",
+  "specialita_della_casa": "House specialty",
+  "menu_show": "View Menu",
+  "menu_hide": "Hide Menu",
+  "menu_completo": "Menu MIRR - January 2026",
   "stuzzicherie": "Appetizers",
   "antipasti": "Starters",
   "primi_piatti": "First Courses",
   "secondi_piatti": "Main Courses",
   "dolci": "Desserts",
-  "menu_digitale_qr_code": "QR Code Menu",
-  "scansiona_menu_completo": "Scan for the full menu",
-  "qr_scan_instruction": "Use your smartphone camera to scan the QR code",
+  "menu_digitale_qr_code": "Digital Menu QR Code",
+  "qr_code_hide": "Hide QR Code",
+  "scansiona_menu_completo": "Scan for full menu",
+  "qr_scan_instruction": "Scan with your phone camera",
   "qr_scan_tip": "The QR code will take you to the digital version of our complete menu",
   "scarica_pdf": "Download PDF",
   "generating_pdf": "Generating PDF...",
   "view_menu_online": "View Online",
   "copy_link": "Copy Link",
-
+  "link_copied": "Link copied to clipboard!",
+  "copy_error": "Error copying link",
+  "pdf_download_success": "PDF downloaded successfully!",
+  "pdf_download_error": "Error downloading PDF. Try opening it manually.",
+  "pdf_opened_new_tab": "PDF opened in new tab. You can save it manually with Ctrl+S or Cmd+S",
+  
   "piatti": [
     {
       "id": 1,
-      "name": "Raw Scampi",
-      "description": "With avocado cream, lime, and basil-infused extra virgin olive oil",
+      "name": "Apulian charcuterie board",
+      "description": "Capocollo from Martina, Murgese salami, fiordilatte, burrata, caciocavallo, taralli",
       "price": "€28",
       "category": "Appetizers"
     },
     {
       "id": 2,
-      "name": "Ricotta and Spinach Ravioli",
-      "description": "With melted butter, sage, and shavings of 36-month aged Parmigiano Reggiano",
-      "price": "€24",
-      "category": "First Courses"
+      "name": "Octopus tail",
+      "description": "Grilled octopus, saffron potatoes, Acquaviva onion and drops of Primitivo wine",
+      "price": "€32",
+      "category": "Starters"
     },
     {
       "id": 3,
-      "name": "Beef Fillet",
-      "description": "Angus cut with Barolo reduction, baked potatoes, and baby spinach",
+      "name": "Lamb chop mon amour",
+      "description": "Roast lamb chop, steamed vegetable caponata, rosemary potatoes",
       "price": "€38",
       "category": "Main Courses"
     }
   ],
-
+  
   "esperienze": [
     {
       "title": "Romantic Dinner",
-      "description": "Table with lake view, tasting menu paired with selected wines, and dedicated service."
+      "description": "Table with vineyard view, tasting menu paired with selected wines and dedicated service."
     },
     {
-      "title": "Group Dinner",
-      "description": "Private tables for groups, customizable menu, and perfect convivial atmosphere for celebrations."
+      "title": "Convivial Dinner",
+      "description": "Private tables for groups, customizable menu and convivial atmosphere."
     },
     {
-      "title": "Chef's Table",
-      "description": "Exclusive experience in the restaurant kitchen with a surprise menu created on the spot."
+      "title": "Cooking Glass",
+      "description": "Exclusive experience discovering traditional dishes with Wine Experience."
     }
   ],
-
-  "bar_title_accent": "Our",
+  
+  "bar_title_accent": "OUR",
   "bar_intro_title": "Bar",
-  "bar_intro_text": "A sanctuary for lovers of refined drinks. Our bartender Marco Bianchi creates cocktails that tell stories, using seasonal ingredients and innovative techniques. The cellar boasts over 400 labels selected from the best Italian and international vineyards.",
-  "bartender_name": "Bartender Marco Bianchi",
-  "bartender_quote": "\"A good cocktail is not drunk, it is lived. It's a complete sensory experience.\"",
-
-  "cocktails_title": "Signature Cocktails",
-  "cocktails_subtitle": "Unique creations that reflect the art of our bartending",
-
-  "wine_selection_accent": "Our",
+  "bar_intro_text": "Refined drinks created just for you. A selection of labels from the best Italian and international vineyards.",
+  
+  "gallery_ristorante": "Restaurant Photos",
+  "gallery_bar": "Bar Photos",
+  
+  "wine_selection_accent": "OUR",
   "wine_selection_title": "Wine Selection",
-  "wine_selection_description": "A rigorous selection of over 200 references from the finest Italian and international vineyards. Our sommelier is available to advise you and help you choose the ideal wine for every occasion.",
-
-  "gallery_ristorante": "Photo Restaurant",
-  "gallery_bar": "Photo Bar",
-
+  "wine_selection_description": "A careful selection of over 200 labels from the best Italian and international wineries. Our sommelier is available to guide you in choosing the perfect wine for every occasion.",
+  "labels": "labels",
+  
+  "wine_stats": [
+    {
+      "number": "200+",
+      "label": "Labels"
+    },
+    {
+      "number": "21",
+      "label": "Italian regions"
+    },
+    {
+      "number": "8",
+      "label": "Countries"
+    }
+  ],
+  
+  "image_alt": {
+    "restaurant": "Elegant restaurant interior",
+    "table": "Set table",
+    "garden": "Garden view",
+    "bar_lounge": "Bar lounge",
+    "cocktail_bar": "Cocktail bar",
+    "bar_terrace": "Bar terrace",
+    "chef": "Chef at work",
+    "bar_interior": "Bar lounge interior",
+    "wine_cellar": "Wine cellar"
+  },
+  
   "spa_page_title": "Methe Resort - Spa & Wellness",
-  "spa_hero_title": "Wellness Oasis",
-  "spa_hero_subtitle": "A sanctuary dedicated to your inner balance, where every treatment is a journey toward harmony",
-  "spa_book_button": "Book Your Experience",
-
+  "spa_hero_title": "Small Wellness Oasis",
   "spa_title_accent": "Our",
   "spa_intro_title": "Wellness Philosophy",
-  "spa_intro_paragraph_1": "At the heart of Methe Resort, our spa is conceived as a sanctuary where body, mind, and spirit rediscover their natural balance. Every detail, from architecture to treatments, is designed to create an experience of total regeneration.",
-  "spa_intro_paragraph_2": "Inspired by ancient thermal traditions and enriched by the most modern wellness technologies, our therapists create personalized paths that adapt to the needs of every guest.",
-  
+  "spa_intro_paragraph_1": "A space dedicated to your inner balance, a journey towards harmony for a total regeneration experience.",
+  "spa_intro_paragraph_2": "In the heart of the Methe resort, a private space where body, mind and spirit will find their natural balance.",
+  "show_details": "Show",
+  "hide_details": "Hide",
   "spa_treatments_title": "Exclusive Treatments",
-  "spa_treatments_subtitle": "Wellness paths curated in every detail for a unique experience",
-  
+  "spa_treatments_subtitle": "Wellness journeys curated in every detail for a unique experience",
   "spa_treatments": [
     {
       "id": 1,
       "title": "Essential Oil Massage",
-      "description": "A symphony of expert touches and natural fragrances that melt tension and rebalance vital energy.",
+      "description": "A symphony of expert touches and natural fragrances that dissolve tensions and rebalance vital energy.",
       "duration": "Duration: 60 minutes",
       "therapist": "Specialized therapist",
       "products": "Certified organic oils",
-      "learn_more": "Learn More"
+      "learn_more": "Learn more"
     },
     {
       "id": 2,
-      "title": "Hot Stone Ritual",
-      "description": "Heated volcanic basalts that transmit deep heat, melting contractures and giving inner peace.",
-      "duration": "Duration: 75 minutes",
-      "effect": "Deep relaxing effect",
-      "stones": "Selected natural stones",
-      "learn_more": "Learn More"
-    },
-    {
-      "id": 3,
-      "title": "Regenerating Facial",
-      "description": "Personalized facial treatment with natural ingredients that revitalizes and illuminates the skin.",
+      "title": "Facial Treatment",
+      "description": "Personalized facial treatment with natural ingredients that revitalizes and brightens the skin.",
       "duration": "Duration: 90 minutes",
       "products": "100% natural products",
       "effect": "Immediate brightness effect",
-      "learn_more": "Learn More"
+      "learn_more": "Learn more"
     }
   ],
-  
   "spa_title_accent_2": "Our",
-  "spa_facilities_title": "Facilities",
-  "spa_facilities_intro": "Environments designed to maximize relaxation and well-being, where every space tells a unique sensory experience.",
-  
+  "spa_facilities_title": "Facility",
+  "spa_facilities_intro": "Environment designed to maximize relaxation and wellbeing.",
   "spa_facilities": [
     {
       "title": "Thermal Pool",
       "description": "Natural mineral waters at 34°C with integrated hydromassage"
     },
     {
-      "title": "Sensory Garden",
-      "description": "Outdoor relaxation area with premium sun loungers and zen atmosphere"
-    },
-    {
       "title": "Turkish Bath & Sauna",
       "description": "Complete thermal circuits for detox and purification"
+    },
+    {
+      "title": "Hydromassage Tub",
+      "description": "Therapeutic hydromassage for muscle relaxation"
     },
     {
       "title": "Emotional Showers",
       "description": "Sensory paths with chromotherapy and aromatherapy"
     }
   ],
-  
-  "spa_gallery_title": "Explore Our Spa",
-  
-  "spa_booking_title": "Book Your Wellness Experience",
-  "spa_booking_text": "Our wellness consultants are at your disposal to create a personalized path that responds to your specific needs. Choose from our exclusive packages or let us guide you in discovering the perfect treatment for you.",
-  
-  "spa_booking_features": [
-    "Free pre-treatment consultation",
-    "Personalized programs",
-    "Full access to facilities"
-  ],
-  
-  "spa_booking_form_title": "Request Information",
-  "spa_form_placeholder_name": "First and Last Name",
-  "spa_form_placeholder_email": "Email",
-  "spa_form_placeholder_phone": "Phone",
-  "spa_form_select_treatment": "Select treatment",
-  "spa_form_treatments": [
-    "Essential Oil Massage",
-    "Hot Stone Ritual",
-    "Regenerating Facial",
-    "Personalized Consultation"
-  ],
-  "spa_form_submit": "Send Request"
+  "spa_gallery_title": "Explore our Spa",
+  "spa_image_alt": {
+    "spa_interior": "Spa interior",
+    "treatment_room": "Treatment room",
+    "relax_area": "Relaxation area",
+    "pool_area": "Pool area"
+  }
 }

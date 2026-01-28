@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "The Methe Oasis"
+  },
+  "hero": {
+    "badge": "Exclusivity",
+    "title": "The Methe Oasis: Gardens, Vineyard and Pool",
+    "subtitle": "A design retreat immersed in the heart of Methe country"
+  },
+  "description": {
+    "title": "Fusion of Past and Present",
+    "imageAlt": "Methe Resort Villas",
+    "paragraph1": "Built in one of the most renowned areas for Primitivo wine production, Methe Agriresort was created with the intention of fusing past and present.",
+    "paragraph2": "The villas, whose white color recalls the ancient tradition of whitewashing typical of Mediterranean houses, offer modern design comforts, immersed in the greenery of a large garden.",
+    "paragraph3": "Hedges of Mediterranean plants, with their colors and scents, alternate with dry stone walls to offer intimate courtyards where you can pamper yourself in every season by the warm southern sun, immersed in the waters of private jacuzzis."
+  },
+  "categories": {
+    "all": "All photos",
+    "garden": "Garden",
+    "jacuzzi": "Jacuzzi",
+    "pool": "Pool",
+    "vineyard": "Vineyard",
+    "villas": "Villas"
+  },
+  "gallery": {
+    "viewDetails": "View details"
+  },
+  "features": {
+    "title": "Our Excellences",
+    "subtitle": "Discover the features that make your experience unique",
+    "villas": {
+      "title": "White Villas",
+      "description": "Modern design inspired by Mediterranean tradition"
+    },
+    "jacuzzi": {
+      "title": "Private Jacuzzis",
+      "description": "Intimate relaxation surrounded by nature"
+    },
+    "pool": {
+      "title": "Infinity Pool",
+      "description": "Panoramic view over endless vineyards"
+    },
+    "vineyard": {
+      "title": "Vineyard Hall",
+      "description": "Wine tastings and dinners under the stars"
+    }
+  },
+  "cta": {
+    "title": "Ready to Experience Your Oasis?",
+    "subtitle": "Book now your unforgettable experience among the vineyards",
+    "buttonGallery": "View Full Gallery",
+    "buttonBooking": "Book Your Stay"
+  }
+}

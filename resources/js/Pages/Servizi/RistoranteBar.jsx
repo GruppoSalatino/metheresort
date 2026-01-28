@@ -68,7 +68,7 @@ const RistoranteBar = () => {
       englishName: "Octopus tail",
       description: "Polpo alla griglia, patate allo zafferano, cipolla di Acquaviva e gocce di primitivo",
       englishDescription: "Grilled octopus, saffron potatoes, Acquaviva onion and drops of red wine Primitivo",
-      category: "Antipasti",
+      categoryKey: "antipasti",
       price: "€15"
     },
     {
@@ -77,7 +77,7 @@ const RistoranteBar = () => {
       englishName: "The double-breasted waistcoat",
       description: "Tortello melanzane e provola, burro salvia e cardoncelli",
       englishDescription: "Tortello pasta filled with eggplant and provola cheese, sage butter and cardoncelli",
-      category: "Primi piatti",
+      categoryKey: "primi_piatti",
       price: "€15"
     },
     {
@@ -86,7 +86,7 @@ const RistoranteBar = () => {
       englishName: "Rib lamb mon amour",
       description: "Costoletta di agnello arrosto, caponatina di verdure al vapore, patate al rosmarino",
       englishDescription: "Roast lamb chop, steamed vegetables, rosemary potatoes",
-      category: "Secondi piatti",
+      categoryKey: "secondi_piatti",
       price: "€15"
     }
   ];
@@ -429,21 +429,12 @@ const RistoranteBar = () => {
               <div className="intro-content">
                 <h2 className="section-title mb-4">
                   <span className="title-accent">{translations.ristorante_title_accent || " IL NOSTRO"}</span>
-                  {translations.ristorante_intro_title || "Ristorante Gourmet"}
+                  {translations.ristorante_intro_title}
                 </h2>
                 <div className="title-underline"></div>
                 <p className="intro-text">
-                  {translations.ristorante_intro_text || "Sotto la guida dello Chef Alessandro Rossi, il nostro ristorante celebra la ricchezza del territorio attraverso una cucina che unisce tradizione e creatività. Ingredienti selezionati direttamente dai produttori locali diventano piatti che raccontano la storia della nostra terra."}
+                  {translations.ristorante_intro_text}
                 </p>
-                <div className="chef-signature">
-                  <div className="chef-avatar">
-                    <i className="bi bi-person-circle"></i>
-                  </div>
-                  <div>
-                    <h5 className="chef-name">{translations.chef_name || "Chef Alessandro Rossi"}</h5>
-                    <p className="chef-quote">{translations.chef_quote || "\"La vera cucina nasce dal rispetto per gli ingredienti e dalla passione per i dettagli.\""}</p>
-                  </div>
-                </div>
               </div>
             </div>
             <div className="col-lg-6">
@@ -454,7 +445,7 @@ const RistoranteBar = () => {
                 <img 
                   src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" 
                   alt={translations.image_alt?.chef || "Chef al lavoro"} 
-                  className="img-fluid rounded"
+                  className="img-fluid"
                 />
                 <div className="image-overlay">
                   <i className="bi bi-zoom-in"></i>
@@ -484,7 +475,7 @@ const RistoranteBar = () => {
                     onClick={() => setSelectedDish(selectedDish === dish.id ? null : dish.id)}
                   >
                     <div className="dish-header">
-                      <div className="dish-badge-modern text-truncate">{dish.category}</div>
+                      <div className="dish-badge-modern text-truncate">{translations[dish.categoryKey] || dish.categoryKey}</div>
                       <div className="dish-price-modern">{dish.price}</div>
                     </div>
                     <div className="dish-content-modern">
@@ -621,7 +612,7 @@ const RistoranteBar = () => {
                       </ul>
                     </div>
                     <div className="col-12 col-md-6 col-lg-4 mb-4">
-                      <h5 className="menu-category">{translations.antipasti || "Antipasti"}</h5>
+                      <h5 className="menu-category">{translations.antipasti}</h5>
                       <ul className="menu-list">
                         {fullMenu.starters.map((item, index) => (
                           <li key={index}>
@@ -632,7 +623,7 @@ const RistoranteBar = () => {
                       </ul>
                     </div>
                     <div className="col-12 col-md-6 col-lg-4 mb-4">
-                      <h5 className="menu-category">{translations.primi_piatti || "Primi piatti"}</h5>
+                      <h5 className="menu-category">{translations.primi_piatti}</h5>
                       <ul className="menu-list">
                         {fullMenu.pasta.map((item, index) => (
                           <li key={index}>
@@ -702,37 +693,30 @@ const RistoranteBar = () => {
         <div className="container">
           <div className="row align-items-center mb-5">
             <div className="col-lg-6">
-              <div className="intro-image clickable-image" 
-                   onClick={() => handleImageClick("https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")}>
-                <img 
-                  src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
-                  alt={translations.image_alt?.bar_interior || "Interno del bar lounge"} 
-                  className="img-fluid rounded"
-                />
-                <div className="image-overlay">
-                  <i className="bi bi-zoom-in"></i>
-                  <span>{translations.image_overlay_text || "Clicca per ingrandire"}</span>
-                </div>
-              </div>
-            </div>
-            <div className="col-lg-6">
               <div className="intro-content ps-lg-5">
                 <h2 className="section-title mb-4">
-                  <span className="title-accent">{translations.bar_title_accent || "IL NOSTRO"}</span>
+                  <span className="title-accent">{translations.bar_title_accent}</span>
                   {translations.bar_intro_title}
                 </h2>
                 <div className="title-underline"></div>
                 <p className="intro-text">
                   {translations.bar_intro_text}
                 </p>
-                <div className="bartender-signature">
-                  <div className="bartender-avatar">
-                    <i className="bi bi-cup-straw"></i>
-                  </div>
-                  <div>
-                    <h5 className="bartender-name">{translations.bartender_name || "Head Bartender Marco Bianchi"}</h5>
-                    <p className="bartender-quote">{translations.bartender_quote || "\"Ogni cocktail racconta una storia attraverso i suoi ingredienti e la sua presentazione.\""}</p>
-                  </div>
+              </div>
+            </div>
+            <div className="col-lg-6">
+              <div 
+                className="intro-image clickable-image" 
+                onClick={() => handleImageClick("https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")}
+              >
+                <img 
+                  src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+                  alt={translations.image_alt?.bar_interior || "Interno del bar lounge"} 
+                  className="img-fluid"
+                />
+                <div className="image-overlay">
+                  <i className="bi bi-zoom-in"></i>
+                  <span>{translations.image_overlay_text || "Clicca per ingrandire"}</span>
                 </div>
               </div>
             </div>
@@ -742,13 +726,13 @@ const RistoranteBar = () => {
           <div className="wine-selection-modern mt-5">
             <div className="wine-selection-card-modern">
               <div className="row align-items-center">
-                <div className="col-lg-8">
+                <div className="col-lg-7">
                   <h2 className="section-title-wine mb-4">
-                    <span className="title-accent">{translations.wine_selection_accent || "LA NOSTRA"}</span>
-                    {translations.wine_selection_title || "Selezione Vini"}
+                    <span className="title-accent">{translations.wine_selection_accent}</span>
+                    {translations.wine_selection_title}
                   </h2>
                   <p className="wine-description-modern">
-                    {translations.wine_selection_description || "Una selezione accurata di oltre 200 etichette provenienti dalle migliori cantine italiane e internazionali. Il nostro sommelier è a disposizione per guidarvi nella scelta perfetta per ogni occasione."}
+                    {translations.wine_selection_description}
                   </p>
                   
                   <div className="wine-stats-modern">
@@ -760,41 +744,39 @@ const RistoranteBar = () => {
                     ))}
                   </div>
                 </div>
-                <div className="col-lg-4">
-                  <div 
-                    className="wine-image clickable-image"
-                    onClick={() => handleImageClick("https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")}
-                  >
-                    <img 
-                      src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
-                      alt={translations.image_alt?.wine_cellar || "Cantina dei vini"} 
-                      className="img-fluid rounded"
-                    />
-                    <div className="image-overlay">
-                      <i className="bi bi-zoom-in"></i>
-                      <span>{translations.image_overlay_text || "Clicca per ingrandire"}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="wine-categories-modern mt-5">
-                <div className="row g-4">
-                  {translations.wine_categories?.map((category, index) => (
-                    <div key={index} className="col-md-3">
-                      <div className="category-item-modern">
-                        <div className="category-icon-modern">
-                          <i className={`bi ${category.icon}`}></i>
+                
+                <div className="col-lg-5">
+                  <div className="row">
+                    {/* Immagine della cantina */}
+                    <div className="col-12">
+                      <div 
+                        className="wine-image clickable-image"
+                        onClick={() => handleImageClick("https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")}
+                      >
+                        <img 
+                          src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+                          alt={translations.image_alt?.wine_cellar} 
+                          className="img-fluid"
+                        />
+                        
+                        {/* Logo overlay in basso a destra */}
+                        <div className="wine-logo-overlay" data-tooltip="Fabiana Wine Selection">
+                          <div className="wine-logo-circle">
+                            <img 
+                              src="/images/LogoFabiana.png" 
+                              alt="Logo Fabiana Wine Selection" 
+                              className="wine-logo-mini"
+                            />
+                          </div>
                         </div>
-                        <div>
-                          <h5 className="category-title-modern">{category.title}</h5>
-                          <p className="category-count-modern">
-                            {category.count} {translations.labels || "etichette"}
-                          </p>
+                        
+                        <div className="image-overlay">
+                          <i className="bi bi-zoom-in"></i>
+                          <span>{translations.image_overlay_text}</span>
                         </div>
                       </div>
                     </div>
-                  ))}
+                  </div>
                 </div>
               </div>
             </div>

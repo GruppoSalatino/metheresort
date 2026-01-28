@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
+import { Link } from "@inertiajs/react";
 import './css/About.css'
 
 export default function About() {
@@ -56,8 +57,8 @@ export default function About() {
 
     // Funzione per animazione di scrittura
     const startTypingAnimations = () => {
-        const subtitleText = translations.welcome || "Methe Resort";
-        const titleText = translations.luxury_housing || "Luxury housing";
+        const subtitleText = translations.welcome;
+        const titleText = translations.luxury_housing;
         
         let subtitleIndex = 0;
         const subtitleInterval = setInterval(() => {
@@ -83,7 +84,7 @@ export default function About() {
         };
     };
 
-    return (
+     return (
         <section className="about-section" ref={sectionRef}>
             <div className="about-container">
                 <div className="about-grid">
@@ -113,10 +114,11 @@ export default function About() {
                             {translations.description_about}
                         </p>
 
-                        <a href="#villette" className="about-button">
-                            {translations.discover_more || "Discover More"}
+                        {/* Sostituito l'elemento <a> con Link di React Router */}
+                        <Link href="/oasi-methe" className="about-button">
+                            {translations.discover_more}
                             <i className="bi bi-arrow-right"></i>
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </div>

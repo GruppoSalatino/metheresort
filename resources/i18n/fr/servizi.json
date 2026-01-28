@@ -1,153 +1,177 @@
 {
   "eventi_page_title": "Methe Resort - Événements",
   "eventi_hero_title": "Événements & Activités",
-  "eventi_hero_subtitle": "Découvrez les expériences qui rendent votre séjour dans notre resort spécial.",
-
+  "eventi_hero_subtitle": "Découvrez les expériences qui rendent votre séjour dans notre resort unique.",
+  
   "eventi_intro_title": "Vivez des Expériences Uniques",
   "eventi_intro_text": "Pendant votre séjour, vous pourrez participer à diverses activités et événements conçus pour enrichir vos vacances. Toutes les activités sont incluses et réservées à nos clients.",
-
+  
   "eventi": [
     {
       "eventi_titolo": "Concert Jazz au Coucher du Soleil",
-      "eventi_descrizione": "Musique en direct pendant que le soleil se couche sur la mer. Tous les samedis soir."
+      "eventi_descrizione": "Musique live pendant que le soleil se couche sur la mer. Chaque samedi soir."
     },
     {
       "eventi_titolo": "Yoga sur la Plage",
-      "eventi_descrizione": "Séances de yoga à l'aube pour commencer la journée avec énergie."
+      "eventi_descrizione": "Sessions de yoga à l'aube pour commencer la journée avec énergie."
     },
     {
       "eventi_titolo": "Dégustation de Vins Locaux",
       "eventi_descrizione": "Dégustations guidées des meilleurs vins de notre région."
     }
   ],
-
+  
   "eventi_dettagli": [
-    "Consultez le tableau d'affichage du hall pour les dates et horaires",
-    "Activité réservée aux clients du resort",
+    "Consultez le tableau d'affichage dans le hall pour les dates et heures",
+    "Activités réservées aux clients du resort uniquement",
     "Réservation recommandée à la réception"
   ],
-
+  
   "eventi_info_title": "Informations Utiles",
   "eventi_info_note": "Toutes les activités sont gratuites pour les clients du resort. Certaines peuvent nécessiter une réservation à l'avance.",
-
+  
   "info_items": [
     {
       "eventi_titolo": "Réservations",
-      "eventi_testo": "Adressez-vous à la réception pour réserver votre participation."
+      "eventi_testo": "Contactez la réception pour réserver votre participation."
     },
     {
       "eventi_titolo": "Mises à Jour",
       "eventi_testo": "Le programme est mis à jour chaque semaine dans le hall."
     }
   ],
-
+  
   "eventi_gallery_title": "Moments Spéciaux",
-  "eventi_gallery_subtitle": "Quelques-uns des moments que nos clients ont vécus pendant les événements",
-
+  "eventi_gallery_subtitle": "Quelques moments que nos clients ont vécu pendant les événements",
+  
+  
   "ristorante_page_title": "Methe Resort - Restaurant & Bar",
-  "ristorante_hero_title": "Goût & Élégance",
-  "ristorante_hero_subtitle": "Un voyage sensoriel entre tradition culinaire et innovation, où chaque plat raconte une histoire de passion et de territoire.",
+  "ristorante_hero_title": "Goût & Tradition",
+  "ristorante_hero_subtitle": "Un voyage sensoriel où chaque plat raconte une histoire de passion et de terroir.",
   "ristorante": "Restaurant",
   "bar": "Bar",
   "ristorante_tab": "Restaurant",
   "bar_tab": "Wine & Cocktail Bar",
-
-  "ristorante_title_accent": "Notre",
-  "ristorante_intro_title": "Restaurant Gastronomique",
-  "ristorante_intro_text": "Sous la direction du Chef Alessandro Rossi, notre restaurant célèbre la richesse du territoire à travers une cuisine qui allie tradition et créativité. Les ingrédients sélectionnés directement auprès des producteurs locaux deviennent des plats qui racontent l'histoire de notre terre.",
-  "chef_name": "Chef Alessandro Rossi",
-  "chef_quote": "\"La vraie cuisine naît du respect des ingrédients et de la passion pour les détails.\"",
+  
+  "ristorante_title_accent": "NOTRE",
+  "ristorante_intro_title": "Restaurant de Ferme",
+  "ristorante_intro_text": "Sous la direction de notre chef, nous célébrons la richesse du terroir à travers une cuisine qui allie tradition et créativité. Des ingrédients sélectionnés directement dans nos champs deviennent des plats qui racontent l'histoire de notre terre.",
   "image_overlay_text": "Cliquez pour agrandir",
-
+  
   "specialita_title": "Nos Spécialités",
   "specialita_subtitle": "Plats emblématiques représentant la philosophie de notre cuisine",
-  "specialita_della_casa": "Spécialités de la maison",
-  "menu_show": "Voir le Menu Complet",
-  "menu_hide": "Masquer le Menu Complet",
-  "menu_completo": "Menu Complet",
+  "specialita_della_casa": "Spécialité maison",
+  "menu_show": "Voir le Menu",
+  "menu_hide": "Masquer le Menu",
+  "menu_completo": "Menu MIRR - Janvier 2026",
   "stuzzicherie": "Apéritifs",
   "antipasti": "Entrées",
-  "primi_piatti": "Premiers plats",
-  "secondi_piatti": "Plats principaux",
+  "primi_piatti": "Premiers Plats",
+  "secondi_piatti": "Plats Principaux",
   "dolci": "Desserts",
-  "menu_digitale_qr_code": "Menu par code QR",
-  "scansiona_menu_completo": "Scannez pour afficher le menu complet",
-  "qr_scan_instruction": "Cadrez avec l'appareil photo de votre téléphone",
-  "qr_scan_tip": "Le code QR vous mènera à la version numérique de notre menu complet",
-  "scarica_pdf": "Download PDF",
-  "generating_pdf": "Génération de PDF...",
-  "view_menu_online": "View Online",
-  "copy_link": "Copy Link",
-
+  "menu_digitale_qr_code": "QR Code Menu Numérique",
+  "qr_code_hide": "Masquer QR Code",
+  "scansiona_menu_completo": "Scanner pour le menu complet",
+  "qr_scan_instruction": "Scannez avec l'appareil photo de votre téléphone",
+  "qr_scan_tip": "Le code QR vous amènera à la version numérique de notre menu complet",
+  "scarica_pdf": "Télécharger PDF",
+  "generating_pdf": "Génération du PDF...",
+  "view_menu_online": "Voir en Ligne",
+  "copy_link": "Copier le Lien",
+  "link_copied": "Lien copié dans le presse-papiers !",
+  "copy_error": "Erreur de copie du lien",
+  "pdf_download_success": "PDF téléchargé avec succès !",
+  "pdf_download_error": "Erreur de téléchargement du PDF. Essayez de l'ouvrir manuellement.",
+  "pdf_opened_new_tab": "PDF ouvert dans un nouvel onglet. Vous pouvez l'enregistrer manuellement avec Ctrl+S ou Cmd+S",
+  
   "piatti": [
     {
       "id": 1,
-      "name": "Raviolis de Ricotta et Épinards",
-      "description": "Avec beurre fondu, sauge et copeaux de Parmigiano Reggiano 36 mois",
-      "price": "€24",
-      "category": "Entrées"
+      "name": "Planche apulienne",
+      "description": "Capocollo de Martina, Salame Murgese, fiordilatte, burrata, caciocavallo, taralli",
+      "price": "€28",
+      "category": "Apéritifs"
     },
     {
       "id": 2,
-      "name": "Filet de Bœuf",
-      "description": "Coupe d'Angus avec réduction de Barolo, pommes de terre au four et jeunes épinards",
-      "price": "€38",
-      "category": "Plats Principaux"
+      "name": "Queue de poulpe",
+      "description": "Poulpe grillé, pommes de terre au safran, oignon d'Acquaviva et gouttes de Primitivo",
+      "price": "€32",
+      "category": "Entrées"
     },
     {
       "id": 3,
-      "name": "Carpaccio de Langoustines",
-      "description": "Avec crème d'avocat, citron vert et huile d'olive extra vierge au basilic",
-      "price": "€28",
-      "category": "Hors-d'œuvre"
+      "name": "Côtelette d'agneau mon amour",
+      "description": "Côtelette d'agneau rôtie, caponata de légumes à la vapeur, pommes de terre au romarin",
+      "price": "€38",
+      "category": "Plats Principaux"
     }
   ],
-
+  
   "esperienze": [
     {
       "title": "Dîner Romantique",
-      "description": "Table avec vue sur le lac, menu dégustation assorti de vins sélectionnés et service dédié."
+      "description": "Table avec vue sur le vignoble, menu dégustation accompagné de vins sélectionnés et service dédié."
     },
     {
-      "title": "Dîner en Compagnie",
-      "description": "Tables privées pour groupes, menu personnalisable et atmosphère conviviale parfaite pour les célébrations."
+      "title": "Dîner Convivial",
+      "description": "Tables privées pour groupes, menu personnalisable et atmosphère conviviale."
     },
     {
-      "title": "Table du Chef",
-      "description": "Expérience exclusive dans la cuisine du restaurant avec un menu surprise créé sur le moment."
+      "title": "Cooking Glass",
+      "description": "Expérience exclusive à la découverte des plats traditionnels avec Wine Experience."
     }
   ],
-
-  "bar_title_accent": "Notre",
-  "bar_intro_title": "Bar",
-  "bar_intro_text": "Un sanctuaire pour les amateurs de boissons raffinées. Notre barman Marco Bianchi crée des cocktails qui racontent des histoires, utilisant des ingrédients de saison et des techniques innovantes. La cave compte plus de 400 références sélectionnées parmi les meilleurs vignobles italiens et internationaux.",
-  "bartender_name": "Barman Marco Bianchi",
-  "bartender_quote": "\"Un bon cocktail ne se boit pas, il se vit. C'est une expérience sensorielle complète.\"",
-
-  "cocktails_title": "Cocktails Signature",
-  "cocktails_subtitle": "Créations uniques qui reflètent l'art de notre barman",
-
-  "wine_selection_accent": "Notre", 
-  "wine_selection_title": "Sélection de vins",
-  "wine_selection_description": "Une sélection rigoureuse de plus de 200 références issues des meilleurs domaines italiens et internationaux. Notre sommelier est à votre disposition pour vous conseiller et vous aider à choisir le vin idéal pour chaque occasion.",
-
-  "gallery_ristorante": "Photo Restaurant",
-  "gallery_bar": "Photo Bar",
-
-
-  "spa_page_title": "Methe Resort - Spa & Bien-être",
-  "spa_hero_title": "Oasis de Bien-être",
-  "spa_hero_subtitle": "Un sanctuaire dédié à votre équilibre intérieur, où chaque traitement est un voyage vers l'harmonie",
-  "spa_book_button": "Réservez votre expérience",
   
+  "bar_title_accent": "NOTRE",
+  "bar_intro_title": "Bar",
+  "bar_intro_text": "Boissons raffinées créées spécialement pour vous. Une sélection d'étiquettes des meilleurs vignobles italiens et internationaux.",
+  
+  "gallery_ristorante": "Photos Restaurant",
+  "gallery_bar": "Photos Bar",
+  
+  "wine_selection_accent": "NOTRE",
+  "wine_selection_title": "Sélection de Vins",
+  "wine_selection_description": "Une sélection soignée de plus de 200 étiquettes provenant des meilleures caves italiennes et internationales. Notre sommelier est à votre disposition pour vous guider dans le choix du vin parfait pour chaque occasion.",
+  "labels": "étiquettes",
+  
+  "wine_stats": [
+    {
+      "number": "200+",
+      "label": "Étiquettes"
+    },
+    {
+      "number": "21",
+      "label": "Régions italiennes"
+    },
+    {
+      "number": "8",
+      "label": "Pays"
+    }
+  ],
+  
+  "image_alt": {
+    "restaurant": "Intérieur élégant du restaurant",
+    "table": "Table dressée",
+    "garden": "Vue sur le jardin",
+    "bar_lounge": "Bar lounge",
+    "cocktail_bar": "Bar à cocktails",
+    "bar_terrace": "Terrasse du bar",
+    "chef": "Chef au travail",
+    "bar_interior": "Intérieur du bar lounge",
+    "wine_cellar": "Cave à vins"
+  },
+  
+  "spa_page_title": "Methe Resort - Spa & Bien-être",
+  "spa_hero_title": "Petit Oasis de Bien-être",
   "spa_title_accent": "Notre",
   "spa_intro_title": "Philosophie du Bien-être",
-  "spa_intro_paragraph_1": "Au cœur du Methe Resort, notre spa est conçu comme un sanctuaire où corps, esprit et âme retrouvent leur équilibre naturel. Chaque détail, de l'architecture aux traitements, est étudié pour créer une expérience de régénération totale.",
-  "spa_intro_paragraph_2": "Inspirés par les anciennes traditions thermales et enrichis par les technologies de bien-être les plus modernes, nos thérapeutes créent des parcours personnalisés qui s'adaptent aux besoins de chaque client.",
-  
+  "spa_intro_paragraph_1": "Un espace dédié à votre équilibre intérieur, un voyage vers l'harmonie pour une expérience de régénération totale.",
+  "spa_intro_paragraph_2": "Au cœur du resort Methe, un espace privé où le corps, l'esprit et l'âme retrouveront leur équilibre naturel.",
+  "show_details": "Afficher",
+  "hide_details": "Masquer",
   "spa_treatments_title": "Traitements Exclusifs",
-  "spa_treatments_subtitle": "Parcours de bien-être soignés dans les moindres détails pour une expérience unique",
-  
+  "spa_treatments_subtitle": "Parcours de bien-être soigneusement élaborés dans les moindres détails pour une expérience unique",
   "spa_treatments": [
     {
       "id": 1,
@@ -160,68 +184,40 @@
     },
     {
       "id": 2,
-      "title": "Rituel aux Pierres Chaudes",
-      "description": "Basaltes volcaniques chauffés qui transmettent une chaleur profonde, dissolvant les contractures et apportant la paix intérieure.",
-      "duration": "Durée : 75 minutes",
-      "effect": "Effet relaxant profond",
-      "stones": "Pierres naturelles sélectionnées",
-      "learn_more": "En savoir plus"
-    },
-    {
-      "id": 3,
-      "title": "Soin Visage Régénérant",
-      "description": "Traitement du visage personnalisé avec des ingrédients naturels qui revitalise et illumine la peau.",
+      "title": "Traitement du Visage",
+      "description": "Traitement facial personnalisé avec des ingrédients naturels qui revitalisent et illuminent la peau.",
       "duration": "Durée : 90 minutes",
       "products": "Produits 100% naturels",
       "effect": "Effet luminosité immédiat",
       "learn_more": "En savoir plus"
     }
   ],
-  
   "spa_title_accent_2": "Notre",
-  "spa_facilities_title": "Installations",
-  "spa_facilities_intro": "Des environnements conçus pour maximiser la détente et le bien-être, où chaque espace raconte une expérience sensorielle unique.",
-  
+  "spa_facilities_title": "Installation",
+  "spa_facilities_intro": "Environnement conçu pour maximiser la relaxation et le bien-être.",
   "spa_facilities": [
     {
       "title": "Piscine Thermale",
       "description": "Eaux minérales naturelles à 34°C avec hydromassage intégré"
     },
     {
-      "title": "Jardin des Sensations",
-      "description": "Espace de détente extérieur avec transats premium et ambiance zen"
+      "title": "Hammam & Sauna",
+      "description": "Circuits thermaux complets pour détox et purification"
     },
     {
-      "title": "Hammam & Sauna",
-      "description": "Circuits thermaux complets pour detox et purification"
+      "title": "Bain à Remous",
+      "description": "Hydromassage thérapeutique pour la relaxation musculaire"
     },
     {
       "title": "Douches Émotionnelles",
       "description": "Parcours sensoriels avec chromothérapie et aromathérapie"
     }
   ],
-  
-  "spa_gallery_title": "Explorez Notre Spa",
-  
-  "spa_booking_title": "Réservez Votre Expérience de Bien-être",
-  "spa_booking_text": "Nos conseillers en bien-être sont à votre disposition pour créer un parcours personnalisé qui répond à vos besoins spécifiques. Choisissez parmi nos forfaits exclusifs ou laissez-nous vous guider dans la découverte du traitement parfait pour vous.",
-  
-  "spa_booking_features": [
-    "Consultation pré-traitement gratuite",
-    "Programmes personnalisés",
-    "Accès complet aux installations"
-  ],
-  
-  "spa_booking_form_title": "Demande d'Informations",
-  "spa_form_placeholder_name": "Nom et Prénom",
-  "spa_form_placeholder_email": "Email",
-  "spa_form_placeholder_phone": "Téléphone",
-  "spa_form_select_treatment": "Sélectionner un traitement",
-  "spa_form_treatments": [
-    "Massage aux Huiles Essentielles",
-    "Rituel aux Pierres Chaudes",
-    "Soin Visage Régénérant",
-    "Consultation Personnalisée"
-  ],
-  "spa_form_submit": "Envoyer la Demande"
+  "spa_gallery_title": "Explorez notre Spa",
+  "spa_image_alt": {
+    "spa_interior": "Intérieur du spa",
+    "treatment_room": "Salle de traitement",
+    "relax_area": "Espace de détente",
+    "pool_area": "Espace piscine"
+  }
 }

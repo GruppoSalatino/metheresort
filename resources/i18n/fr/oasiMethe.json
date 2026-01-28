@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "L'Oasis Methe"
+  },
+  "hero": {
+    "badge": "Exclusivité",
+    "title": "L'Oasis Methe : Jardins, Vignoble et Piscine",
+    "subtitle": "Un refuge de design immergé au cœur du Methe"
+  },
+  "description": {
+    "title": "Fusion entre Passé et Présent",
+    "imageAlt": "Villas Methe Resort",
+    "paragraph1": "Réalisé dans l'une des zones les plus renommées pour la production de vin Primitif, Methe Agriresort naît avec l'intention de fusionner passé et présent.",
+    "paragraph2": "Les villas, dont le blanc rappelle l'ancienne tradition du blanchiment typique des maisons méditerranéennes, offrent un confort au design moderne, immergées dans le vert d'un grand jardin.",
+    "paragraph3": "Des haies de plantes méditerranéennes, avec leurs couleurs et parfums, alternent avec des murs en pierre sèche pour offrir des cours intimes où vous pourrez vous laisser dorloter en toute saison par le chaud soleil du sud, immergé dans les eaux de jacuzzis privés."
+  },
+  "categories": {
+    "all": "Toutes les photos",
+    "garden": "Jardin",
+    "jacuzzi": "Jacuzzi",
+    "pool": "Piscine",
+    "vineyard": "Vignoble",
+    "villas": "Villas"
+  },
+  "gallery": {
+    "viewDetails": "Voir plus"
+  },
+  "features": {
+    "title": "Nos Excellences",
+    "subtitle": "Découvrez les caractéristiques qui rendent votre expérience unique",
+    "villas": {
+      "title": "Villas Blanches",
+      "description": "Design moderne inspiré de la tradition méditerranéenne"
+    },
+    "jacuzzi": {
+      "title": "Jacuzzis Privés",
+      "description": "Détente intime entouré par la nature"
+    },
+    "pool": {
+      "title": "Piscine à Débordement",
+      "description": "Vue panoramique sur les vignobles à perte de vue"
+    },
+    "vineyard": {
+      "title": "Salle du Vignoble",
+      "description": "Dégustations et dîners sous les étoiles"
+    }
+  },
+  "cta": {
+    "title": "Prêt à Vivre Votre Oasis ?",
+    "subtitle": "Réservez dès maintenant votre expérience inoubliable parmi les vignobles",
+    "buttonGallery": "Voir la Galerie Complète",
+    "buttonBooking": "Réserver le Séjour"
+  }
+}

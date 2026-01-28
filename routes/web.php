@@ -13,6 +13,7 @@ use Inertia\Inertia;
 
 // --- PAGINE PUBBLICHE ---
 Route::get('/', fn () => Inertia::render('Welcome'));
+Route::get('/oasi-methe', fn () => Inertia::render('OasiMethe'));
 
 // Villette
 Route::get('/malvasia', fn () => Inertia::render('Villette/Malvasia'));

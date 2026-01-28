@@ -45,18 +45,16 @@
   "eventi_gallery_subtitle": "Alcuni dei momenti che i nostri ospiti hanno vissuto durante gli eventi",
 
   "ristorante_page_title": "Methe Resort - Ristorante & Bar",
-  "ristorante_hero_title": "Gusto & Eleganza",
-  "ristorante_hero_subtitle": "Un viaggio sensoriale tra tradizione culinaria e innovazione, dove ogni piatto racconta una storia di passione e territorio.",
+  "ristorante_hero_title": "Gusto & Tradizione",
+  "ristorante_hero_subtitle": "Un viaggio sensoriale dove ogni piatto racconta una storia di passione e territorio.",
   "ristorante": "Ristorante",
   "bar": "Bar",
   "ristorante_tab": "Ristorante",
   "bar_tab": "Wine & Cocktail Bar",
 
   "ristorante_title_accent": "IL NOSTRO",
-  "ristorante_intro_title": "Ristorante Gourmet",
-  "ristorante_intro_text": "Sotto la guida dello Chef Alessandro Rossi, il nostro ristorante celebra la ricchezza del territorio attraverso una cucina che unisce tradizione e creatività. Ingredienti selezionati direttamente dai produttori locali diventano piatti che raccontano la storia della nostra terra.",
-  "chef_name": "Chef Alessandro Rossi",
-  "chef_quote": "\"La vera cucina nasce dal rispetto per gli ingredienti e dalla passione per i dettagli.\"",
+  "ristorante_intro_title": "Agriristorante",
+  "ristorante_intro_text": "Sotto la guida del nostro chef, celebriamo la ricchezza del territorio attraverso una cucina che unisce tradizione e creatività. Ingredienti selezionati direttamente dai nostri campi diventano piatti che raccontano la storia della nostra terra.",
   "image_overlay_text": "Clicca per ingrandire",
 
   "specialita_title": "Le Nostre Specialità",
@@ -112,23 +110,21 @@
   "esperienze": [
     {
       "title": "Cena Romantica",
-      "description": "Tavolo con vista sul lago, menu degustazione abbinato a vini selezionati e servizio dedicato."
+      "description": "Tavolo con vista vigneto, menu degustazione abbinato a vini selezionati e servizio dedicato."
     },
     {
-      "title": "Cena in Compagnia",
-      "description": "Tavoli privati per gruppi, menu personalizzabile e atmosfera conviviale perfetta per celebrazioni."
+      "title": "Cena Conviviale",
+      "description": "Tavoli privati per gruppi, menu personalizzabile e atmosfera conviviale."
     },
     {
-      "title": "Chef's Table",
-      "description": "Esperienza esclusiva nella cucina del ristorante con menu a sorpresa creato al momento."
+      "title": "Cooking Glass",
+      "description": "Esperienza esclusiva alla scoperta dei piatti della tradizione Wine Experience."
     }
   ],
 
   "bar_title_accent": "IL NOSTRO",
   "bar_intro_title": "Bar",
-  "bar_intro_text": "Un santuario per gli amanti dei drink raffinati. Il nostro barman Marco Bianchi crea cocktail che raccontano storie, utilizzando ingredienti stagionali e tecniche innovative. La cantina vanta oltre 400 etichette selezionate dai migliori vigneti italiani e internazionali.",
-  "bartender_name": "Head Bartender Marco Bianchi",
-  "bartender_quote": "\"Ogni cocktail racconta una storia attraverso i suoi ingredienti e la sua presentazione.\"",
+  "bar_intro_text": "Drink ricercati e creati su misura per voi. Una selezione di etichette dei migliori vigneti italiani e internazionali.",
 
   "gallery_ristorante": "Foto Ristorante",
   "gallery_bar": "Foto Bar",
@@ -144,39 +140,12 @@
       "label": "Etichette"
     },
     {
-      "number": "15",
+      "number": "21",
       "label": "Regioni italiane"
     },
     {
       "number": "8",
       "label": "Paesi"
-    },
-    {
-      "number": "30",
-      "label": "Vini per bicchiere"
-    }
-  ],
-
-  "wine_categories": [
-    {
-      "icon": "bi-grapes",
-      "title": "Rossi",
-      "count": "85"
-    },
-    {
-      "icon": "bi-droplet-half",
-      "title": "Bianchi",
-      "count": "70"
-    },
-    {
-      "icon": "bi-brightness-alt-high",
-      "title": "Rosati",
-      "count": "25"
-    },
-    {
-      "icon": "bi-star",
-      "title": "Bollicine",
-      "count": "20"
     }
   ],
 
@@ -192,18 +161,15 @@
     "wine_cellar": "Cantina dei vini"
   },
 
-  "spa_page_title": "Methe Resort - Spa & Benessere",
   "spa_hero_title": "Piccola Oasi di Benessere",
-  "spa_book_button": "Prenota la tua esperienza",
-  
   "spa_title_accent": "La nostra",
   "spa_intro_title": "Filosofia del Benessere",
-  "spa_intro_paragraph_1": "Uno spazio dedicato al tuo equilibrio interiore, un viaggio verso l’armonia per un’esperienza di totale rigenerazione.",
+  "spa_intro_paragraph_1": "Uno spazio dedicato al tuo equilibrio interiore, un viaggio verso l'armonia per un'esperienza di totale rigenerazione.",
   "spa_intro_paragraph_2": "Nel cuore del Methe resort, uno spazio privato dove corpo, mente e spirito ritroveranno il loro equilibrio naturale.",
-  
+  "show_details": "Mostra",
+  "hide_details": "Nascondi",
   "spa_treatments_title": "Trattamenti Esclusivi",
   "spa_treatments_subtitle": "Percorsi di benessere curati nei minimi dettagli per un'esperienza unica",
-  
   "spa_treatments": [
     {
       "id": 1,
@@ -216,16 +182,7 @@
     },
     {
       "id": 2,
-      "title": "Rituale con Pietre Calde",
-      "description": "Basalti vulcanici riscaldati che trasmettono calore profondo, sciogliendo contratture e donando pace interiore.",
-      "duration": "Durata: 75 minuti",
-      "effect": "Effetto rilassante profondo",
-      "stones": "Pietre naturali selezionate",
-      "learn_more": "Scopri di più"
-    },
-    {
-      "id": 3,
-      "title": "Facial Rigenerante",
+      "title": "Trattamento viso",
       "description": "Trattamento viso personalizzato con ingredienti naturali che rivitalizza e illumina la pelle.",
       "duration": "Durata: 90 minuti",
       "products": "Prodotti 100% naturali",
@@ -233,51 +190,32 @@
       "learn_more": "Scopri di più"
     }
   ],
-  
-  "spa_title_accent_2": "Le nostre",
-  "spa_facilities_title": "Strutture",
-  "spa_facilities_intro": "Ambienti progettati per massimizzare il relax e il benessere, dove ogni spazio racconta un'esperienza sensoriale unica.",
-  
+  "spa_title_accent_2": "Le nostra",
+  "spa_facilities_title": "Struttura",
+  "spa_facilities_intro": "Ambiente progettato per massimizzare il relax e il benessere. Togliere piscina termale, inserire vasca idromassaggio eliminare giardino delle sensazioni.",
   "spa_facilities": [
     {
       "title": "Piscina Termale",
       "description": "Acque minerali naturali a 34°C con idromassaggio integrato"
     },
     {
-      "title": "Giardino delle Sensazioni",
-      "description": "Area relax esterna con lettini premium e atmosfera zen"
-    },
-    {
       "title": "Bagno Turco & Sauna",
       "description": "Circuiti termali completi per detox e purificazione"
+    },
+    {
+      "title": "Vasca Idromassaggio",
+      "description": "Idromassaggio terapeutico per il rilassamento muscolare"
     },
     {
       "title": "Docce Emozionali",
       "description": "Percorsi sensoriali con cromoterapia e aromaterapia"
     }
   ],
-  
   "spa_gallery_title": "Esplora la nostra Spa",
-  
-  "spa_booking_title": "Prenota la tua Esperienza di Benessere",
-  "spa_booking_text": "I nostri consulenti del benessere sono a tua disposizione per creare un percorso personalizzato che risponda alle tue esigenze specifiche. Scegli tra i nostri pacchetti esclusivi o lascia che ti guidiamo nella scoperta del trattamento perfetto per te.",
-  
-  "spa_booking_features": [
-    "Consulenza pre-trattamento gratuita",
-    "Programmi personalizzati",
-    "Accesso completo alle strutture"
-  ],
-  
-  "spa_booking_form_title": "Richiedi Informazioni",
-  "spa_form_placeholder_name": "Nome e Cognome",
-  "spa_form_placeholder_email": "Email",
-  "spa_form_placeholder_phone": "Telefono",
-  "spa_form_select_treatment": "Seleziona trattamento",
-  "spa_form_treatments": [
-    "Massaggio con Oli Essenziali",
-    "Rituale con Pietre Calde",
-    "Facial Rigenerante",
-    "Consulenza Personalizzata"
-  ],
-  "spa_form_submit": "Invia Richiesta"
+  "spa_image_alt": {
+    "spa_interior": "Interno della spa",
+    "treatment_room": "Sala trattamenti",
+    "relax_area": "Area relax",
+    "pool_area": "Area piscina"
+  }
 }

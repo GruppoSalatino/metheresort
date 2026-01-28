@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "Die Methe Oase"
+  },
+  "hero": {
+    "badge": "Exklusivität",
+    "title": "Die Methe Oase: Gärten, Weinberg und Pool",
+    "subtitle": "Ein Design-Retreat im Herzen der Methe-Region"
+  },
+  "description": {
+    "title": "Verschmelzung von Vergangenheit und Gegenwart",
+    "imageAlt": "Methe Resort Villen",
+    "paragraph1": "Erbaut in einer der renommiertesten Gegenden für die Produktion von Primitivo-Wein, wurde Methe Agriresort mit der Absicht gegründet, Vergangenheit und Gegenwart zu verschmelzen.",
+    "paragraph2": "Die Villen, deren Weiß an die alte Tradition des für mediterrane Häuser typischen Tünchens erinnert, bieten modernen Designkomfort und sind im Grün eines großen Gartens eingebettet.",
+    "paragraph3": "Hecken mediterraner Pflanzen mit ihren Farben und Düften wechseln sich mit Trockenmauern ab und bieten intime Innenhöfe, in denen Sie sich zu jeder Jahreszeit von der warmen Südsonne verwöhnen lassen können, eingetaucht in das Wasser privater Jacuzzis."
+  },
+  "categories": {
+    "all": "Alle Fotos",
+    "garden": "Garten",
+    "jacuzzi": "Jacuzzi",
+    "pool": "Pool",
+    "vineyard": "Weinberg",
+    "villas": "Villen"
+  },
+  "gallery": {
+    "viewDetails": "Mehr erfahren"
+  },
+  "features": {
+    "title": "Unsere Exzellenzen",
+    "subtitle": "Entdecken Sie die Merkmale, die Ihr Erlebnis einzigartig machen",
+    "villas": {
+      "title": "Weiße Villen",
+      "description": "Modernes Design inspiriert von mediterraner Tradition"
+    },
+    "jacuzzi": {
+      "title": "Private Jacuzzis",
+      "description": "Intime Entspannung inmitten der Natur"
+    },
+    "pool": {
+      "title": "Infinity-Pool",
+      "description": "Panoramablick über endlose Weinberge"
+    },
+    "vineyard": {
+      "title": "Weinberg-Saal",
+      "description": "Weinproben und Abendessen unter den Sternen"
+    }
+  },
+  "cta": {
+    "title": "Bereit für Ihre Oase?",
+    "subtitle": "Buchen Sie jetzt Ihr unvergessliches Erlebnis inmitten der Weinberge",
+    "buttonGallery": "Galerie ansehen",
+    "buttonBooking": "Aufenthalt buchen"
+  }
+}

@@ -1,0 +1,487 @@
+import React, { useState, useEffect, useRef } from 'react';
+import Navbar from "../Components/Navbar";
+import ModalBooking from "../Components/ModalBooking";
+import { Head } from "@inertiajs/react";
+import Footer from "../Components/Footer";
+import CtaBookingBtn from "../Components/CtaBookingBtn";
+import CookieConsent from '../Components/CookieConsent';
+import '../Components/css/OasiMethePage.css'
+
+// Import dei file di traduzione
+import itOasi from "../../i18n/it/oasiMethe.json";
+import enOasi from "../../i18n/en/oasiMethe.json";
+import frOasi from "../../i18n/fr/oasiMethe.json";
+import deOasi from "../../i18n/de/oasiMethe.json";
+
+const translationsMap = { 
+  it: itOasi, 
+  en: enOasi, 
+  fr: frOasi, 
+  de: deOasi
+};
+
+const OasiPage = () => {
+  const [translations, setTranslations] = useState(translationsMap.it);
+  const [currentLocale, setCurrentLocale] = useState("it");
+  const [filter, setFilter] = useState('all');
+  const [hoveredImage, setHoveredImage] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalImage, setModalImage] = useState(null);
+  const [imagesLoaded, setImagesLoaded] = useState({});
+  
+  const galleryImages = [
+    {
+      id: 1,
+      category: 'giardino',
+      url: '/images/primitivo.jpg', // Aggiunto slash iniziale
+      fallbackUrl: 'https://images.unsplash.com/photo-1578319439587-0bcaa1b47b37?w=800&h=600&fit=crop',
+      alt: 'Giardino mediterraneo',
+      cols: 1
+    },
+    {
+      id: 2,
+      category: 'jacuzzi',
+      url: 'https://images.unsplash.com/photo-1662150535993-2a8397f99603?w=800&h=600&fit=crop',
+      alt: 'Jacuzzi privata',
+      cols: 2
+    },
+    {
+      id: 3,
+      category: 'piscina',
+      url: '/images/home/home-1-thb.jpg', // Aggiunto slash iniziale
+      fallbackUrl: 'https://images.unsplash.com/photo-1531685250784-7569952593d2?w=800&h=600&fit=crop',
+      alt: 'Piscina a sfioro',
+      cols: 2
+    },
+    {
+      id: 4,
+      category: 'vigneto',
+      url: 'https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?w=800&h=600&fit=crop',
+      alt: 'Sala del vigneto',
+      cols: 1
+    },
+  ];
+
+  const categories = [
+    { id: 'all', label: translations.categories.all, icon: 'fas fa-th' },
+    { id: 'giardino', label: translations.categories.garden, icon: 'fas fa-leaf' },
+    { id: 'jacuzzi', label: translations.categories.jacuzzi, icon: 'fas fa-hot-tub' },
+    { id: 'piscina', label: translations.categories.pool, icon: 'fas fa-swimming-pool' },
+    { id: 'vigneto', label: translations.categories.vineyard, icon: 'fas fa-wine-glass-alt' },
+  ];
+
+  const features = [
+    {
+      icon: 'bi bi-tree-fill',
+      title: translations.features.villas.title,
+      description: translations.features.villas.description,
+      color: 'var(--color-azzurro)'
+    },
+    {
+      icon: 'fas fa-hot-tub',
+      title: translations.features.jacuzzi.title,
+      description: translations.features.jacuzzi.description,
+      color: 'var(--color-salvia)'
+    },
+    {
+      icon: 'fas fa-swimming-pool',
+      title: translations.features.pool.title,
+      description: translations.features.pool.description,
+      color: 'var(--color-blue-medium)'
+    },
+    {
+      icon: 'fas fa-wine-glass-alt',
+      title: translations.features.vineyard.title,
+      description: translations.features.vineyard.description,
+      color: 'var(--color-sage)'
+    }
+  ];
+
+  // SCROLL AUTOMATICO ALL'INIZIO
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    document.body.style.overflow = 'auto';
+    document.body.classList.remove('modal-open');
+  }, []);
+
+  // Cambio lingua
+  const loadTranslations = (locale) => {
+    setTranslations(translationsMap[locale] || translationsMap.it);
+    setCurrentLocale(locale);
+  };
+
+  // Listener per cambio lingua
+  useEffect(() => {
+    const handleLangChange = (e) => {
+      const locale = e.detail?.locale;
+      if (locale) {
+        loadTranslations(locale);
+      }
+    };
+    
+    window.addEventListener("languageChanged", handleLangChange);
+    
+    return () => {
+      window.removeEventListener("languageChanged", handleLangChange);
+    };
+  }, []);
+
+  const filteredImages = filter === 'all' 
+    ? galleryImages 
+    : galleryImages.filter(img => img.category === filter);
+
+  const openImageModal = (image) => {
+    console.log('Opening modal for image:', image); // Debug log
+    setModalImage(image);
+    setIsModalOpen(true);
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
+  };
+
+  const closeImageModal = () => {
+    console.log('Closing modal'); // Debug log
+    setIsModalOpen(false);
+    setModalImage(null);
+    document.body.style.overflow = 'auto';
+    document.body.classList.remove('modal-open');
+  };
+
+  // Navigazione modal
+  const navigateModal = (direction) => {
+    if (!modalImage) return;
+    
+    const currentIndex = filteredImages.findIndex(img => img.id === modalImage.id);
+    let nextIndex;
+    
+    if (direction === 'next') {
+      nextIndex = (currentIndex + 1) % filteredImages.length;
+    } else {
+      nextIndex = (currentIndex - 1 + filteredImages.length) % filteredImages.length;
+    }
+    
+    console.log('Navigating modal:', direction, 'from', currentIndex, 'to', nextIndex); // Debug log
+    setModalImage(filteredImages[nextIndex]);
+  };
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (!isModalOpen) return;
+      
+      console.log('Key pressed:', e.key); // Debug log
+      
+      if (e.key === 'Escape') {
+        closeImageModal();
+      } else if (e.key === 'ArrowRight') {
+        navigateModal('next');
+      } else if (e.key === 'ArrowLeft') {
+        navigateModal('prev');
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isModalOpen, modalImage]);
+
+
+  // Gestione errori immagini
+  const handleImageError = (imageId, url) => {
+    console.log(`Image ${imageId} failed to load: ${url}`);
+    setImagesLoaded(prev => ({
+      ...prev,
+      [imageId]: false
+    }));
+  };
+
+  const handleImageLoad = (imageId) => {
+    console.log(`Image ${imageId} loaded successfully`);
+    setImagesLoaded(prev => ({
+      ...prev,
+      [imageId]: true
+    }));
+  };
+
+  const getImageUrl = (image) => {
+    if (imagesLoaded[image.id] === false && image.fallbackUrl) {
+      return image.fallbackUrl;
+    }
+    return image.url;
+  };
+
+  return (
+    <div className="oasi-page">
+      <Head title={`${translations.meta.title} - Methe Agriresort`} />
+      <Navbar />
+      <ModalBooking />
+      <CtaBookingBtn />
+      <CookieConsent />
+
+      {/* Hero Section - Immagine singola */}
+      <section className="oasi-hero">
+        <div className="hero-background">
+          <div className="hero-image-single"
+            style={{ 
+              backgroundImage: `url(https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&h=1080&fit=crop)`
+            }}
+          />
+          <div className="hero-overlay"></div>
+          <div className="hero-gradient"></div>
+        </div>
+        
+        <div className="hero-content">
+          <div className="container">
+            <div className="row">
+              <div className="col-lg-8">
+                <div className="hero-badge">
+                  <span>{translations.hero.badge}</span>
+                </div>
+                <h1 className="hero-title">
+                  {translations.hero.title}
+                </h1>
+                <p className="hero-subtitle">
+                  {translations.hero.subtitle}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sezione Descrittiva */}
+      <section className="oasi-description">
+        <div className="container">
+          <div className="description-grid">
+            <div className="description-image-wrapper">
+              <div className="description-image-inner">
+                <img 
+                  src="/images/home/home-6-thb.jpg"
+                  alt={translations.description.imageAlt}
+                  className="description-image-main"
+                  onError={(e) => {
+                    console.log('Description image failed to load');
+                    e.target.src = 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=1000&fit=crop';
+                  }}
+                />
+                <div className="image-overlay"></div>
+              </div>
+            </div>
+            
+            <div className="description-content-wrapper">
+              <div className="description-content">
+                <div className="section-label">
+                  <span>Methe Agriresort</span>
+                </div>
+                <h2 className="section-title">
+                  {translations.description.title}
+                </h2>
+                <div className="text-block">
+                  <p className="lead">
+                    {translations.description.paragraph1}
+                  </p>
+                  <p>
+                    {translations.description.paragraph2}
+                  </p>
+                  <p>
+                    {translations.description.paragraph3}
+                  </p>
+                </div>
+                <div className="description-stats">
+                  <div className="stat-item">
+                    <span className="stat-number">100%</span>
+                    <span className="stat-label">Autenticità</span>
+                  </div>
+                  <div className="stat-item">
+                    <span className="stat-number">24/7</span>
+                    <span className="stat-label">Relax</span>
+                  </div>
+                  <div className="stat-item">
+                    <span className="stat-number">360°</span>
+                    <span className="stat-label">Vista</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Filtri Galleria */}
+      <section className="oasi-filters">
+        <div className="container">
+          <div className="filters-header">
+            <h3 className="filters-title">
+              {translations.gallery.viewDetails}
+            </h3>
+            <p className="filters-subtitle">
+              Esplora le diverse anime della nostra oasi
+            </p>
+          </div>
+          
+          <div className="filters-grid">
+            {categories.map(category => (
+              <button
+                key={category.id}
+                className={`filter-card ${filter === category.id ? 'active' : ''}`}
+                onClick={() => {
+                  setFilter(category.id);
+                }}
+              >
+                <div className="filter-icon">
+                  <i className={category.icon}></i>
+                </div>
+                <span className="filter-label">{category.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Galleria Immagini */}
+      <section className="oasi-gallery">
+        <div className="container">
+          <div className="gallery-grid">
+            {filteredImages.map((image) => (
+              <div 
+                key={image.id} 
+                className={`gallery-item gallery-item-${image.cols || 1}`}
+                onMouseEnter={() => setHoveredImage(image.id)}
+                onMouseLeave={() => setHoveredImage(null)}
+                onClick={() => {
+                  console.log('Image clicked:', image.id); // Debug log
+                  openImageModal(image);
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <div className="gallery-image-container">
+                  <img 
+                    src={getImageUrl(image)}
+                    alt={image.alt}
+                    className="gallery-image"
+                    loading="lazy"
+                    onError={() => handleImageError(image.id, image.url)}
+                    onLoad={() => handleImageLoad(image.id)}
+                  />
+                  <div className={`gallery-overlay ${hoveredImage === image.id ? 'active' : ''}`}>
+                    <div className="overlay-content">
+                      <h4 className="image-title">{image.alt}</h4>
+                      <button 
+                        className="view-button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          console.log('View button clicked for image:', image.id); // Debug log
+                          openImageModal(image);
+                        }}
+                      >
+                        <i className="fas fa-expand"></i>
+                        <span>Espandi</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div className="image-category">
+                    <span>{image.category}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sezione Caratteristiche */}
+      <section className="oasi-features">
+        <div className="container">
+          <div className="features-header">
+            <div className="section-label">
+              <span>Eccellenze</span>
+            </div>
+            <h2 className="section-title">
+              {translations.features.title}
+            </h2>
+            <p className="section-subtitle">
+              {translations.features.subtitle}
+            </p>
+          </div>
+          
+          <div className="features-grid">
+            {features.map((feature, index) => (
+              <div key={index} className="feature-card">
+                <div className="feature-icon-wrapper" style={{ '--feature-color': feature.color }}>
+                  <div className="feature-icon-backdrop"></div>
+                  <i className={feature.icon}></i>
+                </div>
+                <h3 className="feature-title">{feature.title}</h3>
+                <p className="feature-description">{feature.description}</p>
+                <div className="feature-line"></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Modal per immagine */}
+      {isModalOpen && modalImage && (
+        <div className="image-modal" onClick={closeImageModal}>
+          <div className="modal-backdrop"></div>
+          <div className="modal-container" onClick={(e) => e.stopPropagation()}>
+            <button 
+              className="modal-close" 
+              onClick={(e) => {
+                e.stopPropagation();
+                closeImageModal();
+              }}
+              aria-label="Chiudi modal"
+            >
+              <i className="fas fa-times"></i>
+            </button>
+            <button 
+              className="modal-nav modal-nav-prev" 
+              onClick={(e) => {
+                e.stopPropagation();
+                navigateModal('prev');
+              }}
+              aria-label="Immagine precedente"
+            >
+              <i className="fas fa-chevron-left"></i>
+            </button>
+            <button 
+              className="modal-nav modal-nav-next" 
+              onClick={(e) => {
+                e.stopPropagation();
+                navigateModal('next');
+              }}
+              aria-label="Immagine successiva"
+            >
+              <i className="fas fa-chevron-right"></i>
+            </button>
+            
+            <div className="modal-image-wrapper">
+              <img 
+                src={getImageUrl(modalImage)}
+                alt={modalImage.alt}
+                className="modal-image"
+                onError={(e) => {
+                  console.log('Modal image failed to load, using fallback');
+                  e.target.src = modalImage.fallbackUrl || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop';
+                }}
+              />
+              <div className="modal-image-info">
+                <h3>{modalImage.alt}</h3>
+                <div className="image-meta">
+                  <span className="image-category-badge">{modalImage.category}</span>
+                  <span className="image-counter">
+                    {filteredImages.findIndex(img => img.id === modalImage.id) + 1} / {filteredImages.length}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <Footer />
+    </div>
+  );
+};
+
+export default OasiPage;

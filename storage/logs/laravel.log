@@ -35496,3 +35496,7 @@ Did you mean this?
 [2026-01-27 08:10:14] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Cena Conviviale"]} 
 [2026-01-27 08:29:25] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-27"} 
 [2026-01-27 08:29:25] local.INFO: Eventi caricati per pagina pubblica {"total":0,"pubblicati":0,"in_arrivo":0,"lista_titoli":[]} 
+[2026-01-27 22:33:15] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-27"} 
+[2026-01-27 22:33:18] local.INFO: Eventi caricati per pagina pubblica {"total":0,"pubblicati":0,"in_arrivo":0,"lista_titoli":[]} 
+[2026-01-27 22:33:51] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-27"} 
+[2026-01-27 22:33:51] local.INFO: Eventi caricati per pagina pubblica {"total":0,"pubblicati":0,"in_arrivo":0,"lista_titoli":[]} 

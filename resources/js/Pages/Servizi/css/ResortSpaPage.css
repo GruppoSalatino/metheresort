@@ -1,17 +1,21 @@
-/* SpaResortPage.css - Design Moderno ed Elegante */
+/* ResortSpaPage.css*/
 
 .spa-resort-page {
   font-family: "Playfair Display", serif;
-  color: #2d3748;
-  background-color: #faf9f7;
+  color: #1a202c;
+  background-color: #ffffff;
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
-/* Hero Section */
+/* Hero Section Moderna */
 .spa-hero {
-  background-image: linear-gradient(
-      rgba(0, 0, 0, 0.3), 
-      rgba(0, 0, 0, 0.5)
+  background: linear-gradient(135deg, 
+    rgba(106, 122, 144, 0.15) 0%, 
+    rgba(138, 155, 178, 0.25) 100%),
+    linear-gradient(
+      rgba(0, 0, 0, 0.2), 
+      rgba(0, 0, 0, 0.4)
     ),
     url('https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
   background-size: cover;
@@ -20,137 +24,188 @@
   height: 100vh;
   display: flex;
   align-items: center;
+  justify-content: center;
   position: relative;
+  text-align: center;
 }
 
-.spa-hero-overlay {
+.spa-hero::before {
+  content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(45deg, rgba(106, 133, 182, 0.3), rgba(186, 200, 224, 0.2));
+  background: linear-gradient(135deg, 
+    rgba(138, 155, 178, 0.3) 0%, 
+    transparent 50%, 
+    rgba(163, 181, 164, 0.2) 100%);
   z-index: 1;
 }
 
 .spa-hero-content {
   position: relative;
   z-index: 2;
-  max-width: 700px;
-  padding-top: 4rem;
+  max-width: 800px;
+  padding: 0 2rem;
+  margin: 0 auto;
 }
 
 .spa-hero-title {
-  font-size: 4.5rem;
+  font-size: 6.5rem;
   font-weight: 300;
   color: white;
   margin-bottom: 1.5rem;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.02em;
   line-height: 1.1;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
-.spa-hero-subtitle {
-  font-size: 1.3rem;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 2.5rem;
-  font-weight: 300;
-  max-width: 600px;
-}
-
+/* Bottoni */
 .spa-btn-spa-primary {
   display: inline-flex;
   align-items: center;
-  padding: 1rem 2rem;
-  background: linear-gradient(135deg, #8a9bb2, #6a85b6);
+  justify-content: center;
+  padding: 1.1rem 2.5rem;
+  background-color: var(--color-azzurro);
   color: white;
-  border: none;
-  border-radius: 50px;
+  border: 2px solid transparent;
   font-weight: 500;
+  font-size: 0.95rem;
   text-decoration: none;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(106, 133, 182, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .spa-btn-spa-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(106, 133, 182, 0.4);
+  background-color: transparent;
+  border-color: white;
   color: white;
+  transform: translateY(-2px);
 }
 
-/* Introduzione */
+/* Introduzione Minimal */
 .spa-intro {
-  background-color: white;
-  padding: 6rem 0;
+  padding: 8rem 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  position: relative;
+}
+
+.spa-intro::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-salvia), transparent);
 }
 
 .spa-section-title {
-  font-size: 3rem;
+  font-size: 2.8rem;
   font-weight: 300;
-  color: #2d3748;
-  margin-bottom: 1rem;
+  color: #1a202c;
+  margin-bottom: 1.5rem;
   line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .spa-title-accent {
   font-weight: 400;
-  color: #8a9bb2;
+  color: var(--color-salvia);
   display: block;
-  font-size: 1rem;
-  letter-spacing: 2px;
+  font-size: 0.9rem;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
 }
 
-.spa-title-underline {
-  width: 80px;
-  height: 2px;
-  background: linear-gradient(90deg, #8a9bb2, #bac8e0);
+.spa-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   margin-bottom: 2rem;
+  padding: 0 15px;
+}
+
+.spa-lines span:first-child {
+  width: 180px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--color-azzurro), transparent);
+  border-radius: 2px;
+}
+
+.spa-lines span:last-child {
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(142, 182, 182, 0.5), transparent);
+  border-radius: 2px;
 }
 
 .spa-intro-paragraph {
   font-size: 1.1rem;
   color: #4a5568;
   margin-bottom: 1.5rem;
-  line-height: 1.8;
+  line-height: 1.7;
+  font-weight: 350;
 }
 
 .spa-intro-image {
-  border-radius: 12px;
+  position: relative;
   overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-  transform: perspective(1000px) rotateY(-5deg);
-  transition: transform 0.5s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
 }
 
-.spa-intro-image:hover {
-  transform: perspective(1000px) rotateY(0deg);
+.spa-intro-image img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Trattamenti */
+.spa-intro-image:hover img {
+  transform: scale(1.03);
+}
+
+/* Trattamenti Minimal - Cards centrate */
 .spa-treatments {
-  background: linear-gradient(135deg, #f7f9fc 0%, #f0f4f8 100%);
-  padding: 6rem 0;
+  padding: 8rem 0;
+  background-color: #ffffff;
 }
 
 .spa-section-subtitle {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: #718096;
   max-width: 600px;
-  margin: 0 auto;
+  margin: 0 auto 3rem;
+  font-weight: 350;
+  letter-spacing: 0.01em;
+}
+
+.spa-treatments .row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Cambiato da stretch a flex-start */
 }
 
 .spa-treatment-card {
   background: white;
-  border-radius: 16px;
   padding: 2.5rem;
-  height: 100%;
-  cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid #e2e8f0;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px; /* Altezza minima fissa */
+  height: auto; /* Altezza automatica */
+  flex: 1 0 auto; /* Permette alle card di crescere ma non di restringersi */
+  margin-bottom: 1.5rem; /* Spazio tra le card */
+}
+
+.spa-treatment-card.spa-active {
+  min-height: 520px; /* Altezza minima quando espansa */
 }
 
 .spa-treatment-card::before {
@@ -158,47 +213,50 @@
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #8a9bb2, #bac8e0);
-  transform: scaleX(0);
+  width: 4px;
+  height: 100%;
+  background-color: var(--color-azzurro);
+  transform: scaleY(0);
   transition: transform 0.3s ease;
+}
+
+.spa-treatment-card:hover {
+  border-color: var(--color-azzurro);
+  transform: translateY(-4px);
+}
+
+.spa-treatment-card.spa-active {
+  border-color: var(--color-azzurro);
+  background-color: #f8fafc;
 }
 
 .spa-treatment-card.spa-active::before,
 .spa-treatment-card:hover::before {
-  transform: scaleX(1);
-}
-
-.spa-treatment-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-}
-
-.spa-treatment-card.spa-active {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(138, 155, 178, 0.2);
-  border-color: #bac8e0;
+  transform: scaleY(1);
 }
 
 .spa-treatment-icon {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #8a9bb2, #bac8e0);
+  width: 64px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 2rem;
-  color: white;
-  font-size: 2rem;
+  margin: 0 auto 1.5rem;
+  color: var(--color-azzurro);
+  font-size: 1.75rem;
   transition: all 0.3s ease;
+  background: linear-gradient(135deg, rgba(138, 155, 178, 0.1), transparent);
+}
+
+.spa-treatment-card:hover .spa-treatment-icon {
+  color: var(--color-azzurro-dark);
+  transform: scale(1.1);
 }
 
 .spa-treatment-title {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 500;
-  color: #2d3748;
+  color: #1a202c;
   margin-bottom: 1rem;
   text-align: center;
 }
@@ -207,14 +265,58 @@
   color: #718096;
   text-align: center;
   margin-bottom: 1.5rem;
-  font-size: 1rem;
+  font-size: 0.95rem;
   line-height: 1.6;
+  font-weight: 350;
+  flex-grow: 1;
+}
+
+/* Stile per il pulsante "Mostra/Nascondi" con chevron */
+.spa-show-more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.8rem 1.5rem;
+  background-color: transparent;
+  color: var(--color-azzurro);
+  border: 1px solid var(--color-azzurro);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: auto;
+  cursor: pointer;
+}
+
+.spa-show-more-btn:hover {
+  background-color: var(--color-azzurro-dark);
+  color: white;
+  border-color: var(--color-azzurro-dark);
+}
+
+.spa-show-more-btn i {
+  font-size: 0.9rem;
+  transition: transform 0.3s ease;
+}
+
+.spa-treatment-card.spa-active .spa-show-more-btn i {
+  transform: rotate(180deg);
+}
+
+.spa-show-more-btn .chevron-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .spa-treatment-details {
-  animation: spa-slideDown 0.4s ease;
+  animation: spa-slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   padding-top: 1.5rem;
   border-top: 1px solid #e2e8f0;
+  margin-top: 1.5rem;
 }
 
 .spa-detail-item {
@@ -222,38 +324,43 @@
   align-items: center;
   margin-bottom: 0.75rem;
   color: #4a5568;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 350;
 }
 
 .spa-detail-item i {
-  color: #8a9bb2;
+  color: var(--color-salvia);
   width: 20px;
+  font-size: 1.1rem;
 }
 
 .spa-btn-spa-secondary {
   display: inline-flex;
   align-items: center;
-  padding: 0.75rem 1.5rem;
-  background: transparent;
-  color: #8a9bb2;
-  border: 2px solid #bac8e0;
-  border-radius: 50px;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  width: 100%;
   justify-content: center;
+  padding: 0.9rem 1.5rem;
+  background-color: transparent;
+  color: var(--color-azzurro);
+  border: 1px solid var(--color-azzurro);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
 }
 
 .spa-btn-spa-secondary:hover {
-  background: #bac8e0;
+  background-color: var(--color-azzurro-dark);
   color: white;
-  border-color: #bac8e0;
+  border-color: var(--color-azzurro-dark);
 }
 
 @keyframes spa-slideDown {
   from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-15px);
   }
   to {
     opacity: 1;
@@ -261,77 +368,94 @@
   }
 }
 
-/* Strutture */
+/* Strutture Minimal - Cards con margine superiore */
 .spa-facilities {
-  background-color: white;
-  padding: 6rem 0;
+  padding: 8rem 0;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
 }
 
 .spa-facilities-intro {
   font-size: 1.1rem;
   color: #4a5568;
-  line-height: 1.8;
-  margin-bottom: 2rem;
+  line-height: 1.7;
+  margin-bottom: 3rem;
+  font-weight: 350;
+}
+
+.spa-facilities-highlights {
+  margin-top: 2rem;
+}
+
+.spa-facilities .row {
+  margin-top: 2rem;
 }
 
 .spa-facility-item {
   display: flex;
   align-items: flex-start;
-  padding: 1.5rem;
-  background: #f7f9fc;
-  border-radius: 12px;
-  transition: all 0.3s ease;
+  padding: 2rem;
+  background: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   height: 100%;
+  border: 1px solid #e2e8f0;
+  margin-top: 1.5rem;
 }
 
 .spa-facility-item:hover {
-  transform: translateY(-3px);
-  background: white;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+  border-color: var(--color-sage);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
 }
 
 .spa-facility-icon {
-  font-size: 2rem;
-  color: #8a9bb2;
-  margin-right: 1rem;
+  font-size: 1.75rem;
+  color: var(--color-sage);
+  margin-right: 1.5rem;
   flex-shrink: 0;
-  margin-top: 0.25rem;
+  transition: color 0.3s ease;
+}
+
+.spa-facility-item:hover .spa-facility-icon {
+  color: var(--color-salvia);
 }
 
 .spa-facility-item h5 {
-  color: #2d3748;
+  color: #1a202c;
   margin-bottom: 0.5rem;
-  font-weight: 600;
+  font-weight: 500;
+  font-size: 1.1rem;
 }
 
 .spa-facility-item p {
   color: #718096;
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.6;
+  font-weight: 350;
 }
 
-/* Galleria */
+/* Galleria Minimal */
 .spa-gallery {
-  background: linear-gradient(135deg, #f0f4f8 0%, #e8eef6 100%);
-  padding: 6rem 0;
+  padding: 8rem 0;
+  background-color: white;
 }
 
 .spa-gallery-container {
-  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
 }
 
 .spa-gallery-main {
   height: 500px;
   overflow: hidden;
+  position: relative;
 }
 
 .spa-gallery-main img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .spa-gallery-main:hover img {
@@ -350,11 +474,16 @@
   overflow: hidden;
   cursor: pointer;
   border-left: 4px solid transparent;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.spa-gallery-thumb:last-child {
+  border-bottom: none;
 }
 
 .spa-gallery-thumb.spa-active {
-  border-left-color: #8a9bb2;
+  border-left-color: var(--color-azzurro);
 }
 
 .spa-gallery-thumb img {
@@ -365,7 +494,7 @@
 }
 
 .spa-gallery-thumb:hover img {
-  transform: scale(1.1);
+  transform: scale(1.08);
 }
 
 .spa-thumb-overlay {
@@ -374,7 +503,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(138, 155, 178, 0.8);
+  background: rgba(138, 155, 178, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -391,29 +520,59 @@
   font-size: 2rem;
 }
 
-/* Responsive */
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .spa-hero-title {
+    font-size: 5.5rem;
+  }
+  
+  .spa-treatment-card {
+    min-height: 400px;
+  }
+  
+  .spa-treatment-card.spa-active {
+    min-height: 500px;
+  }
+}
+
 @media (max-width: 992px) {
   .spa-hero-title {
-    font-size: 3.5rem;
+    font-size: 4rem;
   }
   
   .spa-section-title {
-    font-size: 2.5rem;
+    font-size: 2.4rem;
+  }
+  
+  .spa-intro,
+  .spa-treatments,
+  .spa-facilities,
+  .spa-gallery {
+    padding: 6rem 0;
+  }
+  
+  .spa-treatment-card {
+    padding: 2rem;
+    min-height: 380px;
+  }
+  
+  .spa-treatment-card.spa-active {
+    min-height: 480px;
+  }
+  
+  .spa-facility-item {
+    margin-top: 1rem;
   }
 }
 
 @media (max-width: 768px) {
   .spa-hero {
-    height: 70vh;
+    height: 80vh;
     background-attachment: scroll;
   }
   
   .spa-hero-title {
-    font-size: 2.8rem;
-  }
-  
-  .spa-hero-subtitle {
-    font-size: 1.1rem;
+    font-size: 3rem;
   }
   
   .spa-section-title {
@@ -421,31 +580,251 @@
   }
   
   .spa-intro-image {
-    transform: none;
-    margin-top: 2rem;
+    margin-top: 3rem;
+  }
+  
+  .spa-treatment-card {
+    padding: 1.75rem;
+    min-height: 360px;
+    margin-bottom: 1rem;
+  }
+  
+  .spa-treatment-card.spa-active {
+    min-height: 460px;
+  }
+  
+  .spa-facility-item {
+    margin-top: 0.75rem;
+    padding: 1.5rem;
   }
   
   .spa-gallery-container {
-    border-radius: 12px;
+    border: none;
+    box-shadow: none;
+  }
+  
+  .spa-gallery-side {
+    height: auto;
+  }
+  
+  .spa-gallery-thumb {
+    height: 200px;
+    border-left: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  
+  .spa-gallery-thumb.spa-active {
+    border-left: none;
+    border-bottom: 2px solid var(--color-azzurro);
   }
 }
 
 @media (max-width: 576px) {
   .spa-hero-title {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
+  }
+  
+  .spa-section-title {
+    font-size: 1.8rem;
   }
   
   .spa-treatment-card {
-    padding: 2rem;
+    padding: 1.5rem;
+    min-height: 340px;
   }
   
-  .spa-treatment-icon {
-    width: 70px;
-    height: 70px;
-    font-size: 1.75rem;
+  .spa-treatment-card.spa-active {
+    min-height: 440px;
   }
   
   .spa-facility-item {
-    padding: 1.25rem;
+    padding: 1.5rem;
+    flex-direction: column;
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+  
+  .spa-facility-icon {
+    margin-right: 0;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+  }
+  
+  .spa-gallery-main {
+    height: 300px;
+  }
+  
+  .spa-gallery-side {
+    height: auto;
+  }
+  
+  .spa-gallery-thumb {
+    height: 150px;
+  }
+}
+
+/* Utilità Bootstrap override */
+.py-5 {
+  padding-top: 3rem !important;
+  padding-bottom: 3rem !important;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem !important;
+}
+
+.mb-5 {
+  margin-bottom: 3rem !important;
+}
+
+.mt-3 {
+  margin-top: 1rem !important;
+}
+
+.mx-auto {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.text-center {
+  text-align: center !important;
+}
+
+.g-4 {
+  gap: 1.5rem !important;
+}
+
+.row {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(-1 * var(--bs-gutter-y));
+  margin-right: calc(-0.5 * var(--bs-gutter-x));
+  margin-left: calc(-0.5 * var(--bs-gutter-x));
+}
+
+.row > * {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-top: var(--bs-gutter-y);
+}
+
+.col-md-6 {
+  flex: 0 0 auto;
+  width: 50%;
+}
+
+.col-lg-4 {
+  flex: 0 0 auto;
+  width: 33.33333333%;
+}
+
+.col-lg-5 {
+  flex: 0 0 auto;
+  width: 41.66666667%;
+}
+
+.col-lg-6 {
+  flex: 0 0 auto;
+  width: 50%;
+}
+
+.col-lg-7 {
+  flex: 0 0 auto;
+  width: 58.33333333%;
+}
+
+.col-md-8 {
+  flex: 0 0 auto;
+  width: 66.66666667%;
+}
+
+.col-md-4 {
+  flex: 0 0 auto;
+  width: 33.33333333%;
+}
+
+@media (max-width: 992px) {
+  .col-lg-4 {
+    width: 50%;
+  }
+  
+  .col-lg-5,
+  .col-lg-6,
+  .col-lg-7 {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .col-md-6 {
+    width: 100%;
+  }
+  
+  .col-lg-4 {
+    width: 100%;
+  }
+  
+  .col-md-8,
+  .col-md-4 {
+    width: 100%;
+  }
+}
+
+/* Effetti di scroll reveal */
+.spa-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.spa-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus states per accessibilità */
+.spa-treatment-card:focus,
+.spa-btn-spa-primary:focus,
+.spa-btn-spa-secondary:focus,
+.spa-show-more-btn:focus {
+  outline: 2px solid var(--color-azzurro);
+  outline-offset: 2px;
+}
+
+/* Fix per immagini */
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+
+.rounded {
+  border-radius: 0.375rem;
+}
+
+/* Aggiungi questo per migliorare la spaziatura su mobile */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .row {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+  }
+  
+  .row > * {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
   }
 }
