@@ -9,7 +9,7 @@
         <meta http-equiv="Pragma" content="no-cache">
         <meta http-equiv="Expires" content="0">
         <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}" type="image/x-icon">
-        <title inertia>Methe Resort</title>
+        <title inertia>{{ config('app.name', 'Methe Resort') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
