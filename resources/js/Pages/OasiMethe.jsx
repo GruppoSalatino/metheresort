@@ -80,8 +80,8 @@ const OasiPage = () => {
   const features = [
     {
       icon: 'bi bi-tree-fill',
-      title: translations.features.villas.title,
-      description: translations.features.villas.description,
+      title: translations.features.garden.title,
+      description: translations.features.garden.description,
       color: 'var(--color-azzurro)'
     },
     {

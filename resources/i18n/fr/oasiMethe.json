@@ -31,9 +31,9 @@
   "features": {
     "title": "Nos Excellences",
     "subtitle": "Découvrez les caractéristiques qui rendent votre expérience unique",
-    "villas": {
-      "title": "Villas Blanches",
-      "description": "Design moderne inspiré de la tradition méditerranéenne"
+    "garden": {
+      "title": "Jardin",
+      "description": "Parcours sensoriels immergés dans la nature"
     },
     "jacuzzi": {
       "title": "Jacuzzis Privés",

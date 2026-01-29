@@ -31,9 +31,9 @@
   "features": {
     "title": "Le Nostre Eccellenze",
     "subtitle": "Scopri le caratteristiche che rendono unica la tua esperienza",
-    "villas": {
+    "garden": {
       "title": "Giardino",
-      "description": "Design moderno ispirato alla tradizione mediterranea"
+      "description": "Percorsi sensoriali immersi nella natura"
     },
     "jacuzzi": {
       "title": "Jacuzzi Private",

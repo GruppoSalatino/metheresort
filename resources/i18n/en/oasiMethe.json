@@ -31,9 +31,9 @@
   "features": {
     "title": "Our Excellences",
     "subtitle": "Discover the features that make your experience unique",
-    "villas": {
-      "title": "White Villas",
-      "description": "Modern design inspired by Mediterranean tradition"
+    "garden": {
+      "title": "Garden",
+      "description": "Sensory pathways immersed in nature"
     },
     "jacuzzi": {
       "title": "Private Jacuzzis",

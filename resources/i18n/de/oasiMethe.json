@@ -31,9 +31,9 @@
   "features": {
     "title": "Unsere Exzellenzen",
     "subtitle": "Entdecken Sie die Merkmale, die Ihr Erlebnis einzigartig machen",
-    "villas": {
-      "title": "Weiße Villen",
-      "description": "Modernes Design inspiriert von mediterraner Tradition"
+    "garden": {
+      "title": "Garten",
+      "description": "Sinneswege eingebettet in die Natur"
     },
     "jacuzzi": {
       "title": "Private Jacuzzis",
