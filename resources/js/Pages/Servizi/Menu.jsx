@@ -244,12 +244,12 @@ const MenuCompleto = () => {
                   <span className="title-decoration"></span>
                 </h2>
                 
-                <div className="row justify-content-center">
+                <div className="row">
                   {section.items.map((item, index) => (
-                    <div key={index} className="col-lg-10 mb-4">
-                      <div className="menu-item-card">
+                    <div key={index} className="col-xxl-6 col-xl-6 col-lg-6 col-md-12 col-sm-12 mb-4">
+                      <div className="menu-item-card h-100">
                         <div className="menu-item-header">
-                          <div>
+                          <div className="flex-grow-1">
                             <h3 className="item-name">{item.name}</h3>
                             <p className="item-english-name">{item.englishName}</p>
                           </div>
