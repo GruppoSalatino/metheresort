@@ -726,7 +726,7 @@ const RistoranteBar = () => {
           <div className="wine-selection-modern mt-5">
             <div className="wine-selection-card-modern">
               <div className="row align-items-center">
-                <div className="col-lg-12 col-xl-7">
+                <div className="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-7 col-xxl-7">
                   <h2 className="section-title-wine mb-4">
                     <span className="title-accent">{translations.wine_selection_accent}</span>
                     {translations.wine_selection_title}
@@ -745,7 +745,7 @@ const RistoranteBar = () => {
                   </div>
                 </div>
                 
-                <div className="col-lg-12 col-xl-5">
+                <div className="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-5 col-xxl-5">
                   <div className="row">
                     {/* Immagine della cantina */}
                     <div className="col-12">
@@ -776,6 +776,19 @@ const RistoranteBar = () => {
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div className="collaboration-section mt-5">
+                    <p className="collaboration-text">
+                      {translations.collaboration_text || "Scopri di più sulla nostra collaborazione con Fabiana Wine Selection visitando il loro sito ufficiale."}
+                      <a 
+                        href="https://www.fabianawines.it/" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="collaboration-link ms-2"
+                      >
+                        Fabiana Wine Selection
+                      </a>
+                    </p>
                   </div>
                 </div>
               </div>

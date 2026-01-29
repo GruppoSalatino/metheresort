@@ -10,7 +10,7 @@
 .oasi-hero {
   position: relative;
   height: 100vh;
-  min-height: 500px;
+  min-height: 700px;
   overflow: hidden;
 }
 
@@ -72,7 +72,7 @@
 }
 
 .oasi-hero-title {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 300;
   line-height: 1.1;
   color: white;
@@ -662,9 +662,18 @@
 }
 
 /* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 2100px) {
+  .oasi-hero {
+    height: 90vh;
+  }
+}
 
 /* Large Desktop (1600px+) */
 @media (min-width: 1600px) {
+  .oasi-hero {
+    height: 60vh;
+  }
+
   .container {
     max-width: 1400px;
   }
@@ -680,6 +689,10 @@
 
 /* Desktop (1200px - 1599px) */
 @media (max-width: 1599px) {
+  .oasi-hero {
+    height: 60vh;
+  }
+
   .description-grid {
     gap: 60px;
   }
@@ -797,8 +810,8 @@
 /* Mobile Landscape (576px - 767px) */
 @media (max-width: 767px) {
   .oasi-hero {
-    height: 80vh;
-    min-height: 400px;
+    height: 50vh;
+    min-height: 200px;
   }
   
   .oasi-hero-content {
@@ -806,11 +819,11 @@
   }
   
   .oasi-hero-title {
-    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-size: 2.5rem;
   }
   
   .oasi-hero-subtitle {
-    font-size: clamp(1rem, 2vw, 1.125rem);
+    font-size: clamp(1.3rem, 2vw, 1.125rem);
   }
   
   .oasi-description {
@@ -895,6 +908,7 @@
   .oasi-hero {
     height: 70vh;
     min-height: 350px;
+    padding: 80px 30px 40px;
   }
   
   .oasi-hero-badge {
@@ -904,6 +918,10 @@
   .oasi-hero-badge span {
     padding: 10px 20px;
     font-size: 12px;
+  }
+
+  .oasi-hero-title {
+    font-size: 2rem;
   }
   
   .description-image-main {
@@ -986,7 +1004,7 @@
 /* Small Mobile (under 375px) */
 @media (max-width: 374px) {
   .oasi-hero {
-    height: 60vh;
+    height: 70vh;
     min-height: 300px;
   }
   

@@ -229,7 +229,7 @@ const OasiPage = () => {
         <div className="oasi-hero-background">
           <div className="oasi-hero-image-single"
             style={{ 
-              backgroundImage: `url(https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&h=1080&fit=crop)`
+              backgroundImage: `url(/images/primitivo.jpg)`
             }}
           />
           <div className="oasi-hero-overlay"></div>

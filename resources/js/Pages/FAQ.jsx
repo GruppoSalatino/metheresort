@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Navbar from "../Components/Navbar";
 import ModalBooking from "../Components/ModalBooking";
 import { Head } from "@inertiajs/react";
@@ -22,17 +22,15 @@ const translationsMap = {
 const FAQPage = () => {
   const [activeIndex, setActiveIndex] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [callBtnHover, setCallBtnHover] = useState(false);
-  const [showPhoneTooltip, setShowPhoneTooltip] = useState(false);
-  const [phoneCopied, setPhoneCopied] = useState(false);
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
   const [copySuccess, setCopySuccess] = useState(null);
+  const [showPhoneTooltip, setShowPhoneTooltip] = useState(false);
   
   const phoneNumber = "+39 327 375 2236";
-  const tooltipRef = useRef(null);
-  const copyButtonRef = useRef(null);
   const copyTimeoutRef = useRef(null);
+  const tooltipRef = useRef(null);
+  const phoneButtonRef = useRef(null);
 
   // SCROLL AUTOMATICO ALL'INIZIO
   useEffect(() => {
@@ -145,52 +143,39 @@ const FAQPage = () => {
     setActiveIndex(activeIndex === index ? null : index);
   };
 
-  const handleCallButtonClick = (e) => {
-    e.preventDefault();
-    setShowPhoneTooltip(!showPhoneTooltip);
-    setPhoneCopied(false);
-    setCopySuccess(null);
-  };
-
-  // FUNZIONE PER CHIAMARE IL NUMERO
-  const handleCallAction = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleCategoryClick = (categoryId) => {
+    setSelectedCategory(categoryId);
+    setActiveIndex(null);
     
-    // Usa il protocollo tel: per avviare la chiamata
-    window.location.href = `tel:${phoneNumber}`;
-    
-    // Chiudi il tooltip dopo l'azione
-    setTimeout(() => {
-      setShowPhoneTooltip(false);
-    }, 500);
+    // Smooth scroll to FAQ items
+    if (categoryId !== "all") {
+      setTimeout(() => {
+        const faqSection = document.querySelector('.faq-items-container');
+        if (faqSection) {
+          faqSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 100);
+    }
   };
 
   // FUNZIONE COPIA NUMERO
   const copyPhoneNumber = async (e) => {
-    e.preventDefault();
-    e.stopPropagation(); // IMPORTANTE: ferma la propagazione dell'evento
+    if (e) e.preventDefault();
     
     try {
-      // Metodo moderno con Clipboard API
       if (navigator.clipboard && window.isSecureContext) {
-        // Usa Clipboard API solo su HTTPS
         await navigator.clipboard.writeText(phoneNumber);
-        setPhoneCopied(true);
-        setCopySuccess(translations.faq_alertCopyNumberSuccess || 'Numero copiato con successo!');
+        setCopySuccess(translations.faq_alertCopyNumberSuccess || 'Numero copiato!');
         
-        // Reset dopo 2 secondi
         if (copyTimeoutRef.current) {
           clearTimeout(copyTimeoutRef.current);
         }
         
         copyTimeoutRef.current = setTimeout(() => {
-          setPhoneCopied(false);
           setCopySuccess(null);
         }, 2000);
         
       } else {
-        // Metodo fallback per HTTP o browser vecchi
         const textArea = document.createElement('textarea');
         textArea.value = phoneNumber;
         textArea.style.position = 'fixed';
@@ -203,35 +188,22 @@ const FAQPage = () => {
         try {
           const successful = document.execCommand('copy');
           if (successful) {
-            setPhoneCopied(true);
-            setCopySuccess(translations.faq_alertCopyNumberSuccess || 'Numero copiato con successo!');
+            setCopySuccess(translations.faq_alertCopyNumberSuccess || 'Numero copiato!');
           } else {
             throw new Error('Copy command failed');
           }
           
-          // Reset dopo 2 secondi
           if (copyTimeoutRef.current) {
             clearTimeout(copyTimeoutRef.current);
           }
           
           copyTimeoutRef.current = setTimeout(() => {
-            setPhoneCopied(false);
             setCopySuccess(null);
           }, 2000);
           
         } catch (err) {
           console.error('Fallback copy failed:', err);
-          setCopySuccess(translations.faq_copyManual || 'Seleziona e copia manualmente');
-          
-          // Seleziona il testo per facilitare la copia manuale
-          const phoneSpan = document.querySelector('.phone-number-display span');
-          if (phoneSpan) {
-            const range = document.createRange();
-            range.selectNodeContents(phoneSpan);
-            const selection = window.getSelection();
-            selection.removeAllRanges();
-            selection.addRange(range);
-          }
+          setCopySuccess(translations.faq_copyManual || 'Copia manualmente');
         } finally {
           document.body.removeChild(textArea);
         }
@@ -242,35 +214,27 @@ const FAQPage = () => {
     }
   };
 
-  const handleClickOutside = (event) => {
-    if (tooltipRef.current && !tooltipRef.current.contains(event.target)) {
-      setShowPhoneTooltip(false);
-      setPhoneCopied(false);
-      setCopySuccess(null);
-    }
-  };
-
-  // Aggiungi listener per click esterno
+  // Chiudi tooltip quando si clicca fuori
   useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        tooltipRef.current && 
+        !tooltipRef.current.contains(event.target) &&
+        phoneButtonRef.current &&
+        !phoneButtonRef.current.contains(event.target)
+      ) {
+        setShowPhoneTooltip(false);
+      }
+    };
+
     if (showPhoneTooltip) {
       document.addEventListener('mousedown', handleClickOutside);
-    } else {
-      document.removeEventListener('mousedown', handleClickOutside);
     }
     
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [showPhoneTooltip]);
-
-  // Cleanup timeout
-  useEffect(() => {
-    return () => {
-      if (copyTimeoutRef.current) {
-        clearTimeout(copyTimeoutRef.current);
-      }
-    };
-  }, []);
 
   const faqData = [
     {
@@ -371,178 +335,150 @@ const FAQPage = () => {
       <ModalBooking />
       <CtaBookingBtn />
 
-      {/* Hero Section */}
-      <section className="faq-hero text-white py-5">
+      {/* Hero Section - Minimal */}
+      <section className="faq-hero">
         <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-8 text-center">
-              <h1 className="display-4 fw-bold mb-3">{translations.faq_heroTitle}</h1>
-              <p className="lead mb-4">{translations.faq_heroSubtitle}</p>
-              <div className="d-flex justify-content-center">
-                <div className="divider"></div>
-              </div>
-            </div>
+          <div className="faq-hero-content">
+            <h1 className="faq-hero-title">{translations.faq_heroTitle}</h1>
+            <p className="faq-hero-subtitle">{translations.faq_heroSubtitle}</p>
+            <div className="faq-hero-divider"></div>
           </div>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="faq-content py-5">
+      <section className="faq-content">
         <div className="container">
-          {/* Category Filters */}
-          <div className="row mb-5">
-            <div className="col-12">
-              <div className="category-filters">
-                <div className="d-flex flex-wrap justify-content-center gap-3">
-                  {categories.map(category => (
-                    <button
-                      key={category.id}
-                      className={`btn ${selectedCategory === category.id ? 'btn-primary' : 'btn-outline-primary'} px-4 py-2`}
-                      onClick={() => {
-                        setSelectedCategory(category.id);
-                        setActiveIndex(null);
-                      }}
-                    >
-                      {category.name}
-                      <span className="badge text-dark ms-2">{category.count}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
+          {/* Category Tabs - Modern */}
+          <div className="category-tabs">
+            <div className="category-tabs-container">
+              {categories.map(category => (
+                <button
+                  key={category.id}
+                  className={`category-tab ${selectedCategory === category.id ? 'active' : ''}`}
+                  onClick={() => handleCategoryClick(category.id)}
+                >
+                  <span className="category-name">{category.name}</span>
+                  <span className="category-count">{category.count}</span>
+                </button>
+              ))}
             </div>
           </div>
 
           {/* FAQ Items */}
-          <div className="row justify-content-center">
-            <div className="col-lg-10">
-              <div className="accordion" id="faqAccordion">
-                {filteredFAQs.map((faq) => (
-                  <div 
-                    key={faq.id} 
-                    className={`accordion-item mb-3 border rounded ${activeIndex === faq.id ? 'active' : ''}`}
+          <div className="faq-items-container">
+            <div className="faq-grid">
+              {filteredFAQs.map((faq) => (
+                <div 
+                  key={faq.id} 
+                  className={`faq-item ${activeIndex === faq.id ? 'active' : ''}`}
+                >
+                  <button
+                    className="faq-question"
+                    onClick={() => toggleFAQ(faq.id)}
+                    aria-expanded={activeIndex === faq.id}
                   >
-                    <h2 className="accordion-header">
-                      <button
-                        className={`accordion-button ${activeIndex === faq.id ? '' : 'collapsed'}`}
-                        type="button"
-                        onClick={() => toggleFAQ(faq.id)}
-                        aria-expanded={activeIndex === faq.id}
-                      >
-                        <i className="bi bi-question-circle-fill question-icon me-3"></i>
-                        <div className="d-flex align-items-center w-100">
-                          <div className="flex-grow-1">
-                            <span className="fw-bold">{faq.question}</span>
-                          </div>
-                        </div>
-                      </button>
-                    </h2>
-                    <div 
-                      className={`accordion-collapse collapse ${activeIndex === faq.id ? 'show' : ''}`}
-                    >
-                      <div className="accordion-body">
-                        <div className="d-flex align-items-start">
-                          <div className="flex-shrink-0 me-3">
-                            <div className="icon-circle text-white">
-                              <i className="fas fa-info-circle"></i>
-                            </div>
-                          </div>
-                          <div className="flex-grow-1">
-                            <p className="mb-0">
-                              {faq.answer}
-                              {faq.hasLink && (
-                                <a 
-                                  href={faq.linkUrl} 
-                                  target="_blank" 
-                                  rel="noopener noreferrer"
-                                  className="google-maps-link"
-                                >
-                                  {faq.linkText}
-                                </a>
-                              )}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
+                    <div className="faq-question-content">
+                      <span className="faq-number">0{faq.id}</span>
+                      <span className="faq-text">{faq.question}</span>
+                    </div>
+                    <div className={`faq-icon ${activeIndex === faq.id ? 'open' : ''}`}>
+                      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4V16M4 10H16" stroke="currentColor" strokeWidth="1.5" 
+                              strokeLinecap="square" className="vertical" />
+                        <path d="M4 10H16" stroke="currentColor" strokeWidth="1.5" 
+                              strokeLinecap="square" className="horizontal" />
+                      </svg>
+                    </div>
+                  </button>
+                  
+                  <div className={`faq-answer ${activeIndex === faq.id ? 'visible' : ''}`}>
+                    <div className="faq-answer-content">
+                      <p>
+                        {faq.answer}
+                        {faq.hasLink && (
+                          <a 
+                            href={faq.linkUrl} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="google-maps-link"
+                          >
+                            {faq.linkText}
+                          </a>
+                        )}
+                      </p>
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ CTA con Tooltip */}
-      <section className="faq-cta py-5 position-relative" style={{ overflow: 'visible' }}>
+      {/* Contact CTA - Minimal */}
+      <section className="faq-contact">
         <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-8 text-center">
-              <div className="faq-cta-content">
-                <h2>{translations.faq_ctaTitle}</h2>
-                <p className="mb-4">{translations.faq_ctaSubtitle}</p>
-                <div className="position-relative d-inline-block">
-                  <button
-                    className="btn btn-light btn-lg faq-cta-btn"
-                    onMouseEnter={() => setCallBtnHover(true)}
-                    onMouseLeave={() => setCallBtnHover(false)}
-                    onClick={handleCallButtonClick}
-                    style={{
-                      transform: callBtnHover ? 'translateY(-15px)' : 'translateY(0)',
-                      transition: 'transform 0.3s ease'
-                    }}
+          <div className="faq-contact-content">
+            <div className="contact-info">
+              <h2>{translations.faq_ctaTitle}</h2>
+              <p className="contact-subtitle">{translations.faq_ctaSubtitle}</p>
+              
+              <div className="contact-actions">
+                <div className="contact-actions-wrapper">
+                  <button 
+                    ref={phoneButtonRef}
+                    className="contact-call-btn"
+                    onClick={() => setShowPhoneTooltip(!showPhoneTooltip)}
                   >
-                    <i className="fas fa-phone me-2"></i> {translations.faq_callNowButton}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="call-icon">
+                      <path d="M22 16.92V19.92C22 20.47 21.55 20.92 21 20.92C11.61 20.92 3.08 12.39 3.08 3C3.08 2.45 3.53 2 4.08 2H7.08C7.63 2 8.08 2.45 8.08 3C8.08 5.85 8.97 8.55 10.54 10.82L9.14 12.22C10.34 13.42 11.78 14.42 13.38 15.18L14.78 13.78C17.05 15.35 19.75 16.24 22.6 16.24C23.15 16.24 23.6 16.69 23.6 17.24L22 16.92Z" 
+                            fill="currentColor"/>
+                    </svg>
+                    {translations.faq_callNowButton}
                   </button>
                   
-                  {/* Tooltip per il numero di telefono */}
                   {showPhoneTooltip && (
-                    <div 
-                      ref={tooltipRef}
-                      className="phone-tooltip"
-                      style={{
-                        position: 'absolute',
-                        top: 'calc(100% + 10px)',
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        zIndex: 9999,
-                        minWidth: '280px'
-                      }}
-                    >
-                      <div className="tooltip-content">
-                        <div className="phone-number-display mb-2">
-                          <i className="me-2"></i>
-                          <span className="fw-bold">{phoneNumber}</span>
+                    <div ref={tooltipRef} className="phone-tooltip">
+                      <div className="phone-display">
+                        <span className="phone-number">{phoneNumber}</span>
+                      </div>
+                      
+                      {copySuccess && (
+                        <div className="copy-feedback">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M20 6L9 17L4 12" stroke="currentColor" strokeWidth="2" 
+                                  strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                          <span>{copySuccess}</span>
                         </div>
-                        {copySuccess && (
-                          <div className={`alert ${phoneCopied ? 'alert-success' : 'alert-info'} alert-sm mb-2 text-center`}>
-                            <small>{copySuccess}</small>
-                          </div>
-                        )}
-                        <div className="d-flex gap-2 justify-content-center">
-                          <button 
-                            className="btn btn-sm"
-                            onClick={handleCallAction}
-                            title="Chiama ora"
-                          >
-                            <i className="fas fa-phone me-1" style={{ color: '#a39375' }}></i> {translations.faq_callButton || "Chiama"}
-                          </button>
-                          <button 
-                            ref={copyButtonRef}
-                            className={`btn btn-sm ${phoneCopied ? 'btn-success' : 'btn-copy'}`}
-                            onClick={copyPhoneNumber}
-                            title="Copia numero"
-                          >
-                            {phoneCopied ? (
-                              <>
-                                <i className="fas fa-check me-1"></i> {translations.faq_copiedButton || "Copiato!"}
-                              </>
-                            ) : (
-                              <>
-                                <i className="fas fa-copy me-1" style={{ color: '#a39375' }}></i> {translations.faq_copyButton || "Copia"}
-                              </>
-                            )}
-                          </button>
-                        </div>
+                      )}
+                      
+                      <div className="tooltip-actions">
+                        <button 
+                          className="tooltip-call-btn"
+                          onClick={() => window.location.href = `tel:${phoneNumber}`}
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 16.92V19.92C22 20.47 21.55 20.92 21 20.92C11.61 20.92 3.08 12.39 3.08 3C3.08 2.45 3.53 2 4.08 2H7.08C7.63 2 8.08 2.45 8.08 3C8.08 5.85 8.97 8.55 10.54 10.82L9.14 12.22C10.34 13.42 11.78 14.42 13.38 15.18L14.78 13.78C17.05 15.35 19.75 16.24 22.6 16.24C23.15 16.24 23.6 16.69 23.6 17.24L22 16.92Z" 
+                                  fill="currentColor"/>
+                          </svg>
+                          {translations.faq_callButton}
+                        </button>
+                        
+                        <button 
+                          className="tooltip-copy-btn"
+                          onClick={copyPhoneNumber}
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" 
+                                  strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                            <path d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5" 
+                                  stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" 
+                                  strokeLinejoin="round"/>
+                          </svg>
+                          {translations.faq_copyButton}
+                        </button>
                       </div>
                     </div>
                   )}

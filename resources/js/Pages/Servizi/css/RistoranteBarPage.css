@@ -1034,7 +1034,6 @@
 
 .wine-stats-modern {
   display: flex;
-  gap: 4rem;
   margin-bottom: 4rem;
   flex-wrap: wrap;
   justify-content: center;
@@ -1076,6 +1075,21 @@
   letter-spacing: 2px;
   font-weight: 400;
   font-family: 'Playfair Display', serif;
+}
+
+.collaboration-text{
+  font-size: 1rem;
+  color: rgba(198, 189, 177, 0.9);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+  font-weight: 300;
+}
+
+.collaboration-text a {
+  text-decoration: none;
+  color: var(--color-sage);
 }
 
 .bar-section-modern .wine-image {
@@ -1474,7 +1488,7 @@
   .dish-card-modern,
   .cocktail-simple-card {
     padding: 1.5rem;
-  }
+  }  
   
   .wine-selection-card-modern {
     padding: 4rem;
@@ -1556,8 +1570,8 @@
   }
   
   .hero-buttons {
-    flex-direction: column;
-    gap: 1rem;
+    align-items: center;
+    justify-content: center;
   }
   
   .btn-hero {
@@ -1621,6 +1635,10 @@
 }
 
 @media (max-width: 576px) {
+  .restaurant-hero {
+    height: 80vh;
+  }
+
   .hero-title {
     font-size: 2.5rem;
   }
@@ -1632,6 +1650,11 @@
   .section-title,
   .section-title-wine {
     font-size: 2rem;
+  }
+
+  .hero-buttons {
+    align-items: center;
+    justify-content: center;
   }
   
   .title-accent {

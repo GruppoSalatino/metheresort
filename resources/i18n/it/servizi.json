@@ -59,7 +59,9 @@
   "placeholders": {
     "poster": "Locandina non disponibile",
     "image": "Immagine non disponibile",
+    "no_title": "Evento senza titolo",
     "no_description": "Nessuna descrizione disponibile",
+    "location": "Luogo non specificato",
     "undefined": "Da definire"
   },
   "messages": {

@@ -4,7 +4,7 @@
   },
   "hero": {
     "title": "Events at Methe Resort",
-    "subtitle": "Discover our exclusive events: concerts, tastings, workshops and much more in the heart of Apulia"
+    "subtitle": "Discover our exclusive events: concerts, tastings, workshops and much more in the heart of Puglia"
   },
   "sections": {
     "upcoming_events": {
@@ -35,7 +35,7 @@
     "today": "Today",
     "tomorrow": "Tomorrow",
     "coming_soon": "Coming Soon",
-    "upcoming_soon": "Upcoming"
+    "upcoming_soon": "Upcoming Soon"
   },
   "event_types": {
     "concert": "Concert",
@@ -59,7 +59,9 @@
   "placeholders": {
     "poster": "Poster not available",
     "image": "Image not available",
+    "no_title": "Event without title",
     "no_description": "No description available",
+    "location": "Location not specified",
     "undefined": "To be defined"
   },
   "messages": {
@@ -80,20 +82,20 @@
     "items": [
       {
         "icon": "bi-calendar-check",
-        "title": "Booking",
-        "text": "Booking in advance is recommended for our events, especially for those with limited seats."
+        "title": "Reservation",
+        "text": "To participate in our events, advance booking is recommended, especially for events with limited capacity."
       },
       {
         "icon": "bi-bell",
         "title": "Updates",
-        "text": "Subscribe to our newsletter to receive all the news about upcoming events in advance."
+        "text": "Subscribe to our newsletter to receive all news about upcoming events in advance."
       }
     ],
     "note": "For more information about events or special requests, contact us directly."
   },
-  "toast_no_date": "This event does not have a defined date!",
-  "toast_gallery_soon": "The past events gallery will be available soon!",
-  "toast_all_events_soon": "The complete past events gallery will be available soon!",
+  "toast_no_date": "This event doesn't have a defined date!",
+  "toast_gallery_soon": "The gallery of past events will be available soon!",
+  "toast_all_events_soon": "The complete gallery of past events will be available soon!",
   "date_undefined": "Date to be defined",
   
   "ristorante_page_title": "Methe Resort - Restaurant & Bar",

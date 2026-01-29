@@ -35502,3 +35502,242 @@ Did you mean this?
 [2026-01-27 22:33:51] local.INFO: Eventi caricati per pagina pubblica {"total":0,"pubblicati":0,"in_arrivo":0,"lista_titoli":[]} 
 [2026-01-28 12:28:36] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-28"} 
 [2026-01-28 12:28:38] local.INFO: Eventi caricati per pagina pubblica {"total":0,"pubblicati":0,"in_arrivo":0,"lista_titoli":[]} 
+[2026-01-29 08:28:38] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 08:28:40] local.INFO: Eventi caricati per pagina pubblica {"total":0,"pubblicati":0,"in_arrivo":0,"lista_titoli":[]} 
+[2026-01-29 09:28:23] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:28:23.573133Z"} 
+[2026-01-29 09:28:53] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:28:53.473905Z"} 
+[2026-01-29 09:29:23] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:29:23.658442Z"} 
+[2026-01-29 09:29:53] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:29:53.462608Z"} 
+[2026-01-29 09:30:23] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:30:23.663897Z"} 
+[2026-01-29 09:30:53] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:30:53.527687Z"} 
+[2026-01-29 09:30:54] local.INFO: Creazione nuovo evento {"request":{"title":"Concerto","description":"Concerto con Pianoforte & Violino. 
+
+€25 con calice e aperitivo","status":"pubblicato","date":"2025-08-24","time":"19:39","location":"Via Enrico Galvaligi, 74020 Lizzan (TA)","type":"concerto","max_attendees":"100","price":"25","is_featured":"0","create_poster":"0","poster_id":null,"image":{"Illuminate\\Http\\UploadedFile":"C:\\xampp\\tmp\\php7CC1.tmp"}},"files":true} 
+[2026-01-29 09:30:54] local.INFO: Evento pubblicato, impostato published_at {"published_at":"2026-01-29 09:30:54"} 
+[2026-01-29 09:30:54] local.INFO: Caricamento immagine evento {"original_name":"24-08-2025.jpeg","size":320769,"mime":"image/jpeg"} 
+[2026-01-29 09:30:54] local.INFO: Immagine salvata con successo {"file_name":"24-08-2025-697b1abe69003.jpeg"} 
+[2026-01-29 09:30:54] local.INFO: Evento creato con successo {"event_id":1,"status":"pubblicato"} 
+[2026-01-29 09:30:55] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:30:55.576738Z"} 
+[2026-01-29 09:31:00] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 09:31:00] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 09:31:00] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 09:31:26] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:31:26.381716Z"} 
+[2026-01-29 09:31:56] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:31:56.535508Z"} 
+[2026-01-29 09:32:26] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:32:26.376759Z"} 
+[2026-01-29 09:32:56] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:32:56.679909Z"} 
+[2026-01-29 09:33:26] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:33:26.682334Z"} 
+[2026-01-29 09:33:57] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:33:57.054359Z"} 
+[2026-01-29 09:34:47] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:34:47.561880Z"} 
+[2026-01-29 09:34:55] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:34:55.887998Z"} 
+[2026-01-29 09:35:25] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:35:25.658737Z"} 
+[2026-01-29 09:35:55] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:35:55.647811Z"} 
+[2026-01-29 09:36:25] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:36:25.641681Z"} 
+[2026-01-29 09:36:55] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:36:55.764234Z"} 
+[2026-01-29 09:38:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:38:07.646690Z"} 
+[2026-01-29 09:39:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:39:07.361944Z"} 
+[2026-01-29 09:40:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:40:07.530142Z"} 
+[2026-01-29 09:41:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:41:07.381773Z"} 
+[2026-01-29 09:42:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:42:07.027397Z"} 
+[2026-01-29 09:43:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:43:07.577737Z"} 
+[2026-01-29 09:44:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:44:07.551633Z"} 
+[2026-01-29 09:45:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:45:07.672153Z"} 
+[2026-01-29 09:46:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:46:07.664197Z"} 
+[2026-01-29 09:47:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:47:07.871601Z"} 
+[2026-01-29 09:48:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:48:07.556298Z"} 
+[2026-01-29 09:49:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:49:07.847514Z"} 
+[2026-01-29 09:50:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:50:07.687977Z"} 
+[2026-01-29 09:51:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:51:07.536926Z"} 
+[2026-01-29 09:51:51] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:51:51.818245Z"} 
+[2026-01-29 09:51:53] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 09:51:53] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 09:51:53] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 09:51:56] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:51:56.045657Z"} 
+[2026-01-29 09:52:25] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:52:25.705215Z"} 
+[2026-01-29 09:52:41] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 09:52:41] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 09:52:41] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 09:53:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:53:07.080594Z"} 
+[2026-01-29 09:54:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:54:07.489026Z"} 
+[2026-01-29 09:54:55] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 09:54:55] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 09:54:55] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 09:55:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:55:07.528353Z"} 
+[2026-01-29 09:55:15] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 09:55:15] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 09:55:15] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 09:55:50] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 09:55:50] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 09:55:50] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 09:56:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:56:07.571517Z"} 
+[2026-01-29 09:57:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:57:07.676753Z"} 
+[2026-01-29 09:58:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:58:07.462634Z"} 
+[2026-01-29 09:59:00] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:58:59.884220Z"} 
+[2026-01-29 09:59:02] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:59:02.419666Z"} 
+[2026-01-29 09:59:25] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:59:25.790144Z"} 
+[2026-01-29 09:59:33] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 09:59:34] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 09:59:34] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 09:59:56] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T08:59:56.335938Z"} 
+[2026-01-29 10:00:25] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:00:25.783379Z"} 
+[2026-01-29 10:00:45] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:00:45] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:00:45] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:01:01] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:01:01] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:01:01] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:01:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:01:07.135447Z"} 
+[2026-01-29 10:01:12] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:01:12] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:01:12] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:02:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:02:07.807319Z"} 
+[2026-01-29 10:03:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:03:08.443743Z"} 
+[2026-01-29 10:04:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:04:07.449502Z"} 
+[2026-01-29 10:05:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:05:07.163263Z"} 
+[2026-01-29 10:06:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:06:07.868593Z"} 
+[2026-01-29 10:07:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:07:07.732040Z"} 
+[2026-01-29 10:07:35] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:07:35] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:07:35] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:08:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:08:08.051210Z"} 
+[2026-01-29 10:09:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:09:07.652293Z"} 
+[2026-01-29 10:10:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:10:07.542325Z"} 
+[2026-01-29 10:11:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:11:07.901873Z"} 
+[2026-01-29 10:12:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:12:07.844711Z"} 
+[2026-01-29 10:13:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:13:07.544746Z"} 
+[2026-01-29 10:14:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:14:07.779785Z"} 
+[2026-01-29 10:15:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:15:07.154589Z"} 
+[2026-01-29 10:16:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:16:07.424332Z"} 
+[2026-01-29 10:17:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:17:07.705740Z"} 
+[2026-01-29 10:18:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:18:07.618775Z"} 
+[2026-01-29 10:19:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:19:07.383288Z"} 
+[2026-01-29 10:19:13] local.INFO: Aggiornamento evento {"event_id":1,"request":{"title":"Concerto","description":"Concerto con Pianoforte & Violino. 
+
+€25 con calice e aperitivo","status":"in_arrivo","date":"2025-08-24","time":"19:39","location":"Via Enrico Galvaligi, 74020 Lizzan (TA)","type":"concerto","max_attendees":"100","price":"25.00","is_featured":"0","create_poster":"0","poster_id":null},"has_image":false,"old_status":"pubblicato","new_status":"in_arrivo"} 
+[2026-01-29 10:19:15] local.INFO: Gestione published_at {"old_status":"pubblicato","new_status":"in_arrivo","current_published_at":"2026-01-29 09:30:54"} 
+[2026-01-29 10:19:15] local.INFO: Rimosso published_at: evento non più pubblicato  
+[2026-01-29 10:19:15] local.INFO: Evento aggiornato con successo {"event_id":1,"new_status":"in_arrivo","published_at":null,"is_featured":false} 
+[2026-01-29 10:19:16] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:19:16.691948Z"} 
+[2026-01-29 10:19:22] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:19:22] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"in_arrivo","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:19:22] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":0,"in_arrivo":1,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:19:46] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:19:46.727824Z"} 
+[2026-01-29 10:20:17] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:20:17.369780Z"} 
+[2026-01-29 10:20:47] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:20:46.971490Z"} 
+[2026-01-29 10:21:17] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:21:17.221020Z"} 
+[2026-01-29 10:21:46] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:21:46.731118Z"} 
+[2026-01-29 10:22:17] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:22:17.136049Z"} 
+[2026-01-29 10:23:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:23:08.036429Z"} 
+[2026-01-29 10:24:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:24:07.733000Z"} 
+[2026-01-29 10:25:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:25:07.801827Z"} 
+[2026-01-29 10:26:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:26:07.233269Z"} 
+[2026-01-29 10:27:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:27:07.994700Z"} 
+[2026-01-29 10:28:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:28:08.174991Z"} 
+[2026-01-29 10:29:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:29:08.038562Z"} 
+[2026-01-29 10:30:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:30:08.032925Z"} 
+[2026-01-29 10:31:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:31:07.622850Z"} 
+[2026-01-29 10:32:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:32:07.904873Z"} 
+[2026-01-29 10:33:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:33:07.692328Z"} 
+[2026-01-29 10:34:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:34:07.350090Z"} 
+[2026-01-29 10:35:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:35:07.955872Z"} 
+[2026-01-29 10:36:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:36:08.257118Z"} 
+[2026-01-29 10:37:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:37:07.939784Z"} 
+[2026-01-29 10:38:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:38:07.941036Z"} 
+[2026-01-29 10:39:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:39:08.101011Z"} 
+[2026-01-29 10:39:14] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:39:14] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"in_arrivo","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:39:14] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":0,"in_arrivo":1,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:39:14] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:39:15] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"in_arrivo","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:39:15] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":0,"in_arrivo":1,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:39:54] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:39:54] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"in_arrivo","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:39:54] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":0,"in_arrivo":1,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:39:54] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:39:55] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"in_arrivo","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:39:55] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":0,"in_arrivo":1,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:39:55] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:39:55] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"in_arrivo","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:39:55] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":0,"in_arrivo":1,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:40:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:40:08.094910Z"} 
+[2026-01-29 10:41:05] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:41:09] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"in_arrivo","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:41:09] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":0,"in_arrivo":1,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:41:18] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:41:18.877520Z"} 
+[2026-01-29 10:41:24] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:41:24] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"in_arrivo","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:41:24] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":0,"in_arrivo":1,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:41:24] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:41:24] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"in_arrivo","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:41:24] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":0,"in_arrivo":1,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:42:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:42:08.516579Z"} 
+[2026-01-29 10:43:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:43:07.993542Z"} 
+[2026-01-29 10:44:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:44:08.100102Z"} 
+[2026-01-29 10:45:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:45:07.764748Z"} 
+[2026-01-29 10:46:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:46:08.191141Z"} 
+[2026-01-29 10:47:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:47:07.655892Z"} 
+[2026-01-29 10:48:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:48:07.631861Z"} 
+[2026-01-29 10:49:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:49:07.864592Z"} 
+[2026-01-29 10:50:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:50:07.108953Z"} 
+[2026-01-29 10:51:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:51:07.757337Z"} 
+[2026-01-29 10:52:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:52:07.673459Z"} 
+[2026-01-29 10:53:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:53:07.938164Z"} 
+[2026-01-29 10:54:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:54:07.998559Z"} 
+[2026-01-29 10:55:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:55:07.539139Z"} 
+[2026-01-29 10:55:55] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:55:55.105400Z"} 
+[2026-01-29 10:55:59] local.INFO: Aggiornamento evento {"event_id":1,"request":{"title":"Concerto","description":"Concerto con Pianoforte & Violino. 
+
+€25 con calice e aperitivo","status":"pubblicato","date":"2025-08-24","time":"19:39","location":"Via Enrico Galvaligi, 74020 Lizzan (TA)","type":"concerto","max_attendees":"100","price":"25.00","is_featured":"0","create_poster":"0","poster_id":null},"has_image":false,"old_status":"in_arrivo","new_status":"pubblicato"} 
+[2026-01-29 10:56:01] local.INFO: Gestione published_at {"old_status":"in_arrivo","new_status":"pubblicato","current_published_at":null} 
+[2026-01-29 10:56:01] local.INFO: Impostato published_at: nuovo evento pubblicato {"published_at":"2026-01-29 10:56:01"} 
+[2026-01-29 10:56:01] local.INFO: Evento aggiornato con successo {"event_id":1,"new_status":"pubblicato","published_at":"2026-01-29 10:56:01","is_featured":false} 
+[2026-01-29 10:56:03] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:56:03.452429Z"} 
+[2026-01-29 10:56:05] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 10:56:05] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 10:56:05] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 10:56:33] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:56:33.695761Z"} 
+[2026-01-29 10:57:04] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:57:04.438216Z"} 
+[2026-01-29 10:57:34] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:57:33.985091Z"} 
+[2026-01-29 10:58:04] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:58:04.098391Z"} 
+[2026-01-29 10:58:33] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:58:33.759808Z"} 
+[2026-01-29 10:59:04] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T09:59:04.145621Z"} 
+[2026-01-29 11:00:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:00:08.017822Z"} 
+[2026-01-29 11:01:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:01:08.093513Z"} 
+[2026-01-29 11:02:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:02:07.932781Z"} 
+[2026-01-29 11:03:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:03:08.738398Z"} 
+[2026-01-29 11:04:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:04:07.845882Z"} 
+[2026-01-29 11:05:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:05:07.995626Z"} 
+[2026-01-29 11:06:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:06:08.013576Z"} 
+[2026-01-29 11:07:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:07:08.471362Z"} 
+[2026-01-29 11:08:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:08:08.369320Z"} 
+[2026-01-29 11:09:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:09:08.351390Z"} 
+[2026-01-29 11:10:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:10:08.006977Z"} 
+[2026-01-29 11:11:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:11:08.514489Z"} 
+[2026-01-29 11:12:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:12:08.497094Z"} 
+[2026-01-29 11:13:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:13:08.047738Z"} 
+[2026-01-29 11:14:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:14:08.269231Z"} 
+[2026-01-29 11:15:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:15:08.077638Z"} 
+[2026-01-29 11:15:49] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:15:49.625404Z"} 
+[2026-01-29 11:16:04] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:16:04.314039Z"} 
+[2026-01-29 11:16:33] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:16:33.848820Z"} 
+[2026-01-29 11:17:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:17:07.714893Z"} 
+[2026-01-29 11:18:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:18:08.664794Z"} 
+[2026-01-29 11:19:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:19:08.677393Z"} 
+[2026-01-29 11:20:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:20:08.644637Z"} 
+[2026-01-29 11:21:08] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 11:21:08] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 11:21:08] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 11:21:10] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:21:10.537258Z"} 
+[2026-01-29 11:22:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:22:08.640383Z"} 
+[2026-01-29 11:23:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:23:08.156934Z"} 
+[2026-01-29 11:23:54] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-29"} 
+[2026-01-29 11:23:55] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-29 11:23:55] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-29 11:24:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:24:07.975526Z"} 
+[2026-01-29 11:25:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:25:08.251433Z"} 
+[2026-01-29 11:26:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:26:08.433998Z"} 
+[2026-01-29 11:27:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:27:08.116860Z"} 
+[2026-01-29 11:28:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:28:08.508066Z"} 
+[2026-01-29 11:29:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:29:08.604855Z"} 
+[2026-01-29 11:30:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:30:08.385992Z"} 
+[2026-01-29 11:31:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:31:07.511904Z"} 
+[2026-01-29 11:32:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:32:08.561397Z"} 

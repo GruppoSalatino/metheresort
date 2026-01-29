@@ -313,7 +313,7 @@ const ContattiPage = () => {
           type: "hours"
         },
         {
-          icon: "fas fa-whatsapp",
+          icon: "fa-brands fa-whatsapp",
           title: translations.whatsappTitle,
           content: "327 375 2236",
           type: "whatsapp"

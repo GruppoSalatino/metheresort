@@ -14,6 +14,9 @@ import enServizi from "../../../i18n/en/servizi.json";
 import frServizi from "../../../i18n/fr/servizi.json";
 import deServizi from "../../../i18n/de/servizi.json";
 
+// Import hook traduzione automatica
+import useAutoTranslate from '../../hooks/useAutoTranslate';
+
 const translationsMap = { it: itServizi, en: enServizi, fr: frServizi, de: deServizi };
 
 const Eventi = () => {
@@ -22,6 +25,33 @@ const Eventi = () => {
   
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
+  
+  // Mappa delle lingue per API traduzione
+  const languageCodes = {
+    it: 'it',
+    en: 'en',
+    fr: 'fr',
+    de: 'de'
+  };
+  
+  // Componente per testo tradotto
+  const TranslatedText = ({ text, className = '' }) => {
+    const { translatedText, isTranslating } = useAutoTranslate(
+      text, 
+      'it', // lingua sorgente (i tuoi dati sono in italiano)
+      languageCodes[currentLocale] || 'it' // lingua destinazione
+    );
+    
+    if (isTranslating) {
+      return (
+        <span className={`${className} placeholder-glow`}>
+          <span className="placeholder col-12"></span>
+        </span>
+      );
+    }
+    
+    return <span className={className}>{translatedText || text}</span>;
+  };
   
   // Funzione per ottenere la data di oggi (gennaio 2026)
   const getToday = () => {
@@ -131,10 +161,11 @@ const Eventi = () => {
       return;
     }
     
+    // Usa il titolo e descrizione originali per il calendario
     const eventDate = new Date(event.date);
     const eventDateStr = eventDate.toISOString().replace(/-|:|\.\d+/g, '');
     
-    const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${eventDateStr}/${eventDateStr}&details=${encodeURIComponent(event.description || '')}&location=${encodeURIComponent(event.location || '')}`;
+    const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title || translations.placeholders.no_title)}&dates=${eventDateStr}/${eventDateStr}&details=${encodeURIComponent(event.description || translations.placeholders.no_description)}&location=${encodeURIComponent(event.location || translations.placeholders.location)}`;
     
     window.open(googleCalendarUrl, '_blank');
   };
@@ -335,7 +366,7 @@ const Eventi = () => {
 
   return (
     <div className="eventi-page">
-      <Head title={`${translations.meta.title} - Methe Resort`} />
+      <Head title="Methe Resort - Eventi" />
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
@@ -377,7 +408,7 @@ const Eventi = () => {
                               {event.image_url || event.poster_url ? (
                                 <img 
                                   src={event.image_url || event.poster_url} 
-                                  alt={event.title}
+                                  alt={event.title || translations.placeholders.no_title}
                                   className="img-fluid h-100 w-100"
                                   style={{ objectFit: 'cover' }}
                                   onError={(e) => {
@@ -409,18 +440,26 @@ const Eventi = () => {
                                 </span>
                               </div>
                               
-                              <h3 className="eventi-upcoming-title mb-2">{event.title}</h3>
+                              <h3 className="eventi-upcoming-title mb-2">
+                                <TranslatedText text={event.title || translations.placeholders.no_title} />
+                              </h3>
                               
                               <div className="eventi-upcoming-type mb-3">
                                 <i className={`bi ${getEventIcon(event.type)} me-1`} 
                                    style={{ color: getEventIconColor(event.type) }}></i>
-                                <span>{getEventTypeLabel(event)}</span>
+                                <span><TranslatedText text={getEventTypeLabel(event)} /></span>
                               </div>
                               
                               <p className="eventi-upcoming-desc flex-grow-1">
-                                {event.description && event.description.length > 120 
-                                  ? `${event.description.substring(0, 120)}...` 
-                                  : event.description || translations.placeholders.no_description}
+                                {event.description ? (
+                                  <TranslatedText 
+                                    text={event.description.length > 120 
+                                      ? `${event.description.substring(0, 120)}...` 
+                                      : event.description}
+                                  />
+                                ) : (
+                                  translations.placeholders.no_description
+                                )}
                               </p>
                               
                               <div className="eventi-upcoming-details mt-3 pt-3 border-top">
@@ -431,7 +470,9 @@ const Eventi = () => {
                                   </div>
                                   <div className="col-6">
                                     <small className="text-muted d-block">{translations.events_labels.location}</small>
-                                    <span className="fw-medium">{event.location || translations.placeholders.undefined}</span>
+                                    <span className="fw-medium">
+                                      <TranslatedText text={event.location || translations.placeholders.location} />
+                                    </span>
                                   </div>
                                 </div>
                               </div>
@@ -482,7 +523,7 @@ const Eventi = () => {
                           {event.image_url || event.poster_url ? (
                             <img 
                               src={event.image_url || event.poster_url} 
-                              alt={event.title}
+                              alt={event.title || translations.placeholders.no_title}
                               className="img-fluid h-100 w-100"
                               style={{ objectFit: 'cover' }}
                               onError={(e) => {
@@ -520,11 +561,13 @@ const Eventi = () => {
                             </span>
                             <span className="eventi-type-badge">
                               <i className={`bi ${getEventIcon(event.type)} me-1`}></i>
-                              {getEventTypeLabel(event)}
+                              <TranslatedText text={getEventTypeLabel(event)} />
                             </span>
                           </div>
                           
-                          <h3 className="eventi-published-title mb-2">{event.title}</h3>
+                          <h3 className="eventi-published-title mb-2">
+                            <TranslatedText text={event.title || translations.placeholders.no_title} />
+                          </h3>
                           
                           <div className="eventi-published-details flex-grow-1">
                             <div className="mb-2">
@@ -537,7 +580,8 @@ const Eventi = () => {
                             </div>
                             <div className="mb-2">
                               <i className="bi bi-geo-alt me-2"></i>
-                              <strong>{translations.events_labels.location}:</strong> {event.location}
+                              <strong>{translations.events_labels.location}:</strong> 
+                              <TranslatedText text={event.location || translations.placeholders.location} />
                             </div>
                             {event.price > 0 ? (
                               <div className="mb-2">
@@ -621,83 +665,94 @@ const Eventi = () => {
                 
                 <div className="row">
                   {sortedPastEvents.slice(0, 6).map((event) => (
-                    <div key={`past-${event.id}`} className="col-md-4 mb-4">
-                      <div className="eventi-past-card">
-                        {/* Immagine */}
-                        <div className="eventi-past-image">
-                          {event.image_url || event.poster_url ? (
-                            <img 
-                              src={event.image_url || event.poster_url} 
-                              alt={event.title}
-                              className="img-fluid"
-                              onError={(e) => {
-                                e.target.onerror = null;
-                                e.target.style.display = 'none';
-                                e.target.parentElement.innerHTML = `
-                                  <div class="eventi-past-placeholder d-flex flex-column align-items-center justify-content-center">
-                                    <i class="${getEventIcon(event.type)} fs-1"></i>
-                                    <small class="mt-2">${translations.placeholders.image}</small>
-                                  </div>
-                                `;
-                              }}
-                            />
-                          ) : (
-                            <div className="eventi-past-placeholder d-flex flex-column align-items-center justify-content-center">
-                              <i className={getEventIcon(event.type)}></i>
-                              <small className="mt-2">{translations.placeholders.image}</small>
-                            </div>
-                          )}
-                          <div className="eventi-past-overlay">
-                            <span className={`eventi-badge ${getEventBadgeColor(event)}`}>
-                              {getTimePassedText(event.date)}
-                            </span>
-                          </div>
-                        </div>
-                        
-                        {/* Contenuto */}
-                        <div className="eventi-past-content p-3">
-                          <div className="d-flex justify-content-between align-items-start mb-2">
-                            <span className="eventi-past-date text-muted">
-                              <i className="bi bi-calendar-date me-1"></i>
-                              {formatEventDate(event.date)}
-                            </span>
-                            <span className="eventi-type-badge">
-                              <i className={`bi ${getEventIcon(event.type)} me-1`}></i>
-                              {getEventTypeLabel(event)}
-                            </span>
-                          </div>
-                          
-                          <h4 className="eventi-past-title mb-2">{event.title}</h4>
-                          
-                          <p className="eventi-past-desc">
-                            {event.description && event.description.length > 100 
-                              ? `${event.description.substring(0, 100)}...` 
-                              : event.description || translations.placeholders.no_description}
-                          </p>
-                          
-                          <div className="eventi-past-details">
-                            <div className="mb-1">
-                              <i className="bi bi-geo-alt me-1"></i>
-                              <small>{event.location}</small>
-                            </div>
-                            {event.price > 0 && (
-                              <div className="mb-1">
-                                <i className="bi bi-tag me-1"></i>
-                                <small>€ {Number(event.price).toFixed(2)}</small>
+                    <div key={`past-${event.id}`} className="col-md-6 col-lg-4 mb-4">
+                      <div className="eventi-past-card h-100">
+                        <div className="row g-0 h-100">
+                          {/* Immagine a sinistra */}
+                          <div className="col-4">
+                            <div className="eventi-past-image h-100 position-relative">
+                              {event.image_url || event.poster_url ? (
+                                <img 
+                                  src={event.image_url || event.poster_url} 
+                                  alt={event.title || translations.placeholders.no_title}
+                                  className="img-fluid h-100 w-100"
+                                  style={{objectFit: 'cover'}}
+                                  onError={(e) => {
+                                    e.target.onerror = null;
+                                    e.target.style.display = 'none';
+                                    e.target.parentElement.innerHTML = `
+                                      <div class="eventi-past-placeholder d-flex flex-column align-items-center justify-content-center h-100 w-100">
+                                        <i class="${getEventIcon(event.type)} fs-4"></i>
+                                        <small class="mt-1">${translations.placeholders.image}</small>
+                                      </div>
+                                    `;
+                                  }}
+                                />
+                              ) : (
+                                <div className="eventi-past-placeholder d-flex flex-column align-items-center justify-content-center h-100 w-100">
+                                  <i className={getEventIcon(event.type)}></i>
+                                  <small className="mt-1">{translations.placeholders.image}</small>
+                                </div>
+                              )}
+                              {/* Badge temporale */}
+                              <div className="eventi-past-overlay">
+                                <span className={`eventi-badge ${getEventBadgeColor(event)}`}>
+                                  {getTimePassedText(event.date)}
+                                </span>
                               </div>
-                            )}
+                            </div>
                           </div>
                           
-                          <button 
-                            className="btn btn-view-details btn-sm w-100 mt-3"
-                            onClick={() => toast.info(translations.toast_gallery_soon, {
-                              position: "top-right",
-                              autoClose: 3000,
-                            })}
-                          >
-                            <i className="bi bi-images me-1"></i>
-                            {translations.buttons.view_gallery}
-                          </button>
+                          {/* Contenuto a destra */}
+                          <div className="col-8">
+                            <div className="eventi-past-content h-100 p-3 d-flex flex-column">
+                              {/* Intestazione con data e tipo */}
+                              <div className="d-flex justify-content-between align-items-start mb-2">
+                                <span className="eventi-past-date text-muted">
+                                  <i className="bi bi-calendar-date me-1"></i>
+                                  {formatEventDate(event.date)}
+                                </span>
+                                <span className="eventi-type-badge">
+                                  <i className={`bi ${getEventIcon(event.type)} me-1`}></i>
+                                  <TranslatedText text={getEventTypeLabel(event)} />
+                                </span>
+                              </div>
+                              
+                              {/* Titolo */}
+                              <h4 className="eventi-past-title mb-2">
+                                <TranslatedText text={event.title || translations.placeholders.no_title} />
+                              </h4>
+                              
+                              {/* Descrizione */}
+                              <p className="eventi-past-desc flex-grow-1 mb-2">
+                                {event.description ? (
+                                  <TranslatedText 
+                                    text={event.description.length > 80 
+                                      ? `${event.description.substring(0, 80)}...` 
+                                      : event.description}
+                                  />
+                                ) : (
+                                  translations.placeholders.no_description
+                                )}
+                              </p>
+                              
+                              {/* Dettagli */}
+                              <div className="eventi-past-details mt-auto">
+                                <div className="mb-1">
+                                  <i className="bi bi-geo-alt me-1"></i>
+                                  <small>
+                                    <TranslatedText text={event.location || translations.placeholders.location} />
+                                  </small>
+                                </div>
+                                {event.price > 0 && (
+                                  <div className="mb-1">
+                                    <i className="bi bi-tag me-1"></i>
+                                    <small>€ {Number(event.price).toFixed(2)}</small>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
