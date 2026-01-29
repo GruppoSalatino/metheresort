@@ -23,7 +23,7 @@ function Services({ translations: initialTranslations }) {
                     {/* Servizio 1 */}
                     <div className="service-item">
                         <div className="service-icon">
-                            <i class="bi bi-award" style={{fontSize: '40px', color: '#B2AC88'}}></i>
+                            <i className="bi bi-award" style={{fontSize: '40px', color: '#B2AC88'}}></i>
                         </div>
                         <h3 className="service-title">
                             {translations.service1_title}
@@ -36,7 +36,7 @@ function Services({ translations: initialTranslations }) {
                     {/* Servizio 2 */}
                     <div className="service-item">
                         <div className="service-icon">
-                            <i class="bi bi-fork-knife" style={{fontSize: '40px', color: '#B2AC88'}}></i>
+                            <i className="bi bi-fork-knife" style={{fontSize: '40px', color: '#B2AC88'}}></i>
                         </div>
                         <h3 className="service-title">
                             {translations.service2_title}
@@ -49,7 +49,7 @@ function Services({ translations: initialTranslations }) {
                     {/* Servizio 3 */}
                     <div className="service-item">
                         <div className="service-icon">
-                            <i class="bi bi-images" style={{fontSize: '40px', color: '#B2AC88'}}></i>
+                            <i className="bi bi-images" style={{fontSize: '40px', color: '#B2AC88'}}></i>
                         </div>
                         <h3 className="service-title">
                             {translations.service3_title}
@@ -62,7 +62,7 @@ function Services({ translations: initialTranslations }) {
                     {/* Servizio 4 */}
                     <div className="service-item">
                         <div className="service-icon">
-                            <i class="bi bi-water" style={{fontSize: '40px', color: '#B2AC88'}}></i>
+                            <i className="bi bi-water" style={{fontSize: '40px', color: '#B2AC88'}}></i>
                         </div>
                         <h3 className="service-title">
                             {translations.service4_title}
