@@ -1,4 +1,4 @@
-<!-- # To prevent access to .env and other files
+# To prevent access to .env and other files
 <Files .*>
 # Apache 2.2
 <IfModule !mod_authz_core.c>
@@ -13,9 +13,9 @@ Require all denied
 
 <IfModule mod_alias.c>
 RedirectMatch 301 ^/$ http://test.metheresort.it/
-</IfModule> -->
+</IfModule>
 
-# Protezione file sensibili
+<!-- # Protezione file sensibili
 <Files .*>
     <IfModule !mod_authz_core.c>
         Order deny,allow
@@ -32,4 +32,4 @@ RedirectMatch 301 ^/$ http://test.metheresort.it/
     RewriteEngine On
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L,QSA]
-</IfModule>
+</IfModule> -->
