@@ -249,10 +249,6 @@
   "spa_facilities_intro": "Ambiente progettato per massimizzare il relax e il benessere.",
   "spa_facilities": [
     {
-      "title": "Piscina Termale",
-      "description": "Acque minerali naturali a 34°C con idromassaggio integrato"
-    },
-    {
       "title": "Bagno Turco & Sauna",
       "description": "Circuiti termali completi per detox e purificazione"
     },

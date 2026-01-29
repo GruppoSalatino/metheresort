@@ -208,9 +208,8 @@ const ResortSpa = () => {
                     <div key={index} className="col-md-6">
                       <div className="spa-facility-item">
                         <i className={`bi ${
-                          index === 0 ? 'bi-water' : 
-                          index === 1 ? 'bi-cloud-sun' : 
-                          index === 2 ? 'bi-leaf-fill' : 'bi-droplet-half'
+                          index === 0 ? 'bi-cloud-sun' : 
+                          index === 1 ? 'bi-leaf-fill' : 'bi-droplet-half'
                         } spa-facility-icon`}></i>
                         <div>
                           <h5>{facility.title}</h5>

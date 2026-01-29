@@ -5,8 +5,8 @@ import "./css/LeVillette.css";
 // Dati delle villette
 const villetteData = [
     { key: "malvasia", img: "malvasia.jpg", url: "/malvasia" },
-    { key: "minutolo", img: "minutolo.jpg", url: "/minutolo" },
-    { key: "verdeca", img: "verdeca.jpg", url: "/verdeca" },
+    { key: "minutolo", img: "/minutolo/minutolo3.jpeg", url: "/minutolo" },
+    { key: "verdeca", img: "/verdeca/verdeca2.jpg", url: "/verdeca" },
     { key: "negroamaro", img: "negroamaro.jpg", url: "/negroamaro" },
     { key: "primitivo", img: "primitivo.jpg", url: "/primitivo" },
 ];

@@ -122,31 +122,31 @@ const RistoranteBar = () => {
 
   const restaurantImages = [
     {
-      src: "/images/ristorante/DSC_8272.webp",
+      src: "/images/ristorante_bar/ristorante/DSC_8272.webp",
       alt: translations.image_alt?.restaurant || "Ristorante interno elegante"
     },
     {
-      src: "/images/ristorante/DSC_8276.webp",
+      src: "/images/ristorante_bar/ristorante/DSC_8276.webp",
       alt: translations.image_alt?.table || "Tavolo apparecchiato"
     },
     {
-      src: "/images/ristorante/DSC_8277.webp",
+      src: "/images/ristorante_bar/ristorante/DSC_8277.webp",
       alt: translations.image_alt?.garden || "Vista sul giardino"
     }
   ];
 
   const barImages = [
     {
-      src: "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
-      alt: translations.image_alt?.bar_lounge || "Bar lounge"
+      src: "/images/ristorante_bar/bar/item_bar1.png",
+      alt: translations.image_alt?.bar_lounge || "Cocktail Bar Lounge"
     },
     {
-      src: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
-      alt: translations.image_alt?.cocktail_bar || "Cocktail bar"
+      src: "/images/ristorante_bar/bar/DSC_8212.JPG",
+      alt: translations.image_alt?.cocktail_bar || "Bar Man Cocktail"
     },
     {
-      src: "https://images.unsplash.com/photo-1536935338788-846bb9981813?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
-      alt: translations.image_alt?.bar_terrace || "Terrazza bar"
+      src: "/images/ristorante_bar/bar/item_bar3.png",
+      alt: translations.image_alt?.bar_terrace || "Dolci"
     }
   ];
 
