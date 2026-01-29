@@ -122,15 +122,15 @@ const RistoranteBar = () => {
 
   const restaurantImages = [
     {
-      src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      src: "/images/ristorante/DSC_8272.webp",
       alt: translations.image_alt?.restaurant || "Ristorante interno elegante"
     },
     {
-      src: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      src: "/images/ristorante/DSC_8276.webp",
       alt: translations.image_alt?.table || "Tavolo apparecchiato"
     },
     {
-      src: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+      src: "/images/ristorante/DSC_8277.webp",
       alt: translations.image_alt?.garden || "Vista sul giardino"
     }
   ];

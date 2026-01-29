@@ -33,11 +33,14 @@ const Verdeca = () => {
   // Immagini galleria
   const images = [
     "/images/verdeca/01-thb.jpg",
-    "/images/verdeca/02-thb.jpg",
     "/images/verdeca/03-thb.jpg",
-    "/images/verdeca/04-thb.jpg",
     "/images/verdeca/05-thb.jpg",
     "/images/verdeca/06-thb.jpg",
+    "/images/verdeca/verdeca1.jpg",
+    "/images/verdeca/verdeca2.jpg",
+    "/images/verdeca/verdeca3.jpg",
+    "/images/verdeca/verdeca4.jpg",
+    "/images/verdeca/verdeca5.jpg",
   ];
 
   // Calcola rotazioni per polaroid
@@ -130,7 +133,7 @@ const Verdeca = () => {
       {/* HERO */}
       <section
         className="section-hero"
-        style={{ backgroundImage: "url('/images/verdeca.jpg')" }}
+        style={{ backgroundImage: "url('/images/verdeca/verdeca2.jpg')" }}
       >
         <div className="villetta-hero-overlay"></div>
         <div className="villetta-hero-content text-center">
@@ -288,7 +291,7 @@ const Verdeca = () => {
             <div className="col-lg-6 mb-4 mb-lg-0">
               <div className="image-wrapper overflow-hidden shadow-lg">
                 <img
-                  src="/images/verdeca/06-thb.jpg"
+                  src="/images/verdeca/verdeca4.jpg"
                   alt="Villetta Verdeca esterno"
                   className="img-fluid w-100"
                   style={{ height: '400px', objectFit: 'cover' }}

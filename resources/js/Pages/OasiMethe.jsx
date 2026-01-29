@@ -56,7 +56,7 @@ const OasiPage = () => {
     {
       id: 4,
       category: 'vigneto',
-      url: 'https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?w=800&h=600&fit=crop',
+      url: '/images/home/sala-vigneto.jpeg',
       alt: 'Sala del vigneto',
       cols: 1
     },
