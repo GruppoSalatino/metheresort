@@ -122,15 +122,15 @@ const RistoranteBar = () => {
 
   const restaurantImages = [
     {
-      src: "/images/ristorante_bar/ristorante/DSC_8272.webp",
+      src: "/images/ristorante_bar/ristorante/DSC_8278.jpeg",
       alt: translations.image_alt?.restaurant || "Ristorante interno elegante"
     },
     {
-      src: "/images/ristorante_bar/ristorante/DSC_8276.webp",
+      src: "/images/ristorante_bar/ristorante/DSC_8279.jpeg",
       alt: translations.image_alt?.table || "Tavolo apparecchiato"
     },
     {
-      src: "/images/ristorante_bar/ristorante/DSC_8277.webp",
+      src: "/images/ristorante_bar/ristorante/DSC_8282.jpeg",
       alt: translations.image_alt?.garden || "Vista sul giardino"
     }
   ];
@@ -141,7 +141,7 @@ const RistoranteBar = () => {
       alt: translations.image_alt?.bar_lounge || "Cocktail Bar Lounge"
     },
     {
-      src: "/images/ristorante_bar/bar/DSC_8212.JPG",
+      src: "/images/ristorante_bar/bar/DSC_8418.jpeg",
       alt: translations.image_alt?.cocktail_bar || "Bar Man Cocktail"
     },
     {
@@ -440,10 +440,10 @@ const RistoranteBar = () => {
             <div className="col-lg-6">
               <div 
                 className="intro-image clickable-image" 
-                onClick={() => handleImageClick("https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80")}
+                onClick={() => handleImageClick("/images/ristorante_bar/ristorante/sala_ristorante2.png")}
               >
                 <img 
-                  src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" 
+                  src="/images/ristorante_bar/ristorante/sala_ristorante2.png" 
                   alt={translations.image_alt?.chef || "Chef al lavoro"} 
                   className="img-fluid"
                 />
@@ -688,6 +688,30 @@ const RistoranteBar = () => {
         </div>
       </section>
 
+      {/* Galleria */}
+      <section className="restaurant-gallery py-5">
+        <div className="container">
+          <div className="gallery-grid">
+            <div className="row g-3">
+              {restaurantImages.map((image, index) => (
+                <div key={index} className="col-md-4">
+                  <div 
+                    className="gallery-item"
+                    onClick={() => handleImageClick(image.src)} 
+                  >
+                    <img src={image.src} alt={image.alt} className="img-fluid" />
+                    <div className="gallery-overlay">
+                      <i className="bi bi-zoom-in"></i>
+                      <span>{translations.image_overlay_text || "Clicca per ingrandire"}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Bar Lounge Moderno */}
       <section className="bar-section-modern py-5" ref={barSectionRef}>
         <div className="container">
@@ -707,10 +731,10 @@ const RistoranteBar = () => {
             <div className="col-lg-6">
               <div 
                 className="intro-image clickable-image" 
-                onClick={() => handleImageClick("https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")}
+                onClick={() => handleImageClick("/images/ristorante_bar/ristorante/DSC_8212.JPG")}
               >
                 <img 
-                  src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
+                  src="/images/ristorante_bar/bar/DSC_8212.JPG" 
                   alt={translations.image_alt?.bar_interior || "Interno del bar lounge"} 
                   className="img-fluid"
                 />
@@ -726,7 +750,7 @@ const RistoranteBar = () => {
           <div className="wine-selection-modern mt-5">
             <div className="wine-selection-card-modern">
               <div className="row align-items-center">
-                <div className="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-7 col-xxl-7">
+                <div className="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-7 col-xxl-7">
                   <h2 className="section-title-wine mb-4">
                     <span className="title-accent">{translations.wine_selection_accent}</span>
                     {translations.wine_selection_title}
@@ -745,7 +769,7 @@ const RistoranteBar = () => {
                   </div>
                 </div>
                 
-                <div className="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-5 col-xxl-5">
+                <div className="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-5 col-xxl-5">
                   <div className="row">
                     {/* Immagine della cantina */}
                     <div className="col-12">
@@ -800,41 +824,9 @@ const RistoranteBar = () => {
       {/* Galleria Bar */}
       <section className="bar-gallery py-5">
         <div className="container">
-          <h2 className="section-title text-center mb-5">
-            {translations.gallery_bar}
-          </h2>
-          
           <div className="gallery-grid">
             <div className="row g-3">
               {barImages.map((image, index) => (
-                <div key={index} className="col-md-4">
-                  <div 
-                    className="gallery-item"
-                    onClick={() => handleImageClick(image.src)} 
-                  >
-                    <img src={image.src} alt={image.alt} className="img-fluid" />
-                    <div className="gallery-overlay">
-                      <i className="bi bi-zoom-in"></i>
-                      <span>{translations.image_overlay_text || "Clicca per ingrandire"}</span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Galleria */}
-      <section className="restaurant-gallery py-5">
-        <div className="container">
-          <h2 className="section-title text-center mb-5">
-            {translations.gallery_ristorante}
-          </h2>
-          
-          <div className="gallery-grid">
-            <div className="row g-3">
-              {restaurantImages.map((image, index) => (
                 <div key={index} className="col-md-4">
                   <div 
                     className="gallery-item"

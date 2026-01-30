@@ -38,13 +38,6 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Pulsante con angoli smussati (opzionale, se vuoi un minimo di arrotondamento) */
-.booking-floating {
-    /* Se vuoi mantenere un minimo di arrotondamento (2px invece di 50px) */
-    /* border-radius: 2px; */
-    /* Altrimenti lascia border-radius: 0; */
-}
-
 /* Animazione di apparizione */
 @keyframes slideInRight {
     from {

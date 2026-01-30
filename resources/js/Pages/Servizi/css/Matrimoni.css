@@ -1,0 +1,406 @@
+/* Matrimoni.css - CSS Modificato */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #fff;
+}
+
+.matrimoni-container {
+  overflow-x: hidden;
+}
+
+/* Hero Section */
+.matrimoni-hero-section {
+  height: 100vh;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), 
+                    url('/images/matrimonio/matrimonio_hero.avif');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+}
+
+.matrimoni-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.matrimoni-hero-content {
+  max-width: 800px;
+}
+
+.matrimoni-hero-title {
+  font-size: 4.5rem;
+  font-weight: 300;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.matrimoni-hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+}
+
+.matrimoni-hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 15px 30px;
+  font-size: 1rem;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 300;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-light {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.btn-light:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.btn-outline {
+  border: 1px solid #333;
+  color: #333;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background-color: #f8f8f8;
+}
+
+/* Sezioni comuni */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 300;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-text {
+  font-size: 1.1rem;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  color: #666;
+  line-height: 1.8;
+}
+
+.separator {
+  width: 100px;
+  height: 1px;
+  background-color: #ddd;
+  margin: 40px auto;
+}
+
+/* Sezione Introduzione */
+/* CSS per la sezione aggiornata */
+.intro-section {
+  padding: 100px 0;
+  background-color: #fff;
+}
+
+.intro-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.intro-image {
+  overflow: hidden;
+}
+
+.intro-image img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.intro-text {
+  padding-left: 30px;
+}
+
+.intro-text .section-title {
+  text-align: left;
+  margin-bottom: 30px;
+  font-size: 2.2rem;
+}
+
+.intro-text .section-text {
+  text-align: left;
+  margin: 0 0 25px 0;
+  max-width: 100%;
+}
+
+.intro-text .separator {
+  margin: 40px 0 0 0;
+  width: 80px;
+  background-color: #333;
+}
+
+/* Sezione Galleria - Modifiche */
+.galleria-section {
+  padding: 100px 0;
+  background-color: #fff;
+}
+
+.galleria-filtri {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50px;
+  gap: 10px;
+}
+
+.filtro-btn {
+  padding: 12px 30px;
+  background-color: transparent;
+  border: 1px solid #ddd;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+.filtro-btn.active,
+.filtro-btn:hover {
+  background-color: #f8f8f8;
+  color: #333;
+}
+
+/* MODIFICA QUI: Grid layout per le gallerie */
+.galleria-grid {
+  display: grid;
+  gap: 20px;
+}
+
+/* Layout per "cerimonia" e "ricevimento" (3 foto full width) */
+.galleria-grid.cerimonia,
+.galleria-grid.ricevimento {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Layout per "location" (1 foto a sinistra, spazio vuoto a destra) */
+.galleria-grid.location {
+  grid-template-columns: 1fr 2fr; /* Colonna sinistra più stretta */
+}
+
+/* Solo per "location" gallery: rendiamo il primo item più stretto */
+.galleria-grid.location .galleria-item:first-child {
+  grid-column: 1;
+  height: 400px; /* Puoi regolare l'altezza qui */
+}
+
+/* Nascondiamo gli altri item se ci sono (per sicurezza) */
+.galleria-grid.location .galleria-item:not(:first-child) {
+  display: none;
+}
+
+/* Stile base per gli item della galleria */
+.galleria-item {
+  position: relative;
+  overflow: hidden;
+  height: 300px;
+}
+
+.galleria-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.galleria-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 20px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.galleria-item:hover .galleria-overlay {
+  transform: translateY(0);
+}
+
+.galleria-caption {
+  font-size: 1rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* Sezione Contatti */
+.contatti-section {
+  padding: 100px 0;
+  background-color: #f8f8f8;
+}
+
+.contatti-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contatti-info {
+  padding-right: 30px;
+  text-align: left;
+}
+
+.contatti-info .section-title,
+.contatti-info .section-text {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.contatti-info .separator {
+  margin: 40px 0;
+}
+
+.contatti-form {
+  background-color: white;
+  padding: 40px;
+  border: 1px solid #eee;
+}
+
+.contatti-dettagli-box {
+  margin-bottom: -10px;
+  padding-bottom: -20px;
+}
+
+.contatto-item {
+  margin-bottom: 20px;
+}
+
+.contatto-item h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #555;
+}
+
+.contatto-item p {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .contatti-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .contatti-info {
+    padding-right: 0;
+  }
+  
+  .contatti-info .section-title,
+  .contatti-info .section-text {
+    text-align: center;
+  }
+  
+  .contatti-info .separator {
+    margin: 40px auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .galleria-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .galleria-grid.cerimonia,
+  .galleria-grid.ricevimento {
+    grid-template-columns: 1fr;
+  }
+  
+  .galleria-grid.location {
+    grid-template-columns: 1fr; /* Su mobile torna a occupare tutta la larghezza */
+  }
+  
+  .galleria-grid.location .galleria-item:first-child {
+    height: 300px; /* Altezza uniforme su mobile */
+  }
+  
+  .galleria-filtri {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .filtro-btn {
+    width: 200px;
+  }
+}

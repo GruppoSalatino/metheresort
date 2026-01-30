@@ -498,6 +498,15 @@ const Navbar = () => {
                                             {translations["RESORT&SPA"] || "RESORT&SPA"}
                                         </Link>
                                     </li>
+                                    <li>
+                                        <Link
+                                            href="/matrimoni"
+                                            className="dropdown-item"
+                                            onClick={handleNavLinkClick}
+                                        >
+                                            {translations.MATRIMONIO || "MATRIMONI"}
+                                        </Link>
+                                    </li>
                                 </ul>
                             </li>
                             
@@ -720,6 +729,15 @@ const Navbar = () => {
                                         onClick={closeMobileMenu}
                                     >
                                         <span className="flex-grow-1">{translations["RESORT&SPA"] || "RESORT&SPA"}</span>
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/matrimoni"
+                                        className="dropdown-item py-3 px-4 d-flex align-items-center"
+                                        onClick={closeMobileMenu}
+                                    >
+                                        <span className="flex-grow-1">{translations.MATRIMONI || "MATRIMONI"}</span>
                                     </Link>
                                 </li>
                             </ul>

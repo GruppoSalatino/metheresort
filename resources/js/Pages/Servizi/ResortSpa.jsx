@@ -44,19 +44,19 @@ const ResortSpa = () => {
   // Dati per la galleria
   const galleryImages = [
     {
-      src: "https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-      alt: "spa_interior",
-      title: translations.spa_gallery_titles?.main || "Wellness Area"
-    },
-    {
-      src: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+      src: "/images/spa/DSC_4740.jpeg",
       alt: "treatment_room",
-      title: translations.spa_gallery_titles?.treatment || "Treatment Room"
+      title: "Treatment Area",
     },
     {
-      src: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-      alt: "pool_area",
-      title: translations.spa_gallery_titles?.pool || "Infinity Pool"
+      src: "/images/spa/DSC_4734.png",
+      alt: "treatment_room",
+      title: "Treatment Area",
+    },
+    {
+      src: "/images/spa/DSC_8166.jpeg",
+      alt: "welness_area",
+      title: "Wellness Area",
     }
   ];
 
@@ -100,7 +100,7 @@ const ResortSpa = () => {
             <div className="col-lg-6">
               <div className="spa-intro-image">
                 <img 
-                  src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                  src="/images/spa/DSC_4702.png" 
                   alt={translations.spa_image_alt?.spa_interior} 
                   className="img-fluid"
                 />
@@ -286,9 +286,6 @@ const ResortSpa = () => {
                         <div className="spa-thumb-overlay">
                           <i className="bi bi-zoom-in"></i>
                         </div>
-                      </div>
-                      <div className="spa-thumb-caption">
-                        <span>{image.title}</span>
                       </div>
                     </div>
                   ))}
