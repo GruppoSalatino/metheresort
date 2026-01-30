@@ -44,9 +44,9 @@ const ResortSpa = () => {
   // Dati per la galleria
   const galleryImages = [
     {
-      src: "/images/spa/DSC_4740.jpeg",
-      alt: "treatment_room",
-      title: "Treatment Area",
+      src: "/images/spa/DSC_4793.png",
+      alt: "hot_tub",
+      title: "Hot Tub",
     },
     {
       src: "/images/spa/DSC_4734.png",

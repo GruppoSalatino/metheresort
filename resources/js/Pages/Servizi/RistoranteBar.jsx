@@ -426,13 +426,13 @@ const RistoranteBar = () => {
         <div className="container">
           <div className="row align-items-center">
             <div className="col-lg-6">
-              <div className="intro-content">
-                <h2 className="section-title mb-4">
-                  <span className="title-accent">{translations.ristorante_title_accent || " IL NOSTRO"}</span>
+              <div className="restaurant-intro-content">
+                <h2 className="restaurant-section-title mb-4">
+                  <span className="restaurant-title-accent">{translations.ristorante_title_accent || " IL NOSTRO"}</span>
                   {translations.ristorante_intro_title}
                 </h2>
-                <div className="title-underline"></div>
-                <p className="intro-text">
+                <div className="restaurant-title-underline"></div>
+                <p className="restaurant-intro-text">
                   {translations.ristorante_intro_text}
                 </p>
               </div>
@@ -461,8 +461,8 @@ const RistoranteBar = () => {
       <section className="menu-section-modern py-5">
         <div className="container">
           <div className="text-center mb-5">
-            <h2 className="section-title">{translations.specialita_title || "Le Nostre Specialità"}</h2>
-            <div className="title-underline mx-auto"></div>
+            <h2 className="restaurant-section-title">{translations.specialita_title || "Le Nostre Specialità"}</h2>
+            <div className="restaurant-title-underline mx-auto"></div>
             <p className="section-subtitle">{translations.specialita_subtitle || "Piatti iconici che rappresentano la filosofia della nostra cucina"}</p>
           </div>
 
@@ -718,12 +718,12 @@ const RistoranteBar = () => {
           <div className="row align-items-center mb-5">
             <div className="col-lg-6">
               <div className="intro-content ps-lg-5">
-                <h2 className="section-title mb-4">
-                  <span className="title-accent">{translations.bar_title_accent}</span>
+                <h2 className="restaurant-section-title mb-4">
+                  <span className="restaurant-title-accent">{translations.bar_title_accent}</span>
                   {translations.bar_intro_title}
                 </h2>
-                <div className="title-underline"></div>
-                <p className="intro-text">
+                <div className="restaurant-title-underline"></div>
+                <p className="restaurant-intro-text">
                   {translations.bar_intro_text}
                 </p>
               </div>
@@ -752,7 +752,7 @@ const RistoranteBar = () => {
               <div className="row align-items-center">
                 <div className="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-7 col-xxl-7">
                   <h2 className="section-title-wine mb-4">
-                    <span className="title-accent">{translations.wine_selection_accent}</span>
+                    
                     {translations.wine_selection_title}
                   </h2>
                   <p className="wine-description-modern">
@@ -787,7 +787,7 @@ const RistoranteBar = () => {
                         <div className="wine-logo-overlay" data-tooltip="Fabiana Wine Selection">
                           <div className="wine-logo-circle">
                             <img 
-                              src="/images/LogoFabiana.png" 
+                              src="/images/loghi/LogoFabiana.png" 
                               alt="Logo Fabiana Wine Selection" 
                               className="wine-logo-mini"
                             />

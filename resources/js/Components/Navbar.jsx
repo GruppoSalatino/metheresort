@@ -284,7 +284,7 @@ const Navbar = () => {
                         aria-label="Methe Resort - Home"
                     >
                         <img
-                            src="/images/logo-methe-resort.png"
+                            src="/images/loghi/logo-methe-resort.png"
                             alt="Methe Resort"
                             style={{ height: "40px" }}
                             loading="eager"
@@ -504,7 +504,7 @@ const Navbar = () => {
                                             className="dropdown-item"
                                             onClick={handleNavLinkClick}
                                         >
-                                            {translations.MATRIMONIO || "MATRIMONI"}
+                                            {translations.MATRIMONI || "MATRIMONI"}
                                         </Link>
                                     </li>
                                 </ul>

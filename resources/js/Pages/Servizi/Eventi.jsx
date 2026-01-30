@@ -668,15 +668,19 @@ const Eventi = () => {
                     <div key={`past-${event.id}`} className="col-md-6 col-lg-4 mb-4">
                       <div className="eventi-past-card h-100">
                         <div className="row g-0 h-100">
-                          {/* Immagine a sinistra */}
-                          <div className="col-4">
+                          {/* Immagine ridotta a 1/3 invece di 1/4 */}
+                          <div className="col-4"> {/* Ridotto da col-4 a col-3 se vuoi ancora più piccola */}
                             <div className="eventi-past-image h-100 position-relative">
                               {event.image_url || event.poster_url ? (
                                 <img 
                                   src={event.image_url || event.poster_url} 
                                   alt={event.title || translations.placeholders.no_title}
-                                  className="img-fluid h-100 w-100"
-                                  style={{objectFit: 'cover'}}
+                                  className="img-fluid h-100 w-100 eventi-past-thumbnail"
+                                  style={{
+                                    objectFit: 'cover',
+                                    maxWidth: '120px', // Limita la larghezza massima
+                                    width: '100%',
+                                  }}
                                   onError={(e) => {
                                     e.target.onerror = null;
                                     e.target.style.display = 'none';
@@ -703,9 +707,9 @@ const Eventi = () => {
                             </div>
                           </div>
                           
-                          {/* Contenuto a destra */}
-                          <div className="col-8">
-                            <div className="eventi-past-content h-100 p-3 d-flex flex-column">
+                          {/* Contenuto esteso a 2/3 invece di 3/4 */}
+                          <div className="col-8"> {/* Modificato da col-8 a col-9 se hai ridotto l'immagine a col-3 */}
+                            <div className="eventi-past-content p-3 d-flex flex-column" style={{width: '300px'}}>
                               {/* Intestazione con data e tipo */}
                               <div className="d-flex justify-content-between align-items-start mb-2">
                                 <span className="eventi-past-date text-muted">

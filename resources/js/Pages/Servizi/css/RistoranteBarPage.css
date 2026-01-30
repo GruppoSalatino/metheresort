@@ -11,7 +11,7 @@
 
 /* Hero Section Modernizzata */
 .restaurant-hero {
-  background: linear-gradient(135deg, rgba(78, 92, 93, 0.95), rgba(69, 67, 66, 0.9)),
+  background: linear-gradient(135deg, rgba(78, 92, 93, 0.619), rgba(69, 67, 66, 0.9)),
               url('/images/ristorante_bar/ristorante/sala_ristorante1.png');
   background-size: cover;
   background-position: center;
@@ -199,7 +199,7 @@
   background: linear-gradient(90deg, #b2ac88, #8fa57d, #8eb6b6, #5a8a8a);
 }
 
-.section-title {
+.restaurant-section-title {
   font-size: 3.8rem;
   font-weight: 400;
   color: #2c1810;
@@ -209,7 +209,7 @@
   position: relative;
 }
 
-.title-accent {
+.restaurant-title-accent {
   font-family: 'Playfair Display', serif;
   font-weight: 300;
   color: #8fa57d;
@@ -221,7 +221,7 @@
   opacity: 0.8;
 }
 
-.title-underline {
+.restaurant-title-underline {
   width: 100px;
   height: 3px;
   background: linear-gradient(90deg, var(--color-salvia), transparent);
@@ -229,7 +229,7 @@
   opacity: 0.7;
 }
 
-.intro-text {
+.restaurant-intro-text {
   font-size: 1.25rem;
   color: #5a4a3a;
   line-height: 1.8;

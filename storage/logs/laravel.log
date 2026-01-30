@@ -35741,3 +35741,24 @@ Did you mean this?
 [2026-01-29 11:30:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:30:08.385992Z"} 
 [2026-01-29 11:31:07] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:31:07.511904Z"} 
 [2026-01-29 11:32:08] local.INFO: Stato admin aggiornato {"total_admins":1,"online_admins":1,"current_user_id":1,"current_user_name":"Marco Verdi","current_user_online":true,"timestamp":"2026-01-29T10:32:08.561397Z"} 
+[2026-01-30 12:03:53] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-30"} 
+[2026-01-30 12:03:55] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-30 12:03:56] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-30 12:21:33] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-30"} 
+[2026-01-30 12:21:33] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-30 12:21:33] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-30 12:24:15] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-30"} 
+[2026-01-30 12:24:15] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-30 12:24:15] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-30 12:36:07] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-30"} 
+[2026-01-30 12:36:07] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-30 12:36:07] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-30 12:47:22] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-30"} 
+[2026-01-30 12:47:23] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-30 12:47:23] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-30 12:49:38] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-30"} 
+[2026-01-30 12:49:38] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-30 12:49:38] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-01-30 12:50:33] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-01-30"} 
+[2026-01-30 12:50:33] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-01-30 12:50:33] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
