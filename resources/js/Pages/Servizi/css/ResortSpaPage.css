@@ -577,6 +577,26 @@
   transform: scale(1.08);
 }
 
+.spa-thumb-caption {
+  height: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.spa-thumb-caption span {
+  font-weight: 500;
+  color: #1a202c;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.spa-gallery-thumb.spa-active .spa-thumb-caption span {
+  color: var(--color-azzurro);
+}
+
 .spa-thumb-overlay {
   position: absolute;
   top: 0;

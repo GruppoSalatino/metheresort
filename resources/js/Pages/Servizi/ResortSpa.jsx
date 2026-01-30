@@ -290,6 +290,9 @@ const ResortSpa = () => {
                     </div>
                   ))}
                 </div>
+                <div className="spa-thumb-caption">
+                  <span>{image.title}</span>
+                </div>
               </div>
             </div>
             
