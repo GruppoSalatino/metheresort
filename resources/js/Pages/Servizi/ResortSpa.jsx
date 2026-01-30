@@ -287,11 +287,11 @@ const ResortSpa = () => {
                           <i className="bi bi-zoom-in"></i>
                         </div>
                       </div>
+                      <div className="spa-thumb-caption">
+                        <span>{image.title}</span>
+                      </div>
                     </div>
                   ))}
-                </div>
-                <div className="spa-thumb-caption">
-                  <span>{image.title}</span>
                 </div>
               </div>
             </div>
