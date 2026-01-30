@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import logo from '../../../../public/images/logo-methe-resort.png'
+import logo from '../../../../public/images/loghi/logo-methe-resort.png'
 import { useForm } from "@inertiajs/react";
 import { Link } from "@inertiajs/react";
 import '../css/AuthPages.css';

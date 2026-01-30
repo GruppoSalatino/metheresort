@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Inertia } from "@inertiajs/inertia";
 import { Link } from "@inertiajs/react";
-import logo from '../../../../public/images/logo-methe-resort.png';
+import logo from '../../../../public/images/loghi/logo-methe-resort.png';
 import '../css/AuthPages.css';
 
 const EyeIcon = ({ visible }) => (
