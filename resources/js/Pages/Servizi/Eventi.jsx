@@ -25,6 +25,8 @@ const Eventi = () => {
   
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
+  const [selectedEvent, setSelectedEvent] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   
   // Mappa delle lingue per API traduzione
   const languageCodes = {
@@ -151,6 +153,18 @@ const Eventi = () => {
     setCurrentLocale(locale);
   };
 
+  // Funzione per aprire il modal
+  const openEventModal = (event) => {
+    setSelectedEvent(event);
+    setIsModalOpen(true);
+  };
+
+  // Funzione per chiudere il modal
+  const closeEventModal = () => {
+    setSelectedEvent(null);
+    setIsModalOpen(false);
+  };
+
   // Funzione per aggiungere evento al calendario Google
   const addToCalendar = (event) => {
     if (!event.date) {
@@ -243,29 +257,24 @@ const Eventi = () => {
     
     // EVENTO PASSATO (data < oggi)
     if (eventDate && eventDate < today) {
-      const diffDays = Math.floor((today - eventDate) / (1000 * 60 * 60 * 24));
-      
-      if (diffDays <= 7) return 'eventi-past-recent-badge';
-      if (diffDays <= 30) return 'eventi-past-month-badge';
-      if (diffDays <= 90) return 'eventi-past-season-badge';
-      return 'eventi-past-old-badge';
+      return 'eventi-badge-past';
     }
     
     // EVENTO IN ARRIVO (manuale)
-    if (event.status === 'in_arrivo') return 'eventi-upcoming-badge';
+    if (event.status === 'in_arrivo') return 'eventi-badge-upcoming';
 
-    if (event.is_featured) return 'eventi-featured-badge';
+    if (event.is_featured) return 'eventi-badge-featured';
 
-    if (!event.date) return 'eventi-scheduled-badge';
+    if (!event.date) return 'eventi-badge-upcoming';
 
     // EVENTO FUTURO (data >= oggi)
     const diffDays = Math.floor((eventDate - today) / (1000 * 60 * 60 * 24));
 
-    if (diffDays === 0) return 'eventi-today-badge';
-    if (diffDays <= 3) return 'eventi-soon-badge';
-    if (diffDays <= 7) return 'eventi-upcoming-badge';
+    if (diffDays === 0) return 'eventi-badge-soon';
+    if (diffDays <= 3) return 'eventi-badge-soon';
+    if (diffDays <= 7) return 'eventi-badge-upcoming';
 
-    return 'eventi-scheduled-badge';
+    return 'eventi-badge-upcoming';
   };
 
   // Funzione per ottenere il testo del badge
@@ -315,24 +324,6 @@ const Eventi = () => {
     return icons[type] || 'bi-calendar-event';
   };
 
-  // Funzione per ottenere il colore dell'icona
-  const getEventIconColor = (type) => {
-    const colors = {
-      concerto: '#ff6b6b',
-      matrimonio: '#ff9ff3',
-      degustazione: '#ff9f43',
-      conferenza: '#54a0ff',
-      workshop: '#48dbfb',
-      festa: '#f368e0',
-      aperitivo: '#ffd166',
-      cena: '#ef476f',
-      osservazione_stelle: '#118ab2',
-      decorazioni: '#06d6a0',
-      altro: '#8395a7'
-    };
-    return colors[type] || '#8395a7';
-  };
-
   // Funzione per ottenere il tipo evento come stringa
   const getEventTypeLabel = (event) => {
     if (event.type_label) return event.type_label;
@@ -364,6 +355,39 @@ const Eventi = () => {
     return () => window.removeEventListener("languageChanged", handleLangChange);
   }, []);
 
+  // Aggiungi queste funzioni per gestire il blocco dello scroll
+  const handleOpenModal = (event) => {
+    setSelectedEvent(event);
+    setIsModalOpen(true);
+    // Blocca lo scroll della pagina
+    document.body.classList.add('eventi-modal-open');
+  };
+
+  const handleCloseModal = () => {
+    setSelectedEvent(null);
+    setIsModalOpen(false);
+    // Riabilita lo scroll della pagina
+    document.body.classList.remove('eventi-modal-open');
+  };
+
+  // Nel useEffect, aggiungi la pulizia
+  useEffect(() => {
+    const handleLangChange = (e) => {
+      const locale = e.detail?.locale;
+      if (locale) {
+        loadTranslations(locale);
+      }
+    };
+    
+    window.addEventListener("languageChanged", handleLangChange);
+    
+    // Pulisci quando il componente viene smontato
+    return () => {
+      window.removeEventListener("languageChanged", handleLangChange);
+      document.body.classList.remove('eventi-modal-open');
+    };
+  }, []);
+
   return (
     <div className="eventi-page">
       <Head title="Methe Resort - Eventi" />
@@ -380,242 +404,87 @@ const Eventi = () => {
         </div>
       </section>
 
-      {/* Eventi in Arrivo (manuali) */}
-      {sortedUpcomingEvents.length > 0 && (
-        <section className="eventi-upcoming-section py-5">
+      {/* Eventi Futuri (data >= gennaio 2026) */}
+      {sortedFutureEvents.length > 0 && (
+        <section className="events-grid-container">
           <div className="container">
-            <div className="row justify-content-center">
-              <div className="col-lg-10">
-                <h2 className="eventi-section-title text-center mb-3">
-                  <i className="bi bi-hourglass-split me-2"></i>
-                  {translations.sections.upcoming_events.title}
-                </h2>
-                <div className="eventi-double-lines text-center mb-4">
-                  <span></span><span></span>
-                </div>
-                <p className="text-center text-muted mb-5">
-                  {translations.sections.upcoming_events.subtitle}
-                </p>
-                
-                <div className="row">
-                  {sortedUpcomingEvents.map((event) => (
-                    <div key={event.id} className="col-md-6 mb-4">
-                      <div className="eventi-upcoming-card">
-                        <div className="row g-0 h-100">
-                          {/* Colonna Immagine */}
-                          <div className="col-md-5">
-                            <div className="eventi-upcoming-image h-100">
-                              {event.image_url || event.poster_url ? (
-                                <img 
-                                  src={event.image_url || event.poster_url} 
-                                  alt={event.title || translations.placeholders.no_title}
-                                  className="img-fluid h-100 w-100"
-                                  style={{ objectFit: 'cover' }}
-                                  onError={(e) => {
-                                    e.target.onerror = null;
-                                    e.target.style.display = 'none';
-                                    e.target.parentElement.innerHTML = `
-                                      <div class="eventi-upcoming-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
-                                        <i class="${getEventIcon(event.type)} fs-1"></i>
-                                        <small class="mt-2">${translations.placeholders.poster}</small>
-                                      </div>
-                                    `;
-                                  }}
-                                />
-                              ) : (
-                                <div className="eventi-upcoming-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
-                                  <i className={getEventIcon(event.type)}></i>
-                                  <small className="mt-2">{translations.placeholders.poster}</small>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                          
-                          {/* Colonna Info */}
-                          <div className="col-md-7">
-                            <div className="eventi-upcoming-content p-3 h-100 d-flex flex-column">
-                              <div className="mb-2">
-                                <span className={`eventi-badge ${getEventBadgeColor(event)}`}>
-                                  {getEventBadgeText(event)}
-                                </span>
-                              </div>
-                              
-                              <h3 className="eventi-upcoming-title mb-2">
-                                <TranslatedText text={event.title || translations.placeholders.no_title} />
-                              </h3>
-                              
-                              <div className="eventi-upcoming-type mb-3">
-                                <i className={`bi ${getEventIcon(event.type)} me-1`} 
-                                   style={{ color: getEventIconColor(event.type) }}></i>
-                                <span><TranslatedText text={getEventTypeLabel(event)} /></span>
-                              </div>
-                              
-                              <p className="eventi-upcoming-desc flex-grow-1">
-                                {event.description ? (
-                                  <TranslatedText 
-                                    text={event.description.length > 120 
-                                      ? `${event.description.substring(0, 120)}...` 
-                                      : event.description}
-                                  />
-                                ) : (
-                                  translations.placeholders.no_description
-                                )}
-                              </p>
-                              
-                              <div className="eventi-upcoming-details mt-3 pt-3 border-top">
-                                <div className="row">
-                                  <div className="col-6">
-                                    <small className="text-muted d-block">{translations.events_labels.date}</small>
-                                    <span className="fw-medium">{event.date ? formatEventDate(event.date) : translations.placeholders.undefined}</span>
-                                  </div>
-                                  <div className="col-6">
-                                    <small className="text-muted d-block">{translations.events_labels.location}</small>
-                                    <span className="fw-medium">
-                                      <TranslatedText text={event.location || translations.placeholders.location} />
-                                    </span>
-                                  </div>
-                                </div>
-                              </div>
-                              
-                              <div className="mt-3">
-                                <button 
-                                  className="btn btn-add-calendar btn-sm w-100"
-                                  onClick={() => addToCalendar(event)}
-                                  disabled={!event.date}
-                                >
-                                  <i className="bi bi-calendar-plus me-1"></i>
-                                  {event.date ? translations.buttons.add_to_calendar : translations.buttons.date_undefined}
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+            <h2 className="eventi-section-title">{translations.sections.published_events.title}</h2>
+            <div className="events-grid">
+              {sortedFutureEvents.map((event) => (
+                <div 
+                  key={event.id} 
+                  className="eventi-poster-card"
+                  onClick={() => handleOpenModal(event)}
+                >
+                  <span className={`eventi-poster-badge ${getEventBadgeColor(event)}`}>
+                    {getEventBadgeText(event)}
+                  </span>
+                  <img 
+                    src={event.image_url || event.poster_url || '/images/placeholder-event.jpg'}
+                    alt={event.title || 'Evento'}
+                    className="eventi-poster-image"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = '/images/placeholder-event.jpg';
+                    }}
+                  />
+                  <div className="eventi-poster-overlay">
+                    <div className="eventi-poster-content">
+                      <h3 className="eventi-poster-title">
+                        <TranslatedText text={event.title || translations.placeholders.no_title} />
+                      </h3>
+                      <p className="eventi-poster-subtitle">
+                        {formatEventDate(event.date)}
+                      </p>
+                      <button className="eventi-poster-cta">
+                        <i className="bi bi-info-circle me-2"></i>
+                        Clicca per dettagli
+                      </button>
                     </div>
-                  ))}
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* Eventi Futuri (data >= gennaio 2026) */}
-      {sortedFutureEvents.length > 0 && (
-        <section className="eventi-published-section py-5">
+      {/* Eventi in Arrivo (manuali) */}
+      {sortedUpcomingEvents.length > 0 && (
+        <section className="events-grid-container">
           <div className="container">
-            <h2 className="eventi-section-title text-center mb-3">
-              <i className="bi bi-calendar3 me-2"></i>
-              {translations.sections.published_events.title}
-            </h2>
-            <div className="eventi-double-lines text-center mb-4">
-              <span></span><span></span>
-            </div>
-            
-            <div className="row">
-              {sortedFutureEvents.map((event) => (
-                <div key={event.id} className="col-md-6 mb-4">
-                  <div className="eventi-published-card">
-                    <div className="row g-0 h-100">
-                      {/* Colonna Immagine */}
-                      <div className="col-md-5">
-                        <div className="eventi-published-image h-100 position-relative">
-                          {event.image_url || event.poster_url ? (
-                            <img 
-                              src={event.image_url || event.poster_url} 
-                              alt={event.title || translations.placeholders.no_title}
-                              className="img-fluid h-100 w-100"
-                              style={{ objectFit: 'cover' }}
-                              onError={(e) => {
-                                e.target.onerror = null;
-                                e.target.style.display = 'none';
-                                e.target.parentElement.innerHTML = `
-                                  <div class="eventi-published-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
-                                    <i class="${getEventIcon(event.type)} fs-1"></i>
-                                    <small class="mt-2">${translations.placeholders.poster}</small>
-                                  </div>
-                                `;
-                              }}
-                            />
-                          ) : (
-                            <div className="eventi-published-placeholder h-100 d-flex flex-column align-items-center justify-content-center">
-                              <i className={getEventIcon(event.type)}></i>
-                              <small className="mt-2">{translations.placeholders.poster}</small>
-                            </div>
-                          )}
-                          {event.is_featured && (
-                            <div className="eventi-featured-tag">
-                              <i className="bi bi-star-fill me-1"></i>
-                              {translations.badges.featured}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      
-                      {/* Colonna Info */}
-                      <div className="col-md-7">
-                        <div className="eventi-published-content p-3 h-100 d-flex flex-column">
-                          <div className="d-flex justify-content-between align-items-start mb-2">
-                            <span className={`eventi-badge ${getEventBadgeColor(event)}`}>
-                              {getEventBadgeText(event)}
-                            </span>
-                            <span className="eventi-type-badge">
-                              <i className={`bi ${getEventIcon(event.type)} me-1`}></i>
-                              <TranslatedText text={getEventTypeLabel(event)} />
-                            </span>
-                          </div>
-                          
-                          <h3 className="eventi-published-title mb-2">
-                            <TranslatedText text={event.title || translations.placeholders.no_title} />
-                          </h3>
-                          
-                          <div className="eventi-published-details flex-grow-1">
-                            <div className="mb-2">
-                              <i className="bi bi-calendar-date me-2"></i>
-                              <strong>{translations.events_labels.date}:</strong> {formatEventDate(event.date)}
-                            </div>
-                            <div className="mb-2">
-                              <i className="bi bi-clock me-2"></i>
-                              <strong>{translations.events_labels.time}:</strong> {formatEventTime(event.time)}
-                            </div>
-                            <div className="mb-2">
-                              <i className="bi bi-geo-alt me-2"></i>
-                              <strong>{translations.events_labels.location}:</strong> 
-                              <TranslatedText text={event.location || translations.placeholders.location} />
-                            </div>
-                            {event.price > 0 ? (
-                              <div className="mb-2">
-                                <i className="bi bi-tag me-2"></i>
-                                <strong>{translations.events_labels.price}:</strong> € {Number(event.price).toFixed(2)}
-                              </div>
-                            ) : (
-                              <div className="mb-2">
-                                <i className="bi bi-gift me-2"></i>
-                                <strong>{translations.events_labels.entry}:</strong> {translations.events_labels.free}
-                              </div>
-                            )}
-                            {event.max_attendees && (
-                              <div className="mb-3">
-                                <i className="bi bi-people me-2"></i>
-                                <strong>{translations.events_labels.available_seats}:</strong> {event.max_attendees}
-                              </div>
-                            )}
-                          </div>
-                          
-                          <div className="mt-auto pt-3 border-top">
-                            <div className="d-flex gap-2">
-                              <button 
-                                className="btn btn-add-calendar flex-grow-1"
-                                onClick={() => addToCalendar(event)}
-                                disabled={!event.date}
-                              >
-                                <i className="bi bi-calendar-plus me-1"></i>
-                                {event.date ? translations.buttons.add_to_calendar : translations.buttons.date_undefined}
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+            <h2 className="eventi-section-title">{translations.sections.upcoming_events.title}</h2>
+            <div className="events-grid">
+              {sortedUpcomingEvents.map((event) => (
+                <div 
+                  key={event.id} 
+                  className="eventi-poster-card"
+                  onClick={() => openEventModal(event)}
+                >
+                  <span className={`eventi-poster-badge ${getEventBadgeColor(event)}`}>
+                    {getEventBadgeText(event)}
+                  </span>
+                  <img 
+                    src={event.image_url || event.poster_url || '/images/placeholder-event.jpg'}
+                    alt={event.title || 'Evento'}
+                    className="eventi-poster-image"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = '/images/placeholder-event.jpg';
+                    }}
+                  />
+                  <div className="eventi-poster-overlay">
+                    <div className="eventi-poster-content">
+                      <h3 className="eventi-poster-title">
+                        <TranslatedText text={event.title || translations.placeholders.no_title} />
+                      </h3>
+                      <p className="eventi-poster-subtitle">
+                        {formatEventDate(event.date) || translations.placeholders.undefined}
+                      </p>
+                      <button className="eventi-poster-cta">
+                        <i className="bi bi-info-circle me-2"></i>
+                        Clicca per dettagli
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -627,20 +496,14 @@ const Eventi = () => {
 
       {/* Messaggio se non ci sono eventi futuri */}
       {sortedFutureEvents.length === 0 && sortedUpcomingEvents.length === 0 && (
-        <section className="eventi-published-section py-5">
+        <section className="eventi-empty-section">
           <div className="container">
-            <h2 className="eventi-section-title text-center mb-3">
-              <i className="bi bi-calendar3 me-2"></i>
-              {translations.sections.published_events.title}
-            </h2>
-            <div className="eventi-double-lines text-center mb-4">
-              <span></span><span></span>
-            </div>
-            
             <div className="text-center py-5">
-              <i className="bi bi-calendar-x display-4 text-muted mb-3"></i>
-              <h4 className="text-muted mb-3">{translations.messages.no_events_title}</h4>
-              <p className="text-muted">{translations.messages.no_events_subtitle}</p>
+              <div className="eventi-empty-icon">
+                <i className="bi bi-calendar-x"></i>
+              </div>
+              <h4 className="eventi-empty-title">{translations.messages.no_events_title}</h4>
+              <p className="eventi-empty-subtitle">{translations.messages.no_events_subtitle}</p>
             </div>
           </div>
         </section>
@@ -648,140 +511,166 @@ const Eventi = () => {
 
       {/* Eventi Passati (data < gennaio 2026) */}
       {sortedPastEvents.length > 0 && (
-        <section className="eventi-past-section py-5">
+        <section className="events-grid-container">
           <div className="container">
-            <div className="row justify-content-center">
-              <div className="col-lg-10">
-                <h2 className="eventi-section-title text-center mb-3">
-                  <i className="bi bi-clock-history me-2"></i>
-                  {translations.sections.past_events.title}
-                </h2>
-                <div className="eventi-double-lines text-center mb-4">
-                  <span></span><span></span>
-                </div>
-                <p className="text-center text-muted mb-5">
-                  {translations.sections.past_events.subtitle}
-                </p>
-                
-                <div className="row">
-                  {sortedPastEvents.slice(0, 6).map((event) => (
-                    <div key={`past-${event.id}`} className="col-md-6 col-lg-4 mb-4">
-                      <div className="eventi-past-card h-100">
-                        <div className="row g-0 h-100">
-                          {/* Immagine ridotta a 1/3 invece di 1/4 */}
-                          <div className="col-4"> {/* Ridotto da col-4 a col-3 se vuoi ancora più piccola */}
-                            <div className="eventi-past-image h-100 position-relative">
-                              {event.image_url || event.poster_url ? (
-                                <img 
-                                  src={event.image_url || event.poster_url} 
-                                  alt={event.title || translations.placeholders.no_title}
-                                  className="img-fluid h-100 w-100 eventi-past-thumbnail"
-                                  style={{
-                                    objectFit: 'cover',
-                                    maxWidth: '120px', // Limita la larghezza massima
-                                    width: '100%',
-                                  }}
-                                  onError={(e) => {
-                                    e.target.onerror = null;
-                                    e.target.style.display = 'none';
-                                    e.target.parentElement.innerHTML = `
-                                      <div class="eventi-past-placeholder d-flex flex-column align-items-center justify-content-center h-100 w-100">
-                                        <i class="${getEventIcon(event.type)} fs-4"></i>
-                                        <small class="mt-1">${translations.placeholders.image}</small>
-                                      </div>
-                                    `;
-                                  }}
-                                />
-                              ) : (
-                                <div className="eventi-past-placeholder d-flex flex-column align-items-center justify-content-center h-100 w-100">
-                                  <i className={getEventIcon(event.type)}></i>
-                                  <small className="mt-1">{translations.placeholders.image}</small>
-                                </div>
-                              )}
-                              {/* Badge temporale */}
-                              <div className="eventi-past-overlay">
-                                <span className={`eventi-badge ${getEventBadgeColor(event)}`}>
-                                  {getTimePassedText(event.date)}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                          
-                          {/* Contenuto esteso a 2/3 invece di 3/4 */}
-                          <div className="col-8"> {/* Modificato da col-8 a col-9 se hai ridotto l'immagine a col-3 */}
-                            <div className="eventi-past-content p-3 d-flex flex-column" style={{width: '300px'}}>
-                              {/* Intestazione con data e tipo */}
-                              <div className="d-flex justify-content-between align-items-start mb-2">
-                                <span className="eventi-past-date text-muted">
-                                  <i className="bi bi-calendar-date me-1"></i>
-                                  {formatEventDate(event.date)}
-                                </span>
-                                <span className="eventi-type-badge">
-                                  <i className={`bi ${getEventIcon(event.type)} me-1`}></i>
-                                  <TranslatedText text={getEventTypeLabel(event)} />
-                                </span>
-                              </div>
-                              
-                              {/* Titolo */}
-                              <h4 className="eventi-past-title mb-2">
-                                <TranslatedText text={event.title || translations.placeholders.no_title} />
-                              </h4>
-                              
-                              {/* Descrizione */}
-                              <p className="eventi-past-desc flex-grow-1 mb-2">
-                                {event.description ? (
-                                  <TranslatedText 
-                                    text={event.description.length > 80 
-                                      ? `${event.description.substring(0, 80)}...` 
-                                      : event.description}
-                                  />
-                                ) : (
-                                  translations.placeholders.no_description
-                                )}
-                              </p>
-                              
-                              {/* Dettagli */}
-                              <div className="eventi-past-details mt-auto">
-                                <div className="mb-1">
-                                  <i className="bi bi-geo-alt me-1"></i>
-                                  <small>
-                                    <TranslatedText text={event.location || translations.placeholders.location} />
-                                  </small>
-                                </div>
-                                {event.price > 0 && (
-                                  <div className="mb-1">
-                                    <i className="bi bi-tag me-1"></i>
-                                    <small>€ {Number(event.price).toFixed(2)}</small>
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+            <h2 className="eventi-section-title">{translations.sections.past_events.title}</h2>
+            <p className="eventi-empty-subtitle text-center mb-5">
+              {translations.sections.past_events.subtitle}
+            </p>
+            <div className="events-grid">
+              {sortedPastEvents.map((event) => (
+                <div 
+                  key={`past-${event.id}`} 
+                  className="eventi-poster-card"
+                  onClick={() => openEventModal(event)}
+                >
+                  <span className={`eventi-poster-badge ${getEventBadgeColor(event)}`}>
+                    {getEventBadgeText(event)}
+                  </span>
+                  <img 
+                    src={event.image_url || event.poster_url || '/images/placeholder-event.jpg'}
+                    alt={event.title || 'Evento'}
+                    className="eventi-poster-image"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = '/images/placeholder-event.jpg';
+                    }}
+                  />
+                  <div className="eventi-poster-overlay">
+                    <div className="eventi-poster-content">
+                      <h3 className="eventi-poster-title">
+                        <TranslatedText text={event.title || translations.placeholders.no_title} />
+                      </h3>
+                      <p className="eventi-poster-subtitle">
+                        {formatEventDate(event.date)}
+                      </p>
+                      <button className="eventi-poster-cta">
+                        <i className="bi bi-clock-history me-2"></i>
+                        Evento passato
+                      </button>
                     </div>
-                  ))}
-                </div>
-                
-                {/* Bottone per vedere tutti gli eventi passati */}
-                {sortedPastEvents.length > 6 && (
-                  <div className="text-center mt-5">
-                    <button 
-                      className="btn btn-view-all-past"
-                      onClick={() => toast.info(translations.toast_all_events_soon, {
-                        position: "top-right",
-                        autoClose: 3000,
-                      })}
-                    >
-                      <i className="bi bi-arrow-right-circle me-2"></i>
-                      {translations.buttons.view_all_past.replace('{count}', sortedPastEvents.length)}
-                    </button>
                   </div>
-                )}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
+      )}
+
+      {/* Modal Event Details */}
+      {isModalOpen && selectedEvent && (
+        <div className="eventi-modal-overlay" onClick={handleCloseModal}>
+          <div className="eventi-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="eventi-modal-close" onClick={handleCloseModal}>
+              <i className="bi bi-x-lg"></i>
+            </button>
+            
+            <div className="eventi-modal-content">
+              {/* Colonna Sinistra - Locandina */}
+              <div className="eventi-modal-poster">
+                <img 
+                  src={selectedEvent.image_url || selectedEvent.poster_url || '/images/placeholder-event.jpg'}
+                  alt={selectedEvent.title || 'Evento'}
+                  className="eventi-modal-image"
+                  onError={(e) => {
+                    e.target.onerror = null;
+                    e.target.src = '/images/placeholder-event.jpg';
+                  }}
+                />
+              </div>
+              
+              {/* Colonna Destra - Dettagli */}
+              <div className="eventi-modal-details">
+                <div className="eventi-modal-header">
+                  <span className={`eventi-modal-badge ${getEventBadgeColor(selectedEvent)}`}>
+                    {getEventBadgeText(selectedEvent)}
+                  </span>
+                  <h2 className="eventi-modal-title">
+                    <TranslatedText text={selectedEvent.title || translations.placeholders.no_title} />
+                  </h2>
+                  <div className="eventi-modal-type">
+                    <i className={`bi ${getEventIcon(selectedEvent.type)}`}></i>
+                    <span><TranslatedText text={getEventTypeLabel(selectedEvent)} /></span>
+                  </div>
+                </div>
+                
+                <div className="eventi-modal-body">
+                  <p className="eventi-modal-description">
+                    <TranslatedText text={selectedEvent.description || translations.placeholders.no_description} />
+                  </p>
+                  
+                  <div className="eventi-modal-info-grid">
+                    <div className="eventi-modal-info-item">
+                      <span className="eventi-modal-info-label">Data</span>
+                      <span className="eventi-modal-info-value">
+                        <i className="bi bi-calendar-date"></i>
+                        {formatEventDate(selectedEvent.date)}
+                      </span>
+                    </div>
+                    
+                    <div className="eventi-modal-info-item">
+                      <span className="eventi-modal-info-label">Ora</span>
+                      <span className="eventi-modal-info-value">
+                        <i className="bi bi-clock"></i>
+                        {formatEventTime(selectedEvent.time)}
+                      </span>
+                    </div>
+                    
+                    <div className="eventi-modal-info-item">
+                      <span className="eventi-modal-info-label">Luogo</span>
+                      <span className="eventi-modal-info-value">
+                        <i className="bi bi-geo-alt"></i>
+                        <TranslatedText text={selectedEvent.location || translations.placeholders.location} />
+                      </span>
+                    </div>
+                    
+                    <div className="eventi-modal-info-item">
+                      <span className="eventi-modal-info-label">Prezzo</span>
+                      <span className="eventi-modal-info-value">
+                        <i className="bi bi-tag"></i>
+                        {selectedEvent.price > 0 
+                          ? `€ ${Number(selectedEvent.price).toFixed(2)}`
+                          : translations.events_labels.free}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  {selectedEvent.max_attendees && (
+                    <div className="eventi-modal-info-item">
+                      <span className="eventi-modal-info-label">Posti disponibili</span>
+                      <span className="eventi-modal-info-value">
+                        <i className="bi bi-people"></i>
+                        {selectedEvent.max_attendees}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                
+                <div className="eventi-modal-actions">
+                  <button 
+                    className="eventi-modal-btn eventi-modal-btn-primary"
+                    onClick={() => {
+                      addToCalendar(selectedEvent);
+                      closeEventModal();
+                    }}
+                    disabled={!selectedEvent.date}
+                  >
+                    <i className="bi bi-calendar-plus"></i>
+                    {selectedEvent.date ? translations.buttons.add_to_calendar : translations.buttons.date_undefined}
+                  </button>
+                  
+                  <button 
+                    className="eventi-modal-btn eventi-modal-btn-secondary"
+                    onClick={closeEventModal}
+                  >
+                    <i className="bi bi-x-circle"></i>
+                    Chiudi
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       <Footer />

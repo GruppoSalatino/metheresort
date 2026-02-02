@@ -1,40 +1,4 @@
-# name: "🚀 Deploy Sito Resort to FTP"
-
-# on:
-#   push:
-#     branches: [ "dev" ]
-#   workflow_dispatch:
-
-# jobs:
-#   deploy:
-#     runs-on: ubuntu-latest
-
-#     steps:
-#       - name: 📥 Checkout repository
-#         uses: actions/checkout@v4
-
-#       - name: 📦 Install Node & Build
-#         run: |
-#           npm ci
-#           npm run build
-
-#       - name: 📦 Install Composer deps
-#         uses: php-actions/composer@v6
-#         with:
-#           php_version: "8.2"
-
-#       - name: 🚀 Deploy Sito via FTP
-#         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-#         with:
-#           server: test.metheresort.it
-#           username: metheres
-#           password: ${{ secrets.FTP_PASSWORD }}
-#           protocol: ftp
-#           local-dir: ./  # pubblica tutta la root del progetto
-#           server-dir: /test.metheresort.it/
-#           security: strict
-
-name: "🪂 Build Sito Resort (NO FTP)"
+name: "🚀 Deploy Sito Resort to FTP"
 
 on:
   push:
@@ -42,20 +6,14 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
-      - name: 📦 Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - name: 📦 Install Node deps & Build
+      - name: 📦 Install Node & Build
         run: |
           npm ci
           npm run build
@@ -64,7 +22,14 @@ jobs:
         uses: php-actions/composer@v6
         with:
           php_version: "8.2"
-          args: --no-interaction --prefer-dist
 
-      - name: ✅ Build completata (nessun deploy)
-        run: echo "Build OK. Server FTP NON toccato."
+      - name: 🚀 Deploy Sito via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: test.metheresort.it
+          username: metheres
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          local-dir: ./  # pubblica tutta la root del progetto
+          server-dir: /test.metheresort.it/
+          security: strict

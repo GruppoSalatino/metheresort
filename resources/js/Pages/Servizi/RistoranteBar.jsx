@@ -29,6 +29,7 @@ const RistoranteBar = () => {
   const [currentLocale, setCurrentLocale] = useState("it");
   const [scrolling, setScrolling] = useState(false);
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
+  const [isGeneratingSanValentinoPDF, setIsGeneratingSanValentinoPDF] = useState(false);
   const [menuUrl, setMenuUrl] = useState('');
   
   const ristoranteSectionRef = useRef(null);
@@ -211,21 +212,20 @@ const RistoranteBar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, [scrolling]);
-  
 
-  // Funzione per scaricare il PDF del menu
-  const downloadMenuPDF = async () => {
+  // Funzione per scaricare il PDF del menu San Valentino
+  const downloadSanValentinoMenuPDF = async () => {
     try {
-      setIsGeneratingPDF(true);
+      setIsGeneratingSanValentinoPDF(true);
       
-      const pdfUrl = '/menu-pdf/menu_MIRR_Gennaio2026.pdf';
+      const pdfUrl = '/menu-pdf/menu-sanvalentino.jpeg';
       
       // Se siamo su HTTPS, usa il metodo normale
       if (window.location.protocol === 'https:') {
         // Metodo per HTTPS
         const link = document.createElement('a');
         link.href = pdfUrl;
-        link.download = `menu_MIRR_Gennaio2026.pdf`;
+        link.download = `menu-sanvalentino.jpeg`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -242,7 +242,7 @@ const RistoranteBar = () => {
           
           const link = document.createElement('a');
           link.href = blobUrl;
-          link.download = `menu_MIRR_Gennaio2026.pdf`;
+          link.download = `menu-sanvalentino.jpeg`;
           link.style.display = 'none';
           
           document.body.appendChild(link);
@@ -270,8 +270,130 @@ const RistoranteBar = () => {
             theme: "colored",
           });
           
-          setIsGeneratingPDF(false);
+          setIsGeneratingSanValentinoPDF(false);
           return; // Esci qui per evitare il toast di successo
+        }
+      }
+      
+      setIsGeneratingSanValentinoPDF(false);
+      
+      toast.success(translations.sanvalentino_pdf_download_success || "Menu San Valentino scaricato con successo!", {
+        position: "top-right",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+      });
+      
+    } catch (error) {
+      console.error('Errore nel download del PDF San Valentino:', error);
+      setIsGeneratingSanValentinoPDF(false);
+      
+      // Ultimo tentativo: prova con XMLHttpRequest
+      try {
+        const pdfUrl = '/menu-sanvalentino.jpeg';
+        
+        // Usa XMLHttpRequest come fallback
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', pdfUrl, true);
+        xhr.responseType = 'blob';
+        
+        xhr.onload = function() {
+          if (this.status === 200) {
+            const blob = this.response;
+            const blobUrl = window.URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = `menu-sanvalentino.jpeg`;
+            link.click();
+            
+            window.URL.revokeObjectURL(blobUrl);
+          } else {
+            // Se tutto fallisce, apri in nuova finestra
+            window.open(pdfUrl, '_blank');
+            
+            toast.info(translations.pdf_opened_new_tab || "PDF aperto in nuova scheda. Usa 'Salva con nome' dal menu del browser.", {
+              position: "top-right",
+              autoClose: 4000,
+            });
+          }
+        };
+        
+        xhr.send();
+        
+      } catch (finalError) {
+        toast.error(translations.sanvalentino_pdf_download_error || "Errore nel download del menu San Valentino. Prova ad aprirlo manualmente.", {
+          position: "top-right",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: "colored",
+        });
+      }
+    }
+  };
+
+  // Funzione per scaricare il PDF del menu normale
+  const downloadMenuPDF = async () => {
+    try {
+      setIsGeneratingPDF(true);
+      
+      const pdfUrl = '/menu-pdf/menu_MIRR_Gennaio2026.pdf';
+      
+      if (window.location.protocol === 'https:') {
+        const link = document.createElement('a');
+        link.href = pdfUrl;
+        link.download = `menu_MIRR_Gennaio2026.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        try {
+          const response = await fetch(pdfUrl);
+          if (!response.ok) {
+            throw new Error(`Errore HTTP: ${response.status}`);
+          }
+          
+          const blob = await response.blob();
+          const blobUrl = window.URL.createObjectURL(blob);
+          
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = `menu_MIRR_Gennaio2026.pdf`;
+          link.style.display = 'none';
+          
+          document.body.appendChild(link);
+          link.click();
+          
+          setTimeout(() => {
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(blobUrl);
+          }, 100);
+          
+        } catch (fetchError) {
+          console.error('Errore fetch:', fetchError);
+          window.open(pdfUrl, '_blank');
+          
+          toast.info(translations.pdf_opened_new_tab || "PDF aperto in nuova scheda. Puoi salvarlo manualmente con Ctrl+S o Cmd+S", {
+            position: "top-right",
+            autoClose: 4000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "colored",
+          });
+          
+          setIsGeneratingPDF(false);
+          return;
         }
       }
       
@@ -292,11 +414,8 @@ const RistoranteBar = () => {
       console.error('Errore nel download del PDF:', error);
       setIsGeneratingPDF(false);
       
-      // Ultimo tentativo: prova con XMLHttpRequest
       try {
         const pdfUrl = '/menu_MIRR_Gennaio2026.pdf';
-        
-        // Usa XMLHttpRequest come fallback
         const xhr = new XMLHttpRequest();
         xhr.open('GET', pdfUrl, true);
         xhr.responseType = 'blob';
@@ -313,7 +432,6 @@ const RistoranteBar = () => {
             
             window.URL.revokeObjectURL(blobUrl);
           } else {
-            // Se tutto fallisce, apri in nuova finestra
             window.open(pdfUrl, '_blank');
             
             toast.info(translations.pdf_opened_new_tab || "PDF aperto in nuova scheda. Usa 'Salva con nome' dal menu del browser.", {
@@ -528,6 +646,40 @@ const RistoranteBar = () => {
                 }
               </button>
             </div>
+
+            {/* Banner San Valentino */}
+            <div className="sanvalentino-banner">
+              <div className="container">
+                <div className="sanvalentino-content">
+                  <div className="sanvalentino-hearts">
+                    <i className="bi bi-heart-fill"></i>
+                    <i className="bi bi-heart"></i>
+                    <i className="bi bi-heart-fill"></i>
+                  </div>
+                  <h3 className="sanvalentino-title">San Valentino 2025</h3>
+                  <p className="sanvalentino-text">
+                    Una serata romantica con menu speciale a tema amore
+                  </p>
+                  <button 
+                    className="btn-sanvalentino-download"
+                    onClick={downloadSanValentinoMenuPDF}
+                    disabled={isGeneratingSanValentinoPDF}
+                  >
+                    {isGeneratingSanValentinoPDF ? (
+                      <>
+                        <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                        {translations.generating_pdf || "Generando PDF..."}
+                      </>
+                    ) : (
+                      <>
+                        <i className="bi bi-heart-fill me-2"></i>
+                        Scarica Menu San Valentino
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
             
             {showQRCode && (
               <div className="qr-code-container mt-4">
@@ -589,6 +741,19 @@ const RistoranteBar = () => {
                     >
                       <i className="bi bi-clipboard"></i>
                       {translations.copy_link || "Copia Link"}
+                    </button>
+
+                    {/* Bottone San Valentino nel QR Code section */}
+                    <button 
+                      className="btn-sanvalentino-inline"
+                      onClick={downloadSanValentinoMenuPDF}
+                      disabled={isGeneratingSanValentinoPDF}
+                    >
+                      <i className="bi bi-heart-fill me-1"></i>
+                      {isGeneratingSanValentinoPDF 
+                        ? translations.generating_pdf || "Generando..." 
+                        : translations.menu_sanvalentino_short || "San Valentino"
+                      }
                     </button>
                   </div>
                 </div>

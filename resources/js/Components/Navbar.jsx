@@ -543,7 +543,7 @@ const Navbar = () => {
                 <div className="offcanvas-header border-bottom">
                     <h5 className="offcanvas-title" id="mobileMenuLabel">
                         <img
-                            src="/images/logo-methe-resort.png"
+                            src="/images/loghi/logo-methe-resort.png"
                             alt="Methe Resort"
                             style={{ height: "30px" }}
                             loading="eager"
