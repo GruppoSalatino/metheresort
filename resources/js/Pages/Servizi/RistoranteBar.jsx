@@ -656,7 +656,7 @@ const RistoranteBar = () => {
                     <i className="bi bi-heart"></i>
                     <i className="bi bi-heart-fill"></i>
                   </div>
-                  <h3 className="sanvalentino-title">San Valentino 2025</h3>
+                  <h3 className="sanvalentino-title">San Valentino 2026</h3>
                   <p className="sanvalentino-text">
                     Una serata romantica con menu speciale a tema amore
                   </p>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Head, usePage } from "@inertiajs/react";
 import Navbar from "../../Components/Navbar";
 import ModalBooking from "../../Components/ModalBooking";
@@ -27,6 +27,8 @@ const Eventi = () => {
   const [currentLocale, setCurrentLocale] = useState("it");
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const modalRef = useRef(null);
+  const scrollPosition = useRef(0);
   
   // Mappa delle lingue per API traduzione
   const languageCodes = {
@@ -355,38 +357,32 @@ const Eventi = () => {
     return () => window.removeEventListener("languageChanged", handleLangChange);
   }, []);
 
-  // Aggiungi queste funzioni per gestire il blocco dello scroll
+  // Funzione per aprire il modal e bloccare scroll
   const handleOpenModal = (event) => {
     setSelectedEvent(event);
     setIsModalOpen(true);
-    // Blocca lo scroll della pagina
-    document.body.classList.add('eventi-modal-open');
+
+    scrollPosition.current = window.scrollY;
+
+    document.body.style.overflow = 'hidden';
   };
 
+  // Funzione per chiudere il modal e riabilitare scroll
   const handleCloseModal = () => {
     setSelectedEvent(null);
     setIsModalOpen(false);
-    // Riabilita lo scroll della pagina
-    document.body.classList.remove('eventi-modal-open');
+
+    document.body.style.overflow = '';
+
+    window.scrollTo(0, scrollPosition.current);
   };
 
-  // Nel useEffect, aggiungi la pulizia
-  useEffect(() => {
-    const handleLangChange = (e) => {
-      const locale = e.detail?.locale;
-      if (locale) {
-        loadTranslations(locale);
-      }
-    };
-    
-    window.addEventListener("languageChanged", handleLangChange);
-    
-    // Pulisci quando il componente viene smontato
-    return () => {
-      window.removeEventListener("languageChanged", handleLangChange);
-      document.body.classList.remove('eventi-modal-open');
-    };
-  }, []);
+  // Gestisci click fuori dal modal
+  const handleOverlayClick = (e) => {
+    if (modalRef.current && !modalRef.current.contains(e.target)) {
+      handleCloseModal();
+    }
+  };
 
   return (
     <div className="eventi-page">
@@ -559,8 +555,8 @@ const Eventi = () => {
 
       {/* Modal Event Details */}
       {isModalOpen && selectedEvent && (
-        <div className="eventi-modal-overlay" onClick={handleCloseModal}>
-          <div className="eventi-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="eventi-modal-overlay" onClick={handleOverlayClick}>
+          <div className="eventi-modal" ref={modalRef} onClick={(e) => e.stopPropagation()}>
             <button className="eventi-modal-close" onClick={handleCloseModal}>
               <i className="bi bi-x-lg"></i>
             </button>
