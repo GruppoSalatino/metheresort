@@ -68,7 +68,7 @@ const OasiPage = () => {
     {
       id: 6,
       category: 'piscina',
-      url: '/images/piscina/DSC_7995.jpg', 
+      url: '/images/piscina/DSC_7995.JPG', 
       alt: translations.gallery.images.image6,
       cols: 1
     },
