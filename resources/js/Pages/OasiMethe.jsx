@@ -33,31 +33,57 @@ const OasiPage = () => {
     {
       id: 1,
       category: 'giardino',
-      url: '/images/primitivo.jpg', // Aggiunto slash iniziale
-      fallbackUrl: 'https://images.unsplash.com/photo-1578319439587-0bcaa1b47b37?w=800&h=600&fit=crop',
-      alt: 'Giardino mediterraneo',
+      url: '/images/primitivo.jpg', 
+      alt: translations.gallery.images.image1,
       cols: 1
     },
     {
       id: 2,
-      category: 'jacuzzi',
-      url: 'https://images.unsplash.com/photo-1662150535993-2a8397f99603?w=800&h=600&fit=crop',
-      alt: 'Jacuzzi privata',
-      cols: 2
+      category: 'giardino',
+      url: '/images/giardino/DSC_9657.jpeg',
+      alt: translations.gallery.images.image2,
+      cols: 1
     },
     {
       id: 3,
-      category: 'piscina',
-      url: '/images/home/home-1-thb.jpg', // Aggiunto slash iniziale
-      fallbackUrl: 'https://images.unsplash.com/photo-1531685250784-7569952593d2?w=800&h=600&fit=crop',
-      alt: 'Piscina a sfioro',
-      cols: 2
+      category: 'giardino',
+      url: '/images/giardino/DSC_9658.jpeg',
+      alt: translations.gallery.images.image3,
+      cols: 1
     },
     {
       id: 4,
+      category: 'jacuzzi',
+      url: 'https://images.unsplash.com/photo-1662150535993-2a8397f99603?w=800&h=600&fit=crop',
+      alt: translations.gallery.images.image4,
+      cols: 1
+    },
+    {
+      id: 5,
+      category: 'piscina',
+      url: '/images/home/home-1-thb.jpg', 
+      alt: translations.gallery.images.image5,
+      cols: 1
+    },
+    {
+      id: 6,
+      category: 'piscina',
+      url: '/images/piscina/DSC_7995.jpg', 
+      alt: translations.gallery.images.image6,
+      cols: 1
+    },
+    {
+      id: 7,
+      category: 'piscina',
+      url: '/images/piscina/DSC_8231.jpeg', 
+      alt: translations.gallery.images.image7,
+      cols: 1
+    },
+    {
+      id: 8,
       category: 'vigneto',
       url: '/images/home/sala-vigneto.jpeg',
-      alt: 'Sala del vigneto',
+      alt: translations.gallery.images.image8,
       cols: 1
     },
   ];
@@ -218,7 +244,7 @@ const OasiPage = () => {
 
   return (
     <div className="oasi-page">
-      <Head title={`${translations.meta.title} - Methe Agriresort`} />
+      <Head title="L'Oasi Methe - Methe Agriresort" />
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
@@ -262,13 +288,9 @@ const OasiPage = () => {
             <div className="description-image-wrapper">
               <div className="description-image-inner">
                 <img 
-                  src="/images/home/home-6-thb.jpg"
+                  src="/images/piscina/DSC_8230.jpg"
                   alt={translations.description.imageAlt}
                   className="description-image-main"
-                  onError={(e) => {
-                    console.log('Description image failed to load');
-                    e.target.src = 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=1000&fit=crop';
-                  }}
                 />
                 <div className="image-overlay"></div>
               </div>

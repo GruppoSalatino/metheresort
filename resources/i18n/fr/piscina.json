@@ -1,0 +1,150 @@
+{
+  "pageTitle": "Piscine Infinity - Methe Agriresort",
+  
+  "hero": {
+    "badge": "EXPÉRIENCE PREMIUM",
+    "title": "Piscine Infinity & Bien-être",
+    "subtitle": "Découvrez la piscine à débordement la plus emblématique du Salento. Notre piscine à débordement surplombe les coteaux naturels qui entourent le domaine, où les vignes s'étendent à perte de vue. Vous pourrez y admirer de splendides couchers de soleil depuis les canapés du belvédère, un verre de vin à la main, ou dîner à la belle étoile dans la salle donnant sur les vignes."
+  },
+  
+  "servicesSection": {
+    "label": "SERVICES EXCLUSIFS",
+    "title": "Design et Confort Premium",
+    "subtitle": "Chaque détail est étudié pour offrir une expérience de relaxation optimale et mémorable. De la technologie avancée aux matériaux de qualité, chaque élément contribue à créer un environnement unique et exclusif.",
+    "learnMore": "En savoir plus"
+  },
+  
+  "services": {
+    "service1": {
+      "title": "Piscine Infinity",
+      "description": "Notre piscine à débordement est un chef-d'œuvre de design minimal qui semble se fondre dans l'horizon. Avec ses 25 mètres de longueur et son système de chauffage solaire, elle offre une baignade inoubliable à toute heure de la journée. La température est maintenue constamment entre 26°C et 28°C pour garantir un confort maximal.",
+      "features": [
+        "25 mètres de longueur professionnelle",
+        "Système de chauffage solaire avancé",
+        "Éclairage LED subaquatique réglable",
+        "Température constante 26-28°C toute l'année",
+        "Profondeur variable de 1,2 à 1,8 mètres"
+      ]
+    },
+    "service2": {
+      "title": "Hydromassage Premium",
+      "description": "L'espace hydromassage exclusif est conçu pour une relaxation totale. Avec 24 jets réglables et un système de chromothérapie, chaque séance devient une expérience sensorielle unique. La température est maintenue à 38°C, parfaite pour soulager les tensions musculaires et le stress.",
+      "features": [
+        "24 jets d'hydromassage réglables",
+        "Système de chromothérapie intégré",
+        "Température constante à 38°C",
+        "Capacité maximale 6 personnes",
+        "Filtration UV pour une eau cristalline"
+      ]
+    },
+    "service3": {
+      "title": "Sun Deck Exclusif",
+      "description": "L'espace solarium premium avec transats en teck massif offre un confort maximal. Service de bar dédié, serviettes en microfibre de luxe et cabines privées font de chaque moment une expérience exclusive. Les parasols en coton naturel assurent une protection sans compromettre le design.",
+      "features": [
+        "20 transats premium en teck massif",
+        "Service de bar au bord de la piscine",
+        "Cabines privées avec douche et casiers",
+        "Wi-Fi haute vitesse dans tout l'espace",
+        "Service exclusif de serviettes"
+      ]
+    },
+    "service4": {
+      "title": "Piscine Enfants",
+      "description": "L'espace dédié aux plus petits est conçu pour une sécurité et un amusement maximaux. Avec des jeux d'eau interactifs, des températures contrôlées et une surveillance constante, les enfants peuvent jouer en toute tranquillité. La profondeur de sécurité est de 40 cm avec un revêtement anti-traumatique certifié.",
+      "features": [
+        "Profondeur de sécurité de 40 cm",
+        "Jeux d'eau interactifs et sécurisés",
+        "Revêtement anti-traumatique certifié",
+        "Surveillance 24h/24 par du personnel qualifié",
+        "Température contrôlée à 30°C"
+      ]
+    }
+  },
+  
+  "gallery": {
+    "title": "Galerie",
+    "subtitle": "Explorez les espaces de notre zone piscine à travers des images qui captent l'essence du design minimal et du confort exclusif",
+    "filters": {
+      "all": "Toutes les photos",
+      "infinity": "Piscine Infinity",
+      "sundeck": "Sun Deck",
+      "night": "Éclairage Nocturne",
+      "relax": "Espaces Détente"
+    },
+    "images": {
+      "image1": {
+        "alt": "Piscine infinity avec vue panoramique"
+      },
+      "image2": {
+        "alt": "Espace solarium avec transats en teck et parasols"
+      },
+      "image3": {
+        "alt": "Éclairage nocturne de la piscine avec lumières LED"
+      },
+      "image4": {
+        "alt": "Espace détente avec transats et tables d'appoint"
+      },
+      "image5": {
+        "alt": "Piscine à débordement avec design minimal"
+      }
+    },
+    "showingCount": "Affichage de {count} {count, plural, one {image} other {images}} dans la catégorie \"{category}\""
+  },
+  
+  "schedule": {
+    "title": "Horaires d'Accès",
+    "days": {
+      "weekdays": "Lundi - Vendredi",
+      "saturday": "Samedi",
+      "sunday": "Dimanche",
+      "hydromassage": "Hydromassage"
+    },
+    "notes": {
+      "freeAccess": "Accès libre pour tous les clients du resort",
+      "extendedBar": "Service de bar prolongé jusqu'en fin de soirée",
+      "holidayService": "Horaires festifs avec service complet",
+      "reservationRecommended": "Réservation recommandée pour le créneau horaire préféré"
+    },
+    "accessInfo": "La zone piscine est accessible exclusivement aux clients du resort. L'accès peut être réservé via la réception ou l'application du resort."
+  },
+  
+  "rules": {
+    "title": "Règles d'Utilisation",
+    "items": [
+      "Douche obligatoire avant l'accès au bassin pour garantir l'hygiène",
+      "Le port d'un maillot de bain approprié est requis",
+      "Interdiction d'introduire de la nourriture et des boissons dans la zone piscine",
+      "Les enfants de moins de 12 ans doivent être toujours accompagnés d'un adulte",
+      "L'utilisation de protection solaire est obligatoire pour la santé de la peau",
+      "Des serviettes de luxe sont fournies par le resort",
+      "Silence et respect du repos des autres clients sont requis",
+      "L'accès est réservé exclusivement aux clients du resort",
+      "Interdiction de courir ou de plonger dans la zone piscine"
+    ],
+    "safetyInfo": "Le personnel de surveillance est autorisé à faire respecter ces règles pour garantir la sécurité et le confort de tous les clients."
+  },
+  
+  "modal": {
+    "featuresTitle": "Caractéristiques Principales",
+    "benefitsTitle": "Avantages pour les Clients",
+    "benefits": {
+      "comfort": {
+        "title": "Confort Absolu",
+        "description": "Technologies avancées pour une relaxation maximale"
+      },
+      "design": {
+        "title": "Design Exclusif",
+        "description": "Matériaux de qualité et architecture minimaliste"
+      },
+      "service": {
+        "title": "Service Personnalisé",
+        "description": "Assistance dédiée pour chaque besoin"
+      },
+      "safety": {
+        "title": "Sécurité Garantie",
+        "description": "Surveillance constante et systèmes de sécurité"
+      }
+    },
+    "includedInfo": "Ce service est inclus dans tous les forfaits de séjour du Methe Agriresort"
+  }
+}

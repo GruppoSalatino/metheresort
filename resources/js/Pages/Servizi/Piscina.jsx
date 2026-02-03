@@ -1,0 +1,473 @@
+import React, { useState, useEffect } from 'react';
+import Navbar from "../../Components/Navbar";
+import ModalBooking from "../../Components/ModalBooking";
+import { Head } from "@inertiajs/react";
+import Footer from "../../Components/Footer";
+import CtaBookingBtn from "../../Components/CtaBookingBtn";
+import CookieConsent from '../../Components/CookieConsent';
+import './css/PiscinaPage.css';
+
+// Import dei file di traduzione
+import itPiscina from "../../../i18n/it/piscina.json";
+import enPiscina from "../../../i18n/en/piscina.json";
+import frPiscina from "../../../i18n/fr/piscina.json";
+import dePiscina from "../../../i18n/de/piscina.json";
+
+const translationsMap = { it: itPiscina, en: enPiscina, fr: frPiscina, de: dePiscina };
+
+const PiscinaPage = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activeService, setActiveService] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('tutti');
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [translations, setTranslations] = useState(translationsMap.it);
+  const [currentLocale, setCurrentLocale] = useState("it");
+
+  // Cambio lingua
+  const loadTranslations = (locale) => {
+    setTranslations(translationsMap[locale] || translationsMap.it);
+    setCurrentLocale(locale);
+  };
+
+  useEffect(() => {
+    const handleLangChange = (e) => {
+      const locale = e.detail?.locale;
+      if (locale) {
+        loadTranslations(locale);
+        setSelectedDish(null);
+      }
+    };
+    window.addEventListener("languageChanged", handleLangChange);
+    
+    return () => window.removeEventListener("languageChanged", handleLangChange);
+  }, []);
+
+  // Immagini Unsplash per la galleria
+  const galleriaImmagini = [
+    {
+      id: 1,
+      url: "/images/home/home-1-thb.jpg",
+      alt: translations.gallery.images.image1.alt,
+      categoria: "infinity"
+    },
+    {
+      id: 2,
+      url: "/images/piscina/DSC_8300.JPG",
+      alt: translations.gallery.images.image2.alt,
+      categoria: "sundeck"
+    },
+    {
+      id: 3,
+      url: "/images/piscina/DSC_8002.jpg",
+      alt: translations.gallery.images.image3.alt,
+      categoria: "notte"
+    },
+    {
+      id: 4,
+      url: "/images/piscina/DSC_8231.jpeg",
+      alt: translations.gallery.images.image4.alt,
+      categoria: "relax"
+    },
+    {
+      id: 5,
+      url: "/images/piscina/DSC_7995.JPG",
+      alt: translations.gallery.images.image5.alt,
+      categoria: "infinity"
+    }
+  ];
+
+  // Filtri per la galleria
+  const filtriGalleria = [
+    { id: 'tutti', label: translations.gallery.filters.all },
+    { id: 'infinity', label: translations.gallery.filters.infinity },
+    { id: 'sundeck', label: translations.gallery.filters.sundeck },
+    { id: 'notte', label: translations.gallery.filters.night },
+    { id: 'relax', label: translations.gallery.filters.relax }
+  ];
+
+  // Dati per i servizi
+  const serviziPiscina = [
+    {
+      id: 1,
+      titolo: translations.services.service1.title,
+      descrizione: translations.services.service1.description,
+      icona: "bi bi-water",
+      caratteristiche: translations.services.service1.features
+    },
+    {
+      id: 2,
+      titolo: translations.services.service2.title,
+      descrizione: translations.services.service2.description,
+      icona: "bi bi-thermometer-sun",
+      caratteristiche: translations.services.service2.features
+    },
+    {
+      id: 3,
+      titolo: translations.services.service3.title,
+      descrizione: translations.services.service3.description,
+      icona: "bi bi-sun-fill",
+      caratteristiche: translations.services.service3.features
+    },
+    {
+      id: 4,
+      titolo: translations.services.service4.title,
+      descrizione: translations.services.service4.description,
+      icona: "bi bi-emoji-smile-fill",
+      caratteristiche: translations.services.service4.features
+    }
+  ];
+
+  // Dati per gli orari
+  const orariPiscina = [
+    { 
+      giorno: translations.schedule.days.weekdays, 
+      orario: "7:00 - 20:00", 
+      note: translations.schedule.notes.freeAccess 
+    },
+    { 
+      giorno: translations.schedule.days.saturday, 
+      orario: "7:00 - 21:00", 
+      note: translations.schedule.notes.extendedBar 
+    },
+    { 
+      giorno: translations.schedule.days.sunday, 
+      orario: "8:00 - 20:00", 
+      note: translations.schedule.notes.holidayService 
+    },
+    { 
+      giorno: translations.schedule.days.hydromassage, 
+      orario: "10:00 - 22:00", 
+      note: translations.schedule.notes.reservationRecommended 
+    }
+  ];
+
+  // Filtra immagini in base alla categoria selezionata
+  const immaginiFiltrate = activeFilter === 'tutti' 
+    ? galleriaImmagini 
+    : galleriaImmagini.filter(img => img.categoria === activeFilter);
+
+  // SCROLL AUTOMATICO ALL'INIZIO
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.body.style.overflow = 'auto';
+    document.body.classList.remove('modal-open');
+  }, []);
+
+  const apriDettaglioServizio = (servizio) => {
+    setActiveService(servizio);
+    setIsModalOpen(true);
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
+  };
+
+  const chiudiModal = () => {
+    setIsModalOpen(false);
+    setActiveService(null);
+    document.body.style.overflow = 'auto';
+    document.body.classList.remove('modal-open');
+  };
+
+  const apriImmagineGrande = (index) => {
+    setCurrentImageIndex(index);
+    // Qui potresti aprire un modal per l'immagine ingrandita
+    console.log(`Apri immagine ${index}: ${immaginiFiltrate[index].alt}`);
+  };
+
+  return (
+    <div className="piscina-page">
+      <Head title={translations.pageTitle} />
+      <Navbar />
+      <ModalBooking />
+      <CtaBookingBtn />
+      <CookieConsent />
+
+      {/* Hero Section - Fullscreen */}
+      <section className="piscina-hero position-relative overflow-hidden">
+        <div className="piscina-hero-background position-absolute top-0 start-0 w-100 h-100">
+          <div 
+            className="piscina-hero-image position-absolute top-0 start-0 w-100 h-100"
+            style={{ 
+              backgroundImage: `linear-gradient(rgba(48, 76, 103, 0.85), rgba(48, 76, 103, 0.7)), url('/images/piscina/DSC_7995.JPG')`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat'
+            }}
+          />
+          <div className="piscina-hero-gradient position-absolute bottom-0 start-0 w-100"></div>
+        </div>
+        
+        <div className="piscina-hero-content position-relative container d-flex align-items-center min-vh-100">
+          <div className="row w-100">
+            <div className="col-lg-8 col-xl-6">
+              <div className="piscina-hero-badge d-inline-block mb-4">
+                <span className="badge-text">{translations.hero.badge}</span>
+              </div>
+              <h1 className="piscina-hero-title display-1 fw-light mb-4">
+                {translations.hero.title}
+              </h1>
+              <p className="piscina-hero-subtitle fs-5 mb-5">
+                {translations.hero.subtitle}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sezione Servizi */}
+      <section className="piscina-servizi py-6">
+        <div className="container">
+          <div className="servizi-header text-center mb-6">
+            <div className="section-label mb-3">
+              <span className="label-text">{translations.servicesSection.label}</span>
+            </div>
+            <h2 className="section-title display-4 fw-light mb-3">
+              {translations.servicesSection.title}
+            </h2>
+            <p className="section-subtitle fs-5">
+              {translations.servicesSection.subtitle}
+            </p>
+          </div>
+
+          <div className="row g-4">
+            {serviziPiscina.map((servizio) => (
+              <div className="col-md-6 col-lg-3" key={servizio.id}>
+                <div 
+                  className="servizio-card h-100 d-flex flex-column p-4"
+                  onClick={() => apriDettaglioServizio(servizio)}
+                >
+                  <div className="servizio-icon mb-4">
+                    <i className={servizio.icona + " fs-1"}></i>
+                  </div>
+                  <h3 className="servizio-title fs-4 mb-3">{servizio.titolo}</h3>
+                  <p className="servizio-descrizione flex-grow-1 mb-4">{servizio.descrizione}</p>
+                  <div className="servizio-link mt-auto">
+                    <span className="d-inline-flex align-items-center">
+                      {translations.servicesSection.learnMore}
+                      <i className="bi bi-arrow-right ms-2"></i>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Sezione Galleria con Filtri */}
+      <section className="piscina-galleria py-6">
+        <div className="container">
+          <div className="galleria-header text-center mb-5">
+            <h2 className="section-title display-4 fw-light mb-3">{translations.gallery.title}</h2>
+            <p className="section-subtitle fs-5 mb-4">
+              {translations.gallery.subtitle}
+            </p>
+            
+            {/* Filtri Galleria */}
+            <div className="filtri-galleria d-flex flex-wrap justify-content-center gap-3 mb-5">
+              {filtriGalleria.map((filtro) => (
+                <button
+                  key={filtro.id}
+                  className={`filter-button ${activeFilter === filtro.id ? 'active' : ''}`}
+                  onClick={() => setActiveFilter(filtro.id)}
+                >
+                  {filtro.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Grid Galleria */}
+          <div className="galleria-grid">
+            <div className="row g-3">
+              {immaginiFiltrate.map((immagine, index) => (
+                <div className="col-md-6 col-lg-4" key={immagine.id}>
+                  <div 
+                    className="galleria-item position-relative overflow-hidden"
+                    style={{ 
+                      backgroundImage: `url(${immagine.url})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                      height: '300px'
+                    }}
+                    onClick={() => apriImmagineGrande(index)}
+                  >
+                    <div className="galleria-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end">
+                      <div className="galleria-overlay-content w-100 p-4">
+                        <h4 className="text-white mb-0">{immagine.alt}</h4>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Contatore immagini */}
+          <div className="text-center mt-4">
+            <p className="text-muted">
+              {translations.gallery.showingCount
+                .replace('{count}', immaginiFiltrate.length)
+                .replace('{category}', activeFilter !== 'tutti' 
+                  ? filtriGalleria.find(f => f.id === activeFilter)?.label 
+                  : '')}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Sezione Orari e Regole */}
+      <section className="piscina-info py-6 bg-light">
+        <div className="container">
+          <div className="row g-5">
+            <div className="col-lg-6">
+              <div className="info-card h-100">
+                <div className="info-card-header d-flex align-items-center mb-4">
+                  <i className="bi bi-clock-history fs-3 me-3"></i>
+                  <h3 className="mb-0">{translations.schedule.title}</h3>
+                </div>
+                <div className="info-card-body">
+                  <div className="orari-grid">
+                    {orariPiscina.map((orario, index) => (
+                      <div key={index} className="orario-item d-flex justify-content-between align-items-center py-3 border-bottom">
+                        <div>
+                          <span className="orario-giorno d-block fw-medium">{orario.giorno}</span>
+                          <small className="text-muted">{orario.note}</small>
+                        </div>
+                        <span className="orario-ora fs-5 fw-medium">{orario.orario}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-4 pt-3 border-top">
+                    <p className="text-muted mb-0">
+                      <i className="bi bi-info-circle me-2"></i>
+                      {translations.schedule.accessInfo}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="col-lg-6">
+              <div className="info-card h-100">
+                <div className="info-card-header d-flex align-items-center mb-4">
+                  <i className="bi bi-shield-check fs-3 me-3"></i>
+                  <h3 className="mb-0">{translations.rules.title}</h3>
+                </div>
+                <div className="info-card-body">
+                  <ul className="regole-list list-unstyled m-0">
+                    {translations.rules.items.map((regola, index) => (
+                      <li key={index} className="regola-item d-flex align-items-start py-2">
+                        <i className="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+                        <span>{regola}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-4 pt-3 border-top">
+                    <p className="text-muted mb-0">
+                      <i className="bi bi-exclamation-triangle me-2"></i>
+                      {translations.rules.safetyInfo}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Modal Dettaglio Servizio */}
+      {isModalOpen && activeService && (
+        <div className="servizio-modal position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+          <div 
+            className="modal-backdrop position-absolute top-0 start-0 w-100 h-100"
+            onClick={chiudiModal}
+          ></div>
+          <div 
+            className="modal-content position-relative bg-white p-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button className="modal-close position-absolute top-0 end-0 p-4" onClick={chiudiModal}>
+              <i className="bi bi-x-lg fs-4"></i>
+            </button>
+            
+            <div className="modal-header mb-4">
+              <div className="modal-icon mb-3">
+                <i className={activeService.icona + " fs-1"}></i>
+              </div>
+              <h2 className="modal-title display-5 fw-light">{activeService.titolo}</h2>
+            </div>
+
+            <div className="modal-body">
+              <p className="modal-description fs-5 mb-5">{activeService.descrizione}</p>
+              
+              <div className="modal-caratteristiche">
+                <h4 className="mb-4">{translations.modal.featuresTitle}</h4>
+                <div className="caratteristiche-grid">
+                  {activeService.caratteristiche.map((caratteristica, index) => (
+                    <div key={index} className="caratteristica-item d-flex align-items-center mb-3">
+                      <i className="bi bi-check-lg text-success me-3 fs-5"></i>
+                      <span className="fs-5">{caratteristica}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="modal-benefici mt-5">
+                <h4 className="mb-4">{translations.modal.benefitsTitle}</h4>
+                <div className="row">
+                  <div className="col-md-6">
+                    <div className="d-flex align-items-start mb-3">
+                      <i className="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+                      <div>
+                        <h6 className="fw-medium">{translations.modal.benefits.comfort.title}</h6>
+                        <p className="text-muted mb-0">{translations.modal.benefits.comfort.description}</p>
+                      </div>
+                    </div>
+                    <div className="d-flex align-items-start mb-3">
+                      <i className="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+                      <div>
+                        <h6 className="fw-medium">{translations.modal.benefits.design.title}</h6>
+                        <p className="text-muted mb-0">{translations.modal.benefits.design.description}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="col-md-6">
+                    <div className="d-flex align-items-start mb-3">
+                      <i className="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+                      <div>
+                        <h6 className="fw-medium">{translations.modal.benefits.service.title}</h6>
+                        <p className="text-muted mb-0">{translations.modal.benefits.service.description}</p>
+                      </div>
+                    </div>
+                    <div className="d-flex align-items-start mb-3">
+                      <i className="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+                      <div>
+                        <h6 className="fw-medium">{translations.modal.benefits.safety.title}</h6>
+                        <p className="text-muted mb-0">{translations.modal.benefits.safety.description}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="modal-footer mt-5 pt-4 border-top">
+              <div className="row align-items-center">
+                <div className="col-md-8">
+                  <p className="mb-0 text-muted">
+                    <i className="bi bi-info-circle me-2"></i>
+                    {translations.modal.includedInfo}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <Footer />
+    </div>
+  );
+};
+
+export default PiscinaPage;

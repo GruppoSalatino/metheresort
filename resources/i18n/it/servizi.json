@@ -161,6 +161,10 @@
     }
   ],
 
+  "title_menu_sanValentino": "San Valentino 2026",
+  "subtitle_menu_sanValentino": "Una serata romantica con menu speciale a tema amore",
+  "download_menu_sanValentino": "Scarica Menu San Valentino",
+
   "esperienze": [
     {
       "title": "Cena Romantica",
@@ -172,7 +176,11 @@
     },
     {
       "title": "Cooking Glass",
-      "description": "Esperienza esclusiva alla scoperta dei piatti della tradizione Wine Experience."
+      "description": "Esperienza esclusiva alla scoperta dei piatti della tradizione sotto la guida esperta del nostro chef."
+    },
+    {
+      "title": "Wine Experience",
+      "description": "Un viaggio nel mondo del vino. Passeggiate nei nostri filari, percorsi sensoriali e abbinamenti enogastronomici trasformeranno ogni vostro assaggio in un racconto. ."
     }
   ],
 
@@ -226,7 +234,7 @@
       "id": 1,
       "title": "Massaggio con Oli Essenziali",
       "description": "Una sinfonia di tocchi esperti e fragranze naturali che sciolgono tensioni e riequilibrano l'energia vitale.",
-      "duration": "Durata: 60 minuti",
+      "duration": "Durata: 45 minuti",
       "therapist": "Terapeuta specializzato",
       "products": "Oli biologici certificati",
       "learn_more": "Scopri di più"
@@ -235,7 +243,7 @@
       "id": 2,
       "title": "Trattamento viso",
       "description": "Trattamento viso personalizzato con ingredienti naturali che rivitalizza e illumina la pelle.",
-      "duration": "Durata: 90 minuti",
+      "duration": "Durata: 30 minuti",
       "products": "Prodotti 100% naturali",
       "effect": "Effetto luminosità immediato",
       "learn_more": "Scopri di più"

@@ -2,13 +2,43 @@ import React, { useEffect, useState, useRef } from "react";
 import { Link } from "@inertiajs/react";
 import "./css/LeVillette.css";
 
-// Dati delle villette
+// Dati delle villette con le nuove specifiche
 const villetteData = [
-    { key: "malvasia", img: "malvasia.jpg", url: "/malvasia" },
-    { key: "minutolo", img: "/minutolo/minutolo3.jpeg", url: "/minutolo" },
-    { key: "verdeca", img: "/verdeca/verdeca2.jpg", url: "/verdeca" },
-    { key: "negroamaro", img: "negroamaro.jpg", url: "/negroamaro" },
-    { key: "primitivo", img: "primitivo.jpg", url: "/primitivo" },
+    { 
+        key: "malvasia", 
+        img: "malvasia.jpg", 
+        url: "/malvasia",
+        type: "SUPERIOR",
+        size: "48 mq"
+    },
+    { 
+        key: "minutolo", 
+        img: "/minutolo/minutolo3.jpeg", 
+        url: "/minutolo",
+        type: "DELUXE",
+        size: "48 mq"
+    },
+    { 
+        key: "verdeca", 
+        img: "/verdeca/verdeca2.jpg", 
+        url: "/verdeca",
+        type: "SUPERIOR",
+        size: "48 mq"
+    },
+    { 
+        key: "negroamaro", 
+        img: "negroamaro.jpg", 
+        url: "/negroamaro",
+        type: "SUITE",
+        size: "35 mq"
+    },
+    { 
+        key: "primitivo", 
+        img: "primitivo.jpg", 
+        url: "/primitivo",
+        type: "STANDARD",
+        size: "28 mq"
+    },
 ];
 
 function Villette() {
@@ -84,53 +114,65 @@ function Villette() {
 
                 {/* GRID BOOTSTRAP */}
                 <div className="row justify-content-center g-4">
-                    {villetteData.map((v, index) => (
-                        <div
-                            key={v.key}
-                            className="col-12 col-md-6 col-lg-4 d-flex justify-content-center"
-                            ref={(el) => (cardRefs.current[index] = el)}
-                        >
-                            <div className="villette-card">
-                                <Link
-                                    href={v.url}
-                                    className="villette-img"
-                                    style={{
-                                        backgroundImage: `url('/images/${v.img}')`,
-                                    }}
-                                >
-                                    <div className="villette-overlay">
-                                        <span className="bi bi-zoom-in"></span>
-                                    </div>
-                                </Link>
+                    {villetteData.map((v, index) => {
+                        // Formatta il nome della villetta per l'header
+                        const villaName = v.key.charAt(0).toUpperCase() + v.key.slice(1);
+                        const fullTitle = `VILLETTA ${villaName.toUpperCase()} - ${v.type} ${v.size}`;
 
-                                <div className="villette-text">
-                                    <h3>
-                                        <Link href={v.url}>
-                                            {translations[`villette_${v.key}_name`] ||
-                                                v.key.charAt(0).toUpperCase() +
-                                                    v.key.slice(1)}
-                                        </Link>
-                                    </h3>
+                        return (
+                            <div
+                                key={v.key}
+                                className="col-12 col-md-6 col-lg-4 d-flex justify-content-center"
+                                ref={(el) => (cardRefs.current[index] = el)}
+                            >
+                                <div className="villette-card" datatype={v.type}>
+                                    <Link
+                                        href={v.url}
+                                        className="villette-img"
+                                        style={{
+                                            backgroundImage: `url('/images/${v.img}')`,
+                                        }}
+                                    >
+                                        <div className="villette-overlay">
+                                            <span className="bi bi-zoom-in"></span>
+                                        </div>
+                                    </Link>
 
-                                    <p>
-                                        {translations[`villette_${v.key}_desc`] ||
-                                            "Una villa esclusiva immersa nella campagna, perfetta per una vacanza rilassante."}
-                                    </p>
+                                    <div className="villette-text">
+                                        {/* Nuovo header con tipo e dimensione */}
+                                        <div className="villette-specs">
+                                            <h4 className="villette-specs-title">
+                                                {fullTitle}
+                                            </h4>
+                                        </div>
 
-                                    <div className="villette-link-wrapper">
-                                        <Link
-                                            href={v.url}
-                                            className="villette-link"
-                                        >
-                                            {translations.villette_view_details ||
-                                                "Scopri di più"}
-                                            <i className="bi bi-arrow-right"></i>
-                                        </Link>
+                                        <h3>
+                                            <Link href={v.url}>
+                                                {translations[`villette_${v.key}_name`] ||
+                                                    villaName}
+                                            </Link>
+                                        </h3>
+
+                                        <p>
+                                            {translations[`villette_${v.key}_desc`] ||
+                                                "Una villa esclusiva immersa nella campagna, perfetta per una vacanza rilassante."}
+                                        </p>
+
+                                        <div className="villette-link-wrapper">
+                                            <Link
+                                                href={v.url}
+                                                className="villette-link"
+                                            >
+                                                {translations.villette_view_details ||
+                                                    "Scopri di più"}
+                                                <i className="bi bi-arrow-right"></i>
+                                            </Link>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
         </section>

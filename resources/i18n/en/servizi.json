@@ -161,6 +161,10 @@
     }
   ],
   
+  "title_menu_sanValentino": "Valentine's Day 2026",
+  "subtitle_menu_sanValentino": "A romantic evening with a special love-themed menu",
+  "download_menu_sanValentino": "Download Valentine's Day Menu",
+
   "esperienze": [
     {
       "title": "Romantic Dinner",
@@ -172,7 +176,11 @@
     },
     {
       "title": "Cooking Glass",
-      "description": "Exclusive experience discovering traditional dishes with Wine Experience."
+      "description": "Exclusive experience discovering traditional dishes under the expert guidance of our chef."
+    },
+    {
+      "title": "Wine Experience",
+      "description": "A journey into the world of wine. Walks through our vineyards, sensory paths and food and wine pairings will transform every tasting into a story."
     }
   ],
   
@@ -230,7 +238,7 @@
       "id": 1,
       "title": "Essential Oil Massage",
       "description": "A symphony of expert touches and natural fragrances that dissolve tensions and rebalance vital energy.",
-      "duration": "Duration: 60 minutes",
+      "duration": "Duration: 45 minutes",
       "therapist": "Specialized therapist",
       "products": "Certified organic oils",
       "learn_more": "Learn more"
@@ -239,7 +247,7 @@
       "id": 2,
       "title": "Facial Treatment",
       "description": "Personalized facial treatment with natural ingredients that revitalizes and brightens the skin.",
-      "duration": "Duration: 90 minutes",
+      "duration": "Duration: 30 minutes",
       "products": "100% natural products",
       "effect": "Immediate brightness effect",
       "learn_more": "Learn more"

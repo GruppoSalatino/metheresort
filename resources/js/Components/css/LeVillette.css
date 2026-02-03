@@ -304,6 +304,44 @@
     transform: translateX(4px);
 }
 
+/* Aggiungi al file LeVillette.css */
+
+.villette-specs {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.villette-specs-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: 0.5px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.villette-text h3 {
+    margin-top: 5px;
+    margin-bottom: 12px;
+}
+
+.villette-card[datatype="SUPERIOR"] .villette-specs-title {
+    color: #2c5aa0;
+}
+
+.villette-card[datatype="DELUXE"] .villette-specs-title {
+    color: #d4af37;
+}
+
+.villette-card[datatype="SUITE"] .villette-specs-title {
+    color: #8b4513;
+}
+
+.villette-card[datatype="STANDARD"] .villette-specs-title {
+    color: #228b22;
+}
+
 /* ========== RESPONSIVE DESIGN ========== */
 
 /* Desktop Large (1400px e oltre) */

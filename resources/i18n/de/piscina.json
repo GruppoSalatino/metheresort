@@ -1,0 +1,150 @@
+{
+  "pageTitle": "Infinity Pool - Methe Agriresort",
+  
+  "hero": {
+    "badge": "PREMIUM ERLEBNIS",
+    "title": "Infinity Pool & Wellness",
+    "subtitle": "Entdecken Sie den ikonischsten Infinity-Pool in Salento. Unser Infinity-Pool bietet einen atemberaubenden Blick auf die natürlichen Hänge rund um das Resort, wo sich Weinberge bis zum Horizont erstrecken. Hier können Sie von den Sofas auf dem Aussichtspunkt aus traumhafte Sonnenuntergänge genießen, während Sie ein Glas unserer Weine schlürfen oder im Weinberg-Zimmer unter dem Sternenhimmel speisen."
+  },
+  
+  "servicesSection": {
+    "label": "EXKLUSIVE DIENSTLEISTUNGEN",
+    "title": "Premium Design und Komfort",
+    "subtitle": "Jedes Detail ist darauf ausgelegt, ein optimales und unvergessliches Entspannungserlebnis zu bieten. Von fortschrittlicher Technologie bis hin zu hochwertigen Materialien trägt jedes Element dazu bei, eine einzigartige und exklusive Umgebung zu schaffen.",
+    "learnMore": "Mehr erfahren"
+  },
+  
+  "services": {
+    "service1": {
+      "title": "Infinity Pool",
+      "description": "Unser Infinity-Pool ist ein Meisterwerk minimalistischen Designs, das mit dem Horizont zu verschmelzen scheint. Mit einer Länge von 25 Metern und einem solaren Heizsystem bietet er zu jeder Tageszeit ein unvergessliches Schwimmerlebnis. Die Temperatur wird konstant zwischen 26°C und 28°C gehalten, um maximalen Komfort zu gewährleisten.",
+      "features": [
+        "25 Meter professionelle Länge",
+        "Fortschrittliches Solarheizsystem",
+        "Einstellbare Unterwasser-LED-Beleuchtung",
+        "Konstante Temperatur 26-28°C ganzjährig",
+        "Variable Tiefe von 1,2 bis 1,8 Metern"
+      ]
+    },
+    "service2": {
+      "title": "Premium Hydromassage",
+      "description": "Der exklusive Hydromassagebereich ist für totale Entspannung konzipiert. Mit 24 einstellbaren Düsen und einem Chromotherapie-System wird jede Sitzung zu einem einzigartigen Sinneserlebnis. Die Temperatur wird bei 38°C gehalten, perfekt zur Linderung von Muskelverspannungen und Stress.",
+      "features": [
+        "24 einstellbare Hydromassage-Düsen",
+        "Integriertes Chromotherapie-System",
+        "Konstante Temperatur bei 38°C",
+        "Maximale Kapazität 6 Personen",
+        "UV-Filtration für kristallklares Wasser"
+      ]
+    },
+    "service3": {
+      "title": "Exklusive Sonnenterrasse",
+      "description": "Der Premium-Solariumbereich mit Liegen aus Massiv-Teak bietet maximalen Komfort. Ein eigener Bar-Service, Luxus-Mikrofasertücher und private Kabinen machen jeden Moment zu einem exklusiven Erlebnis. Schirme aus Naturbaumwolle bieten Schutz, ohne das Design zu beeinträchtigen.",
+      "features": [
+        "20 Premium-Liegen aus Massiv-Teak",
+        "Bar-Service am Pool",
+        "Private Kabinen mit Dusche und Schließfächern",
+        "Hochgeschwindigkeits-WLAN im gesamten Bereich",
+        "Exklusiver Handtuchservice"
+      ]
+    },
+    "service4": {
+      "title": "Kinderbecken",
+      "description": "Der Bereich für Kinder ist für maximale Sicherheit und Spaß konzipiert. Mit interaktiven Wasserspielen, kontrollierten Temperaturen und ständiger Aufsicht können Kinder in völliger Ruhe spielen. Die Sicherheitstiefe beträgt 40 cm mit zertifiziertem Anti-Trauma-Bodenbelag.",
+      "features": [
+        "40 cm Sicherheitstiefe",
+        "Sichere interaktive Wasserspiele",
+        "Zertifizierter Anti-Trauma-Bodenbelag",
+        "24/7 Aufsicht durch qualifiziertes Personal",
+        "Kontrollierte Temperatur bei 30°C"
+      ]
+    }
+  },
+  
+  "gallery": {
+    "title": "Galerie",
+    "subtitle": "Entdecken Sie die Räume unseres Poolbereichs durch Bilder, die die Essenz des minimalistischen Designs und des exklusiven Komforts einfangen",
+    "filters": {
+      "all": "Alle Fotos",
+      "infinity": "Infinity Pool",
+      "sundeck": "Sonnenterrasse",
+      "night": "Nachtbeleuchtung",
+      "relax": "Entspannungsbereiche"
+    },
+    "images": {
+      "image1": {
+        "alt": "Infinity-Pool mit Panoramablick"
+      },
+      "image2": {
+        "alt": "Solariumbereich mit Teak-Liegen und Sonnenschirmen"
+      },
+      "image3": {
+        "alt": "Nachtbeleuchtung des Pools mit LED-Lichtern"
+      },
+      "image4": {
+        "alt": "Entspannungsbereich mit Liegen und Beistelltischen"
+      },
+      "image5": {
+        "alt": "Infinity-Pool mit minimalistischem Design"
+      }
+    },
+    "showingCount": "Zeige {count} {count, plural, one {Bild} other {Bilder}} in der Kategorie \"{category}\""
+  },
+  
+  "schedule": {
+    "title": "Zugangszeiten",
+    "days": {
+      "weekdays": "Montag - Freitag",
+      "saturday": "Samstag",
+      "sunday": "Sonntag",
+      "hydromassage": "Hydromassage"
+    },
+    "notes": {
+      "freeAccess": "Freier Zugang für alle Resort-Gäste",
+      "extendedBar": "Bar-Service bis spät in den Abend verlängert",
+      "holidayService": "Feiertagszeiten mit vollem Service",
+      "reservationRecommended": "Reservierung für bevorzugte Zeitfenster empfohlen"
+    },
+    "accessInfo": "Der Poolbereich ist ausschließlich für Resort-Gäste zugänglich. Der Zugang kann über die Rezeption oder die Resort-App gebucht werden."
+  },
+  
+  "rules": {
+    "title": "Nutzungsregeln",
+    "items": [
+      "Dusche vor dem Poolzugang zur Gewährleistung der Hygiene erforderlich",
+      "Angemessene Badebekleidung ist erforderlich",
+      "Essen und Getränke sind im Poolbereich verboten",
+      "Kinder unter 12 Jahren müssen stets von einem Erwachsenen begleitet werden",
+      "Die Verwendung von Sonnenschutzmittel ist aus gesundheitlichen Gründen obligatorisch",
+      "Luxus-Handtücher werden vom Resort bereitgestellt",
+      "Ruhe und Respekt vor der Entspannung anderer Gäste ist erforderlich",
+      "Der Zugang ist ausschließlich Resort-Gästen vorbehalten",
+      "Laufen oder Springen im Poolbereich ist verboten"
+    ],
+    "safetyInfo": "Das Aufsichtspersonal ist befugt, diese Regeln durchzusetzen, um die Sicherheit und den Komfort aller Gäste zu gewährleisten."
+  },
+  
+  "modal": {
+    "featuresTitle": "Hauptmerkmale",
+    "benefitsTitle": "Vorteile für Gäste",
+    "benefits": {
+      "comfort": {
+        "title": "Absoluter Komfort",
+        "description": "Fortschrittliche Technologien für maximale Entspannung"
+      },
+      "design": {
+        "title": "Exklusives Design",
+        "description": "Hochwertige Materialien und minimalistische Architektur"
+      },
+      "service": {
+        "title": "Personalisiert Service",
+        "description": "Individuelle Betreuung für jeden Bedarf"
+      },
+      "safety": {
+        "title": "Garantierte Sicherheit",
+        "description": "Ständige Überwachung und Sicherheitssysteme"
+      }
+    },
+    "includedInfo": "Dieser Service ist in allen Aufenthaltspaketen des Methe Agriresort enthalten"
+  }
+}

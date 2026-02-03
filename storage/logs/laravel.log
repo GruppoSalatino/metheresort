@@ -35786,3 +35786,45 @@ Did you mean this?
 [2026-02-02 09:59:48] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-02"} 
 [2026-02-02 09:59:48] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
 [2026-02-02 09:59:48] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-02 10:12:15] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-02"} 
+[2026-02-02 10:12:15] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-02 10:12:15] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-02 10:19:34] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-02"} 
+[2026-02-02 10:19:34] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-02 10:19:34] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-02 10:19:35] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-02"} 
+[2026-02-02 10:19:35] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-02 10:19:35] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-02 10:19:35] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-02"} 
+[2026-02-02 10:19:35] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-02 10:19:35] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-03 09:05:01] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
+[2026-02-03 09:05:03] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-03 09:05:03] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-03 09:12:22] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
+[2026-02-03 09:12:22] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-03 09:12:22] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-03 09:12:23] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
+[2026-02-03 09:12:23] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-03 09:12:23] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-03 09:12:23] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
+[2026-02-03 09:12:23] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-03 09:12:23] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-03 09:12:23] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
+[2026-02-03 09:12:23] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-03 09:12:23] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-03 09:12:53] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
+[2026-02-03 09:12:53] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-03 09:12:53] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-03 09:12:54] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
+[2026-02-03 09:12:54] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-03 09:12:54] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-03 09:12:54] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
+[2026-02-03 09:12:54] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-03 09:12:54] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-03 09:13:13] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
+[2026-02-03 09:13:13] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-03 09:13:13] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-03 09:13:13] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
+[2026-02-03 09:13:13] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-03 09:13:13] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 

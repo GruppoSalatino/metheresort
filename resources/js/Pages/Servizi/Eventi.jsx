@@ -155,18 +155,6 @@ const Eventi = () => {
     setCurrentLocale(locale);
   };
 
-  // Funzione per aprire il modal
-  const openEventModal = (event) => {
-    setSelectedEvent(event);
-    setIsModalOpen(true);
-  };
-
-  // Funzione per chiudere il modal
-  const closeEventModal = () => {
-    setSelectedEvent(null);
-    setIsModalOpen(false);
-  };
-
   // Funzione per aggiungere evento al calendario Google
   const addToCalendar = (event) => {
     if (!event.date) {
@@ -455,7 +443,7 @@ const Eventi = () => {
                 <div 
                   key={event.id} 
                   className="eventi-poster-card"
-                  onClick={() => openEventModal(event)}
+                  onClick={() => handleOpenModal(event)}
                 >
                   <span className={`eventi-poster-badge ${getEventBadgeColor(event)}`}>
                     {getEventBadgeText(event)}
@@ -518,7 +506,7 @@ const Eventi = () => {
                 <div 
                   key={`past-${event.id}`} 
                   className="eventi-poster-card"
-                  onClick={() => openEventModal(event)}
+                  onClick={() => handleOpenModal(event)}
                 >
                   <span className={`eventi-poster-badge ${getEventBadgeColor(event)}`}>
                     {getEventBadgeText(event)}
@@ -647,7 +635,7 @@ const Eventi = () => {
                     className="eventi-modal-btn eventi-modal-btn-primary"
                     onClick={() => {
                       addToCalendar(selectedEvent);
-                      closeEventModal();
+                      handleCloseModal();
                     }}
                     disabled={!selectedEvent.date}
                   >
@@ -657,7 +645,7 @@ const Eventi = () => {
                   
                   <button 
                     className="eventi-modal-btn eventi-modal-btn-secondary"
-                    onClick={closeEventModal}
+                    onClick={handleCloseModal}
                   >
                     <i className="bi bi-x-circle"></i>
                     Chiudi

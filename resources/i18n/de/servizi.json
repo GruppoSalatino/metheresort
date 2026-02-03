@@ -158,6 +158,10 @@
       "category": "Hauptgänge"
     }
   ],
+
+  "title_menu_sanValentino": "Valentinstag 2026",
+  "subtitle_menu_sanValentino": "Ein romantischer Abend mit einem besonderen Menü zum Thema Liebe",
+  "download_menu_sanValentino": "Valentinstagsmenü herunterladen",
   
   "esperienze": [
     {
@@ -170,7 +174,11 @@
     },
     {
       "title": "Cooking Glass",
-      "description": "Exklusive Erfahrung zur Entdeckung traditioneller Gerichte mit Wine Experience."
+      "description": "Exklusives Erlebnis zur Entdeckung traditioneller Gerichte unter der fachkundigen Anleitung unseres Chefs."
+    },
+    {
+      "title": "Wine Experience",
+      "description": "Ein unvergessliches Erlebnis im Weinwelt. Spaziergänge durch unsere Weingärten, sensorische Wege und Weingruppierungen verwandeln jedes Probieren in eine Geschichte."
     }
   ],
   
@@ -228,7 +236,7 @@
       "id": 1,
       "title": "Aromaöl-Massage",
       "description": "Eine Symphonie von erfahrenen Berührungen und natürlichen Düften, die Spannungen lösen und die Lebensenergie ins Gleichgewicht bringen.",
-      "duration": "Dauer: 60 Minuten",
+      "duration": "Dauer: 45 Minuten",
       "therapist": "Spezialisierter Therapeut",
       "products": "Zertifizierte Bio-Öle",
       "learn_more": "Mehr erfahren"
@@ -237,7 +245,7 @@
       "id": 2,
       "title": "Gesichtsbehandlung",
       "description": "Personalisierte Gesichtsbehandlung mit natürlichen Inhaltsstoffen, die die Haut revitalisiert und zum Strahlen bringt.",
-      "duration": "Dauer: 90 Minuten",
+      "duration": "Dauer: 30 Minuten",
       "products": "100% natürliche Produkte",
       "effect": "Sofortiger Glanzeffekt",
       "learn_more": "Mehr erfahren"

@@ -22,11 +22,21 @@
     "garden": "Jardin",
     "jacuzzi": "Jacuzzi",
     "pool": "Piscine",
-    "vineyard": "Vignoble"
+    "vineyard": "Salle du Vignoble"
   },
   "gallery": {
-    "viewDetails": "Voir plus",
-    "expand": "Étendre"
+    "viewDetails": "En savoir plus",
+    "expand": "Développer",
+    "images": {
+      "image1": "Jardin méditerranéen",
+      "image2": "Coin détente dans le jardin",
+      "image3": "Jardin méditerranéen",
+      "image4": "Jacuzzi privé",
+      "image5": "Piscine à débordement",
+      "image6": "Piscine à débordement avec vue panoramique",
+      "image7": "Piscine à débordement avec espace détente",
+      "image8": "Salle du vignoble"
+    }
   },
   "features": {
     "title": "Nos Excellences",

@@ -22,11 +22,21 @@
     "garden": "Garten",
     "jacuzzi": "Jacuzzi",
     "pool": "Pool",
-    "vineyard": "Weinberg"
+    "vineyard": "Weinberg Saal"
   },
   "gallery": {
     "viewDetails": "Mehr erfahren",
-    "expand": "Erweitern"
+    "expand": "Erweitern",
+    "images": {
+      "image1": "Mediterraner Garten",
+      "image2": "Entspannungsecke im Garten",
+      "image3": "Mediterraner Garten",
+      "image4": "Privater Jacuzzi",
+      "image5": "Infinity-Pool",
+      "image6": "Infinity-Pool mit Panoramablick",
+      "image7": "Infinity-Pool mit Entspannungsbereich",
+      "image8": "Weinbergzimmer"
+    }
   },
   "features": {
     "title": "Unsere Exzellenzen",

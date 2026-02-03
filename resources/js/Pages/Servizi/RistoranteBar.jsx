@@ -539,7 +539,7 @@ const RistoranteBar = () => {
         </div>
       </section>
 
-      {/* Ristorante Intro con foto cliccabile */}
+      {/* Ristorante Intro con foto cliccabile e logo */}
       <section className="restaurant-intro py-5" ref={ristoranteSectionRef}>
         <div className="container">
           <div className="row align-items-center">
@@ -555,9 +555,9 @@ const RistoranteBar = () => {
                 </p>
               </div>
             </div>
-            <div className="col-lg-6">
+            <div className="col-lg-6 position-relative">
               <div 
-                className="intro-image clickable-image" 
+                className="intro-image clickable-image position-relative" 
                 onClick={() => handleImageClick("/images/ristorante_bar/ristorante/sala_ristorante2.png")}
               >
                 <img 
@@ -565,6 +565,17 @@ const RistoranteBar = () => {
                   alt={translations.image_alt?.chef || "Chef al lavoro"} 
                   className="img-fluid"
                 />
+                {/* Logo posizionato in basso a destra SENZA aggiungere spazio */}
+                <div className="intro-logo-overlay position-absolute bottom-0 end-0 m-3">
+                  <div className="intro-logo-circle bg-white rounded-circle p-2 shadow-sm border border-light">
+                    <img 
+                      src="/images/loghi/MIRR_Methe_agrirestaurant_logo_color.png" 
+                      alt="Logo Methe Resort" 
+                      className="intro-logo-mini"
+                      style={{ width: "100px", height: "100px", objectFit: "contain" }}
+                    />
+                  </div>
+                </div>
                 <div className="image-overlay">
                   <i className="bi bi-zoom-in"></i>
                   <span>{translations.image_overlay_text || "Clicca per ingrandire"}</span>
@@ -656,9 +667,9 @@ const RistoranteBar = () => {
                     <i className="bi bi-heart"></i>
                     <i className="bi bi-heart-fill"></i>
                   </div>
-                  <h3 className="sanvalentino-title">San Valentino 2026</h3>
+                  <h3 className="sanvalentino-title">{translations.title_menu_sanValentino}</h3>
                   <p className="sanvalentino-text">
-                    Una serata romantica con menu speciale a tema amore
+                    {translations.subtitle_menu_sanValentino}
                   </p>
                   <button 
                     className="btn-sanvalentino-download"
@@ -673,7 +684,7 @@ const RistoranteBar = () => {
                     ) : (
                       <>
                         <i className="bi bi-heart-fill me-2"></i>
-                        Scarica Menu San Valentino
+                        {translations.download_menu_sanValentino}
                       </>
                     )}
                   </button>
@@ -834,11 +845,12 @@ const RistoranteBar = () => {
           <div className="experience-card">
             <div className="row">
               {translations.esperienze?.map((experience, index) => (
-                <div key={index} className="col-lg-4">
+                <div key={index} className="col-lg-6 mt-4">
                   <div className="experience-icon">
                     <i className={`${
                       index === 0 ? 'fa-solid fa-wine-glass' : 
                       index === 1 ? 'bi bi-people' : 
+                      index === 2 ? 'bi bi-cup-straw' : 
                       'bi bi-stars'
                     }`}></i>
                   </div>

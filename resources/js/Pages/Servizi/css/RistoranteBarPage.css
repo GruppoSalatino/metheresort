@@ -312,6 +312,19 @@
   font-family: 'Playfair Display', serif;
 }
 
+/* Solo se hai bisogno di personalizzare ulteriormente */
+.intro-image {
+  overflow: hidden; /* Nasconde eventuali fuoriuscite */
+}
+
+.intro-logo-circle {
+  transition: transform 0.3s ease;
+}
+
+.intro-logo-circle:hover {
+  transform: scale(1.05);
+}
+
 /* Chef/Bartender Signature Moderno */
 .chef-signature,
 .bartender-signature {

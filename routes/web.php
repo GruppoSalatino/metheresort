@@ -36,6 +36,7 @@ Route::get('/api/eventi/stats', [EventController::class, 'stats']);
 
 Route::get('/resort-spa', fn () => Inertia::render('Servizi/ResortSpa'));
 Route::get('/matrimoni', fn () => Inertia::render('Servizi/Matrimoni'));
+Route::get('/piscina', fn () => Inertia::render('Servizi/Piscina'));
 
 // Contatti e FAQ
 Route::get('/contatti', fn () => Inertia::render('Contatti'));

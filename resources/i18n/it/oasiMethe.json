@@ -22,11 +22,21 @@
     "garden": "Giardino",
     "jacuzzi": "Jacuzzi",
     "pool": "Piscina",
-    "vineyard": "Vigneto"
+    "vineyard": "Sala del Vigneto"
   },
   "gallery": {
     "viewDetails": "Scopri di più",
-    "expand": "Espandi"
+    "expand": "Espandi",
+    "images": {
+      "image1": "Giardino mediterraneo",
+      "image2": "Angolo relax nel giardino",
+      "image3": "Giardino mediterraneo",
+      "image4": "Jacuzzi privata",
+      "image5": "Piscina a sfioro",
+      "image6": "Piscina a sfioro con vista panoramica",
+      "image7": "Piscina a sfioro con area relax",
+      "image8": "Sala del vigneto"
+    }
   },
   "features": {
     "title": "Le Nostre Eccellenze",

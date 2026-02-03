@@ -22,11 +22,21 @@
     "garden": "Garden",
     "jacuzzi": "Jacuzzi",
     "pool": "Pool",
-    "vineyard": "Vineyard"
+    "vineyard": "Vineyard Hall"
   },
   "gallery": {
-    "viewDetails": "View details",
-    "expand": "Expand"
+    "viewDetails": "Learn More",
+    "expand": "Expand",
+    "images": {
+      "image1": "Mediterranean garden",
+      "image2": "Relaxation corner in the garden",
+      "image3": "Mediterranean garden",
+      "image4": "Private Jacuzzi",
+      "image5": "Infinity pool",
+      "image6": "Infinity pool with panoramic view",
+      "image7": "Infinity pool with relaxation area",
+      "image8": "Vineyard room"
+    }
   },
   "features": {
     "title": "Our Excellences",

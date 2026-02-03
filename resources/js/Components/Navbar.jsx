@@ -507,6 +507,15 @@ const Navbar = () => {
                                             {translations.MATRIMONI || "MATRIMONI"}
                                         </Link>
                                     </li>
+                                    <li>
+                                        <Link
+                                            href="/piscina"
+                                            className="dropdown-item"
+                                            onClick={handleNavLinkClick}
+                                        >
+                                            {translations.PISCINA || "PISCINA"}
+                                        </Link>
+                                    </li>
                                 </ul>
                             </li>
                             
@@ -738,6 +747,15 @@ const Navbar = () => {
                                         onClick={closeMobileMenu}
                                     >
                                         <span className="flex-grow-1">{translations.MATRIMONI || "MATRIMONI"}</span>
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href="/piscina"
+                                        className="dropdown-item py-3 px-4 d-flex align-items-center"
+                                        onClick={closeMobileMenu}
+                                    >
+                                        <span className="flex-grow-1">{translations.PISCINA || "PISCINA"}</span>
                                     </Link>
                                 </li>
                             </ul>

@@ -1,0 +1,150 @@
+{
+  "pageTitle": "Piscina Infinity - Methe Agriresort",
+  
+  "hero": {
+    "badge": "ESPERIENZA PREMIUM",
+    "title": "Infinity Pool & Wellness",
+    "subtitle": "Scopri la piscina a sfioro più iconica del Salento. La nostra piscina a sfioro si affaccia sui declivi naturali che circondano il resort dove i filari dei vigneti si susseguono a perdita d’occhio. Qui potrete assistere a splendidi tramonti dai divanetti del “belvedere”, degustando un calice dei nostri vini o godere di una cena sotto le stelle nella sala del vigneto."
+  },
+  
+  "servicesSection": {
+    "label": "SERVIZI ESCLUSIVI",
+    "title": "Design e Comfort Premium",
+    "subtitle": "Ogni dettaglio è studiato per offrire un'esperienza di relax ottimale e memorabile. Dalla tecnologia avanzata ai materiali di pregio, ogni elemento contribuisce a creare un ambiente unico ed esclusivo.",
+    "learnMore": "Scopri di più"
+  },
+  
+  "services": {
+    "service1": {
+      "title": "Infinity Pool",
+      "description": "La nostra piscina a sfioro è un capolavoro di design minimal che sembra fondersi con l'orizzonte. Con i suoi 25 metri di lunghezza e il sistema di riscaldamento solare, offre una nuotata indimenticabile a qualsiasi ora del giorno. La temperatura è mantenuta costantemente tra i 26°C e 28°C per garantire il massimo comfort.",
+      "features": [
+        "25 metri di lunghezza professionale",
+        "Sistema di riscaldamento solare avanzato",
+        "Illuminazione LED subacquea regolabile",
+        "Temperatura costante 26-28°C tutto l'anno",
+        "Profondità variabile da 1.2 a 1.8 metri"
+      ]
+    },
+    "service2": {
+      "title": "Idromassaggio Premium",
+      "description": "L'area idromassaggio esclusiva è progettata per il relax totale. Con 24 getti regolabili e sistema di cromoterapia, ogni sessione diventa un'esperienza sensoriale unica. La temperatura è mantenuta a 38°C, perfetta per alleviare tensioni muscolari e stress.",
+      "features": [
+        "24 getti idromassaggio regolabili",
+        "Sistema cromoterapia integrato",
+        "Temperatura costante a 38°C",
+        "Capacità massima 6 persone",
+        "Filtrazione UV per acqua cristallina"
+      ]
+    },
+    "service3": {
+      "title": "Sun Deck Esclusivo",
+      "description": "L'area solarium premium con lettini in teak massello offre il massimo del comfort. Servizio bar dedicato, asciugamani in microfibra di lusso e cabine privè rendono ogni momento un'esperienza esclusiva. Gli ombrelloni in cotone naturale garantiscono protezione senza compromettere il design.",
+      "features": [
+        "20 lettini premium in teak massello",
+        "Servizio bar a bordo piscina",
+        "Cabine privè con doccia e armadietti",
+        "Wi-Fi ad alta velocità in tutta l'area",
+        "Servizio asciugamani esclusivo"
+      ]
+    },
+    "service4": {
+      "title": "Piscina Bambini",
+      "description": "L'area dedicata ai più piccoli è progettata per la massima sicurezza e divertimento. Con giochi d'acqua interattivi, temperature controllate e sorveglianza costante, i bambini possono giocare in totale tranquillità. La profondità di sicurezza è di 40cm con pavimentazione anti-trauma.",
+      "features": [
+        "Profondità di sicurezza a 40cm",
+        "Giochi d'acqua interattivi e sicuri",
+        "Pavimentazione anti-trauma certificata",
+        "Sorveglianza H24 da personale qualificato",
+        "Temperatura controllata a 30°C"
+      ]
+    }
+  },
+  
+  "gallery": {
+    "title": "Galleria",
+    "subtitle": "Esplora gli spazi della nostra area piscina attraverso immagini che catturano l'essenza del design minimal e del comfort esclusivo",
+    "filters": {
+      "all": "Tutte le foto",
+      "infinity": "Infinity Pool",
+      "sundeck": "Sun Deck",
+      "night": "Illuminazione Notturna",
+      "relax": "Aree Relax"
+    },
+    "images": {
+      "image1": {
+        "alt": "Piscina infinity con vista panoramica"
+      },
+      "image2": {
+        "alt": "Area solarium con lettini in teak e ombrelloni"
+      },
+      "image3": {
+        "alt": "Illuminazione notturna della piscina con luci LED"
+      },
+      "image4": {
+        "alt": "Area relax con sdraio e tavolini"
+      },
+      "image5": {
+        "alt": "Piscina a sfioro con design minimal"
+      }
+    },
+    "showingCount": "Mostrando {count} {count, plural, one {immagine} other {immagini}} nella categoria \"{category}\""
+  },
+  
+  "schedule": {
+    "title": "Orari di Accesso",
+    "days": {
+      "weekdays": "Lunedì - Venerdì",
+      "saturday": "Sabato",
+      "sunday": "Domenica",
+      "hydromassage": "Idromassaggio"
+    },
+    "notes": {
+      "freeAccess": "Accesso libero per tutti gli ospiti del resort",
+      "extendedBar": "Servizio bar esteso fino a tarda serata",
+      "holidayService": "Orario festivo con servizio completo",
+      "reservationRecommended": "Prenotazione consigliata per fascia oraria preferita"
+    },
+    "accessInfo": "L'area piscina è accessibile esclusivamente agli ospiti del resort. È possibile prenotare l'accesso tramite la reception o l'app del resort."
+  },
+  
+  "rules": {
+    "title": "Regole di Utilizzo",
+    "items": [
+      "Doccia obbligatoria prima dell'accesso alla vasca per garantire l'igiene",
+      "È richiesto l'utilizzo di costume da bagno appropriato",
+      "Vietato introdurre cibo e bevande nell'area vasca",
+      "Bambini sotto i 12 anni devono essere sempre accompagnati da un adulto",
+      "Utilizzo di protezione solare è obbligatorio per la salute della pelle",
+      "Asciugamani di lusso vengono forniti dal resort",
+      "Si richiede silenzio e rispetto del relax degli altri ospiti",
+      "L'accesso è riservato esclusivamente agli ospiti del resort",
+      "Vietato correre o fare immersioni nell'area piscina"
+    ],
+    "safetyInfo": "Il personale di sorveglianza è autorizzato a far rispettare queste regole per garantire la sicurezza e il comfort di tutti gli ospiti."
+  },
+  
+  "modal": {
+    "featuresTitle": "Caratteristiche Principali",
+    "benefitsTitle": "Benefici per gli Ospiti",
+    "benefits": {
+      "comfort": {
+        "title": "Comfort Assoluto",
+        "description": "Tecnologie avanzate per il massimo relax"
+      },
+      "design": {
+        "title": "Design Esclusivo",
+        "description": "Materiali di pregio e architettura minimal"
+      },
+      "service": {
+        "title": "Servizio Personalizzato",
+        "description": "Assistenza dedicata per ogni esigenza"
+      },
+      "safety": {
+        "title": "Sicurezza Garantita",
+        "description": "Sorveglianza costante e sistemi di sicurezza"
+      }
+    },
+    "includedInfo": "Questo servizio è incluso in tutte le formule di soggiorno del Methe Agriresort"
+  }
+}
