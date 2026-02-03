@@ -301,17 +301,6 @@ const PiscinaPage = () => {
               ))}
             </div>
           </div>
-
-          {/* Contatore immagini */}
-          <div className="text-center mt-4">
-            <p className="text-muted">
-              {translations.gallery.showingCount
-                .replace('{count}', immaginiFiltrate.length)
-                .replace('{category}', activeFilter !== 'tutti' 
-                  ? filtriGalleria.find(f => f.id === activeFilter)?.label 
-                  : '')}
-            </p>
-          </div>
         </div>
       </section>
 
