@@ -551,9 +551,9 @@ const RistoranteBar = () => {
                     <img
                       src="/images/loghi/MIRR_Methe_agrirestaurant_logo_color_nopayoff.png"
                       alt="Logo Methe Resort"
-                      className="restaurant-title-logo mb-2"
+                      className="restaurant-title-logo"
                     />
-                    <span className="restaurant-title-accent mt-2">
+                    <span className="restaurant-title-accent mt-4">
                       {translations.ristorante_title_accent || "IL NOSTRO"}
                     </span>
                   </div>

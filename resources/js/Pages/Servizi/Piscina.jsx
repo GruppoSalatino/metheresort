@@ -280,7 +280,7 @@ const PiscinaPage = () => {
         <div className="container">
           <div className="row g-5">
             <div className="col-lg-6">
-              <div className="info-card h-75">
+              <div className="info-card">
                 <div className="info-card-header d-flex align-items-center mb-4">
                   <i className="bi bi-clock-history fs-3 me-3"></i>
                   <h3 className="mb-0">{translations.schedule.title}</h3>
