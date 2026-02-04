@@ -1,579 +1,1733 @@
-/* ModalBooking.css - Versione Mobile First */
+/* =====================================================
+   RISTORANTE BAR PAGE - CSS COMPLETO AGGIORNATO
+   Design Elegante & Minimalista con Palette Brand
+   ===================================================== */
 
-/* --- VARIABILI CSS --- */
-:root {
-  --modal-padding-sm: 1rem;
-  --modal-padding-md: 1.25rem;
-  --modal-padding-lg: 1.5rem;
-  --input-height-sm: 44px;
-  --input-height-md: 48px;
-  --input-font-size-sm: 0.95rem;
-  --input-font-size-md: 1rem;
-}
-
-/* --- MODALE --- */
-.custom-modal {
-  background: var(--color1);
-  border: none;
-  border-radius: 12px;
+/* Reset e Stili Base Eleganti */
+.ristorante-bar-page {
   font-family: "Playfair Display", serif;
-  margin: 0.5rem;
-  box-shadow: var(--shadow-heavy);
-  overflow: hidden;
-  position: relative;
-  border: 1px solid var(--color-border);
-  max-height: 90vh;
-  overflow-y: auto;
+  color: var(--color-secondary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  background: var(--color-light);
+  scroll-behavior: smooth;
 }
 
-.custom-modal::before {
+/* Hero Section Elegante */
+.restaurant-hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
+  background: linear-gradient(rgba(48, 76, 103, 0.85), rgba(48, 76, 103, 0.75)), 
+              url('/images/ristorante_bar/ristorante/sala_ristorante1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  color: var(--color-white);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 50%, rgba(0,0,0,0.3) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+}
+
+.hero-title {
+  font-size: 4.5rem;
+  font-weight: 400;
+  margin-bottom: var(--spacing-lg);
+  letter-spacing: 1px;
+  color: var(--color-white);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  opacity: 0.95;
+  max-width: 700px;
+  margin: 0 auto var(--spacing-xxl);
+  color: #c8c8c8;
+  line-height: 1.6;
+}
+
+/* Hero Buttons Eleganti */
+.hero-buttons {
+  display: flex;
+  gap: var(--spacing-lg);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: var(--spacing-xl);
+}
+
+.btn-hero {
+  background: transparent;
+  border: 2px solid var(--color-salvia);
+  color: var(--color-salvia);
+  padding: var(--spacing-lg) var(--spacing-xxl);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  min-width: 250px;
+}
+
+.btn-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--color-salvia);
+  transition: var(--transition-smooth);
+  z-index: -1;
+}
+
+.btn-hero:hover,
+.btn-hero.active {
+  color: var(--color-white);
+}
+
+.btn-hero:hover::before,
+.btn-hero.active::before {
+  left: 0;
+}
+
+/* Sezioni Intro Eleganti */
+.restaurant-intro,
+.bar-section-modern {
+  padding: var(--spacing-xxxl) 0;
+  position: relative;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.restaurant-intro-content {
+  padding-right: var(--spacing-xxl);
+}
+
+.restaurant-section-title {
+  font-size: 3rem;
+  font-weight: 300;
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.2;
+}
+
+.restaurant-title-line {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+.restaurant-title-logo {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+
+.restaurant-title-accent {
+  font-size: 1.1rem;
+  color: var(--color-salvia);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.restaurant-title-main {
+  font-size: 3rem;
+  font-weight: 300;
+  margin-bottom: var(--spacing-lg);
+}
+
+.restaurant-title-underline {
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-salvia), transparent);
+  margin: var(--spacing-xl) 0;
+}
+
+.restaurant-intro-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-xl);
+  max-width: 700px;
+  font-weight: 300;
+}
+
+/* Immagini Eleganti */
+.intro-image {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  transition: var(--transition-smooth);
+  border: 1px solid var(--color-border);
+}
+
+.intro-image:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
+  border-color: var(--color-salvia);
+}
+
+.intro-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.intro-image:hover img {
+  transform: scale(1.05);
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(48, 76, 103, 0.9) 100%);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  opacity: 0;
+  transition: var(--transition-smooth);
+  padding: var(--spacing-xl);
+}
+
+.intro-image:hover .image-overlay {
+  opacity: 1;
+}
+
+.image-overlay i {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.image-overlay span {
+  font-size: 1rem;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+/* Logo overlay */
+.intro-logo-overlay {
+  z-index: 2;
+}
+
+.intro-logo-circle {
+  background: rgba(255, 255, 255, 0.98);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-medium);
+  transition: var(--transition-smooth);
+  border: 1px solid var(--color-border);
+}
+
+.intro-image:hover .intro-logo-circle {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.intro-logo-mini {
+  width: 90px !important;
+  height: 90px !important;
+  object-fit: contain;
+}
+
+/* Menu Section Elegante */
+.menu-section-modern {
+  background: var(--color-white);
+  padding: var(--spacing-xxxl) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-subtitle {
+  font-size: 1.3rem;
+  color: var(--color-sage);
+  margin-bottom: var(--spacing-xxl);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Card Specialità Elegante */
+.dish-card-modern {
+  background: var(--color-white);
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  width: 100%;
+  max-width: 380px;
+  border: 1px solid var(--color-border);
+  position: relative;
+}
+
+.dish-card-modern::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 6px;
-  background: var(--color-azzurro);
-  z-index: 10;
+  height: 4px;
+  background: var(--color-salvia);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: var(--transition-smooth);
 }
 
-/* Header Modale */
-.modal-header {
-  border-bottom: 1px solid var(--color-border);
+.dish-card-modern:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
+  border-color: var(--color-salvia);
+}
+
+.dish-card-modern:hover::before {
+  transform: scaleX(1);
+}
+
+.dish-card-modern.selected {
+  border-color: var(--color-salvia);
+  transform: translateY(-8px);
+}
+
+.dish-card-modern.selected::before {
+  transform: scaleX(1);
+}
+
+.dish-header {
+  color: var(--color-white);
+  padding: var(--spacing-lg);
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  padding: var(--modal-padding-lg);
-  position: sticky;
-  top: 0;
-  background: var(--color-light);
-  z-index: 5;
-}
-
-.modal-title-wrapper {
-  display: flex;
   align-items: center;
-  gap: 12px;
-  flex: 1;
-  min-width: 0; /* Permette al titolo di ridursi */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.modal-title-icon {
-  width: 36px;
-  height: 36px;
-  background: var(--color-azzurro);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.modal-title {
+.dish-badge-modern {
+  background: var(--color-salvia);
+  color: var(--color-white);
+  padding: var(--spacing-xs) var(--spacing-lg);
+  font-size: 0.9rem;
   font-weight: 600;
-  font-size: 1.25rem;
-  color: var(--color2);
-  margin: 0;
-  font-family: "Playfair Display", serif;
-  line-height: 1.3;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: normal;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-.btn-close {
-  background: none;
-  border: none;
-  width: 36px;
-  height: 36px;
+.dish-price-modern {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-sage);
+}
+
+.dish-content-modern {
+  padding: var(--spacing-xl);
+}
+
+.dish-name-modern {
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.3;
+}
+
+.dish-english-name-modern {
+  font-size: 1rem;
+  color: var(--color-sage);
+  font-style: italic;
+  margin-bottom: var(--spacing-lg);
+  font-weight: 300;
+}
+
+.dish-description-modern {
+  color: var(--color-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--spacing-sm);
+  font-size: 1rem;
+}
+
+.dish-english-description-modern {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  font-style: italic;
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.6;
+}
+
+.dish-highlight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-salvia);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Bottoni Menu Eleganti */
+.menu-actions {
+  display: flex;
+  gap: var(--spacing-lg);
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-xxl);
+}
+
+.btn-view-menu-modern,
+.btn-qr-code {
+  background-color: var(--color-sage);
+  color: var(--color-white);
+  border: 2px solid var(--color-sage);
+  padding: var(--spacing-lg) var(--spacing-xxl);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
-  background: var(--color-light);
-  border: 1px solid var(--color-border);
-  flex-shrink: 0;
-  margin-left: 8px;
-}
-
-.close-icon {
-  width: 14px;
-  height: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   position: relative;
+  overflow: hidden;
 }
 
-.close-icon::before,
-.close-icon::after {
+.btn-view-menu-modern::before,
+.btn-qr-code::before {
   content: '';
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 0;
+  left: -100%;
   width: 100%;
-  height: 1.5px;
-  background: var(--color3);
-  border-radius: 1px;
+  height: 100%;
+  background: var(--color-salvia);
+  transition: var(--transition-smooth);
+  z-index: -1;
 }
 
-.close-icon::before {
-  transform: translate(-50%, -50%) rotate(45deg);
+.btn-view-menu-modern:hover,
+.btn-qr-code:hover {
+  border-color: var(--color-salvia);
 }
 
-.close-icon::after {
-  transform: translate(-50%, -50%) rotate(-45deg);
+.btn-view-menu-modern:hover::before,
+.btn-qr-code:hover::before {
+  left: 0;
 }
 
-/* Body Modale */
-.modal-body {
-  padding: var(--modal-padding-lg);
-}
+/* =====================================================
+   CARD SAN VALENTINO ELEGANTE E ROMANTICA
+   ===================================================== */
 
-/* Form */
-.booking-form {
-  margin-top: 0.5rem;
-}
-
-/* Grid Input - Mobile First: 1 colonna */
-.input-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-
-/* Form Group */
-.form-group {
-  position: relative;
-}
-
-/* Label */
-.form-label {
-  color: var(--color2);
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-transform: uppercase;
-  color: var(--color3);
-}
-
-.label-icon {
-  width: 16px;
-  height: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Input Container */
-.input-container {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.input-icon {
-  position: absolute;
-  left: 14px;
-  color: var(--color3);
-  z-index: 2;
-  width: 18px;
-  height: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-/* Input */
-.booking-input {
-  background: var(--color1);
-  color: var(--color2);
-  border: 1.5px solid var(--color-border);
-  border-radius: 8px;
-  padding: 0.75rem 1rem 0.75rem 2.75rem;
-  font-size: var(--input-font-size-sm);
-  transition: all 0.2s ease;
-  width: 100%;
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  -webkit-appearance: none;
-  appearance: none;
-  min-height: var(--input-height-sm);
-}
-
-/* Guest Input Special */
-.guest-control-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-.guest-input {
-  padding-right: 100px; /* Spazio per i controlli numerici */
-}
-
-/* Controlli Numerici */
-.number-controls {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  gap: 6px;
-  background: var(--color1);
-  padding: 2px;
-  border-radius: 6px;
-}
-
-.number-btn {
-  background: var(--color-light);
-  border: 1px solid var(--color-border);
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color3);
-  font-size: 1.1rem;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-weight: 500;
-  padding: 0;
-  line-height: 1;
-}
-
-/* Footer Modale */
-.modal-footer {
-  border-top: 1px solid var(--color-border);
-  padding: var(--modal-padding-lg);
-  display: flex;
-  justify-content: center;
-  background: var(--color-light);
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
-}
-
-/* Bottone Prenota */
-.booking-btn {
-  background: var(--color-azzurro);
-  color: white;
-  padding: 0.875rem 1.5rem;
-  border-radius: 8px;
-  border: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition: all 0.3s ease;
+.sanvalentino-banner {
+  background: linear-gradient(135deg, 
+    rgba(142, 182, 182, 0.15) 0%, 
+    rgba(178, 172, 136, 0.1) 50%, 
+    rgba(142, 182, 182, 0.15) 100%);
+  padding: var(--spacing-xxl);
+  margin: var(--spacing-xxl) auto;
+  max-width: 800px;
+  box-shadow: var(--shadow-medium);
   position: relative;
   overflow: hidden;
+}
+
+.sanvalentino-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, 
+    transparent 0%, 
+    #ff4177 50%, 
+    transparent 100%);
+  z-index: 0;
+}
+
+.sanvalentino-banner::after {
+  content: '❤️';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  font-size: 4rem;
+  opacity: 0.1;
+  transform: rotate(15deg);
+  z-index: 0;
+}
+
+.sanvalentino-content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.sanvalentino-header {
+  margin-bottom: var(--spacing-xl);
+  position: relative;
+}
+
+.sanvalentino-hearts {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  font-size: 2.5rem;
+  color: #ffffff;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.sanvalentino-hearts i:nth-child(2) {
+  animation: float 2s ease-in-out infinite;
+}
+
+.sanvalentino-hearts i:nth-child(3) {
+  animation: float 2s ease-in-out infinite 0.5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.sanvalentino-icon {
+  font-size: 3rem;
+  color: #ffffff;
+  margin-bottom: var(--spacing-md);
+}
+
+.sanvalentino-title {
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-bottom: var(--spacing-md);
+  font-family: "Playfair Display", serif;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+  color: #ffffff;
+}
+
+.sanvalentino-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 2px;
+  background: #ffffff;
+}
+
+.sanvalentino-subtitle {
+  font-size: 1.2rem;
+  color: #ffffff;
+  margin-bottom: var(--spacing-lg);
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sanvalentino-body {
+  margin-bottom: var(--spacing-xl);
+}
+
+.sanvalentino-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #ffffff;
+  margin-bottom: var(--spacing-lg);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 300;
+}
+
+.sanvalentino-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.highlight-item {
+  text-align: center;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.8);
+  transition: var(--transition-normal);
+}
+
+.highlight-item:hover {
+  border-color: #ffffff;
+  transform: translateY(-4px);
+}
+
+.highlight-icon {
+  font-size: 1.5rem;
+  color: #ffffff;
+  margin-bottom: var(--spacing-sm);
+}
+
+.highlight-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sanvalentino-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.btn-sanvalentino-download {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  padding: var(--spacing-lg) var(--spacing-xxl);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  font-family: 'Playfair Display', serif;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  width: 100%;
-  max-width: 280px;
-}
-
-.booking-btn-icon {
-  width: 18px;
-  height: 18px;
-  transition: transform 0.3s ease;
-}
-
-/* Icone SVG */
-.icon-calendar,
-.icon-home,
-.icon-user,
-.icon-child {
-  stroke: var(--color-azzurro);
-  stroke-width: 1.5;
-  fill: none;
-  width: 100%;
-  height: 100%;
-}
-
-.icon-arrow {
-  stroke: white;
-  stroke-width: 2;
-  fill: none;
-  width: 100%;
-  height: 100%;
-}
-
-.icon-book {
-  stroke: white;
-  stroke-width: 1.5;
-  fill: none;
-  width: 100%;
-  height: 100%;
-}
-
-/* Date Input Styling */
-input[type="date"] {
   position: relative;
+  overflow: hidden;
+  min-width: 300px;
 }
 
-input[type="date"]::-webkit-calendar-picker-indicator {
+.btn-sanvalentino-download::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: #ed7899;
+  transition: var(--transition-smooth);
+  z-index: -1;
+}
+
+.btn-sanvalentino-download:hover:not(:disabled) {
+  color: var(--color-white);
+}
+
+.btn-sanvalentino-download:hover:not(:disabled)::before {
+  left: 0;
+}
+
+.btn-sanvalentino-download:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sanvalentino-note {
+  font-size: 0.9rem;
+  color: var(--color-sage);
+  font-style: italic;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* =====================================================
+   SEZIONE SERVIZI ELEGANTE - RIVISTA
+   ===================================================== */
+
+.dining-experience {
+  background: linear-gradient(135deg, 
+    var(--color-azzurro) 0%, 
+    var(--color-light) 50%, 
+    var(--color-azzurro) 100%);
+  padding: var(--spacing-xxxl) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.dining-experience::before {
+  content: '';
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  width: auto;
-  height: auto;
-  color: transparent;
-  background: transparent;
+  background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.experience-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xxl);
+  position: relative;
+  z-index: 1;
+}
+
+.experience-title {
+  font-size: 3rem;
+  font-weight: 400;
+  margin-bottom: var(--spacing-md);
+  font-family: "Playfair Display", serif;
+  position: relative;
+  display: inline-block;
+}
+
+.experience-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 3px;
+  background: var(--color-salvia);
+}
+
+.experience-subtitle {
+  font-size: 1.3rem;
+  color: var(--color-sage);
+  font-weight: 300;
+  max-width: 700px;
+  margin: var(--spacing-xl) auto 0;
+  line-height: 1.8;
+  padding: 0 var(--spacing-lg);
+}
+
+.experience-card {
+  background: var(--color-white);
+  padding: var(--spacing-xxl);
+  box-shadow: var(--shadow-heavy);
+  border: 1px solid rgba(142, 182, 182, 0.2);
+  position: relative;
+  z-index: 1;
+  transition: var(--transition-smooth);
+}
+
+.experience-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(48, 76, 103, 0.15);
+}
+
+.experience-icon {
+  font-size: 3.5rem;
+  color: var(--color-salvia);
+  margin-bottom: var(--spacing-lg);
+  display: inline-block;
+  transition: var(--transition-smooth);
+}
+
+.experience-card .row > div:hover .experience-icon {
+  transform: scale(1.2) rotate(10deg);
+  color: var(--color-azzurro);
+}
+
+.experience-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: var(--spacing-md);
+  font-weight: 500;
+  font-family: "Playfair Display", serif;
+}
+
+.experience-description {
+  color: var(--color-secondary);
+  line-height: 1.8;
+  font-size: 1.1rem;
+  font-weight: 300;
+  margin-bottom: 0;
+}
+
+/* QR Code Section Elegante */
+.qr-code-container {
+  background: var(--color-white);
+  padding: var(--spacing-xxl);
+  max-width: 800px; /* Aumentato da 600px */
+  margin: 0 auto;
+  box-shadow: var(--shadow-heavy);
+  border: 1px solid var(--color-border);
+}
+
+.qr-code-card {
+  text-align: center;
+}
+
+.qr-code-title {
+  font-size: 2rem; /* Aumentato */
+  margin-bottom: var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-salvia);
+}
+
+.qr-code-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.qr-code-image {
+  padding: var(--spacing-xl);
+  border: 1px solid var(--color-border);
+  background: var(--color-light);
+  border: 3px solid var(--color-salvia); /* Bordo più spesso */
+}
+
+.qr-code-text {
+  font-weight: 600; /* Più evidente */
+  font-size: 1.2rem; /* Aumentato */
+  margin-top: var(--spacing-lg);
+  letter-spacing: 0.5px;
+}
+
+.qr-code-instruction {
+  color: var(--color-sage);
+  font-size: 1rem; /* Aumentato */
+  margin-top: var(--spacing-md);
+  font-weight: 400; /* Meno leggero */
+}
+
+/* QR Code Actions Eleganti */
+.qr-code-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg); /* Spazio aumentato */
+  margin-top: var(--spacing-xl);
+}
+
+.btn-download-menu,
+.btn-open-menu-page,
+.btn-copy-link,
+.btn-sanvalentino-inline {
+  background: var(--color-azzurro);
+  color: var(--color-white);
+  border: 2px solid var(--color-azzurro);
+  padding: var(--spacing-lg) var(--spacing-xl); /* Padding aumentato */
+  font-size: 1.1rem; /* Font aumentato */
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  transition: var(--transition-smooth);
+  text-decoration: none;
   cursor: pointer;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  min-height: 60px; /* Altezza minima garantita */
 }
 
-/* Stili per focus state */
-.booking-input:focus {
+.btn-download-menu::before,
+.btn-open-menu-page::before,
+.btn-copy-link::before,
+.btn-sanvalentino-inline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--color-salvia);
+  transition: var(--transition-smooth);
+  z-index: -1;
+}
+
+.btn-download-menu:hover:not(:disabled),
+.btn-open-menu-page:hover,
+.btn-copy-link:hover,
+.btn-sanvalentino-inline:hover:not(:disabled) {
+  color: var(--color-white);
+  border-color: var(--color-salvia);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn-download-menu:hover:not(:disabled)::before,
+.btn-open-menu-page:hover::before,
+.btn-copy-link:hover::before,
+.btn-sanvalentino-inline:hover:not(:disabled)::before {
+  left: 0;
+}
+
+.btn-download-menu:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sanvalentino-inline {
+  background: var(--color-azzurro-dark);
+  color: var(--color-white);
+  border-color: var(--color-salvia);
+  grid-column: span 2; /* Occupa tutta la larghezza su due colonne */
+}
+
+/* Full Menu Elegante - GRANDE */
+.full-menu {
+  background: var(--color-white);
+  padding: var(--spacing-xxxl); /* Più padding */
+  max-width: 1200px; /* Molto più largo */
+  margin: 0 auto;
+  box-shadow: var(--shadow-heavy);
+  border: 2px solid var(--color-azzurro);
+}
+
+.full-menu-title {
+  font-size: 2.5rem; /* Molto più grande */
+  margin-bottom: var(--spacing-xxxl);
+  text-align: center;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  border-bottom: 3px solid var(--color-salvia);
+  padding-bottom: var(--spacing-xl);
+  display: inline-block;
+  width: 100%;
+}
+
+.menu-category {
+  font-size: 1.8rem; /* Molto più grande */
+  color: var(--color-salvia);
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--color-azzurro);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-lg) 0; /* Più padding */
+  border-bottom: 1px solid var(--color-border-light);
+  font-size: 1.3rem; /* Font più grande */
+  align-items: center;
+  transition: var(--transition-normal);
+}
+
+.menu-list li:hover {
+  background: rgba(142, 182, 182, 0.05);
+  padding-left: var(--spacing-md);
+}
+
+.menu-list li:last-child {
+  border-bottom: none;
+}
+
+.menu-list li span:first-child {
+  font-weight: 400;
+  flex: 1;
+  font-size: 1.2rem;
+}
+
+.menu-list li span:last-child {
+  color: var(--color-salvia);
+  font-weight: 700; /* Più grassetto */
+  font-size: 1.5rem; /* Più grande */
+  min-width: 100px; /* Larghezza minima per i prezzi */
+  text-align: right;
+}
+
+/* Galleria Elegante */
+.restaurant-gallery,
+.bar-gallery {
+  padding: var(--spacing-xxxl) 0;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gallery-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  transition: var(--transition-smooth);
+  height: 300px;
+  border: 1px solid var(--color-border);
+}
+
+.gallery-item:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
+  border-color: var(--color-salvia);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(48, 76, 103, 0.9) 100%);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  opacity: 0;
+  transition: var(--transition-smooth);
+  padding: var(--spacing-xl);
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-overlay i {
+  font-size: 2.5rem;
+}
+
+.gallery-overlay span {
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+
+/* Wine Selection Elegante */
+.wine-selection-modern {
+  margin-top: var(--spacing-xxl);
+}
+
+.wine-selection-card-modern {
+  background: var(--color-white);
+  padding: var(--spacing-xxxl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-heavy);
+  border: 2px solid var(--color-azzurro);
+}
+
+.section-title-wine {
+  font-size: 2.8rem; /* Più grande */
+  font-weight: 400;
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 3px solid var(--color-salvia);
+  padding-bottom: var(--spacing-xl);
+  display: inline-block;
+  font-family: "Playfair Display", serif;
+}
+
+.wine-description-modern {
+  font-size: 1.3rem; /* Più grande */
+  line-height: 1.9;
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-xxxl);
+  max-width: 800px;
+  font-weight: 300;
+}
+
+.wine-stats-modern {
+  display: flex;
+  gap: var(--spacing-xxl);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: var(--spacing-xxl);
+}
+
+.stat-item-modern {
+  text-align: center;
+  position: relative;
+  padding: var(--spacing-xl);
+  border: 2px solid var(--color-azzurro);
+  min-width: 180px; /* Più largo */
+  transition: var(--transition-smooth);
+  background: var(--color-light);
+}
+
+.stat-item-modern:hover {
+  border-color: var(--color-salvia);
+  transform: translateY(-8px); /* Più movimento */
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  background: var(--color-white);
+}
+
+.stat-number-modern {
+  font-size: 3.5rem; /* Più grande */
+  font-weight: 300;
+  color: var(--color-salvia);
+  line-height: 1;
+  margin-bottom: var(--spacing-sm);
+  font-family: "Playfair Display", serif;
+}
+
+.stat-label-modern {
+  font-size: 1rem; /* Più leggibile */
+  color: var(--color-sage);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+/* Wine Image Elegante con Logo Fabiana VISIBILE */
+.wine-image {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-heavy);
+  cursor: pointer;
+  height: 500px; /* Più alta */
+  border: 2px solid var(--color-azzurro);
+  transition: var(--transition-smooth);
+}
+
+.wine-image:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  border-color: var(--color-salvia);
+}
+
+.wine-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.wine-image:hover img {
+  transform: scale(1.08);
+}
+
+.wine-logo-overlay {
+  position: absolute;
+  top: 20px; /* Posizionato in alto */
+  right: 20px; /* Posizionato a destra */
+  z-index: 3;
+  width: 150px; /* Più grande */
+  height: 150px;
+  opacity: 0.95;
+  transition: var(--transition-smooth);
+}
+
+.wine-logo-overlay:hover {
+  transform: scale(1.15) rotate(5deg);
+  opacity: 1;
+}
+
+.wine-logo-circle {
+  background: rgba(255, 255, 255, 0.98);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-heavy);
+  transition: var(--transition-smooth);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-salvia);
+}
+
+.wine-image:hover .wine-logo-circle {
+  transform: scale(1.1) rotate(10deg);
   border-color: var(--color-azzurro);
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(70, 105, 146, 0.1);
 }
 
-.number-btn:focus,
-.booking-btn:focus,
-.btn-close:focus {
-  outline: 2px solid var(--color-azzurro);
-  outline-offset: 2px;
+.wine-logo-mini {
+  width: 120px; /* Più grande */
+  height: 120px;
+  object-fit: contain;
 }
 
-/* Hover States (solo su dispositivi con hover) */
-@media (hover: hover) {
-  .btn-close:hover {
-    background: var(--color1);
-    border-color: var(--color-azzurro);
-    transform: rotate(90deg);
-  }
-  
-  .booking-input:hover {
-    border-color: var(--color-azzurro);
-  }
-  
-  .number-btn:hover {
-    background: var(--color-azzurro);
-    border-color: var(--color-azzurro);
-    color: white;
-  }
-  
-  .booking-btn:hover {
-    background: var(--color-azzurro-dark);
-    transform: translateY(-2px);
-  }
-  
-  .booking-btn:hover .booking-btn-icon {
-    transform: translateX(4px);
-  }
+/* Collaborazione Fabiana Wine Selection - VISIBILE */
+.collaboration-section {
+  padding: var(--spacing-xxl);
+  background: linear-gradient(135deg, var(--color-azzurro) 0%, var(--color-light) 100%);
+  border: 2px solid var(--color-salvia);
+  margin-top: var(--spacing-xl);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 
-/* --- MEDIA QUERIES PER DISPOSITIVI PIÙ GRANDI --- */
-
-/* Tablet (768px+) */
-@media (min-width: 768px) {
-  .custom-modal {
-    margin: 1rem auto;
-    max-width: 640px;
-    border-radius: 16px;
-  }
-  
-  .modal-header {
-    padding: var(--modal-padding-lg) var(--modal-padding-lg) var(--modal-padding-md);
-  }
-  
-  .modal-body {
-    padding: var(--modal-padding-lg);
-  }
-  
-  .modal-footer {
-    padding: var(--modal-padding-md) var(--modal-padding-lg) var(--modal-padding-lg);
-  }
-  
-  .modal-title {
-    font-size: 1.5rem;
-  }
-  
-  .modal-title-icon {
-    width: 40px;
-    height: 40px;
-  }
-  
-  .input-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-  
-  .booking-input {
-    font-size: var(--input-font-size-md);
-    min-height: var(--input-height-md);
-    padding: 0.875rem 1rem 0.875rem 3rem;
-  }
-  
-  .guest-input {
-    padding-right: 110px;
-  }
-  
-  .number-btn {
-    width: 34px;
-    height: 34px;
-  }
-  
-  .booking-btn {
-    padding: 1rem 2rem;
-    font-size: 1rem;
-    max-width: 320px;
-  }
+.collaboration-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('/images/loghi/LogoFabiana.png') center/100px no-repeat;
+  opacity: 0.05;
+  z-index: 0;
 }
 
-/* Desktop (992px+) */
-@media (min-width: 992px) {
-  .custom-modal {
-    max-width: 720px;
-    border-radius: 20px;
+.collaboration-logo {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.collaboration-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.collaboration-text {
+  font-size: 1.2rem;
+  margin-bottom: var(--spacing-lg);
+  font-weight: 400;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--spacing-lg);
+}
+
+.collaboration-link {
+  color: var(--color-salvia);
+  text-decoration: none;
+  font-weight: 700;
+  transition: var(--transition-smooth);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: inline-block;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border: 2px solid var(--color-salvia);
+  margin-top: var(--spacing-md);
+  background: var(--color-white);
+  position: relative;
+  z-index: 1;
+  font-size: 1.1rem;
+}
+
+.collaboration-link:hover {
+  background: var(--color-salvia);
+  color: var(--color-white);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Modal Immagine Elegante */
+.image-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  backdrop-filter: blur(5px);
+}
+
+.image-modal-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 90vh;
+  background: var(--color-white);
+  padding: var(--spacing-lg);
+  border: 2px solid var(--color-salvia);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.close-modal-btn {
+  position: absolute;
+  top: -60px;
+  right: 0;
+  background: var(--color-salvia);
+  border: none;
+  color: var(--color-white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  padding: var(--spacing-sm);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-white);
+}
+
+.close-modal-btn:hover {
+  transform: rotate(90deg);
+  background: var(--color-azzurro);
+  color: var(--color-white);
+}
+
+.modal-image {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 1px solid var(--color-border);
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN ELEGANTE
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .restaurant-hero {
+    height: 80vh;
+    min-height: 500px;
   }
   
-  .modal-header,
-  .modal-body,
-  .modal-footer {
-    padding: 2rem;
+  .hero-title {
+    font-size: 2.5rem;
   }
   
-  .modal-header {
-    padding-bottom: 1.5rem;
-  }
-  
-  .modal-footer {
-    padding-top: 1.5rem;
-  }
-  
-  .modal-title {
-    font-size: 1.75rem;
-  }
-  
-  .input-grid {
-    gap: 2rem;
-  }
-  
-  .booking-input {
-    padding: 1rem 1.25rem 1rem 3.5rem;
-  }
-  
-  .input-icon {
-    left: 1.25rem;
-    width: 20px;
-    height: 20px;
-  }
-  
-  .guest-input {
-    padding-right: 120px;
-  }
-  
-  .number-controls {
-    right: 12px;
-    gap: 8px;
-  }
-  
-  .number-btn {
-    width: 36px;
-    height: 36px;
+  .hero-subtitle {
     font-size: 1.2rem;
   }
   
-  .booking-btn {
-    padding: 1.125rem 2.5rem;
-    font-size: 1.05rem;
-    max-width: 360px;
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
   }
   
-  .booking-btn-icon {
-    width: 20px;
-    height: 20px;
-  }
-}
-
-/* Animazione Apertura */
-@keyframes modalSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.modal.fade .modal-dialog {
-  animation: modalSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-/* Supporto per schermi molto piccoli */
-@media (max-width: 360px) {
-  .custom-modal {
-    margin: 0.25rem;
-    border-radius: 8px;
+  .btn-hero {
+    width: 100%;
+    max-width: 300px;
+    padding: var(--spacing-md) var(--spacing-xl);
   }
   
-  .modal-header,
-  .modal-body,
-  .modal-footer {
-    padding: 0.875rem;
+  .restaurant-intro-content {
+    padding-right: 0;
+    margin-bottom: var(--spacing-xxl);
   }
   
-  .modal-title {
+  .restaurant-title-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+  
+  .restaurant-section-title {
+    font-size: 2rem;
+  }
+  
+  .restaurant-title-main {
+    font-size: 2rem;
+  }
+  
+  .intro-image img {
+    height: 320px;
+  }
+  
+  .menu-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  .btn-view-menu-modern,
+  .btn-qr-code {
+    width: 100%;
+    max-width: 300px;
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+  
+  .qr-code-container {
+    padding: var(--spacing-xl);
+  }
+  
+  .qr-code-actions {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .btn-sanvalentino-inline {
+    grid-column: span 1;
+  }
+  
+  .full-menu {
+    padding: var(--spacing-xl);
+  }
+  
+  .full-menu-title {
+    font-size: 1.8rem;
+  }
+  
+  .menu-category {
+    font-size: 1.5rem;
+  }
+  
+  .menu-list li {
+    font-size: 1.1rem;
+    padding: var(--spacing-md) 0;
+  }
+  
+  .menu-list li span:first-child {
     font-size: 1.1rem;
   }
   
-  .modal-title-icon {
-    width: 32px;
-    height: 32px;
+  .menu-list li span:last-child {
+    font-size: 1.3rem;
   }
   
-  .input-grid {
-    gap: 1rem;
+  .wine-stats-modern {
+    gap: var(--spacing-lg);
   }
   
-  .booking-input {
-    font-size: 0.9rem;
-    min-height: 40px;
-    padding: 0.625rem 0.875rem 0.625rem 2.5rem;
+  .stat-item-modern {
+    min-width: 140px;
+    padding: var(--spacing-lg);
   }
   
-  .guest-input {
-    padding-right: 90px;
+  .stat-number-modern {
+    font-size: 2.8rem;
   }
   
-  .number-controls {
-    right: 6px;
-    gap: 4px;
+  .gallery-item {
+    height: 250px;
   }
   
-  .number-btn {
-    width: 28px;
-    height: 28px;
+  .wine-image {
+    height: 400px;
+  }
+  
+  .wine-logo-overlay {
+    width: 120px;
+    height: 120px;
+    top: 15px;
+    right: 15px;
+  }
+  
+  .wine-logo-mini {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .collaboration-logo {
+    width: 120px;
+    height: 120px;
+  }
+  
+  /* San Valentino Mobile */
+  .sanvalentino-banner {
+    padding: var(--spacing-xl);
+    margin: var(--spacing-xl) var(--spacing-md);
+  }
+  
+  .sanvalentino-title {
+    font-size: 2rem;
+  }
+  
+  .sanvalentino-hearts {
+    font-size: 2rem;
+  }
+  
+  .sanvalentino-highlights {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+  
+  .btn-sanvalentino-download {
+    min-width: 250px;
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+  
+  .experience-title {
+    font-size: 2.2rem;
+  }
+  
+  .experience-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .experience-card {
+    padding: var(--spacing-xl);
+  }
+  
+  .experience-card h3 {
+    font-size: 1.5rem;
+  }
+  
+  .experience-description {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .hero-subtitle {
     font-size: 1rem;
   }
   
-  .booking-btn {
-    padding: 0.75rem 1.25rem;
+  .restaurant-section-title {
+    font-size: 1.5rem;
+  }
+  
+  .restaurant-title-main {
+    font-size: 1.5rem;
+  }
+  
+  .dish-card-modern {
+    max-width: 100%;
+  }
+  
+  .sanvalentino-title {
+    font-size: 1.5rem;
+  }
+  
+  .sanvalentino-text {
+    font-size: 1rem;
+  }
+  
+  .btn-sanvalentino-download {
+    min-width: 200px;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1rem;
+  }
+  
+  .experience-title {
+    font-size: 1.8rem;
+  }
+  
+  .experience-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .full-menu {
+    padding: var(--spacing-lg);
+  }
+  
+  .full-menu-title {
+    font-size: 1.5rem;
+  }
+  
+  .menu-category {
+    font-size: 1.3rem;
+  }
+  
+  .menu-list li {
+    font-size: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+  
+  .menu-list li span:last-child {
+    text-align: left;
+    font-size: 1.2rem;
+  }
+  
+  .wine-logo-overlay {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .wine-logo-mini {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .stat-item-modern {
+    min-width: 120px;
+    padding: var(--spacing-md);
+  }
+  
+  .stat-number-modern {
+    font-size: 2.2rem;
+  }
+  
+  .stat-label-modern {
+    font-size: 0.9rem;
+  }
+  
+  .collaboration-section {
+    padding: var(--spacing-xl);
+  }
+  
+  .collaboration-text {
+    font-size: 1rem;
+  }
+  
+  .collaboration-link {
+    padding: var(--spacing-sm) var(--spacing-lg);
     font-size: 0.9rem;
   }
 }
 
-/* Correzioni per iOS Safari */
-@supports (-webkit-touch-callout: none) {
-  .booking-input {
-    font-size: 16px; /* Previene zoom automatico su iOS */
+/* =====================================================
+   ANIMAZIONI EFFETTI SPECIALI
+   ===================================================== */
+
+.dish-card-modern,
+.gallery-item,
+.experience-card,
+.wine-image,
+.menu-list li {
+  animation: fadeInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
   }
-  
-  .modal-content {
-    -webkit-overflow-scrolling: touch; /* Scrolling fluido su iOS */
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+/* Tooltip Elegante per logo Fabiana */
+.wine-logo-overlay[data-tooltip] {
+  position: relative;
+}
+
+.wine-logo-overlay[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-salvia);
+  color: var(--color-white);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.wine-logo-overlay[data-tooltip]:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+/* =====================================================
+   UTILITY CLASSES
+   ===================================================== */
+
+.text-center { text-align: center; }
+.mt-3 { margin-top: var(--spacing-md); }
+.mb-3 { margin-bottom: var(--spacing-md); }
+.mt-4 { margin-top: var(--spacing-lg); }
+.mb-4 { margin-bottom: var(--spacing-lg); }
+.mt-5 { margin-top: var(--spacing-xl); }
+.mb-5 { margin-bottom: var(--spacing-xl); }
+
+/* Spinner per caricamenti */
+.spinner-border {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: text-bottom;
+  border: 0.25em solid currentColor;
+  border-right-color: transparent;
+  animation: spinner-border .75s linear infinite;
+}
+
+@keyframes spinner-border {
+  to { transform: rotate(360deg); }
+}
+
+/* Effetto hover per tutte le card */
+.dish-card-modern,
+.experience-card,
+.gallery-item,
+.wine-image,
+.stat-item-modern,
+.highlight-item {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dish-card-modern:hover,
+.experience-card:hover,
+.gallery-item:hover,
+.wine-image:hover,
+.stat-item-modern:hover,
+.highlight-item:hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Gradiente personalizzato per sezioni importanti */
+.gradient-section {
+  background: linear-gradient(135deg, 
+    var(--color-azzurro) 0%, 
+    var(--color-light) 50%, 
+    var(--color-azzurro-dark) 100%);
 }
