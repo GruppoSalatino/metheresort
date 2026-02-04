@@ -70,7 +70,7 @@ const PiscinaPage = () => {
     },
     {
       id: 5,
-      url: "/images/piscina/DSC_8230.JPG",
+      url: "/images/piscina/DSC_8230.jpg",
       categoria: "relax"
     },
     {
