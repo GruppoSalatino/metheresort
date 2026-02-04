@@ -546,8 +546,22 @@ const RistoranteBar = () => {
             <div className="col-lg-6">
               <div className="restaurant-intro-content">
                 <h2 className="restaurant-section-title mb-4">
-                  <span className="restaurant-title-accent">{translations.ristorante_title_accent || " IL NOSTRO"}</span>
-                  {translations.ristorante_intro_title}
+                  {/* Riga 1: Logo + IL NOSTRO */}
+                  <div className="restaurant-title-line">
+                    <img
+                      src="/images/loghi/MIRR_Methe_agrirestaurant_logo_color.png"
+                      alt="Logo Methe Resort"
+                      className="restaurant-title-logo"
+                    />
+                    <span className="restaurant-title-accent mt-2">
+                      {translations.ristorante_title_accent || "IL NOSTRO"}
+                    </span>
+                  </div>
+
+                  {/* Riga 2: Titolo principale */}
+                  <div className="restaurant-title-main">
+                    {translations.ristorante_intro_title}
+                  </div>
                 </h2>
                 <div className="restaurant-title-underline"></div>
                 <p className="restaurant-intro-text">

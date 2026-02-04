@@ -209,6 +209,26 @@
   position: relative;
 }
 
+/* Prima riga: logo + IL NOSTRO */
+.restaurant-title-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Logo */
+.restaurant-title-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* Seconda riga */
+.restaurant-title-main {
+  display: block;
+}
+
+
 .restaurant-title-accent {
   font-family: 'Playfair Display', serif;
   font-weight: 300;
@@ -1994,6 +2014,11 @@
     letter-spacing: 2px;
   }
   
+  .restaurant-title-logo {
+    width: 28px;
+    height: 28px;
+  }
+
   .restaurant-intro,
   .bar-intro,
   .menu-section-modern,
