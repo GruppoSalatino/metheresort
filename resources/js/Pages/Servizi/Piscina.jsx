@@ -58,19 +58,19 @@ const PiscinaPage = () => {
     },
     {
       id: 3,
-      url: "/images/piscina/DSC_8002.jpg",
+      url: "/images/piscina/DSC_7995.jpg",
       alt: translations.gallery.images.image3.alt,
       categoria: "notte"
     },
     {
       id: 4,
-      url: "/images/piscina/DSC_8231.jpeg",
+      url: "/images/piscina/DSC_9620.JPG",
       alt: translations.gallery.images.image4.alt,
       categoria: "relax"
     },
     {
       id: 5,
-      url: "/images/piscina/DSC_7995.JPG",
+      url: "/images/piscina/DSC_9621.jpeg",
       alt: translations.gallery.images.image5.alt,
       categoria: "infinity"
     }

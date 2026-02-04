@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "Methe Resort - Matrimoni"
+  },
+  "hero": {
+    "title": "Matrimoni da Sogno",
+    "subtitle": "Il resort perfetto per celebrare il vostro amore",
+    "ctaButton": "Richiedi informazioni"
+  },
+  "introduzione": {
+    "title": "Un giorno indimenticabile",
+    "paragraph1": "Il nostro resort di lusso offre l'ambientazione perfetta per celebrare il vostro matrimonio. Con spiagge private, giardini rigogliosi e un servizio impeccabile, trasformiamo il vostro sogno in realtà.",
+    "paragraph2": "Ogni dettaglio è curato con la massima attenzione, dalla cerimonia al ricevimento, per garantire un'esperienza unica e memorabile nel nostro esclusivo resort.",
+    "imageAlt": "Resort di lusso per matrimoni"
+  },
+  "galleria": {
+    "title": "Galleria",
+    "subtitle": "Immergetevi nell'atmosfera del nostro resort",
+    "filters": {
+      "cerimonia": "Cerimonia",
+      "ricevimento": "Ricevimento",
+      "location": "Location"
+    },
+    "cerimonia": {
+      "foto1": {
+        "alt": "Cerimonia sala vigneto"
+      },
+      "foto2": {
+        "alt": "Altare decorato"
+      },
+      "foto3": {
+        "alt": "Scambio degli anelli"
+      }
+    },
+    "ricevimento": {
+      "foto1": {
+        "alt": "Sala ricevimenti"
+      },
+      "foto2": {
+        "alt": "Tavolo apparecchiato"
+      },
+      "foto3": {
+        "alt": "Torta nuziale"
+      }
+    },
+    "location": {
+      "foto1": {
+        "alt": "Vista vigneto"
+      },
+      "foto2": {
+        "alt": "Vista vigneto"
+      },
+      "foto3": {
+        "alt": "Vista vigneto"
+      }
+    }
+  },
+  "contatti": {
+    "title": "Pianifichiamo insieme il vostro giorno speciale",
+    "paragraph1": "Il nostro team di wedding planner è a vostra disposizione per creare un'esperienza personalizzata che rifletta la vostra storia d'amore.",
+    "paragraph2": "Saremo lieti di mostrarvi le nostre location e discutere ogni dettaglio per rendere il vostro matrimonio un evento indimenticabile.",
+    "formTitle": "Richiedi informazioni",
+    "callButton": "Chiama ora",
+    "contactInfo": {
+      "telefono": {
+        "label": "Telefono",
+        "value": "+39 327 375 2236"
+      },
+      "email": {
+        "label": "Email",
+        "value": "info@metheresort.it"
+      },
+      "indirizzo": {
+        "label": "Indirizzo",
+        "value": "Via Enrico Galvaligi, 74020 Lizzano (TA)"
+      },
+      "orariUfficio": {
+        "label": "Orari ufficio",
+        "estivo": "Estivo: 08:00-20:00",
+        "invernale": "Invernale: 08:00-18:00"
+      }
+    }
+  }
+}

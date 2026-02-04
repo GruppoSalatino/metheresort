@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "Methe Resort - Hochzeiten"
+  },
+  "hero": {
+    "title": "Traumhochzeiten",
+    "subtitle": "Das perfekte Resort, um Ihre Liebe zu feiern",
+    "ctaButton": "Informationen anfordern"
+  },
+  "introduzione": {
+    "title": "Ein unvergesslicher Tag",
+    "paragraph1": "Unser Luxusresort bietet die perfekte Kulisse für Ihre Hochzeit. Mit privaten Stränden, üppigen Gärten und makellosem Service verwandeln wir Ihren Traum in Wirklichkeit.",
+    "paragraph2": "Jedes Detail wird sorgfältig ausgewählt, von der Zeremonie bis zum Empfang, um ein einzigartiges und unvergessliches Erlebnis in unserem exklusiven Resort zu gewährleisten.",
+    "imageAlt": "Luxus-Hochzeitsresort"
+  },
+  "galleria": {
+    "title": "Galerie",
+    "subtitle": "Tauchen Sie ein in die Atmosphäre unseres Resorts",
+    "filters": {
+      "cerimonia": "Zeremonie",
+      "ricevimento": "Empfang",
+      "location": "Location"
+    },
+    "cerimonia": {
+      "foto1": {
+        "alt": "Weinberg-Zeremoniesaal"
+      },
+      "foto2": {
+        "alt": "Geschmückter Altar"
+      },
+      "foto3": {
+        "alt": "Ringtausch"
+      }
+    },
+    "ricevimento": {
+      "foto1": {
+        "alt": "Empfangssaal"
+      },
+      "foto2": {
+        "alt": "Gedeckter Tisch"
+      },
+      "foto3": {
+        "alt": "Hochzeitstorte"
+      }
+    },
+    "location": {
+      "foto1": {
+        "alt": "Weinberg-Blick"
+      },
+      "foto2": {
+        "alt": "Weinberg-Blick"
+      },
+      "foto3": {
+        "alt": "Weinberg-Blick"
+      }
+    }
+  },
+  "contatti": {
+    "title": "Planen wir Ihren besonderen Tag gemeinsam",
+    "paragraph1": "Unser Team von Weddingplanern steht Ihnen zur Verfügung, um ein personalisiertes Erlebnis zu schaffen, das Ihre Liebesgeschichte widerspiegelt.",
+    "paragraph2": "Wir würden uns freuen, Ihnen unsere Locations zu zeigen und jedes Detail zu besprechen, um Ihre Hochzeit zu einem unvergesslichen Ereignis zu machen.",
+    "formTitle": "Informationen anfordern",
+    "callButton": "Jetzt anrufen",
+    "contactInfo": {
+      "telefono": {
+        "label": "Telefon",
+        "value": "+39 327 375 2236"
+      },
+      "email": {
+        "label": "E-Mail",
+        "value": "info@metheresort.it"
+      },
+      "indirizzo": {
+        "label": "Adresse",
+        "value": "Via Enrico Galvaligi, 74020 Lizzano (TA)"
+      },
+      "orariUfficio": {
+        "label": "Bürozeiten",
+        "estivo": "Sommer: 08:00-20:00",
+        "invernale": "Winter: 08:00-18:00"
+      }
+    }
+  }
+}
