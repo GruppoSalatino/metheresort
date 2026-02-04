@@ -335,7 +335,7 @@ const ResortSpa = () => {
           {/* Griglia con Bootstrap - Solo immagini */}
           <div className="row g-3">
             {/* Locandina 1 */}
-            <div className="col-xl col-lg-4 col-md-6">
+            <div className="col-xl col-lg-4 col-md-6 mb-5">
               <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
                 <img 
                   src="/images/spa/locandina1.jpeg" 
@@ -346,7 +346,7 @@ const ResortSpa = () => {
             </div>
 
             {/* Locandina 2 */}
-            <div className="col-xl col-lg-4 col-md-6">
+            <div className="col-xl col-lg-4 col-md-6 mb-5">
               <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
                 <img 
                   src="/images/spa/locandina2.jpeg" 
@@ -357,7 +357,7 @@ const ResortSpa = () => {
             </div>
 
             {/* Locandina 3 */}
-            <div className="col-xl col-lg-4 col-md-6">
+            <div className="col-xl col-lg-4 col-md-6 mb-5">
               <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
                 <img 
                   src="/images/spa/locandina3.jpeg" 
@@ -368,7 +368,7 @@ const ResortSpa = () => {
             </div>
 
             {/* Locandina 4 */}
-            <div className="col-xl col-lg-4 col-md-6">
+            <div className="col-xl col-lg-4 col-md-6 mb-5">
               <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
                 <img 
                   src="/images/spa/locandina4.jpeg" 
@@ -379,7 +379,7 @@ const ResortSpa = () => {
             </div>
 
             {/* Locandina 5 */}
-            <div className="col-xl col-lg-4 col-md-6">
+            <div className="col-xl col-lg-4 col-md-6 mb-5">
               <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
                 <img 
                   src="/images/spa/locandina5.jpeg" 
