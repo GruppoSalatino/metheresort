@@ -226,13 +226,14 @@
 /* Seconda riga */
 .restaurant-title-main {
   display: block;
+  font-size: 3.8rem;
 }
 
 
 .restaurant-title-accent {
   font-family: 'Playfair Display', serif;
   font-weight: 300;
-  color: #8fa57d;
+  color: #728464;
   display: block;
   font-size: 1.2rem;
   letter-spacing: 3px;
