@@ -138,10 +138,9 @@
   color: var(--color-azzurro);
   font-size: 2.5rem;
   margin-bottom: var(--spacing-lg);
-  transition: var(--transition-normal);
 }
 
-.servizio-card:hover .servizio-icon {
+.servizio-card:hover {
   transform: scale(1.1);
 }
 

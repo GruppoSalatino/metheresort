@@ -17,46 +17,21 @@
   "services": {
     "service1": {
       "title": "Infinity Pool",
-      "description": "La nostra piscina a sfioro è un capolavoro di design minimal che sembra fondersi con l'orizzonte. Con i suoi 25 metri di lunghezza e il sistema di riscaldamento solare, offre una nuotata indimenticabile a qualsiasi ora del giorno. La temperatura è mantenuta costantemente tra i 26°C e 28°C per garantire il massimo comfort.",
+      "description": "La nostra piscina infinity offre 16 metri di lunghezza professionale, illuminazione LED subacquea per un'atmosfera unica e una profondità variabile da 0,20 a 1,4 metri. Ogni dettaglio è pensato per garantire comfort assoluto grazie a tecnologie avanzate per il massimo relax, un design esclusivo con materiali di pregio e architettura minimal, un servizio personalizzato con assistenza dedicata per ogni esigenza e sicurezza garantita con sorveglianza costante e sistemi di sicurezza.",
       "features": [
-        "25 metri di lunghezza professionale",
-        "Sistema di riscaldamento solare avanzato",
-        "Illuminazione LED subacquea regolabile",
-        "Temperatura costante 26-28°C tutto l'anno",
-        "Profondità variabile da 1.2 a 1.8 metri"
+        "16 metri di lunghezza professionale",
+        "Illuminazione LED subacquea",
+        "Profondità variabile da 0.20 a 1.4 metri"
       ]
     },
     "service2": {
-      "title": "Idromassaggio Premium",
-      "description": "L'area idromassaggio esclusiva è progettata per il relax totale. Con 24 getti regolabili e sistema di cromoterapia, ogni sessione diventa un'esperienza sensoriale unica. La temperatura è mantenuta a 38°C, perfetta per alleviare tensioni muscolari e stress.",
-      "features": [
-        "24 getti idromassaggio regolabili",
-        "Sistema cromoterapia integrato",
-        "Temperatura costante a 38°C",
-        "Capacità massima 6 persone",
-        "Filtrazione UV per acqua cristallina"
-      ]
-    },
-    "service3": {
       "title": "Sun Deck Esclusivo",
-      "description": "L'area solarium premium con lettini in teak massello offre il massimo del comfort. Servizio bar dedicato, asciugamani in microfibra di lusso e cabine privè rendono ogni momento un'esperienza esclusiva. Gli ombrelloni in cotone naturale garantiscono protezione senza compromettere il design.",
+      "description": "L'area solarium con servizio bar dedicato, lettini, asciugamani in microfibra e ombrelloni in cotone naturale offrono il massimo del comfort e rendono ogni momento un'esperienza esclusiva.",
       "features": [
-        "20 lettini premium in teak massello",
+        "20 lettini",
         "Servizio bar a bordo piscina",
-        "Cabine privè con doccia e armadietti",
-        "Wi-Fi ad alta velocità in tutta l'area",
+        "Wi-Fi in tutta l'area",
         "Servizio asciugamani esclusivo"
-      ]
-    },
-    "service4": {
-      "title": "Piscina Bambini",
-      "description": "L'area dedicata ai più piccoli è progettata per la massima sicurezza e divertimento. Con giochi d'acqua interattivi, temperature controllate e sorveglianza costante, i bambini possono giocare in totale tranquillità. La profondità di sicurezza è di 40cm con pavimentazione anti-trauma.",
-      "features": [
-        "Profondità di sicurezza a 40cm",
-        "Giochi d'acqua interattivi e sicuri",
-        "Pavimentazione anti-trauma certificata",
-        "Sorveglianza H24 da personale qualificato",
-        "Temperatura controllata a 30°C"
       ]
     }
   },
@@ -94,10 +69,7 @@
   "schedule": {
     "title": "Orari di Accesso",
     "days": {
-      "weekdays": "Lunedì - Venerdì",
-      "saturday": "Sabato",
-      "sunday": "Domenica",
-      "hydromassage": "Idromassaggio"
+      "weekdays": "Lunedì - Sabato"
     },
     "notes": {
       "freeAccess": "Accesso libero per tutti gli ospiti del resort",
@@ -116,7 +88,6 @@
       "Vietato introdurre cibo e bevande nell'area vasca",
       "Bambini sotto i 12 anni devono essere sempre accompagnati da un adulto",
       "Utilizzo di protezione solare è obbligatorio per la salute della pelle",
-      "Asciugamani di lusso vengono forniti dal resort",
       "Si richiede silenzio e rispetto del relax degli altri ospiti",
       "L'accesso è riservato esclusivamente agli ospiti del resort",
       "Vietato correre o fare immersioni nell'area piscina"

@@ -98,46 +98,17 @@ const PiscinaPage = () => {
       id: 2,
       titolo: translations.services.service2.title,
       descrizione: translations.services.service2.description,
-      icona: "bi bi-thermometer-sun",
+      icona: "bi bi-sun-fill",
       caratteristiche: translations.services.service2.features
     },
-    {
-      id: 3,
-      titolo: translations.services.service3.title,
-      descrizione: translations.services.service3.description,
-      icona: "bi bi-sun-fill",
-      caratteristiche: translations.services.service3.features
-    },
-    {
-      id: 4,
-      titolo: translations.services.service4.title,
-      descrizione: translations.services.service4.description,
-      icona: "bi bi-emoji-smile-fill",
-      caratteristiche: translations.services.service4.features
-    }
   ];
 
   // Dati per gli orari
   const orariPiscina = [
     { 
       giorno: translations.schedule.days.weekdays, 
-      orario: "7:00 - 20:00", 
+      orario: "10:30 - 17:30", 
       note: translations.schedule.notes.freeAccess 
-    },
-    { 
-      giorno: translations.schedule.days.saturday, 
-      orario: "7:00 - 21:00", 
-      note: translations.schedule.notes.extendedBar 
-    },
-    { 
-      giorno: translations.schedule.days.sunday, 
-      orario: "8:00 - 20:00", 
-      note: translations.schedule.notes.holidayService 
-    },
-    { 
-      giorno: translations.schedule.days.hydromassage, 
-      orario: "10:00 - 22:00", 
-      note: translations.schedule.notes.reservationRecommended 
     }
   ];
 
@@ -175,7 +146,7 @@ const PiscinaPage = () => {
 
   return (
     <div className="piscina-page">
-      <Head title={translations.pageTitle} />
+      <Head title="Piscina - Methe Resort" />
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
@@ -230,7 +201,7 @@ const PiscinaPage = () => {
 
           <div className="row g-4">
             {serviziPiscina.map((servizio) => (
-              <div className="col-md-6 col-lg-3" key={servizio.id}>
+              <div className="col-md-6 col-lg-6" key={servizio.id}>
                 <div 
                   className="servizio-card h-100 d-flex flex-column p-4"
                   onClick={() => apriDettaglioServizio(servizio)}
@@ -309,7 +280,7 @@ const PiscinaPage = () => {
         <div className="container">
           <div className="row g-5">
             <div className="col-lg-6">
-              <div className="info-card h-100">
+              <div className="info-card h-75">
                 <div className="info-card-header d-flex align-items-center mb-4">
                   <i className="bi bi-clock-history fs-3 me-3"></i>
                   <h3 className="mb-0">{translations.schedule.title}</h3>
@@ -317,7 +288,7 @@ const PiscinaPage = () => {
                 <div className="info-card-body">
                   <div className="orari-grid">
                     {orariPiscina.map((orario, index) => (
-                      <div key={index} className="orario-item d-flex justify-content-between align-items-center py-3 border-bottom">
+                      <div key={index} className="orario-item d-flex justify-content-between align-items-center py-3">
                         <div>
                           <span className="orario-giorno d-block fw-medium">{orario.giorno}</span>
                           <small className="text-muted">{orario.note}</small>
@@ -327,7 +298,7 @@ const PiscinaPage = () => {
                     ))}
                   </div>
                   <div className="mt-4 pt-3 border-top">
-                    <p className="text-muted mb-0">
+                    <p className="text-muted mb-0 mt-3">
                       <i className="bi bi-info-circle me-2"></i>
                       {translations.schedule.accessInfo}
                     </p>

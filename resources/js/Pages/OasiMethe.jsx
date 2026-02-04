@@ -34,63 +34,120 @@ const OasiPage = () => {
       id: 1,
       category: 'giardino',
       url: '/images/primitivo.jpg', 
-      alt: translations.gallery.images.image1,
       cols: 1
     },
     {
       id: 2,
       category: 'giardino',
       url: '/images/giardino/DSC_9657.jpeg',
-      alt: translations.gallery.images.image2,
       cols: 1
     },
     {
       id: 3,
       category: 'giardino',
       url: '/images/giardino/DSC_9658.jpeg',
-      alt: translations.gallery.images.image3,
       cols: 1
     },
     {
       id: 4,
-      category: 'jacuzzi',
-      url: 'https://images.unsplash.com/photo-1662150535993-2a8397f99603?w=800&h=600&fit=crop',
-      alt: translations.gallery.images.image4,
+      category: 'piscina',
+      url: '/images/home/home-1-thb.jpg', 
       cols: 1
     },
     {
       id: 5,
       category: 'piscina',
-      url: '/images/home/home-1-thb.jpg', 
-      alt: translations.gallery.images.image5,
+      url: '/images/piscina/DSC_7995.JPG', 
       cols: 1
     },
     {
       id: 6,
       category: 'piscina',
-      url: '/images/piscina/DSC_7995.JPG', 
-      alt: translations.gallery.images.image6,
+      url: '/images/piscina/DSC_8231.jpeg', 
       cols: 1
     },
     {
       id: 7,
       category: 'piscina',
-      url: '/images/piscina/DSC_8231.jpeg', 
-      alt: translations.gallery.images.image7,
+      url: '/images/piscina/DSC_9621.jpeg', 
       cols: 1
     },
     {
       id: 8,
+      category: 'piscina',
+      url: '/images/piscina/DSC_9622.jpeg', 
+      cols: 1
+    },
+    {
+      id: 9,
+      category: 'piscina',
+      url: '/images/piscina/DSC_9623.jpeg', 
+      cols: 1
+    },
+    {
+      id: 10,
+      category: 'piscina',
+      url: '/images/piscina/DSC_9624.jpeg', 
+      cols: 1
+    },
+    {
+      id: 11,
+      category: 'piscina',
+      url: '/images/piscina/DSC_9620.jpg', 
+      cols: 1
+    },
+    {
+      id: 12,
+      category: 'piscina',
+      url: '/images/piscina/DSC_9566.jpg', 
+      cols: 1
+    },
+    {
+      id: 13,
+      category: 'piscina',
+      url: '/images/piscina/DSC_8300.jpg', 
+      cols: 1
+    },
+    {
+      id: 14,
+      category: 'piscina',
+      url: '/images/piscina/DSC_8230.jpg', 
+      cols: 1
+    },
+    {
+      id: 15,
+      category: 'piscina',
+      url: '/images/piscina/DSC_8175.jpg', 
+      cols: 1
+    },
+    {
+      id: 16,
+      category: 'piscina',
+      url: '/images/piscina/374992184.jpg', 
+      cols: 1
+    },
+    {
+      id: 17,
       category: 'vigneto',
-      url: '/images/home/sala-vigneto.jpeg',
-      alt: translations.gallery.images.image8,
+      url: '/images/sala_nel_vigneto/sala-vigneto.jpeg',
+      cols: 1
+    },
+    {
+      id: 18,
+      category: 'vigneto',
+      url: '/images/sala_nel_vigneto/DSC_2135.jpeg',
+      cols: 1
+    },
+    {
+      id: 19,
+      category: 'vigneto',
+      url: '/images/sala_nel_vigneto/DSC_2134.jpeg',
       cols: 1
     },
   ];
 
   const categoryTranslations = {
     'giardino': translations.categories.garden,
-    'jacuzzi': translations.categories.jacuzzi,
     'piscina': translations.categories.pool,
     'vigneto': translations.categories.vineyard
   };
@@ -98,7 +155,6 @@ const OasiPage = () => {
   const categories = [
     { id: 'all', label: translations.categories.all, icon: 'fas fa-th' },
     { id: 'giardino', label: translations.categories.garden, icon: 'fas fa-leaf' },
-    { id: 'jacuzzi', label: translations.categories.jacuzzi, icon: 'fas fa-hot-tub' },
     { id: 'piscina', label: translations.categories.pool, icon: 'fas fa-swimming-pool' },
     { id: 'vigneto', label: translations.categories.vineyard, icon: 'fas fa-wine-glass-alt' },
   ];

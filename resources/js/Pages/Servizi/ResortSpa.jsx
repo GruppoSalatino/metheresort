@@ -316,6 +316,82 @@ const ResortSpa = () => {
         </div>
       </section>
 
+      {/* Sezione Promo - Solo Immagini */}
+      <section className="spa-promo py-5">
+        <div className="container">
+          <div className="text-center mb-5">
+            <h2 className="spa-section-title mb-3">
+              {translations.spa_promo_title || "Promozioni"}
+            </h2>
+            <div className="spa-lines mx-auto mb-4">
+              <span></span>
+              <span></span>
+            </div>
+            <p className="spa-section-subtitle mb-0">
+              {translations.spa_promo_subtitle || "Scopri le nostre offerte speciali"}
+            </p>
+          </div>
+
+          {/* Griglia con Bootstrap - Solo immagini */}
+          <div className="row g-3">
+            {/* Locandina 1 */}
+            <div className="col-xl col-lg-4 col-md-6">
+              <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
+                <img 
+                  src="/images/spa/locandina1.jpeg" 
+                  alt="Promozione 1"
+                  className="img-fluid w-100 h-100 object-fit-cover"
+                />
+              </div>
+            </div>
+
+            {/* Locandina 2 */}
+            <div className="col-xl col-lg-4 col-md-6">
+              <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
+                <img 
+                  src="/images/spa/locandina2.jpeg" 
+                  alt="Promozione 2"
+                  className="img-fluid w-100 h-100 object-fit-cover"
+                />
+              </div>
+            </div>
+
+            {/* Locandina 3 */}
+            <div className="col-xl col-lg-4 col-md-6">
+              <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
+                <img 
+                  src="/images/spa/locandina3.jpeg" 
+                  alt="Promozione 3"
+                  className="img-fluid w-100 h-100 object-fit-cover"
+                />
+              </div>
+            </div>
+
+            {/* Locandina 4 */}
+            <div className="col-xl col-lg-4 col-md-6">
+              <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
+                <img 
+                  src="/images/spa/locandina4.jpeg" 
+                  alt="Promozione 4"
+                  className="img-fluid w-100 h-100 object-fit-cover"
+                />
+              </div>
+            </div>
+
+            {/* Locandina 5 */}
+            <div className="col-xl col-lg-4 col-md-6">
+              <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
+                <img 
+                  src="/images/spa/locandina5.jpeg" 
+                  alt="Promozione 5"
+                  className="img-fluid w-100 h-100 object-fit-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </div>
   );

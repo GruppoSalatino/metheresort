@@ -439,7 +439,7 @@
   font-weight: 350;
 }
 
-/* Galleria Migliorata */
+/* Galleria */
 .spa-gallery {
   padding: 8rem 0;
   background-color: white;
@@ -639,6 +639,26 @@
   margin: 0;
   font-weight: 350;
 }
+
+/* Sezione Promo - Solo immagini */
+.spa-promo-image-card {
+  height: 100%;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.spa-promo-image-card:hover {
+  transform: translateY(-5px);
+}
+
+.spa-promo-image-card img {
+  transition: transform 0.5s ease;
+}
+
+.spa-promo-image-card:hover img {
+  transform: scale(1.05);
+}
+
 
 /* Responsive Design */
 @media (max-width: 2400px) {

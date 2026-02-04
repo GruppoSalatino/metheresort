@@ -1,150 +1,115 @@
 {
-  "pageTitle": "Infinity Pool - Methe Agriresort",
-  
-  "hero": {
-    "badge": "PREMIUM EXPERIENCE",
-    "title": "Infinity Pool & Wellness",
-    "subtitle": "Discover the most iconic infinity pool in Salento. Our infinity pool overlooks the natural slopes surrounding the resort, where rows of vineyards stretch as far as the eye can see. Here, you can watch splendid sunsets from the sofas on the \"lookout,\" sipping a glass of our wines, or enjoying dinner under the stars in the vineyard room."
-  },
-  
-  "servicesSection": {
-    "label": "EXCLUSIVE SERVICES",
-    "title": "Premium Design and Comfort",
-    "subtitle": "Every detail is designed to offer an optimal and memorable relaxation experience. From advanced technology to premium materials, each element contributes to creating a unique and exclusive environment.",
-    "learnMore": "Learn more"
-  },
-  
-  "services": {
-    "service1": {
-      "title": "Infinity Pool",
-      "description": "Our infinity pool is a masterpiece of minimal design that appears to merge with the horizon. With its 25-meter length and solar heating system, it offers an unforgettable swim at any time of day. Temperature is constantly maintained between 26°C and 28°C to ensure maximum comfort.",
-      "features": [
-        "25-meter professional length",
-        "Advanced solar heating system",
-        "Adjustable underwater LED lighting",
-        "Constant temperature 26-28°C year-round",
-        "Variable depth from 1.2 to 1.8 meters"
-      ]
+    "pageTitle": "Infinity Pool - Methe Agriresort",
+    "hero": {
+        "badge": "PREMIUM EXPERIENCE",
+        "title": "Infinity Pool & Wellness",
+        "subtitle": "Discover the most iconic infinity pool in Salento. Our infinity pool overlooks the natural slopes surrounding the resort, where rows of vineyards stretch as far as the eye can see. Here you can enjoy splendid sunsets from the 'belvedere' sofas while sipping a glass of our wine or enjoy dinner under the stars in the vineyard hall."
     },
-    "service2": {
-      "title": "Premium Hydromassage",
-      "description": "The exclusive hydromassage area is designed for total relaxation. With 24 adjustable jets and chromotherapy system, each session becomes a unique sensory experience. Temperature is maintained at 38°C, perfect for relieving muscle tension and stress.",
-      "features": [
-        "24 adjustable hydromassage jets",
-        "Integrated chromotherapy system",
-        "Constant temperature at 38°C",
-        "Maximum capacity 6 people",
-        "UV filtration for crystal clear water"
-      ]
+    "servicesSection": {
+        "label": "EXCLUSIVE SERVICES",
+        "title": "Premium Design and Comfort",
+        "subtitle": "Every detail is designed to offer an optimal and memorable relaxation experience. From advanced technology to premium materials, every element contributes to creating a unique and exclusive environment.",
+        "learnMore": "Learn more"
     },
-    "service3": {
-      "title": "Exclusive Sun Deck",
-      "description": "The premium solarium area with solid teak sunbeds offers maximum comfort. Dedicated bar service, luxury microfiber towels, and private cabins make every moment an exclusive experience. Natural cotton umbrellas provide protection without compromising design.",
-      "features": [
-        "20 premium solid teak sunbeds",
-        "Poolside bar service",
-        "Private cabins with shower and lockers",
-        "High-speed Wi-Fi throughout the area",
-        "Exclusive towel service"
-      ]
+    "services": {
+        "service1": {
+            "title": "Infinity Pool",
+            "description": "Our infinity pool offers 16 meters of professional length, underwater LED lighting for a unique atmosphere, and a variable depth from 0.20 to 1.4 meters. Every detail is designed to ensure absolute comfort thanks to advanced technologies for maximum relaxation, exclusive design with premium materials and minimalist architecture, personalized service with dedicated assistance for every need, and guaranteed safety with constant surveillance and security systems.",
+            "features": [
+                "16 meters professional length",
+                "Underwater LED lighting",
+                "Variable depth from 0.20 to 1.4 meters"
+            ]
+        },
+        "service2": {
+            "title": "Exclusive Sun Deck",
+            "description": "The solarium area with dedicated bar service, sunbeds, microfiber towels, and natural cotton umbrellas offer maximum comfort and make every moment an exclusive experience.",
+            "features": [
+                "20 premium teak sunbeds",
+                "Poolside bar service",
+                "Private cabins with shower and lockers",
+                "High-speed Wi-Fi throughout the area",
+                "Exclusive towel service"
+            ]
+        }
     },
-    "service4": {
-      "title": "Children's Pool",
-      "description": "The area dedicated to children is designed for maximum safety and fun. With interactive water games, controlled temperatures, and constant supervision, children can play in complete tranquility. Safety depth is 40cm with certified anti-trauma flooring.",
-      "features": [
-        "40cm safety depth",
-        "Safe interactive water games",
-        "Certified anti-trauma flooring",
-        "24/7 supervision by qualified staff",
-        "Controlled temperature at 30°C"
-      ]
+    "gallery": {
+        "title": "Gallery",
+        "subtitle": "Explore the spaces of our pool area through images that capture the essence of minimalist design and exclusive comfort",
+        "filters": {
+            "all": "All photos",
+            "infinity": "Infinity Pool",
+            "sundeck": "Sun Deck",
+            "night": "Night Lighting",
+            "relax": "Relaxation Areas"
+        },
+        "images": {
+            "image1": {
+                "alt": "Infinity pool with panoramic view"
+            },
+            "image2": {
+                "alt": "Solarium area with teak sunbeds and umbrellas"
+            },
+            "image3": {
+                "alt": "Night lighting of the pool with LED lights"
+            },
+            "image4": {
+                "alt": "Relaxation area with loungers and side tables"
+            },
+            "image5": {
+                "alt": "Infinity pool with minimalist design"
+            }
+        },
+        "showingCount": "Showing {count} {count, plural, one {image} other {images}} in category \"{category}\""
+    },
+    "schedule": {
+        "title": "Access Hours",
+        "days": {
+            "weekdays": "Monday - Saturday"
+        },
+        "notes": {
+            "freeAccess": "Free access for all resort guests",
+            "extendedBar": "Bar service extended until late evening",
+            "holidayService": "Holiday schedule with full service",
+            "reservationRecommended": "Reservation recommended for preferred time slot"
+        },
+        "accessInfo": "The pool area is accessible exclusively to resort guests. Access can be booked through the reception or the resort app."
+    },
+    "rules": {
+        "title": "Usage Rules",
+        "items": [
+            "Mandatory shower before accessing the pool to ensure hygiene",
+            "Appropriate swimwear is required",
+            "No food or drinks allowed in the pool area",
+            "Children under 12 must always be accompanied by an adult",
+            "Use of sunscreen is mandatory for skin health",
+            "Quiet and respect for other guests' relaxation is required",
+            "Access is reserved exclusively for resort guests",
+            "Running or diving in the pool area is prohibited"
+        ],
+        "safetyInfo": "Surveillance staff are authorized to enforce these rules to ensure the safety and comfort of all guests."
+    },
+    "modal": {
+        "featuresTitle": "Main Features",
+        "benefitsTitle": "Guest Benefits",
+        "benefits": {
+            "comfort": {
+                "title": "Absolute Comfort",
+                "description": "Advanced technologies for maximum relaxation"
+            },
+            "design": {
+                "title": "Exclusive Design",
+                "description": "Premium materials and minimalist architecture"
+            },
+            "service": {
+                "title": "Personalized Service",
+                "description": "Dedicated assistance for every need"
+            },
+            "safety": {
+                "title": "Guaranteed Safety",
+                "description": "Constant surveillance and security systems"
+            }
+        },
+        "includedInfo": "This service is included in all stay packages at Methe Agriresort"
     }
-  },
-  
-  "gallery": {
-    "title": "Gallery",
-    "subtitle": "Explore the spaces of our pool area through images that capture the essence of minimal design and exclusive comfort",
-    "filters": {
-      "all": "All Photos",
-      "infinity": "Infinity Pool",
-      "sundeck": "Sun Deck",
-      "night": "Night Lighting",
-      "relax": "Relaxation Areas"
-    },
-    "images": {
-      "image1": {
-        "alt": "Infinity pool with panoramic view"
-      },
-      "image2": {
-        "alt": "Solarium area with teak sunbeds and umbrellas"
-      },
-      "image3": {
-        "alt": "Night lighting of the pool with LED lights"
-      },
-      "image4": {
-        "alt": "Relaxation area with sunbeds and side tables"
-      },
-      "image5": {
-        "alt": "Infinity pool with minimal design"
-      }
-    },
-    "showingCount": "Showing {count} {count, plural, one {image} other {images}} in category \"{category}\""
-  },
-  
-  "schedule": {
-    "title": "Access Hours",
-    "days": {
-      "weekdays": "Monday - Friday",
-      "saturday": "Saturday",
-      "sunday": "Sunday",
-      "hydromassage": "Hydromassage"
-    },
-    "notes": {
-      "freeAccess": "Free access for all resort guests",
-      "extendedBar": "Bar service extended until late evening",
-      "holidayService": "Holiday hours with full service",
-      "reservationRecommended": "Reservation recommended for preferred time slot"
-    },
-    "accessInfo": "The pool area is accessible exclusively to resort guests. Access can be booked through reception or the resort app."
-  },
-  
-  "rules": {
-    "title": "Usage Rules",
-    "items": [
-      "Shower required before pool access to ensure hygiene",
-      "Appropriate swimwear is required",
-      "Food and beverages are prohibited in the pool area",
-      "Children under 12 must always be accompanied by an adult",
-      "Use of sunscreen is mandatory for skin health",
-      "Luxury towels are provided by the resort",
-      "Silence and respect for other guests' relaxation is required",
-      "Access is reserved exclusively for resort guests",
-      "Running or diving in the pool area is prohibited"
-    ],
-    "safetyInfo": "Surveillance staff are authorized to enforce these rules to ensure the safety and comfort of all guests."
-  },
-  
-  "modal": {
-    "featuresTitle": "Main Features",
-    "benefitsTitle": "Benefits for Guests",
-    "benefits": {
-      "comfort": {
-        "title": "Absolute Comfort",
-        "description": "Advanced technologies for maximum relaxation"
-      },
-      "design": {
-        "title": "Exclusive Design",
-        "description": "Premium materials and minimal architecture"
-      },
-      "service": {
-        "title": "Personalized Service",
-        "description": "Dedicated assistance for every need"
-      },
-      "safety": {
-        "title": "Guaranteed Safety",
-        "description": "Constant surveillance and security systems"
-      }
-    },
-    "includedInfo": "This service is included in all Methe Agriresort stay packages"
-  }
 }
