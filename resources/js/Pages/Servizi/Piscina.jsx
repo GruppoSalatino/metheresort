@@ -34,7 +34,6 @@ const PiscinaPage = () => {
       const locale = e.detail?.locale;
       if (locale) {
         loadTranslations(locale);
-        setSelectedDish(null);
       }
     };
     window.addEventListener("languageChanged", handleLangChange);
@@ -229,7 +228,7 @@ const PiscinaPage = () => {
         </div>
       </section>
 
-      {/* Sezione Galleria con Filtri */}
+      {/* Sezione Galleria con Filtri - MODIFICATA PER CENTRARE LE IMMAGINI */}
       <section className="piscina-galleria py-6">
         <div className="container">
           <div className="galleria-header text-center mb-5">
@@ -252,30 +251,40 @@ const PiscinaPage = () => {
             </div>
           </div>
 
-          {/* Grid Galleria */}
+          {/* Grid Galleria Centrata */}
           <div className="galleria-grid">
-            <div className="row g-3">
-              {immaginiFiltrate.map((immagine, index) => (
-                <div className="col-md-6 col-lg-4" key={immagine.id}>
+            {immaginiFiltrate.length > 0 ? (
+              <div className="row justify-content-center">
+                {immaginiFiltrate.map((immagine, index) => (
                   <div 
-                    className="galleria-item position-relative overflow-hidden"
-                    style={{ 
-                      backgroundImage: `url(${immagine.url})`,
-                      backgroundSize: 'cover',
-                      backgroundPosition: 'center',
-                      height: '300px'
-                    }}
-                    onClick={() => apriImmagineGrande(index)}
+                    className="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-4 d-flex justify-content-center mb-4" 
+                    key={immagine.id}
                   >
-                    <div className="galleria-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end">
-                      <div className="galleria-overlay-content w-100 p-4">
-                        <h4 className="text-white mb-0">{immagine.alt}</h4>
+                    <div 
+                      className="galleria-item position-relative overflow-hidden"
+                      style={{ 
+                        backgroundImage: `url(${immagine.url})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                        width: '500px',
+                      }}
+                      onClick={() => apriImmagineGrande(index)}
+                    >
+                      <div className="galleria-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end">
+                        <div className="galleria-overlay-content w-100 p-3">
+                          <h4 className="text-white mb-0 small">{immagine.alt || 'Immagine piscina'}</h4>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-5">
+                <i className="bi bi-image text-muted fs-1 mb-3"></i>
+                <p className="text-muted">Nessuna immagine disponibile per questa categoria</p>
+              </div>
+            )}
           </div>
         </div>
       </section>

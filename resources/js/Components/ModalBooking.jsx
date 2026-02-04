@@ -78,21 +78,18 @@ export default function ModalBooking() {
   const incrementChildren = () => setChildren(prev => Math.min(prev + 1, 10));
   const decrementChildren = () => setChildren(prev => Math.max(prev - 1, 0));
 
-  // Formatta la data per display
-  const formatDateForDisplay = (dateString) => {
-    if (!dateString) return "";
-    const date = new Date(dateString);
-    return date.toLocaleDateString('it-IT', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short'
-    });
+  // Calcola checkout minimo (giorno dopo checkin)
+  const getMinCheckout = () => {
+    if (!checkin) return today;
+    const nextDay = new Date(checkin);
+    nextDay.setDate(nextDay.getDate() + 1);
+    return nextDay.toISOString().split('T')[0];
   };
 
   // Funzione di ricerca / prenotazione
   const handleSearch = (e) => {
     e.preventDefault();
-
+    
     // Se checkin o checkout non sono selezionati, apri solo la pagina principale
     if (!checkin || !checkout) {
       window.open(
@@ -121,7 +118,7 @@ export default function ModalBooking() {
       aria-labelledby="prenotaModalLabel"
       aria-hidden="true"
     >
-      <div className="modal-dialog modal-dialog-centered modal-lg">
+      <div className="modal-dialog modal-dialog-centered">
         <div className="modal-content custom-modal">
           {/* Header */}
           <div className="modal-header">
@@ -163,22 +160,19 @@ export default function ModalBooking() {
                       type="date"
                       className="form-control booking-input"
                       value={checkin}
-                      onChange={(e) => setCheckin(e.target.value)}
+                      onChange={(e) => {
+                        setCheckin(e.target.value);
+                        // Reset checkout se precede il nuovo checkin
+                        if (checkout && e.target.value >= checkout) {
+                          const nextDay = new Date(e.target.value);
+                          nextDay.setDate(nextDay.getDate() + 1);
+                          setCheckout(nextDay.toISOString().split('T')[0]);
+                        }
+                      }}
                       min={today}
                       max={maxDateStr}
                       required
                     />
-                    {!checkin && (
-                      <div className="date-placeholder" style={{
-                        position: 'absolute',
-                        left: '56px',
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        pointerEvents: 'none',
-                        color: 'rgba(70, 105, 146, 0.6)'
-                      }}>    
-                      </div>
-                    )}
                   </div>
                 </div>
 
@@ -199,21 +193,10 @@ export default function ModalBooking() {
                       className="form-control booking-input"
                       value={checkout}
                       onChange={(e) => setCheckout(e.target.value)}
-                      min={checkin || today}
+                      min={getMinCheckout()}
                       max={maxDateStr}
                       required
                     />
-                    {!checkout && (
-                      <div className="date-placeholder" style={{
-                        position: 'absolute',
-                        left: '56px',
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        pointerEvents: 'none',
-                        color: 'rgba(70, 105, 146, 0.6)'
-                      }}>
-                      </div>
-                    )}
                   </div>
                 </div>
 
@@ -229,32 +212,34 @@ export default function ModalBooking() {
                     <div className="input-icon">
                       <UserIcon />
                     </div>
-                    <input
-                      type="number"
-                      min="1"
-                      max="10"
-                      className="form-control booking-input"
-                      value={adults}
-                      onChange={(e) => setAdults(Math.max(1, Math.min(10, Number(e.target.value))))}
-                      required
-                    />
-                    <div className="number-controls">
-                      <button 
-                        type="button" 
-                        className="number-btn"
-                        onClick={decrementAdults}
-                        aria-label="Decrementa adulti"
-                      >
-                        -
-                      </button>
-                      <button 
-                        type="button" 
-                        className="number-btn"
-                        onClick={incrementAdults}
-                        aria-label="Incrementa adulti"
-                      >
-                        +
-                      </button>
+                    <div className="guest-control-wrapper">
+                      <input
+                        type="number"
+                        min="1"
+                        max="10"
+                        className="form-control booking-input guest-input"
+                        value={adults}
+                        onChange={(e) => setAdults(Math.max(1, Math.min(10, Number(e.target.value))))}
+                        required
+                      />
+                      <div className="number-controls">
+                        <button 
+                          type="button" 
+                          className="number-btn"
+                          onClick={decrementAdults}
+                          aria-label="Decrementa adulti"
+                        >
+                          -
+                        </button>
+                        <button 
+                          type="button" 
+                          className="number-btn"
+                          onClick={incrementAdults}
+                          aria-label="Incrementa adulti"
+                        >
+                          +
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -271,39 +256,41 @@ export default function ModalBooking() {
                     <div className="input-icon">
                       <ChildIcon />
                     </div>
-                    <input
-                      type="number"
-                      min="0"
-                      max="10"
-                      className="form-control booking-input"
-                      value={children}
-                      onChange={(e) => setChildren(Math.max(0, Math.min(10, Number(e.target.value))))}
-                      required
-                    />
-                    <div className="number-controls">
-                      <button 
-                        type="button" 
-                        className="number-btn"
-                        onClick={decrementChildren}
-                        aria-label="Decrementa bambini"
-                      >
-                        -
-                      </button>
-                      <button 
-                        type="button" 
-                        className="number-btn"
-                        onClick={incrementChildren}
-                        aria-label="Incrementa bambini"
-                      >
-                        +
-                      </button>
+                    <div className="guest-control-wrapper">
+                      <input
+                        type="number"
+                        min="0"
+                        max="10"
+                        className="form-control booking-input guest-input"
+                        value={children}
+                        onChange={(e) => setChildren(Math.max(0, Math.min(10, Number(e.target.value))))}
+                        required
+                      />
+                      <div className="number-controls">
+                        <button 
+                          type="button" 
+                          className="number-btn"
+                          onClick={decrementChildren}
+                          aria-label="Decrementa bambini"
+                        >
+                          -
+                        </button>
+                        <button 
+                          type="button" 
+                          className="number-btn"
+                          onClick={incrementChildren}
+                          aria-label="Incrementa bambini"
+                        >
+                          +
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div className="modal-footer">
-                <button type="submit" className="btn booking-btn">
+                <button type="submit" className="btn booking-btn w-100">
                   <span>{translations.search_availability || "VERIFICA DISPONIBILITÀ"}</span>
                   <div className="booking-btn-icon">
                     <ArrowIcon />
