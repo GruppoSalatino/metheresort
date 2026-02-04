@@ -1812,6 +1812,11 @@
   .hero-title {
     font-size: 4rem;
   }
+
+  .restaurant-title-logo {
+    width: 100px;
+    height: 100px;
+  }
   
   .section-title,
   .section-title-wine {
@@ -1848,6 +1853,11 @@
   .section-title,
   .section-title-wine {
     font-size: 2.5rem;
+  }
+
+  .restaurant-title-logo {
+    width: 100px;
+    height: 100px;
   }
   
   .btn-hero {
@@ -1915,6 +1925,11 @@
   .section-title,
   .section-title-wine {
     font-size: 2.2rem;
+  }
+
+  .restaurant-title-logo {
+    width: 100px;
+    height: 100px;
   }
   
   .restaurant-intro,
@@ -2015,8 +2030,8 @@
   }
   
   .restaurant-title-logo {
-    width: 28px;
-    height: 28px;
+    width: 80px;
+    height: 80px;
   }
 
   .restaurant-intro,
