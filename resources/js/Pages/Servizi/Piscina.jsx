@@ -58,7 +58,7 @@ const PiscinaPage = () => {
     },
     {
       id: 3,
-      url: "/images/piscina/DSC_7995.jpg",
+      url: "/images/piscina/DSC_7995.JPG",
       alt: translations.gallery.images.image3.alt,
       categoria: "notte"
     },
@@ -337,73 +337,103 @@ const PiscinaPage = () => {
 
       {/* Modal Dettaglio Servizio */}
       {isModalOpen && activeService && (
-        <div className="servizio-modal position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+        <div className="servizio-modal d-flex align-items-center justify-content-center">
           <div 
-            className="modal-backdrop position-absolute top-0 start-0 w-100 h-100"
+            className="modal-backdrop position-fixed top-0 start-0 w-100 h-100"
             onClick={chiudiModal}
-          ></div>
+          />
+          
           <div 
-            className="modal-content position-relative bg-white p-5"
+            className="modal-content position-relative"
             onClick={(e) => e.stopPropagation()}
           >
-            <button className="modal-close position-absolute top-0 end-0 p-4" onClick={chiudiModal}>
-              <i className="bi bi-x-lg fs-4"></i>
+            <button 
+              className="modal-close btn btn-link p-0 border-0" 
+              onClick={chiudiModal}
+              aria-label="Chiudi"
+            >
+              <i className="bi bi-x-lg"></i>
             </button>
             
-            <div className="modal-header mb-4">
-              <div className="modal-icon mb-3">
-                <i className={activeService.icona + " fs-1"}></i>
+            <div className="modal-header border-bottom pb-3 mb-3">
+              <div className="modal-icon mb-2">
+                <i className={activeService.icona} />
               </div>
-              <h2 className="modal-title display-5 fw-light">{activeService.titolo}</h2>
+              <h2 className="modal-title h3 fw-normal mb-0">{activeService.titolo}</h2>
             </div>
 
             <div className="modal-body">
-              <p className="modal-description fs-5 mb-5">{activeService.descrizione}</p>
+              <p className="modal-description mb-4">{activeService.descrizione}</p>
               
-              <div className="modal-caratteristiche">
-                <h4 className="mb-4">{translations.modal.featuresTitle}</h4>
-                <div className="caratteristiche-grid">
+              <div className="modal-caratteristiche mb-4">
+                <h4 className="h5 mb-3">{translations.modal.featuresTitle}</h4>
+                <div className="row row-cols-1 row-cols-md-2 g-2">
                   {activeService.caratteristiche.map((caratteristica, index) => (
-                    <div key={index} className="caratteristica-item d-flex align-items-center mb-3">
-                      <i className="bi bi-check-lg text-success me-3 fs-5"></i>
-                      <span className="fs-5">{caratteristica}</span>
+                    <div key={index} className="col">
+                      <div className="caratteristica-item">
+                        <i className="bi bi-check-lg text-success" />
+                        <span>{caratteristica}</span>
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="modal-benefici mt-5">
-                <h4 className="mb-4">{translations.modal.benefitsTitle}</h4>
-                <div className="row">
-                  <div className="col-md-6">
-                    <div className="d-flex align-items-start mb-3">
-                      <i className="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+              <div className="modal-benefici">
+                <h4 className="h5 mb-3">{translations.modal.benefitsTitle}</h4>
+                <div className="row row-cols-1 row-cols-md-2 g-3">
+                  <div className="col">
+                    <div className="d-flex">
+                      <i className="bi bi-check-circle-fill text-success mt-1 me-2" />
                       <div>
-                        <h6 className="fw-medium">{translations.modal.benefits.comfort.title}</h6>
-                        <p className="text-muted mb-0">{translations.modal.benefits.comfort.description}</p>
-                      </div>
-                    </div>
-                    <div className="d-flex align-items-start mb-3">
-                      <i className="bi bi-check-circle-fill text-success me-3 mt-1"></i>
-                      <div>
-                        <h6 className="fw-medium">{translations.modal.benefits.design.title}</h6>
-                        <p className="text-muted mb-0">{translations.modal.benefits.design.description}</p>
+                        <h6 className="fw-medium mb-1">
+                          {translations.modal.benefits.comfort.title}
+                        </h6>
+                        <p className="text-muted small mb-0">
+                          {translations.modal.benefits.comfort.description}
+                        </p>
                       </div>
                     </div>
                   </div>
-                  <div className="col-md-6">
-                    <div className="d-flex align-items-start mb-3">
-                      <i className="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+                  
+                  <div className="col">
+                    <div className="d-flex">
+                      <i className="bi bi-check-circle-fill text-success mt-1 me-2" />
                       <div>
-                        <h6 className="fw-medium">{translations.modal.benefits.service.title}</h6>
-                        <p className="text-muted mb-0">{translations.modal.benefits.service.description}</p>
+                        <h6 className="fw-medium mb-1">
+                          {translations.modal.benefits.design.title}
+                        </h6>
+                        <p className="text-muted small mb-0">
+                          {translations.modal.benefits.design.description}
+                        </p>
                       </div>
                     </div>
-                    <div className="d-flex align-items-start mb-3">
-                      <i className="bi bi-check-circle-fill text-success me-3 mt-1"></i>
+                  </div>
+                  
+                  <div className="col">
+                    <div className="d-flex">
+                      <i className="bi bi-check-circle-fill text-success mt-1 me-2" />
                       <div>
-                        <h6 className="fw-medium">{translations.modal.benefits.safety.title}</h6>
-                        <p className="text-muted mb-0">{translations.modal.benefits.safety.description}</p>
+                        <h6 className="fw-medium mb-1">
+                          {translations.modal.benefits.service.title}
+                        </h6>
+                        <p className="text-muted small mb-0">
+                          {translations.modal.benefits.service.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="col">
+                    <div className="d-flex">
+                      <i className="bi bi-check-circle-fill text-success mt-1 me-2" />
+                      <div>
+                        <h6 className="fw-medium mb-1">
+                          {translations.modal.benefits.safety.title}
+                        </h6>
+                        <p className="text-muted small mb-0">
+                          {translations.modal.benefits.safety.description}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -411,14 +441,12 @@ const PiscinaPage = () => {
               </div>
             </div>
 
-            <div className="modal-footer mt-5 pt-4 border-top">
-              <div className="row align-items-center">
-                <div className="col-md-8">
-                  <p className="mb-0 text-muted">
-                    <i className="bi bi-info-circle me-2"></i>
-                    {translations.modal.includedInfo}
-                  </p>
-                </div>
+            <div className="modal-footer border-top pt-3 mt-3">
+              <div className="d-flex align-items-center">
+                <i className="bi bi-info-circle text-muted me-2" />
+                <p className="text-muted small mb-0">
+                  {translations.modal.includedInfo}
+                </p>
               </div>
             </div>
           </div>

@@ -553,7 +553,7 @@ const RistoranteBar = () => {
                       alt="Logo Methe Resort"
                       className="restaurant-title-logo"
                     />
-                    <span className="restaurant-title-accent mt-4">
+                    <span className="restaurant-title-accent mt-5">
                       {translations.ristorante_title_accent || "IL NOSTRO"}
                     </span>
                   </div>

@@ -218,8 +218,9 @@
 
 /* Logo */
 .restaurant-title-logo {
-  width: 100px;
-  height: 100px;
+  width: 200px;
+  height: 200px;
+  margin-left: -30px;
   object-fit: contain;
 }
 
@@ -1785,7 +1786,7 @@
 }
 
 /* Responsive Design */
-@media (max-width: 1400px) {
+@media (max-width: 2400px) {
   .hero-title {
     font-size: 4.5rem;
   }
@@ -1793,6 +1794,17 @@
   .section-title,
   .section-title-wine {
     font-size: 3.2rem;
+  }
+
+  .restaurant-title-logo {
+    width: 200px;
+    height: 200px;
+    margin-left: -30px;
+    margin-top: 10px;
+  }
+  
+  .restaurant-title-main{
+    margin-top: -30px;
   }
   
   .dish-name-modern,
@@ -1815,8 +1827,14 @@
   }
 
   .restaurant-title-logo {
-    width: 100px;
-    height: 100px;
+    width: 200px;
+    height: 200px;
+    margin-left: -30px;
+    margin-top: 10px;
+  }
+  
+  .restaurant-title-main{
+    margin-top: -30px;
   }
   
   .section-title,
@@ -1857,8 +1875,14 @@
   }
 
   .restaurant-title-logo {
-    width: 100px;
-    height: 100px;
+    width: 200px;
+    height: 200px;
+    margin-left: -30px;
+    margin-top: 10px;
+  }
+  
+  .restaurant-title-main{
+    margin-top: -30px;
   }
   
   .btn-hero {
@@ -1929,10 +1953,16 @@
   }
 
   .restaurant-title-logo {
-    width: 100px;
-    height: 100px;
+    width: 200px;
+    height: 200px;
+    margin-left: -30px;
+    margin-top: 10px;
   }
   
+  .restaurant-title-main{
+    margin-top: -30px;
+  }
+
   .restaurant-intro,
   .bar-intro,
   .menu-section-modern,
@@ -2031,8 +2061,14 @@
   }
   
   .restaurant-title-logo {
-    width: 80px;
-    height: 80px;
+    height: 100px;
+    width: 100px;
+    margin-top: 10px;
+    margin-left: -10px;
+  }
+
+  .restaurant-title-main {
+    margin-top: 20px;
   }
 
   .restaurant-intro,
@@ -2164,6 +2200,17 @@
   .section-title,
   .section-title-wine {
     font-size: 1.8rem;
+  }
+
+  .restaurant-title-logo {
+    height: 100px;
+    width: 100px;
+    margin-top: 10px;
+    margin-left: -10px;
+  }
+
+  .restaurant-title-main {
+    margin-top: 20px;
   }
   
   .dish-card-modern,
