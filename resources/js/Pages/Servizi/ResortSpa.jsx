@@ -336,7 +336,7 @@ const ResortSpa = () => {
           <div className="row g-3">
             {/* Locandina 1 */}
             <div className="col-xl col-lg-4 col-md-6 mb-5">
-              <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
+              <div className="spa-promo-image-card position-relative overflow-hidden">
                 <img 
                   src="/images/spa/locandina1.jpeg" 
                   alt="Promozione 1"
@@ -347,7 +347,7 @@ const ResortSpa = () => {
 
             {/* Locandina 2 */}
             <div className="col-xl col-lg-4 col-md-6 mb-5">
-              <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
+              <div className="spa-promo-image-card position-relative overflow-hidden">
                 <img 
                   src="/images/spa/locandina2.jpeg" 
                   alt="Promozione 2"
@@ -358,7 +358,7 @@ const ResortSpa = () => {
 
             {/* Locandina 3 */}
             <div className="col-xl col-lg-4 col-md-6 mb-5">
-              <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
+              <div className="spa-promo-image-card position-relative overflow-hidden">
                 <img 
                   src="/images/spa/locandina3.jpeg" 
                   alt="Promozione 3"
@@ -367,25 +367,29 @@ const ResortSpa = () => {
               </div>
             </div>
 
-            {/* Locandina 4 */}
-            <div className="col-xl col-lg-4 col-md-6 mb-5">
-              <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
-                <img 
-                  src="/images/spa/locandina4.jpeg" 
-                  alt="Promozione 4"
-                  className="img-fluid w-100 h-100 object-fit-cover"
-                />
+            {/* Ultime due locandine – CENTRATE */}
+            <div className="row justify-content-center">
+              
+              {/* Locandina 4 */}
+              <div className="col-lg-4 col-md-5 mb-5">
+                <div className="spa-promo-image-card position-relative overflow-hidden">
+                  <img 
+                    src="/images/spa/locandina4.jpeg" 
+                    alt="Promozione 4"
+                    className="img-fluid w-100 h-100 object-fit-cover"
+                  />
+                </div>
               </div>
-            </div>
 
-            {/* Locandina 5 */}
-            <div className="col-xl col-lg-4 col-md-6 mb-5">
-              <div className="spa-promo-image-card position-relative overflow-hidden rounded-3">
-                <img 
-                  src="/images/spa/locandina5.jpeg" 
-                  alt="Promozione 5"
-                  className="img-fluid w-100 h-100 object-fit-cover"
-                />
+              {/* Locandina 5 */}
+              <div className="col-lg-4 col-md-5 mb-5">
+                <div className="spa-promo-image-card position-relative overflow-hidden">
+                  <img 
+                    src="/images/spa/locandina5.jpeg" 
+                    alt="Promozione 5"
+                    className="img-fluid w-100 h-100 object-fit-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>

@@ -371,22 +371,21 @@
   line-height: 1.6;
 }
 
-/* Modal Styling */
+
+/* EVENTI MODAL */
+
+/* Overlay */
 .eventi-modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: rgba(26, 26, 26, 0.9);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 9999;
-  padding: var(--spacing-md);
+  padding: 1.5rem;
   animation: fadeInOverlay 0.3s ease-out;
-  overflow-y: auto; /* Permette lo scroll del modal */
 }
 
 @keyframes fadeInOverlay {
@@ -396,40 +395,24 @@
   }
   to {
     opacity: 1;
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(6px);
   }
 }
 
+/* Modal Container */
 .eventi-modal {
   background: linear-gradient(135deg, var(--color-white) 0%, var(--color-light) 100%);
   border-radius: 20px;
-  max-width: 1000px;
   width: 100%;
-  max-height: 85vh; /* Ridotto da 90vh a 85vh per margine */
-  overflow: hidden;
+  max-width: 700px;
+  max-height: 85vh;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
-  box-shadow: 
-    var(--shadow-heavy),
-    0 0 0 1px var(--color-border);
-  border: 2px solid transparent;
-  background-clip: padding-box;
+  overflow: hidden;
   position: relative;
+  box-shadow: var(--shadow-heavy);
   animation: modalSlideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.eventi-modal::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 2px;
-  background: linear-gradient(135deg, var(--color-salvia), var(--color-azzurro));
-  border-radius: inherit;
-  -webkit-mask: 
-    linear-gradient(#fff 0 0) content-box, 
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
 }
 
 @keyframes modalSlideUp {
@@ -443,12 +426,29 @@
   }
 }
 
+/* Gradient Border */
+.eventi-modal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--color-salvia), var(--color-azzurro));
+  border-radius: inherit;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Close Button */
 .eventi-modal-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 40px;
-  height: 40px;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
   background: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: 50%;
@@ -467,119 +467,44 @@
   background: var(--color-salvia);
   color: var(--color-white);
   transform: rotate(90deg);
-  border-color: var(--color-salvia);
 }
 
+/* Content Wrapper */
 .eventi-modal-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 0; /* IMPORTANTE: per gestire scroll interno */
-  flex: 1;
-  overflow: hidden; /* Previene scroll indesiderati */ 
+  padding: 4rem;
+  height: 100%;
 }
 
-/* Colonna Sinistra - Locandina */
-.eventi-modal-poster {
-  padding: 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--gradient-light);
-  position: relative;
-  overflow: hidden;
-  min-height: 300px; /* Altezza minima */
-}
-
-.eventi-modal-poster::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    45deg,
-    rgba(178, 172, 136, 0.1) 0%,
-    transparent 50%,
-    rgba(142, 182, 182, 0.1) 100%
-  );
-}
-
-.eventi-modal-image {
-  max-width: 100%;
-  max-height: 500px;
-  object-fit: contain;
-  border-radius: 15px;
-  box-shadow: var(--shadow-medium);
-  border: 1px solid var(--color-border);
-  position: relative;
-  z-index: 1;
-  transition: var(--transition-normal);
-}
-
-.eventi-modal-image:hover {
-  transform: scale(1.02);
-}
-
-/* Colonna Destra - Dettagli */
-.eventi-modal-details {
-  padding: 3rem;
-  overflow-y: auto;
-  max-height: 100%; /* Riempe lo spazio disponibile */
-  height: 100%; /* IMPORTANTE: forza altezza */
-}
-
+/* Header */
 .eventi-modal-header {
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
   border-bottom: 2px solid var(--color-border);
 }
 
-.eventi-modal-badge {
-  display: inline-block;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: 25px;
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-
 .eventi-modal-title {
-  font-size: 2.2rem;
+  font-size: 2.3rem;
   font-weight: 700;
   color: var(--color-blue-dark);
   line-height: 1.2;
-  margin-bottom: 1rem;
   font-family: "Playfair Display", serif;
+  margin-bottom: 1rem;
 }
 
-.eventi-modal-type {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: var(--color-azzurro-soft);
+/* Badge */
+.eventi-modal-badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
   border-radius: 20px;
-  color: var(--color-azzurro-dark);
-  font-size: var(--font-size-sm);
-  font-weight: 600;
-  border: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--gradient-primary);
+  color: var(--color-white);
 }
 
-.eventi-modal-body {
-  margin-bottom: 2rem;
-}
-
-.eventi-modal-description {
-  color: var(--color-secondary);
-  line-height: 1.6;
-  font-size: var(--font-size-base);
-  margin-bottom: 2rem;
-  white-space: pre-wrap;
-}
-
+/* Info Grid */
 .eventi-modal-info-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -590,11 +515,11 @@
 .eventi-modal-info-item {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .eventi-modal-info-label {
-  font-size: var(--font-size-xs);
+  font-size: 0.7rem;
   color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -602,7 +527,7 @@
 }
 
 .eventi-modal-info-value {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--color-black);
   font-weight: 500;
   display: flex;
@@ -612,24 +537,32 @@
 
 .eventi-modal-info-value i {
   color: var(--color-salvia);
-  width: 20px;
 }
 
+/* Description */
+.eventi-modal-description {
+  font-size: 1rem;
+  color: var(--color-secondary);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  white-space: pre-wrap;
+}
+
+/* Actions */
 .eventi-modal-actions {
   display: flex;
   gap: 1rem;
-  margin-top: 2rem;
   padding-top: 2rem;
   border-top: 2px solid var(--color-border);
 }
 
 .eventi-modal-btn {
   flex: 1;
-  padding: var(--spacing-md) var(--spacing-lg);
-  border-radius: 12px;
-  font-size: var(--font-size-sm);
+  padding: 0.9rem 1.5rem;
+  border-radius: 14px;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   cursor: pointer;
   transition: var(--transition-normal);
@@ -642,69 +575,29 @@
 }
 
 .eventi-modal-btn-primary {
-  background: var(--gradient-primary);
+  background: var(--color-azzurro-dark);
   color: var(--color-white);
 }
 
 .eventi-modal-btn-primary:hover {
-  transform: translateY(-2px);
   box-shadow: var(--shadow-medium);
-  background: var(--gradient-hover);
+  background: var(--color-azzurro);
+  color: var(--color-white);
 }
 
-.eventi-modal-btn-secondary {
-  background: transparent;
-  color: var(--color-salvia);
-  border: 2px solid var(--color-salvia);
-}
-
-.eventi-modal-btn-secondary:hover {
-  background: rgba(178, 172, 136, 0.1);
-  transform: translateY(-2px);
-}
-
-.eventi-modal-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-/* Animazioni aggiuntive */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.eventi-poster-card:nth-child(odd) {
-  animation: float 6s ease-in-out infinite;
-}
-
-.eventi-poster-card:nth-child(even) {
-  animation: float 6s ease-in-out infinite 3s;
-}
-
-/* Custom Scrollbar */
-.eventi-modal-details::-webkit-scrollbar {
+/* Scrollbar */
+.eventi-modal-content::-webkit-scrollbar {
   width: 8px;
 }
 
-.eventi-modal-details::-webkit-scrollbar-track {
+.eventi-modal-content::-webkit-scrollbar-track {
   background: var(--color-light);
   border-radius: 4px;
 }
 
-.eventi-modal-details::-webkit-scrollbar-thumb {
+.eventi-modal-content::-webkit-scrollbar-thumb {
   background: linear-gradient(135deg, var(--color-salvia), var(--color-azzurro));
   border-radius: 4px;
-}
-
-.eventi-modal-details::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, var(--color-sage), var(--color-azzurro-hover));
 }
 
 /* Loading State */
@@ -832,6 +725,26 @@
   .eventi-modal-info-grid {
     grid-template-columns: 1fr;
     gap: 1.2rem;
+  }
+
+  .eventi-modal {
+    max-height: 90vh;
+  }
+
+  .eventi-modal-content {
+    padding: 2rem;
+  }
+
+  .eventi-modal-title {
+    font-size: 1.9rem;
+  }
+
+  .eventi-modal-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .eventi-modal-actions {
+    flex-direction: column;
   }
 }
 
@@ -992,6 +905,20 @@
   }
   
   .eventi-empty-subtitle {
+    font-size: 1rem;
+  }
+
+  .eventi-modal-content {
+    padding: 1.5rem;
+  }
+
+  .eventi-modal-title {
+    font-size: 1.6rem;
+  }
+
+  .eventi-modal-close {
+    width: 32px;
+    height: 32px;
     font-size: 1rem;
   }
 }

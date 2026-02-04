@@ -35843,3 +35843,15 @@ Did you mean this?
 [2026-02-03 11:08:37] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-03"} 
 [2026-02-03 11:08:37] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
 [2026-02-03 11:08:37] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-04 08:28:14] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-04"} 
+[2026-02-04 08:28:16] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-04 08:28:16] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-04 08:28:37] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-04"} 
+[2026-02-04 08:28:37] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-04 08:28:37] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-04 08:28:47] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-04"} 
+[2026-02-04 08:28:47] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-04 08:28:47] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-04 08:29:49] local.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-04"} 
+[2026-02-04 08:29:49] local.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-04 08:29:49] local.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 

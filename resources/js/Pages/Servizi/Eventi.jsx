@@ -544,114 +544,50 @@ const Eventi = () => {
       {/* Modal Event Details */}
       {isModalOpen && selectedEvent && (
         <div className="eventi-modal-overlay" onClick={handleOverlayClick}>
-          <div className="eventi-modal" ref={modalRef} onClick={(e) => e.stopPropagation()}>
-            <button className="eventi-modal-close" onClick={handleCloseModal}>
-              <i className="bi bi-x-lg"></i>
-            </button>
+          <div className="eventi-modal" ref={modalRef}>
             
-            <div className="eventi-modal-content">
-              {/* Colonna Sinistra - Locandina */}
-              <div className="eventi-modal-poster">
-                <img 
-                  src={selectedEvent.image_url || selectedEvent.poster_url || '/images/placeholder-event.jpg'}
-                  alt={selectedEvent.title || 'Evento'}
-                  className="eventi-modal-image"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = '/images/placeholder-event.jpg';
-                  }}
-                />
+            {/* Header */}
+            <div className="eventi-modal-header">
+              <h2>
+                <TranslatedText text={selectedEvent.title || translations.placeholders.no_title} />
+              </h2>
+              <button className="eventi-modal-close" onClick={handleCloseModal}>
+                &times;
+              </button>
+            </div>
+
+            {/* Body - SOLO INFO */}
+            <div className="eventi-modal-body">
+
+              <p className="eventi-modal-date">
+                <i className="bi bi-calendar-event me-2"></i>
+                {formatEventDate(selectedEvent.date)}
+                {selectedEvent.time && ` • ${formatEventTime(selectedEvent.time)}`}
+              </p>
+
+              {selectedEvent.location && (
+                <p>
+                  <i className="bi bi-geo-alt me-2"></i>
+                  {selectedEvent.location}
+                </p>
+              )}
+
+              {selectedEvent.description && (
+                <p className="eventi-modal-description">
+                  <TranslatedText text={selectedEvent.description} />
+                </p>
+              )}
+
+              <div className="eventi-modal-actions">
+                <button
+                  className="btn eventi-modal-btn-primary"
+                  onClick={() => addToCalendar(selectedEvent)}
+                >
+                  <i className="bi bi-calendar-plus me-2"></i>
+                  {translations.buttons.add_to_calendar}
+                </button>
               </div>
-              
-              {/* Colonna Destra - Dettagli */}
-              <div className="eventi-modal-details">
-                <div className="eventi-modal-header">
-                  <span className={`eventi-modal-badge ${getEventBadgeColor(selectedEvent)}`}>
-                    {getEventBadgeText(selectedEvent)}
-                  </span>
-                  <h2 className="eventi-modal-title">
-                    <TranslatedText text={selectedEvent.title || translations.placeholders.no_title} />
-                  </h2>
-                  <div className="eventi-modal-type">
-                    <i className={`bi ${getEventIcon(selectedEvent.type)}`}></i>
-                    <span><TranslatedText text={getEventTypeLabel(selectedEvent)} /></span>
-                  </div>
-                </div>
-                
-                <div className="eventi-modal-body">
-                  <p className="eventi-modal-description">
-                    <TranslatedText text={selectedEvent.description || translations.placeholders.no_description} />
-                  </p>
-                  
-                  <div className="eventi-modal-info-grid">
-                    <div className="eventi-modal-info-item">
-                      <span className="eventi-modal-info-label">Data</span>
-                      <span className="eventi-modal-info-value">
-                        <i className="bi bi-calendar-date"></i>
-                        {formatEventDate(selectedEvent.date)}
-                      </span>
-                    </div>
-                    
-                    <div className="eventi-modal-info-item">
-                      <span className="eventi-modal-info-label">Ora</span>
-                      <span className="eventi-modal-info-value">
-                        <i className="bi bi-clock"></i>
-                        {formatEventTime(selectedEvent.time)}
-                      </span>
-                    </div>
-                    
-                    <div className="eventi-modal-info-item">
-                      <span className="eventi-modal-info-label">Luogo</span>
-                      <span className="eventi-modal-info-value">
-                        <i className="bi bi-geo-alt"></i>
-                        <TranslatedText text={selectedEvent.location || translations.placeholders.location} />
-                      </span>
-                    </div>
-                    
-                    <div className="eventi-modal-info-item">
-                      <span className="eventi-modal-info-label">Prezzo</span>
-                      <span className="eventi-modal-info-value">
-                        <i className="bi bi-tag"></i>
-                        {selectedEvent.price > 0 
-                          ? `€ ${Number(selectedEvent.price).toFixed(2)}`
-                          : translations.events_labels.free}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  {selectedEvent.max_attendees && (
-                    <div className="eventi-modal-info-item">
-                      <span className="eventi-modal-info-label">Posti disponibili</span>
-                      <span className="eventi-modal-info-value">
-                        <i className="bi bi-people"></i>
-                        {selectedEvent.max_attendees}
-                      </span>
-                    </div>
-                  )}
-                </div>
-                
-                <div className="eventi-modal-actions">
-                  <button 
-                    className="eventi-modal-btn eventi-modal-btn-primary"
-                    onClick={() => {
-                      addToCalendar(selectedEvent);
-                      handleCloseModal();
-                    }}
-                    disabled={!selectedEvent.date}
-                  >
-                    <i className="bi bi-calendar-plus"></i>
-                    {selectedEvent.date ? translations.buttons.add_to_calendar : translations.buttons.date_undefined}
-                  </button>
-                  
-                  <button 
-                    className="eventi-modal-btn eventi-modal-btn-secondary"
-                    onClick={handleCloseModal}
-                  >
-                    <i className="bi bi-x-circle"></i>
-                    Chiudi
-                  </button>
-                </div>
-              </div>
+
             </div>
           </div>
         </div>
