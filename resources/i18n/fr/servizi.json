@@ -282,5 +282,8 @@
     "treatment_room": "Salle de traitement",
     "relax_area": "Espace de détente",
     "pool_area": "Espace piscine"
-  }
+  },
+
+  "spa_promo_title": "Promotions",
+  "spa_promo_subtitle": "Découvrez nos offres spéciales"
 }

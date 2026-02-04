@@ -275,5 +275,8 @@
     "treatment_room": "Sala trattamenti",
     "relax_area": "Area relax",
     "pool_area": "Area piscina"
-  }
+  },
+
+  "spa_promo_title": "Promozioni",
+  "spa_promo_subtitle": "Scopri le nostre offerte speciali"
 }

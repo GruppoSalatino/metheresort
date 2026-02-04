@@ -283,5 +283,8 @@
     "treatment_room": "Treatment room",
     "relax_area": "Relaxation area",
     "pool_area": "Pool area"
-  }
+  },
+
+  "spa_promo_title": "Promotions",
+  "spa_promo_subtitle": "Discover our special offers"
 }
