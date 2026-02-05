@@ -466,7 +466,6 @@
   margin-bottom: 1.5rem;
   cursor: pointer;
   overflow: hidden;
-  border-radius: 12px;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   height: 100%;
 }
@@ -476,7 +475,6 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: 12px;
 }
 
 .spa-gallery-item img {
@@ -509,7 +507,6 @@
   display: flex;
   align-items: flex-end;
   padding: 2rem;
-  border-radius: 12px;
 }
 
 .spa-gallery-item:hover .spa-gallery-overlay {
@@ -655,7 +652,6 @@
 .spa-lightbox-content {
   position: relative;
   background: white;
-  border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
@@ -735,7 +731,6 @@
 .spa-lightbox-thumb {
   width: 80px;
   height: 80px;
-  border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
   opacity: 0.6;
