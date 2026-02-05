@@ -20,6 +20,8 @@ const ResortSpa = () => {
   const [activeGallery, setActiveGallery] = useState(0);
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
 
   // Cambio lingua
   const loadTranslations = (locale) => {
@@ -41,7 +43,7 @@ const ResortSpa = () => {
     return () => window.removeEventListener("languageChanged", handleLangChange);
   }, []);
 
-  // Dati per la galleria
+  // Dati per la galleria principale
   const galleryImages = [
     {
       src: "/images/spa/DSC_4793.png",
@@ -59,6 +61,84 @@ const ResortSpa = () => {
       title: "Wellness Area",
     }
   ];
+
+  // Dati per la galleria immagini SPA
+  const spaGalleryImages = [
+    {
+      src: "/images/spa/spa-ambient_1.jpeg",
+      alt: "spa_ambient_1",
+      title: translations.spa_gallery_captions?.ambient_1 || "Area Relax",
+      description: translations.spa_gallery_descriptions?.ambient_1 || "Uno spazio dedicato al completo rilassamento"
+    },
+    {
+      src: "/images/spa/spa-ambient_2.jpeg",
+      alt: "spa_pool",
+      title: translations.spa_gallery_captions?.pool || "Piscina Termale",
+      description: translations.spa_gallery_descriptions?.pool || "Acque termali rigeneranti a 36°C"
+    },
+    {
+      src: "/images/spa/spa-ambient_3.jpeg",
+      alt: "treatment_room",
+      title: translations.spa_gallery_captions?.treatment_room || "Sala Massaggi",
+      description: translations.spa_gallery_descriptions?.treatment_room || "Ambienti privati per trattamenti personalizzati"
+    },
+    {
+      src: "/images/spa/spa-ambient_4.jpeg",
+      alt: "sauna",
+      title: translations.spa_gallery_captions?.sauna || "Sauna Finlandese",
+      description: translations.spa_gallery_descriptions?.sauna || "Benefici del caldo secco a 90°C"
+    },
+    {
+      src: "/images/spa/spa-ambient_5.jpeg",
+      alt: "relax_area",
+      title: translations.spa_gallery_captions?.relax_area || "Angolo del Tè",
+      description: translations.spa_gallery_descriptions?.relax_area || "Infusi e tisane dopo i trattamenti"
+    },
+  ];
+
+  // Funzioni per il lightbox
+  const openLightbox = (index) => {
+    setLightboxIndex(index);
+    setLightboxOpen(true);
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+    document.body.style.overflow = 'auto';
+  };
+
+  const nextImage = () => {
+    setLightboxIndex((prev) => (prev + 1) % spaGalleryImages.length);
+  };
+
+  const prevImage = () => {
+    setLightboxIndex((prev) => (prev - 1 + spaGalleryImages.length) % spaGalleryImages.length);
+  };
+
+  // Gestore per la tastiera
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (!lightboxOpen) return;
+      
+      switch(e.key) {
+        case 'Escape':
+          closeLightbox();
+          break;
+        case 'ArrowRight':
+          nextImage();
+          break;
+        case 'ArrowLeft':
+          prevImage();
+          break;
+        default:
+          break;
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxOpen]);
 
   return (
     <div className="spa-resort-page">
@@ -223,6 +303,169 @@ const ResortSpa = () => {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Galleria Immagini Spa - NUOVA SEZIONE */}
+      <section className="spa-image-gallery py-5">
+        <div className="container">
+          <div className="text-center mb-5">
+            <h2 className="spa-section-title">
+              {translations.spa_image_gallery_title || "La Nostra Spa in Immagini"}
+            </h2>
+            <div className="spa-lines mx-auto">
+              <span></span>
+              <span></span>
+            </div>
+            <p className="spa-section-subtitle">
+              {translations.spa_image_gallery_subtitle || "Un viaggio visivo attraverso i nostri ambienti di benessere"}
+            </p>
+          </div>
+
+          {/* Griglia delle immagini */}
+          <div className="spa-gallery-grid">
+            {/* Riga 1: 2 immagini grandi */}
+            <div className="row mb-4">
+              <div className="col-md-6">
+                <div className="spa-gallery-item spa-large" onClick={() => openLightbox(0)}>
+                  <div className="spa-gallery-item-inner">
+                    <img 
+                      src="/images/spa/spa-ambient_1.jpeg" 
+                      alt={translations.spa_image_alt?.spa_ambient_1 || "Ambiente Spa rilassante"} 
+                      className="img-fluid"
+                    />
+                    <div className="spa-gallery-overlay">
+                      <div className="spa-gallery-content">
+                        <i className="bi bi-zoom-in"></i>
+                        <h4>{translations.spa_gallery_captions?.ambient_1 || "Area Relax"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.ambient_1 || "Uno spazio dedicato al completo rilassamento"}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-6">
+                <div className="spa-gallery-item spa-large" onClick={() => openLightbox(1)}>
+                  <div className="spa-gallery-item-inner">
+                    <img 
+                      src="/images/spa/spa-ambient_2.jpeg" 
+                      alt={translations.spa_image_alt?.spa_pool || "Piscina termale"} 
+                      className="img-fluid"
+                    />
+                    <div className="spa-gallery-overlay">
+                      <div className="spa-gallery-content">
+                        <i className="bi bi-zoom-in"></i>
+                        <h4>{translations.spa_gallery_captions?.pool || "Piscina Termale"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.pool || "Acque termali rigeneranti a 36°C"}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Riga 2: 3 immagini medie */}
+            <div className="row mb-4">
+              <div className="col-md-4">
+                <div className="spa-gallery-item spa-medium" onClick={() => openLightbox(2)}>
+                  <div className="spa-gallery-item-inner">
+                    <img 
+                      src="/images/spa/spa-ambient_3.jpeg" 
+                      alt={translations.spa_image_alt?.treatment_room || "Sala trattamenti"} 
+                      className="img-fluid"
+                    />
+                    <div className="spa-gallery-overlay">
+                      <div className="spa-gallery-content">
+                        <i className="bi bi-zoom-in"></i>
+                        <h4>{translations.spa_gallery_captions?.treatment_room || "Sala Massaggi"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.treatment_room || "Ambienti privati per trattamenti personalizzati"}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-4">
+                <div className="spa-gallery-item spa-medium" onClick={() => openLightbox(3)}>
+                  <div className="spa-gallery-item-inner">
+                    <img 
+                      src="/images/spa/spa-ambient_4.jpeg" 
+                      alt={translations.spa_image_alt?.sauna || "Sauna finlandese"} 
+                      className="img-fluid"
+                    />
+                    <div className="spa-gallery-overlay">
+                      <div className="spa-gallery-content">
+                        <i className="bi bi-zoom-in"></i>
+                        <h4>{translations.spa_gallery_captions?.sauna || "Sauna Finlandese"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.sauna || "Benefici del caldo secco a 90°C"}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-4">
+                <div className="spa-gallery-item spa-medium" onClick={() => openLightbox(4)}>
+                  <div className="spa-gallery-item-inner">
+                    <img 
+                      src="/images/spa/spa-ambient_5.jpeg" 
+                      alt={translations.spa_image_alt?.relax_area || "Area relax con tè"} 
+                      className="img-fluid"
+                    />
+                    <div className="spa-gallery-overlay">
+                      <div className="spa-gallery-content">
+                        <i className="bi bi-zoom-in"></i>
+                        <h4>{translations.spa_gallery_captions?.relax_area || "Angolo del Tè"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.relax_area || "Infusi e tisane dopo i trattamenti"}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Lightbox Modal */}
+        {lightboxOpen && (
+          <div className="spa-lightbox-overlay" onClick={closeLightbox}>
+            <div className="spa-lightbox-container" onClick={(e) => e.stopPropagation()}>
+              <button className="spa-lightbox-close" onClick={closeLightbox}>
+                <i className="bi bi-x"></i>
+              </button>
+              
+              <div className="spa-lightbox-content">
+                <img 
+                  src={spaGalleryImages[lightboxIndex].src} 
+                  alt={spaGalleryImages[lightboxIndex].alt} 
+                  className="spa-lightbox-image"
+                />
+                
+                <div className="spa-lightbox-caption">
+                  <h3>{spaGalleryImages[lightboxIndex].title}</h3>
+                  <p>{spaGalleryImages[lightboxIndex].description}</p>
+                </div>
+              </div>
+
+              <button className="spa-lightbox-nav spa-lightbox-prev" onClick={prevImage}>
+                <i className="bi bi-chevron-left"></i>
+              </button>
+              
+              <button className="spa-lightbox-nav spa-lightbox-next" onClick={nextImage}>
+                <i className="bi bi-chevron-right"></i>
+              </button>
+
+              <div className="spa-lightbox-thumbnails">
+                {spaGalleryImages.map((img, index) => (
+                  <div 
+                    key={index}
+                    className={`spa-lightbox-thumb ${lightboxIndex === index ? 'active' : ''}`}
+                    onClick={() => setLightboxIndex(index)}
+                  >
+                    <img src={img.src} alt={img.alt} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Galleria Migliorata */}

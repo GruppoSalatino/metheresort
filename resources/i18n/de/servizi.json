@@ -163,6 +163,8 @@
   "subtitle_menu_sanValentino": "Ein romantischer Abend mit einem besonderen Menü zum Thema Liebe",
   "download_menu_sanValentino": "Valentinstagsmenü herunterladen",
   
+  "experience_title": "Unser Erlebnis", 
+  "experience_subtitle": "Entdecken Sie die einzigartigen Erlebnisse, die jeden Moment besonders machen",
   "esperienze": [
     {
       "title": "Romantisches Abendessen",
@@ -220,6 +222,8 @@
     "bar_interior": "Bar Lounge Innenraum",
     "wine_cellar": "Weinkeller"
   },
+
+  "collaboration_text": "Erfahren Sie mehr über unsere Zusammenarbeit mit Fabiana Wine Selection auf deren offizieller Website.",
   
   "spa_page_title": "Methe Resort - Spa & Wellness",
   "spa_hero_title": "Kleine Wellness-Oase",

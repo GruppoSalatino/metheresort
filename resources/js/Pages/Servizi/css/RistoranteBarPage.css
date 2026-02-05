@@ -47,8 +47,8 @@
 }
 
 .hero-title {
-  font-size: 4.5rem;
-  font-weight: 400;
+  font-size: 5rem;
+  font-weight: 700;
   margin-bottom: var(--spacing-lg);
   letter-spacing: 1px;
   color: var(--color-white);
@@ -76,8 +76,8 @@
 
 .btn-hero {
   background: transparent;
-  border: 2px solid var(--color-sage);
-  color: var(--color-sage);
+  border: 2px solid var(--color-salvia);
+  color: var(--color-white);
   padding: var(--spacing-lg) var(--spacing-xxl);
   font-size: 1.1rem;
   font-weight: 600;
@@ -100,7 +100,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: var(--color-sage);
+  background: var(--color-salvia);
   transition: var(--transition-smooth);
   z-index: -1;
 }
@@ -133,6 +133,23 @@
   font-weight: 300;
   margin-bottom: var(--spacing-lg);
   line-height: 1.2;
+}
+
+.bar-section-title {
+  font-size: 3rem;
+  font-weight: 300;
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.2;
+}
+
+.bar-title-accent {
+  font-size: 1.1rem;
+  color: var(--color-salvia);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: var(--spacing-xs);
 }
 
 /* Stile per IL NOSTRO sopra il titolo */
@@ -438,7 +455,7 @@
   background-color: var(--color-sage);
   color: var(--color-white);
   border: 2px solid var(--color-sage);
-  padding: var(--spacing-lg) var(--spacing-xxl);
+  padding: var(--spacing-sm) var(--spacing-md);
   font-size: 1.1rem;
   font-weight: 500;
   cursor: pointer;
@@ -952,19 +969,19 @@
 /* QR Code Actions Eleganti */
 .qr-code-actions {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-lg);
   margin-top: var(--spacing-xl);
+  white-space: nowrap;
 }
 
 .btn-download-menu,
 .btn-open-menu-page,
 .btn-copy-link,
 .btn-sanvalentino-inline {
-  background: var(--color-azzurro);
+  background: var(--color-salvia);
   color: var(--color-white);
-  border: 2px solid var(--color-azzurro);
-  padding: var(--spacing-lg) var(--spacing-xl);
+  border: 2px solid var(--color-salvia);
   font-size: 1.1rem;
   font-weight: 600;
   display: flex;
@@ -982,6 +999,13 @@
   min-height: 60px;
 }
 
+/* Modifiche specifiche per btn-download-menu e btn-open-menu-page */
+.btn-download-menu,
+.btn-open-menu-page {
+  background: transparent;
+  color: var(--color-black);
+}
+
 .btn-download-menu::before,
 .btn-open-menu-page::before,
 .btn-copy-link::before,
@@ -992,7 +1016,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: var(--color-salvia);
+  background: var(--color-azzurro);
   transition: var(--transition-smooth);
   z-index: -1;
 }
@@ -1005,6 +1029,12 @@
   border-color: var(--color-salvia);
   transform: translateY(-3px);
   box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Mantieni il colore del testo al passaggio del mouse per i bottoni trasparenti */
+.btn-download-menu:hover:not(:disabled),
+.btn-open-menu-page:hover {
+  color: var(--color-white);
 }
 
 .btn-download-menu:hover:not(:disabled)::before,
@@ -1020,10 +1050,10 @@
 }
 
 .btn-sanvalentino-inline {
-  background: var(--color-azzurro-dark);
+  background: #ff4177;
   color: var(--color-white);
-  border-color: var(--color-salvia);
-  grid-column: span 2;
+  border-color: var(--color-balck);
+  grid-column: span 3;
 }
 
 /* Full Menu Elegante - GRANDE */
@@ -1619,7 +1649,23 @@
    RESPONSIVE DESIGN COMPLETO
    ===================================================== */
 
-@media (max-width: 2000px) {
+@media (max-width: 3000px) {
+  .restaurant-intro .restaurant-title-main {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro .restaurant-title-logo {
+    height: 150px;
+    width: 95px;
+    margin-left: -2px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    margin-left: -5px;
+  }
+
   .wine-logo-circle {
     position: absolute;
     left: -10px;
@@ -1646,6 +1692,13 @@
   .experience-column:first-child .experience-item:last-child {
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   }
+
+  .btn-download-menu,
+  .btn-open-menu-page,
+  .btn-copy-link,
+  .btn-sanvalentino-inline {
+    font-size: 0.8rem;
+  }
 }
 
 @media (max-width: 2400px) {
@@ -1666,7 +1719,14 @@
   }
   
   .restaurant-intro .restaurant-title-accent {
-    margin-left: 20px;
+    margin-left: -5px;
+  }
+
+  .btn-download-menu,
+  .btn-open-menu-page,
+  .btn-copy-link,
+  .btn-sanvalentino-inline {
+    font-size: 0.8rem;
   }
 }
 
@@ -1689,6 +1749,13 @@
   
   .restaurant-intro .restaurant-title-accent {
     margin-left: 10px;
+  }
+
+  .btn-download-menu,
+  .btn-open-menu-page,
+  .btn-copy-link,
+  .btn-sanvalentino-inline {
+    font-size: 0.8rem;
   }
 }
 
@@ -1810,6 +1877,13 @@
   
   .restaurant-title-main {
     font-size: 2.2rem;
+  }
+
+  .btn-download-menu,
+  .btn-open-menu-page,
+  .btn-copy-link,
+  .btn-sanvalentino-inline {
+    font-size: 1.2rem;
   }
   
   .intro-image img {

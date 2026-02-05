@@ -165,6 +165,8 @@
   "subtitle_menu_sanValentino": "Una serata romantica con menu speciale a tema amore",
   "download_menu_sanValentino": "Scarica Menu San Valentino",
 
+  "experience_title": "La Nostra Esperienza",
+  "experience_subtitle": "Scopri le esperienze uniche che rendono speciale ogni momento",
   "esperienze": [
     {
       "title": "Cena Romantica",
@@ -219,6 +221,8 @@
     "bar_interior": "Interno del bar lounge",
     "wine_cellar": "Cantina dei vini"
   },
+
+  "collaboration_text": "Scopri di più sulla nostra collaborazione con Fabiana Wine Selection visitando il loro sito ufficiale.",
 
   "spa_hero_title": "Piccola Oasi di Benessere",
   "spa_title_accent": "La nostra",

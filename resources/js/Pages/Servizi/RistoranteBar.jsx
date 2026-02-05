@@ -123,15 +123,15 @@ const RistoranteBar = () => {
 
   const restaurantImages = [
     {
-      src: "/images/ristorante_bar/ristorante/DSC_8278.jpeg",
+      src: "/images/ristorante_bar/ristorante/sala_ristorante4.jpeg",
       alt: translations.image_alt?.restaurant || "Ristorante interno elegante"
     },
     {
-      src: "/images/ristorante_bar/ristorante/DSC_8279.jpeg",
+      src: "/images/ristorante_bar/ristorante/sala_ristorante3.jpeg",
       alt: translations.image_alt?.table || "Tavolo apparecchiato"
     },
     {
-      src: "/images/ristorante_bar/ristorante/DSC_8282.jpeg",
+      src: "/images/ristorante_bar/ristorante/sala_ristorante5.jpeg",
       alt: translations.image_alt?.garden || "Vista sul giardino"
     }
   ];
@@ -782,7 +782,7 @@ const RistoranteBar = () => {
                       <i className="bi bi-heart-fill me-1"></i>
                       {isGeneratingSanValentinoPDF 
                         ? translations.generating_pdf || "Generando..." 
-                        : translations.menu_sanvalentino_short || "San Valentino"
+                        : translations.download_menu_sanValentino || "San Valentino"
                       }
                     </button>
                   </div>
@@ -862,9 +862,9 @@ const RistoranteBar = () => {
       <section className="dining-experience py-5">
         <div className="container">
           <div className="experience-header">
-            <h2 className="experience-title">La Nostra Esperienza</h2>
+            <h2 className="experience-title">{translations.experience_title}</h2>
             <p className="experience-subtitle">
-              Scopri le esperienze uniche che rendono speciale ogni momento
+              {translations.experience_subtitle}
             </p>
           </div>
           
@@ -930,8 +930,8 @@ const RistoranteBar = () => {
           <div className="row align-items-center mb-5">
             <div className="col-lg-6">
               <div className="intro-content ps-lg-5">
-                <h2 className="restaurant-section-title mb-4">
-                  <span className="restaurant-title-accent">{translations.bar_title_accent}</span>
+                <h2 className="bar-section-title mb-4">
+                  <span className="bar-title-accent">{translations.bar_title_accent}</span>
                   {translations.bar_intro_title}
                 </h2>
                 <div className="restaurant-title-underline"></div>

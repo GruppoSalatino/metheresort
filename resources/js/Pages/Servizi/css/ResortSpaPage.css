@@ -439,6 +439,328 @@
   font-weight: 350;
 }
 
+/* Galleria Immagini Spa */
+.spa-image-gallery {
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  padding: 8rem 0;
+  position: relative;
+}
+
+.spa-image-gallery::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(138, 155, 178, 0.3), transparent);
+}
+
+/* Griglia galleria */
+.spa-gallery-grid {
+  margin: 0 -0.75rem;
+}
+
+.spa-gallery-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%;
+}
+
+.spa-gallery-item-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.spa-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.spa-gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* Overlay galleria */
+.spa-gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.1) 30%,
+    rgba(0, 0, 0, 0.5) 70%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+.spa-gallery-item:hover .spa-gallery-overlay {
+  opacity: 1;
+}
+
+.spa-gallery-content {
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+  color: white;
+  width: 100%;
+}
+
+.spa-gallery-item:hover .spa-gallery-content {
+  transform: translateY(0);
+}
+
+.spa-gallery-content i {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  display: block;
+  color: white;
+  opacity: 0.9;
+}
+
+.spa-gallery-content h4 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+.spa-gallery-content p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+}
+
+/* Dimensioni immagini */
+.spa-large {
+  height: 400px;
+}
+
+.spa-medium {
+  height: 300px;
+}
+
+.spa-small {
+  height: 200px;
+}
+
+/* Contatore galleria */
+.spa-gallery-counter {
+  margin-top: 3rem;
+}
+
+.spa-counter-current {
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-azzurro);
+  font-family: "Playfair Display", serif;
+}
+
+.spa-counter-divider {
+  font-size: 1.5rem;
+  color: #718096;
+  margin: 0 0.5rem;
+}
+
+.spa-counter-total {
+  font-size: 1.5rem;
+  color: #4a5568;
+  font-weight: 400;
+}
+
+.spa-counter-text {
+  color: #718096;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Lightbox */
+.spa-lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spa-fadeIn 0.3s ease;
+}
+
+@keyframes spa-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.spa-lightbox-container {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  width: 100%;
+  background: transparent;
+  animation: spa-scaleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes spa-scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.spa-lightbox-close {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 10000;
+  transition: color 0.3s ease;
+  padding: 0.5rem;
+}
+
+.spa-lightbox-close:hover {
+  color: var(--color-azzurro);
+}
+
+.spa-lightbox-content {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.spa-lightbox-image {
+  width: 100%;
+  height: 70vh;
+  object-fit: contain;
+  background: #000;
+}
+
+.spa-lightbox-caption {
+  padding: 1.5rem 2rem;
+  background: white;
+  border-top: 1px solid #e2e8f0;
+}
+
+.spa-lightbox-caption h3 {
+  color: #1a202c;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.spa-lightbox-caption p {
+  color: #718096;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Pulsanti navigazione lightbox */
+.spa-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.spa-lightbox-nav:hover {
+  background: var(--color-azzurro);
+  border-color: var(--color-azzurro);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.spa-lightbox-prev {
+  left: -80px;
+}
+
+.spa-lightbox-next {
+  right: -80px;
+}
+
+/* Thumbnails lightbox */
+.spa-lightbox-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 10px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.spa-lightbox-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  flex-shrink: 0;
+}
+
+.spa-lightbox-thumb:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.spa-lightbox-thumb.active {
+  opacity: 1;
+  border-color: var(--color-azzurro);
+  transform: scale(1.05);
+}
+
+.spa-lightbox-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Galleria */
 .spa-gallery {
   padding: 8rem 0;
@@ -692,6 +1014,18 @@
   .spa-gallery-side {
     height: 500px;
   }
+  
+  .spa-large {
+    height: 350px;
+  }
+  
+  .spa-medium {
+    height: 250px;
+  }
+  
+  .spa-small {
+    height: 180px;
+  }
 }
 
 @media (max-width: 992px) {
@@ -710,7 +1044,8 @@
   .spa-intro,
   .spa-treatments,
   .spa-facilities,
-  .spa-gallery {
+  .spa-gallery,
+  .spa-image-gallery {
     padding: 6rem 0;
   }
   
@@ -734,6 +1069,40 @@
   
   .spa-gallery-caption h3 {
     font-size: 1.5rem;
+  }
+  
+  .spa-large {
+    height: 300px;
+  }
+  
+  .spa-medium {
+    height: 220px;
+  }
+  
+  .spa-small {
+    height: 160px;
+  }
+  
+  .spa-gallery-content {
+    padding: 1.5rem;
+  }
+  
+  .spa-gallery-content h4 {
+    font-size: 1.1rem;
+  }
+  
+  .spa-lightbox-nav {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+  
+  .spa-lightbox-prev {
+    left: 10px;
+  }
+  
+  .spa-lightbox-next {
+    right: 10px;
   }
 }
 
@@ -815,6 +1184,61 @@
   .spa-gallery-caption h3 {
     font-size: 1.2rem;
   }
+  
+  .spa-image-gallery {
+    padding: 6rem 0;
+  }
+  
+  .spa-large {
+    height: 250px;
+  }
+  
+  .spa-medium {
+    height: 200px;
+  }
+  
+  .spa-small {
+    height: 120px;
+  }
+  
+  .spa-gallery-overlay {
+    padding: 1rem;
+  }
+  
+  .spa-gallery-content i {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .spa-gallery-content h4 {
+    font-size: 1rem;
+  }
+  
+  .spa-gallery-content p {
+    font-size: 0.8rem;
+  }
+  
+  .spa-lightbox-container {
+    max-width: 95vw;
+    max-height: 95vh;
+  }
+  
+  .spa-lightbox-image {
+    height: 60vh;
+  }
+  
+  .spa-lightbox-caption {
+    padding: 1rem;
+  }
+  
+  .spa-lightbox-caption h3 {
+    font-size: 1.2rem;
+  }
+  
+  .spa-lightbox-thumb {
+    width: 60px;
+    height: 60px;
+  }
 }
 
 @media (max-width: 576px) {
@@ -867,6 +1291,43 @@
   .spa-btn-spa-secondary {
     width: 100%;
     margin-top: 1rem;
+  }
+  
+  .spa-large {
+    height: 200px;
+  }
+  
+  .spa-medium {
+    height: 150px;
+  }
+  
+  .spa-small {
+    height: 100px;
+  }
+  
+  .spa-gallery-content {
+    padding: 0.75rem;
+  }
+  
+  .spa-counter-current {
+    font-size: 2rem;
+  }
+  
+  .spa-lightbox-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    top: auto;
+    bottom: 10px;
+    transform: none;
+  }
+  
+  .spa-lightbox-prev {
+    left: 10px;
+  }
+  
+  .spa-lightbox-next {
+    right: 10px;
   }
 }
 
