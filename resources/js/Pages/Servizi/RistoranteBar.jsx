@@ -154,11 +154,17 @@ const RistoranteBar = () => {
   const handleImageClick = (imageSrc) => {
     setSelectedImage(imageSrc);
     setShowImageModal(true);
+    
+    // Disabilita lo scroll del body quando il modal è aperto
+    document.body.style.overflow = 'hidden';
   };
 
   const closeImageModal = () => {
     setShowImageModal(false);
     setSelectedImage(null);
+    
+    // Riabilita lo scroll del body
+    document.body.style.overflow = 'auto';
   };
 
   // Funzioni per lo scroll
@@ -551,20 +557,19 @@ const RistoranteBar = () => {
                     <img
                       src="/images/loghi/MIRR_Methe_agrirestaurant_logo_color_nopayoff.png"
                       alt="Logo Methe Resort"
-                      className="restaurant-title-logo"
+                      className="restaurant-title-logo mb-5"
                     />
-                    <span className="restaurant-title-accent mt-5">
+                    <span className="restaurant-title-accent mb-4">
                       {translations.ristorante_title_accent || "IL NOSTRO"}
                     </span>
                   </div>
-
-                  {/* Riga 2: Titolo principale */}
+                </h2>
+                {/* Riga 2: Titolo principale */}
                   <div className="restaurant-title-main">
                     {translations.ristorante_intro_title}
                   </div>
-                </h2>
                 <div className="restaurant-title-underline"></div>
-                <p className="restaurant-intro-text">
+                <p className="restaurant-intro-text ">
                   {translations.ristorante_intro_text}
                 </p>
               </div>
@@ -856,22 +861,38 @@ const RistoranteBar = () => {
       {/* Esperienza Cena */}
       <section className="dining-experience py-5">
         <div className="container">
+          <div className="experience-header">
+            <h2 className="experience-title">La Nostra Esperienza</h2>
+            <p className="experience-subtitle">
+              Scopri le esperienze uniche che rendono speciale ogni momento
+            </p>
+          </div>
+          
           <div className="experience-card">
-            <div className="row">
+            <div className="experience-columns">
               {translations.esperienze?.map((experience, index) => (
-                <div key={index} className="col-lg-6 mt-4">
-                  <div className="experience-icon">
-                    <i className={`${
-                      index === 0 ? 'fa-solid fa-wine-glass' : 
-                      index === 1 ? 'bi bi-people' : 
-                      index === 2 ? 'bi bi-cup-straw' : 
-                      'bi bi-stars'
-                    }`}></i>
+                <div key={index} className="experience-column">
+                  <div className="experience-item">
+                    <div className="experience-icon-container">
+                      <div className="experience-icon-circle">
+                        <div className="experience-icon">
+                          <i className={`${
+                            index === 0 ? 'fa-solid fa-wine-glass' : 
+                            index === 1 ? 'bi bi-people' : 
+                            index === 2 ? 'bi bi-cup-straw' : 
+                            'bi bi-stars'
+                          }`}></i>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="experience-content">
+                      <h3 className="experience-item-title">{experience.title}</h3>
+                      <p className="experience-item-description">
+                        {experience.description}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="experience-title">{experience.title}</h3>
-                  <p className="experience-description">
-                    {experience.description}
-                  </p>
                 </div>
               ))}
             </div>
@@ -922,7 +943,7 @@ const RistoranteBar = () => {
             <div className="col-lg-6">
               <div 
                 className="intro-image clickable-image" 
-                onClick={() => handleImageClick("/images/ristorante_bar/ristorante/DSC_8212.JPG")}
+                onClick={() => handleImageClick("/images/ristorante_bar/bar/DSC_8212.jpg")}
               >
                 <img 
                   src="/images/ristorante_bar/bar/DSC_8212.JPG" 
@@ -974,8 +995,8 @@ const RistoranteBar = () => {
                           className="img-fluid"
                         />
                         
-                        {/* Logo overlay in basso a destra */}
-                        <div className="wine-logo-overlay" data-tooltip="Fabiana Wine Selection">
+                        {/* Logo in basso a destra */}
+                        <div className="wine-logo-overlay">
                           <div className="wine-logo-circle">
                             <img 
                               src="/images/loghi/LogoFabiana.png" 
@@ -984,7 +1005,7 @@ const RistoranteBar = () => {
                             />
                           </div>
                         </div>
-                        
+
                         <div className="image-overlay">
                           <i className="bi bi-zoom-in"></i>
                           <span>{translations.image_overlay_text}</span>
@@ -1038,12 +1059,26 @@ const RistoranteBar = () => {
 
       {/* Modal per immagine ingrandita */}
       {showImageModal && selectedImage && (
-        <div className="image-modal-overlay" onClick={closeImageModal}>
+        <div className="image-modal-overlay active" onClick={closeImageModal}>
           <div className="image-modal-content" onClick={(e) => e.stopPropagation()}>
             <button className="close-modal-btn" onClick={closeImageModal}>
               <i className="bi bi-x-lg"></i>
             </button>
-            <img src={selectedImage} alt="Immagine ingrandita" className="modal-image" />
+            <img 
+              src={selectedImage} 
+              alt="Immagine ingrandita" 
+              className="modal-image" 
+              onLoad={() => {
+                // Rimuovi lo stato di caricamento se necessario
+                const img = document.querySelector('.modal-image');
+                if (img) img.classList.remove('loading');
+              }}
+              onError={(e) => {
+                console.error('Errore nel caricamento dell\'immagine:', selectedImage);
+                e.target.alt = "Immagine non disponibile";
+              }}
+            />
+            <div className="modal-counter"></div>
           </div>
         </div>
       )}

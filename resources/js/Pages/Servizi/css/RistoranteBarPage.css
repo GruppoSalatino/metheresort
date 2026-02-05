@@ -55,7 +55,7 @@
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.hero-subtitle {
+.hero-description {
   font-size: 1.5rem;
   font-weight: 300;
   opacity: 0.95;
@@ -65,7 +65,7 @@
   line-height: 1.6;
 }
 
-/* Hero Buttons Eleganti */
+/* Hero Buttons Eleganti - COLORE CAMBIATO A MARRONE/SAGE */
 .hero-buttons {
   display: flex;
   gap: var(--spacing-lg);
@@ -76,8 +76,8 @@
 
 .btn-hero {
   background: transparent;
-  border: 2px solid var(--color-salvia);
-  color: var(--color-salvia);
+  border: 2px solid var(--color-sage);
+  color: var(--color-sage);
   padding: var(--spacing-lg) var(--spacing-xxl);
   font-size: 1.1rem;
   font-weight: 600;
@@ -100,7 +100,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: var(--color-salvia);
+  background: var(--color-sage);
   transition: var(--transition-smooth);
   z-index: -1;
 }
@@ -135,16 +135,19 @@
   line-height: 1.2;
 }
 
+/* Stile per IL NOSTRO sopra il titolo */
 .restaurant-title-line {
   display: flex;
   align-items: center;
   gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: -30px;
 }
 
 .restaurant-title-logo {
-  height: 70px;
-  width: auto;
+  height: 150px;
+  width: 250px;
+  margin-left: -70px;
+  margin-bottom: -15px;
   object-fit: contain;
 }
 
@@ -154,12 +157,36 @@
   text-transform: uppercase;
   letter-spacing: 3px;
   font-weight: 600;
+  display: block;
+  margin-left: -50px;
+  margin-bottom: var(--spacing-xs);
 }
 
 .restaurant-title-main {
   font-size: 3rem;
   font-weight: 300;
   margin-bottom: var(--spacing-lg);
+  display: block;
+  position: absolute;
+  bottom: 230px;
+}
+
+/* Stile specifico per Bar - IL NOSTRO sopra BAR */
+.bar-section-modern .restaurant-section-title .restaurant-title-accent {
+  font-size: 1.1rem;
+  color: var(--color-salvia);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.bar-section-modern .restaurant-section-title .restaurant-title-main {
+  font-size: 3rem;
+  font-weight: 300;
+  margin-top: 0;
+  line-height: 1;
 }
 
 .restaurant-title-underline {
@@ -221,6 +248,7 @@
   opacity: 0;
   transition: var(--transition-smooth);
   padding: var(--spacing-xl);
+  z-index: 2;
 }
 
 .intro-image:hover .image-overlay {
@@ -268,7 +296,7 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.section-subtitle {
+.section-description {
   font-size: 1.3rem;
   color: var(--color-sage);
   margin-bottom: var(--spacing-xxl);
@@ -448,7 +476,7 @@
 }
 
 /* =====================================================
-   CARD SAN VALENTINO ELEGANTE E ROMANTICA
+   CARD SAN VALENTINO ELEGANTE - MODIFICATA: MENO ALTA E PIÙ LARGA
    ===================================================== */
 
 .sanvalentino-banner {
@@ -456,12 +484,13 @@
     rgba(142, 182, 182, 0.15) 0%, 
     rgba(178, 172, 136, 0.1) 50%, 
     rgba(142, 182, 182, 0.15) 100%);
-  padding: var(--spacing-xxl);
-  margin: var(--spacing-xxl) auto;
-  max-width: 800px;
+  padding: var(--spacing-xl) var(--spacing-xxl);
+  margin: var(--spacing-xl) auto;
+  max-width: 1000px;
   box-shadow: var(--shadow-medium);
   position: relative;
   overflow: hidden;
+  border: 1px solid var(--color-border-light);
 }
 
 .sanvalentino-banner::before {
@@ -473,18 +502,19 @@
   bottom: 0;
   background: linear-gradient(45deg, 
     transparent 0%, 
-    #ff4177 50%, 
+    #ed7899 50%, 
     transparent 100%);
+  opacity: 0.1;
   z-index: 0;
 }
 
 .sanvalentino-banner::after {
   content: '❤️';
   position: absolute;
-  top: -20px;
-  right: -20px;
-  font-size: 4rem;
-  opacity: 0.1;
+  top: -30px;
+  right: -30px;
+  font-size: 6rem;
+  opacity: 0.05;
   transform: rotate(15deg);
   z-index: 0;
 }
@@ -493,10 +523,11 @@
   text-align: center;
   position: relative;
   z-index: 1;
+  padding: var(--spacing-lg) 0;
 }
 
 .sanvalentino-header {
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
   position: relative;
 }
 
@@ -504,9 +535,9 @@
   display: flex;
   justify-content: center;
   gap: var(--spacing-sm);
-  margin-bottom: var(--spacing-lg);
-  font-size: 2.5rem;
-  color: #ffffff;
+  margin-bottom: var(--spacing-md);
+  font-size: 2rem;
+  color: #ff4177;
   animation: heartbeat 1.5s ease-in-out infinite;
 }
 
@@ -525,92 +556,97 @@
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-8px); }
 }
 
 .sanvalentino-icon {
-  font-size: 3rem;
-  color: #ffffff;
-  margin-bottom: var(--spacing-md);
+  font-size: 2.5rem;
+  color: #ff4177;
+  margin-bottom: var(--spacing-sm);
 }
 
 .sanvalentino-title {
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   font-weight: 300;
-  margin-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
   font-family: "Playfair Display", serif;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   position: relative;
   display: inline-block;
-  color: #ffffff;
+  color: var(--color-secondary);
 }
 
 .sanvalentino-title::after {
   content: '';
   position: absolute;
-  bottom: -10px;
+  bottom: -8px;
   left: 50%;
   transform: translateX(-50%);
-  width: 100px;
+  width: 80px;
   height: 2px;
-  background: #ffffff;
+  background: #ff4177;
 }
 
-.sanvalentino-subtitle {
-  font-size: 1.2rem;
-  color: #ffffff;
-  margin-bottom: var(--spacing-lg);
+.sanvalentino-description {
+  font-size: 1.1rem;
+  color: var(--color-sage);
+  margin-bottom: var(--spacing-md);
   font-weight: 300;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
 .sanvalentino-body {
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
 }
 
 .sanvalentino-text {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: #ffffff;
-  margin-bottom: var(--spacing-lg);
-  max-width: 700px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-md);
+  max-width: 800px;
   margin-left: auto;
   margin-right: auto;
   font-weight: 300;
+  padding: 0 var(--spacing-lg);
 }
 
 .sanvalentino-highlights {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-md);
-  margin-bottom: var(--spacing-xl);
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+  padding: 0 var(--spacing-xl);
 }
 
 .highlight-item {
   text-align: center;
-  padding: var(--spacing-md);
-  border: 1px solid var(--color-border);
-  background: rgba(255, 255, 255, 0.8);
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border-light);
+  background: rgba(255, 255, 255, 0.9);
   transition: var(--transition-normal);
+  border-radius: 8px;
 }
 
 .highlight-item:hover {
-  border-color: #ffffff;
-  transform: translateY(-4px);
+  border-color: #ff4177;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 65, 119, 0.1);
 }
 
 .highlight-icon {
-  font-size: 1.5rem;
-  color: #ffffff;
-  margin-bottom: var(--spacing-sm);
+  font-size: 1.2rem;
+  color: #ff4177;
+  margin-bottom: var(--spacing-xs);
 }
 
 .highlight-text {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 1px;
+  color: var(--color-secondary);
 }
 
 .sanvalentino-footer {
@@ -618,25 +654,27 @@
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
 }
 
 .btn-sanvalentino-download {
   background: transparent;
-  color: #ffffff;
-  border: 2px solid #ffffff;
-  padding: var(--spacing-lg) var(--spacing-xxl);
-  font-size: 1.1rem;
+  color: #ff4177;
+  border: 2px solid #ff4177;
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition-smooth);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   position: relative;
   overflow: hidden;
-  min-width: 300px;
+  min-width: 280px;
+  border-radius: 4px;
 }
 
 .btn-sanvalentino-download::before {
@@ -646,7 +684,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: #ed7899;
+  background: #ff4177;
   transition: var(--transition-smooth);
   z-index: -1;
 }
@@ -665,23 +703,24 @@
 }
 
 .sanvalentino-note {
-  font-size: 0.9rem;
-  color: var(--color-sage);
+  font-size: 0.85rem;
+  color: var(--color-muted);
   font-style: italic;
   text-align: center;
   max-width: 600px;
   margin: 0 auto;
+  padding: 0 var(--spacing-lg);
 }
 
 /* =====================================================
-   SEZIONE SERVIZI ELEGANTE - RIVISTA
+   SEZIONE ESPERIENZA CENA - LAYOUT IN COLONNE
    ===================================================== */
 
 .dining-experience {
   background: linear-gradient(135deg, 
-    var(--color-azzurro) 0%, 
-    var(--color-light) 50%, 
-    var(--color-azzurro) 100%);
+    #f8f9fa 0%, 
+    #ffffff 50%, 
+    #f8f9fa 100%);
   padding: var(--spacing-xxxl) 0;
   position: relative;
   overflow: hidden;
@@ -694,7 +733,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+  background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238eb6b6' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
   opacity: 0.3;
   z-index: 0;
 }
@@ -707,12 +746,13 @@
 }
 
 .experience-title {
-  font-size: 3rem;
+  font-size: 2.8rem;
   font-weight: 400;
   margin-bottom: var(--spacing-md);
   font-family: "Playfair Display", serif;
   position: relative;
   display: inline-block;
+  color: var(--color-secondary);
 }
 
 .experience-title::after {
@@ -723,12 +763,12 @@
   transform: translateX(-50%);
   width: 150px;
   height: 3px;
-  background: var(--color-salvia);
+  background: linear-gradient(90deg, transparent, var(--color-sage), var(--color-salvia), transparent);
 }
 
 .experience-subtitle {
-  font-size: 1.3rem;
-  color: var(--color-sage);
+  font-size: 1.2rem;
+  color: var(--color-secondary);
   font-weight: 300;
   max-width: 700px;
   margin: var(--spacing-xl) auto 0;
@@ -736,54 +776,130 @@
   padding: 0 var(--spacing-lg);
 }
 
+/* CARD ESPERIENZA RIVISTA - LAYOUT INLINE IN COLONNE */
 .experience-card {
-  background: var(--color-white);
+  background: linear-gradient(135deg, 
+    rgba(57, 30, 8, 0.95) 0%, 
+    rgba(78, 64, 55, 0.85) 100%);
   padding: var(--spacing-xxl);
   box-shadow: var(--shadow-heavy);
-  border: 1px solid rgba(142, 182, 182, 0.2);
+  border: 1px solid rgba(142, 182, 182, 0.3);
+  position: relative;
+  z-index: 1;
+  transition: var(--transition-smooth);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.experience-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, 
+    transparent 30%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    transparent 70%);
+  z-index: 0;
+}
+
+.experience-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(142, 182, 182, 0.2);
+}
+
+/* LAYOUT INLINE PER ESPERIENZE - ICONE ALLINEATE A SINISTRA */
+.experience-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.experience-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
   position: relative;
   z-index: 1;
   transition: var(--transition-smooth);
 }
 
-.experience-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(48, 76, 103, 0.15);
+.experience-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transform: translateX(5px);
 }
 
-.experience-icon {
-  font-size: 3.5rem;
-  color: var(--color-salvia);
-  margin-bottom: var(--spacing-lg);
-  display: inline-block;
+.experience-icon-container {
+  flex-shrink: 0;
+}
+
+.experience-icon-circle {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 2px solid var(--color-salvia);
   transition: var(--transition-smooth);
 }
 
-.experience-card .row > div:hover .experience-icon {
-  transform: scale(1.2) rotate(10deg);
-  color: var(--color-azzurro);
+.experience-item:hover .experience-icon-circle {
+  transform: scale(1.1) rotate(5deg);
+  background: var(--color-white);
+  border-color: var(--color-sage);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 
-.experience-card h3 {
-  font-size: 1.8rem;
-  margin-bottom: var(--spacing-md);
+.experience-icon {
+  font-size: 2rem;
+  color: var(--color-salvia);
+  transition: var(--transition-smooth);
+}
+
+.experience-item:hover .experience-icon {
+  color: var(--color-sage);
+  transform: scale(1.1);
+}
+
+.experience-content {
+  flex: 1;
+  text-align: left;
+}
+
+.experience-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-sm);
   font-weight: 500;
   font-family: "Playfair Display", serif;
+  color: var(--color-white);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  line-height: 1.3;
 }
 
-.experience-description {
-  color: var(--color-secondary);
-  line-height: 1.8;
-  font-size: 1.1rem;
+.experience-content p {
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.7;
+  font-size: 1rem;
   font-weight: 300;
   margin-bottom: 0;
+}
+
+/* Separatore tra le esperienze */
+.experience-item:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 /* QR Code Section Elegante */
 .qr-code-container {
   background: var(--color-white);
   padding: var(--spacing-xxl);
-  max-width: 800px; /* Aumentato da 600px */
+  max-width: 800px;
   margin: 0 auto;
   box-shadow: var(--shadow-heavy);
   border: 1px solid var(--color-border);
@@ -794,7 +910,7 @@
 }
 
 .qr-code-title {
-  font-size: 2rem; /* Aumentato */
+  font-size: 2rem;
   margin-bottom: var(--spacing-xl);
   display: flex;
   align-items: center;
@@ -816,28 +932,28 @@
   padding: var(--spacing-xl);
   border: 1px solid var(--color-border);
   background: var(--color-light);
-  border: 3px solid var(--color-salvia); /* Bordo più spesso */
+  border: 3px solid var(--color-salvia);
 }
 
 .qr-code-text {
-  font-weight: 600; /* Più evidente */
-  font-size: 1.2rem; /* Aumentato */
+  font-weight: 600;
+  font-size: 1.2rem;
   margin-top: var(--spacing-lg);
   letter-spacing: 0.5px;
 }
 
 .qr-code-instruction {
   color: var(--color-sage);
-  font-size: 1rem; /* Aumentato */
+  font-size: 1rem;
   margin-top: var(--spacing-md);
-  font-weight: 400; /* Meno leggero */
+  font-weight: 400;
 }
 
 /* QR Code Actions Eleganti */
 .qr-code-actions {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-lg); /* Spazio aumentato */
+  gap: var(--spacing-lg);
   margin-top: var(--spacing-xl);
 }
 
@@ -848,8 +964,8 @@
   background: var(--color-azzurro);
   color: var(--color-white);
   border: 2px solid var(--color-azzurro);
-  padding: var(--spacing-lg) var(--spacing-xl); /* Padding aumentato */
-  font-size: 1.1rem; /* Font aumentato */
+  padding: var(--spacing-lg) var(--spacing-xl);
+  font-size: 1.1rem;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -863,7 +979,7 @@
   letter-spacing: 1px;
   position: relative;
   overflow: hidden;
-  min-height: 60px; /* Altezza minima garantita */
+  min-height: 60px;
 }
 
 .btn-download-menu::before,
@@ -907,21 +1023,21 @@
   background: var(--color-azzurro-dark);
   color: var(--color-white);
   border-color: var(--color-salvia);
-  grid-column: span 2; /* Occupa tutta la larghezza su due colonne */
+  grid-column: span 2;
 }
 
 /* Full Menu Elegante - GRANDE */
 .full-menu {
   background: var(--color-white);
-  padding: var(--spacing-xxxl); /* Più padding */
-  max-width: 1200px; /* Molto più largo */
+  padding: var(--spacing-xxxl);
+  max-width: 1200px;
   margin: 0 auto;
   box-shadow: var(--shadow-heavy);
   border: 2px solid var(--color-azzurro);
 }
 
 .full-menu-title {
-  font-size: 2.5rem; /* Molto più grande */
+  font-size: 2.5rem;
   margin-bottom: var(--spacing-xxxl);
   text-align: center;
   font-weight: 500;
@@ -934,7 +1050,7 @@
 }
 
 .menu-category {
-  font-size: 1.8rem; /* Molto più grande */
+  font-size: 1.8rem;
   color: var(--color-salvia);
   margin-bottom: var(--spacing-xl);
   padding-bottom: var(--spacing-md);
@@ -953,9 +1069,9 @@
 .menu-list li {
   display: flex;
   justify-content: space-between;
-  padding: var(--spacing-lg) 0; /* Più padding */
+  padding: var(--spacing-lg) 0;
   border-bottom: 1px solid var(--color-border-light);
-  font-size: 1.3rem; /* Font più grande */
+  font-size: 1.3rem;
   align-items: center;
   transition: var(--transition-normal);
 }
@@ -977,9 +1093,9 @@
 
 .menu-list li span:last-child {
   color: var(--color-salvia);
-  font-weight: 700; /* Più grassetto */
-  font-size: 1.5rem; /* Più grande */
-  min-width: 100px; /* Larghezza minima per i prezzi */
+  font-weight: 700;
+  font-size: 1.5rem;
+  min-width: 100px;
   text-align: right;
 }
 
@@ -1055,296 +1171,682 @@
   font-weight: 500;
 }
 
-/* Wine Selection Elegante */
+/* =====================================================
+   WINE SELECTION ELEGANTE - MODIFICATA: DESIGN PULITO
+   ===================================================== */
+
 .wine-selection-modern {
   margin-top: var(--spacing-xxl);
 }
 
 .wine-selection-card-modern {
-  background: var(--color-white);
-  padding: var(--spacing-xxxl);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-heavy);
-  border: 2px solid var(--color-azzurro);
+  background: linear-gradient(135deg, 
+    rgba(82, 52, 27, 0.95) 0%, 
+    rgba(90, 79, 72, 0.85) 100%);
+  padding: var(--spacing-xxl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-medium);
+  border-radius: 8px;
+  position: relative;
 }
 
 .section-title-wine {
-  font-size: 2.8rem; /* Più grande */
+  font-size: 3rem;
   font-weight: 400;
-  margin-bottom: var(--spacing-xl);
-  border-bottom: 3px solid var(--color-salvia);
-  padding-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 2px solid var(--color-salvia);
+  padding-bottom: var(--spacing-lg);
   display: inline-block;
   font-family: "Playfair Display", serif;
+  color: var(--color-muted);
+  width: 100%;
 }
 
 .wine-description-modern {
-  font-size: 1.3rem; /* Più grande */
-  line-height: 1.9;
-  color: var(--color-secondary);
-  margin-bottom: var(--spacing-xxxl);
-  max-width: 800px;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: var(--color-muted);
+  margin-bottom: var(--spacing-xl);
+  max-width: 900px;
   font-weight: 300;
+  margin-left: auto;
+  margin-right: auto;
 }
 
+/* Statistiche senza background, affiancate */
 .wine-stats-modern {
   display: flex;
-  gap: var(--spacing-xxl);
-  flex-wrap: wrap;
+  gap: var(--spacing-xl);
+  flex-wrap: nowrap;
   justify-content: center;
   margin-bottom: var(--spacing-xxl);
+  align-items: center;
 }
 
 .stat-item-modern {
   text-align: center;
   position: relative;
-  padding: var(--spacing-xl);
-  border: 2px solid var(--color-azzurro);
-  min-width: 180px; /* Più largo */
+  padding: 0;
+  border: none;
+  background: transparent;
+  min-width: auto;
   transition: var(--transition-smooth);
-  background: var(--color-light);
 }
 
 .stat-item-modern:hover {
-  border-color: var(--color-salvia);
-  transform: translateY(-8px); /* Più movimento */
-  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-  background: var(--color-white);
+  transform: translateY(-5px);
+  border: none;
+  box-shadow: none;
+  background: transparent;
 }
 
 .stat-number-modern {
-  font-size: 3.5rem; /* Più grande */
+  font-size: 2.8rem;
   font-weight: 300;
   color: var(--color-salvia);
   line-height: 1;
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
   font-family: "Playfair Display", serif;
 }
 
 .stat-label-modern {
-  font-size: 1rem; /* Più leggibile */
+  font-size: 0.9rem;
   color: var(--color-sage);
   text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 600;
+  letter-spacing: 1.5px;
+  font-weight: 500;
 }
 
-/* Wine Image Elegante con Logo Fabiana VISIBILE */
+/* Separatore tra le statistiche */
+.wine-stats-modern .stat-item-modern:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(var(--spacing-xl) * -0.5);
+  transform: translateY(-50%);
+  width: 1px;
+  height: 50px;
+  background: var(--color-border);
+}
+
+/* Wine Image Elegante con Logo Fabiana - IMMAGINE PIÙ PICCOLA SENZA BORDI */
 .wine-image {
   position: relative;
   overflow: hidden;
-  box-shadow: var(--shadow-heavy);
+  box-shadow: var(--shadow-medium);
   cursor: pointer;
-  height: 500px; /* Più alta */
-  border: 2px solid var(--color-azzurro);
+  border: 1px solid var(--color-border-light);
   transition: var(--transition-smooth);
+  border-radius: 0; /* Rimuovi bordi rotondi */
 }
 
 .wine-image:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
   border-color: var(--color-salvia);
 }
 
 .wine-image img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
   transition: var(--transition-smooth);
 }
 
 .wine-image:hover img {
-  transform: scale(1.08);
+  transform: scale(1.05);
 }
 
+/* Logo Fabiana dentro la foto */
 .wine-logo-overlay {
   position: absolute;
-  top: 20px; /* Posizionato in alto */
-  right: 20px; /* Posizionato a destra */
+  bottom: 20px;
+  right: 20px;
   z-index: 3;
-  width: 150px; /* Più grande */
-  height: 150px;
-  opacity: 0.95;
+  width: 100px;
+  height: 100px;
+  opacity: 0.85;
   transition: var(--transition-smooth);
 }
 
 .wine-logo-overlay:hover {
-  transform: scale(1.15) rotate(5deg);
+  transform: scale(1.1);
   opacity: 1;
 }
 
 .wine-logo-circle {
-  background: rgba(255, 255, 255, 0.98);
-  padding: var(--spacing-md);
-  box-shadow: var(--shadow-heavy);
+  background: rgba(255, 255, 255, 0.9);
+  padding: var(--spacing-xs);
+  box-shadow: var(--shadow-medium);
   transition: var(--transition-smooth);
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 3px solid var(--color-salvia);
-}
-
-.wine-image:hover .wine-logo-circle {
-  transform: scale(1.1) rotate(10deg);
-  border-color: var(--color-azzurro);
-}
-
-.wine-logo-mini {
-  width: 120px; /* Più grande */
-  height: 120px;
-  object-fit: contain;
-}
-
-/* Collaborazione Fabiana Wine Selection - VISIBILE */
-.collaboration-section {
-  padding: var(--spacing-xxl);
-  background: linear-gradient(135deg, var(--color-azzurro) 0%, var(--color-light) 100%);
-  border: 2px solid var(--color-salvia);
-  margin-top: var(--spacing-xl);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.collaboration-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: url('/images/loghi/LogoFabiana.png') center/100px no-repeat;
-  opacity: 0.05;
-  z-index: 0;
-}
-
-.collaboration-logo {
-  width: 150px;
-  height: 150px;
-  margin: 0 auto var(--spacing-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-}
-
-.collaboration-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
-}
-
-.collaboration-text {
-  font-size: 1.2rem;
-  margin-bottom: var(--spacing-lg);
-  font-weight: 400;
-  line-height: 1.8;
-  position: relative;
-  z-index: 1;
-  padding: 0 var(--spacing-lg);
-}
-
-.collaboration-link {
-  color: var(--color-salvia);
-  text-decoration: none;
-  font-weight: 700;
-  transition: var(--transition-smooth);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  display: inline-block;
-  padding: var(--spacing-md) var(--spacing-xl);
-  border: 2px solid var(--color-salvia);
-  margin-top: var(--spacing-md);
-  background: var(--color-white);
-  position: relative;
-  z-index: 1;
-  font-size: 1.1rem;
-}
-
-.collaboration-link:hover {
-  background: var(--color-salvia);
-  color: var(--color-white);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-}
-
-/* Modal Immagine Elegante */
-.image-modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.95);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-md);
-  backdrop-filter: blur(5px);
-}
-
-.image-modal-content {
-  position: relative;
-  max-width: 90%;
-  max-height: 90vh;
-  background: var(--color-white);
-  padding: var(--spacing-lg);
-  border: 2px solid var(--color-salvia);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-}
-
-.close-modal-btn {
-  position: absolute;
-  top: -60px;
-  right: 0;
-  background: var(--color-salvia);
-  border: none;
-  color: var(--color-white);
-  font-size: 1.5rem;
-  cursor: pointer;
-  transition: var(--transition-smooth);
-  padding: var(--spacing-sm);
-  width: 50px;
-  height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 2px solid var(--color-white);
 }
 
-.close-modal-btn:hover {
-  transform: rotate(90deg);
-  background: var(--color-azzurro);
-  color: var(--color-white);
+.wine-image:hover .wine-logo-circle {
+  transform: scale(1.05);
+  border-color: var(--color-salvia);
+  background: var(--color-white);
 }
 
-.modal-image {
-  max-width: 100%;
-  max-height: 85vh;
+.wine-logo-mini {
+  width: 70px;
+  height: 70px;
   object-fit: contain;
-  border: 1px solid var(--color-border);
+}
+/* Collaborazione Fabiana Wine Selection - TESTO NORMALE SOTTO LA FOTO */
+.collaboration-section {
+  padding: 0;
+  background: transparent;
+  border: none;
+  margin-top: var(--spacing-lg);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.collaboration-logo {
+  display: none; /* Nascondi logo se non serve */
+}
+
+.collaboration-text {
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-md);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-muted);
+  padding: 0;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.collaboration-link {
+  color: var(--color-salvia);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: 2px solid transparent;
+  margin-left: var(--spacing-xs);
+  background: transparent;
+  font-size: 1.1rem;
+  border-radius: 0;
+}
+
+.collaboration-link:hover {
+  background: transparent;
+  color: var(--color-azzurro);
+  transform: translateY(-2px);
+  box-shadow: none;
+  border-bottom: 2px solid var(--color-salvia);
+}
+
+/* Layout della sezione Wine Selection */
+.wine-selection-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxl);
+}
+
+.wine-info-section {
+  text-align: center;
+}
+
+.wine-image-section {
+  text-align: center;
+}
+
+.wine-image-wrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.collaboration-info {
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border-light);
 }
 
 /* =====================================================
-   RESPONSIVE DESIGN ELEGANTE
+   MODAL IMMAGINE INGRANDITA - STILE ELEGANTE
    ===================================================== */
 
-@media (max-width: 768px) {
+/* Overlay del modal - sfondo scuro semi-trasparente */
+.image-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  animation: fadeIn 0.3s ease-out;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+
+.image-modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Contenuto del modal */
+.image-modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  background: var(--color-white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid var(--color-border-light);
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Immagine all'interno del modal */
+.modal-image {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: linear-gradient(45deg, #f8f9fa 25%, #ffffff 25%, #ffffff 50%, #f8f9fa 50%, #f8f9fa 75%, #ffffff 75%, #ffffff);
+  background-size: 20px 20px;
+}
+
+/* Pulsante di chiusura elegante */
+.close-modal-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 45px;
+  height: 45px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--color-white);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.close-modal-btn:hover {
+  background: rgba(142, 182, 182, 0.9);
+  transform: rotate(90deg) scale(1.1);
+  color: var(--color-white);
+}
+
+/* Indicatore di zoom */
+.image-modal-content::before {
+  content: 'Click per chiudere';
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--color-white);
+  background: rgba(0, 0, 0, 0.6);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.image-modal-content:hover::before {
+  opacity: 1;
+}
+
+/* Loading spinner per immagini che caricano */
+.modal-image.loading {
+  opacity: 0.5;
+}
+
+.image-modal-content.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--color-border-light);
+  border-top-color: var(--color-salvia);
+  border-radius: 50%;
+  animation: spinner 1s linear infinite;
+  z-index: 5;
+}
+
+@keyframes spinner {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Navigazione tra immagini (se implementata in futuro) */
+.modal-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--color-white);
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+
+.modal-nav-btn:hover {
+  background: rgba(142, 182, 182, 0.9);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.modal-nav-prev {
+  left: 20px;
+}
+
+.modal-nav-next {
+  right: 20px;
+}
+
+/* Contatore immagini (es: 1/3) */
+.modal-counter {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--color-white);
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  backdrop-filter: blur(4px);
+}
+
+
+/* =====================================================
+   RESPONSIVE DESIGN COMPLETO
+   ===================================================== */
+
+@media (max-width: 2000px) {
+  .wine-logo-circle {
+    position: absolute;
+    left: -10px;
+    border-radius: 50%;
+  }
+
+  .experience-columns {
+    display: flex;
+    flex-wrap: wrap;
+    margin: calc(var(--spacing-lg) * -1);
+  }
+  
+  .experience-column {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding: var(--spacing-lg);
+  }
+  
+  /* Rimuovi bordo per layout a colonne */
+  .experience-column .experience-item:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  .experience-column:first-child .experience-item:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+}
+
+@media (max-width: 2400px) {
+  .hero-title {
+    font-size: 4rem;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro .restaurant-title-logo {
+    height: 150px;
+    width: 95px;
+    margin-left: -2px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    margin-left: 20px;
+  }
+}
+
+@media (max-width: 1400px) {
+  .hero-title {
+    font-size: 3.8rem;
+  }
+
+  .restaurant-intro .restaurant-title-main {
+    font-size: 2.5rem;
+    margin-bottom: 70px;
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro .restaurant-title-logo {
+    height: 150px;
+    width: 95px;
+    margin-left: -2px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    margin-left: 10px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero-title {
+    font-size: 3.5rem;
+  }
+  
+  .restaurant-section-title {
+    font-size: 2.5rem;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 2.5rem;
+    margin-bottom: 100px;
+  }
+  
+  .dish-card-modern {
+    max-width: 350px;
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro .restaurant-title-logo {
+    height: 150px;
+    width: 95px;
+    margin-left: -2px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    margin-left: 10px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero-title {
+    font-size: 3.2rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 150px;
+    width: 95px;
+    margin-left: -2px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    margin-left: -10px;
+    font-size: 1rem;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 2.2rem;
+    margin-bottom: 100px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 150px;
+    width: 95px;
+    margin-left: -2px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    margin-left: -5px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .restaurant-intro,
+  .bar-section-modern {
+    padding: var(--spacing-xxl) 0;
+  }
+  
+  .restaurant-intro-content,
+  .bar-section-modern .intro-content {
+    padding-right: 0;
+    margin-bottom: var(--spacing-xxl);
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro .restaurant-title-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 90px;
+    width: 140px;
+    margin-left: 0;
+    margin-bottom: 0;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    margin-left: 0;
+    margin-top: var(--spacing-sm);
+    font-size: 1.2rem;
+    letter-spacing: 2.5px;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 2.2rem;
+    margin-top: var(--spacing-md);
+    position: static;
+    transform: none;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .restaurant-section-title {
+    font-size: 2.2rem;
+  }
+  
+  .restaurant-title-main {
+    font-size: 2.2rem;
+  }
+  
+  .intro-image img {
+    height: 350px;
+  }
+  
+  .wine-selection-modern .row {
+    flex-direction: column;
+  }
+  
+  .wine-image {
+    height: 400px;
+    margin-top: var(--spacing-xl);
+  }
+  
+  .restaurant-intro .restaurant-intro-text {
+    font-size: 1.1rem;
+    max-width: 100%;
+  }
+  
+  .restaurant-intro .restaurant-title-underline {
+    width: 100px;
+    margin: var(--spacing-lg) 0;
+  }
+}
+
+@media (max-width: 912px) {
   .restaurant-hero {
     height: 80vh;
     min-height: 500px;
   }
   
   .hero-title {
-    font-size: 2.5rem;
+    font-size: 2.8rem;
   }
   
-  .hero-subtitle {
+  .hero-description {
     font-size: 1.2rem;
   }
   
@@ -1379,8 +1881,148 @@
     font-size: 2rem;
   }
   
+  /* Ristorante Intro specifico */
+  .restaurant-intro .restaurant-section-title {
+    font-size: 1.8rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 85px;
+    width: 130px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 2rem;
+  }
+  
+  .restaurant-intro .restaurant-title-underline {
+    width: 90px;
+    margin: var(--spacing-md) 0;
+  }
+
+  /* EXPERIENCE CARD MOBILE - ICONE SOPRA I TESTI MA 2 COLONNE */
+  .experience-card {
+    padding: var(--spacing-lg);
+  }
+  
+  /* Layout 2 colonne su mobile */
+  .experience-columns {
+    display: flex;
+    flex-wrap: wrap;
+    margin: calc(var(--spacing-sm) * -1);
+  }
+  
+  .experience-column {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding: var(--spacing-sm);
+  }
+  
+  /* Ogni item con icona sopra testo */
+  .experience-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--spacing-lg);
+    gap: var(--spacing-md);
+    height: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+  }
+  
+  .experience-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+  }
+  
+  .experience-icon-circle {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto var(--spacing-md);
+  }
+  
+  .experience-icon {
+    font-size: 1.8rem;
+  }
+  
+  .experience-content {
+    text-align: center;
+    width: 100%;
+  }
+  
+  .experience-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: var(--spacing-sm);
+    min-height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .experience-content p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  
+  /* Rimuovi bordi tra elementi quando sono in griglia */
+  .experience-item:not(:last-child) {
+    border-bottom: none;
+    padding-bottom: var(--spacing-lg);
+    margin-bottom: 0;
+  }
+  
+  /* Separatore verticale tra colonne */
+  .experience-column:first-child .experience-item {
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Margini tra righe */
+  .experience-column:nth-child(odd) .experience-item {
+    margin-right: var(--spacing-xs);
+  }
+  
+  .experience-column:nth-child(even) .experience-item {
+    margin-left: var(--spacing-xs);
+  }
+  
+  /* Esperienza Cena Mobile - Header */
+  .experience-title {
+    font-size: 2rem;
+  }
+  
+  .experience-subtitle {
+    font-size: 1.1rem;
+    padding: 0 var(--spacing-md);
+  }
+  
+  /* Stile mobile per bar section */
+  .bar-section-modern .restaurant-section-title .restaurant-title-accent {
+    font-size: 1rem;
+    margin-bottom: 5px;
+  }
+  
+  .bar-section-modern .restaurant-section-title .restaurant-title-main {
+    font-size: 2rem;
+  }
+  
   .intro-image img {
     height: 320px;
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro .intro-image img {
+    height: 300px;
+  }
+  
+  .restaurant-intro .intro-logo-mini {
+    width: 70px !important;
+    height: 70px !important;
   }
   
   .menu-actions {
@@ -1394,6 +2036,96 @@
     width: 100%;
     max-width: 300px;
     padding: var(--spacing-md) var(--spacing-xl);
+  }
+  
+  /* San Valentino Mobile */
+  .sanvalentino-banner {
+    padding: var(--spacing-lg);
+    margin: var(--spacing-lg) var(--spacing-md);
+    max-width: 95%;
+  }
+  
+  .sanvalentino-title {
+    font-size: 1.8rem;
+  }
+  
+  .sanvalentino-hearts {
+    font-size: 1.8rem;
+  }
+  
+  .sanvalentino-highlights {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+    padding: 0 var(--spacing-md);
+  }
+  
+  .sanvalentino-text {
+    padding: 0 var(--spacing-md);
+    font-size: 0.95rem;
+  }
+  
+  .btn-sanvalentino-download {
+    min-width: 250px;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 0.95rem;
+  }
+  
+  /* Wine Section Mobile */
+  .wine-selection-card-modern {
+    padding: var(--spacing-xl);
+  }
+  
+  .section-title-wine {
+    font-size: 2rem;
+  }
+  
+  .wine-description-modern {
+    font-size: 1.1rem;
+  }
+  
+  .wine-stats-modern {
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .stat-item-modern {
+    min-width: 120px;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .stat-number-modern {
+    font-size: 2.5rem;
+  }
+  
+  .wine-image {
+    height: 300px;
+  }
+  
+  .wine-logo-overlay {
+    width: 90px;
+    height: 90px;
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .wine-logo-mini {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .collaboration-section {
+    padding: var(--spacing-lg);
+  }
+  
+  .collaboration-text {
+    font-size: 1rem;
+    padding: 0 var(--spacing-md);
+  }
+  
+  .collaboration-link {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 0.9rem;
   }
   
   .qr-code-container {
@@ -1434,95 +2166,391 @@
     font-size: 1.3rem;
   }
   
-  .wine-stats-modern {
-    gap: var(--spacing-lg);
-  }
-  
-  .stat-item-modern {
-    min-width: 140px;
-    padding: var(--spacing-lg);
-  }
-  
-  .stat-number-modern {
-    font-size: 2.8rem;
-  }
-  
   .gallery-item {
     height: 250px;
   }
   
-  .wine-image {
-    height: 400px;
+  /* RESPONSIVE MODAL per tablet */
+  .image-modal-overlay {
+    padding: var(--spacing-md);
   }
   
-  .wine-logo-overlay {
-    width: 120px;
-    height: 120px;
-    top: 15px;
+  .image-modal-content {
+    max-width: 95vw;
+    max-height: 85vh;
+  }
+  
+  .modal-image {
+    max-height: 80vh;
+  }
+  
+  .close-modal-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    top: 12px;
+    right: 12px;
+  }
+  
+  .image-modal-content::before {
+    font-size: 0.8rem;
+    padding: 8px 16px;
+    bottom: 15px;
+  }
+  
+  .modal-nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .modal-nav-prev {
+    left: 15px;
+  }
+  
+  .modal-nav-next {
     right: 15px;
   }
   
-  .wine-logo-mini {
-    width: 90px;
-    height: 90px;
+  .modal-counter {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    bottom: 15px;
+    right: 15px;
+  }
+}
+
+@media (max-width: 850px) {
+  .hero-title {
+    font-size: 2.6rem;
   }
   
-  .collaboration-logo {
+  .restaurant-intro .restaurant-title-logo {
+    height: 80px;
     width: 120px;
-    height: 120px;
   }
   
-  /* San Valentino Mobile */
-  .sanvalentino-banner {
-    padding: var(--spacing-xl);
-    margin: var(--spacing-xl) var(--spacing-md);
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 1rem;
   }
   
-  .sanvalentino-title {
-    font-size: 2rem;
+  .restaurant-intro .restaurant-title-main {
+    font-size: 1.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
   }
   
-  .sanvalentino-hearts {
-    font-size: 2rem;
-  }
-  
-  .sanvalentino-highlights {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-sm);
-  }
-  
-  .btn-sanvalentino-download {
-    min-width: 250px;
-    padding: var(--spacing-md) var(--spacing-xl);
-  }
-  
-  .experience-title {
-    font-size: 2.2rem;
-  }
-  
-  .experience-subtitle {
+  .hero-description {
     font-size: 1.1rem;
   }
   
-  .experience-card {
-    padding: var(--spacing-xl);
+  .restaurant-section-title {
+    font-size: 1.8rem;
   }
   
-  .experience-card h3 {
+  .restaurant-title-main {
+    font-size: 1.8rem;
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro {
+    padding: var(--spacing-xl) 0;
+  }
+  
+  .restaurant-intro .restaurant-section-title {
+    font-size: 1.7rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 75px;
+    width: 110px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    margin-top: var(--spacing-xs);
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 1.8rem;
+    margin-top: var(--spacing-sm);
+  }
+  
+  .restaurant-intro .restaurant-intro-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .restaurant-intro .restaurant-title-underline {
+    width: 80px;
+    margin: var(--spacing-lg) 0;
+  }
+  
+  .intro-image img {
+    height: 280px;
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro .intro-image img {
+    height: 260px;
+  }
+  
+  .dish-card-modern {
+    max-width: 100%;
+  }
+  
+  .wine-stats-modern {
+    gap: var(--spacing-md);
+  }
+  
+  .wine-stats-modern .stat-item-modern:not(:last-child)::after {
+    display: none;
+  }
+  
+  .wine-stats-modern .stat-item-modern {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--spacing-md);
+  }
+  
+  .wine-stats-modern .stat-item-modern:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  
+  .gallery-item {
+    height: 220px;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-title {
+    font-size: 2.3rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 70px;
+    width: 100px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.9rem;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 65px;
+    width: 95px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .restaurant-hero {
+    height: 70vh;
+    min-height: 450px;
+  }
+  
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  
+  .hero-description {
+    font-size: 1rem;
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro {
+    padding: var(--spacing-lg) 0;
+  }
+  
+  .restaurant-intro-content {
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .restaurant-intro .restaurant-title-line {
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 60px;
+    width: 90px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.8rem;
+    letter-spacing: 1.2px;
+    margin-top: 0;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 1.6rem;
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .restaurant-intro .restaurant-intro-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .restaurant-intro .restaurant-title-underline {
+    width: 60px;
+    margin: var(--spacing-md) 0;
+    height: 2px;
+  }
+  
+  .restaurant-intro .intro-image img {
+    height: 230px;
+  }
+  
+  .restaurant-intro .intro-logo-mini {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  
+  .experience-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+  
+  .experience-content {
+    text-align: center;
+  }
+  
+  .experience-icon-circle {
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  /* Layout 1 colonna su mobile molto piccolo */
+  .experience-columns {
+    flex-direction: column;
+    margin: 0;
+  }
+  
+  .experience-column {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding: 0;
+  }
+  
+  .experience-column:first-child .experience-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .experience-column:nth-child(odd) .experience-item,
+  .experience-column:nth-child(even) .experience-item {
+    margin: 0;
+  }
+  
+  .experience-item:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  /* Modal per mobile piccolo */
+  .image-modal-overlay {
+    padding: var(--spacing-sm);
+  }
+  
+  .image-modal-content {
+    max-width: 98vw;
+    max-height: 80vh;
+  }
+  
+  .modal-image {
+    max-height: 75vh;
+  }
+  
+  .close-modal-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    top: 10px;
+    right: 10px;
+  }
+  
+  .image-modal-content::before {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+  }
+  
+  .modal-nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+  
+  .modal-counter {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+  }
+}
+
+@media (max-width: 540px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 55px;
+    width: 85px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.75rem;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
     font-size: 1.5rem;
   }
+}
+
+@media (max-width: 500px) {
+  .hero-title {
+    font-size: 1.9rem;
+  }
   
-  .experience-description {
-    font-size: 1rem;
+  .restaurant-intro .restaurant-title-logo {
+    height: 50px;
+    width: 80px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.7rem;
   }
 }
 
 @media (max-width: 480px) {
   .hero-title {
-    font-size: 2rem;
+    font-size: 1.8rem;
   }
   
-  .hero-subtitle {
+  .hero-description {
     font-size: 1rem;
   }
   
@@ -1534,8 +2562,67 @@
     font-size: 1.5rem;
   }
   
+  /* Ristorante Intro specifico */
+  .restaurant-intro {
+    padding: var(--spacing-md) 0;
+  }
+  
+  .restaurant-intro .restaurant-section-title {
+    font-size: 1.4rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 50px;
+    width: 75px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.7rem;
+    letter-spacing: 0.8px;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 1.4rem;
+    margin-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .restaurant-intro .restaurant-intro-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  
+  .restaurant-intro .restaurant-title-underline {
+    width: 50px;
+    margin: var(--spacing-sm) 0;
+  }
+  
+  .restaurant-intro .intro-image img {
+    height: 200px;
+  }
+  
+  .restaurant-intro .intro-logo-mini {
+    width: 50px !important;
+    height: 50px !important;
+  }
+  
+  /* Bar section mobile small */
+  .bar-section-modern .restaurant-section-title .restaurant-title-accent {
+    font-size: 0.9rem;
+  }
+  
+  .bar-section-modern .restaurant-section-title .restaurant-title-main {
+    font-size: 1.5rem;
+  }
+  
   .dish-card-modern {
     max-width: 100%;
+  }
+  
+  /* San Valentino Mobile Small */
+  .sanvalentino-banner {
+    padding: var(--spacing-md);
+    margin: var(--spacing-md) var(--spacing-sm);
   }
   
   .sanvalentino-title {
@@ -1543,21 +2630,99 @@
   }
   
   .sanvalentino-text {
-    font-size: 1rem;
+    font-size: 0.9rem;
   }
   
   .btn-sanvalentino-download {
-    min-width: 200px;
-    padding: var(--spacing-md) var(--spacing-lg);
-    font-size: 1rem;
+    min-width: 220px;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: 0.9rem;
   }
   
+  /* Esperienza Cena Mobile Small */
   .experience-title {
     font-size: 1.8rem;
   }
   
   .experience-card {
     padding: var(--spacing-lg);
+  }
+  
+  .experience-icon-circle {
+    width: 70px;
+    height: 70px;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .experience-icon {
+    font-size: 1.8rem;
+  }
+  
+  .experience-item h3 {
+    font-size: 1.3rem;
+    text-align: center;
+  }
+  
+  .experience-item p {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  
+  /* Wine Section Mobile Small */
+  .wine-selection-card-modern {
+    padding: var(--spacing-lg);
+  }
+  
+  .section-title-wine {
+    font-size: 1.8rem;
+    padding-bottom: var(--spacing-md);
+  }
+  
+  .wine-description-modern {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-xl);
+  }
+  
+  .stat-item-modern {
+    min-width: 120px;
+    padding: var(--spacing-md);
+  }
+  
+  .stat-number-modern {
+    font-size: 2.2rem;
+  }
+  
+  .stat-label-modern {
+    font-size: 0.9rem;
+  }
+  
+  .wine-image {
+    height: 300px;
+  }
+  
+  .wine-logo-overlay {
+    width: 90px;
+    height: 90px;
+    top: 10px;
+    right: 10px;
+  }
+  
+  .wine-logo-mini {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .collaboration-section {
+    padding: var(--spacing-md);
+  }
+  
+  .collaboration-text {
+    font-size: 0.95rem;
+  }
+  
+  .collaboration-link {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 0.85rem;
   }
   
   .full-menu {
@@ -1584,98 +2749,349 @@
     font-size: 1.2rem;
   }
   
-  .wine-logo-overlay {
-    width: 100px;
-    height: 100px;
+  .intro-image img {
+    height: 250px;
   }
   
-  .wine-logo-mini {
+  .gallery-item {
+    height: 180px;
+  }
+  
+  /* Modal per mobile extra piccolo */
+  .image-modal-overlay {
+    padding: 10px;
+  }
+  
+  .image-modal-content {
+    max-width: 100vw;
+    max-height: 85vh;
+    border-radius: 0;
+  }
+  
+  .modal-image {
+    max-height: 70vh;
+  }
+  
+  .close-modal-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.8);
+  }
+  
+  .image-modal-content::before {
+    display: none; /* Nascondi testo su mobile molto piccolo */
+  }
+  
+  .modal-nav-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+    background: rgba(0, 0, 0, 0.8);
+  }
+  
+  .modal-nav-prev {
+    left: 8px;
+  }
+  
+  .modal-nav-next {
+    right: 8px;
+  }
+  
+  .modal-counter {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.8);
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-title {
+    font-size: 1.7rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 45px;
     width: 70px;
-    height: 70px;
   }
   
-  .stat-item-modern {
-    min-width: 120px;
-    padding: var(--spacing-md);
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.65rem;
   }
   
-  .stat-number-modern {
-    font-size: 2.2rem;
+  .restaurant-intro .restaurant-title-main {
+    font-size: 1.3rem;
   }
   
-  .stat-label-modern {
+  .restaurant-intro .restaurant-intro-text {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-title {
+    font-size: 1.6rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 40px;
+    width: 65px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .hero-title {
+    font-size: 1.8rem;
+  }
+  
+  .hero-description {
     font-size: 0.9rem;
   }
   
-  .collaboration-section {
-    padding: var(--spacing-xl);
+  .restaurant-section-title {
+    font-size: 1.3rem;
   }
   
-  .collaboration-text {
+  .restaurant-title-main {
+    font-size: 1.3rem;
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro .restaurant-title-logo {
+    height: 40px;
+    width: 60px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.6rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 1.2rem;
+  }
+  
+  .restaurant-intro .restaurant-intro-text {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  
+  .restaurant-intro .intro-image img {
+    height: 180px;
+  }
+  
+  .restaurant-intro .intro-logo-mini {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  
+  .btn-hero,
+  .btn-view-menu-modern,
+  .btn-qr-code,
+  .btn-sanvalentino-download {
+    min-width: 200px;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: 0.9rem;
+  }
+  
+  .dish-card-modern {
+    margin: 0 -15px;
+    width: calc(100% + 30px);
+    max-width: none;
+  }
+  
+  .intro-image img {
+    height: 220px;
+  }
+  
+  .gallery-item {
+    height: 150px;
+  }
+  
+  /* Modal per iPhone SE e dispositivi molto piccoli */
+  .modal-image {
+    max-height: 65vh;
+  }
+  
+  .close-modal-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+  
+  .modal-nav-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .hero-title {
+    font-size: 1.5rem;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 35px;
+    width: 55px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.55rem;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .hero-title {
+    font-size: 1.6rem;
+  }
+  
+  .hero-description {
+    font-size: 0.85rem;
+  }
+  
+  .restaurant-section-title {
+    font-size: 1.2rem;
+  }
+  
+  .restaurant-title-main {
+    font-size: 1.2rem;
+  }
+  
+  /* Ristorante Intro specifico */
+  .restaurant-intro .restaurant-title-line {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 35px;
+    width: 50px;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    font-size: 0.5rem;
+    letter-spacing: 0.3px;
+    margin-left: 0;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
     font-size: 1rem;
   }
   
-  .collaboration-link {
-    padding: var(--spacing-sm) var(--spacing-lg);
-    font-size: 0.9rem;
+  .restaurant-intro .restaurant-intro-text {
+    font-size: 0.75rem;
+  }
+  
+  .restaurant-intro .intro-image img {
+    height: 160px;
+  }
+  
+  .btn-hero,
+  .btn-view-menu-modern,
+  .btn-qr-code,
+  .btn-sanvalentino-download {
+    min-width: 180px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+  
+  .intro-image img {
+    height: 200px;
+  }
+  
+  .gallery-item {
+    height: 130px;
+  }
+  
+  .modal-image {
+    max-height: 60vh;
   }
 }
 
 /* =====================================================
-   ANIMAZIONI EFFETTI SPECIALI
+   ORIENTAZIONE LANDSCAPE PER DISPOSITIVI MOBILI
    ===================================================== */
 
-.dish-card-modern,
-.gallery-item,
-.experience-card,
-.wine-image,
-.menu-list li {
-  animation: fadeInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  opacity: 0;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
+@media (max-height: 600px) and (orientation: landscape) {
+  .restaurant-hero {
+    height: 100vh;
+    min-height: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  
+  .hero-content {
+    padding: var(--spacing-lg) 0;
   }
-}
-
-/* Tooltip Elegante per logo Fabiana */
-.wine-logo-overlay[data-tooltip] {
-  position: relative;
-}
-
-.wine-logo-overlay[data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--color-salvia);
-  color: var(--color-white);
-  padding: var(--spacing-sm) var(--spacing-md);
-  font-size: 0.9rem;
-  white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  transition: var(--transition-smooth);
-  margin-bottom: var(--spacing-xs);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  font-weight: 600;
-  z-index: 1000;
-  pointer-events: none;
-}
-
-.wine-logo-overlay[data-tooltip]:hover::after {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(-5px);
+  
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .hero-description {
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .hero-buttons {
+    margin-top: var(--spacing-md);
+  }
+  
+  .btn-hero {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    min-width: 200px;
+  }
+  
+  /* Ristorante Intro in landscape */
+  .restaurant-intro .restaurant-title-line {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .restaurant-intro .restaurant-title-logo {
+    height: 60px;
+    width: 100px;
+    margin-left: 0;
+  }
+  
+  .restaurant-intro .restaurant-title-accent {
+    margin-left: var(--spacing-md);
+    margin-top: 0;
+  }
+  
+  .restaurant-intro .restaurant-title-main {
+    font-size: 1.6rem;
+  }
+  
+  .restaurant-intro .restaurant-intro-text {
+    font-size: 0.9rem;
+  }
+  
+  /* Modal in landscape */
+  .image-modal-overlay {
+    padding: 10px;
+  }
+  
+  .image-modal-content {
+    max-height: 90vh;
+  }
+  
+  .modal-image {
+    max-height: 85vh;
+    max-width: 90vw;
+  }
 }
 
 /* =====================================================
@@ -1707,7 +3123,7 @@
 
 /* Effetto hover per tutte le card */
 .dish-card-modern,
-.experience-card,
+.experience-item,
 .gallery-item,
 .wine-image,
 .stat-item-modern,
@@ -1716,18 +3132,10 @@
 }
 
 .dish-card-modern:hover,
-.experience-card:hover,
+.experience-item:hover,
 .gallery-item:hover,
 .wine-image:hover,
 .stat-item-modern:hover,
 .highlight-item:hover {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Gradiente personalizzato per sezioni importanti */
-.gradient-section {
-  background: linear-gradient(135deg, 
-    var(--color-azzurro) 0%, 
-    var(--color-light) 50%, 
-    var(--color-azzurro-dark) 100%);
 }
