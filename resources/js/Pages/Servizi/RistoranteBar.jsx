@@ -580,7 +580,7 @@ const RistoranteBar = () => {
                 onClick={() => handleImageClick("/images/ristorante_bar/ristorante/sala_ristorante5.jpeg")}
               >
                 <img 
-                  src="/images/ristorante_bar/ristorante/sala_ristorante2.png" 
+                  src="/images/ristorante_bar/ristorante/sala_ristorante6.jpeg" 
                   alt={translations.image_alt?.chef || "Chef al lavoro"} 
                   className="img-fluid"
                 />
