@@ -577,7 +577,7 @@ const RistoranteBar = () => {
             <div className="col-lg-6 position-relative">
               <div 
                 className="intro-image clickable-image position-relative" 
-                onClick={() => handleImageClick("/images/ristorante_bar/ristorante/sala_ristorante5.jpeg")}
+                onClick={() => handleImageClick("/images/ristorante_bar/ristorante/sala_ristorante6.jpeg")}
               >
                 <img 
                   src="/images/ristorante_bar/ristorante/sala_ristorante6.jpeg" 

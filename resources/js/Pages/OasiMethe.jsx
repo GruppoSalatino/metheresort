@@ -57,7 +57,7 @@ const OasiPage = () => {
     {
       id: 5,
       category: 'piscina',
-      url: '/images/piscina/DSC_7995.JPG', 
+      url: '/images/piscina/DSC_7995.jpg', 
       cols: 1
     },
     {
@@ -545,10 +545,6 @@ const OasiPage = () => {
                 src={getImageUrl(modalImage)}
                 alt={modalImage.alt}
                 className="modal-image"
-                onError={(e) => {
-                  console.log('Modal image failed to load, using fallback');
-                  e.target.src = modalImage.fallbackUrl || 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop';
-                }}
               />
             </div>
           </div>
