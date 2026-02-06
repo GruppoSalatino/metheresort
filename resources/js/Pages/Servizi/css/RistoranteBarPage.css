@@ -1841,41 +1841,29 @@
     margin-bottom: var(--spacing-xxl);
   }
   
-  /* Ristorante Intro specifico */
-  .restaurant-intro .restaurant-title-line {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--spacing-md);
-    margin-bottom: var(--spacing-md);
-  }
-  
   .restaurant-intro .restaurant-title-logo {
-    height: 90px;
-    width: 140px;
-    margin-left: 0;
-    margin-bottom: 0;
+    height: 150px;
+    width: 95px;
+    margin-left: -2px;
   }
   
   .restaurant-intro .restaurant-title-accent {
-    margin-left: 0;
-    margin-top: var(--spacing-sm);
     font-size: 1.2rem;
     letter-spacing: 2.5px;
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 2.2rem;
-    margin-top: var(--spacing-md);
+    font-size: 3rem;
     position: static;
     transform: none;
     margin-bottom: var(--spacing-lg);
   }
-  
-  .restaurant-section-title {
-    font-size: 2.2rem;
+
+  .restaurant-title-line {
+    margin-bottom: -100px;
   }
   
-  .restaurant-title-main {
+  .restaurant-section-title {
     font-size: 2.2rem;
   }
 
@@ -1940,21 +1928,15 @@
     padding-right: 0;
     margin-bottom: var(--spacing-xxl);
   }
-  
+
   .restaurant-title-line {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--spacing-md);
+    margin-bottom: -70px;
   }
-  
+
   .restaurant-section-title {
     font-size: 2rem;
   }
-  
-  .restaurant-title-main {
-    font-size: 2rem;
-  }
-  
+
   /* Ristorante Intro specifico */
   .restaurant-intro .restaurant-section-title {
     font-size: 1.8rem;
@@ -1971,7 +1953,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 2rem;
+    font-size: 3rem;
   }
   
   .restaurant-intro .restaurant-title-underline {
@@ -2309,7 +2291,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1.9rem;
+    font-size: 2.5rem;
   }
 }
 
@@ -2351,7 +2333,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1.8rem;
+    font-size: 2.5rem;
     margin-top: var(--spacing-sm);
   }
   
@@ -2459,11 +2441,6 @@
     margin-bottom: var(--spacing-xl);
   }
   
-  .restaurant-intro .restaurant-title-line {
-    gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-sm);
-  }
-  
   .restaurant-intro .restaurant-title-logo {
     height: 60px;
     width: 90px;
@@ -2477,14 +2454,11 @@
   
   .restaurant-intro .restaurant-title-main {
     font-size: 1.6rem;
-    margin-top: var(--spacing-md);
-    margin-bottom: var(--spacing-md);
   }
   
   .restaurant-intro .restaurant-intro-text {
     font-size: 0.95rem;
     line-height: 1.6;
-    margin-bottom: var(--spacing-md);
   }
   
   .restaurant-intro .restaurant-title-underline {
