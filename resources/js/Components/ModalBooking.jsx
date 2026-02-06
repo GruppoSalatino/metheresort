@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from "react";
 import "./css/ModalBooking.css";
 
+// Import dei file di traduzione
+import itBookingModal from "../../i18n/it/booking-modal.json";
+import enBookingModal from "../../i18n/en/booking-modal.json";
+import frBookingModal from "../../i18n/fr/booking-modal.json";
+import deBookingModal from "../../i18n/de/booking-modal.json";
+
+const translationsMap = { it: itBookingModal, en: enBookingModal, fr: frBookingModal, de: deBookingModal };
+
 // Componenti per le icone SVG
 const CalendarIcon = () => (
   <svg className="icon-calendar" viewBox="0 0 24 24">
@@ -54,22 +62,29 @@ export default function ModalBooking() {
   const [adults, setAdults] = useState(1);
   const [children, setChildren] = useState(0);
 
+  const [translations, setTranslations] = useState(translationsMap.it);
+  const [currentLocale, setCurrentLocale] = useState("it");
+
   const codice = "755767";
 
-  // Stato traduzioni
-  const [translations, setTranslations] = useState({});
+  // Cambio lingua
+  const loadTranslations = (locale) => {
+    setTranslations(translationsMap[locale] || translationsMap.it);
+    setCurrentLocale(locale);
+    // Quando cambia lingua, resetta gli stati
+    setActiveTreatment(null);
+    setActiveGallery(0);
+  };
 
-  // Aggiorna traduzioni quando cambia la lingua globalmente
   useEffect(() => {
     const handleLangChange = (e) => {
-      if (e.detail?.welcomeTranslations) {
-        setTranslations(e.detail.welcomeTranslations);
+      const locale = e.detail?.locale;
+      if (locale) {
+        loadTranslations(locale);
       }
     };
-
     window.addEventListener("languageChanged", handleLangChange);
-    return () =>
-      window.removeEventListener("languageChanged", handleLangChange);
+    return () => window.removeEventListener("languageChanged", handleLangChange);
   }, []);
 
   // Funzioni per incrementare/decrementare gli ospiti

@@ -62,19 +62,19 @@ const ResortSpa = () => {
     }
   ];
 
-  // Dati per la galleria immagini SPA
+  // Dati per la galleria immagini SPA - NUOVI NOMI E DESCRIZIONI
   const spaGalleryImages = [
     {
       src: "/images/spa/spa-ambient_1.jpeg",
-      alt: "spa_ambient_1",
-      title: translations.spa_gallery_captions?.ambient_1 || "Area Relax",
-      description: translations.spa_gallery_descriptions?.ambient_1 || "Uno spazio dedicato al completo rilassamento"
+      alt: "sauna",
+      title: translations.spa_gallery_captions?.sauna || "Sauna",
+      description: translations.spa_gallery_descriptions?.sauna || "Calore rigenerante per purificare corpo e mente"
     },
     {
       src: "/images/spa/spa-ambient_2.jpeg",
       alt: "spa_pool",
-      title: translations.spa_gallery_captions?.pool || "Piscina Termale",
-      description: translations.spa_gallery_descriptions?.pool || "Acque termali rigeneranti a 36°C"
+      title: translations.spa_gallery_captions?.pool || "Vasca Idromassaggio",
+      description: translations.spa_gallery_descriptions?.pool || "Massaggio terapeutico con getti d'acqua a diverse intensità"
     },
     {
       src: "/images/spa/spa-ambient_3.jpeg",
@@ -84,16 +84,28 @@ const ResortSpa = () => {
     },
     {
       src: "/images/spa/spa-ambient_4.jpeg",
-      alt: "sauna",
-      title: translations.spa_gallery_captions?.sauna || "Sauna Finlandese",
-      description: translations.spa_gallery_descriptions?.sauna || "Benefici del caldo secco a 90°C"
+      alt: "towels",
+      title: translations.spa_gallery_captions?.towels || "Asciugamani Profumati",
+      description: translations.spa_gallery_descriptions?.towels || "Soffici asciugamani riscaldati con essenze naturali"
     },
     {
       src: "/images/spa/spa-ambient_5.jpeg",
-      alt: "relax_area",
-      title: translations.spa_gallery_captions?.relax_area || "Angolo del Tè",
-      description: translations.spa_gallery_descriptions?.relax_area || "Infusi e tisane dopo i trattamenti"
+      alt: "spa_overview",
+      title: translations.spa_gallery_captions?.spa_overview || "Panorama della Spa",
+      description: translations.spa_gallery_descriptions?.spa_overview || "Ambiente armonioso dedicato al completo benessere"
     },
+    {
+      src: "/images/spa/tisaneria.jpeg",
+      alt: "tea_corner",
+      title: translations.spa_gallery_captions?.tea_corner || "Angolo del Tè",
+      description: translations.spa_gallery_descriptions?.tea_corner || "Selezione di infusi e tisane biologiche"
+    },
+    {
+      src: "/images/spa/tavolino.jpeg",
+      alt: "tea_table",
+      title: translations.spa_gallery_captions?.tea_table || "Tavolino Relax",
+      description: translations.spa_gallery_descriptions?.tea_table || "Delizie e bevande per completare l'esperienza di benessere"
+    }
   ];
 
   // Funzioni per il lightbox
@@ -330,14 +342,14 @@ const ResortSpa = () => {
                   <div className="spa-gallery-item-inner">
                     <img 
                       src="/images/spa/spa-ambient_1.jpeg" 
-                      alt={translations.spa_image_alt?.spa_ambient_1 || "Ambiente Spa rilassante"} 
+                      alt={translations.spa_image_alt?.sauna || "Sauna"} 
                       className="img-fluid"
                     />
                     <div className="spa-gallery-overlay">
                       <div className="spa-gallery-content">
                         <i className="bi bi-zoom-in"></i>
-                        <h4>{translations.spa_gallery_captions?.ambient_1 || "Area Relax"}</h4>
-                        <p>{translations.spa_gallery_descriptions?.ambient_1 || "Uno spazio dedicato al completo rilassamento"}</p>
+                        <h4>{translations.spa_gallery_captions?.sauna || "Sauna"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.sauna || "Calore rigenerante per purificare corpo e mente"}</p>
                       </div>
                     </div>
                   </div>
@@ -348,14 +360,14 @@ const ResortSpa = () => {
                   <div className="spa-gallery-item-inner">
                     <img 
                       src="/images/spa/spa-ambient_2.jpeg" 
-                      alt={translations.spa_image_alt?.spa_pool || "Piscina termale"} 
+                      alt={translations.spa_image_alt?.spa_pool || "Vasca idromassaggio"} 
                       className="img-fluid"
                     />
                     <div className="spa-gallery-overlay">
                       <div className="spa-gallery-content">
                         <i className="bi bi-zoom-in"></i>
-                        <h4>{translations.spa_gallery_captions?.pool || "Piscina Termale"}</h4>
-                        <p>{translations.spa_gallery_descriptions?.pool || "Acque termali rigeneranti a 36°C"}</p>
+                        <h4>{translations.spa_gallery_captions?.pool || "Vasca Idromassaggio"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.pool || "Massaggio terapeutico con getti d'acqua a diverse intensità"}</p>
                       </div>
                     </div>
                   </div>
@@ -370,7 +382,7 @@ const ResortSpa = () => {
                   <div className="spa-gallery-item-inner">
                     <img 
                       src="/images/spa/spa-ambient_3.jpeg" 
-                      alt={translations.spa_image_alt?.treatment_room || "Sala trattamenti"} 
+                      alt={translations.spa_image_alt?.treatment_room || "Sala massaggi"} 
                       className="img-fluid"
                     />
                     <div className="spa-gallery-overlay">
@@ -388,14 +400,14 @@ const ResortSpa = () => {
                   <div className="spa-gallery-item-inner">
                     <img 
                       src="/images/spa/spa-ambient_4.jpeg" 
-                      alt={translations.spa_image_alt?.sauna || "Sauna finlandese"} 
+                      alt={translations.spa_image_alt?.towels || "Asciugamani profumati"} 
                       className="img-fluid"
                     />
                     <div className="spa-gallery-overlay">
                       <div className="spa-gallery-content">
                         <i className="bi bi-zoom-in"></i>
-                        <h4>{translations.spa_gallery_captions?.sauna || "Sauna Finlandese"}</h4>
-                        <p>{translations.spa_gallery_descriptions?.sauna || "Benefici del caldo secco a 90°C"}</p>
+                        <h4>{translations.spa_gallery_captions?.towels || "Asciugamani Profumati"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.towels || "Soffici asciugamani riscaldati con essenze naturali"}</p>
                       </div>
                     </div>
                   </div>
@@ -406,14 +418,54 @@ const ResortSpa = () => {
                   <div className="spa-gallery-item-inner">
                     <img 
                       src="/images/spa/spa-ambient_5.jpeg" 
-                      alt={translations.spa_image_alt?.relax_area || "Area relax con tè"} 
+                      alt={translations.spa_image_alt?.spa_overview || "Panorama della spa"} 
                       className="img-fluid"
                     />
                     <div className="spa-gallery-overlay">
                       <div className="spa-gallery-content">
                         <i className="bi bi-zoom-in"></i>
-                        <h4>{translations.spa_gallery_captions?.relax_area || "Angolo del Tè"}</h4>
-                        <p>{translations.spa_gallery_descriptions?.relax_area || "Infusi e tisane dopo i trattamenti"}</p>
+                        <h4>{translations.spa_gallery_captions?.spa_overview || "Panorama della Spa"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.spa_overview || "Ambientw armonioso dedicato al completo benessere"}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Riga 3: 2 immagini grandi + 1 media */}
+            <div className="row mb-4">
+              <div className="col-md-6">
+                <div className="spa-gallery-item spa-large" onClick={() => openLightbox(5)}>
+                  <div className="spa-gallery-item-inner">
+                    <img 
+                      src="/images/spa/tisaneria.jpeg" 
+                      alt={translations.spa_image_alt?.tea_corner || "Angolo del tè"} 
+                      className="img-fluid"
+                    />
+                    <div className="spa-gallery-overlay">
+                      <div className="spa-gallery-content">
+                        <i className="bi bi-zoom-in"></i>
+                        <h4>{translations.spa_gallery_captions?.tea_corner || "Angolo del Tè"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.tea_corner || "Selezione di infusi e tisane biologiche"}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-6">
+                <div className="spa-gallery-item spa-large" onClick={() => openLightbox(6)}>
+                  <div className="spa-gallery-item-inner">
+                    <img 
+                      src="/images/spa/tavolino.jpeg" 
+                      alt={translations.spa_image_alt?.tea_table || "Tavolino relax"} 
+                      className="img-fluid"
+                    />
+                    <div className="spa-gallery-overlay">
+                      <div className="spa-gallery-content">
+                        <i className="bi bi-zoom-in"></i>
+                        <h4>{translations.spa_gallery_captions?.tea_table || "Tavolino Relax"}</h4>
+                        <p>{translations.spa_gallery_descriptions?.tea_table || "Delizie e bevande per completare l'esperienza di benessere"}</p>
                       </div>
                     </div>
                   </div>
@@ -427,10 +479,7 @@ const ResortSpa = () => {
         {lightboxOpen && (
           <div className="spa-lightbox-overlay" onClick={closeLightbox}>
             <div className="spa-lightbox-container" onClick={(e) => e.stopPropagation()}>
-              <button className="spa-lightbox-close" onClick={closeLightbox}>
-                <i className="bi bi-x"></i>
-              </button>
-              
+              {/* Contenitore immagine e caption */}
               <div className="spa-lightbox-content">
                 <img 
                   src={spaGalleryImages[lightboxIndex].src} 
@@ -438,12 +487,19 @@ const ResortSpa = () => {
                   className="spa-lightbox-image"
                 />
                 
-                <div className="spa-lightbox-caption">
-                  <h3>{spaGalleryImages[lightboxIndex].title}</h3>
-                  <p>{spaGalleryImages[lightboxIndex].description}</p>
+                <div className="spa-lightbox-header">
+                  <div className="spa-lightbox-caption">
+                    <h3>{spaGalleryImages[lightboxIndex].title}</h3>
+                    <p>{spaGalleryImages[lightboxIndex].description}</p>
+                  </div>
+                  
+                  <button className="spa-lightbox-close" onClick={closeLightbox}>
+                    <i className="bi bi-x-lg"></i>
+                  </button>
                 </div>
               </div>
 
+              {/* Navigation */}
               <button className="spa-lightbox-nav spa-lightbox-prev" onClick={prevImage}>
                 <i className="bi bi-chevron-left"></i>
               </button>
@@ -452,12 +508,14 @@ const ResortSpa = () => {
                 <i className="bi bi-chevron-right"></i>
               </button>
 
-              <div className="spa-lightbox-thumbnails">
+              {/* Mini thumbnails in basso */}
+              <div className="spa-lightbox-mini-thumbnails">
                 {spaGalleryImages.map((img, index) => (
                   <div 
                     key={index}
-                    className={`spa-lightbox-thumb ${lightboxIndex === index ? 'active' : ''}`}
+                    className={`spa-lightbox-mini-thumb ${lightboxIndex === index ? 'active' : ''}`}
                     onClick={() => setLightboxIndex(index)}
+                    title={img.title}
                   >
                     <img src={img.src} alt={img.alt} />
                   </div>
