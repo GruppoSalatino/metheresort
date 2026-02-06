@@ -77,22 +77,9 @@
     "year_singular": "1 anno fa",
     "year_plural": "{years} anni fa"
   },
-  "info_section": {
-    "title": "Informazioni Utili",
-    "items": [
-      {
-        "icon": "bi-calendar-check",
-        "title": "Prenotazione",
-        "text": "Per partecipare ai nostri eventi è consigliata la prenotazione anticipata, soprattutto per quelli a numero chiuso."
-      },
-      {
-        "icon": "bi-bell",
-        "title": "Aggiornamenti",
-        "text": "Iscrivi alla nostra newsletter per ricevere in anteprima tutte le novità sui prossimi eventi."
-      }
-    ],
-    "note": "Per maggiori informazioni sugli eventi o per richieste particolari, contattaci direttamente."
-  },
+ 
+  "click_for_details": "Clicca per dettagli",
+  "event_past_details": "Evento passato",
   "toast_no_date": "Questo evento non ha una data definita!",
   "toast_gallery_soon": "La galleria degli eventi passati sarà presto disponibile!",
   "toast_all_events_soon": "La galleria completa degli eventi passati sarà presto disponibile!",

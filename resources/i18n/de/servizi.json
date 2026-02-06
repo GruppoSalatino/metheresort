@@ -75,22 +75,8 @@
     "year_singular": "Vor 1 Jahr",
     "year_plural": "Vor {years} Jahren"
   },
-  "info_section": {
-    "title": "Nützliche Informationen",
-    "items": [
-      {
-        "icon": "bi-calendar-check",
-        "title": "Buchung",
-        "text": "Für unsere Veranstaltungen wird eine frühzeitige Buchung empfohlen, insbesondere für Veranstaltungen mit begrenzter Platzzahl."
-      },
-      {
-        "icon": "bi-bell",
-        "title": "Aktualisierungen",
-        "text": "Abonnieren Sie unseren Newsletter, um alle Neuigkeiten zu kommenden Veranstaltungen im Voraus zu erhalten."
-      }
-    ],
-    "note": "Für weitere Informationen zu Veranstaltungen oder besondere Anfragen kontaktieren Sie uns bitte direkt."
-  },
+  "click_for_details": "Klicken Sie hier für Details",
+  "event_past_details": "Vergangene Veranstaltung",
   "toast_no_date": "Diese Veranstaltung hat kein festgelegtes Datum!",
   "toast_gallery_soon": "Die Galerie der vergangenen Veranstaltungen wird bald verfügbar sein!",
   "toast_all_events_soon": "Die vollständige Galerie der vergangenen Veranstaltungen wird bald verfügbar sein!",

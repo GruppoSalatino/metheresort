@@ -77,22 +77,8 @@
     "year_singular": "1 year ago",
     "year_plural": "{years} years ago"
   },
-  "info_section": {
-    "title": "Useful Information",
-    "items": [
-      {
-        "icon": "bi-calendar-check",
-        "title": "Reservation",
-        "text": "To participate in our events, advance booking is recommended, especially for events with limited capacity."
-      },
-      {
-        "icon": "bi-bell",
-        "title": "Updates",
-        "text": "Subscribe to our newsletter to receive all news about upcoming events in advance."
-      }
-    ],
-    "note": "For more information about events or special requests, contact us directly."
-  },
+  "click_for_details": "Click for details",
+  "event_past_details": "Past event",
   "toast_no_date": "This event doesn't have a defined date!",
   "toast_gallery_soon": "The gallery of past events will be available soon!",
   "toast_all_events_soon": "The complete gallery of past events will be available soon!",

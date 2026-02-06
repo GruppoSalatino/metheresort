@@ -422,7 +422,7 @@ const Eventi = () => {
                       </p>
                       <button className="eventi-poster-cta">
                         <i className="bi bi-info-circle me-2"></i>
-                        Clicca per dettagli
+                        {translations.click_for_details || "Clicca per dettagli"}
                       </button>
                     </div>
                   </div>
@@ -530,7 +530,7 @@ const Eventi = () => {
                       </p>
                       <button className="eventi-poster-cta">
                         <i className="bi bi-clock-history me-2"></i>
-                        Evento passato
+                        {translations.event_past_details || "Evento passato"}
                       </button>
                     </div>
                   </div>
