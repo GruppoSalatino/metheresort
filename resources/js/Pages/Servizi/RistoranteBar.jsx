@@ -555,7 +555,7 @@ const RistoranteBar = () => {
                   {/* Riga 1: Logo + IL NOSTRO */}
                   <div className="restaurant-title-line">
                     <img
-                      src="/images/loghi/MIRR_Methe_agrirestaurant_logo_color_nopayoff.png"
+                      src="/images/loghi/MIRR_Methe_agrirestaurant_logo_nopayoff-removebg-preview.png"
                       alt="Logo Methe Resort"
                       className="restaurant-title-logo mb-5"
                     />
