@@ -1651,7 +1651,7 @@
 
 @media (max-width: 3000px) {
   .restaurant-intro .restaurant-title-main {
-    font-size: 2.5rem;
+    font-size: 3rem;
     margin-bottom: 40px;
   }
   
@@ -1707,7 +1707,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 2.5rem;
+    font-size: 3rem;
     margin-bottom: 40px;
   }
   
@@ -1736,7 +1736,7 @@
   }
 
   .restaurant-intro .restaurant-title-main {
-    font-size: 2.5rem;
+    font-size: 3rem;
     margin-bottom: 70px;
   }
   
@@ -1769,7 +1769,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 2.5rem;
+    font-size: 3rem;
     margin-bottom: 100px;
   }
   
@@ -1807,7 +1807,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 2.2rem;
+    font-size: 3rem;
     margin-bottom: 100px;
   }
 }
@@ -1883,7 +1883,6 @@
   }
   
   .wine-image {
-    height: 400px;
     margin-top: var(--spacing-xl);
   }
   
@@ -2091,7 +2090,7 @@
   .btn-qr-code {
     width: 100%;
     max-width: 300px;
-    padding: var(--spacing-md) var(--spacing-xl);
+    white-space: nowrap;
   }
   
   /* San Valentino Mobile */
@@ -2152,10 +2151,6 @@
   
   .stat-number-modern {
     font-size: 2.5rem;
-  }
-  
-  .wine-image {
-    height: 300px;
   }
   
   .wine-logo-overlay {
@@ -2291,7 +2286,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 2.5rem;
+    font-size: 3rem;
   }
 }
 
@@ -2333,7 +2328,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 2.5rem;
+    font-size: 3rem;
     margin-top: var(--spacing-sm);
   }
   
@@ -2399,7 +2394,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1.7rem;
+    font-size: 3rem;
   }
 }
 
@@ -2453,7 +2448,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1.6rem;
+    font-size: 3rem;
   }
   
   .restaurant-intro .restaurant-intro-text {
@@ -2574,7 +2569,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1.5rem;
+    font-size: 3rem;
   }
 }
 
@@ -2630,7 +2625,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1.4rem;
+    font-size: 3rem;
     margin-top: var(--spacing-sm);
     margin-bottom: var(--spacing-sm);
   }
@@ -2872,7 +2867,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1.3rem;
+    font-size: 3rem;
   }
   
   .restaurant-intro .restaurant-intro-text {
@@ -2924,7 +2919,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1.2rem;
+    font-size: 3rem;
   }
   
   .restaurant-intro .restaurant-intro-text {
@@ -2997,7 +2992,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1.1rem;
+    font-size: 3rem;
   }
 }
 
@@ -3036,7 +3031,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1rem;
+    font-size: 3rem;
   }
   
   .restaurant-intro .restaurant-intro-text {
@@ -3120,7 +3115,7 @@
   }
   
   .restaurant-intro .restaurant-title-main {
-    font-size: 1.6rem;
+    font-size: 3rem;
   }
   
   .restaurant-intro .restaurant-intro-text {
