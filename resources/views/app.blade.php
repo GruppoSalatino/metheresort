@@ -53,44 +53,6 @@
         <!-- Favicon -->
         <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}" type="image/x-icon">
         
-        <!-- Schema.org JSON-LD (molto importante per hotel/resort) -->
-        <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Hotel",
-            "name": "{{ config('app.name', 'Methe Resort') }}",
-            "description": "Resort di lusso con spa, ristoranti gourmet e sistemazioni esclusive",
-            "url": "{{ url('/') }}",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Via Esempio, 123",
-                "addressLocality": "Città",
-                "postalCode": "CAP",
-                "addressCountry": "IT"
-            },
-            "telephone": "+39-0123-456789",
-            "email": "info@metheresort.com",
-            "priceRange": "€€€€",
-            "starRating": {
-                "@type": "Rating",
-                "ratingValue": "5"
-            },
-            "amenityFeature": [
-                "Spa",
-                "Piscina",
-                "Ristorante",
-                "WiFi gratuito",
-                "Parcheggio"
-            ],
-            "image": "{{ asset('images/og-image.jpg') }}",
-            "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": "latitudine",
-                "longitude": "longitudine"
-            }
-        }
-        </script>
-        
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
