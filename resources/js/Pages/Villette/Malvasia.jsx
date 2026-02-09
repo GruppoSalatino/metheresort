@@ -30,6 +30,25 @@ const Malvasia = () => {
     currentIndex: 0 
   });
   const [currentLocale, setCurrentLocale] = useState("it");
+  
+  // Stato per il form di contatto
+  const [formData, setFormData] = useState({
+    nome: "",
+    cognome: "", // Aggiunto
+    email: "",
+    telefono: "",
+    data_inizio: "", // Aggiunto
+    data_fine: "", // Aggiunto
+    messaggio: "",
+    privacy: false,
+  });
+    
+  const [formStatus, setFormStatus] = useState({
+    submitting: false,
+    success: false,
+    error: false,
+    message: ""
+  });
 
   // Immagini galleria
   const images = [
@@ -43,6 +62,47 @@ const Malvasia = () => {
     "images/malvasia/08-thb.jpg",
     "images/malvasia/09-thb.jpg",
   ];
+
+  // Configurazione dinamica per la villetta
+  const villaConfig = {
+    name: "Malvasia",
+    slug: "malvasia",
+    heroImage: "/images/malvasia.jpg",
+    ogImage: "/images/malvasia/og.jpg",
+    endpoint: "/api/contact/malvasia" // Endpoint specifico per questa villetta
+  };
+
+  /* =========================
+     SEO CONFIG
+  ========================= */
+  const baseUrl = "http://test.metheresort.it"; 
+  const pageUrl = `${baseUrl}/villette/${villaConfig.slug}`;
+  const ogImage = `${baseUrl}${villaConfig.ogImage}`;
+
+  const seoByLocale = {
+    it: {
+      title: `Villetta ${villaConfig.name} | Methe Resort`,
+      description:
+        `Villetta ${villaConfig.name} al Methe Resort: villetta esclusiva immersa nella natura pugliese con giardino privato, comfort moderni e massima tranquillità.`
+    },
+    en: {
+      title: `${villaConfig.name} Villa | Methe Resort`,
+      description:
+        `${villaConfig.name} Villa at Methe Resort: a private villa surrounded by nature, with modern comforts and total privacy.`
+    },
+    fr: {
+      title: `Villa ${villaConfig.name} | Methe Resort`,
+      description:
+        `Villa ${villaConfig.name} au Methe Resort : villa privée entourée par la nature avec jardin et services exclusifs.`
+    },
+    de: {
+      title: `Villa ${villaConfig.name} | Methe Resort`,
+      description:
+        `Villa ${villaConfig.name} im Methe Resort: private Villa inmitten der Natur mit Garten und exklusivem Komfort.`
+    }
+  };
+
+  const seo = seoByLocale[currentLocale] || seoByLocale.it;
 
   // Calcola rotazioni per polaroid
   const getRotation = (index) => {
@@ -123,9 +183,179 @@ const Malvasia = () => {
     });
   }, []);
 
+ // Gestione input form
+  const handleInputChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
+  };
+
+  // Invia form
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    // Validazione (mantieni la tua esistente)
+    if (!formData.nome || !formData.cognome || !formData.email || !formData.messaggio || !formData.privacy) {
+      setFormStatus({
+        submitting: false,
+        success: false,
+        error: true,
+        message: translations.form_error_required || "Per favore, compila tutti i campi obbligatori e accetta la privacy policy."
+      });
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      setFormStatus({
+        submitting: false,
+        success: false,
+        error: true,
+        message: translations.form_error_email || "Per favore, inserisci un indirizzo email valido."
+      });
+      return;
+    }
+
+    setFormStatus({
+      submitting: true,
+      success: false,
+      error: false,
+      message: ""
+    });
+
+    try {
+      // MODIFICA QUI: Ottieni il token CSRF
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+      
+      // Se non trovi il token nel meta tag, prova un approccio alternativo
+      if (!csrfToken) {
+        console.warn('CSRF token non trovato nel meta tag');
+      }
+
+      const response = await fetch(villaConfig.endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'Accept-Language': currentLocale,
+          'X-Requested-With': 'XMLHttpRequest',
+          'X-CSRF-TOKEN': csrfToken || '' // Aggiungi questa riga
+        },
+        body: JSON.stringify({
+          nome: formData.nome,
+          cognome: formData.cognome,
+          email: formData.email,
+          telefono: formData.telefono || "",
+          data_inizio: formData.data_inizio || "",
+          data_fine: formData.data_fine || "",
+          messaggio: formData.messaggio,
+          privacy: formData.privacy,
+          lingua: currentLocale,
+          villa_type: villaConfig.slug,
+          subject: `Richiesta informazioni Villetta ${villaConfig.name} - ${formData.nome} ${formData.cognome}`
+        })
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setFormStatus({
+          submitting: false,
+          success: true,
+          error: false,
+          message: result.message || translations.form_success || "Grazie! La tua richiesta è stata inviata. Ti risponderemo al più presto."
+        });
+        
+        // Reset form
+        setFormData({
+          nome: "",
+          cognome: "",
+          email: "",
+          telefono: "",
+          data_inizio: "",
+          data_fine: "",
+          messaggio: "",
+          privacy: false,
+        });
+      } else {
+        throw new Error(result.message || 'Errore nell\'invio della richiesta');
+      }
+    } catch (error) {
+      console.error('Errore:', error);
+      setFormStatus({
+        submitting: false,
+        success: false,
+        error: true,
+        message: error.message || translations.form_error_server || "Si è verificato un errore. Per favore, riprova più tardi o contattaci direttamente a info@metheresort.it"
+      });
+    }
+  };
+
   return (
     <>
-      <Head title="Methe Resort - Villetta Malvasia" />
+      {/* =========================
+          SEO + SOCIAL + SCHEMA
+      ========================= */}
+      <Head>
+        <title>{seo.title}</title>
+
+        {/* SEO base */}
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={pageUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Methe Resort" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={ogImage} />
+
+        {/* Hreflang */}
+        <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
+        <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
+        <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
+        <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
+        <link rel="alternate" hrefLang="x-default" href={pageUrl} />
+
+        {/* Schema.org */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Accommodation",
+            "name": "Villetta Malvasia – Methe Resort",
+            "url": pageUrl,
+            "image": ogImage,
+            "description": seo.description,
+            "containedInPlace": {
+              "@type": "Hotel",
+              "name": "Methe Resort",
+              "url": baseUrl
+            },
+            "amenityFeature": [
+              { "@type": "LocationFeatureSpecification", "name": "Giardino privato", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Aria condizionata", "value": true }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "IT"
+            }
+          })}
+        </script>
+      </Head>
+
+      {/* =========================
+          CONTENUTO PAGINA
+      ========================= */}
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
@@ -191,7 +421,7 @@ const Malvasia = () => {
             {/* CARD 2 - Con margini ridotti */}
             <div className="col-md-6 col-lg-4">
               <div className="villetta-card text-center h-100 d-flex flex-column">
-                <div className="card-icon mb-2"> {/* Ridotto da mb-3 a mb-2 */}
+                <div className="card-icon mb-2">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="50"
@@ -207,13 +437,13 @@ const Malvasia = () => {
                     <path d="M6.493 12.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.3 1.3 0 0 0-.37.265.3.3 0 0 0-.052.075l-.001.004-.004.01V14l.002.008.016.033a.6.6 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.6.6 0 0 0 .146-.15l.015-.033L12 14v-.004a.3.3 0 0 0-.057-.09 1.3 1.3 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465s-2.462-.172-3.34-.465c-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411" />
                   </svg>
                 </div>
-                <h4 className="card-title mb-3"> {/* Aggiunto mb-3 per consistenza */}
+                <h4 className="card-title mb-3">
                   {translations.malvasia_card2_title}
                 </h4>
-                <div className="card-text mt-auto"> {/* mt-auto per spingere il contenuto verso l'alto */}
+                <div className="card-text mt-auto">
                   <ul className="list-unstyled mb-0">
                     {Array.from({ length: 7 }, (_, i) => (
-                      <li key={i} className="py-1"> {/* Cambiato da mb-1 a py-1 per spazi uniformi */}
+                      <li key={i} className="py-1">
                         • {translations[`malvasia_card2_item${i + 1}`] || 
                           ["Wi-Fi gratuito", "Aria condizionata", "TV satellitare", 
                           "Cucina attrezzata", "Bagno privato", "Terrazzo", 
@@ -416,6 +646,225 @@ const Malvasia = () => {
             </div>
           </div>
         )}
+      </section>
+
+      {/* FORM DI CONTATTO PER INFORMAZIONI */}
+      <section className="py-5 bg-light">
+        <div className="container">
+          <div className="row justify-content-center">
+            <div className="col-lg-10">
+              <div className="contact-form-wrapper p-4 p-lg-5 bg-white shadow-sm rounded-3">
+                <div className="text-center mb-5">
+                  <h2 className="villette-title mb-3">
+                    {translations.contact_form_title || `Richiedi informazioni sulla Villetta ${villaConfig.name}`}
+                  </h2>
+                  <div className="villette-lines mx-auto mb-3">
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <p className="villette-subtitle mb-0">
+                    {translations.contact_form_subtitle || "Compila il modulo per ricevere maggiori dettagli, disponibilità e prezzi."}
+                  </p>
+                </div>
+
+                {/* Messaggio di stato */}
+                {formStatus.message && (
+                  <div className={`alert ${formStatus.success ? 'alert-success' : 'alert-danger'} mb-4`}>
+                    {formStatus.message}
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="villette-contact-form">
+                  <div className="row g-4">
+                    {/* Nome */}
+                    <div className="col-md-6">
+                      <div className="form-group">
+                        <label htmlFor="nome" className="form-label small text-muted mb-2">
+                          {translations.contact_form_name || "Nome"} *
+                        </label>
+                        <input
+                          type="text"
+                          id="nome"
+                          name="nome"
+                          value={formData.nome}
+                          onChange={handleInputChange}
+                          className="form-control form-control-lg border-secondary"
+                          placeholder={translations.contact_form_name_placeholder || "Il tuo nome"}
+                          required
+                          disabled={formStatus.submitting}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Cognome */}
+                    <div className="col-md-6">
+                      <div className="form-group">
+                        <label htmlFor="cognome" className="form-label small text-muted mb-2">
+                          {translations.contact_form_surname || "Cognome"} *
+                        </label>
+                        <input
+                          type="text"
+                          id="cognome"
+                          name="cognome"
+                          value={formData.cognome}
+                          onChange={handleInputChange}
+                          className="form-control form-control-lg border-secondary"
+                          placeholder={translations.contact_form_surname_placeholder || "Il tuo cognome"}
+                          required
+                          disabled={formStatus.submitting}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Email */}
+                    <div className="col-md-6">
+                      <div className="form-group">
+                        <label htmlFor="email" className="form-label small text-muted mb-2">
+                          {translations.contact_form_email || "Email"} *
+                        </label>
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          className="form-control form-control-lg border-secondary"
+                          placeholder={translations.contact_form_email_placeholder || "tua@email.com"}
+                          required
+                          disabled={formStatus.submitting}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Telefono */}
+                    <div className="col-md-6">
+                      <div className="form-group">
+                        <label htmlFor="telefono" className="form-label small text-muted mb-2">
+                          {translations.contact_form_phone || "Telefono"} (opzionale)
+                        </label>
+                        <input
+                          type="tel"
+                          id="telefono"
+                          name="telefono"
+                          value={formData.telefono}
+                          onChange={handleInputChange}
+                          className="form-control form-control-lg border-secondary"
+                          placeholder={translations.contact_form_phone_placeholder || "Il tuo numero di telefono"}
+                          disabled={formStatus.submitting}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Richiedi Disponibilità - Data Inizio */}
+                    <div className="col-md-6">
+                      <div className="form-group">
+                        <label htmlFor="data_inizio" className="form-label small text-muted mb-2">
+                          {translations.contact_form_checkin || "Data di check-in desiderata"} (opzionale)
+                        </label>
+                        <input
+                          type="date"
+                          id="data_inizio"
+                          name="data_inizio"
+                          value={formData.data_inizio}
+                          onChange={handleInputChange}
+                          className="form-control form-control-lg border-secondary"
+                          min={new Date().toISOString().split('T')[0]}
+                          disabled={formStatus.submitting}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Richiedi Disponibilità - Data Fine */}
+                    <div className="col-md-6">
+                      <div className="form-group">
+                        <label htmlFor="data_fine" className="form-label small text-muted mb-2">
+                          {translations.contact_form_checkout || "Data di check-out desiderata"} (opzionale)
+                        </label>
+                        <input
+                          type="date"
+                          id="data_fine"
+                          name="data_fine"
+                          value={formData.data_fine}
+                          onChange={handleInputChange}
+                          className="form-control form-control-lg border-secondary"
+                          min={formData.data_inizio || new Date().toISOString().split('T')[0]}
+                          disabled={formStatus.submitting}
+                        />
+                      </div>
+                    </div>
+
+
+                    {/* Messaggio */}
+                    <div className="col-12">
+                      <div className="form-group">
+                        <label htmlFor="messaggio" className="form-label small text-muted mb-2">
+                          {translations.contact_form_message || "Il tuo messaggio"} *
+                        </label>
+                        <textarea
+                          id="messaggio"
+                          name="messaggio"
+                          value={formData.messaggio}
+                          onChange={handleInputChange}
+                          className="form-control form-control-lg border-secondary"
+                          rows="5"
+                          placeholder={translations.contact_form_message_placeholder || "Desidero informazioni su disponibilità, prezzi, servizi... Specifica il numero di ospiti e eventuali esigenze particolari."}
+                          required
+                          disabled={formStatus.submitting}
+                        ></textarea>
+                      </div>
+                    </div>
+
+                    {/* Privacy */}
+                    <div className="col-12 mt-3">
+                      <div className="form-check">
+                        <input
+                          type="checkbox"
+                          id="privacy"
+                          name="privacy"
+                          checked={formData.privacy}
+                          onChange={handleInputChange}
+                          className="form-check-input"
+                          required
+                          disabled={formStatus.submitting}
+                        />
+                        <label htmlFor="privacy" className="form-check-label small ms-2">
+                          {translations.contact_form_privacy || 
+                            "Acconsento al trattamento dei miei dati personali per la gestione della richiesta di informazioni."} *
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Bottone invio */}
+                    <div className="col-12 text-center mt-4">
+                      <button
+                        type="submit"
+                        className="btn btn-primary btn-lg px-5 py-3"
+                        disabled={formStatus.submitting}
+                      >
+                        {formStatus.submitting ? (
+                          <>
+                            <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                            {translations.contact_form_sending || "Invio in corso..."}
+                          </>
+                        ) : (
+                          translations.contact_form_button || "Richiedi informazioni e disponibilità"
+                        )}
+                      </button>
+                    </div>
+
+                    {/* Nota */}
+                    <div className="col-12 text-center">
+                      <p className="small text-muted mt-3 mb-0">
+                        {translations.contact_form_note || 
+                          "I campi contrassegnati con * sono obbligatori. Ti risponderemo entro 24 ore."}
+                      </p>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
       
       <Footer />

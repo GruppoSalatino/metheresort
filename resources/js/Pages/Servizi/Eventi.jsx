@@ -56,6 +56,35 @@ const Eventi = () => {
     
     return <span className={className}>{translatedText || text}</span>;
   };
+
+  /* =========================
+    SEO CONFIG – EVENTI
+  ========================= */
+  const baseUrl = "http://test.metheresort.it";
+  const pageUrl = `${baseUrl}/eventi`;
+  const ogImage = `${baseUrl}/images/home/home-1-thb.jpg`; // Puoi sostituire con immagine evento principale o hero
+
+  const seoByLocale = {
+    it: {
+      title: "Eventi | Methe Resort",
+      description: "Scopri tutti gli eventi del Methe Resort: concerti, matrimoni, degustazioni, workshop e molto altro."
+    },
+    en: {
+      title: "Events | Methe Resort",
+      description: "Discover all Methe Resort events: concerts, weddings, tastings, workshops, and more."
+    },
+    fr: {
+      title: "Événements | Methe Resort",
+      description: "Découvrez tous les événements du Methe Resort : concerts, mariages, dégustations, ateliers et plus encore."
+    },
+    de: {
+      title: "Events | Methe Resort",
+      description: "Entdecken Sie alle Methe Resort Veranstaltungen: Konzerte, Hochzeiten, Verkostungen, Workshops und mehr."
+    }
+  };
+
+  const seo = seoByLocale[currentLocale] || seoByLocale.it;
+
   
   // Funzione per ottenere la data di oggi (gennaio 2026)
   const getToday = () => {
@@ -374,7 +403,83 @@ const Eventi = () => {
 
   return (
     <div className="eventi-page">
-      <Head title="Methe Resort - Eventi" />
+      <Head>
+        <title>{seo.title}</title>
+
+        {/* SEO base */}
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={pageUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Methe Resort" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={ogImage} />
+
+        {/* Hreflang */}
+        <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
+        <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
+        <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
+        <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
+        <link rel="alternate" hrefLang="x-default" href={pageUrl} />
+
+        {/* Schema.org - Organization + Eventi */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Methe Resort",
+            "url": baseUrl,
+            "logo": `${baseUrl}/images/logo/logo.png`,
+            "sameAs": [
+              "https://www.facebook.com/metheresort",
+              "https://www.instagram.com/metheresort"
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+39 327 375 2236",
+                "contactType": "customer service",
+                "areaServed": "IT",
+                "availableLanguage": ["Italian", "English", "French", "German"]
+              },
+              {
+                "@type": "ContactPoint",
+                "email": "info@metheresort.com",
+                "contactType": "customer service"
+              }
+            ],
+            "event": events.map(event => ({
+              "@type": "Event",
+              "name": event.title || "Evento Methe Resort",
+              "startDate": event.date || "2026-01-01T20:00:00",
+              "endDate": event.date || "2026-01-01T23:00:00",
+              "description": event.description || "",
+              "location": {
+                "@type": "Place",
+                "name": event.location || "Methe Resort",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "Via Enrico Galvaligi",
+                  "addressLocality": "Lizzano",
+                  "postalCode": "74020",
+                  "addressCountry": "IT"
+                }
+              },
+              "image": event.image_url || event.poster_url || `${baseUrl}/images/placeholder-event.jpg`,
+              "eventStatus": "https://schema.org/EventScheduled"
+            }))
+          })}
+        </script>
+      </Head>
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />

@@ -406,6 +406,90 @@ body {
 }
 
 /* ============================
+   FORM DI CONTATTO VILLETTA
+============================ */
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+.contact-form-wrapper {
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.contact-form-wrapper:hover {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08) !important;
+}
+
+.villette-contact-form .form-control {
+    background-color: #fdfdfd;
+    border: 1px solid #e9ecef;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.villette-contact-form .form-control:focus {
+    background-color: #ffffff;
+    border-color: var(--color-azzurro);
+    box-shadow: 0 0 0 0.25rem rgba(142, 182, 182, 0.25);
+    transform: translateY(-2px);
+}
+
+.villette-contact-form .form-control-lg {
+    font-size: 1rem;
+}
+
+.villette-contact-form label {
+    font-weight: 500;
+    color: #495057;
+}
+
+.villette-contact-form .form-check-input {
+    width: 1.1em;
+    height: 1.1em;
+    margin-top: 0.25em;
+}
+
+.villette-contact-form .form-check-input:checked {
+    background-color: var(--color-azzurro);
+    border-color: var(--color-azzurro);
+}
+
+.villette-contact-form .form-check-input:focus {
+    border-color: var(--color-azzurro);
+    box-shadow: 0 0 0 0.25rem rgba(142, 182, 182, 0.25);
+}
+
+.villette-contact-form .btn-primary {
+    background-color: var(--color-azzurro);
+    border-color: var(--color-azzurro);
+    padding: 1rem 2.5rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.villette-contact-form .btn-primary:hover {
+    background-color: var(--color-azzurro-dark);
+    border-color: var(--color-azzurro-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(142, 182, 182, 0.3);
+}
+
+.villette-contact-form .btn-primary:disabled {
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+}
+
+.villette-contact-form .alert {
+    border-radius: 8px;
+    border: none;
+    padding: 1rem 1.5rem;
+}
+
+/* ============================
    RESPONSIVE
 ============================ */
 @media (max-width: 1200px) {

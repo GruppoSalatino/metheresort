@@ -187,6 +187,34 @@ const OasiPage = () => {
     }
   ];
 
+  /* =========================
+    SEO CONFIG – OASI METHE
+  ========================= */
+  const baseUrl = "http://test.metheresort.it";
+  const pageUrl = `${baseUrl}/oasi-methe`;
+  const ogImage = `${baseUrl}/images/home/home-1-thb.jpg`;
+
+  const seoByLocale = {
+    it: {
+      title: "L'Oasi Methe | Methe Resort",
+      description: "Scopri L'Oasi Methe al Methe Resort: piscina, giardino, vigneto e relax immerso nella natura pugliese."
+    },
+    en: {
+      title: "Oasi Methe | Methe Resort",
+      description: "Discover Oasi Methe at Methe Resort: pool, garden, vineyard and total relaxation in the heart of Puglia."
+    },
+    fr: {
+      title: "Oasi Methe | Methe Resort",
+      description: "Découvrez Oasi Methe au Methe Resort : piscine, jardin, vignoble et détente au cœur de la nature des Pouilles."
+    },
+    de: {
+      title: "Oasi Methe | Methe Resort",
+      description: "Entdecken Sie Oasi Methe im Methe Resort: Pool, Garten, Weinberg und Entspannung im Herzen Apuliens."
+    }
+  };
+
+  const seo = seoByLocale[currentLocale] || seoByLocale.it;
+
   // SCROLL AUTOMATICO ALL'INIZIO
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -301,7 +329,61 @@ const OasiPage = () => {
 
   return (
     <div className="oasi-page">
-      <Head title="L'Oasi Methe - Methe Agriresort" />
+      <Head>
+        <title>{seo.title}</title>
+
+        {/* SEO base */}
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={pageUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Methe Resort" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={ogImage} />
+
+        {/* Hreflang */}
+        <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
+        <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
+        <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
+        <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
+        <link rel="alternate" hrefLang="x-default" href={pageUrl} />
+
+        {/* Schema.org */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "TouristAttraction",
+            "name": "L'Oasi Methe – Methe Agriresort",
+            "url": pageUrl,
+            "image": ogImage,
+            "description": seo.description,
+            "containedInPlace": {
+              "@type": "Hotel",
+              "name": "Methe Resort",
+              "url": baseUrl
+            },
+            "amenityFeature": [
+              { "@type": "LocationFeatureSpecification", "name": "Giardino", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Piscina", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Vigneto", "value": true },
+              { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "IT"
+            }
+          })}
+        </script>
+      </Head>
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />

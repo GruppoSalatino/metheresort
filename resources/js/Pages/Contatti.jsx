@@ -27,12 +27,55 @@ const ContattiPage = () => {
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
   
+  // Stati per il modulo di contatto
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: '',
+    message: '',
+    privacy: false
+  });
+  
+  const [formErrors, setFormErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  
   const phoneNumber = "+39 327 375 2236";
   const tooltipRef = useRef(null);
   const copyButtonRef = useRef(null);
   const copyTimeoutRef = useRef(null);
 
   const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.204930135521!2d17.442302!3d40.3971082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1346e59b686ecb9b%3A0xb21dad938396c047!2sMETHE%20Resort!5e0!3m2!1sit!2sit!4v1628686786784!5m2!1sit!2sit";
+
+  /* =========================
+    SEO CONFIG – CONTATTI
+  ========================= */
+  const baseUrl = "http://test.metheresort.it";
+  const pageUrl = `${baseUrl}/contatti`;
+  const ogImage = `${baseUrl}/images/home/home-1-thb.jpg`;
+
+  const seoByLocale = {
+    it: {
+      title: "Contatti | Methe Resort",
+      description: "Contatta il Methe Resort: trova informazioni su numeri, email, indirizzo, come raggiungerci e orari della reception."
+    },
+    en: {
+      title: "Contact | Methe Resort",
+      description: "Contact Methe Resort: find phone numbers, email, address, directions, and reception hours."
+    },
+    fr: {
+      title: "Contact | Methe Resort",
+      description: "Contactez le Methe Resort : numéros, email, adresse, itinéraire et horaires de la réception."
+    },
+    de: {
+      title: "Kontakt | Methe Resort",
+      description: "Kontaktieren Sie das Methe Resort: Telefonnummern, E-Mail, Adresse, Anfahrt und Rezeptionszeiten."
+    }
+  };
+
+  const seo = seoByLocale[currentLocale] || seoByLocale.it;
 
   // SCROLL AUTOMATICO ALL'INIZIO
   useEffect(() => {
@@ -141,43 +184,38 @@ const ContattiPage = () => {
     };
   }, []);
 
-  // FUNZIONE PER APRIRE/CHIUDERE TOOLTIP (UNIFICATA)
+  // FUNZIONE PER APRIRE/CHIUDERE TOOLTIP
   const handleCallButtonClick = (e) => {
     e.preventDefault();
-    e.stopPropagation(); // Ferma la propagazione
+    e.stopPropagation();
     setShowPhoneTooltip(!showPhoneTooltip);
     setPhoneCopied(false);
     setCopySuccess('');
   };
 
-  // FUNZIONE PER CHIAMARE IL NUMERO (UNIFICATA)
+  // FUNZIONE PER CHIAMARE IL NUMERO
   const handleCallAction = (e) => {
     e.preventDefault();
     e.stopPropagation();
     
-    // Usa il protocollo tel: per avviare la chiamata
     window.location.href = `tel:${phoneNumber}`;
     
-    // Chiudi il tooltip dopo l'azione
     setTimeout(() => {
       setShowPhoneTooltip(false);
     }, 500);
   };
 
-  // FUNZIONE COPIA NUMERO UNIFICATA
+  // FUNZIONE COPIA NUMERO
   const copyPhoneNumber = async (e) => {
     e.preventDefault();
-    e.stopPropagation(); // IMPORTANTE: ferma la propagazione dell'evento
+    e.stopPropagation();
     
     try {
-      // Metodo moderno con Clipboard API
       if (navigator.clipboard && window.isSecureContext) {
-        // Usa Clipboard API solo su HTTPS
         await navigator.clipboard.writeText(phoneNumber);
         setPhoneCopied(true);
         setCopySuccess(translations.alertCopyNumberSuccess || 'Numero copiato con successo!');
         
-        // Reset dopo 2 secondi
         if (copyTimeoutRef.current) {
           clearTimeout(copyTimeoutRef.current);
         }
@@ -188,7 +226,6 @@ const ContattiPage = () => {
         }, 2000);
         
       } else {
-        // Metodo fallback per HTTP o browser vecchi
         const textArea = document.createElement('textarea');
         textArea.value = phoneNumber;
         textArea.style.position = 'fixed';
@@ -207,7 +244,6 @@ const ContattiPage = () => {
             throw new Error('Copy command failed');
           }
           
-          // Reset dopo 2 secondi
           if (copyTimeoutRef.current) {
             clearTimeout(copyTimeoutRef.current);
           }
@@ -221,7 +257,6 @@ const ContattiPage = () => {
           console.error('Fallback copy failed:', err);
           setCopySuccess(translations.copyManual || 'Seleziona e copia manualmente');
           
-          // Seleziona il testo per facilitare la copia manuale
           const phoneSpan = document.querySelector('.phone-number-display span');
           if (phoneSpan) {
             const range = document.createRange();
@@ -240,24 +275,20 @@ const ContattiPage = () => {
     }
   };
 
-  // FUNZIONE PER CLICK OUTSIDE UNIFICATA
+  // FUNZIONE PER CLICK OUTSIDE
   const handleClickOutside = (event) => {
-    // Non chiudere se si clicca sul bottone "Copia"
     if (copyButtonRef.current && copyButtonRef.current.contains(event.target)) {
       return;
     }
     
-    // Non chiudere se si clicca sul bottone "Chiama" dentro il tooltip
     if (event.target.closest('.phone-tooltip .btn')) {
       return;
     }
     
-    // Non chiudere se si clicca sul bottone CTA principale
     if (event.target.closest('.contatti-cta-btn') || event.target.closest('.contatti-cta-btn')) {
       return;
     }
     
-    // Chiudi solo se si clicca veramente fuori
     if (tooltipRef.current && !tooltipRef.current.contains(event.target)) {
       setShowPhoneTooltip(false);
       setPhoneCopied(false);
@@ -265,10 +296,9 @@ const ContattiPage = () => {
     }
   };
 
-  // Aggiungi listener per click esterno - UNIFICATO
+  // Aggiungi listener per click esterno
   useEffect(() => {
     if (showPhoneTooltip) {
-      // Usa un timeout per evitare che il click si propaghi immediatamente
       setTimeout(() => {
         document.addEventListener('click', handleClickOutside);
       }, 100);
@@ -289,6 +319,86 @@ const ContattiPage = () => {
       }
     };
   }, []);
+
+  // FUNZIONI PER IL MODULO DI CONTATTO
+  const handleInputChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
+    
+    // Clear error when user starts typing
+    if (formErrors[name]) {
+      setFormErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
+  };
+
+  const validateForm = () => {
+    const errors = {};
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^[+]?[\d\s\-()]{8,20}$/;
+
+    if (!formData.name.trim()) errors.name = translations.formNameRequired || 'Il nome è obbligatorio';
+    if (!formData.email.trim()) {
+      errors.email = translations.formEmailRequired || 'L\'email è obbligatoria';
+    } else if (!emailRegex.test(formData.email)) {
+      errors.email = translations.formEmailInvalid || 'Email non valida';
+    }
+    if (formData.phone && !phoneRegex.test(formData.phone.replace(/\s/g, ''))) {
+      errors.phone = translations.formPhoneInvalid || 'Numero di telefono non valido';
+    }
+    if (!formData.subject.trim()) errors.subject = translations.formSubjectRequired || 'L\'oggetto è obbligatorio';
+    if (!formData.message.trim()) errors.message = translations.formMessageRequired || 'Il messaggio è obbligatorio';
+    if (!formData.privacy) errors.privacy = translations.formPrivacyRequired || 'Devi accettare la privacy policy';
+
+    return errors;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    const errors = validateForm();
+    if (Object.keys(errors).length > 0) {
+      setFormErrors(errors);
+      return;
+    }
+    
+    setIsSubmitting(true);
+    setSubmitError('');
+    
+    try {
+      // Simulazione invio form (sostituisci con la tua API reale)
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      // Qui dovresti fare la chiamata API reale
+      // await axios.post('/api/contact', formData);
+      
+      setSubmitSuccess(true);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        subject: '',
+        message: '',
+        privacy: false
+      });
+      
+      // Reset success message after 5 seconds
+      setTimeout(() => {
+        setSubmitSuccess(false);
+      }, 5000);
+      
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      setSubmitError(translations.formSubmitError || 'Errore durante l\'invio del messaggio. Riprova.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const contactInfo = [
     {
@@ -319,37 +429,66 @@ const ContattiPage = () => {
           type: "whatsapp"
         }
       ]
-    },
-    {
-      title: translations.howToReachTitle,
-      items: [
-        {
-          icon: "fas fa-map-marker-alt",
-          title: translations.addressTitle,
-          content: translations.address
-        },
-        {
-          icon: "fas fa-car",
-          title: translations.byCarTitle,
-          content: translations.byCarDescription
-        },
-        {
-          icon: "fas fa-plane",
-          title: translations.byPlaneTitle,
-          content: translations.byPlaneDescription
-        },
-        {
-          icon: "fas fa-train",
-          title: translations.byTrainTitle,
-          content: translations.byTrainDescription
-        }
-      ]
     }
   ];
 
   return (
     <div className="contatti-page">
-      <Head title="Contatti - Methe Resort" /> 
+      <Head>
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={pageUrl} />
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Methe Resort" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={ogImage} />
+        <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
+        <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
+        <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
+        <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
+        <link rel="alternate" hrefLang="x-default" href={pageUrl} />
+
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Methe Resort",
+            "url": baseUrl,
+            "logo": `${baseUrl}/images/logo/logo.png`,
+            "sameAs": [
+              "https://www.facebook.com/metheresort",
+              "https://www.instagram.com/metheresort"
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+39 327 375 2236",
+                "contactType": "customer service",
+                "areaServed": "IT",
+                "availableLanguage": ["Italian", "English", "French", "German"]
+              },
+              {
+                "@type": "ContactPoint",
+                "email": "info@metheresort.com",
+                "contactType": "customer service"
+              }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Via Enrico Galvaligi",
+              "addressLocality": "Lizzano",
+              "postalCode": "74020",
+              "addressCountry": "IT"
+            }
+          })}
+        </script>
+      </Head>
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
@@ -377,7 +516,7 @@ const ContattiPage = () => {
         </div>
       </section>
 
-      {/* Informazioni Utili */}
+      {/* Informazioni Utili e Form Contatti */}
       <section className="contatti-info-section py-5">
         <div className="container">
           <div className="row justify-content-center mb-5">
@@ -388,39 +527,201 @@ const ContattiPage = () => {
           </div>
 
           <div className="row">
-            {contactInfo.map((section, index) => (
-              <div key={index} className="col-lg-6 mb-4">
-                <div className="contatti-info-card">
-                  <h3 className="contatti-card-title">
-                    <i className="fas fa-info-circle me-2"></i>
-                    {section.title}
-                  </h3>
-                  <div className="contatti-card-content">
-                    {section.items.map((item, itemIndex) => (
-                      <div key={itemIndex} className="contatti-info-item">
-                        <div className="contatti-info-icon">
-                          <i className={item.icon}></i>
-                        </div>
-                        <div className="contatti-info-details">
-                          <h4>{item.title}</h4>
-                          <p>{item.content}</p>
-                          {item.type === "whatsapp" && (
-                            <a 
-                              href={`https://wa.me/393273752236`} 
-                              target="_blank" 
-                              rel="noopener noreferrer"
-                              className="contatti-whatsapp-link"
-                            >
-                              <i className="fab fa-whatsapp me-1"></i> {translations.writeOnWhatsapp}
-                            </a>
-                          )}
-                        </div>
+            {/* Colonna Informazioni Contatti */}
+            <div className="col-lg-6 mb-4">
+              <div className="contatti-info-card">
+                <h3 className="contatti-card-title">
+                  <i className="fas fa-info-circle me-2"></i>
+                  {translations.contactInfoTitle}
+                </h3>
+                <div className="contatti-card-content">
+                  {contactInfo[0].items.map((item, itemIndex) => (
+                    <div key={itemIndex} className="contatti-info-item">
+                      <div className="contatti-info-icon">
+                        <i className={item.icon}></i>
                       </div>
-                    ))}
-                  </div>
+                      <div className="contatti-info-details">
+                        <h4>{item.title}</h4>
+                        <p>{item.content}</p>
+                        {item.type === "whatsapp" && (
+                          <a 
+                            href={`https://wa.me/393273752236`} 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="contatti-whatsapp-link"
+                          >
+                            <i className="fab fa-whatsapp me-1"></i> {translations.writeOnWhatsapp}
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
+            </div>
+
+            {/* Colonna Form Contattaci */}
+            <div className="col-lg-6 mb-4">
+              <div className="contatti-form-card">
+                <h3 className="contatti-card-title">
+                  <i className="fas fa-envelope me-2"></i>
+                  {translations.contactUsTitle || "Contattaci"}
+                </h3>
+                <p className="contatti-form-subtitle mb-4">
+                  {translations.contactFormSubtitle || "Compila il modulo per inviarci un messaggio. Ti risponderemo il prima possibile."}
+                </p>
+                
+                {submitSuccess ? (
+                  <div className="alert alert-success">
+                    <i className="fas fa-check-circle me-2"></i>
+                    {translations.formSuccessMessage || "Grazie per il tuo messaggio! Ti risponderemo al più presto."}
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="contatti-form">
+                    <div className="row">
+                      <div className="col-md-6 mb-3">
+                        <label className="form-label">
+                          {translations.formNameLabel || "Nome e Cognome"} *
+                        </label>
+                        <input
+                          type="text"
+                          name="name"
+                          className={`form-control ${formErrors.name ? 'is-invalid' : ''}`}
+                          value={formData.name}
+                          onChange={handleInputChange}
+                          placeholder={translations.formNamePlaceholder || "Il tuo nome e cognome"}
+                        />
+                        {formErrors.name && (
+                          <div className="invalid-feedback">{formErrors.name}</div>
+                        )}
+                      </div>
+                      
+                      <div className="col-md-6 mb-3">
+                        <label className="form-label">
+                          {translations.formEmailLabel || "Email"} *
+                        </label>
+                        <input
+                          type="email"
+                          name="email"
+                          className={`form-control ${formErrors.email ? 'is-invalid' : ''}`}
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          placeholder={translations.formEmailPlaceholder || "tua.email@esempio.com"}
+                        />
+                        {formErrors.email && (
+                          <div className="invalid-feedback">{formErrors.email}</div>
+                        )}
+                      </div>
+                    </div>
+                    
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translations.formPhoneLabel || "Telefono"}
+                      </label>
+                      <input
+                        type="tel"
+                        name="phone"
+                        className={`form-control ${formErrors.phone ? 'is-invalid' : ''}`}
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        placeholder={translations.formPhonePlaceholder || "+39 123 456 7890"}
+                      />
+                      {formErrors.phone && (
+                        <div className="invalid-feedback">{formErrors.phone}</div>
+                      )}
+                    </div>
+                    
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translations.formSubjectLabel || "Oggetto"} *
+                      </label>
+                      <select
+                        name="subject"
+                        className={`form-control ${formErrors.subject ? 'is-invalid' : ''}`}
+                        value={formData.subject}
+                        onChange={handleInputChange}
+                      >
+                        <option value="">{translations.formSubjectPlaceholder || "Seleziona un oggetto"}</option>
+                        <option value="prenotazione">{translations.formSubjectBooking || "Prenotazione"}</option>
+                        <option value="informazioni">{translations.formSubjectInfo || "Informazioni"}</option>
+                        <option value="gruppi">{translations.formSubjectGroups || "Gruppi ed Eventi"}</option>
+                        <option value="altro">{translations.formSubjectOther || "Altro"}</option>
+                      </select>
+                      {formErrors.subject && (
+                        <div className="invalid-feedback">{formErrors.subject}</div>
+                      )}
+                    </div>
+                    
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translations.formMessageLabel || "Messaggio"} *
+                      </label>
+                      <textarea
+                        name="message"
+                        className={`form-control ${formErrors.message ? 'is-invalid' : ''}`}
+                        value={formData.message}
+                        onChange={handleInputChange}
+                        rows="4"
+                        placeholder={translations.formMessagePlaceholder || "Scrivi qui il tuo messaggio..."}
+                      />
+                      {formErrors.message && (
+                        <div className="invalid-feedback">{formErrors.message}</div>
+                      )}
+                    </div>
+                    
+                    <div className="mb-4">
+                      <div className="form-check">
+                        <input
+                          type="checkbox"
+                          name="privacy"
+                          id="privacy"
+                          className={`form-check-input ${formErrors.privacy ? 'is-invalid' : ''}`}
+                          checked={formData.privacy}
+                          onChange={handleInputChange}
+                        />
+                        <label className="form-check-label" htmlFor="privacy">
+                          {translations.formPrivacyLabel || "Accetto la"} <a href="/privacy" target="_blank" className="privacy-link">
+                            {translations.formPrivacyLink || "privacy policy"} *
+                          </a>
+                        </label>
+                        {formErrors.privacy && (
+                          <div className="invalid-feedback d-block">{formErrors.privacy}</div>
+                        )}
+                      </div>
+                    </div>
+                    
+                    {submitError && (
+                      <div className="alert alert-danger mb-3">
+                        <i className="fas fa-exclamation-circle me-2"></i>
+                        {submitError}
+                      </div>
+                    )}
+                    
+                    <button
+                      type="submit"
+                      className="btn btn-primary btn-lg w-100"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                          {translations.formSubmitting || "Invio in corso..."}
+                        </>
+                      ) : (
+                        <>
+                          <i className="fas fa-paper-plane me-2"></i>
+                          {translations.formSubmitButton || "Invia Messaggio"}
+                        </>
+                      )}
+                    </button>
+                    
+                    <p className="form-note mt-3">
+                      <small>* {translations.formRequiredFields || "Campi obbligatori"}</small>
+                    </p>
+                  </form>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </section>

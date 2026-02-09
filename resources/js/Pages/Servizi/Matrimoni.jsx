@@ -56,9 +56,101 @@ const Matrimoni = () => {
     ]
   };
 
+  /* =========================
+    SEO CONFIG – MATRIMONI
+  ========================= */
+  const baseUrl = "https://metheresort.it";
+  const pageUrl = `${baseUrl}/matrimoni`;
+  const ogImage = `${baseUrl}/images/matrimonio/matrimonio_hero.avif`; // immagine hero matrimonio
+
+  const seoByLocale = {
+    it: {
+      title: "Matrimoni | Methe Resort",
+      description: "Scopri come organizzare il tuo matrimonio al Methe Resort: location, cerimonia, ricevimento e servizi personalizzati."
+    },
+    en: {
+      title: "Weddings | Methe Resort",
+      description: "Discover how to plan your wedding at Methe Resort: venue, ceremony, reception, and personalized services."
+    },
+    fr: {
+      title: "Mariages | Methe Resort",
+      description: "Découvrez comment organiser votre mariage au Methe Resort : lieu, cérémonie, réception et services personnalisés."
+    },
+    de: {
+      title: "Hochzeiten | Methe Resort",
+      description: "Erfahren Sie, wie Sie Ihre Hochzeit im Methe Resort planen: Location, Zeremonie, Empfang und personalisierte Dienstleistungen."
+    }
+  };
+
+  const seo = seoByLocale[currentLocale] || seoByLocale.it;
+
+
   return (
     <div className="matrimoni-container">
-      <Head title={translations.meta.title} />
+      <Head>
+        <title>{seo.title}</title>
+
+        {/* Meta SEO */}
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={pageUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Methe Resort" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={ogImage} />
+
+        {/* Hreflang per indicizzazione internazionale */}
+        <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
+        <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
+        <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
+        <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
+        <link rel="alternate" hrefLang="x-default" href={pageUrl} />
+
+        {/* Schema.org Organization + Contatti */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Methe Resort",
+            "url": baseUrl,
+            "logo": `${baseUrl}/images/logo/logo.png`,
+            "sameAs": [
+              "https://www.facebook.com/metheresort",
+              "https://www.instagram.com/metheresort"
+            ],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+39 327 375 2236",
+                "contactType": "customer service",
+                "areaServed": "IT",
+                "availableLanguage": ["Italian", "English", "French", "German"]
+              },
+              {
+                "@type": "ContactPoint",
+                "email": "info@metheresort.com",
+                "contactType": "customer service"
+              }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Via Enrico Galvaligi",
+              "addressLocality": "Lizzano",
+              "postalCode": "74020",
+              "addressCountry": "IT"
+            }
+          })}
+        </script>
+      </Head>
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />

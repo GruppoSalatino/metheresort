@@ -31,6 +31,34 @@ const FAQPage = () => {
   const copyTimeoutRef = useRef(null);
   const tooltipRef = useRef(null);
   const phoneButtonRef = useRef(null);
+  /* =========================
+    SEO CONFIG – FAQ
+  ========================= */
+  const baseUrl = "http://test.metheresort.it";
+  const pageUrl = `${baseUrl}/faq`;
+  const ogImage = `${baseUrl}/images/home/home-1-thb.jpg`; // Puoi cambiare con un'immagine più specifica per FAQ
+
+  const seoByLocale = {
+    it: {
+      title: "FAQ | Methe Resort",
+      description: "Domande frequenti sul Methe Resort: informazioni su check-in, servizi, contatti e struttura per il tuo soggiorno perfetto."
+    },
+    en: {
+      title: "FAQ | Methe Resort",
+      description: "Frequently asked questions at Methe Resort: information about check-in, services, contacts and accommodation for your perfect stay."
+    },
+    fr: {
+      title: "FAQ | Methe Resort",
+      description: "Questions fréquentes au Methe Resort : informations sur l'arrivée, les services, les contacts et l'hébergement pour un séjour parfait."
+    },
+    de: {
+      title: "FAQ | Methe Resort",
+      description: "Häufig gestellte Fragen im Methe Resort: Informationen zu Check-in, Dienstleistungen, Kontakten und Unterkunft für Ihren perfekten Aufenthalt."
+    }
+  };
+
+  const seo = seoByLocale[currentLocale] || seoByLocale.it;
+
 
   // SCROLL AUTOMATICO ALL'INIZIO
   useEffect(() => {
@@ -330,7 +358,50 @@ const FAQPage = () => {
 
   return (
     <div className="faq-page">
-      <Head title="FAQ - Methe Resort" /> 
+      <Head>
+        <title>{seo.title}</title>
+
+        {/* SEO base */}
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={pageUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Methe Resort" />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={ogImage} />
+
+        {/* Hreflang */}
+        <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
+        <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
+        <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
+        <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
+        <link rel="alternate" hrefLang="x-default" href={pageUrl} />
+
+        {/* Schema.org */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": faqData.map(faq => ({
+              "@type": "Question",
+              "name": faq.question,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.answer
+              }
+            }))
+          })}
+        </script>
+      </Head>
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />

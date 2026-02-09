@@ -1,10 +1,11 @@
-/* Contatti.css - VERSIONE CORRETTA */
+/* Contatti.css - VERSIONE AGGIORNATA CON FORM */
+
 .contatti-page {
   font-family: "Playfair Display", serif;
   background-color: #f8f9fa;
 }
 
-/* Hero Section - CORRETTA */
+/* Hero Section */
 .contatti-hero {
   position: relative;
   min-height: 100vh;
@@ -101,7 +102,7 @@
 }
 
 /* Informazioni Cards */
-.contatti-info-card {
+.contatti-info-card, .contatti-form-card {
   background: white;
   border-radius: 15px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
@@ -111,7 +112,7 @@
   border: 1px solid #e3e6f0;
 }
 
-.contatti-info-card:hover {
+.contatti-info-card:hover, .contatti-form-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
@@ -127,6 +128,12 @@
 
 .contatti-card-title i {
   color: #bfad89;
+}
+
+.contatti-form-subtitle {
+  color: #6c757d;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .contatti-info-item {
@@ -185,6 +192,131 @@
 .contatti-whatsapp-link:hover {
   color: #128C7E;
   text-decoration: underline;
+}
+
+/* Form Contatti Styling */
+.contatti-form .form-label {
+  font-weight: 600;
+  color: #2f465e;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.contatti-form .form-control {
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  background-color: #fdfdfd;
+}
+
+.contatti-form .form-control:focus {
+  border-color: #bfad89;
+  box-shadow: 0 0 0 0.25rem rgba(191, 173, 137, 0.25);
+  background-color: #fff;
+}
+
+.contatti-form .form-control.is-invalid {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+}
+
+.contatti-form textarea.form-control {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contatti-form .form-check {
+  margin-bottom: 0;
+}
+
+.contatti-form .form-check-input {
+  border: 1px solid #dce1e8;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.2em;
+}
+
+.contatti-form .form-check-input:checked {
+  background-color: #bfad89;
+  border-color: #bfad89;
+}
+
+.contatti-form .form-check-input:focus {
+  border-color: #bfad89;
+  box-shadow: 0 0 0 0.25rem rgba(191, 173, 137, 0.25);
+}
+
+.contatti-form .form-check-label {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.privacy-link {
+  color: #bfad89;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.privacy-link:hover {
+  color: #2f465e;
+  text-decoration: underline;
+}
+
+.contatti-form .btn-primary {
+  background: linear-gradient(135deg, #2f465e 0%, #3a5775 100%);
+  border: none;
+  padding: 0.875rem 2rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.contatti-form .btn-primary:hover {
+  background: linear-gradient(135deg, #3a5775 0%, #2f465e 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(47, 70, 94, 0.3);
+}
+
+.contatti-form .btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.contatti-form .form-note {
+  color: #6c757d;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.contatti-form .alert {
+  border-radius: 8px;
+  border: none;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.contatti-form .alert-success {
+  background-color: rgba(40, 167, 69, 0.1);
+  color: #155724;
+  border-left: 4px solid #28a745;
+}
+
+.contatti-form .alert-danger {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: #721c24;
+  border-left: 4px solid #dc3545;
+}
+
+.contatti-form .invalid-feedback {
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.spinner-border {
+  vertical-align: middle;
 }
 
 /* Map Section */
@@ -268,12 +400,12 @@
   font-size: 0.9rem;
 }
 
-/* Call to Action - CORRETTA */
+/* Call to Action */
 .contatti-cta {
   background: linear-gradient(135deg, #2f465e 0%, #bfad89 100%);
   color: white;
   position: relative;
-  overflow: visible !important; /* FORZATO per mostrare il tooltip */
+  overflow: visible !important;
   z-index: 10;
 }
 
@@ -325,7 +457,7 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Phone Tooltip Styling - Minimal */
+/* Phone Tooltip Styling */
 .phone-tooltip {
   position: absolute !important;
   top: calc(100% + 10px) !important;
@@ -369,7 +501,7 @@
   color: #a39375;
 }
 
-.phone-tooltip .btn, .btn-copy{
+.phone-tooltip .btn, .btn-copy {
   margin-top: 10px;
   font-size: 0.9rem;
   padding: 8px 14px;
@@ -392,7 +524,6 @@
     transform: translateX(-50%) translateY(0);
   }
 }
-
 
 /* Responsive Design */
 @media (max-width: 768px) {
@@ -420,6 +551,9 @@
   
   .phone-tooltip {
     min-width: 220px;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    right: auto !important;
   }
   
   .contatti-cta h2 {
@@ -429,9 +563,46 @@
   .contatti-cta p {
     font-size: 1rem;
   }
+  
+  .contatti-form-card {
+    padding: 1.5rem;
+  }
+  
+  .contatti-form .btn-primary {
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .contatti-info-card, .contatti-form-card {
+    padding: 1.25rem;
+  }
+  
+  .contatti-card-title {
+    font-size: 1.3rem;
+  }
+  
+  .contatti-form .form-label {
+    font-size: 0.9rem;
+  }
+  
+  .contatti-form .form-control {
+    font-size: 0.9rem;
+    padding: 0.625rem 0.875rem;
+  }
 }
 
 /* Smooth transitions */
 * {
   transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Animation for form submission */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.contatti-form {
+  animation: fadeIn 0.5s ease;
 }

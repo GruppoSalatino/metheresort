@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminOnlineStatusController;
+use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -45,6 +46,21 @@ Route::get('/faq', fn () => Inertia::render('FAQ'));
 // Termini e Condizioni e Privacy Policy
 Route::get('/terms-of-service', fn () => Inertia::render('TerminiECondizioni'));
 Route::get('/privacy-policy', fn () => Inertia::render('PrivacyPolicy'))->name('privacy');
+
+// Contatti villette (aggiungi dopo le route esistenti)
+Route::prefix('api/contact')->group(function () {
+    Route::post('/negroamaro', [ContactController::class, 'sendVillaInquiry']);
+    Route::post('/malvasia', [ContactController::class, 'sendVillaInquiry']);
+    Route::post('/primitivo', [ContactController::class, 'sendVillaInquiry']);
+    Route::post('/minutolo', [ContactController::class, 'sendVillaInquiry']);
+    Route::post('/verdeca', [ContactController::class, 'sendVillaInquiry']);
+    
+    // Route dinamica per tutte le villette
+    Route::post('/villa/{villa}', [ContactController::class, 'sendVillaInquiry']);
+    
+    // API per ottenere la lista delle villette disponibili
+    Route::get('/villas', [ContactController::class, 'getAvailableVillas']);
+});
 
 // --- UTENTI NORMALE ---
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
@@ -124,6 +140,19 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
     Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('/', [SettingsController::class, 'index'])->name('index');
         Route::post('/', [SettingsController::class, 'store'])->name('store');
+    });
+    
+    // Contatti ricevuti (solo admin)
+    Route::prefix('contacts')->name('contacts.')->group(function () {
+        Route::get('/', function () {
+            return Inertia::render('Admin/Contacts/Index');
+        })->name('index');
+        
+        Route::get('/api', [ContactController::class, 'getInquiries'])->name('api.index');
+        Route::get('/{id}', [ContactController::class, 'showInquiry'])->name('show');
+        Route::put('/{id}/status', [ContactController::class, 'updateStatus'])->name('update.status');
+        Route::delete('/{id}', [ContactController::class, 'deleteInquiry'])->name('delete');
+        Route::get('/export', [ContactController::class, 'exportInquiries'])->name('export');
     });
 });
 
