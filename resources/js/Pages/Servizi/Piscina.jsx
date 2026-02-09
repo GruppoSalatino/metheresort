@@ -149,28 +149,28 @@ const PiscinaPage = () => {
   };
 
   /* =========================
-    SEO CONFIG – MENU COMPLETO
+    SEO CONFIG – PISCINA PAGE
   ========================= */
-  const baseUrl = "https://metheresort.it";
-  const pageUrl = `${baseUrl}/ristorante/menu-completo`;
-  const ogImage = `${baseUrl}/images/matrimonio/matrimonio_hero.avif`; // puoi sostituire con un'immagine del menu
+  const baseUrl = "http://test.metheresort.it";
+  const pageUrl = `${baseUrl}/piscina`;
+  const ogImage = `${baseUrl}/images/piscina/DSC_7995.jpg`; // immagine principale piscina
 
   const seoByLocale = {
     it: {
-      title: "Menu Completo | Methe Resort",
-      description: "Scopri il menu completo del Methe Resort: antipasti, primi, secondi e dolci tra tradizione e innovazione."
+      title: "Piscina | Methe Resort",
+      description: "Scopri la piscina del Methe Resort: relax, comfort e servizi esclusivi con vista panoramica sull'infinity pool."
     },
     en: {
-      title: "Full Menu | Methe Resort",
-      description: "Discover the full menu of Methe Resort: starters, first courses, main courses, and desserts blending tradition and innovation."
+      title: "Pool | Methe Resort",
+      description: "Discover the Methe Resort pool: relax, comfort, and exclusive services with a panoramic view of the infinity pool."
     },
     fr: {
-      title: "Menu Complet | Methe Resort",
-      description: "Découvrez le menu complet du Methe Resort : entrées, plats et desserts entre tradition et innovation."
+      title: "Piscine | Methe Resort",
+      description: "Découvrez la piscine du Methe Resort : détente, confort et services exclusifs avec vue panoramique."
     },
     de: {
-      title: "Vollständiges Menü | Methe Resort",
-      description: "Entdecken Sie das vollständige Menü des Methe Resort: Vorspeisen, Hauptgerichte und Desserts zwischen Tradition und Innovation."
+      title: "Pool | Methe Resort",
+      description: "Entdecken Sie den Pool des Methe Resort: Entspannung, Komfort und exklusive Services mit Panoramablick auf den Infinity-Pool."
     }
   };
 
@@ -207,43 +207,36 @@ const PiscinaPage = () => {
         <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
         <link rel="alternate" hrefLang="x-default" href={pageUrl} />
 
-        {/* Schema.org Organization + Contatti */}
+        {/* Schema.org – Piscina / Struttura Turistica */}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Restaurant",
-            "name": "Methe Resort",
-            "url": baseUrl,
-            "logo": `${baseUrl}/images/logo/logo.png`,
-            "sameAs": [
-              "https://www.facebook.com/metheresort",
-              "https://www.instagram.com/metheresort"
-            ],
-            "servesCuisine": ["Italian", "Mediterranean"],
-            "contactPoint": [
-              {
-                "@type": "ContactPoint",
-                "telephone": "+39 327 375 2236",
-                "contactType": "customer service",
-                "availableLanguage": ["Italian", "English", "French", "German"]
-              },
-              {
-                "@type": "ContactPoint",
-                "email": "info@metheresort.com",
-                "contactType": "customer service"
-              }
-            ],
+            "@type": "Pool",
+            "name": "Piscina Methe Resort",
+            "description": seo.description,
+            "url": pageUrl,
+            "image": [ogImage],
             "address": {
               "@type": "PostalAddress",
               "streetAddress": "Via Enrico Galvaligi",
               "addressLocality": "Lizzano",
               "postalCode": "74020",
               "addressCountry": "IT"
+            },
+            "containedInPlace": {
+              "@type": "Resort",
+              "name": "Methe Resort",
+              "url": baseUrl
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+39 327 375 2236",
+              "contactType": "customer service",
+              "availableLanguage": ["Italian", "English", "French", "German"]
             }
           })}
         </script>
       </Head>
-
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />
@@ -255,7 +248,7 @@ const PiscinaPage = () => {
           <div 
             className="piscina-hero-image position-absolute top-0 start-0 w-100 h-100"
             style={{ 
-              backgroundImage: `linear-gradient(rgba(48, 76, 103, 0.85), rgba(48, 76, 103, 0.7)), url('/images/piscina/DSC_7995.JPG')`,
+              backgroundImage: `linear-gradient(rgba(48, 76, 103, 0.85), rgba(48, 76, 103, 0.7)), url('/images/piscina/DSC_7995.jpg')`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               backgroundRepeat: 'no-repeat'

@@ -152,9 +152,95 @@ const ResortSpa = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [lightboxOpen]);
 
+  /* =========================
+    SEO CONFIG – RESORT SPA PAGE
+  ========================= */
+  const baseUrl = "http://test.metheresort.it";
+  const pageUrl = `${baseUrl}/resort-spa`;
+  const ogImage = `${baseUrl}/images/spa/DSC_4793.png`; // immagine principale spa
+
+  const seoByLocale = {
+    it: {
+      title: "Spa & Benessere | Methe Resort",
+      description: "Scopri l'area Spa del Methe Resort: trattamenti esclusivi, piscine, saune e ambienti dedicati al tuo completo benessere."
+    },
+    en: {
+      title: "Spa & Wellness | Methe Resort",
+      description: "Discover the Spa area at Methe Resort: exclusive treatments, pools, saunas, and spaces dedicated to your complete wellness."
+    },
+    fr: {
+      title: "Spa & Bien-être | Methe Resort",
+      description: "Découvrez l'espace Spa du Methe Resort : soins exclusifs, piscines, saunas et environnements dédiés à votre bien-être complet."
+    },
+    de: {
+      title: "Spa & Wellness | Methe Resort",
+      description: "Entdecken Sie den Spa-Bereich im Methe Resort: exklusive Behandlungen, Pools, Saunen und Bereiche für Ihr komplettes Wohlbefinden."
+    }
+  };
+
+const seo = seoByLocale[currentLocale] || seoByLocale.it;
+
+
   return (
     <div className="spa-resort-page">
-      <Head title={translations.spa_page_title || "Methe Resort - Spa & Benessere"} />
+      <Head>
+        <title>{seo.title}</title>
+
+        {/* Meta SEO */}
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={pageUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Methe Resort" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={ogImage} />
+
+        {/* Hreflang */}
+        <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
+        <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
+        <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
+        <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
+        <link rel="alternate" hrefLang="x-default" href={pageUrl} />
+
+        {/* Schema.org – Spa / Resort */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "HealthAndBeautyBusiness",
+            "name": "Spa & Benessere Methe Resort",
+            "description": seo.description,
+            "url": pageUrl,
+            "image": [ogImage],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Via Enrico Galvaligi",
+              "addressLocality": "Lizzano",
+              "postalCode": "74020",
+              "addressCountry": "IT"
+            },
+            "containedInPlace": {
+              "@type": "Resort",
+              "name": "Methe Resort",
+              "url": baseUrl
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+39 327 375 2236",
+              "contactType": "customer service",
+              "availableLanguage": ["Italian", "English", "French", "German"]
+            }
+          })}
+        </script>
+      </Head>
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />

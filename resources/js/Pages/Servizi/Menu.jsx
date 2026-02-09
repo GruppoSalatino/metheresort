@@ -177,9 +177,100 @@ const MenuCompleto = () => {
     }
   ];
 
+  /* =========================
+    SEO CONFIG – MENU COMPLETO
+  ========================= */
+  const baseUrl = "http://test.metheresort.it";
+  const pageUrl = `${baseUrl}/ristorante/menu-completo`;
+  const ogImage = `${baseUrl}/images/matrimonio/matrimonio_hero.avif`; // puoi sostituire con un'immagine del menu
+
+  const seoByLocale = {
+    it: {
+      title: "Menu Completo | Methe Resort",
+      description: "Scopri il menu completo del Methe Resort: antipasti, primi, secondi e dolci tra tradizione e innovazione."
+    },
+    en: {
+      title: "Full Menu | Methe Resort",
+      description: "Discover the full menu of Methe Resort: starters, first courses, main courses, and desserts blending tradition and innovation."
+    },
+    fr: {
+      title: "Menu Complet | Methe Resort",
+      description: "Découvrez le menu complet du Methe Resort : entrées, plats et desserts entre tradition et innovation."
+    },
+    de: {
+      title: "Vollständiges Menü | Methe Resort",
+      description: "Entdecken Sie das vollständige Menü des Methe Resort: Vorspeisen, Hauptgerichte und Desserts zwischen Tradition und Innovation."
+    }
+  };
+
+  const seo = seoByLocale[currentLocale] || seoByLocale.it;
+
   return (
     <div className="menu-completo-page">
-      <Head title={`${translations.menu_completo || "Menu Completo"} - Methe Resort`} />
+      <Head>
+        <title>{seo.title}</title>
+
+        {/* Meta SEO */}
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={pageUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Methe Resort" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={ogImage} />
+
+        {/* Hreflang */}
+        <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
+        <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
+        <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
+        <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
+        <link rel="alternate" hrefLang="x-default" href={pageUrl} />
+
+        {/* Schema.org Organization + Contatti */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Restaurant",
+            "name": "Methe Resort",
+            "url": baseUrl,
+            "logo": `${baseUrl}/images/logo/logo.png`,
+            "sameAs": [
+              "https://www.facebook.com/metheresort",
+              "https://www.instagram.com/metheresort"
+            ],
+            "servesCuisine": ["Italian", "Mediterranean"],
+            "contactPoint": [
+              {
+                "@type": "ContactPoint",
+                "telephone": "+39 327 375 2236",
+                "contactType": "customer service",
+                "availableLanguage": ["Italian", "English", "French", "German"]
+              },
+              {
+                "@type": "ContactPoint",
+                "email": "info@metheresort.com",
+                "contactType": "customer service"
+              }
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Via Enrico Galvaligi",
+              "addressLocality": "Lizzano",
+              "postalCode": "74020",
+              "addressCountry": "IT"
+            }
+          })}
+        </script>
+      </Head>
       <Navbar />
       <ModalBooking />
       <CtaBookingBtn />

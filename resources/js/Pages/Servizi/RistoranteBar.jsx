@@ -495,9 +495,94 @@ const RistoranteBar = () => {
       });
   };
 
+  /* =========================
+    SEO CONFIG – RISTORANTE & BAR PAGE
+  ========================= */
+  const baseUrl = "http://test.metheresort.it";
+  const pageUrl = `${baseUrl}/ristorante-bar`;
+  const ogImage = `${baseUrl}/images/ristorante_bar/ristorante/hero_image.jpeg`; // immagine principale ristorante
+
+  const seoByLocale = {
+    it: {
+      title: "Ristorante & Bar | Methe Resort",
+      description: "Scopri il ristorante e il bar del Methe Resort: piatti tradizionali e innovativi, selezione vini e cocktail esclusivi in un ambiente elegante."
+    },
+    en: {
+      title: "Restaurant & Bar | Methe Resort",
+      description: "Discover the restaurant and bar at Methe Resort: traditional and innovative dishes, exclusive wine selection and cocktails in an elegant setting."
+    },
+    fr: {
+      title: "Restaurant & Bar | Methe Resort",
+      description: "Découvrez le restaurant et le bar du Methe Resort : plats traditionnels et innovants, sélection exclusive de vins et cocktails dans un cadre élégant."
+    },
+    de: {
+      title: "Restaurant & Bar | Methe Resort",
+      description: "Entdecken Sie das Restaurant und die Bar im Methe Resort: traditionelle und innovative Gerichte, exklusive Wein- und Cocktailauswahl in elegantem Ambiente."
+    }
+  };
+
+  const seo = seoByLocale[currentLocale] || seoByLocale.it;
+
   return (
     <div className="ristorante-bar-page">
-      <Head title={translations.ristorante_page_title || "Methe Resort - Ristorante & Bar"} />
+      <Head>
+        <title>{seo.title}</title>
+
+        {/* Meta SEO */}
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={pageUrl} />
+
+        {/* Open Graph */}
+        <meta property="og:title" content={seo.title} />
+        <meta property="og:description" content={seo.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:site_name" content="Methe Resort" />
+
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={seo.title} />
+        <meta name="twitter:description" content={seo.description} />
+        <meta name="twitter:image" content={ogImage} />
+
+        {/* Hreflang */}
+        <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
+        <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
+        <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
+        <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
+        <link rel="alternate" hrefLang="x-default" href={pageUrl} />
+
+        {/* Schema.org – Restaurant / Struttura Turistica */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Restaurant",
+            "name": "Ristorante & Bar Methe Resort",
+            "description": seo.description,
+            "url": pageUrl,
+            "image": [ogImage],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Via Enrico Galvaligi",
+              "addressLocality": "Lizzano",
+              "postalCode": "74020",
+              "addressCountry": "IT"
+            },
+            "containedInPlace": {
+              "@type": "Resort",
+              "name": "Methe Resort",
+              "url": baseUrl
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+39 327 375 2236",
+              "contactType": "customer service",
+              "availableLanguage": ["Italian", "English", "French", "German"]
+            }
+          })}
+        </script>
+      </Head>
       <ToastContainer
         position="top-right"
         autoClose={3000}
