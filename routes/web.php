@@ -62,6 +62,7 @@ Route::prefix('api/contact')->group(function () {
     Route::get('/villas', [ContactController::class, 'getAvailableVillas']);
 });
 
+
 // --- UTENTI NORMALE ---
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);

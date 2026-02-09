@@ -82,9 +82,8 @@ class ContactController extends Controller
             'telefono' => 'nullable|string|max:20',
             'data_inizio' => 'nullable|date',
             'data_fine' => 'nullable|date|after_or_equal:data_inizio',
-            'numero_ospiti' => 'nullable|string|max:10',
             'messaggio' => 'required|string|min:10|max:2000',
-            'newsletter' => 'nullable|boolean',
+            'privacy' => 'required|boolean', // AGGIUNGI QUESTA RIGA
             'lingua' => 'required|string|in:it,en,fr,de',
             'subject' => 'nullable|string|max:200',
             'villa_type' => 'nullable|string' // Campo opzionale per override
@@ -95,6 +94,8 @@ class ContactController extends Controller
             'email.email' => 'Inserisci un indirizzo email valido',
             'messaggio.required' => 'Il messaggio è obbligatorio',
             'messaggio.min' => 'Il messaggio deve contenere almeno 10 caratteri',
+            'privacy.required' => 'Devi accettare la privacy policy', // AGGIUNGI
+            'privacy.boolean' => 'Devi accettare la privacy policy', // AGGIUNGI
             'data_fine.after_or_equal' => 'La data di check-out deve essere successiva o uguale al check-in',
             'lingua.in' => 'Lingua non supportata'
         ]);
@@ -110,12 +111,24 @@ class ContactController extends Controller
 
         try {
             $validated = $validator->validated();
+        
+            // ==============================================
+            // VERIFICA PRIVACY - METTILO QUI
+            // ==============================================
+            if (!$validated['privacy']) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Devi accettare la privacy policy'
+                ], 422);
+            }
+            // ==============================================
             
             // Se c'è un override nel form, usa quello
             if (!empty($validated['villa_type']) && isset($this->villas[strtolower($validated['villa_type'])])) {
                 $villaSlug = strtolower($validated['villa_type']);
                 $villaConfig = $this->villas[$villaSlug];
             }
+        
             
             // Traduzioni per le etichette
             $labels = $this->getLabels($validated['lingua']);
@@ -136,11 +149,7 @@ class ContactController extends Controller
                 'email' => $validated['email'],
                 'telefono' => $validated['telefono'] ?? $labels['not_provided'],
                 'periodo' => $formattedDates,
-                'numero_ospiti' => $validated['numero_ospiti'] ?? $labels['not_specified'],
                 'messaggio' => nl2br(e($validated['messaggio'])),
-                'newsletter' => isset($validated['newsletter']) && $validated['newsletter'] 
-                    ? $labels['yes'] 
-                    : $labels['no'],
                 'lingua' => strtoupper($validated['lingua']),
                 'data_invio' => now()->format('d/m/Y H:i'),
                 'subject' => $subject,
@@ -149,6 +158,7 @@ class ContactController extends Controller
 
             // Invia email al resort
             Mail::to('info@metheresort.it')
+
                 ->send(new VillaInquiryMail($emailData));
 
             // Invia conferma al cliente
@@ -187,11 +197,9 @@ class ContactController extends Controller
                 'success_message' => 'Grazie! La tua richiesta è stata inviata. Ti risponderemo al più presto.',
                 'period_from' => 'Dal',
                 'period_to' => 'al',
-                'guests' => 'Ospiti',
                 'phone' => 'Telefono',
                 'message' => 'Messaggio',
                 'language' => 'Lingua',
-                'newsletter_sub' => 'Iscrizione newsletter',
                 'sent_on' => 'Inviato il',
                 'villa' => 'Villetta',
                 'confirmation_subject_it' => 'Conferma richiesta informazioni',
@@ -205,11 +213,9 @@ class ContactController extends Controller
                 'success_message' => 'Thank you! Your request has been sent. We will respond as soon as possible.',
                 'period_from' => 'From',
                 'period_to' => 'to',
-                'guests' => 'Guests',
                 'phone' => 'Phone',
                 'message' => 'Message',
                 'language' => 'Language',
-                'newsletter_sub' => 'Newsletter subscription',
                 'sent_on' => 'Sent on',
                 'villa' => 'Villa',
                 'confirmation_subject_it' => 'Confirmation - Information Request',
@@ -223,11 +229,9 @@ class ContactController extends Controller
                 'success_message' => 'Merci ! Votre demande a été envoyée. Nous vous répondrons dans les plus brefs délais.',
                 'period_from' => 'Du',
                 'period_to' => 'au',
-                'guests' => 'Invités',
                 'phone' => 'Téléphone',
                 'message' => 'Message',
                 'language' => 'Langue',
-                'newsletter_sub' => 'Abonnement newsletter',
                 'sent_on' => 'Envoyé le',
                 'villa' => 'Villa',
                 'confirmation_subject_it' => 'Confirmation - Demande d\'informations',
@@ -241,11 +245,9 @@ class ContactController extends Controller
                 'success_message' => 'Vielen Dank! Ihre Anfrage wurde gesendet. Wir werden uns so schnell wie möglich bei Ihnen melden.',
                 'period_from' => 'Von',
                 'period_to' => 'bis',
-                'guests' => 'Gäste',
                 'phone' => 'Telefon',
                 'message' => 'Nachricht',
                 'language' => 'Sprache',
-                'newsletter_sub' => 'Newsletter-Anmeldung',
                 'sent_on' => 'Gesendet am',
                 'villa' => 'Villa',
                 'confirmation_subject_it' => 'Bestätigung - Informationsanfrage',

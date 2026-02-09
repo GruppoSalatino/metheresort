@@ -1107,7 +1107,7 @@ const RistoranteBar = () => {
                         rel="noopener noreferrer" 
                         className="collaboration-link ms-2"
                       >
-                        Fabiana Wine Selection
+                        AZIENDA AGRICOLA FABIANA
                       </a>
                     </p>
                   </div>
