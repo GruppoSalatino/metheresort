@@ -150,7 +150,7 @@ class ContactController extends Controller
                     'form_subject' => $request->input('subject', 'Richiesta informazioni'),
                     'referrer' => $request->headers->get('referer'),
                     'browser' => $this->getBrowserInfo($request->userAgent()),
-                    'raw_data_received' => $request->except(['messaggio', 'privacy']) // Escludi campi sensibili
+                    'raw_data_received' => $request->except(['messaggio', 'privacy'])
                 ]
             ];
             
@@ -172,6 +172,7 @@ class ContactController extends Controller
             
             // DEBUG dettagliato per email
             error_log("\n📧 CONFIGURAZIONE EMAIL VERIFICA:");
+            error_log("  Ambiente: " . app()->environment());
             error_log("  MAIL_MAILER: " . config('mail.default'));
             error_log("  MAIL_HOST: " . config('mail.mailers.smtp.host'));
             error_log("  MAIL_PORT: " . config('mail.mailers.smtp.port'));
@@ -180,17 +181,6 @@ class ContactController extends Controller
             error_log("  MAIL_FROM_NAME: " . config('mail.from.name'));
             error_log("  APP_URL: " . config('app.url'));
             error_log("  APP_DEBUG: " . (config('app.debug') ? 'true' : 'false'));
-            
-            // Per ambiente online, aggiungi logging extra
-            if (!app()->environment('local')) {
-                Log::info('Configurazione email ambiente online', [
-                    'mail_host' => config('mail.mailers.smtp.host'),
-                    'mail_port' => config('mail.mailers.smtp.port'),
-                    'mail_username_set' => !empty(config('mail.mailers.smtp.username')),
-                    'mail_from' => config('mail.from.address'),
-                    'app_env' => app()->environment()
-                ]);
-            }
             
             // Variabili per tracciare stato invio email
             $emailStatus = [
@@ -288,41 +278,30 @@ class ContactController extends Controller
             
             error_log(str_repeat("=", 80) . "\n");
             
-            // Determina messaggio di risposta in base al successo delle email
+            // Determina messaggio di risposta
             if ($emailStatus['confirmation_sent'] && $emailStatus['notification_sent']) {
                 $message = 'Richiesta inviata con successo! Ti abbiamo inviato una email di conferma.';
                 $statusCode = 200;
             } elseif ($emailStatus['confirmation_sent'] && !$emailStatus['notification_sent']) {
-                $message = 'Richiesta ricevuta! Ti abbiamo inviato una email di conferma. (Notifica admin non inviata)';
+                $message = 'Richiesta ricevuta! Ti abbiamo inviato una email di conferma.';
                 $statusCode = 200;
             } elseif (!$emailStatus['confirmation_sent'] && $emailStatus['notification_sent']) {
-                $message = 'Richiesta ricevuta! (Email conferma non inviata)';
+                $message = 'Richiesta ricevuta! Controlla la tua email per la conferma.';
                 $statusCode = 200;
             } else {
-                $message = 'Richiesta salvata ma si sono verificati problemi con le email. Ti contatteremo presto.';
-                $statusCode = 200; // Comunque restituiamo successo perché il dato è salvato
+                $message = 'Richiesta ricevuta! Ti contatteremo presto.';
+                $statusCode = 200;
             }
             
             return response()->json([
                 'success' => true,
                 'message' => $message,
                 'inquiry_id' => $inquiry->id,
-                'email_status' => [
-                    'confirmation_sent' => $emailStatus['confirmation_sent'],
-                    'notification_sent' => $emailStatus['notification_sent'],
-                    'errors' => [
-                        'confirmation' => $emailStatus['confirmation_error'],
-                        'notification' => $emailStatus['notification_error']
-                    ]
-                ],
+                'email_status' => $emailStatus,
                 'debug' => config('app.debug') ? [
                     'villa_slug' => $villaSlug,
                     'villa_name' => $villaConfig['name'],
-                    'created_at' => $inquiry->created_at,
-                    'config_check' => [
-                        'mail_host' => config('mail.mailers.smtp.host'),
-                        'mail_from' => config('mail.from.address')
-                    ]
+                    'created_at' => $inquiry->created_at
                 ] : null
             ], $statusCode);
             
@@ -332,24 +311,16 @@ class ContactController extends Controller
             error_log("  Messaggio: " . $e->getMessage());
             error_log("  File: " . $e->getFile());
             error_log("  Linea: " . $e->getLine());
-            error_log("  Trace:");
-            $traceLines = explode("\n", $e->getTraceAsString());
-            foreach (array_slice($traceLines, 0, 10) as $traceLine) { // Mostra solo prime 10 linee
-                error_log("    " . $traceLine);
-            }
-            error_log(str_repeat("!", 80));
             
             Log::error('Errore generale sendVillaInquiry', [
                 'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
                 'villa_slug' => $villaSlug,
                 'email' => $request->input('email')
             ]);
             
             return response()->json([
                 'success' => false,
-                'message' => 'Si è verificato un errore interno durante l\'elaborazione della richiesta.',
-                'debug_error' => config('app.debug') ? $e->getMessage() : null,
+                'message' => 'Si è verificato un errore interno. Riprova più tardi.',
                 'support_id' => 'ERR-' . time()
             ], 500);
         }
@@ -397,7 +368,6 @@ class ContactController extends Controller
     {
         $inquiry = VillaInquiry::withTrashed()->findOrFail($id);
         
-        // Se non è stata ancora letta, marca come letta
         if ($inquiry->status === 'new') {
             $inquiry->update(['status' => 'read']);
         }
@@ -464,7 +434,6 @@ class ContactController extends Controller
         $callback = function () use ($inquiries) {
             $file = fopen('php://output', 'w');
             
-            // Intestazione CSV
             fputcsv($file, [
                 'ID',
                 'Data',
@@ -518,7 +487,6 @@ class ContactController extends Controller
             return ['browser' => $browser, 'platform' => $platform, 'device' => $device];
         }
         
-        // Piattaforma
         if (preg_match('/linux/i', $userAgent)) {
             $platform = 'Linux';
         } elseif (preg_match('/macintosh|mac os x/i', $userAgent)) {
@@ -533,7 +501,6 @@ class ContactController extends Controller
             $device = 'Mobile';
         }
         
-        // Browser
         if (preg_match('/MSIE/i', $userAgent) && !preg_match('/Opera/i', $userAgent)) {
             $browser = 'Internet Explorer';
         } elseif (preg_match('/Firefox/i', $userAgent)) {
@@ -548,7 +515,6 @@ class ContactController extends Controller
             $browser = 'Microsoft Edge';
         }
         
-        // Rileva se è mobile
         if (preg_match('/(android|iphone|ipad|mobile)/i', $userAgent)) {
             $device = 'Mobile';
         }
@@ -564,48 +530,61 @@ class ContactController extends Controller
     // Helper per inviare email in modo sicuro
     private function sendEmailSafely($to, $mailable, $type)
     {
+        error_log("\n📤 INVIO EMAIL SAFELY - Tipo: {$type}");
+        error_log("  Destinatario: {$to}");
+        
         try {
-            // Verifica configurazione base
-            if (empty(config('mail.mailers.smtp.host')) || 
-                empty(config('mail.from.address'))) {
-                throw new \Exception('Configurazione email incompleta: host=' . 
-                    config('mail.mailers.smtp.host') . ', from=' . config('mail.from.address'));
+            // Forza configurazione completa per ambiente online
+            $this->ensureMailConfiguration();
+            
+            // Verifica configurazione
+            if (empty(config('mail.mailers.smtp.host'))) {
+                throw new \Exception('Configurazione SMTP: host mancante');
             }
             
-            // Imposta timeout ridotto per non bloccare
-            $originalTimeout = ini_get('default_socket_timeout');
-            ini_set('default_socket_timeout', 10);
+            if (empty(config('mail.from.address'))) {
+                throw new \Exception('Configurazione SMTP: from address mancante');
+            }
             
-            Mail::to($to)->send($mailable);
+            error_log("  Configurazione verificata:");
+            error_log("    - Host: " . config('mail.mailers.smtp.host'));
+            error_log("    - Port: " . config('mail.mailers.smtp.port'));
+            error_log("    - Encryption: " . config('mail.mailers.smtp.encryption'));
+            error_log("    - From: " . config('mail.from.address'));
+            
+            // Imposta timeout
+            $originalTimeout = ini_get('default_socket_timeout');
+            ini_set('default_socket_timeout', 20);
+            
+            error_log("  Tentativo invio email...");
+            
+            // Usa mailer specifico per garantire configurazione corretta
+            Mail::mailer('smtp')->to($to)->send($mailable);
             
             ini_set('default_socket_timeout', $originalTimeout);
+            
+            error_log("✅ Email inviata con successo a: {$to}");
             
             return ['success' => true, 'error' => null];
             
         } catch (\Exception $e) {
-            ini_set('default_socket_timeout', $originalTimeout ?? 60);
+            $errorMsg = $e->getMessage();
+            error_log("❌ ERRORE INVIO EMAIL: {$errorMsg}");
+            error_log("  Tipo errore: " . get_class($e));
             
-            // Verifica se è un errore di trasporto SMTP
-            if (strpos($e->getMessage(), 'Connection could not be established') !== false ||
-                strpos($e->getMessage(), 'Failed to authenticate') !== false ||
-                strpos($e->getMessage(), 'Swift_TransportException') !== false) {
-                
-                // Prova con configurazione alternativa per Google
-                return $this->sendEmailWithAlternativeConfig($to, $mailable, $type, $e);
-            }
-            
-            // Log dettagliato dell'errore
+            // Log dettagliato
             Log::error("Errore invio email {$type}", [
-                'error' => $e->getMessage(),
+                'error' => $errorMsg,
                 'to' => $to,
-                'mail_config' => [
+                'config' => [
                     'host' => config('mail.mailers.smtp.host'),
                     'port' => config('mail.mailers.smtp.port'),
-                    'from' => config('mail.from.address')
+                    'from' => config('mail.from.address'),
+                    'env' => app()->environment()
                 ]
             ]);
             
-            return ['success' => false, 'error' => $e->getMessage()];
+            return ['success' => false, 'error' => $errorMsg];
         }
     }
     
@@ -613,121 +592,85 @@ class ContactController extends Controller
     private function sendEmailWithAlternativeConfig($to, $mailable, $type, $originalException)
     {
         try {
-            // Forza configurazione Google SMTP
+            // Forza configurazione Google SMTP completa
             config([
+                'mail.default' => 'smtp',
                 'mail.mailers.smtp.host' => 'smtp.gmail.com',
                 'mail.mailers.smtp.port' => 587,
                 'mail.mailers.smtp.encryption' => 'tls',
                 'mail.mailers.smtp.username' => 'alessandrorigido5@gmail.com',
-                'mail.mailers.smtp.password' => env('MAIL_PASSWORD', ''),
+                'mail.mailers.smtp.password' => 'nhrw xure ssta xxde',
+                'mail.mailers.smtp.timeout' => 30,
+                'mail.mailers.smtp.auth_mode' => null,
                 'mail.from.address' => 'alessandrorigido5@gmail.com',
-                'mail.from.name' => 'Methe Resort'
+                'mail.from.name' => 'Methe Resort',
             ]);
             
-            // Ricrea il transport con la nuova configurazione
-            try {
-                // Prova a reinizializzare il mailer se possibile
-                if (method_exists(app('mailer'), 'getSwiftMailer')) {
-                    app('mailer')->getSwiftMailer()->getTransport()->stop();
-                    app('mailer')->getSwiftMailer()->setTransport(null);
-                }
-            } catch (\Exception $e) {
-                // Ignora errori di reinizializzazione
-                Log::warning('Errore reinizializzazione mailer', ['error' => $e->getMessage()]);
-            }
+            error_log("  Configurazione alternativa applicata");
             
             // Imposta timeout
             $originalTimeout = ini_get('default_socket_timeout');
-            ini_set('default_socket_timeout', 10);
+            ini_set('default_socket_timeout', 20);
             
-            Mail::to($to)->send($mailable);
+            Mail::mailer('smtp')->to($to)->send($mailable);
             
             ini_set('default_socket_timeout', $originalTimeout);
             
-            Log::info("Email {$type} inviata con configurazione alternativa", ['to' => $to]);
+            error_log("✅ Email inviata con configurazione alternativa");
             
             return ['success' => true, 'error' => null];
             
         } catch (\Exception $e) {
             ini_set('default_socket_timeout', $originalTimeout ?? 60);
             
-            Log::error("Errore anche con configurazione alternativa per email {$type}", [
-                'original_error' => $originalException->getMessage(),
-                'alternative_error' => $e->getMessage(),
-                'to' => $to
-            ]);
+            error_log("❌ ERRORE anche con configurazione alternativa: " . $e->getMessage());
             
             return ['success' => false, 'error' => $e->getMessage()];
         }
     }
     
     // Assicura che la configurazione email sia corretta
-    // private function ensureMailConfiguration()
-    // {
-    //     // Se siamo online e la configurazione è log, forziamo SMTP
-    //     if (!app()->environment('local') && config('mail.default') === 'log') {
-    //         config([
-    //             'mail.default' => 'smtp',
-    //             'mail.mailers.smtp' => [
-    //                 'transport' => 'smtp',
-    //                 'host' => env('MAIL_HOST', 'smtp.gmail.com'),
-    //                 'port' => env('MAIL_PORT', 587),
-    //                 'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-    //                 'username' => env('MAIL_USERNAME', 'alessandrorigido5@gmail.com'),
-    //                 'password' => env('MAIL_PASSWORD', ''),
-    //                 'timeout' => null,
-    //             ],
-    //             'mail.from' => [
-    //                 'address' => env('MAIL_FROM_ADDRESS', 'alessandrorigido5@gmail.com'),
-    //                 'name' => env('MAIL_FROM_NAME', 'Methe Resort'),
-    //             ]
-    //         ]);
-            
-    //         Log::info('Configurazione email forzata a SMTP per ambiente online');
-    //     }
-    // }
-
     private function ensureMailConfiguration()
     {
-        // Se siamo online e la configurazione è log o mailtrap, forziamo SMTP
+        error_log("\n🔧 VERIFICA CONFIGURAZIONE EMAIL:");
+        error_log("  Ambiente: " . app()->environment());
+        error_log("  Driver attuale: " . config('mail.default'));
+        error_log("  Host attuale: " . config('mail.mailers.smtp.host'));
+        
+        // Se siamo online, forza configurazione Gmail
         if (!app()->environment('local')) {
-            $currentDriver = config('mail.default');
+            error_log("  🚀 FORZATURA CONFIGURAZIONE ONLINE");
             
-            // Forza configurazione SMTP solo se non già configurato
-            if (in_array($currentDriver, ['log', 'mailtrap', 'array'])) {
-                config([
-                    'mail.default' => 'smtp',
-                    'mail.mailers.smtp' => [
-                        'transport' => 'smtp',
-                        'host' => env('MAIL_HOST', 'smtp.gmail.com'),
-                        'port' => env('MAIL_PORT', 587),
-                        'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-                        'username' => env('MAIL_USERNAME', 'alessandrorigido5@gmail.com'),
-                        'password' => env('MAIL_PASSWORD', ''),
-                        'timeout' => 30, // Aumenta timeout
-                        'auth_mode' => null,
-                    ],
-                    'mail.from' => [
-                        'address' => env('MAIL_FROM_ADDRESS', 'alessandrorigido5@gmail.com'),
-                        'name' => env('MAIL_FROM_NAME', 'Methe Resort'),
-                    ]
-                ]);
-                
-                Log::info('Configurazione email forzata a SMTP per ambiente online', [
-                    'previous_driver' => $currentDriver,
-                    'new_host' => config('mail.mailers.smtp.host'),
-                    'env' => app()->environment()
-                ]);
-            }
+            // Configurazione hardcoded per Gmail
+            $configData = [
+                'mail.default' => 'smtp',
+                'mail.mailers.smtp.transport' => 'smtp',
+                'mail.mailers.smtp.host' => 'smtp.gmail.com',
+                'mail.mailers.smtp.port' => 587,
+                'mail.mailers.smtp.encryption' => 'tls',
+                'mail.mailers.smtp.username' => 'alessandrorigido5@gmail.com',
+                'mail.mailers.smtp.password' => 'nhrw xure ssta xxde',
+                'mail.mailers.smtp.timeout' => 30,
+                'mail.mailers.smtp.auth_mode' => null,
+                'mail.from.address' => 'alessandrorigido5@gmail.com',
+                'mail.from.name' => 'Methe Resort',
+            ];
             
-            // DEBUG: Log configurazione finale
-            Log::debug('Configurazione email finale', [
-                'driver' => config('mail.default'),
-                'host' => config('mail.mailers.smtp.host'),
-                'port' => config('mail.mailers.smtp.port'),
-                'username_set' => !empty(config('mail.mailers.smtp.username')),
-                'from' => config('mail.from.address')
+            // Applica la configurazione
+            config($configData);
+            
+            error_log("  ✅ Configurazione applicata:");
+            error_log("    - Host: " . config('mail.mailers.smtp.host'));
+            error_log("    - Port: " . config('mail.mailers.smtp.port'));
+            error_log("    - Username: " . config('mail.mailers.smtp.username'));
+            error_log("    - From: " . config('mail.from.address'));
+            
+            Log::info('Configurazione email forzata per ambiente online', [
+                'host' => 'smtp.gmail.com',
+                'env' => app()->environment()
             ]);
+        } else {
+            error_log("  ✅ Ambiente locale - configurazione mantenuta");
         }
     }
     

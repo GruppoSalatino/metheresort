@@ -78,48 +78,31 @@ Route::middleware('auth')->group(function () {
     Route::get('/area-privata', fn () => Inertia::render('Auth/AreaPrivata'))->name('user.area-privata');
 });
 
-// --- COOKIE CONSENT (PUBBLICO) ---
-// Route::middleware(['web'])->group(function () {
-//     Route::post('/cookie-consent/track', [CookieConsentController::class, 'track']);
-//     Route::post('/api/cookie-consent/track', [CookieConsentController::class, 'track']);
-// });
-
 // --- ADMIN - ROTTE PUBBLICHE ---
 Route::prefix('admin')->name('admin.')->group(function () {
-    // LOGIN (pubblica)
     Route::get('/login-admin', [AuthAdminController::class, 'showLoginForm'])->name('login');
     Route::post('/login-admin', [AuthAdminController::class, 'login'])->name('login.submit');
     
-    // REGISTER (pubblica - chiunque può registrarsi)
     Route::get('/register-admin', [AuthAdminController::class, 'showRegisterForm'])->name('register');
     Route::post('/register-admin', [AuthAdminController::class, 'register'])->name('register.submit');
     
-    // API DEBUG PUBBLICHE
     Route::get('/api/debug', [AdminOnlineStatusController::class, 'debug'])->name('api.debug');
 });
 
-// --- ADMIN - ROTTE PROTETTE (solo per admin autenticati) ---
+// --- ADMIN - ROTTE PROTETTE ---
 Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->prefix('admin')->name('admin.')->group(function () {
-    // Dashboard
     Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
-    
-    // Logout
     Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
     
-    // DEBUG
     Route::get('/check-events', [DashboardAdminController::class, 'checkEventsStatus'])->name('events.check');
-    
-    // Profilo
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
     
-    // API ONLINE STATUS (protette)
     Route::prefix('api')->name('api.')->group(function () {
         Route::get('/online-status', [AdminOnlineStatusController::class, 'getOnlineAdmins'])->name('online.status');
         Route::post('/heartbeat', [AdminOnlineStatusController::class, 'heartbeat'])->name('heartbeat');
         Route::get('/simple-status', [AdminOnlineStatusController::class, 'simpleStatus'])->name('simple.status');
     });
     
-    // Gestione utenti normali
     Route::prefix('users')->name('users.')->group(function () {
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
         Route::put('/{user}/promote', [UserController::class, 'promote'])->name('promote');
@@ -127,7 +110,6 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
         Route::get('/online-stats', [DashboardAdminController::class, 'getOnlineStats'])->name('online.stats');
     });
     
-    // Gestione eventi
     Route::prefix('events')->name('events.')->group(function () {
         Route::get('/api', [DashboardAdminController::class, 'getEvents'])->name('api.index');
         Route::post('/', [DashboardAdminController::class, 'storeEvent'])->name('store');
@@ -139,13 +121,11 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
         Route::get('/fix-images', [DashboardAdminController::class, 'fixExistingImages'])->name('fix.images');
     });
     
-    // Impostazioni
     Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('/', [SettingsController::class, 'index'])->name('index');
         Route::post('/', [SettingsController::class, 'store'])->name('store');
     });
     
-    // Contatti ricevuti (solo admin)
     Route::prefix('contacts')->name('contacts.')->group(function () {
         Route::get('/', function () {
             return Inertia::render('Admin/Contacts/Index');
@@ -159,14 +139,26 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
     });
 });
 
-// --- ENDPOINT DI TEST PER EMAIL ONLINE ---
-Route::prefix('test')->group(function () {
-    // Test email semplice
-    Route::get('/email-direct', function () {
+// --- DEBUG ENDPOINTS PER EMAIL ---
+Route::prefix('debug')->group(function () {
+    // Test email diretto
+    Route::get('/email-test', function() {
         try {
-            error_log("\n=== TEST EMAIL DIRETTO ===");
+            error_log("\n=== DEBUG EMAIL TEST ===");
             
-            // Configurazione
+            // Forza configurazione
+            config([
+                'mail.default' => 'smtp',
+                'mail.mailers.smtp.host' => 'smtp.gmail.com',
+                'mail.mailers.smtp.port' => 587,
+                'mail.mailers.smtp.encryption' => 'tls',
+                'mail.mailers.smtp.username' => 'alessandrorigido5@gmail.com',
+                'mail.mailers.smtp.password' => 'nhrw xure ssta xxde',
+                'mail.mailers.smtp.timeout' => 30,
+                'mail.from.address' => 'alessandrorigido5@gmail.com',
+                'mail.from.name' => 'Methe Resort',
+            ]);
+            
             $config = [
                 'environment' => app()->environment(),
                 'mail_host' => config('mail.mailers.smtp.host'),
@@ -175,16 +167,15 @@ Route::prefix('test')->group(function () {
                 'mail_from' => config('mail.from.address'),
                 'mail_from_name' => config('mail.from.name'),
                 'app_url' => config('app.url'),
-                'app_debug' => config('app.debug')
             ];
             
             error_log("Configurazione: " . print_r($config, true));
             
-            // Test semplice
-            Mail::raw('Test email da Methe Resort - ' . date('Y-m-d H:i:s'), function ($message) use ($config) {
+            // Test invio email
+            Mail::raw('Test email da Methe Resort - ' . date('Y-m-d H:i:s'), function ($message) {
                 $message->to('alessandrorigido5@gmail.com')
-                        ->subject('Test Email System - ' . config('app.url') . ' - ' . date('Y-m-d H:i'))
-                        ->from($config['mail_from'], $config['mail_from_name']);
+                        ->subject('Test Email Online - ' . date('Y-m-d H:i'))
+                        ->from('alessandrorigido5@gmail.com', 'Methe Resort');
             });
             
             error_log("✅ Email test inviata!");
@@ -198,11 +189,12 @@ Route::prefix('test')->group(function () {
             
         } catch (\Exception $e) {
             error_log("❌ Errore test email: " . $e->getMessage());
+            error_log("Trace: " . $e->getTraceAsString());
             
             return response()->json([
                 'success' => false,
                 'error' => $e->getMessage(),
-                'trace' => config('app.debug') ? $e->getTraceAsString() : null,
+                'trace' => $e->getTraceAsString(),
                 'config' => $config ?? [],
                 'timestamp' => now()->format('Y-m-d H:i:s')
             ], 500);
@@ -210,7 +202,7 @@ Route::prefix('test')->group(function () {
     });
     
     // Test configurazione sistema
-    Route::get('/system-config', function () {
+    Route::get('/system-config', function() {
         try {
             $data = [
                 'environment' => app()->environment(),
@@ -254,33 +246,35 @@ Route::prefix('test')->group(function () {
             return response()->json([
                 'success' => false,
                 'error' => $e->getMessage(),
-                'trace' => config('app.debug') ? $e->getTraceAsString() : null
+                'trace' => $e->getTraceAsString()
             ], 500);
         }
     });
     
-    // Test creazione inquiry senza email
-    Route::get('/test-inquiry', function () {
+    // Test semplice SMTP
+    Route::get('/smtp-test', function() {
         try {
-            $inquiry = \App\Models\VillaInquiry::create([
-                'villa_name' => 'Malvasia',
-                'villa_slug' => 'malvasia',
-                'name' => 'Test',
-                'surname' => 'User',
-                'email' => 'test@example.com',
-                'phone' => '1234567890',
-                'message' => 'Test message without email sending',
-                'privacy_accepted' => true,
-                'language' => 'it',
-                'status' => 'new',
-                'source_ip' => '127.0.0.1',
-                'user_agent' => 'Test'
-            ]);
+            $host = 'smtp.gmail.com';
+            $port = 587;
+            
+            $fp = @fsockopen($host, $port, $errno, $errstr, 10);
+            
+            if (!$fp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "SMTP connection failed: $errstr ($errno)",
+                    'host' => $host,
+                    'port' => $port
+                ], 500);
+            }
+            
+            fclose($fp);
             
             return response()->json([
                 'success' => true,
-                'message' => 'Inquiry creato senza invio email',
-                'inquiry_id' => $inquiry->id
+                'message' => "SMTP connection successful to $host:$port",
+                'host' => $host,
+                'port' => $port
             ]);
             
         } catch (\Exception $e) {
@@ -296,22 +290,3 @@ Route::prefix('test')->group(function () {
 Route::fallback(function () {
     return Inertia::render('Errors/404', ['status' => 404]);
 })->where('any', '.*');
-
-Route::get('/debug/email-config', function() {
-    return [
-        'env' => app()->environment(),
-        'mail_default' => config('mail.default'),
-        'smtp_host' => config('mail.mailers.smtp.host'),
-        'smtp_port' => config('mail.mailers.smtp.port'),
-        'smtp_encryption' => config('mail.mailers.smtp.encryption'),
-        'smtp_username' => config('mail.mailers.smtp.username') ? '***' : 'not set',
-        'from_address' => config('mail.from.address'),
-        'from_name' => config('mail.from.name'),
-        'variables_env' => [
-            'MAIL_HOST' => env('MAIL_HOST'),
-            'MAIL_PORT' => env('MAIL_PORT'),
-            'MAIL_USERNAME' => env('MAIL_USERNAME') ? '***' : 'not set',
-            'MAIL_FROM_ADDRESS' => env('MAIL_FROM_ADDRESS'),
-        ]
-    ];
-});
