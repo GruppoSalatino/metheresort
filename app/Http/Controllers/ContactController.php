@@ -662,28 +662,72 @@ class ContactController extends Controller
     }
     
     // Assicura che la configurazione email sia corretta
+    // private function ensureMailConfiguration()
+    // {
+    //     // Se siamo online e la configurazione è log, forziamo SMTP
+    //     if (!app()->environment('local') && config('mail.default') === 'log') {
+    //         config([
+    //             'mail.default' => 'smtp',
+    //             'mail.mailers.smtp' => [
+    //                 'transport' => 'smtp',
+    //                 'host' => env('MAIL_HOST', 'smtp.gmail.com'),
+    //                 'port' => env('MAIL_PORT', 587),
+    //                 'encryption' => env('MAIL_ENCRYPTION', 'tls'),
+    //                 'username' => env('MAIL_USERNAME', 'alessandrorigido5@gmail.com'),
+    //                 'password' => env('MAIL_PASSWORD', ''),
+    //                 'timeout' => null,
+    //             ],
+    //             'mail.from' => [
+    //                 'address' => env('MAIL_FROM_ADDRESS', 'alessandrorigido5@gmail.com'),
+    //                 'name' => env('MAIL_FROM_NAME', 'Methe Resort'),
+    //             ]
+    //         ]);
+            
+    //         Log::info('Configurazione email forzata a SMTP per ambiente online');
+    //     }
+    // }
+
     private function ensureMailConfiguration()
     {
-        // Se siamo online e la configurazione è log, forziamo SMTP
-        if (!app()->environment('local') && config('mail.default') === 'log') {
-            config([
-                'mail.default' => 'smtp',
-                'mail.mailers.smtp' => [
-                    'transport' => 'smtp',
-                    'host' => env('MAIL_HOST', 'smtp.gmail.com'),
-                    'port' => env('MAIL_PORT', 587),
-                    'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-                    'username' => env('MAIL_USERNAME', 'alessandrorigido5@gmail.com'),
-                    'password' => env('MAIL_PASSWORD', ''),
-                    'timeout' => null,
-                ],
-                'mail.from' => [
-                    'address' => env('MAIL_FROM_ADDRESS', 'alessandrorigido5@gmail.com'),
-                    'name' => env('MAIL_FROM_NAME', 'Methe Resort'),
-                ]
-            ]);
+        // Se siamo online e la configurazione è log o mailtrap, forziamo SMTP
+        if (!app()->environment('local')) {
+            $currentDriver = config('mail.default');
             
-            Log::info('Configurazione email forzata a SMTP per ambiente online');
+            // Forza configurazione SMTP solo se non già configurato
+            if (in_array($currentDriver, ['log', 'mailtrap', 'array'])) {
+                config([
+                    'mail.default' => 'smtp',
+                    'mail.mailers.smtp' => [
+                        'transport' => 'smtp',
+                        'host' => env('MAIL_HOST', 'smtp.gmail.com'),
+                        'port' => env('MAIL_PORT', 587),
+                        'encryption' => env('MAIL_ENCRYPTION', 'tls'),
+                        'username' => env('MAIL_USERNAME', 'alessandrorigido5@gmail.com'),
+                        'password' => env('MAIL_PASSWORD', ''),
+                        'timeout' => 30, // Aumenta timeout
+                        'auth_mode' => null,
+                    ],
+                    'mail.from' => [
+                        'address' => env('MAIL_FROM_ADDRESS', 'alessandrorigido5@gmail.com'),
+                        'name' => env('MAIL_FROM_NAME', 'Methe Resort'),
+                    ]
+                ]);
+                
+                Log::info('Configurazione email forzata a SMTP per ambiente online', [
+                    'previous_driver' => $currentDriver,
+                    'new_host' => config('mail.mailers.smtp.host'),
+                    'env' => app()->environment()
+                ]);
+            }
+            
+            // DEBUG: Log configurazione finale
+            Log::debug('Configurazione email finale', [
+                'driver' => config('mail.default'),
+                'host' => config('mail.mailers.smtp.host'),
+                'port' => config('mail.mailers.smtp.port'),
+                'username_set' => !empty(config('mail.mailers.smtp.username')),
+                'from' => config('mail.from.address')
+            ]);
         }
     }
     

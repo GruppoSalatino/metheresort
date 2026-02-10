@@ -296,3 +296,22 @@ Route::prefix('test')->group(function () {
 Route::fallback(function () {
     return Inertia::render('Errors/404', ['status' => 404]);
 })->where('any', '.*');
+
+Route::get('/debug/email-config', function() {
+    return [
+        'env' => app()->environment(),
+        'mail_default' => config('mail.default'),
+        'smtp_host' => config('mail.mailers.smtp.host'),
+        'smtp_port' => config('mail.mailers.smtp.port'),
+        'smtp_encryption' => config('mail.mailers.smtp.encryption'),
+        'smtp_username' => config('mail.mailers.smtp.username') ? '***' : 'not set',
+        'from_address' => config('mail.from.address'),
+        'from_name' => config('mail.from.name'),
+        'variables_env' => [
+            'MAIL_HOST' => env('MAIL_HOST'),
+            'MAIL_PORT' => env('MAIL_PORT'),
+            'MAIL_USERNAME' => env('MAIL_USERNAME') ? '***' : 'not set',
+            'MAIL_FROM_ADDRESS' => env('MAIL_FROM_ADDRESS'),
+        ]
+    ];
+});
