@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 use App\Mail\VillaInquiryNotification;
 use App\Mail\VillaInquiryConfirmation;
 
@@ -584,11 +585,14 @@ class ContactController extends Controller
         } catch (\Exception $e) {
             ini_set('default_socket_timeout', $originalTimeout ?? 60);
             
-            // Prova con configurazione alternativa per Google
-            return $this->sendEmailWithAlternativeConfig($to, $mailable, $type, $e);
-            
-        } catch (\Exception $e) {
-            ini_set('default_socket_timeout', $originalTimeout ?? 60);
+            // Verifica se è un errore di trasporto SMTP
+            if (strpos($e->getMessage(), 'Connection could not be established') !== false ||
+                strpos($e->getMessage(), 'Failed to authenticate') !== false ||
+                strpos($e->getMessage(), 'Swift_TransportException') !== false) {
+                
+                // Prova con configurazione alternativa per Google
+                return $this->sendEmailWithAlternativeConfig($to, $mailable, $type, $e);
+            }
             
             // Log dettagliato dell'errore
             Log::error("Errore invio email {$type}", [
@@ -621,9 +625,16 @@ class ContactController extends Controller
             ]);
             
             // Ricrea il transport con la nuova configurazione
-            app('mailer')->getSwiftMailer()->getTransport()->stop();
-            app('mailer')->getSwiftMailer()->setTransport(null);
-            app('mailer')->forgetMailers();
+            try {
+                // Prova a reinizializzare il mailer se possibile
+                if (method_exists(app('mailer'), 'getSwiftMailer')) {
+                    app('mailer')->getSwiftMailer()->getTransport()->stop();
+                    app('mailer')->getSwiftMailer()->setTransport(null);
+                }
+            } catch (\Exception $e) {
+                // Ignora errori di reinizializzazione
+                Log::warning('Errore reinizializzazione mailer', ['error' => $e->getMessage()]);
+            }
             
             // Imposta timeout
             $originalTimeout = ini_get('default_socket_timeout');

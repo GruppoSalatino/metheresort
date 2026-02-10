@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\AuthAdminController;
 use App\Http\Controllers\EventController;
@@ -12,6 +11,7 @@ use App\Http\Controllers\Admin\AdminOnlineStatusController;
 use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 // --- PAGINE PUBBLICHE ---
@@ -233,9 +233,9 @@ Route::prefix('test')->group(function () {
             
             // Test database connection
             try {
-                \Illuminate\Support\Facades\DB::connection()->getPdo();
+                DB::connection()->getPdo();
                 $data['database_connected'] = true;
-                $data['database_name'] = \Illuminate\Support\Facades\DB::connection()->getDatabaseName();
+                $data['database_name'] = DB::connection()->getDatabaseName();
             } catch (\Exception $e) {
                 $data['database_error'] = $e->getMessage();
             }
