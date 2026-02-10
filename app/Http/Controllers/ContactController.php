@@ -15,31 +15,6 @@ class ContactController extends Controller
     // Invia richiesta per villetta
     public function sendVillaInquiry(Request $request, $villa = null)
     {
-            // DEBUG PER AMBIENTE ONLINE
-        $isOnline = !app()->environment('local');
-        
-        if ($isOnline) {
-            \Illuminate\Support\Facades\Log::channel('single')->info('=== AMBIENTE ONLINE DETECTATO ===', [
-                'env' => app()->environment(),
-                'url' => $request->fullUrl(),
-                'ip' => $request->ip()
-            ]);
-            
-            // Salva debug in file temporaneo
-            $debugData = [
-                'timestamp' => now()->format('Y-m-d H:i:s'),
-                'environment' => app()->environment(),
-                'request_data' => $request->except(['messaggio', 'privacy']),
-                'villa' => $villa,
-                'server' => $_SERVER['SERVER_SOFTWARE'] ?? 'Unknown'
-            ];
-            
-            file_put_contents(storage_path('logs/online-debug-' . date('Y-m-d') . '.log'), 
-                print_r($debugData, true) . "\n---\n", 
-                FILE_APPEND
-            );
-        }
-
         // DEBUG: Log iniziale
         error_log("\n" . str_repeat("=", 80));
         error_log("🚀 INIZIO RICHIESTA VILLETTA - " . now()->format('Y-m-d H:i:s'));
@@ -340,47 +315,32 @@ class ContactController extends Controller
             ], $statusCode);
             
         } catch (\Exception $e) {
-        // Log esteso per ambiente online
-        $errorLog = [
-            'error' => $e->getMessage(),
-            'file' => $e->getFile(),
-            'line' => $e->getLine(),
-            'trace' => $e->getTraceAsString(),
-            'environment' => app()->environment(),
-            'timestamp' => now()->format('Y-m-d H:i:s'),
-            'villa_slug' => $villaSlug ?? 'null',
-            'email' => $request->input('email', 'not_provided')
-        ];
-        
-        \Illuminate\Support\Facades\Log::error('ERRORE CRITICO sendVillaInquiry', $errorLog);
-        
-        // Salva anche in file separato per debugging
-        if (!app()->environment('local')) {
-            file_put_contents(
-                storage_path('logs/critical-errors-' . date('Y-m-d') . '.log'),
-                print_r($errorLog, true) . "\n\n",
-                FILE_APPEND
-            );
-        }
-        
-        // Risposta semplificata per produzione
-        if (app()->environment('production')) {
+            error_log("\n" . str_repeat("!", 80));
+            error_log("💥 ERRORE CRITICO DURANTE L'ELABORAZIONE:");
+            error_log("  Messaggio: " . $e->getMessage());
+            error_log("  File: " . $e->getFile());
+            error_log("  Linea: " . $e->getLine());
+            error_log("  Trace:");
+            $traceLines = explode("\n", $e->getTraceAsString());
+            foreach (array_slice($traceLines, 0, 10) as $traceLine) { // Mostra solo prime 10 linee
+                error_log("    " . $traceLine);
+            }
+            error_log(str_repeat("!", 80));
+            
+            \Illuminate\Support\Facades\Log::error('Errore generale sendVillaInquiry', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'villa_slug' => $villaSlug,
+                'email' => $request->input('email')
+            ]);
+            
             return response()->json([
                 'success' => false,
-                'message' => 'Si è verificato un errore durante l\'invio della richiesta. Il nostro team è stato notificato.',
-                'support_id' => 'ERR-' . time() . '-' . substr(md5($request->input('email', '')), 0, 6)
-            ], 500);
-        } else {
-            // In sviluppo/test, mostra più dettagli
-            return response()->json([
-                'success' => false,
-                'message' => 'Errore interno del server',
-                'debug_error' => $e->getMessage(),
-                'debug_file' => $e->getFile() . ':' . $e->getLine(),
-                'environment' => app()->environment()
+                'message' => 'Si è verificato un errore interno durante l\'elaborazione della richiesta.',
+                'debug_error' => config('app.debug') ? $e->getMessage() : null,
+                'support_id' => 'ERR-' . time()
             ], 500);
         }
-    }
     }
     
     // API per ottenere richieste (admin)

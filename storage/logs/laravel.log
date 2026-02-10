@@ -38977,3 +38977,7 @@ Content-Transfer-Encoding: quoted-printable
 [2026-02-10 09:13:34] local.INFO: Inquiry salvato nel DB {"id":1,"villa":"malvasia","email":"alessandrorigido68@gmail.com"} 
 [2026-02-10 09:13:40] local.INFO: Email conferma inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":1} 
 [2026-02-10 09:13:40] local.INFO: Email notifica inviata {"to":"alessandrorigido5@gmail.com","inquiry_id":1} 
+[2026-02-10 09:38:36] local.INFO: INIZIO RICHIESTA VILLETTA {"villa_param":null,"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/contact/malvasia","method":"POST"} 
+[2026-02-10 09:38:36] local.INFO: Inquiry salvato nel DB {"id":1,"villa":"malvasia","email":"alessandrorigido68@gmail.com"} 
+[2026-02-10 09:38:41] local.INFO: Email conferma inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":1} 
+[2026-02-10 09:38:42] local.INFO: Email notifica inviata {"to":"alessandrorigido5@gmail.com","inquiry_id":1} 
