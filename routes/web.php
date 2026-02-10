@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Admin\AuthAdminController;
 use App\Http\Controllers\EventController;
@@ -158,52 +159,140 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
     });
 });
 
+// --- ENDPOINT DI TEST PER EMAIL ONLINE ---
+Route::prefix('test')->group(function () {
+    // Test email semplice
+    Route::get('/email-direct', function () {
+        try {
+            error_log("\n=== TEST EMAIL DIRETTO ===");
+            
+            // Configurazione
+            $config = [
+                'environment' => app()->environment(),
+                'mail_host' => config('mail.mailers.smtp.host'),
+                'mail_port' => config('mail.mailers.smtp.port'),
+                'mail_username' => config('mail.mailers.smtp.username'),
+                'mail_from' => config('mail.from.address'),
+                'mail_from_name' => config('mail.from.name'),
+                'app_url' => config('app.url'),
+                'app_debug' => config('app.debug')
+            ];
+            
+            error_log("Configurazione: " . print_r($config, true));
+            
+            // Test semplice
+            Mail::raw('Test email da Methe Resort - ' . date('Y-m-d H:i:s'), function ($message) use ($config) {
+                $message->to('alessandrorigido5@gmail.com')
+                        ->subject('Test Email System - ' . config('app.url') . ' - ' . date('Y-m-d H:i'))
+                        ->from($config['mail_from'], $config['mail_from_name']);
+            });
+            
+            error_log("✅ Email test inviata!");
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Email test inviata con successo!',
+                'config' => $config,
+                'timestamp' => now()->format('Y-m-d H:i:s')
+            ]);
+            
+        } catch (\Exception $e) {
+            error_log("❌ Errore test email: " . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage(),
+                'trace' => config('app.debug') ? $e->getTraceAsString() : null,
+                'config' => $config ?? [],
+                'timestamp' => now()->format('Y-m-d H:i:s')
+            ], 500);
+        }
+    });
+    
+    // Test configurazione sistema
+    Route::get('/system-config', function () {
+        try {
+            $data = [
+                'environment' => app()->environment(),
+                'debug' => config('app.debug'),
+                'app_url' => config('app.url'),
+                'database_connected' => false,
+                'email_config' => [
+                    'driver' => config('mail.default'),
+                    'host' => config('mail.mailers.smtp.host'),
+                    'port' => config('mail.mailers.smtp.port'),
+                    'username' => config('mail.mailers.smtp.username'),
+                    'from' => config('mail.from.address'),
+                    'from_name' => config('mail.from.name'),
+                    'is_configured' => !empty(config('mail.mailers.smtp.host'))
+                ],
+                'php_version' => phpversion(),
+                'laravel_version' => app()->version(),
+                'timestamp' => now()->format('Y-m-d H:i:s')
+            ];
+            
+            // Test database connection
+            try {
+                \Illuminate\Support\Facades\DB::connection()->getPdo();
+                $data['database_connected'] = true;
+                $data['database_name'] = \Illuminate\Support\Facades\DB::connection()->getDatabaseName();
+            } catch (\Exception $e) {
+                $data['database_error'] = $e->getMessage();
+            }
+            
+            return response()->json([
+                'success' => true,
+                'data' => $data,
+                'server_info' => [
+                    'php_sapi' => php_sapi_name(),
+                    'server_addr' => $_SERVER['SERVER_ADDR'] ?? 'Unknown',
+                    'document_root' => $_SERVER['DOCUMENT_ROOT'] ?? 'Unknown'
+                ]
+            ]);
+            
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage(),
+                'trace' => config('app.debug') ? $e->getTraceAsString() : null
+            ], 500);
+        }
+    });
+    
+    // Test creazione inquiry senza email
+    Route::get('/test-inquiry', function () {
+        try {
+            $inquiry = \App\Models\VillaInquiry::create([
+                'villa_name' => 'Malvasia',
+                'villa_slug' => 'malvasia',
+                'name' => 'Test',
+                'surname' => 'User',
+                'email' => 'test@example.com',
+                'phone' => '1234567890',
+                'message' => 'Test message without email sending',
+                'privacy_accepted' => true,
+                'language' => 'it',
+                'status' => 'new',
+                'source_ip' => '127.0.0.1',
+                'user_agent' => 'Test'
+            ]);
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Inquiry creato senza invio email',
+                'inquiry_id' => $inquiry->id
+            ]);
+            
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    });
+});
+
 // --- ROTTE DI FALLBACK (404) ---
 Route::fallback(function () {
     return Inertia::render('Errors/404', ['status' => 404]);
 })->where('any', '.*');
-
-// Route per test diretto email
-Route::get('/test-email-direct', function () {
-    try {
-        error_log("\n=== TEST EMAIL DIRETTO ===");
-        
-        // Configurazione
-        $config = [
-            'mail_host' => config('mail.mailers.smtp.host'),
-            'mail_port' => config('mail.mailers.smtp.port'),
-            'mail_username' => config('mail.mailers.smtp.username'),
-            'mail_from' => config('mail.from.address'),
-            'mail_from_name' => config('mail.from.name'),
-            'app_url' => config('app.url'),
-            'app_debug' => config('app.debug')
-        ];
-        
-        error_log("Configurazione: " . print_r($config, true));
-        
-        // Test semplice
-        Mail::raw('Test email da Methe Resort - ' . date('Y-m-d H:i:s'), function ($message) {
-            $message->to('alessandrorigido5@gmail.com')
-                    ->subject('Test Email System - ' . date('Y-m-d H:i'))
-                    ->from(config('mail.from.address'), config('mail.from.name'));
-        });
-        
-        error_log("✅ Email test inviata!");
-        
-        return response()->json([
-            'success' => true,
-            'message' => 'Email test inviata',
-            'config' => $config,
-            'timestamp' => now()->format('Y-m-d H:i:s')
-        ]);
-        
-    } catch (\Exception $e) {
-        error_log("❌ Errore test email: " . $e->getMessage());
-        
-        return response()->json([
-            'success' => false,
-            'error' => $e->getMessage(),
-            'config' => $config ?? []
-        ], 500);
-    }
-});

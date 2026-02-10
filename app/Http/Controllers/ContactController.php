@@ -24,7 +24,7 @@ class ContactController extends Controller
         error_log("User Agent: " . substr($request->userAgent() ?? '', 0, 100));
         error_log(str_repeat("=", 80));
         
-        \Illuminate\Support\Facades\Log::channel('single')->info('INIZIO RICHIESTA VILLETTA', [
+        Log::channel('single')->info('INIZIO RICHIESTA VILLETTA', [
             'villa_param' => $villa,
             'email' => $request->input('email'),
             'ip' => $request->ip(),
@@ -163,7 +163,7 @@ class ContactController extends Controller
             $inquiry = VillaInquiry::create($inquiryData);
             
             error_log("✅ SUCCESSO: Inquiry salvato nel DB con ID: " . $inquiry->id);
-            \Illuminate\Support\Facades\Log::info('Inquiry salvato nel DB', [
+            Log::info('Inquiry salvato nel DB', [
                 'id' => $inquiry->id,
                 'villa' => $villaSlug,
                 'email' => $request->email
@@ -180,6 +180,17 @@ class ContactController extends Controller
             error_log("  APP_URL: " . config('app.url'));
             error_log("  APP_DEBUG: " . (config('app.debug') ? 'true' : 'false'));
             
+            // Per ambiente online, aggiungi logging extra
+            if (!app()->environment('local')) {
+                Log::info('Configurazione email ambiente online', [
+                    'mail_host' => config('mail.mailers.smtp.host'),
+                    'mail_port' => config('mail.mailers.smtp.port'),
+                    'mail_username_set' => !empty(config('mail.mailers.smtp.username')),
+                    'mail_from' => config('mail.from.address'),
+                    'app_env' => app()->environment()
+                ]);
+            }
+            
             // Variabili per tracciare stato invio email
             $emailStatus = [
                 'confirmation_sent' => false,
@@ -187,6 +198,9 @@ class ContactController extends Controller
                 'notification_sent' => false,
                 'notification_error' => null
             ];
+            
+            // FORZA CONFIGURAZIONE EMAIL PER AMBIENTE ONLINE
+            $this->ensureMailConfiguration();
             
             // 1. Invia email di conferma all'utente
             error_log("\n📤 TENTATIVO INVIO EMAIL CONFERMA ALL'UTENTE...");
@@ -197,28 +211,26 @@ class ContactController extends Controller
                 $confirmationMail = new VillaInquiryConfirmation($inquiry, $villaConfig);
                 error_log("  Oggetto mail creato");
                 
-                error_log("  Invio mail via Mail::to...");
-                Mail::to($request->email)->send($confirmationMail);
+                $result = $this->sendEmailSafely($request->email, $confirmationMail, 'conferma');
                 
-                $emailStatus['confirmation_sent'] = true;
-                error_log("✅ SUCCESSO: Email conferma inviata a: " . $request->email);
-                
-                \Illuminate\Support\Facades\Log::info('Email conferma inviata', [
-                    'to' => $request->email,
-                    'inquiry_id' => $inquiry->id
-                ]);
+                if ($result['success']) {
+                    $emailStatus['confirmation_sent'] = true;
+                    error_log("✅ SUCCESSO: Email conferma inviata a: " . $request->email);
+                    
+                    Log::info('Email conferma inviata', [
+                        'to' => $request->email,
+                        'inquiry_id' => $inquiry->id
+                    ]);
+                } else {
+                    $emailStatus['confirmation_error'] = $result['error'];
+                    error_log("❌ ERRORE INVIO EMAIL CONFERMA: " . $result['error']);
+                }
                 
             } catch (\Exception $e) {
                 $emailStatus['confirmation_error'] = $e->getMessage();
-                error_log("❌ ERRORE INVIO EMAIL CONFERMA:");
-                error_log("  Messaggio: " . $e->getMessage());
-                error_log("  File: " . $e->getFile());
-                error_log("  Linea: " . $e->getLine());
-                
-                // Log dettagliato dell'errore
-                \Illuminate\Support\Facades\Log::error('Errore invio email conferma', [
+                error_log("❌ ERRORE CREAZIONE MAIL CONFERMA: " . $e->getMessage());
+                Log::error('Errore creazione mail conferma', [
                     'error' => $e->getMessage(),
-                    'trace' => $e->getTraceAsString(),
                     'to' => $request->email,
                     'inquiry_id' => $inquiry->id
                 ]);
@@ -233,27 +245,26 @@ class ContactController extends Controller
                 $notificationMail = new VillaInquiryNotification($inquiry, $villaConfig);
                 error_log("  Oggetto mail notifica creato");
                 
-                error_log("  Invio mail notifica via Mail::to...");
-                Mail::to($villaConfig['admin_email'])->send($notificationMail);
+                $result = $this->sendEmailSafely($villaConfig['admin_email'], $notificationMail, 'notifica');
                 
-                $emailStatus['notification_sent'] = true;
-                error_log("✅ SUCCESSO: Email notifica inviata a admin");
-                
-                \Illuminate\Support\Facades\Log::info('Email notifica inviata', [
-                    'to' => $villaConfig['admin_email'],
-                    'inquiry_id' => $inquiry->id
-                ]);
+                if ($result['success']) {
+                    $emailStatus['notification_sent'] = true;
+                    error_log("✅ SUCCESSO: Email notifica inviata a admin");
+                    
+                    Log::info('Email notifica inviata', [
+                        'to' => $villaConfig['admin_email'],
+                        'inquiry_id' => $inquiry->id
+                    ]);
+                } else {
+                    $emailStatus['notification_error'] = $result['error'];
+                    error_log("❌ ERRORE INVIO EMAIL NOTIFICA: " . $result['error']);
+                }
                 
             } catch (\Exception $e) {
                 $emailStatus['notification_error'] = $e->getMessage();
-                error_log("❌ ERRORE INVIO EMAIL NOTIFICA:");
-                error_log("  Messaggio: " . $e->getMessage());
-                error_log("  File: " . $e->getFile());
-                error_log("  Linea: " . $e->getLine());
-                
-                \Illuminate\Support\Facades\Log::error('Errore invio email notifica', [
+                error_log("❌ ERRORE CREAZIONE MAIL NOTIFICA: " . $e->getMessage());
+                Log::error('Errore creazione mail notifica', [
                     'error' => $e->getMessage(),
-                    'trace' => $e->getTraceAsString(),
                     'to' => $villaConfig['admin_email'],
                     'inquiry_id' => $inquiry->id
                 ]);
@@ -327,7 +338,7 @@ class ContactController extends Controller
             }
             error_log(str_repeat("!", 80));
             
-            \Illuminate\Support\Facades\Log::error('Errore generale sendVillaInquiry', [
+            Log::error('Errore generale sendVillaInquiry', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),
                 'villa_slug' => $villaSlug,
@@ -547,5 +558,158 @@ class ContactController extends Controller
             'device' => $device,
             'user_agent_short' => substr($userAgent, 0, 200)
         ];
+    }
+    
+    // Helper per inviare email in modo sicuro
+    private function sendEmailSafely($to, $mailable, $type)
+    {
+        try {
+            // Verifica configurazione base
+            if (empty(config('mail.mailers.smtp.host')) || 
+                empty(config('mail.from.address'))) {
+                throw new \Exception('Configurazione email incompleta: host=' . 
+                    config('mail.mailers.smtp.host') . ', from=' . config('mail.from.address'));
+            }
+            
+            // Imposta timeout ridotto per non bloccare
+            $originalTimeout = ini_get('default_socket_timeout');
+            ini_set('default_socket_timeout', 10);
+            
+            Mail::to($to)->send($mailable);
+            
+            ini_set('default_socket_timeout', $originalTimeout);
+            
+            return ['success' => true, 'error' => null];
+            
+        } catch (\Exception $e) {
+            ini_set('default_socket_timeout', $originalTimeout ?? 60);
+            
+            // Prova con configurazione alternativa per Google
+            return $this->sendEmailWithAlternativeConfig($to, $mailable, $type, $e);
+            
+        } catch (\Exception $e) {
+            ini_set('default_socket_timeout', $originalTimeout ?? 60);
+            
+            // Log dettagliato dell'errore
+            Log::error("Errore invio email {$type}", [
+                'error' => $e->getMessage(),
+                'to' => $to,
+                'mail_config' => [
+                    'host' => config('mail.mailers.smtp.host'),
+                    'port' => config('mail.mailers.smtp.port'),
+                    'from' => config('mail.from.address')
+                ]
+            ]);
+            
+            return ['success' => false, 'error' => $e->getMessage()];
+        }
+    }
+    
+    // Configurazione alternativa per Google SMTP
+    private function sendEmailWithAlternativeConfig($to, $mailable, $type, $originalException)
+    {
+        try {
+            // Forza configurazione Google SMTP
+            config([
+                'mail.mailers.smtp.host' => 'smtp.gmail.com',
+                'mail.mailers.smtp.port' => 587,
+                'mail.mailers.smtp.encryption' => 'tls',
+                'mail.mailers.smtp.username' => 'alessandrorigido5@gmail.com',
+                'mail.mailers.smtp.password' => env('MAIL_PASSWORD', ''),
+                'mail.from.address' => 'alessandrorigido5@gmail.com',
+                'mail.from.name' => 'Methe Resort'
+            ]);
+            
+            // Ricrea il transport con la nuova configurazione
+            app('mailer')->getSwiftMailer()->getTransport()->stop();
+            app('mailer')->getSwiftMailer()->setTransport(null);
+            app('mailer')->forgetMailers();
+            
+            // Imposta timeout
+            $originalTimeout = ini_get('default_socket_timeout');
+            ini_set('default_socket_timeout', 10);
+            
+            Mail::to($to)->send($mailable);
+            
+            ini_set('default_socket_timeout', $originalTimeout);
+            
+            Log::info("Email {$type} inviata con configurazione alternativa", ['to' => $to]);
+            
+            return ['success' => true, 'error' => null];
+            
+        } catch (\Exception $e) {
+            ini_set('default_socket_timeout', $originalTimeout ?? 60);
+            
+            Log::error("Errore anche con configurazione alternativa per email {$type}", [
+                'original_error' => $originalException->getMessage(),
+                'alternative_error' => $e->getMessage(),
+                'to' => $to
+            ]);
+            
+            return ['success' => false, 'error' => $e->getMessage()];
+        }
+    }
+    
+    // Assicura che la configurazione email sia corretta
+    private function ensureMailConfiguration()
+    {
+        // Se siamo online e la configurazione è log, forziamo SMTP
+        if (!app()->environment('local') && config('mail.default') === 'log') {
+            config([
+                'mail.default' => 'smtp',
+                'mail.mailers.smtp' => [
+                    'transport' => 'smtp',
+                    'host' => env('MAIL_HOST', 'smtp.gmail.com'),
+                    'port' => env('MAIL_PORT', 587),
+                    'encryption' => env('MAIL_ENCRYPTION', 'tls'),
+                    'username' => env('MAIL_USERNAME', 'alessandrorigido5@gmail.com'),
+                    'password' => env('MAIL_PASSWORD', ''),
+                    'timeout' => null,
+                ],
+                'mail.from' => [
+                    'address' => env('MAIL_FROM_ADDRESS', 'alessandrorigido5@gmail.com'),
+                    'name' => env('MAIL_FROM_NAME', 'Methe Resort'),
+                ]
+            ]);
+            
+            Log::info('Configurazione email forzata a SMTP per ambiente online');
+        }
+    }
+    
+    // API per ottenere la lista delle villette disponibili
+    public function getAvailableVillas()
+    {
+        $villas = [
+            'malvasia' => [
+                'name' => 'Malvasia',
+                'slug' => 'malvasia',
+                'description' => 'Villetta di lusso con vista panoramica'
+            ],
+            'negroamaro' => [
+                'name' => 'Negroamaro',
+                'slug' => 'negroamaro',
+                'description' => 'Villetta con piscina privata'
+            ],
+            'primitivo' => [
+                'name' => 'Primitivo',
+                'slug' => 'primitivo',
+                'description' => 'Villetta familiare con giardino'
+            ],
+            'minutolo' => [
+                'name' => 'Minutolo',
+                'slug' => 'minutolo',
+                'description' => 'Villetta romantica per coppie'
+            ],
+            'verdeca' => [
+                'name' => 'Verdeca',
+                'slug' => 'verdeca',
+                'description' => 'Villetta con spa privata'
+            ],
+        ];
+        
+        return response()->json([
+            'success' => true,
+            'data' => $villas
+        ]);
     }
 }
