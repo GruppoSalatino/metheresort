@@ -161,3 +161,48 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
 Route::fallback(function () {
     return Inertia::render('Errors/404', ['status' => 404]);
 })->where('any', '.*');
+
+// Route per test diretto email
+Route::get('/test-email-direct', function () {
+    try {
+        error_log("\n=== TEST EMAIL DIRETTO ===");
+        
+        // Configurazione
+        $config = [
+            'mail_host' => config('mail.mailers.smtp.host'),
+            'mail_port' => config('mail.mailers.smtp.port'),
+            'mail_username' => config('mail.mailers.smtp.username'),
+            'mail_from' => config('mail.from.address'),
+            'mail_from_name' => config('mail.from.name'),
+            'app_url' => config('app.url'),
+            'app_debug' => config('app.debug')
+        ];
+        
+        error_log("Configurazione: " . print_r($config, true));
+        
+        // Test semplice
+        Mail::raw('Test email da Methe Resort - ' . date('Y-m-d H:i:s'), function ($message) {
+            $message->to('alessandrorigido5@gmail.com')
+                    ->subject('Test Email System - ' . date('Y-m-d H:i'))
+                    ->from(config('mail.from.address'), config('mail.from.name'));
+        });
+        
+        error_log("✅ Email test inviata!");
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Email test inviata',
+            'config' => $config,
+            'timestamp' => now()->format('Y-m-d H:i:s')
+        ]);
+        
+    } catch (\Exception $e) {
+        error_log("❌ Errore test email: " . $e->getMessage());
+        
+        return response()->json([
+            'success' => false,
+            'error' => $e->getMessage(),
+            'config' => $config ?? []
+        ], 500);
+    }
+});
