@@ -601,7 +601,7 @@
   ),
   'mail' => 
   array (
-    'default' => 'log',
+    'default' => 'smtp',
     'mailers' => 
     array (
       'smtp' => 
@@ -609,10 +609,10 @@
         'transport' => 'smtp',
         'scheme' => NULL,
         'url' => NULL,
-        'host' => '127.0.0.1',
-        'port' => '2525',
-        'username' => NULL,
-        'password' => NULL,
+        'host' => 'smtp.gmail.com',
+        'port' => '587',
+        'username' => 'alessandrorigido5@gmail.com',
+        'password' => 'nhrw xure ssta xxde',
         'timeout' => NULL,
         'local_domain' => 'test.metheresort.it',
       ),
@@ -663,7 +663,7 @@
     ),
     'from' => 
     array (
-      'address' => 'hello@example.com',
+      'address' => 'alessandrorigido5@gmail.com',
       'name' => 'Methe Resort',
     ),
     'markdown' => 

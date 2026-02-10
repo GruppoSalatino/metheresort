@@ -234,8 +234,6 @@ const Malvasia = () => {
         console.warn('CSRF token non trovato nel meta tag');
       }
 
-      console.log("Form inviato:", formData);
-
       const response = await fetch(villaConfig.endpoint, {
         method: 'POST',
         headers: {
@@ -260,10 +258,7 @@ const Malvasia = () => {
         })
       });
 
-      // const result = await response.json();
       const result = await response.json();
-      console.log("Risposta API:", result);
-
 
       if (response.ok && result.success) {
         setFormStatus({

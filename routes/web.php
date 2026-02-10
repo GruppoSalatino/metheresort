@@ -47,8 +47,9 @@ Route::get('/faq', fn () => Inertia::render('FAQ'));
 Route::get('/terms-of-service', fn () => Inertia::render('TerminiECondizioni'));
 Route::get('/privacy-policy', fn () => Inertia::render('PrivacyPolicy'))->name('privacy');
 
-// Contatti villette (aggiungi dopo le route esistenti)
+// --- CONTATTI VILLETTE ---
 Route::prefix('api/contact')->group(function () {
+    // Route specifiche per ogni villetta
     Route::post('/negroamaro', [ContactController::class, 'sendVillaInquiry']);
     Route::post('/malvasia', [ContactController::class, 'sendVillaInquiry']);
     Route::post('/primitivo', [ContactController::class, 'sendVillaInquiry']);
@@ -61,7 +62,6 @@ Route::prefix('api/contact')->group(function () {
     // API per ottenere la lista delle villette disponibili
     Route::get('/villas', [ContactController::class, 'getAvailableVillas']);
 });
-
 
 // --- UTENTI NORMALE ---
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
