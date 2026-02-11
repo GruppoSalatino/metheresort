@@ -24,8 +24,8 @@ class VillaInquiryConfirmation extends Mailable
     {
         $subject = 'Conferma richiesta per Villetta ' . $this->inquiry->villa_name . ' - Methe Resort';
         
-        return $this->from('info@test.metheresort.it', 'Methe Resort') // mittente corretto
-                    ->replyTo('info@test.metheresort.it', 'Methe Resort') // opzionale ma consigliato
+        return $this->from('metheresort@gmail.com', 'Methe Resort') // mittente corretto
+                    ->replyTo('metheresort@gmail.com', 'Methe Resort') // opzionale ma consigliato
                     ->subject($subject)
                     ->view('emails.villa-inquiry-confirmation')
                     ->with([

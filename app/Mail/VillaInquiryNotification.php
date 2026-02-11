@@ -22,8 +22,8 @@ class VillaInquiryNotification extends Mailable
 
     public function build()
     {
-        // Mittente sempre info@test.metheresort.it
-        return $this->from('info@test.metheresort.it', 'Methe Resort')
+        // Mittente sempre metheresort@gmail.com
+        return $this->from('metheresort@gmail.com', 'Methe Resort')
                     ->subject('Nuova richiesta per Villetta ' . $this->inquiry->villa_name . ' - Methe Resort')
                     ->view('emails.villa-inquiry-notification')
                     ->with([

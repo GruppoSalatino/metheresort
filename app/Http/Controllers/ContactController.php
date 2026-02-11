@@ -17,28 +17,28 @@ class ContactController extends Controller
     private $villasConfig = [
         'malvasia' => [
             'name' => 'Malvasia',
-            'admin_email' => 'info@test.metheresort.it',
-            'reply_to' => 'info@test.metheresort.it'
+            'admin_email' => 'metheresort@gmail.com',
+            'reply_to' => 'metheresort@gmail.com'
         ],
         'negroamaro' => [
             'name' => 'Negroamaro',
-            'admin_email' => 'info@test.metheresort.it',
-            'reply_to' => 'info@test.metheresort.it'
+            'admin_email' => 'metheresort@gmail.com',
+            'reply_to' => 'metheresort@gmail.com'
         ],
         'primitivo' => [
             'name' => 'Primitivo',
-            'admin_email' => 'info@test.metheresort.it',
-            'reply_to' => 'info@test.metheresort.it'
+            'admin_email' => 'metheresort@gmail.com',
+            'reply_to' => 'metheresort@gmail.com'
         ],
         'minutolo' => [
             'name' => 'Minutolo',
-            'admin_email' => 'info@test.metheresort.it',
-            'reply_to' => 'info@test.metheresort.it'
+            'admin_email' => 'metheresort@gmail.com',
+            'reply_to' => 'metheresort@gmail.com'
         ],
         'verdeca' => [
             'name' => 'Verdeca',
-            'admin_email' => 'info@test.metheresort.it',
-            'reply_to' => 'info@test.metheresort.it'
+            'admin_email' => 'metheresort@gmail.com',
+            'reply_to' => 'metheresort@gmail.com'
         ],
     ];
 
