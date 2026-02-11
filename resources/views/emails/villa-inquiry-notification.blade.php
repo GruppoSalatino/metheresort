@@ -132,7 +132,7 @@
         .btn-admin {
             display: inline-block;
             background: linear-gradient(to right, #2a8ca6, #1a5f7a);
-            color: white;
+            color: #ffffff;
             padding: 14px 30px;
             text-decoration: none;
             border-radius: 6px;

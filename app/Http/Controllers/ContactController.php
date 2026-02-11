@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\VillaInquiry;
+use App\Mail\VillaInquiryNotification;
+use App\Mail\VillaInquiryConfirmation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
-use App\Mail\VillaInquiryNotification;
-use App\Mail\VillaInquiryConfirmation;
 
 class ContactController extends Controller
 {
@@ -81,29 +81,40 @@ class ContactController extends Controller
         $villaConfig = $this->villasConfig[$villaSlug];
 
         // Sanitizzazione del messaggio
-        $cleanMessage = strip_tags($request->messaggio);
+        $cleanMessage = strip_tags($request->messaggio ?? $request->message ?? '');
         $cleanMessage = htmlspecialchars($cleanMessage, ENT_QUOTES, 'UTF-8');
 
-        // Validazione
+        // Validazione - supporta sia campi italiani che inglesi
         $validator = Validator::make($request->all(), [
-            'nome' => 'required|string|max:100',
-            'cognome' => 'required|string|max:100',
+            'nome' => 'required_without:name|string|max:100',
+            'name' => 'required_without:nome|string|max:100',
+            'cognome' => 'required_without:surname|string|max:100',
+            'surname' => 'required_without:cognome|string|max:100',
             'email' => 'required|email|max:150',
             'telefono' => 'nullable|string|max:20',
+            'phone' => 'nullable|string|max:20',
             'data_inizio' => 'nullable|date|after_or_equal:today',
+            'check_in' => 'nullable|date|after_or_equal:today',
             'data_fine' => 'nullable|date|after:data_inizio',
-            'messaggio' => 'required|string|min:10|max:2000',
+            'check_out' => 'nullable|date|after:check_in',
+            'messaggio' => 'required_without:message|string|min:10|max:2000',
+            'message' => 'required_without:messaggio|string|min:10|max:2000',
             'privacy' => 'required|accepted',
             'villa_type' => 'required|string'
         ], [
-            'nome.required' => 'Il nome è obbligatorio',
-            'cognome.required' => 'Il cognome è obbligatorio',
+            'nome.required_without' => 'Il nome è obbligatorio',
+            'name.required_without' => 'Il nome è obbligatorio',
+            'cognome.required_without' => 'Il cognome è obbligatorio',
+            'surname.required_without' => 'Il cognome è obbligatorio',
             'email.required' => 'L\'email è obbligatoria',
             'email.email' => 'Inserisci un\'email valida',
-            'messaggio.required' => 'Il messaggio è obbligatorio',
+            'messaggio.required_without' => 'Il messaggio è obbligatorio',
+            'message.required_without' => 'Il messaggio è obbligatorio',
             'privacy.accepted' => 'Devi accettare la privacy policy',
             'data_inizio.after_or_equal' => 'La data di check-in non può essere nel passato',
-            'data_fine.after' => 'La data di check-out deve essere successiva al check-in'
+            'check_in.after_or_equal' => 'La data di check-in non può essere nel passato',
+            'data_fine.after' => 'La data di check-out deve essere successiva al check-in',
+            'check_out.after' => 'La data di check-out deve essere successiva al check-in'
         ]);
         
         if ($validator->fails()) {
@@ -116,17 +127,25 @@ class ContactController extends Controller
         }
 
         try {
+            // Prepara i dati per il salvataggio
+            $nome = $request->nome ?? $request->name;
+            $cognome = $request->cognome ?? $request->surname;
+            $telefono = $request->telefono ?? $request->phone;
+            $checkin = $request->data_inizio ?? $request->check_in;
+            $checkout = $request->data_fine ?? $request->check_out;
+            $messaggio = $request->messaggio ?? $request->message;
+
             // Salva nel database
             $inquiryData = [
                 'villa_name' => $villaConfig['name'],
                 'villa_slug' => $villaSlug,
-                'name' => $request->nome,
-                'surname' => $request->cognome,
+                'name' => $nome,
+                'surname' => $cognome,
                 'email' => $request->email,
-                'phone' => $request->telefono,
-                'checkin_date' => $request->data_inizio,
-                'checkout_date' => $request->data_fine,
-                'message' => $cleanMessage,
+                'phone' => $telefono,
+                'checkin_date' => $checkin,
+                'checkout_date' => $checkout,
+                'message' => strip_tags($messaggio),
                 'privacy_accepted' => (bool) $request->privacy,
                 'language' => $request->input('lingua', 'it'),
                 'status' => 'new',
@@ -136,7 +155,7 @@ class ContactController extends Controller
                     'form_subject' => $request->input('subject', 'Richiesta informazioni'),
                     'referrer' => $request->headers->get('referer'),
                     'browser' => $this->getBrowserInfo($request->userAgent()),
-                    'raw_data_received' => $request->except(['messaggio', 'privacy'])
+                    'raw_data_received' => $request->except(['messaggio', 'message', 'privacy'])
                 ]
             ];
             
@@ -160,7 +179,6 @@ class ContactController extends Controller
             try {
                 $confirmationMail = new VillaInquiryConfirmation($inquiry, $villaConfig);
                 
-                // Primo tentativo con configurazione normale
                 $result = $this->sendEmailSafely($request->email, $confirmationMail, 'conferma');
                 
                 if ($result['success']) {
@@ -171,21 +189,6 @@ class ContactController extends Controller
                     ]);
                 } else {
                     $emailStatus['confirmation_error'] = $result['error'];
-                    // Secondo tentativo con configurazione alternativa
-                    Log::warning('Primo tentativo email fallito, provo configurazione alternativa', [
-                        'error' => $result['error']
-                    ]);
-                    $result = $this->sendEmailSafely($request->email, $confirmationMail, 'conferma');
-
-                    if ($result['success']) {
-                        $emailStatus['confirmation_sent'] = true;
-                        Log::info('Email conferma inviata', [
-                            'to' => $request->email,
-                            'inquiry_id' => $inquiry->id
-                        ]);
-                    } else {
-                        $emailStatus['confirmation_error'] = $result['error'];
-                    }
                 }
                 
             } catch (\Exception $e) {
@@ -201,7 +204,6 @@ class ContactController extends Controller
             try {
                 $notificationMail = new VillaInquiryNotification($inquiry, $villaConfig);
                 
-                // Primo tentativo con configurazione normale
                 $result = $this->sendEmailSafely($villaConfig['admin_email'], $notificationMail, 'notifica');
                 
                 if ($result['success']) {
@@ -212,17 +214,6 @@ class ContactController extends Controller
                     ]);
                 } else {
                     $emailStatus['notification_error'] = $result['error'];
-                    // Secondo tentativo con configurazione alternativa
-                    Log::warning('Primo tentativo notifica fallito, provo configurazione alternativa', [
-                        'error' => $result['error']
-                    ]);
-                    $result = $this->sendEmailWithAlternativeConfig($villaConfig['admin_email'], $notificationMail, 'notifica', $result['error']);
-                    if ($result['success']) {
-                        $emailStatus['notification_sent'] = true;
-                        Log::info('Email notifica inviata con configurazione alternativa');
-                    } else {
-                        $emailStatus['notification_error'] .= ' | Alternativa: ' . $result['error'];
-                    }
                 }
                 
             } catch (\Exception $e) {
@@ -260,6 +251,39 @@ class ContactController extends Controller
         }
     }
     
+    // Helper per inviare email in modo sicuro
+    private function sendEmailSafely($to, $mailable, $type)
+    {
+        Log::info("Tentativo invio email", ['type' => $type, 'to' => $to]);
+
+        try {
+            // Imposta timeout
+            $originalTimeout = ini_get('default_socket_timeout');
+            ini_set('default_socket_timeout', 30);
+
+            Mail::to($to)->send($mailable);
+
+            ini_set('default_socket_timeout', $originalTimeout);
+
+            Log::info("Email inviata con successo", ['type' => $type, 'to' => $to]);
+
+            return ['success' => true, 'error' => null];
+
+        } catch (\Exception $e) {
+            if (isset($originalTimeout)) {
+                ini_set('default_socket_timeout', $originalTimeout);
+            }
+
+            Log::error("Errore invio email {$type}", [
+                'error' => $e->getMessage(),
+                'to' => $to,
+                'exception_class' => get_class($e)
+            ]);
+
+            return ['success' => false, 'error' => $e->getMessage()];
+        }
+    }
+    
     // Helper per determinare il messaggio di risposta
     private function getResponseMessage($emailStatus)
     {
@@ -270,6 +294,89 @@ class ContactController extends Controller
         } else {
             return 'Richiesta ricevuta! A causa di un problema tecnico temporaneo, non abbiamo potuto inviare la conferma email. Ti contatteremo comunque al più presto.';
         }
+    }
+    
+    // Helper per info browser
+    private function getBrowserInfo($userAgent)
+    {
+        $browser = 'Unknown';
+        $platform = 'Unknown';
+        $device = 'Desktop';
+        
+        if (!$userAgent) {
+            return ['browser' => $browser, 'platform' => $platform, 'device' => $device];
+        }
+        
+        if (preg_match('/linux/i', $userAgent)) {
+            $platform = 'Linux';
+        } elseif (preg_match('/macintosh|mac os x/i', $userAgent)) {
+            $platform = 'Mac';
+        } elseif (preg_match('/windows|win32/i', $userAgent)) {
+            $platform = 'Windows';
+        } elseif (preg_match('/android/i', $userAgent)) {
+            $platform = 'Android';
+            $device = 'Mobile';
+        } elseif (preg_match('/iphone|ipad|ipod/i', $userAgent)) {
+            $platform = 'iOS';
+            $device = 'Mobile';
+        }
+        
+        if (preg_match('/MSIE/i', $userAgent) && !preg_match('/Opera/i', $userAgent)) {
+            $browser = 'Internet Explorer';
+        } elseif (preg_match('/Firefox/i', $userAgent)) {
+            $browser = 'Mozilla Firefox';
+        } elseif (preg_match('/Chrome/i', $userAgent) && !preg_match('/Edg/i', $userAgent)) {
+            $browser = 'Google Chrome';
+        } elseif (preg_match('/Safari/i', $userAgent) && !preg_match('/Chrome/i', $userAgent)) {
+            $browser = 'Apple Safari';
+        } elseif (preg_match('/Opera|OPR/i', $userAgent)) {
+            $browser = 'Opera';
+        } elseif (preg_match('/Edg/i', $userAgent)) {
+            $browser = 'Microsoft Edge';
+        }
+        
+        if (preg_match('/(android|iphone|ipad|mobile)/i', $userAgent)) {
+            $device = 'Mobile';
+        }
+        
+        return [
+            'browser' => $browser,
+            'platform' => $platform,
+            'device' => $device,
+            'user_agent_short' => substr($userAgent, 0, 200)
+        ];
+    }
+    
+    // API per ottenere la lista delle villette disponibili
+    public function getAvailableVillas()
+    {
+        $villas = [];
+        foreach ($this->villasConfig as $slug => $config) {
+            $villas[$slug] = [
+                'name' => $config['name'],
+                'slug' => $slug,
+                'description' => $this->getVillaDescription($slug)
+            ];
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $villas
+        ]);
+    }
+    
+    // Helper per descrizione villette
+    private function getVillaDescription($slug)
+    {
+        $descriptions = [
+            'malvasia' => 'Villetta di lusso con vista panoramica',
+            'negroamaro' => 'Villetta con piscina privata',
+            'primitivo' => 'Villetta familiare con giardino',
+            'minutolo' => 'Villetta romantica per coppie',
+            'verdeca' => 'Villetta con spa privata',
+        ];
+        
+        return $descriptions[$slug] ?? 'Villetta esclusiva Methe Resort';
     }
     
     // API per ottenere richieste (admin)
@@ -390,7 +497,6 @@ class ContactController extends Controller
                 'Telefono',
                 'Check-in',
                 'Check-out',
-                'Giorni',
                 'Messaggio',
                 'Status',
                 'Lingua',
@@ -408,7 +514,6 @@ class ContactController extends Controller
                     $inquiry->phone ?? '',
                     $inquiry->checkin_date ? $inquiry->checkin_date->format('d/m/Y') : '',
                     $inquiry->checkout_date ? $inquiry->checkout_date->format('d/m/Y') : '',
-                    $inquiry->stay_days ?? '',
                     substr(strip_tags($inquiry->message), 0, 200),
                     $inquiry->status,
                     strtoupper($inquiry->language),
@@ -420,184 +525,5 @@ class ContactController extends Controller
         };
         
         return response()->stream($callback, 200, $headers);
-    }
-    
-    // Helper per info browser
-    private function getBrowserInfo($userAgent)
-    {
-        $browser = 'Unknown';
-        $platform = 'Unknown';
-        $device = 'Desktop';
-        
-        if (!$userAgent) {
-            return ['browser' => $browser, 'platform' => $platform, 'device' => $device];
-        }
-        
-        if (preg_match('/linux/i', $userAgent)) {
-            $platform = 'Linux';
-        } elseif (preg_match('/macintosh|mac os x/i', $userAgent)) {
-            $platform = 'Mac';
-        } elseif (preg_match('/windows|win32/i', $userAgent)) {
-            $platform = 'Windows';
-        } elseif (preg_match('/android/i', $userAgent)) {
-            $platform = 'Android';
-            $device = 'Mobile';
-        } elseif (preg_match('/iphone|ipad|ipod/i', $userAgent)) {
-            $platform = 'iOS';
-            $device = 'Mobile';
-        }
-        
-        if (preg_match('/MSIE/i', $userAgent) && !preg_match('/Opera/i', $userAgent)) {
-            $browser = 'Internet Explorer';
-        } elseif (preg_match('/Firefox/i', $userAgent)) {
-            $browser = 'Mozilla Firefox';
-        } elseif (preg_match('/Chrome/i', $userAgent) && !preg_match('/Edg/i', $userAgent)) {
-            $browser = 'Google Chrome';
-        } elseif (preg_match('/Safari/i', $userAgent) && !preg_match('/Chrome/i', $userAgent)) {
-            $browser = 'Apple Safari';
-        } elseif (preg_match('/Opera|OPR/i', $userAgent)) {
-            $browser = 'Opera';
-        } elseif (preg_match('/Edg/i', $userAgent)) {
-            $browser = 'Microsoft Edge';
-        }
-        
-        if (preg_match('/(android|iphone|ipad|mobile)/i', $userAgent)) {
-            $device = 'Mobile';
-        }
-        
-        return [
-            'browser' => $browser,
-            'platform' => $platform,
-            'device' => $device,
-            'user_agent_short' => substr($userAgent, 0, 200)
-        ];
-    }
-    
-    // Helper per inviare email in modo sicuro
-    private function sendEmailSafely($to, $mailable, $type)
-    {
-        Log::info("Tentativo invio email", ['type' => $type, 'to' => $to]);
-
-        try {
-            // Imposta timeout
-            $originalTimeout = ini_get('default_socket_timeout');
-            ini_set('default_socket_timeout', 30);
-
-            Mail::mailer('smtp')->to($to)->send($mailable);
-
-            ini_set('default_socket_timeout', $originalTimeout);
-
-            Log::info("Email inviata con successo", ['type' => $type, 'to' => $to]);
-
-            return ['success' => true, 'error' => null];
-
-        } catch (\Exception $e) {
-            if (isset($originalTimeout)) {
-                ini_set('default_socket_timeout', $originalTimeout);
-            }
-
-            Log::error("Errore invio email {$type}", [
-                'error' => $e->getMessage(),
-                'to' => $to,
-                'exception_class' => get_class($e)
-            ]);
-
-            return ['success' => false, 'error' => $e->getMessage()];
-        }
-    }
-
-    
-    // Configurazione alternativa per Google SMTP (fallback)
-    private function sendEmailWithAlternativeConfig($to, $mailable, $type, $originalError)
-    {
-        Log::info("Tentativo con configurazione alternativa", ['type' => $type, 'to' => $to]);
-        
-        try {
-            // Configurazione alternativa - usa porta 587 con TLS
-            config([
-                'mail.mailers.smtp.host' => 'smtp.gmail.com',
-                'mail.mailers.smtp.port' => 587,
-                'mail.mailers.smtp.encryption' => 'tls',
-                'mail.mailers.smtp.username' => env('MAIL_USERNAME'),
-                'mail.mailers.smtp.password' => env('MAIL_PASSWORD'),
-                'mail.mailers.smtp.timeout' => 30,
-                'mail.from.address' => env('MAIL_FROM_ADDRESS'),
-                'mail.from.name' => env('MAIL_FROM_NAME', 'Methe Resort'),
-            ]);
-
-            // Imposta timeout
-            $originalTimeout = ini_get('default_socket_timeout');
-            ini_set('default_socket_timeout', 30);
-            
-            Mail::mailer('smtp')->to($to)->send($mailable);
-            
-            ini_set('default_socket_timeout', $originalTimeout);
-            
-            Log::info("Email inviata con configurazione alternativa", ['type' => $type, 'to' => $to]);
-            
-            return ['success' => true, 'error' => null];
-            
-        } catch (\Exception $e) {
-            if (isset($originalTimeout)) {
-                ini_set('default_socket_timeout', $originalTimeout);
-            }
-            
-            Log::error("Errore anche con configurazione alternativa", [
-                'error' => $e->getMessage(),
-                'original_error' => $originalError,
-                'to' => $to
-            ]);
-            
-            return ['success' => false, 'error' => $e->getMessage()];
-        }
-    }
-    
-    // Verifica configurazione mail
-    private function verifyMailConfig()
-    {
-        $requiredConfigs = [
-            'MAIL_HOST' => config('mail.mailers.smtp.host'),
-            'MAIL_USERNAME' => config('mail.mailers.smtp.username'),
-            'MAIL_PASSWORD' => config('mail.mailers.smtp.password'),
-            'MAIL_FROM_ADDRESS' => config('mail.from.address'),
-        ];
-        
-        foreach ($requiredConfigs as $key => $value) {
-            if (empty($value)) {
-                throw new \Exception("Configurazione email mancante: {$key}");
-            }
-        }
-    }
-    
-    // API per ottenere la lista delle villette disponibili
-    public function getAvailableVillas()
-    {
-        $villas = [];
-        foreach ($this->villasConfig as $slug => $config) {
-            $villas[$slug] = [
-                'name' => $config['name'],
-                'slug' => $slug,
-                'description' => $this->getVillaDescription($slug)
-            ];
-        }
-        
-        return response()->json([
-            'success' => true,
-            'data' => $villas
-        ]);
-    }
-    
-    // Helper per descrizione villette
-    private function getVillaDescription($slug)
-    {
-        $descriptions = [
-            'malvasia' => 'Villetta di lusso con vista panoramica',
-            'negroamaro' => 'Villetta con piscina privata',
-            'primitivo' => 'Villetta familiare con giardino',
-            'minutolo' => 'Villetta romantica per coppie',
-            'verdeca' => 'Villetta con spa privata',
-        ];
-        
-        return $descriptions[$slug] ?? 'Villetta esclusiva Methe Resort';
     }
 }

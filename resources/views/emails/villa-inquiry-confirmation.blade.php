@@ -263,7 +263,7 @@
         .btn-villa {
             display: inline-block;
             background: linear-gradient(to right, #2a8ca6, #1a5f7a);
-            color: white;
+            color: #ffffff;
             padding: 16px 35px;
             text-decoration: none;
             border-radius: 6px;
