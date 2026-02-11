@@ -585,6 +585,8 @@ class ContactController extends Controller
             ]);
             
             return ['success' => false, 'error' => $errorMsg];
+            // Aggiungi questo chiamata:
+            return $this->sendEmailWithAlternativeConfig($to, $mailable, $type, $e);
         }
     }
     
@@ -596,14 +598,14 @@ class ContactController extends Controller
             config([
                 'mail.default' => 'smtp',
                 'mail.mailers.smtp.host' => 'smtp.gmail.com',
-                'mail.mailers.smtp.port' => 587,
-                'mail.mailers.smtp.encryption' => 'tls',
-                'mail.mailers.smtp.username' => 'alessandrorigido5@gmail.com',
-                'mail.mailers.smtp.password' => 'nhrw xure ssta xxde',
+                'mail.mailers.smtp.port' => 465,
+                'mail.mailers.smtp.encryption' => 'ssl',
+                'mail.mailers.smtp.username' => env('MAIL_USERNAME'),
+                'mail.mailers.smtp.password' => env('MAIL_PASSWORD'),
                 'mail.mailers.smtp.timeout' => 30,
                 'mail.mailers.smtp.auth_mode' => null,
-                'mail.from.address' => 'alessandrorigido5@gmail.com',
-                'mail.from.name' => 'Methe Resort',
+                'mail.from.address' => env('MAIL_FROM_ADDRESS'),
+                'mail.from.name' => env('MAIL_FROM_NAME'),
             ]);
             
             error_log("  Configurazione alternativa applicata");
