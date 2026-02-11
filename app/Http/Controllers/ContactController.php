@@ -7,80 +7,83 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 use App\Mail\VillaInquiryNotification;
 use App\Mail\VillaInquiryConfirmation;
 
 class ContactController extends Controller
 {
+    // Configurazioni villette
+    private $villasConfig = [
+        'malvasia' => [
+            'name' => 'Malvasia',
+            'admin_email' => 'alessandrorigido5@gmail.com',
+            'reply_to' => 'alessandrorigido5@gmail.com'
+        ],
+        'negroamaro' => [
+            'name' => 'Negroamaro',
+            'admin_email' => 'alessandrorigido5@gmail.com',
+            'reply_to' => 'alessandrorigido5@gmail.com'
+        ],
+        'primitivo' => [
+            'name' => 'Primitivo',
+            'admin_email' => 'alessandrorigido5@gmail.com',
+            'reply_to' => 'alessandrorigido5@gmail.com'
+        ],
+        'minutolo' => [
+            'name' => 'Minutolo',
+            'admin_email' => 'alessandrorigido5@gmail.com',
+            'reply_to' => 'alessandrorigido5@gmail.com'
+        ],
+        'verdeca' => [
+            'name' => 'Verdeca',
+            'admin_email' => 'alessandrorigido5@gmail.com',
+            'reply_to' => 'alessandrorigido5@gmail.com'
+        ],
+    ];
+
     // Invia richiesta per villetta
     public function sendVillaInquiry(Request $request, $villa = null)
     {
-        // DEBUG: Log iniziale
-        error_log("\n" . str_repeat("=", 80));
-        error_log("🚀 INIZIO RICHIESTA VILLETTA - " . now()->format('Y-m-d H:i:s'));
-        error_log("Villa param: " . ($villa ?? 'NULL'));
-        error_log("Email richiedente: " . $request->input('email', 'NON FORNITA'));
-        error_log("IP: " . $request->ip());
-        error_log("User Agent: " . substr($request->userAgent() ?? '', 0, 100));
-        error_log(str_repeat("=", 80));
+        // Rate limiting
+        $ip = $request->ip();
+        $rateLimitKey = 'villa_inquiry_' . $ip;
         
-        Log::channel('single')->info('INIZIO RICHIESTA VILLETTA', [
+        if (Cache::has($rateLimitKey)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Troppe richieste. Attendi 5 minuti prima di inviare una nuova richiesta.'
+            ], 429);
+        }
+
+        Cache::put($rateLimitKey, true, now()->addMinutes(5));
+
+        Log::info('INIZIO RICHIESTA VILLETTA', [
             'villa_param' => $villa,
             'email' => $request->input('email'),
-            'ip' => $request->ip(),
+            'ip' => $ip,
             'url' => $request->fullUrl(),
             'method' => $request->method()
         ]);
 
-        // Se $villa è null, cerca nel body della request
+        // Determina la villetta
         $villaSlug = $villa ?? $request->input('villa_type');
-        error_log("🔍 Villa slug determinata: " . $villaSlug);
         
-        // Configurazioni villette
-        $villasConfig = [
-            'malvasia' => [
-                'name' => 'Malvasia',
-                'admin_email' => 'alessandrorigido5@gmail.com',
-                'reply_to' => 'alessandrorigido5@gmail.com'
-            ],
-            'negroamaro' => [
-                'name' => 'Negroamaro',
-                'admin_email' => 'alessandrorigido5@gmail.com',
-                'reply_to' => 'alessandrorigido5@gmail.com'
-            ],
-            'primitivo' => [
-                'name' => 'Primitivo',
-                'admin_email' => 'alessandrorigido5@gmail.com',
-                'reply_to' => 'alessandrorigido5@gmail.com'
-            ],
-            'minutolo' => [
-                'name' => 'Minutolo',
-                'admin_email' => 'alessandrorigido5@gmail.com',
-                'reply_to' => 'alessandrorigido5@gmail.com'
-            ],
-            'verdeca' => [
-                'name' => 'Verdeca',
-                'admin_email' => 'alessandrorigido5@gmail.com',
-                'reply_to' => 'alessandrorigido5@gmail.com'
-            ],
-        ];
-        
-        error_log("🔍 Controllo configurazione villetta: " . $villaSlug);
-        if (!isset($villasConfig[$villaSlug])) {
-            error_log("❌ ERRORE: Villetta non valida: " . $villaSlug);
-            error_log("Villette disponibili: " . implode(', ', array_keys($villasConfig)));
-            
+        if (!isset($this->villasConfig[$villaSlug])) {
+            Log::warning('Villetta non valida', ['villa_slug' => $villaSlug]);
             return response()->json([
                 'success' => false,
                 'message' => 'Villetta non valida. Le villette disponibili sono: ' . 
-                            implode(', ', array_column($villasConfig, 'name'))
+                            implode(', ', array_column($this->villasConfig, 'name'))
             ], 400);
         }
         
-        $villaConfig = $villasConfig[$villaSlug];
-        error_log("✅ Villetta configurata: " . $villaConfig['name']);
-        
+        $villaConfig = $this->villasConfig[$villaSlug];
+
+        // Sanitizzazione del messaggio
+        $cleanMessage = strip_tags($request->messaggio);
+        $cleanMessage = htmlspecialchars($cleanMessage, ENT_QUOTES, 'UTF-8');
+
         // Validazione
         $validator = Validator::make($request->all(), [
             'nome' => 'required|string|max:100',
@@ -105,31 +108,14 @@ class ContactController extends Controller
         
         if ($validator->fails()) {
             $firstError = $validator->errors()->first();
-            error_log("❌ ERRORE VALIDAZIONE: " . $firstError);
-            
+            Log::warning('Validazione fallita', ['error' => $firstError]);
             return response()->json([
                 'success' => false,
                 'message' => $firstError
             ], 422);
         }
-        
-        error_log("✅ Validazione superata");
-        
-        // DEBUG: Mostra tutti i dati ricevuti
-        error_log("📋 DATI RICEVUTI:");
-        error_log("  Nome: " . $request->nome);
-        error_log("  Cognome: " . $request->cognome);
-        error_log("  Email: " . $request->email);
-        error_log("  Telefono: " . ($request->telefono ?? 'NON FORNITO'));
-        error_log("  Check-in: " . ($request->data_inizio ?? 'NON FORNITO'));
-        error_log("  Check-out: " . ($request->data_fine ?? 'NON FORNITO'));
-        error_log("  Messaggio: " . substr($request->messaggio, 0, 100) . "...");
-        error_log("  Privacy accettata: " . ($request->privacy ? 'SI' : 'NO'));
-        error_log("  Villa type: " . $request->villa_type);
-        
+
         try {
-            error_log("\n💾 TENTATIVO SALVATAGGIO NEL DATABASE...");
-            
             // Salva nel database
             $inquiryData = [
                 'villa_name' => $villaConfig['name'],
@@ -140,11 +126,11 @@ class ContactController extends Controller
                 'phone' => $request->telefono,
                 'checkin_date' => $request->data_inizio,
                 'checkout_date' => $request->data_fine,
-                'message' => $request->messaggio,
+                'message' => $cleanMessage,
                 'privacy_accepted' => (bool) $request->privacy,
                 'language' => $request->input('lingua', 'it'),
                 'status' => 'new',
-                'source_ip' => $request->ip(),
+                'source_ip' => $ip,
                 'user_agent' => $request->userAgent(),
                 'metadata' => [
                     'form_subject' => $request->input('subject', 'Richiesta informazioni'),
@@ -154,34 +140,14 @@ class ContactController extends Controller
                 ]
             ];
             
-            error_log("📝 Dati per il salvataggio DB:");
-            foreach ($inquiryData as $key => $value) {
-                if ($key !== 'message' && $key !== 'metadata') {
-                    error_log("  {$key}: " . (is_bool($value) ? ($value ? 'true' : 'false') : $value));
-                }
-            }
-            
             $inquiry = VillaInquiry::create($inquiryData);
-            
-            error_log("✅ SUCCESSO: Inquiry salvato nel DB con ID: " . $inquiry->id);
+
             Log::info('Inquiry salvato nel DB', [
                 'id' => $inquiry->id,
                 'villa' => $villaSlug,
                 'email' => $request->email
             ]);
-            
-            // DEBUG dettagliato per email
-            error_log("\n📧 CONFIGURAZIONE EMAIL VERIFICA:");
-            error_log("  Ambiente: " . app()->environment());
-            error_log("  MAIL_MAILER: " . config('mail.default'));
-            error_log("  MAIL_HOST: " . config('mail.mailers.smtp.host'));
-            error_log("  MAIL_PORT: " . config('mail.mailers.smtp.port'));
-            error_log("  MAIL_USERNAME: " . (config('mail.mailers.smtp.username') ? 'SET' : 'NOT SET'));
-            error_log("  MAIL_FROM_ADDRESS: " . config('mail.from.address'));
-            error_log("  MAIL_FROM_NAME: " . config('mail.from.name'));
-            error_log("  APP_URL: " . config('app.url'));
-            error_log("  APP_DEBUG: " . (config('app.debug') ? 'true' : 'false'));
-            
+
             // Variabili per tracciare stato invio email
             $emailStatus = [
                 'confirmation_sent' => false,
@@ -189,131 +155,95 @@ class ContactController extends Controller
                 'notification_sent' => false,
                 'notification_error' => null
             ];
-            
-            // FORZA CONFIGURAZIONE EMAIL PER AMBIENTE ONLINE
-            $this->ensureMailConfiguration();
-            
+
             // 1. Invia email di conferma all'utente
-            error_log("\n📤 TENTATIVO INVIO EMAIL CONFERMA ALL'UTENTE...");
-            error_log("  Destinatario: " . $request->email);
-            
             try {
-                error_log("  Creazione oggetto mail...");
                 $confirmationMail = new VillaInquiryConfirmation($inquiry, $villaConfig);
-                error_log("  Oggetto mail creato");
                 
+                // Primo tentativo con configurazione normale
                 $result = $this->sendEmailSafely($request->email, $confirmationMail, 'conferma');
                 
                 if ($result['success']) {
                     $emailStatus['confirmation_sent'] = true;
-                    error_log("✅ SUCCESSO: Email conferma inviata a: " . $request->email);
-                    
                     Log::info('Email conferma inviata', [
                         'to' => $request->email,
                         'inquiry_id' => $inquiry->id
                     ]);
                 } else {
                     $emailStatus['confirmation_error'] = $result['error'];
-                    error_log("❌ ERRORE INVIO EMAIL CONFERMA: " . $result['error']);
+                    // Secondo tentativo con configurazione alternativa
+                    Log::warning('Primo tentativo email fallito, provo configurazione alternativa', [
+                        'error' => $result['error']
+                    ]);
+                    $result = $this->sendEmailWithAlternativeConfig($request->email, $confirmationMail, 'conferma', $result['error']);
+                    if ($result['success']) {
+                        $emailStatus['confirmation_sent'] = true;
+                        Log::info('Email conferma inviata con configurazione alternativa');
+                    } else {
+                        $emailStatus['confirmation_error'] .= ' | Alternativa: ' . $result['error'];
+                    }
                 }
                 
             } catch (\Exception $e) {
                 $emailStatus['confirmation_error'] = $e->getMessage();
-                error_log("❌ ERRORE CREAZIONE MAIL CONFERMA: " . $e->getMessage());
-                Log::error('Errore creazione mail conferma', [
+                Log::error('Errore invio email conferma', [
                     'error' => $e->getMessage(),
                     'to' => $request->email,
                     'inquiry_id' => $inquiry->id
                 ]);
             }
-            
+
             // 2. Invia email di notifica all'amministratore
-            error_log("\n📤 TENTATIVO INVIO EMAIL NOTIFICA ALL'ADMIN...");
-            error_log("  Destinatario: " . $villaConfig['admin_email']);
-            
             try {
-                error_log("  Creazione oggetto mail notifica...");
                 $notificationMail = new VillaInquiryNotification($inquiry, $villaConfig);
-                error_log("  Oggetto mail notifica creato");
                 
+                // Primo tentativo con configurazione normale
                 $result = $this->sendEmailSafely($villaConfig['admin_email'], $notificationMail, 'notifica');
                 
                 if ($result['success']) {
                     $emailStatus['notification_sent'] = true;
-                    error_log("✅ SUCCESSO: Email notifica inviata a admin");
-                    
                     Log::info('Email notifica inviata', [
                         'to' => $villaConfig['admin_email'],
                         'inquiry_id' => $inquiry->id
                     ]);
                 } else {
                     $emailStatus['notification_error'] = $result['error'];
-                    error_log("❌ ERRORE INVIO EMAIL NOTIFICA: " . $result['error']);
+                    // Secondo tentativo con configurazione alternativa
+                    Log::warning('Primo tentativo notifica fallito, provo configurazione alternativa', [
+                        'error' => $result['error']
+                    ]);
+                    $result = $this->sendEmailWithAlternativeConfig($villaConfig['admin_email'], $notificationMail, 'notifica', $result['error']);
+                    if ($result['success']) {
+                        $emailStatus['notification_sent'] = true;
+                        Log::info('Email notifica inviata con configurazione alternativa');
+                    } else {
+                        $emailStatus['notification_error'] .= ' | Alternativa: ' . $result['error'];
+                    }
                 }
                 
             } catch (\Exception $e) {
                 $emailStatus['notification_error'] = $e->getMessage();
-                error_log("❌ ERRORE CREAZIONE MAIL NOTIFICA: " . $e->getMessage());
-                Log::error('Errore creazione mail notifica', [
+                Log::error('Errore invio email notifica', [
                     'error' => $e->getMessage(),
                     'to' => $villaConfig['admin_email'],
                     'inquiry_id' => $inquiry->id
                 ]);
             }
-            
-            // Riassunto operazione
-            error_log("\n" . str_repeat("=", 80));
-            error_log("📊 RIEPILOGO OPERAZIONE:");
-            error_log("  ID Richiesta: #" . $inquiry->id);
-            error_log("  Villetta: " . $villaConfig['name']);
-            error_log("  Email conferma utente: " . ($emailStatus['confirmation_sent'] ? '✅ INVIATA' : '❌ FALLITA'));
-            error_log("  Email notifica admin: " . ($emailStatus['notification_sent'] ? '✅ INVIATA' : '❌ FALLITA'));
-            
-            if ($emailStatus['confirmation_error']) {
-                error_log("  Errore conferma: " . $emailStatus['confirmation_error']);
-            }
-            if ($emailStatus['notification_error']) {
-                error_log("  Errore notifica: " . $emailStatus['notification_error']);
-            }
-            
-            error_log(str_repeat("=", 80) . "\n");
-            
+
             // Determina messaggio di risposta
-            if ($emailStatus['confirmation_sent'] && $emailStatus['notification_sent']) {
-                $message = 'Richiesta inviata con successo! Ti abbiamo inviato una email di conferma.';
-                $statusCode = 200;
-            } elseif ($emailStatus['confirmation_sent'] && !$emailStatus['notification_sent']) {
-                $message = 'Richiesta ricevuta! Ti abbiamo inviato una email di conferma.';
-                $statusCode = 200;
-            } elseif (!$emailStatus['confirmation_sent'] && $emailStatus['notification_sent']) {
-                $message = 'Richiesta ricevuta! Controlla la tua email per la conferma.';
-                $statusCode = 200;
-            } else {
-                $message = 'Richiesta ricevuta! Ti contatteremo presto.';
-                $statusCode = 200;
-            }
-            
+            $message = $this->getResponseMessage($emailStatus);
+
             return response()->json([
                 'success' => true,
                 'message' => $message,
                 'inquiry_id' => $inquiry->id,
-                'email_status' => $emailStatus,
-                'debug' => config('app.debug') ? [
-                    'villa_slug' => $villaSlug,
-                    'villa_name' => $villaConfig['name'],
-                    'created_at' => $inquiry->created_at
-                ] : null
-            ], $statusCode);
+                'email_status' => $emailStatus
+            ], 200);
             
         } catch (\Exception $e) {
-            error_log("\n" . str_repeat("!", 80));
-            error_log("💥 ERRORE CRITICO DURANTE L'ELABORAZIONE:");
-            error_log("  Messaggio: " . $e->getMessage());
-            error_log("  File: " . $e->getFile());
-            error_log("  Linea: " . $e->getLine());
-            
             Log::error('Errore generale sendVillaInquiry', [
                 'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
                 'villa_slug' => $villaSlug,
                 'email' => $request->input('email')
             ]);
@@ -323,6 +253,18 @@ class ContactController extends Controller
                 'message' => 'Si è verificato un errore interno. Riprova più tardi.',
                 'support_id' => 'ERR-' . time()
             ], 500);
+        }
+    }
+    
+    // Helper per determinare il messaggio di risposta
+    private function getResponseMessage($emailStatus)
+    {
+        if ($emailStatus['confirmation_sent']) {
+            return 'Richiesta inviata con successo! Ti abbiamo inviato una email di conferma.';
+        } elseif ($emailStatus['notification_sent']) {
+            return 'Richiesta ricevuta! Ti contatteremo presto.';
+        } else {
+            return 'Richiesta ricevuta! A causa di un problema tecnico temporaneo, non abbiamo potuto inviare la conferma email. Ti contatteremo comunque al più presto.';
         }
     }
     
@@ -530,186 +472,132 @@ class ContactController extends Controller
     // Helper per inviare email in modo sicuro
     private function sendEmailSafely($to, $mailable, $type)
     {
-        error_log("\n📤 INVIO EMAIL SAFELY - Tipo: {$type}");
-        error_log("  Destinatario: {$to}");
+        Log::info("Tentativo invio email", ['type' => $type, 'to' => $to]);
         
         try {
-            // Forza configurazione completa per ambiente online
-            $this->ensureMailConfiguration();
-            
             // Verifica configurazione
-            if (empty(config('mail.mailers.smtp.host'))) {
-                throw new \Exception('Configurazione SMTP: host mancante');
-            }
-            
-            if (empty(config('mail.from.address'))) {
-                throw new \Exception('Configurazione SMTP: from address mancante');
-            }
-            
-            error_log("  Configurazione verificata:");
-            error_log("    - Host: " . config('mail.mailers.smtp.host'));
-            error_log("    - Port: " . config('mail.mailers.smtp.port'));
-            error_log("    - Encryption: " . config('mail.mailers.smtp.encryption'));
-            error_log("    - From: " . config('mail.from.address'));
-            
+            $this->verifyMailConfig();
+
             // Imposta timeout
             $originalTimeout = ini_get('default_socket_timeout');
-            ini_set('default_socket_timeout', 20);
+            ini_set('default_socket_timeout', 30);
             
-            error_log("  Tentativo invio email...");
-            
-            // Usa mailer specifico per garantire configurazione corretta
+            // Usa mailer specifico per maggiore controllo
             Mail::mailer('smtp')->to($to)->send($mailable);
             
             ini_set('default_socket_timeout', $originalTimeout);
             
-            error_log("✅ Email inviata con successo a: {$to}");
+            Log::info("Email inviata con successo", ['type' => $type, 'to' => $to]);
             
             return ['success' => true, 'error' => null];
             
         } catch (\Exception $e) {
-            $errorMsg = $e->getMessage();
-            error_log("❌ ERRORE INVIO EMAIL: {$errorMsg}");
-            error_log("  Tipo errore: " . get_class($e));
+            if (isset($originalTimeout)) {
+                ini_set('default_socket_timeout', $originalTimeout);
+            }
             
-            // Log dettagliato
+            $errorMsg = $e->getMessage();
             Log::error("Errore invio email {$type}", [
                 'error' => $errorMsg,
                 'to' => $to,
-                'config' => [
-                    'host' => config('mail.mailers.smtp.host'),
-                    'port' => config('mail.mailers.smtp.port'),
-                    'from' => config('mail.from.address'),
-                    'env' => app()->environment()
-                ]
+                'exception_class' => get_class($e)
             ]);
             
             return ['success' => false, 'error' => $errorMsg];
-            // Aggiungi questo chiamata:
-            return $this->sendEmailWithAlternativeConfig($to, $mailable, $type, $e);
         }
     }
     
-    // Configurazione alternativa per Google SMTP
-    private function sendEmailWithAlternativeConfig($to, $mailable, $type, $originalException)
+    // Configurazione alternativa per Google SMTP (fallback)
+    private function sendEmailWithAlternativeConfig($to, $mailable, $type, $originalError)
     {
+        Log::info("Tentativo con configurazione alternativa", ['type' => $type, 'to' => $to]);
+        
         try {
-            // Forza configurazione Google SMTP completa
+            // Configurazione alternativa - usa porta 587 con TLS
             config([
-                'mail.default' => 'smtp',
                 'mail.mailers.smtp.host' => 'smtp.gmail.com',
-                'mail.mailers.smtp.port' => 465,
-                'mail.mailers.smtp.encryption' => 'ssl',
+                'mail.mailers.smtp.port' => 587,
+                'mail.mailers.smtp.encryption' => 'tls',
                 'mail.mailers.smtp.username' => env('MAIL_USERNAME'),
                 'mail.mailers.smtp.password' => env('MAIL_PASSWORD'),
                 'mail.mailers.smtp.timeout' => 30,
-                'mail.mailers.smtp.auth_mode' => null,
                 'mail.from.address' => env('MAIL_FROM_ADDRESS'),
-                'mail.from.name' => env('MAIL_FROM_NAME'),
+                'mail.from.name' => env('MAIL_FROM_NAME', 'Methe Resort'),
             ]);
-            
-            error_log("  Configurazione alternativa applicata");
-            
+
             // Imposta timeout
             $originalTimeout = ini_get('default_socket_timeout');
-            ini_set('default_socket_timeout', 20);
+            ini_set('default_socket_timeout', 30);
             
             Mail::mailer('smtp')->to($to)->send($mailable);
             
             ini_set('default_socket_timeout', $originalTimeout);
             
-            error_log("✅ Email inviata con configurazione alternativa");
+            Log::info("Email inviata con configurazione alternativa", ['type' => $type, 'to' => $to]);
             
             return ['success' => true, 'error' => null];
             
         } catch (\Exception $e) {
-            ini_set('default_socket_timeout', $originalTimeout ?? 60);
+            if (isset($originalTimeout)) {
+                ini_set('default_socket_timeout', $originalTimeout);
+            }
             
-            error_log("❌ ERRORE anche con configurazione alternativa: " . $e->getMessage());
+            Log::error("Errore anche con configurazione alternativa", [
+                'error' => $e->getMessage(),
+                'original_error' => $originalError,
+                'to' => $to
+            ]);
             
             return ['success' => false, 'error' => $e->getMessage()];
         }
     }
     
-    // Assicura che la configurazione email sia corretta
-    private function ensureMailConfiguration()
+    // Verifica configurazione mail
+    private function verifyMailConfig()
     {
-        error_log("\n🔧 VERIFICA CONFIGURAZIONE EMAIL:");
-        error_log("  Ambiente: " . app()->environment());
-        error_log("  Driver attuale: " . config('mail.default'));
-        error_log("  Host attuale: " . config('mail.mailers.smtp.host'));
+        $requiredConfigs = [
+            'MAIL_HOST' => config('mail.mailers.smtp.host'),
+            'MAIL_USERNAME' => config('mail.mailers.smtp.username'),
+            'MAIL_PASSWORD' => config('mail.mailers.smtp.password'),
+            'MAIL_FROM_ADDRESS' => config('mail.from.address'),
+        ];
         
-        // Se siamo online, forza configurazione Gmail
-        if (!app()->environment('local')) {
-            error_log("  🚀 FORZATURA CONFIGURAZIONE ONLINE");
-            
-            // Configurazione hardcoded per Gmail
-            $configData = [
-                'mail.default' => 'smtp',
-                'mail.mailers.smtp.transport' => 'smtp',
-                'mail.mailers.smtp.host' => 'smtp.gmail.com',
-                'mail.mailers.smtp.port' => 587,
-                'mail.mailers.smtp.encryption' => 'tls',
-                'mail.mailers.smtp.username' => 'alessandrorigido5@gmail.com',
-                'mail.mailers.smtp.password' => 'nhrw xure ssta xxde',
-                'mail.mailers.smtp.timeout' => 30,
-                'mail.mailers.smtp.auth_mode' => null,
-                'mail.from.address' => 'alessandrorigido5@gmail.com',
-                'mail.from.name' => 'Methe Resort',
-            ];
-            
-            // Applica la configurazione
-            config($configData);
-            
-            error_log("  ✅ Configurazione applicata:");
-            error_log("    - Host: " . config('mail.mailers.smtp.host'));
-            error_log("    - Port: " . config('mail.mailers.smtp.port'));
-            error_log("    - Username: " . config('mail.mailers.smtp.username'));
-            error_log("    - From: " . config('mail.from.address'));
-            
-            Log::info('Configurazione email forzata per ambiente online', [
-                'host' => 'smtp.gmail.com',
-                'env' => app()->environment()
-            ]);
-        } else {
-            error_log("  ✅ Ambiente locale - configurazione mantenuta");
+        foreach ($requiredConfigs as $key => $value) {
+            if (empty($value)) {
+                throw new \Exception("Configurazione email mancante: {$key}");
+            }
         }
     }
     
     // API per ottenere la lista delle villette disponibili
     public function getAvailableVillas()
     {
-        $villas = [
-            'malvasia' => [
-                'name' => 'Malvasia',
-                'slug' => 'malvasia',
-                'description' => 'Villetta di lusso con vista panoramica'
-            ],
-            'negroamaro' => [
-                'name' => 'Negroamaro',
-                'slug' => 'negroamaro',
-                'description' => 'Villetta con piscina privata'
-            ],
-            'primitivo' => [
-                'name' => 'Primitivo',
-                'slug' => 'primitivo',
-                'description' => 'Villetta familiare con giardino'
-            ],
-            'minutolo' => [
-                'name' => 'Minutolo',
-                'slug' => 'minutolo',
-                'description' => 'Villetta romantica per coppie'
-            ],
-            'verdeca' => [
-                'name' => 'Verdeca',
-                'slug' => 'verdeca',
-                'description' => 'Villetta con spa privata'
-            ],
-        ];
+        $villas = [];
+        foreach ($this->villasConfig as $slug => $config) {
+            $villas[$slug] = [
+                'name' => $config['name'],
+                'slug' => $slug,
+                'description' => $this->getVillaDescription($slug)
+            ];
+        }
         
         return response()->json([
             'success' => true,
             'data' => $villas
         ]);
+    }
+    
+    // Helper per descrizione villette
+    private function getVillaDescription($slug)
+    {
+        $descriptions = [
+            'malvasia' => 'Villetta di lusso con vista panoramica',
+            'negroamaro' => 'Villetta con piscina privata',
+            'primitivo' => 'Villetta familiare con giardino',
+            'minutolo' => 'Villetta romantica per coppie',
+            'verdeca' => 'Villetta con spa privata',
+        ];
+        
+        return $descriptions[$slug] ?? 'Villetta esclusiva Methe Resort';
     }
 }
