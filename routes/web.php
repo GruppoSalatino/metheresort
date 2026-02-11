@@ -144,6 +144,7 @@ Route::fallback(function () {
     return Inertia::render('Errors/404', ['status' => 404]);
 })->where('any', '.*');
 
+
 Route::get('/test-mail', function() {
     try {
         Mail::raw('Test invio email Gmail con App Password', function ($message) {
