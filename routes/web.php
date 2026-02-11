@@ -10,8 +10,6 @@ use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminOnlineStatusController;
 use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 // --- PAGINE PUBBLICHE ---
@@ -145,14 +143,40 @@ Route::fallback(function () {
 })->where('any', '.*');
 
 
-Route::get('/test-mail', function() {
+Route::get('/test-email-config', function() {
+    $config = [
+        'MAIL_MAILER' => env('MAIL_MAILER'),
+        'MAIL_HOST' => env('MAIL_HOST'),
+        'MAIL_PORT' => env('MAIL_PORT'),
+        'MAIL_USERNAME' => env('MAIL_USERNAME') ? 'SET' : 'NOT SET',
+        'MAIL_PASSWORD' => env('MAIL_PASSWORD') ? 'SET' : 'NOT SET',
+        'MAIL_ENCRYPTION' => env('MAIL_ENCRYPTION'),
+        'MAIL_FROM_ADDRESS' => env('MAIL_FROM_ADDRESS'),
+        'MAIL_FROM_NAME' => env('MAIL_FROM_NAME'),
+    ];
+    
+    // Test semplice - prova a inviare una vera email
     try {
-        Mail::raw('Test invio email Gmail con App Password', function ($message) {
-            $message->to('metheresort@gmail.com')
-                    ->subject('Test Gmail SMTP');
+        \Illuminate\Support\Facades\Mail::raw('Test di configurazione email da ' . request()->getHost(), function ($message) {
+            $message->to(env('MAIL_FROM_ADDRESS', 'metheresort@gmail.com'))
+                    ->subject('Test Configurazione Email - ' . request()->getHost());
         });
-        return 'Email inviata con successo!';
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Email di test inviata con successo!',
+            'config' => $config,
+            'env_file_exists' => file_exists(base_path('.env')) ? 'YES' : 'NO',
+            'env_file_readable' => is_readable(base_path('.env')) ? 'YES' : 'NO',
+        ]);
     } catch (\Exception $e) {
-        return 'Errore: ' . $e->getMessage();
+        return response()->json([
+            'success' => false,
+            'message' => 'Errore invio email: ' . $e->getMessage(),
+            'config' => $config,
+            'env_file_exists' => file_exists(base_path('.env')) ? 'YES' : 'NO',
+            'env_file_readable' => is_readable(base_path('.env')) ? 'YES' : 'NO',
+            'exception_class' => get_class($e),
+        ]);
     }
 });
