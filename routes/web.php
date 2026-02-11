@@ -139,154 +139,19 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
     });
 });
 
-// --- DEBUG ENDPOINTS PER EMAIL ---
-Route::prefix('debug')->group(function () {
-    // Test email diretto
-    Route::get('/email-test', function() {
-        try {
-            error_log("\n=== DEBUG EMAIL TEST ===");
-            
-            // Forza configurazione
-            config([
-                'mail.default' => 'smtp',
-                'mail.mailers.smtp.host' => 'smtp.gmail.com',
-                'mail.mailers.smtp.port' => 587,
-                'mail.mailers.smtp.encryption' => 'tls',
-                'mail.mailers.smtp.username' => 'alessandrorigido5@gmail.com',
-                'mail.mailers.smtp.password' => 'nhrw xure ssta xxde',
-                'mail.mailers.smtp.timeout' => 30,
-                'mail.from.address' => 'alessandrorigido5@gmail.com',
-                'mail.from.name' => 'Methe Resort',
-            ]);
-            
-            $config = [
-                'environment' => app()->environment(),
-                'mail_host' => config('mail.mailers.smtp.host'),
-                'mail_port' => config('mail.mailers.smtp.port'),
-                'mail_username' => config('mail.mailers.smtp.username'),
-                'mail_from' => config('mail.from.address'),
-                'mail_from_name' => config('mail.from.name'),
-                'app_url' => config('app.url'),
-            ];
-            
-            error_log("Configurazione: " . print_r($config, true));
-            
-            // Test invio email
-            Mail::raw('Test email da Methe Resort - ' . date('Y-m-d H:i:s'), function ($message) {
-                $message->to('alessandrorigido5@gmail.com')
-                        ->subject('Test Email Online - ' . date('Y-m-d H:i'))
-                        ->from('alessandrorigido5@gmail.com', 'Methe Resort');
-            });
-            
-            error_log("✅ Email test inviata!");
-            
-            return response()->json([
-                'success' => true,
-                'message' => 'Email test inviata con successo!',
-                'config' => $config,
-                'timestamp' => now()->format('Y-m-d H:i:s')
-            ]);
-            
-        } catch (\Exception $e) {
-            error_log("❌ Errore test email: " . $e->getMessage());
-            error_log("Trace: " . $e->getTraceAsString());
-            
-            return response()->json([
-                'success' => false,
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString(),
-                'config' => $config ?? [],
-                'timestamp' => now()->format('Y-m-d H:i:s')
-            ], 500);
-        }
-    });
-    
-    // Test configurazione sistema
-    Route::get('/system-config', function() {
-        try {
-            $data = [
-                'environment' => app()->environment(),
-                'debug' => config('app.debug'),
-                'app_url' => config('app.url'),
-                'database_connected' => false,
-                'email_config' => [
-                    'driver' => config('mail.default'),
-                    'host' => config('mail.mailers.smtp.host'),
-                    'port' => config('mail.mailers.smtp.port'),
-                    'username' => config('mail.mailers.smtp.username'),
-                    'from' => config('mail.from.address'),
-                    'from_name' => config('mail.from.name'),
-                    'is_configured' => !empty(config('mail.mailers.smtp.host'))
-                ],
-                'php_version' => phpversion(),
-                'laravel_version' => app()->version(),
-                'timestamp' => now()->format('Y-m-d H:i:s')
-            ];
-            
-            // Test database connection
-            try {
-                DB::connection()->getPdo();
-                $data['database_connected'] = true;
-                $data['database_name'] = DB::connection()->getDatabaseName();
-            } catch (\Exception $e) {
-                $data['database_error'] = $e->getMessage();
-            }
-            
-            return response()->json([
-                'success' => true,
-                'data' => $data,
-                'server_info' => [
-                    'php_sapi' => php_sapi_name(),
-                    'server_addr' => $_SERVER['SERVER_ADDR'] ?? 'Unknown',
-                    'document_root' => $_SERVER['DOCUMENT_ROOT'] ?? 'Unknown'
-                ]
-            ]);
-            
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'error' => $e->getMessage(),
-                'trace' => $e->getTraceAsString()
-            ], 500);
-        }
-    });
-    
-    // Test semplice SMTP
-    Route::get('/smtp-test', function() {
-        try {
-            $host = 'smtp.gmail.com';
-            $port = 587;
-            
-            $fp = @fsockopen($host, $port, $errno, $errstr, 10);
-            
-            if (!$fp) {
-                return response()->json([
-                    'success' => false,
-                    'message' => "SMTP connection failed: $errstr ($errno)",
-                    'host' => $host,
-                    'port' => $port
-                ], 500);
-            }
-            
-            fclose($fp);
-            
-            return response()->json([
-                'success' => true,
-                'message' => "SMTP connection successful to $host:$port",
-                'host' => $host,
-                'port' => $port
-            ]);
-            
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'error' => $e->getMessage()
-            ], 500);
-        }
-    });
-});
-
 // --- ROTTE DI FALLBACK (404) ---
 Route::fallback(function () {
     return Inertia::render('Errors/404', ['status' => 404]);
 })->where('any', '.*');
+
+Route::get('/test-mail', function() {
+    try {
+        Mail::raw('Test invio email Gmail con App Password', function ($message) {
+            $message->to('metheresort@gmail.com')
+                    ->subject('Test Gmail SMTP');
+        });
+        return 'Email inviata con successo!';
+    } catch (\Exception $e) {
+        return 'Errore: ' . $e->getMessage();
+    }
+});

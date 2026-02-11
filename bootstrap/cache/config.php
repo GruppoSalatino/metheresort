@@ -610,9 +610,9 @@
         'scheme' => NULL,
         'url' => NULL,
         'host' => 'smtp.gmail.com',
-        'port' => '465',
-        'username' => 'info@test.metheresort.it',
-        'password' => 'M3th3_R3s0rt$ecur3!',
+        'port' => '587',
+        'username' => 'metheresort@gmail.com',
+        'password' => 'urnw lgkr nqlz kssl',
         'timeout' => NULL,
         'local_domain' => 'test.metheresort.it',
       ),
@@ -663,7 +663,7 @@
     ),
     'from' => 
     array (
-      'address' => 'info@test.metheresort.it',
+      'address' => 'metheresort@gmail.com',
       'name' => 'Methe Resort',
     ),
     'markdown' => 
