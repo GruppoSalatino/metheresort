@@ -175,12 +175,16 @@ class ContactController extends Controller
                     Log::warning('Primo tentativo email fallito, provo configurazione alternativa', [
                         'error' => $result['error']
                     ]);
-                    $result = $this->sendEmailWithAlternativeConfig($request->email, $confirmationMail, 'conferma', $result['error']);
+                    $result = $this->sendEmailSafely($request->email, $confirmationMail, 'conferma');
+
                     if ($result['success']) {
                         $emailStatus['confirmation_sent'] = true;
-                        Log::info('Email conferma inviata con configurazione alternativa');
+                        Log::info('Email conferma inviata', [
+                            'to' => $request->email,
+                            'inquiry_id' => $inquiry->id
+                        ]);
                     } else {
-                        $emailStatus['confirmation_error'] .= ' | Alternativa: ' . $result['error'];
+                        $emailStatus['confirmation_error'] = $result['error'];
                     }
                 }
                 
@@ -473,39 +477,35 @@ class ContactController extends Controller
     private function sendEmailSafely($to, $mailable, $type)
     {
         Log::info("Tentativo invio email", ['type' => $type, 'to' => $to]);
-        
-        try {
-            // Verifica configurazione
-            $this->verifyMailConfig();
 
+        try {
             // Imposta timeout
             $originalTimeout = ini_get('default_socket_timeout');
             ini_set('default_socket_timeout', 30);
-            
-            // Usa mailer specifico per maggiore controllo
+
             Mail::mailer('smtp')->to($to)->send($mailable);
-            
+
             ini_set('default_socket_timeout', $originalTimeout);
-            
+
             Log::info("Email inviata con successo", ['type' => $type, 'to' => $to]);
-            
+
             return ['success' => true, 'error' => null];
-            
+
         } catch (\Exception $e) {
             if (isset($originalTimeout)) {
                 ini_set('default_socket_timeout', $originalTimeout);
             }
-            
-            $errorMsg = $e->getMessage();
+
             Log::error("Errore invio email {$type}", [
-                'error' => $errorMsg,
+                'error' => $e->getMessage(),
                 'to' => $to,
                 'exception_class' => get_class($e)
             ]);
-            
-            return ['success' => false, 'error' => $errorMsg];
+
+            return ['success' => false, 'error' => $e->getMessage()];
         }
     }
+
     
     // Configurazione alternativa per Google SMTP (fallback)
     private function sendEmailWithAlternativeConfig($to, $mailable, $type, $originalError)
