@@ -278,7 +278,7 @@ const seo = seoByLocale[currentLocale] || seoByLocale.it;
             <div className="col-lg-6">
               <div className="spa-intro-image">
                 <img 
-                  src="/images/spa/DSC_4702.png" 
+                  src="/images/spa/DSC_4702.jpg" 
                   alt={translations.spa_image_alt?.spa_interior} 
                   className="img-fluid"
                 />
