@@ -1,0 +1,643 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\VillaInquiry;
+use App\Mail\VillaInquiryNotification;
+use App\Mail\VillaInquiryConfirmation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Cache;
+
+class VillaContactController extends Controller
+{
+    // Configurazioni villette
+    private $villasConfig = [
+        'malvasia' => [
+            'name' => 'Malvasia',
+            'admin_email' => 'metheresort@gmail.com',
+            'reply_to' => 'metheresort@gmail.com'
+        ],
+        'negroamaro' => [
+            'name' => 'Negroamaro',
+            'admin_email' => 'metheresort@gmail.com',
+            'reply_to' => 'metheresort@gmail.com'
+        ],
+        'primitivo' => [
+            'name' => 'Primitivo',
+            'admin_email' => 'metheresort@gmail.com',
+            'reply_to' => 'metheresort@gmail.com'
+        ],
+        'minutolo' => [
+            'name' => 'Minutolo',
+            'admin_email' => 'metheresort@gmail.com',
+            'reply_to' => 'metheresort@gmail.com'
+        ],
+        'verdeca' => [
+            'name' => 'Verdeca',
+            'admin_email' => 'metheresort@gmail.com',
+            'reply_to' => 'metheresort@gmail.com'
+        ],
+    ];
+
+    // Traduzioni per i messaggi di risposta
+    private function getResponseMessages($locale = 'it')
+    {
+        $messages = [
+            'it' => [
+                'rate_limit' => 'Troppe richieste. Attendi 5 minuti prima di inviare una nuova richiesta.',
+                'invalid_villa' => 'Villetta non valida. Le villette disponibili sono: ',
+                'validation_failed' => 'Si è verificato un errore di validazione.',
+                'success_with_confirmation' => 'Richiesta inviata con successo! Ti abbiamo inviato una email di conferma.',
+                'success_without_confirmation' => 'Richiesta ricevuta! Ti contatteremo presto.',
+                'success_with_error' => 'Richiesta ricevuta! A causa di un problema tecnico temporaneo, non abbiamo potuto inviare la conferma email. Ti contatteremo comunque al più presto.',
+                'internal_error' => 'Si è verificato un errore interno. Riprova più tardi.',
+                'privacy_required' => 'Devi accettare la privacy policy',
+                'email_required' => 'L\'email è obbligatoria',
+                'email_invalid' => 'Inserisci un\'email valida',
+                'name_required' => 'Il nome è obbligatorio',
+                'surname_required' => 'Il cognome è obbligatorio',
+                'message_required' => 'Il messaggio è obbligatorio',
+                'checkin_future' => 'La data di check-in non può essere nel passato',
+                'checkout_after_checkin' => 'La data di check-out deve essere successiva al check-in'
+            ],
+            'en' => [
+                'rate_limit' => 'Too many requests. Please wait 5 minutes before sending a new request.',
+                'invalid_villa' => 'Invalid villa. Available villas are: ',
+                'validation_failed' => 'A validation error occurred.',
+                'success_with_confirmation' => 'Request sent successfully! We have sent you a confirmation email.',
+                'success_without_confirmation' => 'Request received! We will contact you soon.',
+                'success_with_error' => 'Request received! Due to a temporary technical issue, we could not send the confirmation email. We will still contact you as soon as possible.',
+                'internal_error' => 'An internal error occurred. Please try again later.',
+                'privacy_required' => 'You must accept the privacy policy',
+                'email_required' => 'Email is required',
+                'email_invalid' => 'Please enter a valid email',
+                'name_required' => 'First name is required',
+                'surname_required' => 'Last name is required',
+                'message_required' => 'Message is required',
+                'checkin_future' => 'Check-in date cannot be in the past',
+                'checkout_after_checkin' => 'Check-out date must be after check-in'
+            ],
+            'fr' => [
+                'rate_limit' => 'Trop de demandes. Veuillez attendre 5 minutes avant d\'envoyer une nouvelle demande.',
+                'invalid_villa' => 'Villa non valide. Les villas disponibles sont : ',
+                'validation_failed' => 'Une erreur de validation s\'est produite.',
+                'success_with_confirmation' => 'Demande envoyée avec succès ! Nous vous avons envoyé un email de confirmation.',
+                'success_without_confirmation' => 'Demande reçue ! Nous vous contacterons bientôt.',
+                'success_with_error' => 'Demande reçue ! En raison d\'un problème technique temporaire, nous n\'avons pas pu envoyer l\'email de confirmation. Nous vous contacterons néanmoins dès que possible.',
+                'internal_error' => 'Une erreur interne s\'est produite. Veuillez réessayer plus tard.',
+                'privacy_required' => 'Vous devez accepter la politique de confidentialité',
+                'email_required' => 'L\'email est obligatoire',
+                'email_invalid' => 'Veuillez saisir une adresse email valide',
+                'name_required' => 'Le prénom est obligatoire',
+                'surname_required' => 'Le nom est obligatoire',
+                'message_required' => 'Le message est obligatoire',
+                'checkin_future' => 'La date d\'arrivée ne peut pas être dans le passé',
+                'checkout_after_checkin' => 'La date de départ doit être postérieure à la date d\'arrivée'
+            ],
+            'de' => [
+                'rate_limit' => 'Zu viele Anfragen. Bitte warten Sie 5 Minuten, bevor Sie eine neue Anfrage senden.',
+                'invalid_villa' => 'Ungültige Villa. Verfügbare Villen sind: ',
+                'validation_failed' => 'Ein Validierungsfehler ist aufgetreten.',
+                'success_with_confirmation' => 'Anfrage erfolgreich gesendet! Wir haben Ihnen eine Bestätigungs-E-Mail geschickt.',
+                'success_without_confirmation' => 'Anfrage erhalten! Wir werden Sie bald kontaktieren.',
+                'success_with_error' => 'Anfrage erhalten! Aufgrund eines vorübergehenden technischen Problems konnten wir die Bestätigungs-E-Mail nicht senden. Wir werden Sie trotzdem so schnell wie möglich kontaktieren.',
+                'internal_error' => 'Ein interner Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.',
+                'privacy_required' => 'Sie müssen die Datenschutzerklärung akzeptieren',
+                'email_required' => 'E-Mail ist erforderlich',
+                'email_invalid' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein',
+                'name_required' => 'Vorname ist erforderlich',
+                'surname_required' => 'Nachname ist erforderlich',
+                'message_required' => 'Nachricht ist erforderlich',
+                'checkin_future' => 'Das Check-in-Datum darf nicht in der Vergangenheit liegen',
+                'checkout_after_checkin' => 'Das Check-out-Datum muss nach dem Check-in-Datum liegen'
+            ]
+        ];
+
+        return $messages[$locale] ?? $messages['it'];
+    }
+
+    // Invia richiesta per villetta
+    public function sendVillaInquiry(Request $request, $villa = null)
+    {
+        // Determina lingua
+        $locale = $request->input('lingua', 'it');
+        $messages = $this->getResponseMessages($locale);
+
+        // Rate limiting
+        $ip = $request->ip();
+        $rateLimitKey = 'villa_inquiry_' . $ip;
+        
+        if (Cache::has($rateLimitKey)) {
+            return response()->json([
+                'success' => false,
+                'message' => $messages['rate_limit']
+            ], 429);
+        }
+
+        Cache::put($rateLimitKey, true, now()->addMinutes(5));
+
+        Log::info('INIZIO RICHIESTA VILLETTA', [
+            'villa_param' => $villa,
+            'email' => $request->input('email'),
+            'ip' => $ip,
+            'url' => $request->fullUrl(),
+            'method' => $request->method(),
+            'locale' => $locale
+        ]);
+
+        // Determina la villetta
+        $villaSlug = $villa ?? $request->input('villa_type');
+        
+        if (!isset($this->villasConfig[$villaSlug])) {
+            Log::warning('Villetta non valida', ['villa_slug' => $villaSlug]);
+            return response()->json([
+                'success' => false,
+                'message' => $messages['invalid_villa'] . 
+                            implode(', ', array_column($this->villasConfig, 'name'))
+            ], 400);
+        }
+        
+        $villaConfig = $this->villasConfig[$villaSlug];
+
+        // Sanitizzazione del messaggio
+        $cleanMessage = strip_tags($request->messaggio ?? $request->message ?? '');
+        $cleanMessage = htmlspecialchars($cleanMessage, ENT_QUOTES, 'UTF-8');
+
+        // Validazione - supporta sia campi italiani che inglesi
+        $validator = Validator::make($request->all(), [
+            'nome' => 'required_without:name|string|max:100',
+            'name' => 'required_without:nome|string|max:100',
+            'cognome' => 'required_without:surname|string|max:100',
+            'surname' => 'required_without:cognome|string|max:100',
+            'email' => 'required|email|max:150',
+            'telefono' => 'nullable|string|max:20',
+            'phone' => 'nullable|string|max:20',
+            'data_inizio' => 'nullable|date|after_or_equal:today',
+            'check_in' => 'nullable|date|after_or_equal:today',
+            'data_fine' => 'nullable|date|after:data_inizio',
+            'check_out' => 'nullable|date|after:check_in',
+            'messaggio' => 'required_without:message|string|min:10|max:2000',
+            'message' => 'required_without:messaggio|string|min:10|max:2000',
+            'privacy' => 'required|accepted',
+            'villa_type' => 'required|string'
+        ], [
+            'nome.required_without' => $messages['name_required'],
+            'name.required_without' => $messages['name_required'],
+            'cognome.required_without' => $messages['surname_required'],
+            'surname.required_without' => $messages['surname_required'],
+            'email.required' => $messages['email_required'],
+            'email.email' => $messages['email_invalid'],
+            'messaggio.required_without' => $messages['message_required'],
+            'message.required_without' => $messages['message_required'],
+            'privacy.accepted' => $messages['privacy_required'],
+            'data_inizio.after_or_equal' => $messages['checkin_future'],
+            'check_in.after_or_equal' => $messages['checkin_future'],
+            'data_fine.after' => $messages['checkout_after_checkin'],
+            'check_out.after' => $messages['checkout_after_checkin']
+        ]);
+        
+        if ($validator->fails()) {
+            $firstError = $validator->errors()->first();
+            Log::warning('Validazione fallita', ['error' => $firstError]);
+            return response()->json([
+                'success' => false,
+                'message' => $firstError
+            ], 422);
+        }
+
+        try {
+            // Prepara i dati per il salvataggio
+            $nome = $request->nome ?? $request->name;
+            $cognome = $request->cognome ?? $request->surname;
+            $telefono = $request->telefono ?? $request->phone;
+            $checkin = $request->data_inizio ?? $request->check_in;
+            $checkout = $request->data_fine ?? $request->check_out;
+            $messaggio = $request->messaggio ?? $request->message;
+
+            // Salva nel database
+            $inquiryData = [
+                'villa_name' => $villaConfig['name'],
+                'villa_slug' => $villaSlug,
+                'name' => $nome,
+                'surname' => $cognome,
+                'email' => $request->email,
+                'phone' => $telefono,
+                'checkin_date' => $checkin,
+                'checkout_date' => $checkout,
+                'message' => strip_tags($messaggio),
+                'privacy_accepted' => (bool) $request->privacy,
+                'language' => $locale,
+                'status' => 'new',
+                'source_ip' => $ip,
+                'user_agent' => $request->userAgent(),
+                'metadata' => [
+                    'form_subject' => $request->input('subject', 'Richiesta informazioni'),
+                    'referrer' => $request->headers->get('referer'),
+                    'browser' => $this->getBrowserInfo($request->userAgent()),
+                    'raw_data_received' => $request->except(['messaggio', 'message', 'privacy'])
+                ]
+            ];
+            
+            $inquiry = VillaInquiry::create($inquiryData);
+
+            Log::info('Inquiry salvato nel DB', [
+                'id' => $inquiry->id,
+                'villa' => $villaSlug,
+                'email' => $request->email,
+                'locale' => $locale
+            ]);
+
+            // Variabili per tracciare stato invio email
+            $emailStatus = [
+                'confirmation_sent' => false,
+                'confirmation_error' => null,
+                'notification_sent' => false,
+                'notification_error' => null
+            ];
+
+            // 1. Invia email di conferma all'utente (NELLA LINGUA DEL CLIENTE)
+            try {
+                $confirmationMail = new VillaInquiryConfirmation($inquiry, $villaConfig, $locale);
+                
+                $result = $this->sendEmailSafely($request->email, $confirmationMail, 'conferma');
+                
+                if ($result['success']) {
+                    $emailStatus['confirmation_sent'] = true;
+                    Log::info('Email conferma inviata', [
+                        'to' => $request->email,
+                        'inquiry_id' => $inquiry->id,
+                        'locale' => $locale
+                    ]);
+                } else {
+                    $emailStatus['confirmation_error'] = $result['error'];
+                }
+                
+            } catch (\Exception $e) {
+                $emailStatus['confirmation_error'] = $e->getMessage();
+                Log::error('Errore invio email conferma', [
+                    'error' => $e->getMessage(),
+                    'to' => $request->email,
+                    'inquiry_id' => $inquiry->id,
+                    'locale' => $locale
+                ]);
+            }
+
+            // 2. Invia email di notifica all'amministratore (IN ITALIANO)
+            try {
+                $notificationMail = new VillaInquiryNotification($inquiry, $villaConfig, 'it');
+                
+                $result = $this->sendEmailSafely($villaConfig['admin_email'], $notificationMail, 'notifica');
+                
+                if ($result['success']) {
+                    $emailStatus['notification_sent'] = true;
+                    Log::info('Email notifica inviata', [
+                        'to' => $villaConfig['admin_email'],
+                        'inquiry_id' => $inquiry->id
+                    ]);
+                } else {
+                    $emailStatus['notification_error'] = $result['error'];
+                }
+                
+            } catch (\Exception $e) {
+                $emailStatus['notification_error'] = $e->getMessage();
+                Log::error('Errore invio email notifica', [
+                    'error' => $e->getMessage(),
+                    'to' => $villaConfig['admin_email'],
+                    'inquiry_id' => $inquiry->id
+                ]);
+            }
+
+            // Determina messaggio di risposta
+            $message = $this->getResponseMessage($emailStatus, $locale);
+
+            return response()->json([
+                'success' => true,
+                'message' => $message,
+                'inquiry_id' => $inquiry->id,
+                'email_status' => $emailStatus
+            ], 200);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore generale sendVillaInquiry', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'villa_slug' => $villaSlug,
+                'email' => $request->input('email')
+            ]);
+            
+            return response()->json([
+                'success' => false,
+                'message' => $messages['internal_error'],
+                'support_id' => 'ERR-' . time()
+            ], 500);
+        }
+    }
+    
+    // Helper per inviare email in modo sicuro
+    private function sendEmailSafely($to, $mailable, $type)
+    {
+        Log::info("Tentativo invio email", ['type' => $type, 'to' => $to]);
+
+        try {
+            // Imposta timeout
+            $originalTimeout = ini_get('default_socket_timeout');
+            ini_set('default_socket_timeout', 30);
+
+            Mail::to($to)->send($mailable);
+
+            ini_set('default_socket_timeout', $originalTimeout);
+
+            Log::info("Email inviata con successo", ['type' => $type, 'to' => $to]);
+
+            return ['success' => true, 'error' => null];
+
+        } catch (\Exception $e) {
+            if (isset($originalTimeout)) {
+                ini_set('default_socket_timeout', $originalTimeout);
+            }
+
+            Log::error("Errore invio email {$type}", [
+                'error' => $e->getMessage(),
+                'to' => $to,
+                'exception_class' => get_class($e)
+            ]);
+
+            return ['success' => false, 'error' => $e->getMessage()];
+        }
+    }
+    
+    // Helper per determinare il messaggio di risposta
+    private function getResponseMessage($emailStatus, $locale = 'it')
+    {
+        $messages = $this->getResponseMessages($locale);
+        
+        if ($emailStatus['confirmation_sent']) {
+            return $messages['success_with_confirmation'];
+        } elseif ($emailStatus['notification_sent']) {
+            return $messages['success_without_confirmation'];
+        } else {
+            return $messages['success_with_error'];
+        }
+    }
+    
+    // Helper per info browser
+    private function getBrowserInfo($userAgent)
+    {
+        $browser = 'Unknown';
+        $platform = 'Unknown';
+        $device = 'Desktop';
+        
+        if (!$userAgent) {
+            return ['browser' => $browser, 'platform' => $platform, 'device' => $device];
+        }
+        
+        if (preg_match('/linux/i', $userAgent)) {
+            $platform = 'Linux';
+        } elseif (preg_match('/macintosh|mac os x/i', $userAgent)) {
+            $platform = 'Mac';
+        } elseif (preg_match('/windows|win32/i', $userAgent)) {
+            $platform = 'Windows';
+        } elseif (preg_match('/android/i', $userAgent)) {
+            $platform = 'Android';
+            $device = 'Mobile';
+        } elseif (preg_match('/iphone|ipad|ipod/i', $userAgent)) {
+            $platform = 'iOS';
+            $device = 'Mobile';
+        }
+        
+        if (preg_match('/MSIE/i', $userAgent) && !preg_match('/Opera/i', $userAgent)) {
+            $browser = 'Internet Explorer';
+        } elseif (preg_match('/Firefox/i', $userAgent)) {
+            $browser = 'Mozilla Firefox';
+        } elseif (preg_match('/Chrome/i', $userAgent) && !preg_match('/Edg/i', $userAgent)) {
+            $browser = 'Google Chrome';
+        } elseif (preg_match('/Safari/i', $userAgent) && !preg_match('/Chrome/i', $userAgent)) {
+            $browser = 'Apple Safari';
+        } elseif (preg_match('/Opera|OPR/i', $userAgent)) {
+            $browser = 'Opera';
+        } elseif (preg_match('/Edg/i', $userAgent)) {
+            $browser = 'Microsoft Edge';
+        }
+        
+        if (preg_match('/(android|iphone|ipad|mobile)/i', $userAgent)) {
+            $device = 'Mobile';
+        }
+        
+        return [
+            'browser' => $browser,
+            'platform' => $platform,
+            'device' => $device,
+            'user_agent_short' => substr($userAgent, 0, 200)
+        ];
+    }
+    
+    // API per ottenere la lista delle villette disponibili
+    public function getAvailableVillas(Request $request)
+    {
+        $locale = $request->input('locale', 'it');
+        
+        $villas = [];
+        foreach ($this->villasConfig as $slug => $config) {
+            $villas[$slug] = [
+                'name' => $config['name'],
+                'slug' => $slug,
+                'description' => $this->getVillaDescription($slug, $locale)
+            ];
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $villas
+        ]);
+    }
+    
+    // Helper per descrizione villette tradotte
+    private function getVillaDescription($slug, $locale = 'it')
+    {
+        $descriptions = [
+            'it' => [
+                'malvasia' => 'Villetta di lusso con vista panoramica',
+                'negroamaro' => 'Villetta con SPA privata',
+                'primitivo' => 'Villetta familiare con giardino',
+                'minutolo' => 'Villetta romantica per coppie',
+                'verdeca' => 'Villetta con piscina e relax',
+            ],
+            'en' => [
+                'malvasia' => 'Luxury villa with panoramic view',
+                'negroamaro' => 'Villa with private SPA',
+                'primitivo' => 'Family villa with garden',
+                'minutolo' => 'Romantic villa for couples',
+                'verdeca' => 'Villa with pool and relaxation',
+            ],
+            'fr' => [
+                'malvasia' => 'Villa de luxe avec vue panoramique',
+                'negroamaro' => 'Villa avec SPA privé',
+                'primitivo' => 'Villa familiale avec jardin',
+                'minutolo' => 'Villa romantique pour couples',
+                'verdeca' => 'Villa avec piscine et détente',
+            ],
+            'de' => [
+                'malvasia' => 'Luxusvilla mit Panoramablick',
+                'negroamaro' => 'Villa mit privater SPA',
+                'primitivo' => 'Familienvilla mit Garten',
+                'minutolo' => 'Romantische Villa für Paare',
+                'verdeca' => 'Villa mit Pool und Entspannung',
+            ]
+        ];
+        
+        return $descriptions[$locale][$slug] ?? 
+               $descriptions['it'][$slug] ?? 
+               'Villetta esclusiva Methe Resort';
+    }
+    
+    // API per ottenere richieste (admin)
+    public function getInquiries(Request $request)
+    {
+        $inquiries = VillaInquiry::withTrashed()
+            ->latest()
+            ->when($request->filled('search'), function ($query) use ($request) {
+                return $query->search($request->search);
+            })
+            ->when($request->filled('status'), function ($query) use ($request) {
+                return $query->where('status', $request->status);
+            })
+            ->when($request->filled('villa'), function ($query) use ($request) {
+                return $query->where('villa_slug', $request->villa);
+            })
+            ->when($request->filled('date_from'), function ($query) use ($request) {
+                return $query->whereDate('created_at', '>=', $request->date_from);
+            })
+            ->when($request->filled('date_to'), function ($query) use ($request) {
+                return $query->whereDate('created_at', '<=', $request->date_to);
+            })
+            ->paginate($request->get('per_page', 15));
+        
+        return response()->json([
+            'success' => true,
+            'data' => $inquiries,
+            'stats' => [
+                'total' => VillaInquiry::count(),
+                'new' => VillaInquiry::new()->count(),
+                'read' => VillaInquiry::read()->count(),
+                'replied' => VillaInquiry::replied()->count(),
+                'by_villa' => VillaInquiry::selectRaw('villa_slug, villa_name, COUNT(*) as count')
+                    ->groupBy('villa_slug', 'villa_name')
+                    ->get()
+            ]
+        ]);
+    }
+    
+    // Mostra singola richiesta
+    public function showInquiry($id)
+    {
+        $inquiry = VillaInquiry::withTrashed()->findOrFail($id);
+        
+        if ($inquiry->status === 'new') {
+            $inquiry->update(['status' => 'read']);
+        }
+        
+        return response()->json([
+            'success' => true,
+            'data' => $inquiry
+        ]);
+    }
+    
+    // Aggiorna status richiesta
+    public function updateStatus(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|in:new,read,replied,archived'
+        ]);
+        
+        $inquiry = VillaInquiry::findOrFail($id);
+        $inquiry->update(['status' => $request->status]);
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Status aggiornato',
+            'data' => $inquiry
+        ]);
+    }
+    
+    // Elimina richiesta
+    public function deleteInquiry($id)
+    {
+        $inquiry = VillaInquiry::findOrFail($id);
+        $inquiry->delete();
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Richiesta eliminata'
+        ]);
+    }
+    
+    // Esporta richieste
+    public function exportInquiries(Request $request)
+    {
+        $inquiries = VillaInquiry::when($request->filled('status'), function ($query) use ($request) {
+                return $query->where('status', $request->status);
+            })
+            ->when($request->filled('villa'), function ($query) use ($request) {
+                return $query->where('villa_slug', $request->villa);
+            })
+            ->when($request->filled('date_from'), function ($query) use ($request) {
+                return $query->whereDate('created_at', '>=', $request->date_from);
+            })
+            ->when($request->filled('date_to'), function ($query) use ($request) {
+                return $query->whereDate('created_at', '<=', $request->date_to);
+            })
+            ->get();
+        
+        $filename = 'richieste-villette-' . now()->format('Y-m-d') . '.csv';
+        
+        $headers = [
+            'Content-Type' => 'text/csv',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+        ];
+        
+        $callback = function () use ($inquiries) {
+            $file = fopen('php://output', 'w');
+            
+            fputcsv($file, [
+                'ID',
+                'Data',
+                'Villetta',
+                'Nome',
+                'Cognome',
+                'Email',
+                'Telefono',
+                'Check-in',
+                'Check-out',
+                'Messaggio',
+                'Status',
+                'Lingua',
+                'IP'
+            ]);
+            
+            foreach ($inquiries as $inquiry) {
+                fputcsv($file, [
+                    $inquiry->id,
+                    $inquiry->created_at->format('d/m/Y H:i'),
+                    $inquiry->villa_name,
+                    $inquiry->name,
+                    $inquiry->surname,
+                    $inquiry->email,
+                    $inquiry->phone ?? '',
+                    $inquiry->checkin_date ? $inquiry->checkin_date->format('d/m/Y') : '',
+                    $inquiry->checkout_date ? $inquiry->checkout_date->format('d/m/Y') : '',
+                    substr(strip_tags($inquiry->message), 0, 200),
+                    $inquiry->status,
+                    strtoupper($inquiry->language),
+                    $inquiry->source_ip
+                ]);
+            }
+            
+            fclose($file);
+        };
+        
+        return response()->stream($callback, 200, $headers);
+    }
+}

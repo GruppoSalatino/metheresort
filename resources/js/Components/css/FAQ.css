@@ -9,7 +9,7 @@
 }
 
 .faq-page {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: "Playfair Display", serif !important;
   background-color: #ffffff;
   color: var(--color-dark);
   line-height: 1.6;

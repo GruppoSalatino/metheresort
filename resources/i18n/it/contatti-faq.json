@@ -3,7 +3,7 @@
   "heroSubtitle": "Siamo qui per rendere il tuo soggiorno indimenticabile",
   
   "usefulInfoTitle": "Informazioni Utili",
-  "usefulInfoSubtitle": "Tutto quello che devi sapere per raggiungerci e contattarci",
+  "usefulInfoSubtitle": "Tutto quello che devi sapere per contattarci",
   
   "contactInfoTitle": "Informazioni di Contatto",
   "phoneTitle": "Telefono",
@@ -12,16 +12,6 @@
   "receptionHours": "08:00 - 20:00 (Estivo)\n08:00 - 18:00 (Invernale)",
   "whatsappTitle": "WhatsApp",
   "writeOnWhatsapp": "Scrivi su WhatsApp",
-  
-  "howToReachTitle": "Come Raggiungerci",
-  "addressTitle": "Indirizzo",
-  "address": "Via Enrico Galvaligi snc\n74020 Lizzano (TA)",
-  "byCarTitle": "In Auto",
-  "byCarDescription": "Dall'autostrada A14, uscita Taranto Nord, seguire indicazioni per Lizzano",
-  "byPlaneTitle": "In Aereo",
-  "byPlaneDescription": "Aeroporti più vicini: Bari (100km), Brindisi (70km)",
-  "byTrainTitle": "In Treno",
-  "byTrainDescription": "Stazione più vicina: Taranto (20km)",
   
   "whereWeAreTitle": "Dove ci Troviamo",
   "whereWeAreSubtitle": "Vieni a trovarci nel cuore del Salento",
@@ -38,6 +28,52 @@
   "callButton": "Chiama",
   "copyButton": "Copia",
   "copiedButton": "Copiato",
+
+  "contactUsTitle": "Contattaci",
+  "contactFormSubtitle": "Compila il modulo per inviarci un messaggio. Ti risponderemo il prima possibile.",
+  
+  "formNameLabel": "Nome",
+  "formNamePlaceholder": "Il tuo nome",
+  "formNameRequired": "Il nome è obbligatorio",
+  
+  "formSurnameLabel": "Cognome",
+  "formSurnamePlaceholder": "Il tuo cognome",
+  "formSurnameRequired": "Il cognome è obbligatorio",
+  
+  "formEmailLabel": "Email",
+  "formEmailPlaceholder": "tua.email@esempio.com",
+  "formEmailRequired": "L'email è obbligatoria",
+  "formEmailInvalid": "Email non valida",
+  
+  "formPhoneLabel": "Telefono",
+  "formPhonePlaceholder": "+39 123 456 7890",
+  "formPhoneInvalid": "Numero di telefono non valido",
+  
+  "formDepartmentLabel": "Dipartimento",
+  
+  "formSubjectLabel": "Oggetto",
+  "formSubjectPlaceholder": "Inserisci l'oggetto del messaggio",
+  "formSubjectRequired": "L'oggetto è obbligatorio",
+  
+  "formMessageLabel": "Messaggio",
+  "formMessagePlaceholder": "Scrivi qui il tuo messaggio...",
+  "formMessageRequired": "Il messaggio è obbligatorio",
+  "formMessageMin": "Il messaggio deve contenere almeno 10 caratteri",
+  
+  "formPrivacyLabel": "Accetto la",
+  "formPrivacyLink": "privacy policy",
+  "formPrivacyRequired": "Devi accettare la privacy policy",
+  
+  "formSubmitButton": "Invia Messaggio",
+  "formSubmitting": "Invio in corso...",
+  "formSuccessTitle": "Messaggio inviato con successo!",
+  "formSuccessMessage": "Grazie per il tuo messaggio! Ti risponderemo al più presto.",
+  "formSubmitError": "Errore durante l'invio. Riprova.",
+  "formRequiredFields": "Campi obbligatori",
+  
+  "alertCopyNumberSuccess": "Numero copiato con successo!",
+  "copyManual": "Seleziona e copia manualmente",
+  "errorCopy": "Errore durante la copia",
 
   "faq_heroTitle": "Frequently Asked Questions",
   "faq_heroSubtitle": "DI SEGUITO ALCUNE INFORMAZIONI IMPORTANTI RELATIVE AL VOSTRO SOGGIORNO",

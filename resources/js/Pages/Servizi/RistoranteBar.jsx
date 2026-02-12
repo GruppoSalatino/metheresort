@@ -138,7 +138,7 @@ const RistoranteBar = () => {
 
   const barImages = [
     {
-      src: "/images/ristorante_bar/bar/item_bar1.png",
+      src: "/images/ristorante_bar/bar/item_bar1.jpeg",
       alt: translations.image_alt?.bar_lounge || "Cocktail Bar Lounge"
     },
     {

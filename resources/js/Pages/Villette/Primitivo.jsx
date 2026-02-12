@@ -657,14 +657,14 @@ const Primitivo = () => {
               <div className="contact-form-wrapper p-4 p-lg-5 bg-white shadow-sm rounded-3">
                 <div className="text-center mb-5">
                   <h2 className="villette-title mb-3">
-                    {translations.contact_form_title || `Richiedi informazioni sulla Villetta ${villaConfig.name}`}
+                    {translations.primitivo_contact_form_title || `Richiedi informazioni sulla Villetta ${villaConfig.name}`}
                   </h2>
                   <div className="villette-lines mx-auto mb-3">
                     <span></span>
                     <span></span>
                   </div>
                   <p className="villette-subtitle mb-0">
-                    {translations.contact_form_subtitle || "Compila il modulo per ricevere maggiori dettagli, disponibilità e prezzi."}
+                    {translations.primitivo_contact_form_subtitle || "Compila il modulo per ricevere maggiori dettagli, disponibilità e prezzi."}
                   </p>
                 </div>
 
@@ -681,7 +681,7 @@ const Primitivo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="nome" className="form-label small text-muted mb-2">
-                          {translations.contact_form_name || "Nome"} *
+                          {translations.primitivo_contact_form_name || "Nome"} *
                         </label>
                         <input
                           type="text"
@@ -690,7 +690,7 @@ const Primitivo = () => {
                           value={formData.nome}
                           onChange={handleInputChange}
                           className="form-control form-control-lg border-secondary"
-                          placeholder={translations.contact_form_name_placeholder || "Il tuo nome"}
+                          placeholder={translations.primitivo_contact_form_name_placeholder || "Il tuo nome"}
                           required
                           disabled={formStatus.submitting}
                         />
@@ -701,7 +701,7 @@ const Primitivo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="cognome" className="form-label small text-muted mb-2">
-                          {translations.contact_form_surname || "Cognome"} *
+                          {translations.primitivo_contact_form_surname || "Cognome"} *
                         </label>
                         <input
                           type="text"
@@ -710,7 +710,7 @@ const Primitivo = () => {
                           value={formData.cognome}
                           onChange={handleInputChange}
                           className="form-control form-control-lg border-secondary"
-                          placeholder={translations.contact_form_surname_placeholder || "Il tuo cognome"}
+                          placeholder={translations.primitivo_contact_form_surname_placeholder || "Il tuo cognome"}
                           required
                           disabled={formStatus.submitting}
                         />
@@ -721,7 +721,7 @@ const Primitivo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="email" className="form-label small text-muted mb-2">
-                          {translations.contact_form_email || "Email"} *
+                          {translations.primitivo_contact_form_email || "Email"} *
                         </label>
                         <input
                           type="email"
@@ -730,7 +730,7 @@ const Primitivo = () => {
                           value={formData.email}
                           onChange={handleInputChange}
                           className="form-control form-control-lg border-secondary"
-                          placeholder={translations.contact_form_email_placeholder || "tua@email.com"}
+                          placeholder={translations.primitivo_contact_form_email_placeholder || "tua@email.com"}
                           required
                           disabled={formStatus.submitting}
                         />
@@ -741,7 +741,7 @@ const Primitivo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="telefono" className="form-label small text-muted mb-2">
-                          {translations.contact_form_phone || "Telefono"} (opzionale)
+                          {translations.primitivo_contact_form_phone || "Telefono"} (opzionale)
                         </label>
                         <input
                           type="tel"
@@ -750,7 +750,7 @@ const Primitivo = () => {
                           value={formData.telefono}
                           onChange={handleInputChange}
                           className="form-control form-control-lg border-secondary"
-                          placeholder={translations.contact_form_phone_placeholder || "Il tuo numero di telefono"}
+                          placeholder={translations.primitivo_contact_form_phone_placeholder || "Il tuo numero di telefono"}
                           disabled={formStatus.submitting}
                         />
                       </div>
@@ -760,7 +760,7 @@ const Primitivo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="data_inizio" className="form-label small text-muted mb-2">
-                          {translations.contact_form_checkin || "Data di check-in desiderata"} (opzionale)
+                          {translations.primitivo_contact_form_checkin || "Data di check-in desiderata"} (opzionale)
                         </label>
                         <input
                           type="date"
@@ -779,7 +779,7 @@ const Primitivo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="data_fine" className="form-label small text-muted mb-2">
-                          {translations.contact_form_checkout || "Data di check-out desiderata"} (opzionale)
+                          {translations.primitivo_contact_form_checkout || "Data di check-out desiderata"} (opzionale)
                         </label>
                         <input
                           type="date"
@@ -799,7 +799,7 @@ const Primitivo = () => {
                     <div className="col-12">
                       <div className="form-group">
                         <label htmlFor="messaggio" className="form-label small text-muted mb-2">
-                          {translations.contact_form_message || "Il tuo messaggio"} *
+                          {translations.primitivo_contact_form_message || "Il tuo messaggio"} *
                         </label>
                         <textarea
                           id="messaggio"
@@ -808,7 +808,7 @@ const Primitivo = () => {
                           onChange={handleInputChange}
                           className="form-control form-control-lg border-secondary"
                           rows="5"
-                          placeholder={translations.contact_form_message_placeholder || "Desidero informazioni su disponibilità, prezzi, servizi... Specifica il numero di ospiti e eventuali esigenze particolari."}
+                          placeholder={translations.primitivo_contact_form_message_placeholder || "Desidero informazioni su disponibilità, prezzi, servizi... Specifica il numero di ospiti e eventuali esigenze particolari."}
                           required
                           disabled={formStatus.submitting}
                         ></textarea>
@@ -829,7 +829,7 @@ const Primitivo = () => {
                           disabled={formStatus.submitting}
                         />
                         <label htmlFor="privacy" className="form-check-label small ms-2">
-                          {translations.contact_form_privacy || 
+                          {translations.primitivo_contact_form_privacy || 
                             "Acconsento al trattamento dei miei dati personali per la gestione della richiesta di informazioni."} *
                         </label>
                       </div>
@@ -845,10 +845,10 @@ const Primitivo = () => {
                         {formStatus.submitting ? (
                           <>
                             <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                            {translations.contact_form_sending || "Invio in corso..."}
+                            {translations.primitivo_contact_form_sending || "Invio in corso..."}
                           </>
                         ) : (
-                          translations.contact_form_button || "Richiedi informazioni e disponibilità"
+                          translations.primitivo_contact_form_button || "Richiedi informazioni e disponibilità"
                         )}
                       </button>
                     </div>
@@ -856,7 +856,7 @@ const Primitivo = () => {
                     {/* Nota */}
                     <div className="col-12 text-center">
                       <p className="small text-muted mt-3 mb-0">
-                        {translations.contact_form_note || 
+                        {translations.primitivo_contact_form_note || 
                           "I campi contrassegnati con * sono obbligatori. Ti risponderemo entro 24 ore."}
                       </p>
                     </div>

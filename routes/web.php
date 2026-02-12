@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminOnlineStatusController;
+use App\Http\Controllers\VillaContactController;
 use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -47,23 +48,32 @@ Route::get('/faq', fn () => Inertia::render('FAQ'));
 Route::get('/terms-of-service', fn () => Inertia::render('TerminiECondizioni'));
 Route::get('/privacy-policy', fn () => Inertia::render('PrivacyPolicy'))->name('privacy');
 
-// --- CONTATTI VILLETTE ---
-Route::prefix('api/contact')->group(function () {
+// --- API CONTATTI VILLETTE ---
+Route::prefix('api/contact')->name('api.contact.')->group(function () {
     // Route specifiche per ogni villetta
-    Route::post('/negroamaro', [ContactController::class, 'sendVillaInquiry']);
-    Route::post('/malvasia', [ContactController::class, 'sendVillaInquiry']);
-    Route::post('/primitivo', [ContactController::class, 'sendVillaInquiry']);
-    Route::post('/minutolo', [ContactController::class, 'sendVillaInquiry']);
-    Route::post('/verdeca', [ContactController::class, 'sendVillaInquiry']);
+    Route::post('/negroamaro', [VillaContactController::class, 'sendVillaInquiry'])->name('negroamaro');
+    Route::post('/malvasia', [VillaContactController::class, 'sendVillaInquiry'])->name('malvasia');
+    Route::post('/primitivo', [VillaContactController::class, 'sendVillaInquiry'])->name('primitivo');
+    Route::post('/minutolo', [VillaContactController::class, 'sendVillaInquiry'])->name('minutolo');
+    Route::post('/verdeca', [VillaContactController::class, 'sendVillaInquiry'])->name('verdeca');
     
     // Route dinamica per tutte le villette
-    Route::post('/villa/{villa}', [ContactController::class, 'sendVillaInquiry']);
+    Route::post('/villa/{villa}', [VillaContactController::class, 'sendVillaInquiry'])->name('villa');
     
     // API per ottenere la lista delle villette disponibili
-    Route::get('/villas', [ContactController::class, 'getAvailableVillas']);
+    Route::get('/villas', [VillaContactController::class, 'getAvailableVillas'])->name('villas');
 });
 
-// --- UTENTI NORMALE ---
+// --- API CONTATTI GENERALI ---
+Route::prefix('api/general-contact')->name('api.general-contact.')->group(function () {
+    // Invia richiesta contatto generale
+    Route::post('/', [ContactController::class, 'sendContact'])->name('send');
+    
+    // API per ottenere dipartimenti disponibili
+    Route::get('/departments', [ContactController::class, 'getDepartments'])->name('departments');
+});
+
+// --- UTENTI NORMALI ---
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
 
@@ -89,18 +99,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 // --- ADMIN - ROTTE PROTETTE ---
 Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->prefix('admin')->name('admin.')->group(function () {
+    // Dashboard
     Route::get('/dashboard', [DashboardAdminController::class, 'index'])->name('dashboard');
     Route::post('/logout', [AuthAdminController::class, 'logout'])->name('logout');
-    
     Route::get('/check-events', [DashboardAdminController::class, 'checkEventsStatus'])->name('events.check');
+    
+    // Profilo
     Route::post('/profile/update', [ProfileController::class, 'update'])->name('profile.update');
     
+    // API Admin
     Route::prefix('api')->name('api.')->group(function () {
         Route::get('/online-status', [AdminOnlineStatusController::class, 'getOnlineAdmins'])->name('online.status');
         Route::post('/heartbeat', [AdminOnlineStatusController::class, 'heartbeat'])->name('heartbeat');
         Route::get('/simple-status', [AdminOnlineStatusController::class, 'simpleStatus'])->name('simple.status');
     });
     
+    // Gestione Utenti
     Route::prefix('users')->name('users.')->group(function () {
         Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
         Route::put('/{user}/promote', [UserController::class, 'promote'])->name('promote');
@@ -108,6 +122,7 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
         Route::get('/online-stats', [DashboardAdminController::class, 'getOnlineStats'])->name('online.stats');
     });
     
+    // Gestione Eventi
     Route::prefix('events')->name('events.')->group(function () {
         Route::get('/api', [DashboardAdminController::class, 'getEvents'])->name('api.index');
         Route::post('/', [DashboardAdminController::class, 'storeEvent'])->name('store');
@@ -119,14 +134,29 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
         Route::get('/fix-images', [DashboardAdminController::class, 'fixExistingImages'])->name('fix.images');
     });
     
+    // Impostazioni
     Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('/', [SettingsController::class, 'index'])->name('index');
         Route::post('/', [SettingsController::class, 'store'])->name('store');
     });
     
-    Route::prefix('contacts')->name('contacts.')->group(function () {
+    // --- GESTIONE RICHIESTE VILLETTE (ADMIN) ---
+    Route::prefix('villa-inquiries')->name('villa-inquiries.')->group(function () {
         Route::get('/', function () {
-            return Inertia::render('Admin/Contacts/Index');
+            return Inertia::render('Admin/Contacts/VillaInquiries');
+        })->name('index');
+        
+        Route::get('/api', [VillaContactController::class, 'getInquiries'])->name('api.index');
+        Route::get('/{id}', [VillaContactController::class, 'showInquiry'])->name('show');
+        Route::put('/{id}/status', [VillaContactController::class, 'updateStatus'])->name('update.status');
+        Route::delete('/{id}', [VillaContactController::class, 'deleteInquiry'])->name('delete');
+        Route::get('/export', [VillaContactController::class, 'exportInquiries'])->name('export');
+    });
+    
+    // --- GESTIONE RICHIESTE CONTATTI GENERALI (ADMIN) ---
+    Route::prefix('contact-inquiries')->name('contact-inquiries.')->group(function () {
+        Route::get('/', function () {
+            return Inertia::render('Admin/Contacts/ContactInquiries');
         })->name('index');
         
         Route::get('/api', [ContactController::class, 'getInquiries'])->name('api.index');
@@ -141,42 +171,3 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
 Route::fallback(function () {
     return Inertia::render('Errors/404', ['status' => 404]);
 })->where('any', '.*');
-
-
-Route::get('/test-email-config', function() {
-    $config = [
-        'MAIL_MAILER' => env('MAIL_MAILER'),
-        'MAIL_HOST' => env('MAIL_HOST'),
-        'MAIL_PORT' => env('MAIL_PORT'),
-        'MAIL_USERNAME' => env('MAIL_USERNAME') ? 'SET' : 'NOT SET',
-        'MAIL_PASSWORD' => env('MAIL_PASSWORD') ? 'SET' : 'NOT SET',
-        'MAIL_ENCRYPTION' => env('MAIL_ENCRYPTION'),
-        'MAIL_FROM_ADDRESS' => env('MAIL_FROM_ADDRESS'),
-        'MAIL_FROM_NAME' => env('MAIL_FROM_NAME'),
-    ];
-    
-    // Test semplice - prova a inviare una vera email
-    try {
-        \Illuminate\Support\Facades\Mail::raw('Test di configurazione email da ' . request()->getHost(), function ($message) {
-            $message->to(env('MAIL_FROM_ADDRESS', 'metheresort@gmail.com'))
-                    ->subject('Test Configurazione Email - ' . request()->getHost());
-        });
-        
-        return response()->json([
-            'success' => true,
-            'message' => 'Email di test inviata con successo!',
-            'config' => $config,
-            'env_file_exists' => file_exists(base_path('.env')) ? 'YES' : 'NO',
-            'env_file_readable' => is_readable(base_path('.env')) ? 'YES' : 'NO',
-        ]);
-    } catch (\Exception $e) {
-        return response()->json([
-            'success' => false,
-            'message' => 'Errore invio email: ' . $e->getMessage(),
-            'config' => $config,
-            'env_file_exists' => file_exists(base_path('.env')) ? 'YES' : 'NO',
-            'env_file_readable' => is_readable(base_path('.env')) ? 'YES' : 'NO',
-            'exception_class' => get_class($e),
-        ]);
-    }
-});

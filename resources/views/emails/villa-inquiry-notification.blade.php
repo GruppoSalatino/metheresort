@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ $locale ?? 'it' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuova Richiesta - Villetta {{ $villaName }} | Methe Resort</title>
+    <title>{{ $translations['email_title'] }} - Villetta {{ $villaName }} | Methe Resort</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -121,6 +121,17 @@
             line-height: 1.7;
         }
         
+        .language-badge {
+            display: inline-block;
+            background-color: #2a8ca6;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
         .cta-container {
             text-align: center;
             margin: 30px 0;
@@ -132,7 +143,7 @@
         .btn-admin {
             display: inline-block;
             background: linear-gradient(to right, #2a8ca6, #1a5f7a);
-            color: #ffffff;
+            color: #ffffff !important;
             padding: 14px 30px;
             text-decoration: none;
             border-radius: 6px;
@@ -143,6 +154,7 @@
         }
         
         .btn-admin:hover {
+            color: #ffffff !important;
             transform: translateY(-2px);
             box-shadow: 0 6px 16px rgba(42, 140, 166, 0.3);
             background: linear-gradient(to right, #1a5f7a, #2a8ca6);
@@ -183,6 +195,21 @@
             font-size: 15px;
             color: #2d3748;
             font-weight: 600;
+        }
+        
+        .client-language {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #ebf8ff;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .client-language i {
+            color: #2a8ca6;
+            margin-right: 10px;
+            font-size: 18px;
         }
         
         .email-footer {
@@ -246,40 +273,40 @@
         <!-- Intestazione -->
         <div class="email-header">
             <div class="logo">METHE RESORT</div>
-            <div class="logo-subtitle">Lusso e tranquillità nel cuore del Salento</div>
+            <div class="logo-subtitle">{{ $translations['logo_subtitle'] }}</div>
             <div class="email-title">
                 <i class="fas fa-envelope-open-text" style="margin-right: 10px;"></i>
-                Nuova Richiesta Informazioni
+                {{ $translations['email_title'] }}
             </div>
         </div>
         
         <!-- Contenuto principale -->
         <div class="email-content">
             <p class="intro-text">
-                Ciao, hai ricevuto una nuova richiesta di informazioni per la <span class="highlight">Villetta {{ $villaName }}</span>.
-                Di seguito tutti i dettagli del potenziale cliente.
+                {{ $translations['intro_text'] }} <span class="highlight">{{ $translations['villa'] ?? 'Villetta' }} {{ $villaName }}</span>.
+                {{ $translations['details_below'] }}
             </p>
             
             <!-- Sezione informazioni richiedente -->
             <div class="info-section">
                 <div class="section-title">
-                    <i class="fas fa-user-circle"></i> Informazioni Richiedente
+                    <i class="fas fa-user-circle"></i> {{ $translations['section_applicant'] }}
                 </div>
                 <div class="info-grid">
                     <div class="info-item">
-                        <span class="info-label">Nome e Cognome:</span>
+                        <span class="info-label">{{ $translations['label_fullname'] }}:</span>
                         <span class="info-value">{{ $fullName ?? $inquiry->name . ' ' . $inquiry->surname }}</span>
                     </div>
                     <div class="info-item">
-                        <span class="info-label">Email:</span>
+                        <span class="info-label">{{ $translations['label_email'] }}:</span>
                         <span class="info-value">{{ $inquiry->email }}</span>
                     </div>
                     <div class="info-item">
-                        <span class="info-label">Telefono:</span>
-                        <span class="info-value">{{ $inquiry->phone ?? 'Non fornito' }}</span>
+                        <span class="info-label">{{ $translations['label_phone'] }}:</span>
+                        <span class="info-value">{{ $inquiry->phone ?? $translations['phone_not_provided'] }}</span>
                     </div>
                     <div class="info-item">
-                        <span class="info-label">Data richiesta:</span>
+                        <span class="info-label">{{ $translations['label_date'] }}:</span>
                         <span class="info-value">{{ $inquiry->created_at ? $inquiry->created_at->format('d/m/Y H:i') : now()->format('d/m/Y H:i') }}</span>
                     </div>
                 </div>
@@ -289,24 +316,24 @@
             @if($inquiry->checkin_date && $inquiry->checkout_date)
             <div class="info-section">
                 <div class="section-title">
-                    <i class="fas fa-calendar-alt"></i> Periodo di Soggiorno Richiesto
+                    <i class="fas fa-calendar-alt"></i> {{ $translations['section_period'] }}
                 </div>
                 <div class="info-grid">
                     <div class="info-item">
-                        <span class="info-label">Check-in:</span>
+                        <span class="info-label">{{ $translations['label_checkin'] }}:</span>
                         <span class="info-value">{{ $inquiry->checkin_date->format('d/m/Y') }}</span>
                     </div>
                     <div class="info-item">
-                        <span class="info-label">Check-out:</span>
+                        <span class="info-label">{{ $translations['label_checkout'] }}:</span>
                         <span class="info-value">{{ $inquiry->checkout_date->format('d/m/Y') }}</span>
                     </div>
                     <div class="info-item">
-                        <span class="info-label">Durata soggiorno:</span>
-                        <span class="info-value">{{ $inquiry->checkin_date->diffInDays($inquiry->checkout_date) }} giorni</span>
+                        <span class="info-label">{{ $translations['label_duration'] }}:</span>
+                        <span class="info-value">{{ $inquiry->checkin_date->diffInDays($inquiry->checkout_date) }} {{ $translations['days'] ?? 'giorni' }}</span>
                     </div>
                     <div class="info-item">
-                        <span class="info-label">Note:</span>
-                        <span class="info-value">Periodo selezionato dal cliente</span>
+                        <span class="info-label">{{ $translations['label_notes'] }}:</span>
+                        <span class="info-value">{{ $translations['period_note'] }}</span>
                     </div>
                 </div>
             </div>
@@ -315,21 +342,35 @@
             <!-- Messaggio del cliente -->
             <div class="info-section">
                 <div class="section-title">
-                    <i class="fas fa-comment-dots"></i> Messaggio del Cliente
+                    <i class="fas fa-comment-dots"></i> {{ $translations['section_message'] }}
                 </div>
                 <div class="message-box">
                     {{ nl2br(e($inquiry->message)) }}
                 </div>
             </div>
             
+            <!-- Lingua del cliente -->
+            <div class="client-language">
+                <i class="fas fa-language"></i>
+                <span>
+                    <strong>{{ $translations['client_language'] ?? 'Lingua del cliente:' }}</strong> 
+                    {{ strtoupper($client_locale ?? $inquiry->language ?? 'it') }}
+                    @if(($client_locale ?? $inquiry->language) == 'en') (English)
+                    @elseif(($client_locale ?? $inquiry->language) == 'fr') (Français)
+                    @elseif(($client_locale ?? $inquiry->language) == 'de') (Deutsch)
+                    @else (Italiano)
+                    @endif
+                </span>
+            </div>
+            
             <!-- Call to Action -->
             <div class="cta-container">
                 <p style="margin-bottom: 20px; color: #4a5568;">
                     <i class="fas fa-info-circle" style="color: #2a8ca6; margin-right: 8px;"></i>
-                    Gestisci questa richiesta direttamente dal pannello di amministrazione
+                    {{ $translations['cta_text'] }}
                 </p>
                 <a href="{{ config('app.url') }}/admin/dashboard" class="btn-admin">
-                    <i class="fas fa-tachometer-alt"></i> Vai al Pannello Admin
+                    <i class="fas fa-tachometer-alt"></i> {{ $translations['cta_button'] }}
                 </a>
             </div>
             
@@ -337,43 +378,53 @@
             <div class="meta-info">
                 <div class="meta-grid">
                     <div class="meta-item">
-                        <div class="meta-label">ID Richiesta</div>
+                        <div class="meta-label">{{ $translations['meta_request_id'] }}</div>
                         <div class="meta-value">#{{ $inquiry->id }}</div>
                     </div>
                     <div class="meta-item">
-                        <div class="meta-label">Stato</div>
-                        <div class="meta-value" style="color: #e53e3e;">Nuova</div>
+                        <div class="meta-label">{{ $translations['meta_status'] }}</div>
+                        <div class="meta-value" style="color: #e53e3e;">{{ $translations['meta_status_new'] }}</div>
                     </div>
                     <div class="meta-item">
-                        <div class="meta-label">Tipo Villetta</div>
+                        <div class="meta-label">{{ $translations['meta_villa'] }}</div>
                         <div class="meta-value">{{ $villaName }}</div>
                     </div>
                     <div class="meta-item">
-                        <div class="meta-label">Priorità</div>
-                        <div class="meta-value" style="color: #dd6b20;">Media</div>
+                        <div class="meta-label">{{ $translations['meta_priority'] }}</div>
+                        <div class="meta-value" style="color: #dd6b20;">{{ $translations['meta_priority_medium'] }}</div>
                     </div>
                 </div>
+                <div style="margin-top: 15px;">
+                    <span class="meta-label">{{ $translations['meta_client_language'] ?? 'Lingua Cliente' }}:</span>
+                    <span class="meta-value" style="margin-left: 10px;">{{ strtoupper($client_locale ?? $inquiry->language ?? 'it') }}</span>
+                </div>
+                @if($inquiry->source_ip)
+                <div style="margin-top: 10px;">
+                    <span class="meta-label">{{ $translations['meta_ip'] ?? 'IP Cliente' }}:</span>
+                    <span class="meta-value" style="margin-left: 10px; font-size: 13px;">{{ $inquiry->source_ip }}</span>
+                </div>
+                @endif
             </div>
         </div>
         
         <!-- Footer -->
         <div class="email-footer">
             <div>
-                <strong>Methe Resort</strong> | Strada Provinciale 55, 73048 Nardò (LE)
+                <strong>Methe Resort</strong> | {{ $translations['footer_address'] }}
             </div>
             <div style="margin-top: 8px;">
-                Tel: +39 0831 123456 | Email: info@metheresort.it
+                {{ $translations['footer_phone'] }} | {{ $translations['footer_email'] }}
             </div>
             
             <div class="footer-links">
-                <a href="{{ config('app.url') }}">Sito Web</a> |
-                <a href="{{ config('app.url') }}/admin/dashboard">Admin</a> |
-                <a href="{{ config('app.url') }}/privacy-policy">Privacy</a>
+                <a href="{{ config('app.url') }}">{{ $translations['footer_website'] }}</a> |
+                <a href="{{ config('app.url') }}/admin/dashboard">{{ $translations['footer_admin'] }}</a> |
+                <a href="{{ config('app.url') }}/privacy-policy">{{ $translations['footer_privacy'] }}</a>
             </div>
             
             <div class="copyright">
-                © {{ date('Y') }} Methe Resort. Tutti i diritti riservati.<br>
-                Questo messaggio è stato generato automaticamente dal sistema di gestione richieste.
+                © {{ date('Y') }} Methe Resort. {{ $translations['footer_copyright'] }}<br>
+                {{ $translations['footer_auto_message'] }}
             </div>
         </div>
     </div>

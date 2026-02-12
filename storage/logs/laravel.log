@@ -55695,3 +55695,411 @@ Content-Transfer-Encoding: quoted-printable
 [2026-02-11 11:10:29] production.INFO: Tentativo invio email {"type":"notifica","to":"metheresort@gmail.com"} 
 [2026-02-11 11:10:31] production.INFO: Email inviata con successo {"type":"notifica","to":"metheresort@gmail.com"} 
 [2026-02-11 11:10:31] production.INFO: Email notifica inviata {"to":"metheresort@gmail.com","inquiry_id":3} 
+[2026-02-11 11:51:49] production.ERROR: syntax error, unexpected token "use", expecting "," or ";" {"exception":"[object] (ParseError(code: 0): syntax error, unexpected token \"use\", expecting \",\" or \";\" at C:/Methe/test.metheresort.it/routes/web.php:12)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Routing/Router.php(526): Illuminate/Routing/RouteFileRegistrar->register('C://Methe//test.m...')
+#1 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Routing/Router.php(480): Illuminate/Routing/Router->loadRoutes('C://Methe//test.m...')
+#2 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Routing/RouteRegistrar.php(212): Illuminate/Routing/Router->group(Array, 'C://Methe//test.m...')
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Configuration/ApplicationBuilder.php(248): Illuminate/Routing/RouteRegistrar->group('C://Methe//test.m...')
+#4 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Foundation/Configuration/ApplicationBuilder->Illuminate/Foundation/Configuration/{closure}()
+#5 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#6 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(84): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#7 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Object(Closure), Object(Closure))
+#8 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/Container.php(807): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Object(Closure), Array, NULL)
+#9 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Support/Providers/RouteServiceProvider.php(162): Illuminate/Container/Container->call(Object(Closure))
+#10 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Support/Providers/RouteServiceProvider.php(59): Illuminate/Foundation/Support/Providers/RouteServiceProvider->loadRoutes()
+#11 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Foundation/Support/Providers/RouteServiceProvider->Illuminate/Foundation/Support/Providers/{closure}()
+#12 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#13 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(84): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#14 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Object(Closure), Object(Closure))
+#15 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/Container.php(807): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Object(Closure), Array, NULL)
+#16 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Support/ServiceProvider.php(150): Illuminate/Container/Container->call(Object(Closure))
+#17 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1154): Illuminate/Support/ServiceProvider->callBootedCallbacks()
+#18 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1132): Illuminate/Foundation/Application->bootProvider(Object(Illuminate/Foundation/Support/Providers/RouteServiceProvider))
+#19 [internal function]: Illuminate/Foundation/Application->Illuminate/Foundation/{closure}(Object(Illuminate/Foundation/Support/Providers/RouteServiceProvider), 'Illuminate//Foun...')
+#20 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1131): array_walk(Array, Object(Closure))
+#21 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/BootProviders.php(17): Illuminate/Foundation/Application->boot()
+#22 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(342): Illuminate/Foundation/Bootstrap/BootProviders->bootstrap(Object(Illuminate/Foundation/Application))
+#23 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(473): Illuminate/Foundation/Application->bootstrapWith(Array)
+#24 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(195): Illuminate/Foundation/Console/Kernel->bootstrap()
+#25 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#26 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#27 {main}
+"} 
+[2026-02-11 12:17:01] production.ERROR: Cannot use App\Http\Controllers\VillaContactController as VillaContactController because the name is already in use {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Cannot use App\\Http\\Controllers\\VillaContactController as VillaContactController because the name is already in use at C:/Methe/test.metheresort.it/routes/web.php:12)
+[stacktrace]
+#0 {main}
+"} 
+[2026-02-11 12:17:02] production.ERROR: Cannot use App\Http\Controllers\VillaContactController as VillaContactController because the name is already in use {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Cannot use App\\Http\\Controllers\\VillaContactController as VillaContactController because the name is already in use at C:/Methe/test.metheresort.it/routes/web.php:12)
+[stacktrace]
+#0 {main}
+"} 
+[2026-02-11 12:17:03] production.ERROR: Cannot use App\Http\Controllers\VillaContactController as VillaContactController because the name is already in use {"exception":"[object] (Symfony\\Component\\ErrorHandler\\Error\\FatalError(code: 0): Cannot use App\\Http\\Controllers\\VillaContactController as VillaContactController because the name is already in use at C:/Methe/test.metheresort.it/routes/web.php:12)
+[stacktrace]
+#0 {main}
+"} 
+[2026-02-11 12:34:47] production.INFO: INIZIO RICHIESTA VILLETTA {"villa_param":null,"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/contact/malvasia","method":"POST"} 
+[2026-02-11 12:34:48] production.WARNING: Validazione fallita {"error":"The messaggio field must be at least 10 characters."} 
+[2026-02-11 12:43:52] production.INFO: INIZIO RICHIESTA VILLETTA {"villa_param":null,"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/contact/malvasia","method":"POST"} 
+[2026-02-11 12:43:54] production.INFO: Inquiry salvato nel DB {"id":4,"villa":"malvasia","email":"alessandrorigido68@gmail.com"} 
+[2026-02-11 12:43:54] production.INFO: Tentativo invio email {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-11 12:43:59] production.INFO: Email inviata con successo {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-11 12:43:59] production.INFO: Email conferma inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":4} 
+[2026-02-11 12:43:59] production.INFO: Tentativo invio email {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-11 12:44:00] production.INFO: Email inviata con successo {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-11 12:44:00] production.INFO: Email notifica inviata {"to":"metheresort@gmail.com","inquiry_id":4} 
+[2026-02-11 12:55:56] production.INFO: INIZIO RICHIESTA VILLETTA {"villa_param":null,"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/contact/malvasia","method":"POST"} 
+[2026-02-11 12:55:57] production.INFO: Inquiry salvato nel DB {"id":5,"villa":"malvasia","email":"alessandrorigido68@gmail.com"} 
+[2026-02-11 12:55:57] production.INFO: Tentativo invio email {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-11 12:56:01] production.INFO: Email inviata con successo {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-11 12:56:01] production.INFO: Email conferma inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":5} 
+[2026-02-11 12:56:01] production.INFO: Tentativo invio email {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-11 12:56:02] production.INFO: Email inviata con successo {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-11 12:56:02] production.INFO: Email notifica inviata {"to":"metheresort@gmail.com","inquiry_id":5} 
+[2026-02-12 07:14:04] production.ERROR: The process "C:\xampp\php\php.exe artisan queue:work --once --name=default --queue=default --backoff=0 --memory=128 --sleep=3 --tries=1" exceeded the timeout of 60 seconds. {"exception":"[object] (Symfony\\Component\\Process\\Exception\\ProcessTimedOutException(code: 0): The process \"C:\\xampp\\php\\php.exe artisan queue:work --once --name=default --queue=default --backoff=0 --memory=128 --sleep=3 --tries=1\" exceeded the timeout of 60 seconds. at C:/Methe/test.metheresort.it/vendor/symfony/process/Process.php:1191)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/symfony/process/Process.php(457): Symfony/Component/Process/Process->checkTimeout()
+#1 C:/Methe/test.metheresort.it/vendor/symfony/process/Process.php(254): Symfony/Component/Process/Process->wait()
+#2 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Queue/Listener.php(180): Symfony/Component/Process/Process->run(Object(Closure))
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Queue/Listener.php(91): Illuminate/Queue/Listener->runProcess(Object(Symfony/Component/Process/Process), '128')
+#4 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Queue/Console/ListenCommand.php(74): Illuminate/Queue/Listener->listen(NULL, 'default', Object(Illuminate/Queue/ListenerOptions))
+#5 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Queue/Console/ListenCommand->handle()
+#6 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#7 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#8 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#9 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/Container.php(807): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#10 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#11 C:/Methe/test.metheresort.it/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#12 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#13 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(1102): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#14 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Queue/Console/ListenCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#15 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#16 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#17 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#18 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#19 {main}
+"} 
+[2026-02-12 07:25:52] production.INFO: INIZIO RICHIESTA VILLETTA {"villa_param":null,"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/contact/malvasia","method":"POST"} 
+[2026-02-12 07:25:54] production.INFO: Inquiry salvato nel DB {"id":6,"villa":"malvasia","email":"alessandrorigido68@gmail.com"} 
+[2026-02-12 07:25:55] production.INFO: Tentativo invio email {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 07:25:59] production.INFO: Email inviata con successo {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 07:25:59] production.INFO: Email conferma inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":6} 
+[2026-02-12 07:25:59] production.INFO: Tentativo invio email {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-12 07:26:00] production.INFO: Email inviata con successo {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-12 07:26:00] production.INFO: Email notifica inviata {"to":"metheresort@gmail.com","inquiry_id":6} 
+[2026-02-12 07:30:19] production.ERROR: There are no commands defined in the "views" namespace.
+
+Did you mean this?
+    view {"exception":"[object] (Symfony\\Component\\Console\\Exception\\NamespaceNotFoundException(code: 0): There are no commands defined in the \"views\" namespace.
+
+Did you mean this?
+    view at C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php:694)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(743): Symfony/Component/Console/Application->findNamespace('views')
+#1 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(298): Symfony/Component/Console/Application->find('views:clear')
+#2 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#5 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#6 {main}
+"} 
+[2026-02-12 07:30:23] production.ERROR: There are no commands defined in the "viwes" namespace. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\NamespaceNotFoundException(code: 0): There are no commands defined in the \"viwes\" namespace. at C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php:694)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(743): Symfony/Component/Console/Application->findNamespace('viwes')
+#1 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(298): Symfony/Component/Console/Application->find('viwes:clear')
+#2 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#5 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#6 {main}
+"} 
+[2026-02-12 07:32:20] production.INFO: INIZIO RICHIESTA VILLETTA {"villa_param":null,"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/contact/malvasia","method":"POST"} 
+[2026-02-12 07:32:21] production.INFO: Inquiry salvato nel DB {"id":1,"villa":"malvasia","email":"alessandrorigido68@gmail.com"} 
+[2026-02-12 07:32:21] production.INFO: Tentativo invio email {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 07:32:23] production.INFO: Email inviata con successo {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 07:32:23] production.INFO: Email conferma inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":1} 
+[2026-02-12 07:32:23] production.INFO: Tentativo invio email {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-12 07:32:24] production.INFO: Email inviata con successo {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-12 07:32:24] production.INFO: Email notifica inviata {"to":"metheresort@gmail.com","inquiry_id":1} 
+[2026-02-12 07:35:43] production.INFO: INIZIO RICHIESTA CONTATTO {"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/general-contact","method":"POST"} 
+[2026-02-12 07:35:43] production.WARNING: Validazione contatto fallita {"error":"The selected department is invalid."} 
+[2026-02-12 07:40:48] production.INFO: INIZIO RICHIESTA CONTATTO {"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/general-contact","method":"POST"} 
+[2026-02-12 07:40:49] production.WARNING: Validazione contatto fallita {"error":"L'oggetto è obbligatorio"} 
+[2026-02-12 07:42:28] production.ERROR: Command "make:migrations" is not defined.
+
+Did you mean one of these?
+    make:cache-table
+    make:cast
+    make:channel
+    make:class
+    make:command
+    make:component
+    make:config
+    make:controller
+    make:enum
+    make:event
+    make:exception
+    make:factory
+    make:interface
+    make:job
+    make:job-middleware
+    make:listener
+    make:mail
+    make:middleware
+    make:migration
+    make:model
+    make:notification
+    make:notifications-table
+    make:observer
+    make:policy
+    make:provider
+    make:queue-batches-table
+    make:queue-failed-table
+    make:queue-table
+    make:request
+    make:resource
+    make:rule
+    make:scope
+    make:seeder
+    make:session-table
+    make:test
+    make:trait
+    make:view {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"make:migrations\" is not defined.
+
+Did you mean one of these?
+    make:cache-table
+    make:cast
+    make:channel
+    make:class
+    make:command
+    make:component
+    make:config
+    make:controller
+    make:enum
+    make:event
+    make:exception
+    make:factory
+    make:interface
+    make:job
+    make:job-middleware
+    make:listener
+    make:mail
+    make:middleware
+    make:migration
+    make:model
+    make:notification
+    make:notifications-table
+    make:observer
+    make:policy
+    make:provider
+    make:queue-batches-table
+    make:queue-failed-table
+    make:queue-table
+    make:request
+    make:resource
+    make:rule
+    make:scope
+    make:seeder
+    make:session-table
+    make:test
+    make:trait
+    make:view at C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php:759)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(298): Symfony/Component/Console/Application->find('make:migrations')
+#1 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#2 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#5 {main}
+"} 
+[2026-02-12 07:42:37] production.ERROR: Command "make:migrate" is not defined.
+
+Did you mean one of these?
+    make:cache-table
+    make:cast
+    make:channel
+    make:class
+    make:command
+    make:component
+    make:config
+    make:controller
+    make:enum
+    make:event
+    make:exception
+    make:factory
+    make:interface
+    make:job
+    make:job-middleware
+    make:listener
+    make:mail
+    make:middleware
+    make:migration
+    make:model
+    make:notification
+    make:notifications-table
+    make:observer
+    make:policy
+    make:provider
+    make:queue-batches-table
+    make:queue-failed-table
+    make:queue-table
+    make:request
+    make:resource
+    make:rule
+    make:scope
+    make:seeder
+    make:session-table
+    make:test
+    make:trait
+    make:view {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"make:migrate\" is not defined.
+
+Did you mean one of these?
+    make:cache-table
+    make:cast
+    make:channel
+    make:class
+    make:command
+    make:component
+    make:config
+    make:controller
+    make:enum
+    make:event
+    make:exception
+    make:factory
+    make:interface
+    make:job
+    make:job-middleware
+    make:listener
+    make:mail
+    make:middleware
+    make:migration
+    make:model
+    make:notification
+    make:notifications-table
+    make:observer
+    make:policy
+    make:provider
+    make:queue-batches-table
+    make:queue-failed-table
+    make:queue-table
+    make:request
+    make:resource
+    make:rule
+    make:scope
+    make:seeder
+    make:session-table
+    make:test
+    make:trait
+    make:view at C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php:759)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(298): Symfony/Component/Console/Application->find('make:migrate')
+#1 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#2 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#5 {main}
+"} 
+[2026-02-12 07:43:08] production.ERROR: Command "migrations" is not defined. {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"migrations\" is not defined. at C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php:759)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(298): Symfony/Component/Console/Application->find('migrations')
+#1 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#2 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#5 {main}
+"} 
+[2026-02-12 07:43:14] production.ERROR: No arguments expected for "migrate" command, got "contact_inquiries". {"exception":"[object] (Symfony\\Component\\Console\\Exception\\RuntimeException(code: 0): No arguments expected for \"migrate\" command, got \"contact_inquiries\". at C:/Methe/test.metheresort.it/vendor/symfony/console/Input/ArgvInput.php:199)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/symfony/console/Input/ArgvInput.php(92): Symfony/Component/Console/Input/ArgvInput->parseArgument('contact_inquiri...')
+#1 C:/Methe/test.metheresort.it/vendor/symfony/console/Input/ArgvInput.php(77): Symfony/Component/Console/Input/ArgvInput->parseToken('contact_inquiri...', true)
+#2 C:/Methe/test.metheresort.it/vendor/symfony/console/Input/Input.php(53): Symfony/Component/Console/Input/ArgvInput->parse()
+#3 C:/Methe/test.metheresort.it/vendor/symfony/console/Command/Command.php(295): Symfony/Component/Console/Input/Input->bind(Object(Symfony/Component/Console/Input/InputDefinition))
+#4 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#5 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(1102): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#6 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Database/Console/Migrations/MigrateCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#7 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#8 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#9 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#10 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#11 {main}
+"} 
+[2026-02-12 07:48:17] production.INFO: INIZIO RICHIESTA CONTATTO {"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/general-contact","method":"POST"} 
+[2026-02-12 07:48:17] production.INFO: Contact inquiry salvato nel DB {"id":1,"email":"alessandrorigido68@gmail.com","department":"reservations"} 
+[2026-02-12 07:48:17] production.INFO: Tentativo invio email {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 07:48:19] production.INFO: Email inviata con successo {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 07:48:19] production.INFO: Email conferma contatto inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":1} 
+[2026-02-12 07:48:19] production.INFO: Tentativo invio email {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 07:48:20] production.INFO: Email inviata con successo {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 07:48:20] production.INFO: Email notifica contatto inviata {"to":"metheresort@gmail.com","inquiry_id":1} 
+[2026-02-12 07:56:22] production.INFO: INIZIO RICHIESTA CONTATTO {"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/general-contact","method":"POST"} 
+[2026-02-12 07:56:22] production.INFO: Contact inquiry salvato nel DB {"id":2,"email":"alessandrorigido68@gmail.com","department":"reservations"} 
+[2026-02-12 07:56:22] production.INFO: Tentativo invio email {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 07:56:25] production.INFO: Email inviata con successo {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 07:56:25] production.INFO: Email conferma contatto inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":2} 
+[2026-02-12 07:56:25] production.INFO: Tentativo invio email {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 07:56:26] production.INFO: Email inviata con successo {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 07:56:26] production.INFO: Email notifica contatto inviata {"to":"metheresort@gmail.com","inquiry_id":2} 
+[2026-02-12 08:01:50] production.INFO: INIZIO RICHIESTA CONTATTO {"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","locale":"en","url":"http://127.0.0.1:8000/api/general-contact","method":"POST"} 
+[2026-02-12 08:01:50] production.INFO: Contact inquiry salvato nel DB {"id":3,"email":"alessandrorigido68@gmail.com","department":"reservations","locale":"en"} 
+[2026-02-12 08:01:50] production.INFO: Tentativo invio email {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 08:01:55] production.INFO: Email inviata con successo {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 08:01:55] production.INFO: Email conferma contatto inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":3,"locale":"en"} 
+[2026-02-12 08:01:55] production.INFO: Tentativo invio email {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 08:01:56] production.INFO: Email inviata con successo {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 08:01:56] production.INFO: Email notifica contatto inviata {"to":"metheresort@gmail.com","inquiry_id":3} 
+[2026-02-12 08:12:42] production.INFO: INIZIO RICHIESTA CONTATTO {"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","locale":"de","url":"http://127.0.0.1:8000/api/general-contact","method":"POST"} 
+[2026-02-12 08:12:43] production.INFO: Contact inquiry salvato nel DB {"id":4,"email":"alessandrorigido68@gmail.com","department":"reservations","locale":"de"} 
+[2026-02-12 08:12:43] production.INFO: Tentativo invio email {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 08:12:49] production.INFO: Email inviata con successo {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 08:12:49] production.INFO: Email conferma contatto inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":4,"locale":"de"} 
+[2026-02-12 08:12:49] production.INFO: Tentativo invio email {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 08:12:50] production.INFO: Email inviata con successo {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 08:12:50] production.INFO: Email notifica contatto inviata {"to":"metheresort@gmail.com","inquiry_id":4} 
+[2026-02-12 08:20:42] production.INFO: INIZIO RICHIESTA CONTATTO {"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","locale":"it","url":"http://127.0.0.1:8000/api/general-contact","method":"POST"} 
+[2026-02-12 08:20:42] production.INFO: Contact inquiry salvato nel DB {"id":5,"email":"alessandrorigido68@gmail.com","department":"reservations","locale":"it"} 
+[2026-02-12 08:20:42] production.INFO: Tentativo invio email {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 08:20:47] production.INFO: Email inviata con successo {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 08:20:47] production.INFO: Email conferma contatto inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":5,"locale":"it"} 
+[2026-02-12 08:20:47] production.INFO: Tentativo invio email {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 08:20:48] production.INFO: Email inviata con successo {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 08:20:48] production.INFO: Email notifica contatto inviata {"to":"metheresort@gmail.com","inquiry_id":5} 
+[2026-02-12 08:28:09] production.INFO: INIZIO RICHIESTA CONTATTO {"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","locale":"de","url":"http://127.0.0.1:8000/api/general-contact","method":"POST"} 
+[2026-02-12 08:28:09] production.INFO: Contact inquiry salvato nel DB {"id":6,"email":"alessandrorigido68@gmail.com","department":"restaurant","locale":"de"} 
+[2026-02-12 08:28:09] production.INFO: Tentativo invio email {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 08:28:12] production.INFO: Email inviata con successo {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 08:28:12] production.INFO: Email conferma contatto inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":6,"locale":"de"} 
+[2026-02-12 08:28:12] production.INFO: Tentativo invio email {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 08:28:13] production.INFO: Email inviata con successo {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 08:28:13] production.INFO: Email notifica contatto inviata {"to":"metheresort@gmail.com","inquiry_id":6} 
+[2026-02-12 08:51:49] production.INFO: INIZIO RICHIESTA CONTATTO {"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","locale":"it","url":"http://127.0.0.1:8000/api/general-contact","method":"POST"} 
+[2026-02-12 08:51:49] production.INFO: Contact inquiry salvato nel DB {"id":7,"email":"alessandrorigido68@gmail.com","department":"reservations","locale":"it"} 
+[2026-02-12 08:51:49] production.INFO: Tentativo invio email {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 08:51:51] production.INFO: Email inviata con successo {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 08:51:51] production.INFO: Email conferma contatto inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":7,"locale":"it"} 
+[2026-02-12 08:51:51] production.INFO: Tentativo invio email {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 08:51:52] production.INFO: Email inviata con successo {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 08:51:52] production.INFO: Email notifica contatto inviata {"to":"metheresort@gmail.com","inquiry_id":7} 
+[2026-02-12 09:02:06] production.INFO: INIZIO RICHIESTA CONTATTO {"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","locale":"en","url":"http://127.0.0.1:8000/api/general-contact","method":"POST"} 
+[2026-02-12 09:02:06] production.INFO: Contact inquiry salvato nel DB {"id":8,"email":"alessandrorigido68@gmail.com","department":"restaurant","locale":"en"} 
+[2026-02-12 09:02:06] production.INFO: Tentativo invio email {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 09:02:09] production.INFO: Email inviata con successo {"type":"conferma contatto","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 09:02:09] production.INFO: Email conferma contatto inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":8,"locale":"en"} 
+[2026-02-12 09:02:09] production.INFO: Tentativo invio email {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 09:02:10] production.INFO: Email inviata con successo {"type":"notifica contatto","to":"metheresort@gmail.com"} 
+[2026-02-12 09:02:10] production.INFO: Email notifica contatto inviata {"to":"metheresort@gmail.com","inquiry_id":8} 
+[2026-02-12 09:48:21] production.INFO: INIZIO RICHIESTA VILLETTA {"villa_param":null,"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/contact/primitivo","method":"POST","locale":"de"} 
+[2026-02-12 09:48:21] production.INFO: Inquiry salvato nel DB {"id":1,"villa":"primitivo","email":"alessandrorigido68@gmail.com","locale":"de"} 
+[2026-02-12 09:48:21] production.INFO: Tentativo invio email {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 09:48:29] production.INFO: Email inviata con successo {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 09:48:29] production.INFO: Email conferma inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":1,"locale":"de"} 
+[2026-02-12 09:48:29] production.INFO: Tentativo invio email {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-12 09:48:32] production.INFO: Email inviata con successo {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-12 09:48:32] production.INFO: Email notifica inviata {"to":"metheresort@gmail.com","inquiry_id":1} 
+[2026-02-12 09:54:10] production.INFO: INIZIO RICHIESTA VILLETTA {"villa_param":null,"email":"alessandrorigido68@gmail.com","ip":"127.0.0.1","url":"http://127.0.0.1:8000/api/contact/minutolo","method":"POST","locale":"it"} 
+[2026-02-12 09:54:10] production.INFO: Inquiry salvato nel DB {"id":2,"villa":"minutolo","email":"alessandrorigido68@gmail.com","locale":"it"} 
+[2026-02-12 09:54:10] production.INFO: Tentativo invio email {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 09:54:17] production.INFO: Email inviata con successo {"type":"conferma","to":"alessandrorigido68@gmail.com"} 
+[2026-02-12 09:54:17] production.INFO: Email conferma inviata {"to":"alessandrorigido68@gmail.com","inquiry_id":2,"locale":"it"} 
+[2026-02-12 09:54:17] production.INFO: Tentativo invio email {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-12 09:54:19] production.INFO: Email inviata con successo {"type":"notifica","to":"metheresort@gmail.com"} 
+[2026-02-12 09:54:19] production.INFO: Email notifica inviata {"to":"metheresort@gmail.com","inquiry_id":2} 

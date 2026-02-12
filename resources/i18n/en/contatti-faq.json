@@ -3,7 +3,7 @@
   "heroSubtitle": "We are here to make your stay unforgettable",
   
   "usefulInfoTitle": "Useful Information",
-  "usefulInfoSubtitle": "Everything you need to know to reach and contact us",
+  "usefulInfoSubtitle": "Everything you need to know to contact us",
   
   "contactInfoTitle": "Contact Information",
   "phoneTitle": "Phone",
@@ -13,16 +13,6 @@
   "whatsappTitle": "WhatsApp",
   "writeOnWhatsapp": "Write on WhatsApp",
   
-  "howToReachTitle": "How to Reach Us",
-  "addressTitle": "Address",
-  "address": "Via Enrico Galvaligi snc\n74020 Lizzano (TA)",
-  "byCarTitle": "By Car",
-  "byCarDescription": "From A14 highway, Taranto Nord exit, follow signs for Lizzano",
-  "byPlaneTitle": "By Plane",
-  "byPlaneDescription": "Nearest airports: Bari (100km), Brindisi (70km)",
-  "byTrainTitle": "By Train",
-  "byTrainDescription": "Nearest train station: Taranto (20km)",
-  
   "whereWeAreTitle": "Where We Are",
   "whereWeAreSubtitle": "Come visit us in the heart of Salento",
   "ourLocationTitle": "Our Location",
@@ -30,22 +20,65 @@
   "parkingTitle": "Parking",
   "parkingDescription": "Private and free for all guests",
   "transferTitle": "Transfer",
-  "transferDescription": "Service available upon request",
+  "transferDescription": "Service available on request",
   
   "ctaTitle": "Ready to experience Methe Resort?",
-  "ctaSubtitle": "Contact us now to book your unforgettable vacation",
+  "ctaSubtitle": "Contact us now to book your unforgettable holiday",
   "callNowButton": "Call Now",
   "callButton": "Call",
   "copyButton": "Copy",
-  "copiedButton": "Copied",
+  "copiedButton": "Copied!",
+
+  "contactUsTitle": "Contact Us",
+  "contactFormSubtitle": "Fill out the form to send us a message. We will reply as soon as possible.",
+  
+  "formNameLabel": "First Name",
+  "formNamePlaceholder": "Your first name",
+  "formNameRequired": "First name is required",
+  
+  "formSurnameLabel": "Last Name",
+  "formSurnamePlaceholder": "Your last name",
+  "formSurnameRequired": "Last name is required",
+  
+  "formEmailLabel": "Email",
+  "formEmailPlaceholder": "your.email@example.com",
+  "formEmailRequired": "Email is required",
+  "formEmailInvalid": "Invalid email address",
+  
+  "formPhoneLabel": "Phone",
+  "formPhonePlaceholder": "+39 123 456 7890",
+  "formPhoneInvalid": "Invalid phone number",
+  
+  "formDepartmentLabel": "Department",
+  
+  "formSubjectLabel": "Subject",
+  "formSubjectPlaceholder": "Enter the subject of your message",
+  "formSubjectRequired": "Subject is required",
+  
+  "formMessageLabel": "Message",
+  "formMessagePlaceholder": "Write your message here...",
+  "formMessageRequired": "Message is required",
+  "formMessageMin": "Message must be at least 10 characters",
+  
+  "formPrivacyLabel": "I accept the",
+  "formPrivacyLink": "privacy policy",
+  "formPrivacyRequired": "You must accept the privacy policy",
+  
+  "formSubmitButton": "Send Message",
+  "formSubmitting": "Sending...",
+  "formSuccessTitle": "Message sent successfully!",
+  "formSuccessMessage": "Thank you for your message! We will reply as soon as possible.",
+  "formSubmitError": "Error sending message. Please try again.",
+  "formRequiredFields": "Required fields",
+  
   "alertCopyNumberSuccess": "Number copied successfully!",
   "copyManual": "Select and copy manually",
-  "errorCopy": "Error while copying",
+  "errorCopy": "Error during copying",
 
   "faq_heroTitle": "Frequently Asked Questions",
-  "faq_heroSubtitle": "BELOW SOME IMPORTANT INFORMATION REGARDING YOUR STAY",
+  "faq_heroSubtitle": "BELOW IS SOME IMPORTANT INFORMATION REGARDING YOUR STAY",
   
-  "faq_allQuestions": "All Questions",
+  "faq_allQuestions": "All questions",
   "faq_generalInfo": "General Information",
   "faq_checkInOut": "Check-in/Check-out",
   "faq_accommodation": "Accommodation",
@@ -54,49 +87,46 @@
   "faq_location": "Location",
   
   "faq_receptionHoursQuestion": "RECEPTION HOURS",
-  "faq_receptionHoursAnswer": "From 08:00 to 20:00 (Summer Period) and from 08:00 to 18:00 (Winter Period). For any communication or request beyond office opening hours, contact the bar staff who will promptly respond to your needs.",
+  "faq_receptionHoursAnswer": "From 08:00 to 20:00 (Summer Period) and from 08:00 to 18:00 (Winter Period). For any communication or requests outside office hours, please contact the bar staff who will promptly address your needs.",
   
-  "faq_checkInQuestion": "CHECK IN TIME",
-  "faq_checkInAnswer": "From 15:00 to 18:00. (For check-ins after 8 PM, please inform the reception in advance who will provide you with instructions for independent entry into the structure. The welcome and check-in procedure will take place the following morning at the reception).",
+  "faq_checkInQuestion": "CHECK-IN TIME",
+  "faq_checkInAnswer": "From 15:00 to 18:00. (For check-ins after 8:00 PM, please inform reception in advance, who will provide you with instructions for independent entry to the property. Check-in welcome and procedure will take place the following morning at reception).",
   
-  "faq_checkOutQuestion": "CHECK OUT TIME",
-  "faq_checkOutAnswer": "By 11:00 AM. (We kindly ask you to vacate the room by no later than 11 AM to allow the staff adequate time for restoration and cleaning for subsequent guests. However, you may stay in the structure and use the services such as bar and pool until 2 PM free of charge).",
+  "faq_checkOutQuestion": "CHECK-OUT TIME",
+  "faq_checkOutAnswer": "By 11:00 AM. (We kindly ask you to vacate the room by 11:00 AM at the latest to allow staff adequate time for restoration and cleaning for subsequent guests. However, you may stay on the property and use services such as the bar and pool until 2:00 PM free of charge).",
   
-  "faq_structureQuestion": "STRUCTURE",
-  "faq_structureAnswer": "Elegance meets nature in the heart of Salento. Immersed among the scents of Mediterranean scrub and surrounded by 50 hectares of owned vineyards, Methe Resort rises in Lizzano, along one of the most fascinating coasts of the Salento Litoranea. A place where time slows down, the mind regenerates, and the senses awaken.",
+  "faq_structureQuestion": "PROPERTY",
+  "faq_structureAnswer": "Elegance meets nature in the heart of Salento. Immersed in the scents of the Mediterranean scrub and surrounded by 50 hectares of owned vineyards, Methe Resort is located in Lizzano, along one of the most fascinating coasts of the Salento shoreline. A place where time slows down, the mind regenerates, and the senses awaken.",
   
-  "faq_howToArriveQuestion": "HOW TO REACH THE STRUCTURE",
-  "faq_howToArriveAnswer": "It's actually very simple, we are located in Lizzano (TA) at Via Enrico Galvaligi snc. Just arrive in town and follow the directions of ",
+  "faq_howToArriveQuestion": "HOW TO REACH THE PROPERTY",
+  "faq_howToArriveAnswer": "It's actually very simple, we are located in Lizzano (TA) at Via Enrico Galvaligi snc. Just arrive in town and follow the indications of ",
   "faq_googleMaps": "Google Maps",
   
   "faq_accommodationStructureQuestion": "HOW ARE THE ACCOMMODATIONS STRUCTURED",
-  "faq_accommodationStructureAnswer": "Our Deluxe and Superior villas have two bedrooms (capacity 4 people), kitchenette, living room, and external veranda equipped with private heated jacuzzi. We also have our Suite, equipped with internal whirlpool tub, sauna, and Turkish bath, and our Standard Double Room (both capacity 2 people and do not have a kitchenette).",
+  "faq_accommodationStructureAnswer": "Our Deluxe and Superior villas have two bedrooms (capacity 4 people), kitchenette, living room, and an external veranda with a private heated jacuzzi. We also have our Suite, equipped with an internal hydromassage tub, sauna, and steam bath, and our Standard Double Room (both capacity 2 people and do not have a kitchenette).",
   
   "faq_petsAllowedQuestion": "ARE PETS ALLOWED?",
   "faq_petsAllowedAnswer": "Yes, small pets are allowed in our Resort, if controlled and kept on a leash.",
   
   "faq_barRestaurantQuestion": "BAR AND RESTAURANT SERVICE",
-  "faq_barRestaurantAnswer": "Our bar is open all day from 8:30 AM to 12:00 AM. Upon request, there is also the possibility of HALF BOARD service (lunch or dinner) agreed in advance with the reception and kitchen staff. Our breakfasts are served during the summer period in the bar area from 8:30 AM to 10:30 AM. You will find an abundant buffet rich in a varied selection of local and non-local products, savory and sweet. During the winter period, breakfasts are comfortably served in the room at the same times.",
+  "faq_barRestaurantAnswer": "Our bar is open all day from 8:30 AM to 12:00 AM. Upon request, there is also the possibility of HALF BOARD service (lunch or dinner) by arranging it in advance with reception and the kitchen staff. Our breakfasts are served during the summer period in the bar area from 8:30 AM to 10:30 AM. You will find an abundant buffet rich in a varied selection of local and non-local products, both savory and sweet. During the winter period, breakfasts are comfortably served in the room, at the same times.",
   
   "faq_allergiesQuestion": "ALLERGIES OR INTOLERANCES",
-  "faq_allergiesAnswer": "Please communicate at the time of booking if you have any allergies or intolerances, we will try to satisfy your needs in every way.",
+  "faq_allergiesAnswer": "Communicate at the time of booking if you have allergies or intolerances, we will try to satisfy your needs in every way.",
   
   "faq_poolQuestion": "POOL",
-  "faq_poolAnswer": "The infinity pool, with vineyard view, is shared with other staying guests. Not heated, therefore not usable in winter. Opening hours: 10:30 AM - 5:30 PM. The whirlpool tubs present in the villas are for exclusive and private use. Usable even in winter as they are heated.",
+  "faq_poolAnswer": "The infinity pool, overlooking the vineyard, is shared with other overnight guests. Not heated, therefore not usable in winter. Opening hours: 10:30 AM - 5:30 PM. The hydromassage tubs present in the villas, however, are for exclusive and private use. Also usable in winter as they are heated.",
   
   "faq_beachServiceQuestion": "BEACH SERVICE (SUMMER PERIOD)",
-  "faq_beachServiceAnswer": "For the summer period (mid-June to mid-September), when booking one of our Superior, Deluxe villas, or Suite, the beach service is included in the price; you will have free use of an umbrella and two sunbeds at the affiliated beach club.",
+  "faq_beachServiceAnswer": "For the summer period (mid-June to mid-September), when booking one of our Superior, Deluxe Villas, or Suite, beach service is included in the price; you will have an umbrella and two sunbeds available for free at the partner beach establishment.",
   
-  "faq_emergenciesQuestion": "EMERGENCIES OR TECHNICAL FAULTS",
-  "faq_emergenciesAnswer": "For emergencies or faults, you can contact our Reception via WhatsApp (3273752236) who will promptly send our technicians. The Reception is open from 8 AM to 8 PM during the summer period. After this time, you can contact the bar staff who are present in the structure until 12:00 AM.",
+  "faq_emergenciesQuestion": "EMERGENCIES OR TECHNICAL FAILURES",
+  "faq_emergenciesAnswer": "For emergencies or failures you can contact our Reception via Whatsapp (3273752236) and our technicians will intervene promptly. Reception is open from 8 AM to 8 PM in the summer period. After this time, you can contact the bar staff who are present at the property until 12 AM.",
   
   "faq_ctaTitle": "Didn't find the answer you were looking for?",
-  "faq_ctaSubtitle": "Contact our reception for further information",
-  "faq_callNowButton": "Call Now",
+  "faq_ctaSubtitle": "Contact our reception for more information",
+  "faq_callNowButton": "Call now",
   "faq_callButton": "Call",
   "faq_copyButton": "Copy",
-  "faq_copiedButton": "Copied",
-  "faq_alertCopyNumberSuccess": "Number copied successfully!",
-  "faq_copyManual": "Select and copy manually",
-  "faq_ErrorCopy": "Error while copying"
+  "faq_copiedButton": "Copied!"  
 }

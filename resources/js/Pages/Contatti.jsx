@@ -5,6 +5,7 @@ import { Head } from "@inertiajs/react";
 import Footer from "../Components/Footer";
 import CtaBookingBtn from "../Components/CtaBookingBtn";
 import '../Components/css/Contatti.css';
+import axios from 'axios';
 
 // Import dei file di traduzione
 import itContattiFaq from "../../i18n/it/contatti-faq.json"
@@ -12,11 +13,24 @@ import enContattiFaq from "../../i18n/en/contatti-faq.json";
 import frContattiFaq from "../../i18n/fr/contatti-faq.json";
 import deContattiFaq from "../../i18n/de/contatti-faq.json";
 
+// Import traduzioni dipartimenti
+import itDepartments from "../../i18n/it/departments.json";
+import enDepartments from "../../i18n/en/departments.json";
+import frDepartments from "../../i18n/fr/departments.json";
+import deDepartments from "../../i18n/de/departments.json";
+
 const translationsMap = { 
   it: itContattiFaq, 
   en: enContattiFaq, 
   fr: frContattiFaq, 
   de: deContattiFaq
+};
+
+const departmentsTranslationsMap = {
+  it: itDepartments,
+  en: enDepartments,
+  fr: frDepartments,
+  de: deDepartments
 };
 
 const ContattiPage = () => {
@@ -26,21 +40,26 @@ const ContattiPage = () => {
   const [copySuccess, setCopySuccess] = useState('');
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
+  const [departments, setDepartments] = useState({});
+  const [departmentTranslations, setDepartmentTranslations] = useState(departmentsTranslationsMap.it);
   
   // Stati per il modulo di contatto
   const [formData, setFormData] = useState({
-    name: '',
+    nome: '',
+    cognome: '',
     email: '',
-    phone: '',
-    subject: '',
-    message: '',
-    privacy: false
+    telefono: '',
+    oggetto: '',
+    messaggio: '',
+    privacy: false,
+    dipartimento: 'info'
   });
   
   const [formErrors, setFormErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [submitResponse, setSubmitResponse] = useState(null);
   
   const phoneNumber = "+39 327 375 2236";
   const tooltipRef = useRef(null);
@@ -48,6 +67,14 @@ const ContattiPage = () => {
   const copyTimeoutRef = useRef(null);
 
   const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.204930135521!2d17.442302!3d40.3971082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1346e59b686ecb9b%3A0xb21dad938396c047!2sMETHE%20Resort!5e0!3m2!1sit!2sit!4v1628686786784!5m2!1sit!2sit";
+
+  // CSRF Token
+  const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+  // Configurazione axios
+  axios.defaults.headers.common['X-CSRF-TOKEN'] = csrfToken;
+  axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+  axios.defaults.headers.common['Accept'] = 'application/json';
 
   /* =========================
     SEO CONFIG – CONTATTI
@@ -105,6 +132,47 @@ const ContattiPage = () => {
       }
     };
   }, []);
+
+  // CARICA DIPARTIMENTI DAL BACKEND CON TRADUZIONI
+  useEffect(() => {
+    const fetchDepartments = async () => {
+      try {
+        const response = await axios.get('/api/general-contact/departments');
+        if (response.data.success) {
+          // Salva i codici dipartimento dal backend
+          const departmentCodes = response.data.data;
+          setDepartments(departmentCodes);
+          
+          // Applica le traduzioni in base alla lingua corrente
+          const translatedDepartments = {};
+          Object.keys(departmentCodes).forEach(key => {
+            translatedDepartments[key] = departmentTranslations[key] || departmentCodes[key];
+          });
+          
+          setDepartments(translatedDepartments);
+          
+          // Set default department
+          setFormData(prev => ({ 
+            ...prev, 
+            dipartimento: Object.keys(departmentCodes)[0] || 'info' 
+          }));
+        }
+      } catch (error) {
+        console.error('Errore nel caricamento dei dipartimenti:', error);
+        // Fallback departments con traduzioni
+        const fallbackKeys = ['info', 'reservations', 'restaurant', 'spa', 'weddings', 'events', 'other'];
+        const fallbackDepartments = {};
+        
+        fallbackKeys.forEach(key => {
+          fallbackDepartments[key] = departmentTranslations[key] || key;
+        });
+        
+        setDepartments(fallbackDepartments);
+      }
+    };
+    
+    fetchDepartments();
+  }, [currentLocale, departmentTranslations]);
 
   // FIX PER OFFCANVAS E MODAL
   useEffect(() => {
@@ -165,6 +233,7 @@ const ContattiPage = () => {
   // Cambio lingua
   const loadTranslations = (locale) => {
     setTranslations(translationsMap[locale] || translationsMap.it);
+    setDepartmentTranslations(departmentsTranslationsMap[locale] || departmentsTranslationsMap.it);
     setCurrentLocale(locale);
   };
 
@@ -342,17 +411,21 @@ const ContattiPage = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^[+]?[\d\s\-()]{8,20}$/;
 
-    if (!formData.name.trim()) errors.name = translations.formNameRequired || 'Il nome è obbligatorio';
-    if (!formData.email.trim()) {
+    if (!formData.nome?.trim()) errors.nome = translations.formNameRequired || 'Il nome è obbligatorio';
+    if (!formData.cognome?.trim()) errors.cognome = translations.formSurnameRequired || 'Il cognome è obbligatorio';
+    if (!formData.email?.trim()) {
       errors.email = translations.formEmailRequired || 'L\'email è obbligatoria';
     } else if (!emailRegex.test(formData.email)) {
       errors.email = translations.formEmailInvalid || 'Email non valida';
     }
-    if (formData.phone && !phoneRegex.test(formData.phone.replace(/\s/g, ''))) {
-      errors.phone = translations.formPhoneInvalid || 'Numero di telefono non valido';
+    if (formData.telefono?.trim() && !phoneRegex.test(formData.telefono.replace(/\s/g, ''))) {
+      errors.telefono = translations.formPhoneInvalid || 'Numero di telefono non valido';
     }
-    if (!formData.subject.trim()) errors.subject = translations.formSubjectRequired || 'L\'oggetto è obbligatorio';
-    if (!formData.message.trim()) errors.message = translations.formMessageRequired || 'Il messaggio è obbligatorio';
+    if (!formData.oggetto?.trim()) errors.oggetto = translations.formSubjectRequired || 'L\'oggetto è obbligatorio';
+    if (!formData.messaggio?.trim()) errors.messaggio = translations.formMessageRequired || 'Il messaggio è obbligatorio';
+    if (formData.messaggio?.trim()?.length < 10) {
+      errors.messaggio = translations.formMessageMin || 'Il messaggio deve contenere almeno 10 caratteri';
+    }
     if (!formData.privacy) errors.privacy = translations.formPrivacyRequired || 'Devi accettare la privacy policy';
 
     return errors;
@@ -364,41 +437,121 @@ const ContattiPage = () => {
     const errors = validateForm();
     if (Object.keys(errors).length > 0) {
       setFormErrors(errors);
+      const firstErrorField = Object.keys(errors)[0];
+      const errorElement = document.querySelector(`[name="${firstErrorField}"]`);
+      if (errorElement) {
+        errorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
       return;
     }
     
     setIsSubmitting(true);
     setSubmitError('');
+    setSubmitResponse(null);
     
     try {
-      // Simulazione invio form (sostituisci con la tua API reale)
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      // Valore di default per oggetto
+      let oggettoValue = formData.oggetto?.trim();
+      if (!oggettoValue) {
+        oggettoValue = translations.formDefaultSubject || "Richiesta informazioni";
+      }
       
-      // Qui dovresti fare la chiamata API reale
-      // await axios.post('/api/contact', formData);
+      const payload = {
+        nome: formData.nome,
+        cognome: formData.cognome,
+        email: formData.email,
+        telefono: formData.telefono || '',
+        subject: oggettoValue,
+        messaggio: formData.messaggio,
+        department: formData.dipartimento,
+        privacy: formData.privacy ? 1 : 0,
+        lingua: currentLocale || 'it'
+      };
       
-      setSubmitSuccess(true);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        subject: '',
-        message: '',
-        privacy: false
-      });
+      console.log('📤 Payload inviato:', payload);
       
-      // Reset success message after 5 seconds
-      setTimeout(() => {
-        setSubmitSuccess(false);
-      }, 5000);
+      const response = await axios.post('/api/general-contact', payload);
+      
+      console.log('📥 Risposta:', response.data);
+      
+      if (response.data.success) {
+        setSubmitSuccess(true);
+        setSubmitResponse(response.data);
+        
+        setFormData({
+          nome: '',
+          cognome: '',
+          email: '',
+          telefono: '',
+          oggetto: '',
+          messaggio: '',
+          privacy: false,
+          dipartimento: Object.keys(departments)[0] || 'info'
+        });
+        setFormErrors({});
+        
+        setTimeout(() => {
+          setSubmitSuccess(false);
+          setSubmitResponse(null);
+        }, 8000);
+      } else {
+        throw new Error(response.data.message || 'Errore durante l\'invio');
+      }
       
     } catch (error) {
-      console.error('Error submitting form:', error);
-      setSubmitError(translations.formSubmitError || 'Errore durante l\'invio del messaggio. Riprova.');
+      console.error('❌ Errore:', error);
+      
+      let errorMessage = translations.formSubmitError || 'Errore durante l\'invio. Riprova.';
+      
+      if (error.response) {
+        console.error('Dettaglio errore:', error.response.data);
+        errorMessage = error.response.data.message || errorMessage;
+        
+        // Mostra errori di validazione specifici
+        if (error.response.status === 422) {
+          const validationErrors = error.response.data.errors || {};
+          console.error('Errori validazione:', validationErrors);
+          
+          // Crea messaggio chiaro
+          const errorMessages = [];
+          Object.keys(validationErrors).forEach(key => {
+            errorMessages.push(validationErrors[key][0]);
+          });
+          
+          if (errorMessages.length > 0) {
+            errorMessage = errorMessages.join('. ');
+          }
+          
+          // Imposta errori sul form
+          const formValidationErrors = {};
+          Object.keys(validationErrors).forEach(key => {
+            if (key === 'subject' || key === 'oggetto') {
+              formValidationErrors.oggetto = validationErrors[key][0];
+            } else {
+              formValidationErrors[key] = validationErrors[key][0];
+            }
+          });
+          setFormErrors(formValidationErrors);
+        }
+      }
+      
+      setSubmitError(errorMessage);
     } finally {
       setIsSubmitting(false);
     }
   };
+
+  // Helper per ottenere il nome del dipartimento tradotto
+  const getDepartmentName = (departmentKey) => {
+    return departmentTranslations[departmentKey] || departments[departmentKey] || departmentKey;
+  };
+
+  // Opzioni dipartimento per il select
+  const departmentOptions = Object.entries(departments).map(([key, value]) => ({
+    key,
+    value: key,
+    label: getDepartmentName(key)
+  }));
 
   const contactInfo = [
     {
@@ -435,6 +588,7 @@ const ContattiPage = () => {
   return (
     <div className="contatti-page">
       <Head>
+        <meta name="csrf-token" content={csrfToken} />
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <link rel="canonical" href={pageUrl} />
@@ -571,31 +725,58 @@ const ContattiPage = () => {
                   {translations.contactFormSubtitle || "Compila il modulo per inviarci un messaggio. Ti risponderemo il prima possibile."}
                 </p>
                 
-                {submitSuccess ? (
+                {submitSuccess && submitResponse ? (
                   <div className="alert alert-success">
                     <i className="fas fa-check-circle me-2"></i>
-                    {translations.formSuccessMessage || "Grazie per il tuo messaggio! Ti risponderemo al più presto."}
+                    <strong>{translations.formSuccessTitle || "Messaggio inviato con successo!"}</strong>
+                    <p className="mb-0 mt-2">
+                      {submitResponse.message || translations.formSuccessMessage || "Grazie per il tuo messaggio! Ti risponderemo al più presto."}
+                    </p>
+                    {submitResponse.inquiry_id && (
+                      <small className="d-block mt-2 text-muted">
+                        ID Richiesta: #{submitResponse.inquiry_id}
+                      </small>
+                    )}
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="contatti-form">
+                  <form onSubmit={handleSubmit} className="contatti-form" noValidate>
                     <div className="row">
                       <div className="col-md-6 mb-3">
                         <label className="form-label">
-                          {translations.formNameLabel || "Nome e Cognome"} *
+                          {translations.formNameLabel || "Nome"} *
                         </label>
                         <input
                           type="text"
-                          name="name"
-                          className={`form-control ${formErrors.name ? 'is-invalid' : ''}`}
-                          value={formData.name}
+                          name="nome"
+                          className={`form-control ${formErrors.nome ? 'is-invalid' : ''}`}
+                          value={formData.nome}
                           onChange={handleInputChange}
-                          placeholder={translations.formNamePlaceholder || "Il tuo nome e cognome"}
+                          placeholder={translations.formNamePlaceholder || "Il tuo nome"}
                         />
-                        {formErrors.name && (
-                          <div className="invalid-feedback">{formErrors.name}</div>
+                        {formErrors.nome && (
+                          <div className="invalid-feedback">{formErrors.nome}</div>
                         )}
                       </div>
                       
+                      <div className="col-md-6 mb-3">
+                        <label className="form-label">
+                          {translations.formSurnameLabel || "Cognome"} *
+                        </label>
+                        <input
+                          type="text"
+                          name="cognome"
+                          className={`form-control ${formErrors.cognome ? 'is-invalid' : ''}`}
+                          value={formData.cognome}
+                          onChange={handleInputChange}
+                          placeholder={translations.formSurnamePlaceholder || "Il tuo cognome"}
+                        />
+                        {formErrors.cognome && (
+                          <div className="invalid-feedback">{formErrors.cognome}</div>
+                        )}
+                      </div>
+                    </div>
+                    
+                    <div className="row">
                       <div className="col-md-6 mb-3">
                         <label className="form-label">
                           {translations.formEmailLabel || "Email"} *
@@ -612,43 +793,64 @@ const ContattiPage = () => {
                           <div className="invalid-feedback">{formErrors.email}</div>
                         )}
                       </div>
+                      
+                      <div className="col-md-6 mb-3">
+                        <label className="form-label">
+                          {translations.formPhoneLabel || "Telefono"}
+                        </label>
+                        <input
+                          type="tel"
+                          name="telefono"
+                          className={`form-control ${formErrors.telefono ? 'is-invalid' : ''}`}
+                          value={formData.telefono}
+                          onChange={handleInputChange}
+                          placeholder={translations.formPhonePlaceholder || "+39 123 456 7890"}
+                        />
+                        {formErrors.telefono && (
+                          <div className="invalid-feedback">{formErrors.telefono}</div>
+                        )}
+                      </div>
                     </div>
                     
                     <div className="mb-3">
                       <label className="form-label">
-                        {translations.formPhoneLabel || "Telefono"}
+                        <i className="fas fa-building me-1"></i>
+                        {translations.formDepartmentLabel || "Dipartimento"} *
                       </label>
-                      <input
-                        type="tel"
-                        name="phone"
-                        className={`form-control ${formErrors.phone ? 'is-invalid' : ''}`}
-                        value={formData.phone}
+                      <select
+                        name="dipartimento"
+                        className={`form-control ${formErrors.dipartimento ? 'is-invalid' : ''}`}
+                        value={formData.dipartimento}
                         onChange={handleInputChange}
-                        placeholder={translations.formPhonePlaceholder || "+39 123 456 7890"}
-                      />
-                      {formErrors.phone && (
-                        <div className="invalid-feedback">{formErrors.phone}</div>
+                      >
+                        {departmentOptions.map(({ key, value, label }) => (
+                          <option key={key} value={value}>
+                            {label}
+                          </option>
+                        ))}
+                      </select>
+                      {formErrors.dipartimento && (
+                        <div className="invalid-feedback">{formErrors.dipartimento}</div>
                       )}
+                      <small className="text-muted d-block mt-1">
+                        <i className="fas fa-info-circle"></i> {translations.departmentHelpText || "Seleziona il dipartimento appropriato per una risposta più rapida"}
+                      </small>
                     </div>
                     
                     <div className="mb-3">
                       <label className="form-label">
                         {translations.formSubjectLabel || "Oggetto"} *
                       </label>
-                      <select
-                        name="subject"
-                        className={`form-control ${formErrors.subject ? 'is-invalid' : ''}`}
-                        value={formData.subject}
+                      <input
+                        type="text"
+                        name="oggetto"
+                        className={`form-control ${formErrors.oggetto ? 'is-invalid' : ''}`}
+                        value={formData.oggetto}
                         onChange={handleInputChange}
-                      >
-                        <option value="">{translations.formSubjectPlaceholder || "Seleziona un oggetto"}</option>
-                        <option value="prenotazione">{translations.formSubjectBooking || "Prenotazione"}</option>
-                        <option value="informazioni">{translations.formSubjectInfo || "Informazioni"}</option>
-                        <option value="gruppi">{translations.formSubjectGroups || "Gruppi ed Eventi"}</option>
-                        <option value="altro">{translations.formSubjectOther || "Altro"}</option>
-                      </select>
-                      {formErrors.subject && (
-                        <div className="invalid-feedback">{formErrors.subject}</div>
+                        placeholder={translations.formSubjectPlaceholder || "Inserisci l'oggetto del messaggio"}
+                      />
+                      {formErrors.oggetto && (
+                        <div className="invalid-feedback">{formErrors.oggetto}</div>
                       )}
                     </div>
                     
@@ -657,16 +859,19 @@ const ContattiPage = () => {
                         {translations.formMessageLabel || "Messaggio"} *
                       </label>
                       <textarea
-                        name="message"
-                        className={`form-control ${formErrors.message ? 'is-invalid' : ''}`}
-                        value={formData.message}
+                        name="messaggio"
+                        className={`form-control ${formErrors.messaggio ? 'is-invalid' : ''}`}
+                        value={formData.messaggio}
                         onChange={handleInputChange}
                         rows="4"
                         placeholder={translations.formMessagePlaceholder || "Scrivi qui il tuo messaggio..."}
                       />
-                      {formErrors.message && (
-                        <div className="invalid-feedback">{formErrors.message}</div>
+                      {formErrors.messaggio && (
+                        <div className="invalid-feedback">{formErrors.messaggio}</div>
                       )}
+                      <small className="text-muted">
+                        {formData.messaggio?.length || 0}/3000 {translations.characters || "caratteri"}
+                      </small>
                     </div>
                     
                     <div className="mb-4">
@@ -680,7 +885,7 @@ const ContattiPage = () => {
                           onChange={handleInputChange}
                         />
                         <label className="form-check-label" htmlFor="privacy">
-                          {translations.formPrivacyLabel || "Accetto la"} <a href="/privacy" target="_blank" className="privacy-link">
+                          {translations.formPrivacyLabel || "Accetto la"} <a href="/privacy-policy" target="_blank" className="privacy-link">
                             {translations.formPrivacyLink || "privacy policy"} *
                           </a>
                         </label>
@@ -715,8 +920,11 @@ const ContattiPage = () => {
                       )}
                     </button>
                     
-                    <p className="form-note mt-3">
-                      <small>* {translations.formRequiredFields || "Campi obbligatori"}</small>
+                    <p className="form-note mt-3 text-muted">
+                      <small>
+                        <i className="fas fa-asterisk text-danger me-1" style={{ fontSize: '8px' }}></i> 
+                        {translations.formRequiredFields || "Campi obbligatori"}
+                      </small>
                     </p>
                   </form>
                 )}
@@ -822,7 +1030,7 @@ const ContattiPage = () => {
                     >
                       <div className="tooltip-content">
                         <div className="phone-number-display mb-2">
-                          <i className="me-2"></i>
+                          <i className="fas fa-phone me-2"></i>
                           <span className="fw-bold">{phoneNumber}</span>
                         </div>
                         {copySuccess && (
@@ -834,15 +1042,15 @@ const ContattiPage = () => {
                           <button 
                             className="btn btn-sm"
                             onClick={handleCallAction}
-                            title="Chiama ora"
+                            title={translations.callButton || "Chiama ora"}
                           >
-                            <i className="fas fa-phone me-1" style={{ color: '#a39375' }}></i> {translations.callButton || "Chiama"}
+                            <i className="fas fa-phone me-1"></i> {translations.callButton || "Chiama"}
                           </button>
                           <button 
                             ref={copyButtonRef}
                             className={`btn btn-sm ${phoneCopied ? 'btn-success' : 'btn-copy'}`}
                             onClick={copyPhoneNumber}
-                            title="Copia numero"
+                            title={translations.copyButton || "Copia numero"}
                           >
                             {phoneCopied ? (
                               <>
@@ -850,7 +1058,7 @@ const ContattiPage = () => {
                               </>
                             ) : (
                               <>
-                                <i className="fas fa-copy me-1" style={{ color: '#a39375' }}></i> {translations.copyButton || "Copia"}
+                                <i className="fas fa-copy me-1"></i> {translations.copyButton || "Copia"}
                               </>
                             )}
                           </button>

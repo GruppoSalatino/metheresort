@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ $locale ?? 'it' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conferma Richiesta - Villetta {{ $villaName }} | Methe Resort</title>
+    <title>{{ $translations['logo_subtitle'] }} - Villetta {{ $villaName }} | Methe Resort</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -263,7 +263,7 @@
         .btn-villa {
             display: inline-block;
             background: linear-gradient(to right, #2a8ca6, #1a5f7a);
-            color: #ffffff;
+            color: #ffffff !important;
             padding: 16px 35px;
             text-decoration: none;
             border-radius: 6px;
@@ -274,6 +274,7 @@
         }
         
         .btn-villa:hover {
+            color: #ffffff !important;
             transform: translateY(-2px);
             box-shadow: 0 6px 16px rgba(42, 140, 166, 0.3);
             background: linear-gradient(to right, #1a5f7a, #2a8ca6);
@@ -388,47 +389,54 @@
                 <i class="fas fa-check-circle"></i>
             </div>
             <div class="logo">METHE RESORT</div>
-            <div class="logo-subtitle">Conferma richiesta ricevuta</div>
+            <div class="logo-subtitle">{{ $translations['logo_subtitle'] }}</div>
         </div>
         
         <!-- Contenuto principale -->
         <div class="email-content">
             <div class="greeting">
-                Ciao {{ $fullName ?? $inquiry->name . ' ' . $inquiry->surname }},
+                {{ $translations['greeting'] }} {{ $fullName ?? $inquiry->name . ' ' . $inquiry->surname }},
             </div>
             
             <p class="intro-text">
-                Ti ringraziamo per aver contattato il <span class="highlight">Methe Resort</span>. Abbiamo ricevuto la tua richiesta di informazioni per la <span class="highlight">Villetta {{ $villaName }}</span> e siamo lieti di assisterti nella pianificazione del tuo soggiorno.
+                {{ $translations['intro_text'] }} <span class="highlight">Methe Resort</span>. 
+                {{ $translations['intro_text_2'] }} <span class="highlight">{{ $translations['villa'] ?? 'Villetta' }} {{ $villaName }}</span>, 
+                {{ $translations['and'] }} {{ $translations['we_are_happy'] }}
             </p>
             
             <!-- Riepilogo richiesta -->
             <div class="confirmation-box">
                 <div class="confirmation-title">
-                    <i class="fas fa-file-alt"></i> Riepilogo della tua richiesta
+                    <i class="fas fa-file-alt"></i> {{ $translations['confirmation_title'] }}
                 </div>
                 
                 <div class="confirmation-grid">
                     <div class="confirmation-item">
-                        <div class="confirmation-label">Numero richiesta</div>
+                        <div class="confirmation-label">{{ $translations['request_number'] }}</div>
                         <div class="confirmation-value value-highlight">#{{ $inquiry->id }}</div>
                     </div>
                     
                     <div class="confirmation-item">
-                        <div class="confirmation-label">Data invio</div>
+                        <div class="confirmation-label">{{ $translations['date_sent'] }}</div>
                         <div class="confirmation-value">{{ $inquiry->created_at ? $inquiry->created_at->format('d/m/Y H:i') : now()->format('d/m/Y H:i') }}</div>
                     </div>
                     
                     @if($inquiry->checkin_date && $inquiry->checkout_date)
                     <div class="confirmation-item">
-                        <div class="confirmation-label">Periodo richiesto</div>
+                        <div class="confirmation-label">{{ $translations['requested_period'] }}</div>
                         <div class="confirmation-value value-highlight">
                             {{ $inquiry->checkin_date->format('d/m/Y') }} - {{ $inquiry->checkout_date->format('d/m/Y') }}
                         </div>
                     </div>
                     
                     <div class="confirmation-item">
-                        <div class="confirmation-label">Durata soggiorno</div>
-                        <div class="confirmation-value">{{ $inquiry->checkin_date->diffInDays($inquiry->checkout_date) }} giorni</div>
+                        <div class="confirmation-label">{{ $translations['stay_duration'] }}</div>
+                        <div class="confirmation-value">{{ $inquiry->checkin_date->diffInDays($inquiry->checkout_date) }} {{ $translations['days'] }}</div>
+                    </div>
+                    @else
+                    <div class="confirmation-item">
+                        <div class="confirmation-label">{{ $translations['requested_period'] }}</div>
+                        <div class="confirmation-value">{{ $translations['period_not_specified'] }}</div>
                     </div>
                     @endif
                 </div>
@@ -437,25 +445,25 @@
             <!-- Processo successivo -->
             <div class="process-box">
                 <div class="process-title">
-                    <i class="fas fa-clock"></i> Cosa succede ora?
+                    <i class="fas fa-clock"></i> {{ $translations['process_title'] }}
                 </div>
                 
                 <p style="margin-bottom: 20px; color: #4a5568;">
-                    Il nostro team di consulenti esaminerà la tua richiesta e ti contatterà entro <strong>24-48 ore</strong> lavorative per:
+                    {{ $translations['process_text'] }} <strong>{{ $translations['process_time'] }}</strong> {{ $translations['process_work'] }}
                 </p>
                 
                 <ul class="process-list">
-                    <li>Fornirti tutte le informazioni dettagliate sulla Villetta {{ $villaName }}</li>
-                    <li>Verificare la disponibilità per le date da te selezionate</li>
-                    <li>Comunicarti i prezzi, le condizioni e le offerte speciali</li>
-                    <li>Assisterti nella prenotazione e rispondere a tutte le tue domande</li>
+                    <li>{{ $translations['process_list_1'] }} {{ $villaName }}</li>
+                    <li>{{ $translations['process_list_2'] }}</li>
+                    <li>{{ $translations['process_list_3'] }}</li>
+                    <li>{{ $translations['process_list_4'] }}</li>
                 </ul>
             </div>
             
             <!-- Contatti -->
             <div class="contact-box">
                 <div class="contact-title">
-                    <i class="fas fa-headset"></i> Hai bisogno di assistenza immediata?
+                    <i class="fas fa-headset"></i> {{ $translations['contact_title'] }}
                 </div>
                 
                 <div class="contact-grid">
@@ -464,7 +472,7 @@
                             <i class="fas fa-phone-alt"></i>
                         </div>
                         <div class="contact-details">
-                            <div class="contact-label">Telefono</div>
+                            <div class="contact-label">{{ $translations['phone'] }}</div>
                             <div class="contact-value">+39 0831 123456</div>
                         </div>
                     </div>
@@ -474,7 +482,7 @@
                             <i class="fas fa-envelope"></i>
                         </div>
                         <div class="contact-details">
-                            <div class="contact-label">Email</div>
+                            <div class="contact-label">{{ $translations['email'] }}</div>
                             <div class="contact-value">info@metheresort.it</div>
                         </div>
                     </div>
@@ -484,8 +492,8 @@
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
                         <div class="contact-details">
-                            <div class="contact-label">Indirizzo</div>
-                            <div class="contact-value">Strada Provinciale 55, 73048 Nardò (LE)</div>
+                            <div class="contact-label">{{ $translations['address'] }}</div>
+                            <div class="contact-value">{{ $translations['footer_address'] }}</div>
                         </div>
                     </div>
                     
@@ -494,8 +502,8 @@
                             <i class="fas fa-clock"></i>
                         </div>
                         <div class="contact-details">
-                            <div class="contact-label">Orari ufficio</div>
-                            <div class="contact-value">Lun-Sab: 9:00-19:00</div>
+                            <div class="contact-label">{{ $translations['office_hours'] }}</div>
+                            <div class="contact-value">{{ $translations['office_hours_value'] }}</div>
                         </div>
                     </div>
                 </div>
@@ -503,19 +511,19 @@
             
             <!-- Call to Action -->
             <div class="cta-section">
-                <div class="cta-title">Scopri di più sulla Villetta {{ $villaName }}</div>
+                <div class="cta-title">{{ $translations['cta_title'] }} {{ $villaName }}</div>
                 <p class="cta-text">
-                    Nel frattempo, puoi esplorare tutti i dettagli, le foto e i servizi della tua villetta preferita direttamente sul nostro sito.
+                    {{ $translations['cta_text'] }}
                 </p>
                 <a href="{{ config('app.url') }}/villette/{{ $inquiry->villa_slug }}" class="btn-villa">
-                    <i class="fas fa-home"></i> Vedi Villetta {{ $villaName }}
+                    <i class="fas fa-home"></i> {{ $translations['cta_button'] }} {{ $villaName }}
                 </a>
             </div>
             
             <!-- Rassicurazione -->
             <div class="assurance-box">
                 <p class="assurance-text">
-                    <i class="fas fa-shield-alt"></i> La tua richiesta è stata ricevuta correttamente e verrà gestita con la massima priorità.
+                    <i class="fas fa-shield-alt"></i> {{ $translations['assurance_text'] }}
                 </p>
             </div>
         </div>
@@ -524,21 +532,20 @@
         <div class="email-footer">
             <div class="footer-brand">METHE RESORT</div>
             <div class="footer-address">
-                Strada Provinciale 55, 73048 Nardò (LE)<br>
-                P.IVA 12345678901
+                {{ $translations['footer_address'] }}<br>
+                {{ $translations['footer_vat'] }}
             </div>
             
             <div class="footer-links">
-                <a href="{{ config('app.url') }}">Sito Web</a>
-                <a href="{{ config('app.url') }}/villette">Le Nostre Villette</a>
-                <a href="{{ config('app.url') }}/servizi">Servizi</a>
-                <a href="{{ config('app.url') }}/privacy-policy">Privacy Policy</a>
-                <a href="{{ config('app.url') }}/terms-of-service">Termini di Servizio</a>
+                <a href="{{ config('app.url') }}">{{ $translations['footer_website'] }}</a>
+                <a href="{{ config('app.url') }}/servizi">{{ $translations['footer_services'] }}</a>
+                <a href="{{ config('app.url') }}/privacy-policy">{{ $translations['footer_privacy'] }}</a>
+                <a href="{{ config('app.url') }}/terms-of-service">{{ $translations['footer_terms'] }}</a>
             </div>
             
             <div class="copyright">
-                © {{ date('Y') }} Methe Resort. Tutti i diritti riservati.<br>
-                Questo messaggio è stato inviato in risposta alla tua richiesta di informazioni.
+                © {{ date('Y') }} Methe Resort. {{ $translations['footer_copyright'] }}<br>
+                {{ $translations['footer_auto_message'] }}
             </div>
         </div>
     </div>

@@ -1,10 +1,10 @@
 {
   "heroTitle": "Kontaktieren Sie uns",
   "heroSubtitle": "Wir sind hier, um Ihren Aufenthalt unvergesslich zu machen",
-
+  
   "usefulInfoTitle": "Nützliche Informationen",
-  "usefulInfoSubtitle": "Alles, was Sie wissen müssen, um uns zu erreichen und zu kontaktieren",
-
+  "usefulInfoSubtitle": "Alles, was Sie wissen müssen, um uns zu kontaktieren",
+  
   "contactInfoTitle": "Kontaktinformationen",
   "phoneTitle": "Telefon",
   "emailTitle": "E-Mail",
@@ -12,18 +12,8 @@
   "receptionHours": "08:00 - 20:00 (Sommer)\n08:00 - 18:00 (Winter)",
   "whatsappTitle": "WhatsApp",
   "writeOnWhatsapp": "Auf WhatsApp schreiben",
-
-  "howToReachTitle": "Wie Sie uns erreichen",
-  "addressTitle": "Adresse",
-  "address": "Via Enrico Galvaligi snc\n74020 Lizzano (TA)",
-  "byCarTitle": "Mit dem Auto",
-  "byCarDescription": "Von der A14-Autobahn, Ausfahrt Taranto Nord, folgen Sie der Beschilderung nach Lizzano",
-  "byPlaneTitle": "Mit dem Flugzeug",
-  "byPlaneDescription": "Nächste Flughäfen: Bari (100km), Brindisi (70km)",
-  "byTrainTitle": "Mit dem Zug",
-  "byTrainDescription": "Nächster Bahnhof: Taranto (20km)",
-
-  "whereWeAreTitle": "Wo wir sind",
+  
+  "whereWeAreTitle": "Wo Wir Sind",
   "whereWeAreSubtitle": "Besuchen Sie uns im Herzen des Salento",
   "ourLocationTitle": "Unser Standort",
   "ourLocationDescription": "Eingebettet in die Natur Apuliens, nur wenige Schritte vom Meer entfernt",
@@ -31,72 +21,112 @@
   "parkingDescription": "Privat und kostenlos für alle Gäste",
   "transferTitle": "Transfer",
   "transferDescription": "Service auf Anfrage verfügbar",
-
+  
   "ctaTitle": "Bereit, das Methe Resort zu erleben?",
   "ctaSubtitle": "Kontaktieren Sie uns jetzt, um Ihren unvergesslichen Urlaub zu buchen",
-  "callNowButton": "Jetzt anrufen",
+  "callNowButton": "Jetzt Anrufen",
   "callButton": "Anrufen",
   "copyButton": "Kopieren",
-  "copiedButton": "Kopiert",
+  "copiedButton": "Kopiert!",
+
+  "contactUsTitle": "Kontaktieren Sie uns",
+  "contactFormSubtitle": "Füllen Sie das Formular aus, um uns eine Nachricht zu senden. Wir werden Ihnen so schnell wie möglich antworten.",
+  
+  "formNameLabel": "Vorname",
+  "formNamePlaceholder": "Ihr Vorname",
+  "formNameRequired": "Vorname ist erforderlich",
+  
+  "formSurnameLabel": "Nachname",
+  "formSurnamePlaceholder": "Ihr Nachname",
+  "formSurnameRequired": "Nachname ist erforderlich",
+  
+  "formEmailLabel": "E-Mail",
+  "formEmailPlaceholder": "ihre.email@beispiel.com",
+  "formEmailRequired": "E-Mail ist erforderlich",
+  "formEmailInvalid": "Ungültige E-Mail-Adresse",
+  
+  "formPhoneLabel": "Telefon",
+  "formPhonePlaceholder": "+39 123 456 7890",
+  "formPhoneInvalid": "Ungültige Telefonnummer",
+  
+  "formDepartmentLabel": "Abteilung",
+  
+  "formSubjectLabel": "Betreff",
+  "formSubjectPlaceholder": "Geben Sie den Betreff Ihrer Nachricht ein",
+  "formSubjectRequired": "Betreff ist erforderlich",
+  
+  "formMessageLabel": "Nachricht",
+  "formMessagePlaceholder": "Schreiben Sie Ihre Nachricht hier...",
+  "formMessageRequired": "Nachricht ist erforderlich",
+  "formMessageMin": "Die Nachricht muss mindestens 10 Zeichen lang sein",
+  
+  "formPrivacyLabel": "Ich akzeptiere die",
+  "formPrivacyLink": "Datenschutzerklärung",
+  "formPrivacyRequired": "Sie müssen die Datenschutzerklärung akzeptieren",
+  
+  "formSubmitButton": "Nachricht Senden",
+  "formSubmitting": "Senden...",
+  "formSuccessTitle": "Nachricht erfolgreich gesendet!",
+  "formSuccessMessage": "Vielen Dank für Ihre Nachricht! Wir werden Ihnen so schnell wie möglich antworten.",
+  "formSubmitError": "Fehler beim Senden. Bitte versuchen Sie es erneut.",
+  "formRequiredFields": "Pflichtfelder",
+  
   "alertCopyNumberSuccess": "Nummer erfolgreich kopiert!",
-  "copyManual": "Bitte wählen Sie die Nummer aus und kopieren Sie sie manuell",
+  "copyManual": "Manuell auswählen und kopieren",
   "errorCopy": "Fehler beim Kopieren",
 
-  "faq_heroTitle": "Frequently Asked Questions",
-  "faq_heroSubtitle": "UNTER FINDEN SIE EINIGE WICHTIGE INFORMATIONEN ZU IHREM AUFENTHALT",
+  "faq_heroTitle": "Häufig Gestellte Fragen",
+  "faq_heroSubtitle": "IM FOLGENDEN FINDEN SIE WICHTIGE INFORMATIONEN ZU IHREM AUFENTHALT",
   
   "faq_allQuestions": "Alle Fragen",
   "faq_generalInfo": "Allgemeine Informationen",
   "faq_checkInOut": "Check-in/Check-out",
-  "faq_accommodation": "Unterkünfte",
-  "faq_services": "Dienstleistungen",
+  "faq_accommodation": "Unterkunft",
+  "faq_services": "Services",
   "faq_structure": "Struktur",
-  "faq_location": "Standort",
+  "faq_location": "Lage",
   
-  "faq_receptionHoursQuestion": "REZEPTIONSZEITEN",
-  "faq_receptionHoursAnswer": "Von 08:00 bis 20:00 Uhr (Sommerzeit) und von 08:00 bis 18:00 Uhr (Winterzeit). Für jegliche Kommunikation oder Anfragen außerhalb der Büroöffnungszeiten wenden Sie sich bitte an das Barpersonal, das umgehend auf Ihre Bedürfnisse eingehen wird.",
+  "faq_receptionHoursQuestion": "RÖFFNUNGSZEITEN REZEPTION",
+  "faq_receptionHoursAnswer": "Von 08:00 bis 20:00 Uhr (Sommerperiode) und von 08:00 bis 18:00 Uhr (Winterperiode). Für Mitteilungen oder Anfragen außerhalb der Bürozeiten wenden Sie sich bitte an das Barpersonal, das sich umgehend um Ihre Anliegen kümmert.",
   
-  "faq_checkInQuestion": "CHECK-IN-ZEIT",
-  "faq_checkInAnswer": "Von 15:00 bis 18:00 Uhr. (Für Check-ins nach 20 Uhr informieren Sie bitte vorab die Rezeption, die Ihnen Anweisungen für den eigenständigen Zugang zur Anlage geben wird. Der Empfang und der Check-in-Vorgang finden am nächsten Morgen an der Rezeption statt).",
+  "faq_checkInQuestion": "CHECK-IN ZEIT",
+  "faq_checkInAnswer": "Von 15:00 bis 18:00 Uhr. (Bei Check-ins nach 20:00 Uhr informieren Sie bitte rechtzeitig die Rezeption, die Ihnen Anweisungen für den eigenständigen Zutritt zur Unterkunft gibt. Die Begrüßung und der Check-in-Vorgang finden am nächsten Morgen an der Rezeption statt).",
   
-  "faq_checkOutQuestion": "CHECK-OUT-ZEIT",
-  "faq_checkOutAnswer": "Bis 11:00 Uhr. (Wir bitten Sie höflich, das Zimmer spätestens um 11 Uhr zu räumen, um dem Personal ausreichend Zeit für die Wiederherstellung und Reinigung für nachfolgende Gäste zu ermöglichen. Sie können jedoch in der Anlage bleiben und Dienstleistungen wie Bar und Pool bis 14 Uhr kostenlos nutzen).",
+  "faq_checkOutQuestion": "CHECK-OUT ZEIT",
+  "faq_checkOutAnswer": "Bis 11:00 Uhr. (Wir bitten Sie, das Zimmer spätestens um 11:00 Uhr zu räumen, damit das Personal ausreichend Zeit für die Wiederherstellung und Reinigung für die nachfolgenden Gäste hat. Sie können jedoch bis 14:00 Uhr kostenlos in der Unterkunft bleiben und Services wie Bar und Pool nutzen).",
   
-  "faq_structureQuestion": "STRUKTUR",
-  "faq_structureAnswer": "Eleganz trifft Natur im Herzen des Salento. Eingebettet zwischen den Düften der mediterranen Macchia und umgeben von 50 Hektar eigenen Weinbergen erhebt sich das Methe Resort in Lizzano entlang einer der faszinierendsten Küsten der Salento Litoranea. Ein Ort, an dem die Zeit langsamer vergeht, der Geist sich regeneriert und die Sinne erwachen.",
+  "faq_structureQuestion": "UNTERKUNFT",
+  "faq_structureAnswer": "Eleganz trifft auf Natur im Herzen des Salento. Eingebettet in die Düfte der mediterranen Macchia und umgeben von 50 Hektar unternehmenseigenen Weinbergen, befindet sich das Methe Resort in Lizzano, entlang einer der faszinierendsten Küsten der salentinischen Küstenstraße. Ein Ort, an dem die Zeit langsamer wird, der Geist sich regeneriert und die Sinne erwachen.",
   
-  "faq_howToArriveQuestion": "WIE MAN DIE ANLAGE ERREICHT",
-  "faq_howToArriveAnswer": "Es ist eigentlich sehr einfach, wir befinden uns in Lizzano (TA) an der Via Enrico Galvaligi snc. Kommen Sie einfach in der Stadt an und folgen Sie den Anweisungen von ",
+  "faq_howToArriveQuestion": "WIE MAN DIE UNTERKUNFT ERREICHT",
+  "faq_howToArriveAnswer": "Es ist eigentlich ganz einfach, wir befinden uns in Lizzano (TA) in der Via Enrico Galvaligi snc. Kommen Sie einfach in die Stadt und folgen Sie den Hinweisen von ",
   "faq_googleMaps": "Google Maps",
   
   "faq_accommodationStructureQuestion": "WIE SIND DIE UNTERKÜNFTE STRUKTURIERT",
-  "faq_accommodationStructureAnswer": "Unsere Deluxe- und Superior-Villen verfügen über zwei Schlafzimmer (Kapazität 4 Personen), Kochnische, Wohnzimmer und externe Veranda mit privatem beheiztem Jacuzzi. Wir haben auch unsere Suite mit integriertem Whirlpool, Sauna und Dampfbad sowie unser Standard-Doppelzimmer (beide mit Kapazität für 2 Personen und ohne Kochnische).",
+  "faq_accommodationStructureAnswer": "Unsere Deluxe- und Superior-Villen verfügen über zwei Schlafzimmer (Kapazität 4 Personen), Kochnische, Wohnzimmer und eine Außenveranda mit privatem beheiztem Whirlpool. Wir haben auch unsere Suite, ausgestattet mit einer internen Whirlpoolwanne, Sauna und Dampfbad, und unser Standard-Doppelzimmer (beide Kapazität 2 Personen und haben keine Kochnische).",
   
   "faq_petsAllowedQuestion": "SIND HAUSTIERE ERLAUBT?",
-  "faq_petsAllowedAnswer": "Ja, kleine Haustiere sind in unserem Resort erlaubt, wenn sie kontrolliert und an der Leine gehalten werden.",
+  "faq_petsAllowedAnswer": "Ja, in unserem Resort sind kleine Haustiere erlaubt, wenn sie kontrolliert und an der Leine geführt werden.",
   
   "faq_barRestaurantQuestion": "BAR- UND RESTAURANTSERVICE",
-  "faq_barRestaurantAnswer": "Unsere Bar ist den ganzen Tag von 8:30 Uhr bis 0:00 Uhr geöffnet. Auf Anfrage besteht auch die Möglichkeit eines HALBPENSION-Service (Mittag- oder Abendessen), der im Voraus mit der Rezeption und dem Küchenpersonal vereinbart wird. Unsere Frühstücke werden in der Sommerzeit im Barbereich von 8:30 bis 10:30 Uhr serviert. Sie finden ein reichhaltiges Buffet mit einer vielfältigen Auswahl an lokalen und nicht-lokalen Produkten, herzhaft und süß. In der Winterzeit werden die Frühstücke bequem zur gleichen Zeit im Zimmer serviert.",
+  "faq_barRestaurantAnswer": "Unsere Bar ist den ganzen Tag von 8:30 bis 24:00 Uhr geöffnet. Auf Anfrage besteht auch die Möglichkeit eines HALBPENSIONS-Service (Mittag- oder Abendessen), der vorher mit der Rezeption und dem Küchenpersonal abgestimmt werden muss. Unser Frühstück wird während der Sommerperiode im Barbereich von 8:30 bis 10:30 Uhr serviert. Sie finden ein reichhaltiges Buffet mit einer vielfältigen Auswahl an lokalen und nicht-lokalen Produkten, herzhaft und süß. Während der Winterperiode wird das Frühstück bequem im Zimmer serviert, zu den gleichen Zeiten.",
   
   "faq_allergiesQuestion": "ALLERGIEN ODER UNVERTRÄGLICHKEITEN",
-  "faq_allergiesAnswer": "Bitte teilen Sie bei der Buchung mit, ob Sie Allergien oder Unverträglichkeiten haben, wir werden versuchen, Ihre Bedürfnisse in jeder Hinsicht zu erfüllen.",
+  "faq_allergiesAnswer": "Teilen Sie uns bei der Buchung mit, ob Sie Allergien oder Unverträglichkeiten haben, wir werden versuchen, Ihre Bedürfnisse in jeder Hinsicht zu erfüllen.",
   
-  "faq_poolQuestion": "SCHWIMMBAD",
-  "faq_poolAnswer": "Der Infinity-Pool mit Blick auf die Weinberge wird mit anderen Gästen geteilt. Nicht beheizt, daher im Winter nicht nutzbar. Öffnungszeiten: 10:30 - 17:30 Uhr. Die Whirlpools in den Villen sind exklusiv und privat nutzbar. Auch im Winter nutzbar, da sie beheizt sind.",
+  "faq_poolQuestion": "POOL",
+  "faq_poolAnswer": "Der Infinity-Pool mit Blick auf den Weinberg wird mit anderen übernachtenden Gästen geteilt. Nicht beheizt, daher im Winter nicht nutzbar. Öffnungszeiten: 10:30-17:30 Uhr. Die Whirlpools in den Villen sind jedoch exklusiv und privat nutzbar. Auch im Winter nutzbar, da sie beheizt sind.",
   
-  "faq_beachServiceQuestion": "STRANDSERVICE (SOMMERZEIT)",
-  "faq_beachServiceAnswer": "Für die Sommerzeit (Mitte Juni bis Mitte September) ist bei Buchung einer unserer Superior-, Deluxe-Villen oder der Suite der Strandservice im Preis inbegriffen; Sie erhalten kostenlos einen Sonnenschirm und zwei Liegestühle im angeschlossenen Strandclub.",
+  "faq_beachServiceQuestion": "STRANDSERVICE (SOMMERPERIODE)",
+  "faq_beachServiceAnswer": "Für die Sommerperiode (Mitte Juni bis Mitte September) ist bei Buchung einer unserer Superior-, Deluxe-Villen oder Suite der Strandservice im Preis inbegriffen; Sie haben kostenlos einen Sonnenschirm und zwei Liegen am Partner-Strandbad zur Verfügung.",
   
   "faq_emergenciesQuestion": "NOTFÄLLE ODER TECHNISCHE STÖRUNGEN",
-  "faq_emergenciesAnswer": "Bei Notfällen oder Störungen können Sie unsere Rezeption über WhatsApp (3273752236) kontaktieren, die umgehend unsere Techniker schicken wird. Die Rezeption ist in der Sommerzeit von 8 bis 20 Uhr geöffnet. Nach dieser Zeit können Sie das Barpersonal kontaktieren, das bis 0:00 Uhr in der Anlage anwesend ist.",
+  "faq_emergenciesAnswer": "Bei Notfällen oder Störungen können Sie unsere Rezeption über Whatsapp (3273752236) kontaktieren, die unsere Techniker umgehend einschalten wird. Die Rezeption ist in der Sommerperiode von 8 bis 20 Uhr geöffnet. Nach dieser Zeit können Sie sich an das Barpersonal wenden, das bis 24 Uhr in der Unterkunft anwesend ist.",
   
   "faq_ctaTitle": "Haben Sie die gesuchte Antwort nicht gefunden?",
   "faq_ctaSubtitle": "Kontaktieren Sie unsere Rezeption für weitere Informationen",
   "faq_callNowButton": "Jetzt anrufen",
   "faq_callButton": "Anrufen",
   "faq_copyButton": "Kopieren",
-  "faq_copiedButton": "Kopiert",
-  "faq_alertCopyNumberSuccess": "Nummer erfolgreich kopiert!",
-  "faq_copyManual": "Bitte wählen Sie die Nummer aus und kopieren Sie sie manuell",
-  "faq_ErrorCopy": "Fehler beim Kopieren"
+  "faq_copiedButton": "Kopiert!"
 }
