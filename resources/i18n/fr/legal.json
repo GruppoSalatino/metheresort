@@ -1,0 +1,371 @@
+{
+  "privacy": {
+    "title": "Politique de Confidentialité",
+    "lastUpdate": "Dernière mise à jour",
+    "navigation": "Sur cette page",
+    "printButton": "Imprimer la Politique",
+    "footer": "Cette politique peut être mise à jour périodiquement. Nous vous invitons à la consulter régulièrement.",
+    
+    "sections": [
+      { "id": "overview", "title": "Aperçu" },
+      { "id": "data-collection", "title": "Collecte de Données" },
+      { "id": "data-usage", "title": "Utilisation des Données" },
+      { "id": "cookies", "title": "Cookies" },
+      { "id": "rights", "title": "Vos Droits" }
+    ],
+    
+    "overview": {
+      "title": "Aperçu de la Confidentialité",
+      "description": "Methe Resort s'engage à protéger votre vie privée. Cette politique décrit comment nous collectons, utilisons et protégeons vos informations personnelles lorsque vous visitez notre site web.",
+      "keyInfo": "Informations Clés",
+      "items": [
+        "Nous collectons uniquement les données nécessaires pour améliorer votre expérience",
+        "Nous ne partageons pas vos données avec des tiers sans votre consentement",
+        "Nous mettons en œuvre des mesures de sécurité avancées",
+        "Nous respectons tous les droits du RGPD"
+      ]
+    },
+    
+    "dataCollection": {
+      "title": "Collecte de Données",
+      "description": "Nous collectons différents types d'informations pour vous fournir nos services :",
+      "personalData": {
+        "title": "Données Personnelles",
+        "items": [
+          "Nom et prénom",
+          "Adresse email",
+          "Numéro de téléphone",
+          "Adresse"
+        ]
+      },
+      "technicalData": {
+        "title": "Données Techniques",
+        "items": [
+          "Adresse IP",
+          "Type de navigateur",
+          "Appareil utilisé",
+          "Données de navigation"
+        ]
+      }
+    },
+    
+    "dataUsage": {
+      "title": "Utilisation des Données",
+      "description": "Nous utilisons vos données aux fins suivantes :",
+      "items": [
+        {
+          "title": "Fournir nos services",
+          "description": "Gérer les réservations et les demandes d'informations"
+        },
+        {
+          "title": "Améliorer l'expérience utilisateur",
+          "description": "Personnaliser le contenu et les suggestions"
+        },
+        {
+          "title": "Communications",
+          "description": "Envoyer des mises à jour et des newsletters (uniquement avec consentement)"
+        },
+        {
+          "title": "Sécurité",
+          "description": "Protéger le site et prévenir la fraude"
+        }
+      ]
+    },
+    
+    "cookies": {
+      "title": "Gestion des Cookies",
+      "description": "Nous utilisons des cookies pour améliorer votre expérience de navigation.",
+      "preferences": "Gérez vos préférences",
+      "acceptAll": "Tout accepter",
+      "customize": "Personnaliser",
+      "rejectAll": "Tout refuser",
+      "table": {
+        "type": "Type",
+        "purpose": "Objectif",
+        "duration": "Durée"
+      },
+      "items": [
+        {
+          "type": "Essentiels",
+          "purpose": "Fonctionnalités de base du site",
+          "duration": "Session"
+        },
+        {
+          "type": "Préférences",
+          "purpose": "Mémoriser les paramètres",
+          "duration": "30 jours"
+        },
+        {
+          "type": "Statistiques",
+          "purpose": "Analyse du trafic",
+          "duration": "2 ans"
+        },
+        {
+          "type": "Marketing",
+          "purpose": "Publicité personnalisée",
+          "duration": "1 an"
+        }
+      ]
+    },
+    
+    "rights": {
+      "title": "Vos Droits RGPD",
+      "description": "Conformément au RGPD, vous disposez des droits suivants :",
+      "contactTitle": "Contacts pour la Confidentialité",
+      "contactDescription": "Pour exercer vos droits ou pour des questions sur la confidentialité :",
+      "contactEmail": "privacy@metheresort.it",
+      "contactPhone": "+39 123 456 7890",
+      "items": [
+        {
+          "title": "Droit d'accès",
+          "description": "Obtenir une copie de vos données personnelles"
+        },
+        {
+          "title": "Droit de rectification",
+          "description": "Corriger des données inexactes ou incomplètes"
+        },
+        {
+          "title": "Droit à l'effacement",
+          "description": "Demander la suppression de vos données"
+        },
+        {
+          "title": "Droit d'opposition",
+          "description": "Vous opposer au traitement pour le marketing"
+        }
+      ]
+    }
+  },
+  
+  "terms": {
+    "title": "Conditions Générales",
+    "lastUpdate": "Effectif à partir du",
+    "navigation": "Index",
+    "acceptance": "Je déclare avoir lu et accepté les Conditions Générales.",
+    "acceptedMessage": "Conditions acceptées.",
+    "acceptButton": "Procéder à la Réservation",
+    "printButton": "Imprimer",
+    
+    "stats": {
+      "modifications": "Modifications",
+      "cancellation": "Annulation",
+      "checkin": "Check-in"
+    },
+    
+    "contact": {
+      "assistance": "Assistance",
+      "phone": "+39 123 456 7890",
+      "email": "Email",
+      "emailAddress": "info@metheresort.it",
+      "hours": "Horaires",
+      "hoursText": "Lun-Sam: 9:00-18:00"
+    },
+    
+    "sections": [
+      { "id": "intro", "title": "1. Introduction" },
+      { "id": "bookings", "title": "2. Réservations et Confirmations" },
+      { "id": "payments", "title": "3. Paiements et Dépôts" },
+      { "id": "cancellation", "title": "4. Annulations et Modifications" },
+      { "id": "stay", "title": "5. Pendant le Séjour" },
+      { "id": "liability", "title": "6. Responsabilité" },
+      { "id": "privacy", "title": "7. Confidentialité et Données" },
+      { "id": "changes", "title": "8. Modifications des Conditions" },
+      { "id": "governing", "title": "9. Droit Applicable" }
+    ],
+    
+    "intro": {
+      "title": "1. Introduction",
+      "welcome": "Bienvenue au Methe Resort. Ces conditions régissent votre réservation et votre séjour.",
+      "summary": "En résumé :",
+      "notice": "En procédant à la réservation, vous déclarez avoir au moins 18 ans et accepter intégralement ces conditions générales.",
+      "cards": {
+        "rates": "Tarifs et Paiements",
+        "ratesDesc": "Politiques tarifaires, dépôts et méthodes de paiement",
+        "modifications": "Modifications",
+        "modificationsDesc": "Comment modifier ou annuler votre réservation",
+        "rules": "Règles",
+        "rulesDesc": "Directives pour votre séjour"
+      }
+    },
+    
+    "bookings": {
+      "title": "2. Réservations et Confirmations",
+      "steps": {
+        "request": "Demande",
+        "requestDesc": "Complétez le formulaire en ligne. Vous recevrez un email de confirmation immédiat.",
+        "verification": "Vérification",
+        "verificationDesc": "Le système vérifie la disponibilité en temps réel.",
+        "confirmation": "Confirmation",
+        "confirmationDesc": "La réservation est confirmée après le paiement du dépôt."
+      },
+      "requirements": {
+        "title": "Exigences",
+        "left": [
+          "Âge minimum : 18 ans",
+          "Pièce d'identité",
+          "Carte de crédit pour garantie"
+        ],
+        "right": [
+          "Check-in : 14:00 - 20:00",
+          "Check-out : avant 11:00",
+          "Hôtes supplémentaires : à signaler"
+        ]
+      }
+    },
+    
+    "payments": {
+      "title": "3. Paiements et Dépôts",
+      "methods": "Méthodes de Paiement",
+      "methodList": [
+        "Visa",
+        "Mastercard",
+        "Amex",
+        "PayPal",
+        "Virement",
+        "Espèces"
+      ],
+      "deposit": {
+        "title": "Dépôt",
+        "items": [
+          "30% du total à la réservation",
+          "Paiement en ligne",
+          "Reçu immédiat"
+        ]
+      },
+      "balance": {
+        "title": "Solde",
+        "items": [
+          "70% à l'arrivée",
+          "Cartes de crédit/débit",
+          "Espèces acceptées"
+        ]
+      },
+      "taxes": {
+        "title": "Taxes et Frais",
+        "table": {
+          "description": "Description",
+          "amount": "Montant",
+          "notes": "Notes"
+        },
+        "items": [
+          {
+            "description": "Taxe de séjour",
+            "amount": "€ 3,50/nuit/personne",
+            "notes": "Moins de 14 ans exemptés"
+          },
+          {
+            "description": "Frais de carte",
+            "amount": "2%",
+            "notes": "Paiements par carte"
+          },
+          {
+            "description": "Dépôt de garantie",
+            "amount": "€ 200",
+            "notes": "Remboursable"
+          }
+        ]
+      }
+    },
+    
+    "cancellation": {
+      "title": "4. Annulations et Modifications",
+      "policy": "Politique d'Annulation",
+      "modifications": "Modifications",
+      "timeline": [
+        {
+          "period": "> 30 jours",
+          "refund": "Remboursement 100%"
+        },
+        {
+          "period": "15-30 jours",
+          "refund": "Remboursement 50%"
+        },
+        {
+          "period": "7-14 jours",
+          "refund": "Remboursement 25%"
+        },
+        {
+          "period": "< 7 jours",
+          "refund": "Aucun remboursement"
+        }
+      ],
+      "free": {
+        "title": "Gratuites",
+        "items": [
+          "Jusqu'à 24h avant",
+          "Changement de dates",
+          "Ajout de nuits"
+        ]
+      },
+      "paid": {
+        "title": "Payantes",
+        "items": [
+          "Dernière minute : € 50",
+          "Réduction de nuits",
+          "Changement de chambre"
+        ]
+      }
+    },
+    
+    "stay": {
+      "title": "5. Pendant le Séjour",
+      "rules": "Règles de l'Établissement",
+      "ruleItems": [
+        "Respecter les heures de silence (22:00 - 08:00)",
+        "Il est interdit de fumer dans les chambres",
+        "Animaux domestiques non admis",
+        "Aliments de l'extérieur interdits",
+        "Utilisation de la piscine de 09:00 à 20:00",
+        "Accès au spa sur réservation"
+      ],
+      "services": "Services Inclus",
+      "serviceItems": [
+        "Petit-déjeuner buffet",
+        "Wi-Fi dans tout l'établissement",
+        "Parking privé",
+        "Kit de courtoisie"
+      ]
+    },
+    
+    "liability": {
+      "title": "6. Responsabilité",
+      "intro": "Methe Resort n'est pas responsable pour :",
+      "items": [
+        "Objets de valeur laissés sans surveillance dans la chambre",
+        "Vols ou pertes dans le parking",
+        "Blessures dues au non-respect des règles de sécurité",
+        "Interruptions de services pour cause de force majeure"
+      ],
+      "recommendation": "Nous recommandons d'utiliser le coffre-fort dans votre chambre pour les documents et objets de valeur."
+    },
+    
+    "privacy": {
+      "title": "7. Confidentialité et Données",
+      "intro": "Les données personnelles fournies seront traitées conformément au RGPD 2016/679.",
+      "items": [
+        "Finalité : gestion de la réservation et du séjour",
+        "Conservation : 10 ans pour obligations fiscales",
+        "Droits : accès, rectification, effacement",
+        "Responsable : Methe Resort S.r.l."
+      ],
+      "reference": "Pour des informations complètes, consultez la section Politique de Confidentialité."
+    },
+    
+    "changes": {
+      "title": "8. Modifications des Conditions",
+      "items": [
+        "Nous nous réservons le droit de modifier ces conditions à tout moment.",
+        "Les modifications seront effectives à partir de la date de publication sur le site.",
+        "Pour les réservations déjà confirmées, les conditions acceptées au moment de la réservation s'appliquent."
+      ]
+    },
+    
+    "governing": {
+      "title": "9. Droit Applicable",
+      "items": [
+        "Les présentes conditions sont régies par le droit italien.",
+        "Pour tout litige, le tribunal compétent est celui de Rome.",
+        "Avant toute action en justice, les parties tenteront une conciliation."
+      ]
+    }
+  }
+}

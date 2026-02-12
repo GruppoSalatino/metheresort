@@ -4,6 +4,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         
+        <title><?php echo e(config('app.name', 'Methe Resort')); ?></title>
+        
         <!-- 🔴 CSRF TOKEN OBBLIGATORIO -->
         <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
         

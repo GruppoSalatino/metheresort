@@ -1,0 +1,371 @@
+{
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "lastUpdate": "Zuletzt aktualisiert",
+    "navigation": "Auf dieser Seite",
+    "printButton": "Erklärung drucken",
+    "footer": "Diese Richtlinie kann regelmäßig aktualisiert werden. Wir laden Sie ein, sie regelmäßig zu konsultieren.",
+    
+    "sections": [
+      { "id": "overview", "title": "Überblick" },
+      { "id": "data-collection", "title": "Datenerhebung" },
+      { "id": "data-usage", "title": "Datennutzung" },
+      { "id": "cookies", "title": "Cookies" },
+      { "id": "rights", "title": "Ihre Rechte" }
+    ],
+    
+    "overview": {
+      "title": "Datenschutz-Überblick",
+      "description": "Methe Resort verpflichtet sich, Ihre Privatsphäre zu schützen. Diese Richtlinie beschreibt, wie wir Ihre persönlichen Daten sammeln, verwenden und schützen, wenn Sie unsere Website besuchen.",
+      "keyInfo": "Wichtige Informationen",
+      "items": [
+        "Wir sammeln nur Daten, die zur Verbesserung Ihrer Erfahrung notwendig sind",
+        "Wir geben Ihre Daten nicht ohne Ihre Zustimmung an Dritte weiter",
+        "Wir implementieren fortschrittliche Sicherheitsmaßnahmen",
+        "Wir respektieren alle DSGVO-Rechte"
+      ]
+    },
+    
+    "dataCollection": {
+      "title": "Datenerhebung",
+      "description": "Wir sammeln verschiedene Arten von Informationen, um Ihnen unsere Dienstleistungen anzubieten:",
+      "personalData": {
+        "title": "Persönliche Daten",
+        "items": [
+          "Vor- und Nachname",
+          "E-Mail-Adresse",
+          "Telefonnummer",
+          "Adresse"
+        ]
+      },
+      "technicalData": {
+        "title": "Technische Daten",
+        "items": [
+          "IP-Adresse",
+          "Browsertyp",
+          "Verwendetes Gerät",
+          "Navigationsdaten"
+        ]
+      }
+    },
+    
+    "dataUsage": {
+      "title": "Datennutzung",
+      "description": "Wir verwenden Ihre Daten für folgende Zwecke:",
+      "items": [
+        {
+          "title": "Bereitstellung unserer Dienstleistungen",
+          "description": "Verwaltung von Buchungen und Informationsanfragen"
+        },
+        {
+          "title": "Verbesserung der Benutzererfahrung",
+          "description": "Personalisierung von Inhalten und Vorschlägen"
+        },
+        {
+          "title": "Kommunikation",
+          "description": "Senden von Updates und Newslettern (nur mit Zustimmung)"
+        },
+        {
+          "title": "Sicherheit",
+          "description": "Schutz der Website und Betrugsprävention"
+        }
+      ]
+    },
+    
+    "cookies": {
+      "title": "Cookie-Verwaltung",
+      "description": "Wir verwenden Cookies, um Ihr Browsererlebnis zu verbessern.",
+      "preferences": "Verwalten Sie Ihre Präferenzen",
+      "acceptAll": "Alle akzeptieren",
+      "customize": "Anpassen",
+      "rejectAll": "Alle ablehnen",
+      "table": {
+        "type": "Typ",
+        "purpose": "Zweck",
+        "duration": "Dauer"
+      },
+      "items": [
+        {
+          "type": "Essenziell",
+          "purpose": "Grundlegende Seitenfunktionalität",
+          "duration": "Sitzung"
+        },
+        {
+          "type": "Präferenzen",
+          "purpose": "Einstellungen merken",
+          "duration": "30 Tage"
+        },
+        {
+          "type": "Statistiken",
+          "purpose": "Verkehrsanalyse",
+          "duration": "2 Jahre"
+        },
+        {
+          "type": "Marketing",
+          "purpose": "Personalisierte Werbung",
+          "duration": "1 Jahr"
+        }
+      ]
+    },
+    
+    "rights": {
+      "title": "Ihre DSGVO-Rechte",
+      "description": "Gemäß der DSGVO haben Sie folgende Rechte:",
+      "contactTitle": "Datenschutzkontakte",
+      "contactDescription": "Zur Ausübung Ihrer Rechte oder bei Fragen zum Datenschutz:",
+      "contactEmail": "privacy@metheresort.it",
+      "contactPhone": "+39 123 456 7890",
+      "items": [
+        {
+          "title": "Recht auf Auskunft",
+          "description": "Erhalt einer Kopie Ihrer personenbezogenen Daten"
+        },
+        {
+          "title": "Recht auf Berichtigung",
+          "description": "Berichtigung unrichtiger oder unvollständiger Daten"
+        },
+        {
+          "title": "Recht auf Löschung",
+          "description": "Löschung Ihrer Daten beantragen"
+        },
+        {
+          "title": "Widerspruchsrecht",
+          "description": "Widerspruch gegen die Verarbeitung für Marketingzwecke"
+        }
+      ]
+    }
+  },
+  
+  "terms": {
+    "title": "Allgemeine Geschäftsbedingungen",
+    "lastUpdate": "Gültig ab",
+    "navigation": "Inhaltsverzeichnis",
+    "acceptance": "Ich erkläre, dass ich die Allgemeinen Geschäftsbedingungen gelesen und akzeptiert habe.",
+    "acceptedMessage": "Bedingungen akzeptiert.",
+    "acceptButton": "Mit Buchung fortfahren",
+    "printButton": "Drucken",
+    
+    "stats": {
+      "modifications": "Änderungen",
+      "cancellation": "Stornierung",
+      "checkin": "Check-in"
+    },
+    
+    "contact": {
+      "assistance": "Support",
+      "phone": "+39 123 456 7890",
+      "email": "E-Mail",
+      "emailAddress": "info@metheresort.it",
+      "hours": "Öffnungszeiten",
+      "hoursText": "Mo-Sa: 9:00-18:00"
+    },
+    
+    "sections": [
+      { "id": "intro", "title": "1. Einleitung" },
+      { "id": "bookings", "title": "2. Buchungen und Bestätigungen" },
+      { "id": "payments", "title": "3. Zahlungen und Anzahlungen" },
+      { "id": "cancellation", "title": "4. Stornierungen und Änderungen" },
+      { "id": "stay", "title": "5. Während des Aufenthalts" },
+      { "id": "liability", "title": "6. Haftung" },
+      { "id": "privacy", "title": "7. Datenschutz und Daten" },
+      { "id": "changes", "title": "8. Änderungen der Bedingungen" },
+      { "id": "governing", "title": "9. Anwendbares Recht" }
+    ],
+    
+    "intro": {
+      "title": "1. Einleitung",
+      "welcome": "Willkommen im Methe Resort. Diese Bedingungen regeln Ihre Buchung und Ihren Aufenthalt.",
+      "summary": "Zusammenfassung:",
+      "notice": "Mit der Buchung erklären Sie, dass Sie mindestens 18 Jahre alt sind und diese Allgemeinen Geschäftsbedingungen vollständig akzeptieren.",
+      "cards": {
+        "rates": "Preise und Zahlungen",
+        "ratesDesc": "Preispolitik, Anzahlungen und Zahlungsmethoden",
+        "modifications": "Änderungen",
+        "modificationsDesc": "So ändern oder stornieren Sie Ihre Buchung",
+        "rules": "Regeln",
+        "rulesDesc": "Richtlinien für Ihren Aufenthalt"
+      }
+    },
+    
+    "bookings": {
+      "title": "2. Buchungen und Bestätigungen",
+      "steps": {
+        "request": "Anfrage",
+        "requestDesc": "Füllen Sie das Online-Formular aus. Sie erhalten eine sofortige Bestätigungs-E-Mail.",
+        "verification": "Verfügbarkeitsprüfung",
+        "verificationDesc": "Das System prüft die Verfügbarkeit in Echtzeit.",
+        "confirmation": "Bestätigung",
+        "confirmationDesc": "Die Buchung ist nach Zahlung der Anzahlung bestätigt."
+      },
+      "requirements": {
+        "title": "Anforderungen",
+        "left": [
+          "Mindestalter: 18 Jahre",
+          "Ausweis",
+          "Kreditkarte zur Sicherheit"
+        ],
+        "right": [
+          "Check-in: 14:00 - 20:00",
+          "Check-out: bis 11:00",
+          "Zusätzliche Gäste: müssen gemeldet werden"
+        ]
+      }
+    },
+    
+    "payments": {
+      "title": "3. Zahlungen und Anzahlungen",
+      "methods": "Zahlungsmethoden",
+      "methodList": [
+        "Visa",
+        "Mastercard",
+        "Amex",
+        "PayPal",
+        "Banküberweisung",
+        "Bargeld"
+      ],
+      "deposit": {
+        "title": "Anzahlung",
+        "items": [
+          "30% des Gesamtbetrags bei Buchung",
+          "Online-Zahlung",
+          "Sofortige Quittung"
+        ]
+      },
+      "balance": {
+        "title": "Restzahlung",
+        "items": [
+          "70% bei Ankunft",
+          "Kredit-/Debitkarten",
+          "Bargeld akzeptiert"
+        ]
+      },
+      "taxes": {
+        "title": "Steuern und Gebühren",
+        "table": {
+          "description": "Beschreibung",
+          "amount": "Betrag",
+          "notes": "Anmerkungen"
+        },
+        "items": [
+          {
+            "description": "Kurtaxe",
+            "amount": "€ 3,50/Nacht/Person",
+            "notes": "Unter 14 Jahren befreit"
+          },
+          {
+            "description": "Kartengebühr",
+            "amount": "2%",
+            "notes": "Kartenzahlungen"
+          },
+          {
+            "description": "Kaution",
+            "amount": "€ 200",
+            "notes": "Rückerstattbar"
+          }
+        ]
+      }
+    },
+    
+    "cancellation": {
+      "title": "4. Stornierungen und Änderungen",
+      "policy": "Stornierungsbedingungen",
+      "modifications": "Änderungen",
+      "timeline": [
+        {
+          "period": "> 30 Tage",
+          "refund": "100% Rückerstattung"
+        },
+        {
+          "period": "15-30 Tage",
+          "refund": "50% Rückerstattung"
+        },
+        {
+          "period": "7-14 Tage",
+          "refund": "25% Rückerstattung"
+        },
+        {
+          "period": "< 7 Tage",
+          "refund": "Keine Rückerstattung"
+        }
+      ],
+      "free": {
+        "title": "Kostenlos",
+        "items": [
+          "Bis 24h vorher",
+          "Datumsänderung",
+          "Nächte hinzufügen"
+        ]
+      },
+      "paid": {
+        "title": "Kostenpflichtig",
+        "items": [
+          "Last Minute: € 50",
+          "Nächte reduzieren",
+          "Zimmerwechsel"
+        ]
+      }
+    },
+    
+    "stay": {
+      "title": "5. Während des Aufenthalts",
+      "rules": "Hausordnung",
+      "ruleItems": [
+        "Ruhezeiten einhalten (22:00 - 08:00)",
+        "Rauchen in den Zimmern nicht erlaubt",
+        "Haustiere nicht erlaubt",
+        "Mitgebrachte Speisen nicht erlaubt",
+        "Nutzung des Pools von 09:00 bis 20:00 Uhr",
+        "Zugang zur Spa nur mit Reservierung"
+      ],
+      "services": "Inkludierte Leistungen",
+      "serviceItems": [
+        "Frühstücksbuffet",
+        "Wi-Fi in der gesamten Anlage",
+        "Privater Parkplatz",
+        "Kosmetikset"
+      ]
+    },
+    
+    "liability": {
+      "title": "6. Haftung",
+      "intro": "Methe Resort haftet nicht für:",
+      "items": [
+        "Unbeaufsichtigte Wertsachen im Zimmer",
+        "Diebstahl oder Verlust im Parkbereich",
+        "Verletzungen durch Nichteinhaltung der Sicherheitsvorschriften",
+        "Unterbrechungen der Dienstleistungen aufgrund höherer Gewalt"
+      ],
+      "recommendation": "Wir empfehlen, den Safe im Zimmer für Dokumente und Wertsachen zu nutzen."
+    },
+    
+    "privacy": {
+      "title": "7. Datenschutz und Daten",
+      "intro": "Die bereitgestellten personenbezogenen Daten werden gemäß der DSGVO 2016/679 verarbeitet.",
+      "items": [
+        "Zweck: Buchungs- und Aufenthaltsverwaltung",
+        "Speicherung: 10 Jahre aus steuerlichen Gründen",
+        "Rechte: Auskunft, Berichtigung, Löschung",
+        "Verantwortlicher: Methe Resort S.r.l."
+      ],
+      "reference": "Vollständige Informationen finden Sie im Abschnitt Datenschutzerklärung."
+    },
+    
+    "changes": {
+      "title": "8. Änderungen der Bedingungen",
+      "items": [
+        "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern.",
+        "Änderungen werden ab dem Datum der Veröffentlichung auf der Website wirksam.",
+        "Für bereits bestätigte Buchungen gelten die zum Zeitpunkt der Buchung akzeptierten Bedingungen."
+      ]
+    },
+    
+    "governing": {
+      "title": "9. Anwendbares Recht",
+      "items": [
+        "Diese Bedingungen unterliegen italienischem Recht.",
+        "Für etwaige Streitigkeiten ist das zuständige Gericht Rom.",
+        "Vor Einleitung rechtlicher Schritte werden die Parteien eine Schlichtung versuchen."
+      ]
+    }
+  }
+}

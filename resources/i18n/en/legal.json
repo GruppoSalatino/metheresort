@@ -1,0 +1,371 @@
+{
+  "privacy": {
+    "title": "Privacy Policy",
+    "lastUpdate": "Last updated",
+    "navigation": "On this page",
+    "printButton": "Print Policy",
+    "footer": "This policy may be updated periodically. We invite you to check it regularly.",
+    
+    "sections": [
+      { "id": "overview", "title": "Overview" },
+      { "id": "data-collection", "title": "Data Collection" },
+      { "id": "data-usage", "title": "Data Usage" },
+      { "id": "cookies", "title": "Cookies" },
+      { "id": "rights", "title": "Your Rights" }
+    ],
+    
+    "overview": {
+      "title": "Privacy Overview",
+      "description": "Methe Resort is committed to protecting your privacy. This policy describes how we collect, use and protect your personal information when you visit our website.",
+      "keyInfo": "Key Information",
+      "items": [
+        "We only collect data necessary to improve your experience",
+        "We do not share your data with third parties without your consent",
+        "We implement advanced security measures",
+        "We respect all GDPR rights"
+      ]
+    },
+    
+    "dataCollection": {
+      "title": "Data Collection",
+      "description": "We collect different types of information to provide you with our services:",
+      "personalData": {
+        "title": "Personal Data",
+        "items": [
+          "Full name",
+          "Email address",
+          "Phone number",
+          "Address"
+        ]
+      },
+      "technicalData": {
+        "title": "Technical Data",
+        "items": [
+          "IP address",
+          "Browser type",
+          "Device used",
+          "Browsing data"
+        ]
+      }
+    },
+    
+    "dataUsage": {
+      "title": "Data Usage",
+      "description": "We use your data for the following purposes:",
+      "items": [
+        {
+          "title": "Provide our services",
+          "description": "Manage bookings and information requests"
+        },
+        {
+          "title": "Improve user experience",
+          "description": "Personalize content and suggestions"
+        },
+        {
+          "title": "Communications",
+          "description": "Send updates and newsletters (with consent only)"
+        },
+        {
+          "title": "Security",
+          "description": "Protect the site and prevent fraud"
+        }
+      ]
+    },
+    
+    "cookies": {
+      "title": "Cookie Management",
+      "description": "We use cookies to improve your browsing experience.",
+      "preferences": "Manage your preferences",
+      "acceptAll": "Accept all",
+      "customize": "Customize",
+      "rejectAll": "Reject all",
+      "table": {
+        "type": "Type",
+        "purpose": "Purpose",
+        "duration": "Duration"
+      },
+      "items": [
+        {
+          "type": "Essential",
+          "purpose": "Basic site functionality",
+          "duration": "Session"
+        },
+        {
+          "type": "Preferences",
+          "purpose": "Remember settings",
+          "duration": "30 days"
+        },
+        {
+          "type": "Statistics",
+          "purpose": "Traffic analysis",
+          "duration": "2 years"
+        },
+        {
+          "type": "Marketing",
+          "purpose": "Personalized advertising",
+          "duration": "1 year"
+        }
+      ]
+    },
+    
+    "rights": {
+      "title": "Your GDPR Rights",
+      "description": "In accordance with GDPR, you have the following rights:",
+      "contactTitle": "Privacy Contacts",
+      "contactDescription": "To exercise your rights or for privacy questions:",
+      "contactEmail": "privacy@metheresort.it",
+      "contactPhone": "+39 123 456 7890",
+      "items": [
+        {
+          "title": "Right of access",
+          "description": "Obtain a copy of your personal data"
+        },
+        {
+          "title": "Right to rectification",
+          "description": "Correct inaccurate or incomplete data"
+        },
+        {
+          "title": "Right to erasure",
+          "description": "Request deletion of your data"
+        },
+        {
+          "title": "Right to object",
+          "description": "Object to processing for marketing"
+        }
+      ]
+    }
+  },
+  
+  "terms": {
+    "title": "Terms and Conditions",
+    "lastUpdate": "Effective from",
+    "navigation": "Index",
+    "acceptance": "I declare that I have read and accepted the Terms and Conditions.",
+    "acceptedMessage": "Terms accepted.",
+    "acceptButton": "Proceed with Booking",
+    "printButton": "Print",
+    
+    "stats": {
+      "modifications": "Modifications",
+      "cancellation": "Cancellation",
+      "checkin": "Check-in"
+    },
+    
+    "contact": {
+      "assistance": "Assistance",
+      "phone": "+39 123 456 7890",
+      "email": "Email",
+      "emailAddress": "info@metheresort.it",
+      "hours": "Hours",
+      "hoursText": "Mon-Sat: 9:00-18:00"
+    },
+    
+    "sections": [
+      { "id": "intro", "title": "1. Introduction" },
+      { "id": "bookings", "title": "2. Bookings and Confirmations" },
+      { "id": "payments", "title": "3. Payments and Deposits" },
+      { "id": "cancellation", "title": "4. Cancellations and Modifications" },
+      { "id": "stay", "title": "5. During Your Stay" },
+      { "id": "liability", "title": "6. Liability" },
+      { "id": "privacy", "title": "7. Privacy and Data" },
+      { "id": "changes", "title": "8. Changes to Terms" },
+      { "id": "governing", "title": "9. Governing Law" }
+    ],
+    
+    "intro": {
+      "title": "1. Introduction",
+      "welcome": "Welcome to Methe Resort. These terms govern your booking and your stay.",
+      "summary": "In summary:",
+      "notice": "By proceeding with the booking, you declare that you are at least 18 years old and that you fully accept these terms and conditions.",
+      "cards": {
+        "rates": "Rates and Payments",
+        "ratesDesc": "Pricing policies, deposits and payment methods",
+        "modifications": "Modifications",
+        "modificationsDesc": "How to modify or cancel your booking",
+        "rules": "Rules",
+        "rulesDesc": "Guidelines for your stay"
+      }
+    },
+    
+    "bookings": {
+      "title": "2. Bookings and Confirmations",
+      "steps": {
+        "request": "Request",
+        "requestDesc": "Complete the online form. You will receive an immediate confirmation email.",
+        "verification": "Verification",
+        "verificationDesc": "The system checks availability in real time.",
+        "confirmation": "Confirmation",
+        "confirmationDesc": "The booking is confirmed after payment of the deposit."
+      },
+      "requirements": {
+        "title": "Requirements",
+        "left": [
+          "Minimum age: 18 years",
+          "ID document",
+          "Credit card for guarantee"
+        ],
+        "right": [
+          "Check-in: 14:00 - 20:00",
+          "Check-out: by 11:00",
+          "Extra guests: must be reported"
+        ]
+      }
+    },
+    
+    "payments": {
+      "title": "3. Payments and Deposits",
+      "methods": "Payment Methods",
+      "methodList": [
+        "Visa",
+        "Mastercard",
+        "Amex",
+        "PayPal",
+        "Bank Transfer",
+        "Cash"
+      ],
+      "deposit": {
+        "title": "Deposit",
+        "items": [
+          "30% of total at booking",
+          "Online payment",
+          "Immediate receipt"
+        ]
+      },
+      "balance": {
+        "title": "Balance",
+        "items": [
+          "70% upon arrival",
+          "Credit/debit cards",
+          "Cash accepted"
+        ]
+      },
+      "taxes": {
+        "title": "Taxes and Fees",
+        "table": {
+          "description": "Description",
+          "amount": "Amount",
+          "notes": "Notes"
+        },
+        "items": [
+          {
+            "description": "Tourist tax",
+            "amount": "€ 3.50/night/person",
+            "notes": "Under 14 exempt"
+          },
+          {
+            "description": "Card fee",
+            "amount": "2%",
+            "notes": "Card payments"
+          },
+          {
+            "description": "Security deposit",
+            "amount": "€ 200",
+            "notes": "Refundable"
+          }
+        ]
+      }
+    },
+    
+    "cancellation": {
+      "title": "4. Cancellations and Modifications",
+      "policy": "Cancellation Policy",
+      "modifications": "Modifications",
+      "timeline": [
+        {
+          "period": "> 30 days",
+          "refund": "100% refund"
+        },
+        {
+          "period": "15-30 days",
+          "refund": "50% refund"
+        },
+        {
+          "period": "7-14 days",
+          "refund": "25% refund"
+        },
+        {
+          "period": "< 7 days",
+          "refund": "No refund"
+        }
+      ],
+      "free": {
+        "title": "Free",
+        "items": [
+          "Up to 24h before",
+          "Date change",
+          "Add nights"
+        ]
+      },
+      "paid": {
+        "title": "Paid",
+        "items": [
+          "Last minute: € 50",
+          "Nights reduction",
+          "Room change"
+        ]
+      }
+    },
+    
+    "stay": {
+      "title": "5. During Your Stay",
+      "rules": "Property Rules",
+      "ruleItems": [
+        "Respect quiet hours (22:00 - 08:00)",
+        "Smoking is not allowed in the rooms",
+        "Pets not allowed",
+        "No outside food allowed",
+        "Pool usage from 09:00 to 20:00",
+        "Spa access by reservation"
+      ],
+      "services": "Included Services",
+      "serviceItems": [
+        "Buffet breakfast",
+        "Wi-Fi throughout the property",
+        "Private parking",
+        "Courtesy set"
+      ]
+    },
+    
+    "liability": {
+      "title": "6. Liability",
+      "intro": "Methe Resort is not responsible for:",
+      "items": [
+        "Valuables left unattended in the room",
+        "Theft or loss in the parking area",
+        "Injuries due to failure to comply with safety regulations",
+        "Service interruptions due to force majeure"
+      ],
+      "recommendation": "We recommend using the safe in your room for documents and valuables."
+    },
+    
+    "privacy": {
+      "title": "7. Privacy and Data",
+      "intro": "The personal data provided will be processed in compliance with GDPR 2016/679.",
+      "items": [
+        "Purpose: booking and stay management",
+        "Retention: 10 years for tax obligations",
+        "Rights: access, rectification, erasure",
+        "Controller: Methe Resort S.r.l."
+      ],
+      "reference": "For complete information, please refer to the Privacy Policy section."
+    },
+    
+    "changes": {
+      "title": "8. Changes to Terms",
+      "items": [
+        "We reserve the right to modify these terms at any time.",
+        "Changes will be effective from the date of publication on the site.",
+        "For confirmed bookings, the terms accepted at the time of booking apply."
+      ]
+    },
+    
+    "governing": {
+      "title": "9. Governing Law",
+      "items": [
+        "These terms are governed by Italian law.",
+        "For any dispute, the competent court is Rome.",
+        "Before taking legal action, the parties will attempt mediation."
+      ]
+    }
+  }
+}
