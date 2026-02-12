@@ -72,7 +72,7 @@ export default function ModalBooking() {
     setTranslations(translationsMap[locale] || translationsMap.it);
     setCurrentLocale(locale);
     // Quando cambia lingua, resetta gli stati
-    setActiveTreatment(null);
+    // setActiveTreatment(null);
     setActiveGallery(0);
   };
 

@@ -6,13 +6,13 @@ const TermsConditions = () => {
   const [accepted, setAccepted] = useState(false);
 
   const sections = [
-    { id: 'intro', title: 'Introduzione', icon: '📋' },
-    { id: 'bookings', title: 'Prenotazioni', icon: '📅' },
-    { id: 'payments', title: 'Pagamenti', icon: '💳' },
-    { id: 'cancellation', title: 'Cancellazioni', icon: '❌' },
-    { id: 'stay', title: 'Soggiorno', icon: '🏨' },
-    { id: 'liability', title: 'Responsabilità', icon: '⚖️' },
-    { id: 'privacy', title: 'Privacy', icon: '🔒' },
+    { id: 'intro', title: 'Introduzione', icon: '—' },
+    { id: 'bookings', title: 'Prenotazioni', icon: '—' },
+    { id: 'payments', title: 'Pagamenti', icon: '—' },
+    { id: 'cancellation', title: 'Cancellazioni', icon: '—' },
+    { id: 'stay', title: 'Soggiorno', icon: '—' },
+    { id: 'liability', title: 'Responsabilità', icon: '—' },
+    { id: 'privacy', title: 'Privacy', icon: '—' },
   ];
 
   const tableOfContents = [
@@ -30,12 +30,11 @@ const TermsConditions = () => {
   return (
     <div className="terms-container">
       <div className="container py-5">
-        {/* Header with Resort Logo */}
+        {/* Header */}
         <div className="text-center mb-6">
           <div className="resort-header">
-            <div className="resort-icon">🏝️</div>
             <h1 className="terms-title">Termini e Condizioni</h1>
-            <p className="resort-subtitle">Methe Resort Experience</p>
+            <p className="resort-subtitle">Methe Resort</p>
           </div>
           <div className="divider"></div>
           <p className="terms-update">Effettivo dal: {new Date().toLocaleDateString('it-IT')}</p>
@@ -46,8 +45,7 @@ const TermsConditions = () => {
           <div className="col-lg-3">
             <div className="terms-sidebar">
               <div className="sidebar-header">
-                <h5>Indice Rapido</h5>
-                <span className="badge bg-primary">{tableOfContents.length} sezioni</span>
+                <h5>Indice</h5>
               </div>
               
               <div className="toc-list">
@@ -63,11 +61,10 @@ const TermsConditions = () => {
                 ))}
               </div>
 
-              {/* Quick Stats */}
               <div className="quick-stats">
                 <div className="stat-item">
                   <div className="stat-value">24h</div>
-                  <div className="stat-label">Modifiche gratuite</div>
+                  <div className="stat-label">Modifiche</div>
                 </div>
                 <div className="stat-item">
                   <div className="stat-value">72h</div>
@@ -89,38 +86,30 @@ const TermsConditions = () => {
                 <div className="section-content">
                   <div className="section-header">
                     <h2 className="section-title">1. Introduzione</h2>
-                    <span className="section-badge">Leggi attentamente</span>
                   </div>
                   
                   <div className="welcome-note">
-                    <div className="welcome-icon">👋</div>
-                    <div>
-                      <h5>Benvenuto al Methe Resort</h5>
-                      <p>Grazie per aver scelto la nostra struttura. Questi termini regolano la tua prenotazione e il tuo soggiorno.</p>
-                    </div>
+                    <p>Benvenuto al Methe Resort. Questi termini regolano la tua prenotazione e il tuo soggiorno.</p>
                   </div>
 
                   <div className="terms-summary">
-                    <h5>Cosa troverai in questi termini:</h5>
-                    <div className="row mt-3">
+                    <h5>In sintesi:</h5>
+                    <div className="row mt-4">
                       <div className="col-md-4">
                         <div className="summary-card">
-                          <div className="summary-icon">💰</div>
                           <h6>Tariffe e Pagamenti</h6>
                           <p>Politiche di prezzo, depositi e metodi di pagamento</p>
                         </div>
                       </div>
                       <div className="col-md-4">
                         <div className="summary-card">
-                          <div className="summary-icon">📅</div>
-                          <h6>Modifiche Prenotazione</h6>
+                          <h6>Modifiche</h6>
                           <p>Come modificare o cancellare la tua prenotazione</p>
                         </div>
                       </div>
                       <div className="col-md-4">
                         <div className="summary-card">
-                          <div className="summary-icon">🏨</div>
-                          <h6>Regole Resort</h6>
+                          <h6>Regole</h6>
                           <p>Linee guida per il tuo soggiorno</p>
                         </div>
                       </div>
@@ -128,11 +117,9 @@ const TermsConditions = () => {
                   </div>
 
                   <div className="important-notice">
-                    <h5>⚠️ Avviso Importante</h5>
                     <p>
                       Procedendo con la prenotazione, dichiari di avere almeno 18 anni e di accettare 
-                      integralmente questi termini e condizioni. Si consiglia di conservare copia 
-                      di questi termini per riferimento futuro.
+                      integralmente questi termini e condizioni.
                     </p>
                   </div>
                 </div>
@@ -143,48 +130,47 @@ const TermsConditions = () => {
                 <div className="section-content">
                   <div className="section-header">
                     <h2 className="section-title">2. Prenotazioni e Conferme</h2>
-                    <span className="section-badge bg-success">Processo</span>
                   </div>
 
                   <div className="booking-process">
                     <div className="process-step">
                       <div className="step-number">1</div>
                       <div className="step-content">
-                        <h5>Richiesta di Prenotazione</h5>
-                        <p>Completa il modulo online con tutti i dati richiesti. Riceverai una email di conferma immediata.</p>
+                        <h5>Richiesta</h5>
+                        <p>Completa il modulo online. Riceverai una email di conferma immediata.</p>
                       </div>
                     </div>
                     <div className="process-step">
                       <div className="step-number">2</div>
                       <div className="step-content">
-                        <h5>Verifica Disponibilità</h5>
-                        <p>Il nostro sistema verifica la disponibilità in tempo reale. In caso di sovrapposizioni, ti contatteremo.</p>
+                        <h5>Verifica</h5>
+                        <p>Il sistema verifica la disponibilità in tempo reale.</p>
                       </div>
                     </div>
                     <div className="process-step">
                       <div className="step-number">3</div>
                       <div className="step-content">
-                        <h5>Conferma Definitiva</h5>
-                        <p>La prenotazione è confermata solo dopo il pagamento del deposito e l'email di conferma ufficiale.</p>
+                        <h5>Conferma</h5>
+                        <p>La prenotazione è confermata dopo il pagamento del deposito.</p>
                       </div>
                     </div>
                   </div>
 
                   <div className="requirements-card">
-                    <h5>Requisiti di Prenotazione</h5>
+                    <h5>Requisiti</h5>
                     <div className="row">
                       <div className="col-md-6">
                         <ul>
-                          <li><strong>Età minima check-in:</strong> 18 anni</li>
-                          <li><strong>Documento richiesto:</strong> Carta d'identità o passaporto</li>
-                          <li><strong>Carta di credito:</strong> Obbligatoria per garanzia</li>
+                          <li>Età minima: 18 anni</li>
+                          <li>Documento d'identità</li>
+                          <li>Carta di credito per garanzia</li>
                         </ul>
                       </div>
                       <div className="col-md-6">
                         <ul>
-                          <li><strong>Check-in:</strong> Dalle 14:00 alle 20:00</li>
-                          <li><strong>Check-out:</strong> Entro le 11:00</li>
-                          <li><strong>Ospiti extra:</strong> Da segnalare in anticipo</li>
+                          <li>Check-in: 14:00 - 20:00</li>
+                          <li>Check-out: entro 11:00</li>
+                          <li>Ospiti extra: da segnalare</li>
                         </ul>
                       </div>
                     </div>
@@ -197,30 +183,27 @@ const TermsConditions = () => {
                 <div className="section-content">
                   <div className="section-header">
                     <h2 className="section-title">3. Pagamenti e Depositi</h2>
-                    <span className="section-badge bg-warning">Importante</span>
                   </div>
 
                   <div className="payment-grid">
                     <div className="row">
                       <div className="col-md-6">
                         <div className="payment-card">
-                          <div className="payment-icon">💰</div>
-                          <h5>Deposito di Conferma</h5>
+                          <h5>Deposito</h5>
                           <ul>
                             <li>30% del totale alla prenotazione</li>
-                            <li>Pagamento online sicuro</li>
+                            <li>Pagamento online</li>
                             <li>Ricevuta immediata</li>
                           </ul>
                         </div>
                       </div>
                       <div className="col-md-6">
                         <div className="payment-card">
-                          <div className="payment-icon">💵</div>
-                          <h5>Saldo Finale</h5>
+                          <h5>Saldo</h5>
                           <ul>
-                            <li>70% all'arrivo o prima</li>
-                            <li>Accettiamo tutte le carte principali</li>
-                            <li>Possibilità di pagamento in contanti</li>
+                            <li>70% all'arrivo</li>
+                            <li>Carte di credito/debito</li>
+                            <li>Contanti accettati</li>
                           </ul>
                         </div>
                       </div>
@@ -228,19 +211,19 @@ const TermsConditions = () => {
                   </div>
 
                   <div className="accepted-methods">
-                    <h5>Metodi di Pagamento Accettati</h5>
+                    <h5>Metodi di Pagamento</h5>
                     <div className="methods-list">
                       <span className="method-badge">Visa</span>
                       <span className="method-badge">Mastercard</span>
-                      <span className="method-badge">American Express</span>
+                      <span className="method-badge">Amex</span>
                       <span className="method-badge">PayPal</span>
-                      <span className="method-badge">Bonifico Bancario</span>
-                      <span className="method-badge">Contanti (€)</span>
+                      <span className="method-badge">Bonifico</span>
+                      <span className="method-badge">Contanti</span>
                     </div>
                   </div>
 
                   <div className="taxes-info">
-                    <h5>📊 Tasse e Commissioni</h5>
+                    <h5>Tasse e Commissioni</h5>
                     <table className="table">
                       <thead>
                         <tr>
@@ -253,17 +236,17 @@ const TermsConditions = () => {
                         <tr>
                           <td>Tassa di soggiorno</td>
                           <td>€ 3,50/notte/persona</td>
-                          <td>Obbligatoria, esenta under 14</td>
+                          <td>Under 14 esenti</td>
                         </tr>
                         <tr>
                           <td>Commissione carta</td>
                           <td>2%</td>
-                          <td>Solo per pagamenti con carta</td>
+                          <td>Pagamenti con carta</td>
                         </tr>
                         <tr>
                           <td>Deposito cauzionale</td>
                           <td>€ 200</td>
-                          <td>Rimborsabile al check-out</td>
+                          <td>Rimborsabile</td>
                         </tr>
                       </tbody>
                     </table>
@@ -276,63 +259,58 @@ const TermsConditions = () => {
                 <div className="section-content">
                   <div className="section-header">
                     <h2 className="section-title">4. Cancellazioni e Modifiche</h2>
-                    <span className="section-badge bg-danger">Politiche</span>
                   </div>
 
                   <div className="cancellation-timeline">
                     <h5>Politica di Cancellazione</h5>
                     <div className="timeline">
                       <div className="timeline-item">
-                        <div className="timeline-date">Più di 30 giorni prima</div>
+                        <div className="timeline-date">&gt; 30 giorni</div>
                         <div className="timeline-content">
-                          <strong>Rimborso completo</strong>
-                          <p>Deposito rimborsato al 100%</p>
+                          <p>Rimborso 100%</p>
                         </div>
                       </div>
                       <div className="timeline-item">
-                        <div className="timeline-date">15-30 giorni prima</div>
+                        <div className="timeline-date">15-30 giorni</div>
                         <div className="timeline-content">
-                          <strong>Rimborso 50%</strong>
-                          <p>Metà del deposito rimborsato</p>
+                          <p>Rimborso 50%</p>
                         </div>
                       </div>
                       <div className="timeline-item">
-                        <div className="timeline-date">7-14 giorni prima</div>
+                        <div className="timeline-date">7-14 giorni</div>
                         <div className="timeline-content">
-                          <strong>Rimborso 25%</strong>
-                          <p>Solo il 25% del deposito rimborsato</p>
+                          <p>Rimborso 25%</p>
                         </div>
                       </div>
                       <div className="timeline-item">
-                        <div className="timeline-date">Meno di 7 giorni prima</div>
+                        <div className="timeline-date">&lt; 7 giorni</div>
                         <div className="timeline-content">
-                          <strong>Nessun rimborso</strong>
-                          <p>Deposito non rimborsabile</p>
+                          <p>Nessun rimborso</p>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   <div className="modification-policy">
-                    <h5>🔄 Politica di Modifica</h5>
+                    <h5>Modifiche</h5>
                     <div className="row">
                       <div className="col-md-6">
                         <div className="policy-card">
-                          <h6>Modifiche Gratuite</h6>
+                          <h6>Gratuite</h6>
                           <ul>
-                            <li>Fino a 24 ore prima del check-in</li>
-                            <li>Cambio date (soggetto a disponibilità)</li>
+                            <li>Fino a 24h prima</li>
+                            <li>Cambio date</li>
                             <li>Aggiunta notti</li>
                           </ul>
                         </div>
                       </div>
                       <div className="col-md-6">
                         <div className="policy-card">
-                          <h6>Modifiche a Pagamento</h6>
+                          <h6>A Pagamento</h6>
                           <ul>
-                            <li>Modifiche dell'ultimo minuto: € 50</li>
-                            <li>Riduzione notti: penalità applicata</li>
-                            <li>Cambio tipo camera: differenza prezzo</li>
+                            <li>Ultimo minuto: € 50</li>
+                            <li>Riduzione notti</li>
+                            <li>Cambio camera</li>
                           </ul>
                         </div>
                       </div>
@@ -341,7 +319,100 @@ const TermsConditions = () => {
                 </div>
               )}
 
-              {/* Additional Sections Placeholder - Similar Structure */}
+              {/* Stay */}
+              {activeSection === 'stay' && (
+                <div className="section-content">
+                  <div className="section-header">
+                    <h2 className="section-title">5. Durante il Soggiorno</h2>
+                  </div>
+
+                  <div className="stay-rules">
+                    <h5>Regole della struttura</h5>
+                    <ul>
+                      <li>Rispettare gli orari di silenzio (22:00 - 08:00)</li>
+                      <li>Non è permesso fumare nelle camere</li>
+                      <li>Animali domestici non ammessi</li>
+                      <li>Vietato introdurre cibi dall'esterno</li>
+                      <li>Utilizzo della piscina dalle 09:00 alle 20:00</li>
+                      <li>Accesso alla spa su prenotazione</li>
+                    </ul>
+
+                    <h5 className="mt-4">Servizi inclusi</h5>
+                    <ul>
+                      <li>Colazione a buffet</li>
+                      <li>Wi-Fi in tutta la struttura</li>
+                      <li>Parcheggio privato</li>
+                      <li>Set di cortesia</li>
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {/* Liability */}
+              {activeSection === 'liability' && (
+                <div className="section-content">
+                  <div className="section-header">
+                    <h2 className="section-title">6. Responsabilità</h2>
+                  </div>
+
+                  <div className="liability-content">
+                    <p>Methe Resort non è responsabile per:</p>
+                    <ul>
+                      <li>Oggetti di valore lasciati incustoditi in camera</li>
+                      <li>Furti o smarrimenti in area parcheggio</li>
+                      <li>Eventuali infortuni dovuti a mancato rispetto delle norme di sicurezza</li>
+                      <li>Interruzioni dei servizi per cause di forza maggiore</li>
+                    </ul>
+                    <p className="mt-3">Si consiglia di utilizzare la cassaforte in camera per documenti e oggetti di valore.</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Privacy */}
+              {activeSection === 'privacy' && (
+                <div className="section-content">
+                  <div className="section-header">
+                    <h2 className="section-title">7. Privacy e Dati</h2>
+                  </div>
+
+                  <div className="privacy-content">
+                    <p>I dati personali forniti verranno trattati nel rispetto del GDPR 2016/679.</p>
+                    <ul>
+                      <li>Finalità: gestione prenotazione e soggiorno</li>
+                      <li>Conservazione: 10 anni per obblighi fiscali</li>
+                      <li>Diritti: accesso, rettifica, cancellazione</li>
+                      <li>Titolare: Methe Resort S.r.l.</li>
+                    </ul>
+                    <p className="mt-3">Per l'informativa completa, consultare la sezione Privacy Policy.</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Additional sections with minimal style */}
+              {(activeSection === 'changes' || activeSection === 'governing') && (
+                <div className="section-content">
+                  <div className="section-header">
+                    <h2 className="section-title">
+                      {activeSection === 'changes' ? '8. Modifiche ai Termini' : '9. Legge Applicabile'}
+                    </h2>
+                  </div>
+                  <div className="generic-content">
+                    {activeSection === 'changes' ? (
+                      <>
+                        <p>Ci riserviamo il diritto di modificare i presenti termini in qualsiasi momento.</p>
+                        <p>Le modifiche saranno effettive dalla data di pubblicazione sul sito.</p>
+                        <p>Per le prenotazioni già confermate valgono i termini accettati al momento della prenotazione.</p>
+                      </>
+                    ) : (
+                      <>
+                        <p>I presenti termini sono regolati dalla legge italiana.</p>
+                        <p>Per qualsiasi controversia, il foro competente è quello di Roma.</p>
+                        <p>Prima di adire le vie legali, le parti tenteranno una conciliazione.</p>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
               
               {/* Acceptance Section */}
               <div className="acceptance-section">
@@ -354,21 +425,20 @@ const TermsConditions = () => {
                     onChange={(e) => setAccepted(e.target.checked)}
                   />
                   <label className="form-check-label" htmlFor="termsAcceptance">
-                    Dichiaro di aver letto, compreso e accettato i Termini e Condizioni di Methe Resort.
-                    Riconosco che questa accettazione ha valore legale.
+                    Dichiaro di aver letto e accettato i Termini e Condizioni.
                   </label>
                 </div>
                 
-                <div className="acceptance-actions mt-3">
+                <div className="acceptance-actions mt-4">
                   <button 
                     className="btn btn-primary" 
                     disabled={!accepted}
-                    onClick={() => alert('Termini accettati! Procedi con la prenotazione.')}
+                    onClick={() => alert('Termini accettati.')}
                   >
-                    🏨 Procedi con la Prenotazione
+                    Procedi con la Prenotazione
                   </button>
-                  <button className="btn btn-outline-secondary ms-3" onClick={() => window.print()}>
-                    📄 Stampa Termini
+                  <button className="btn btn-outline" onClick={() => window.print()}>
+                    Stampa
                   </button>
                 </div>
               </div>
@@ -376,27 +446,24 @@ const TermsConditions = () => {
           </div>
         </div>
 
-        {/* Quick Contact */}
+        {/* Contact */}
         <div className="quick-contact mt-5">
           <div className="row">
             <div className="col-md-4">
               <div className="contact-card">
-                <div className="contact-icon">📞</div>
-                <h6>Assistenza Prenotazioni</h6>
+                <h6>Assistenza</h6>
                 <p>+39 123 456 7890</p>
               </div>
             </div>
             <div className="col-md-4">
               <div className="contact-card">
-                <div className="contact-icon">✉️</div>
-                <h6>Email Ufficiale</h6>
-                <p>info@test.metheresort.it</p>
+                <h6>Email</h6>
+                <p>info@metheresort.it</p>
               </div>
             </div>
             <div className="col-md-4">
               <div className="contact-card">
-                <div className="contact-icon">🕒</div>
-                <h6>Orari Ufficio</h6>
+                <h6>Orari</h6>
                 <p>Lun-Sab: 9:00-18:00</p>
               </div>
             </div>

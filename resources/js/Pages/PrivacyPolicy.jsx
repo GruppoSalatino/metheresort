@@ -50,11 +50,11 @@ const PrivacyPolicy = () => {
                 <div className="section-content">
                   <h2 className="section-title">Panoramica della Privacy</h2>
                   <p className="section-text">
-                    Test Methe Resort si impegna a proteggere la tua privacy. Questa policy descrive come raccogliamo,
+                    Methe Resort si impegna a proteggere la tua privacy. Questa policy descrive come raccogliamo,
                     utilizziamo e proteggiamo le tue informazioni personali quando visiti il nostro sito web.
                   </p>
                   <div className="info-card">
-                    <h5>📋 Informativa Chiave</h5>
+                    <h5>Informativa Chiave</h5>
                     <ul>
                       <li>Raccogliamo solo i dati necessari per migliorare la tua esperienza</li>
                       <li>Non condividiamo i tuoi dati con terze parti senza il tuo consenso</li>
@@ -77,7 +77,6 @@ const PrivacyPolicy = () => {
                     <div className="row">
                       <div className="col-md-6 mb-4">
                         <div className="data-card">
-                          <div className="data-icon">👤</div>
                           <h5>Dati Personali</h5>
                           <ul>
                             <li>Nome e cognome</li>
@@ -89,7 +88,6 @@ const PrivacyPolicy = () => {
                       </div>
                       <div className="col-md-6 mb-4">
                         <div className="data-card">
-                          <div className="data-icon">💻</div>
                           <h5>Dati Tecnici</h5>
                           <ul>
                             <li>Indirizzo IP</li>
@@ -164,22 +162,22 @@ const PrivacyPolicy = () => {
                       </thead>
                       <tbody>
                         <tr>
-                          <td><strong>Essenziali</strong></td>
+                          <td>Essenziali</td>
                           <td>Funzionalità base del sito</td>
                           <td>Sessione</td>
                         </tr>
                         <tr>
-                          <td><strong>Preferenze</strong></td>
+                          <td>Preferenze</td>
                           <td>Memorizzare impostazioni</td>
                           <td>30 giorni</td>
                         </tr>
                         <tr>
-                          <td><strong>Statistiche</strong></td>
+                          <td>Statistiche</td>
                           <td>Analisi traffico</td>
                           <td>2 anni</td>
                         </tr>
                         <tr>
-                          <td><strong>Marketing</strong></td>
+                          <td>Marketing</td>
                           <td>Pubblicità personalizzata</td>
                           <td>1 anno</td>
                         </tr>
@@ -189,14 +187,14 @@ const PrivacyPolicy = () => {
                   
                   <div className="cookie-controls mt-4">
                     <h5>Gestisci le tue preferenze</h5>
-                    <div className="btn-group" role="group">
-                      <button type="button" className="btn btn-outline-primary">
+                    <div className="controls-group">
+                      <button type="button" className="btn btn-outline">
                         Accetta tutti
                       </button>
-                      <button type="button" className="btn btn-outline-secondary">
+                      <button type="button" className="btn btn-outline">
                         Personalizza
                       </button>
-                      <button type="button" className="btn btn-outline-danger">
+                      <button type="button" className="btn btn-outline">
                         Rifiuta tutti
                       </button>
                     </div>
@@ -245,8 +243,8 @@ const PrivacyPolicy = () => {
                     <h5>Contatti per la Privacy</h5>
                     <p>
                       Per esercitare i tuoi diritti o per domande sulla privacy:<br />
-                      <strong>Email:</strong> privacy@test.metheresort.it<br />
-                      <strong>Telefono:</strong> +39 123 456 7890
+                      <span>Email: privacy@metheresort.it</span><br />
+                      <span>Telefono: +39 123 456 7890</span>
                     </p>
                   </div>
                 </div>
@@ -277,8 +275,8 @@ const PrivacyPolicy = () => {
           <p className="policy-update">
             Questa policy può essere aggiornata periodicamente. Ti invitiamo a consultarla regolarmente.
           </p>
-          <button className="btn btn-primary mt-3" onClick={() => window.print()}>
-            📄 Stampa Policy
+          <button className="btn btn-outline mt-3" onClick={() => window.print()}>
+            Stampa Policy
           </button>
         </div>
       </div>
