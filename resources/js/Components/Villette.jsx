@@ -13,7 +13,7 @@ const villetteData = [
     },
     { 
         key: "minutolo", 
-        img: "/minutolo/minutolo3.jpeg", 
+        img: "/minutolo/minutolo3.jpg", 
         url: "/minutolo",
         type: "DELUXE",
         size: "48 mq"

@@ -363,7 +363,7 @@ const Primitivo = () => {
       {/* HERO */}
       <section
         className="section-hero"
-        style={{ backgroundImage: "url('/images/primitivo.jpg')" }}
+        style={{ backgroundImage: "url('/images/primitivo/07-thb.jpg')" }}
       >
         <div className="villetta-hero-overlay"></div>
         <div className="villetta-hero-content text-center">

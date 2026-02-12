@@ -56103,3 +56103,9 @@ Did you mean one of these?
 [2026-02-12 09:54:17] production.INFO: Tentativo invio email {"type":"notifica","to":"metheresort@gmail.com"} 
 [2026-02-12 09:54:19] production.INFO: Email inviata con successo {"type":"notifica","to":"metheresort@gmail.com"} 
 [2026-02-12 09:54:19] production.INFO: Email notifica inviata {"to":"metheresort@gmail.com","inquiry_id":2} 
+[2026-02-12 11:48:10] production.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-12"} 
+[2026-02-12 11:48:12] production.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-12 11:48:12] production.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 
+[2026-02-12 11:49:58] production.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-12"} 
+[2026-02-12 11:49:59] production.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-12 11:49:59] production.INFO: Eventi caricati per pagina pubblica {"total":1,"pubblicati":1,"in_arrivo":0,"lista_titoli":["Concerto"]} 

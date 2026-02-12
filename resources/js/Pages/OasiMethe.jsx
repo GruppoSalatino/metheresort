@@ -39,13 +39,13 @@ const OasiPage = () => {
     {
       id: 2,
       category: 'giardino',
-      url: '/images/giardino/DSC_9657.jpeg',
+      url: '/images/giardino/DSC_9657.jpg',
       cols: 1
     },
     {
       id: 3,
       category: 'giardino',
-      url: '/images/giardino/DSC_9658.jpeg',
+      url: '/images/giardino/DSC_9658.jpg',
       cols: 1
     },
     {

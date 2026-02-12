@@ -123,30 +123,30 @@ const RistoranteBar = () => {
 
   const restaurantImages = [
     {
-      src: "/images/ristorante_bar/ristorante/sala_ristorante4.jpeg",
+      src: "/images/ristorante_bar/ristorante/sala_ristorante4.jpg",
       alt: translations.image_alt?.restaurant || "Ristorante interno elegante"
     },
     {
-      src: "/images/ristorante_bar/ristorante/sala_ristorante3.jpeg",
+      src: "/images/ristorante_bar/ristorante/sala_ristorante3.jpg",
       alt: translations.image_alt?.table || "Tavolo apparecchiato"
     },
     {
-      src: "/images/ristorante_bar/ristorante/sala_ristorante5.jpeg",
+      src: "/images/ristorante_bar/ristorante/sala_ristorante5.jpg",
       alt: translations.image_alt?.garden || "Vista sul giardino"
     }
   ];
 
   const barImages = [
     {
-      src: "/images/ristorante_bar/bar/item_bar1.jpeg",
+      src: "/images/ristorante_bar/bar/item_bar1.jpg",
       alt: translations.image_alt?.bar_lounge || "Cocktail Bar Lounge"
     },
     {
-      src: "/images/ristorante_bar/bar/DSC_8418.jpeg",
+      src: "/images/ristorante_bar/bar/DSC_8418.jpg",
       alt: translations.image_alt?.cocktail_bar || "Bar Man Cocktail"
     },
     {
-      src: "/images/ristorante_bar/bar/item_bar3.png",
+      src: "/images/ristorante_bar/bar/item_bar3.jpg",
       alt: translations.image_alt?.bar_terrace || "Dolci"
     }
   ];
@@ -662,10 +662,10 @@ const RistoranteBar = () => {
             <div className="col-lg-6 position-relative">
               <div 
                 className="intro-image clickable-image position-relative" 
-                onClick={() => handleImageClick("/images/ristorante_bar/ristorante/sala_ristorante6.jpeg")}
+                onClick={() => handleImageClick("/images/ristorante_bar/ristorante/sala_ristorante6.jpg")}
               >
                 <img 
-                  src="/images/ristorante_bar/ristorante/sala_ristorante6.jpeg" 
+                  src="/images/ristorante_bar/ristorante/sala_ristorante6.jpg" 
                   alt={translations.image_alt?.chef || "Chef al lavoro"} 
                   className="img-fluid"
                 />
@@ -1031,7 +1031,7 @@ const RistoranteBar = () => {
                 onClick={() => handleImageClick("/images/ristorante_bar/bar/DSC_8212.jpg")}
               >
                 <img 
-                  src="/images/ristorante_bar/bar/DSC_8212.JPG" 
+                  src="/images/ristorante_bar/bar/DSC_8212.jpg" 
                   alt={translations.image_alt?.bar_interior || "Interno del bar lounge"} 
                   className="img-fluid"
                 />
