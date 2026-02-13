@@ -3556,8 +3556,10 @@ const DashboardAdmin = () => {
                                                                         <i className="bi bi-eye"></i>
                                                                     </button>
                                                                     <a
-                                                                        href={`mailto:${inquiry.email}?subject=Risposta alla tua richiesta per la Villetta ${inquiry.villa_name}`}
+                                                                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(selectedInquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta per la Villetta ${selectedInquiry.villa_name}`)}&body=${encodeURIComponent(`Ciao ${selectedInquiry.name} ${selectedInquiry.surname},\n\nGrazie per la tua richiesta di informazioni per la Villetta ${selectedInquiry.villa_name}.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
                                                                         className="btn btn-sm btn-success"
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
                                                                         title="Rispondi"
                                                                     >
                                                                         <i className="bi bi-reply"></i>
