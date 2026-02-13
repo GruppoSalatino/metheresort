@@ -347,11 +347,6 @@ const DashboardAdmin = () => {
         }
     };
 
-    const exportInquiriesCSV = () => {
-        const params = new URLSearchParams(inquiryFilters);
-        window.open(`/admin/villa-inquiries/export?${params}`, '_blank');
-    };
-
     const getStatusBadge = (status) => {
         const colors = {
             'new': 'bg-primary',
@@ -3463,21 +3458,6 @@ const DashboardAdmin = () => {
                                     <h5 className="mb-0">
                                         Richieste Villette ({inquiriesPagination.total || 0})
                                     </h5>
-                                    <div className="d-flex gap-2">
-                                        <button
-                                            className="btn btn-success btn-sm"
-                                            onClick={exportInquiriesCSV}
-                                            disabled={inquiriesLoading}
-                                        >
-                                            <i className="bi bi-download me-1"></i>
-                                            Esporta CSV
-                                        </button>
-                                        {inquiriesLoading && (
-                                            <div className="spinner-border spinner-border-sm text-primary" role="status">
-                                                <span className="visually-hidden">Caricamento...</span>
-                                            </div>
-                                        )}
-                                    </div>
                                 </div>
                                 <div className="card-body p-0">
                                     {villaInquiries.length === 0 ? (
