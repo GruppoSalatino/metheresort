@@ -662,10 +662,10 @@ const RistoranteBar = () => {
             <div className="col-lg-6 position-relative">
               <div 
                 className="intro-image clickable-image position-relative" 
-                onClick={() => handleImageClick("/images/ristorante_bar/ristorante/sala_ristorante.jpg")}
+                onClick={() => handleImageClick("/images/ristorante_bar/ristorante/sala_ristorante6.jpeg")}
               >
                 <img 
-                  src="/images/ristorante_bar/ristorante/sala_ristorante6.jpg" 
+                  src="/images/ristorante_bar/ristorante/sala_ristorante6.jpeg" 
                   alt={translations.image_alt?.chef || "Chef al lavoro"} 
                   className="img-fluid"
                 />

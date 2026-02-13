@@ -100,7 +100,7 @@
   margin-bottom: var(--spacing-md);
 }
 
-.servizio-card {
+.piscina-servizio-card {
   background: var(--color-white);
   border: 1px solid var(--color-border);
   transition: var(--transition-smooth);
@@ -112,7 +112,7 @@
   overflow: hidden;
 }
 
-.servizio-card::before {
+.piscina-servizio-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -124,27 +124,27 @@
   transition: var(--transition-normal);
 }
 
-.servizio-card:hover {
+.piscina-servizio-card:hover {
   transform: translateY(-8px);
   border-color: var(--color-azzurro);
   box-shadow: var(--shadow-medium);
 }
 
-.servizio-card:hover::before {
+.piscina-servizio-card:hover::before {
   transform: translateY(0);
 }
 
-.servizio-icon {
+.piscina-servizio-icon {
   color: var(--color-azzurro);
   font-size: 2.5rem;
   margin-bottom: var(--spacing-lg);
 }
 
-.servizio-card:hover {
+.piscina-servizio-card:hover {
   transform: scale(1.1);
 }
 
-.servizio-title {
+.piscina-servizio-title {
   color: var(--color-blue-dark);
   font-weight: 500;
   font-size: var(--font-size-xl);
@@ -152,18 +152,18 @@
   transition: var(--transition-normal);
 }
 
-.servizio-card:hover .servizio-title {
+.piscina-servizio-card:hover .piscina-servizio-title {
   color: var(--color-azzurro);
 }
 
-.servizio-descrizione {
+.piscina-servizio-descrizione {
   color: var(--color-muted);
   font-size: var(--font-size-base);
   line-height: 1.7;
   margin-bottom: var(--spacing-lg);
 }
 
-.servizio-link {
+.piscina-servizio-link {
   color: var(--color-azzurro);
   font-size: var(--font-size-sm);
   font-weight: 600;
@@ -175,12 +175,12 @@
   gap: var(--spacing-xs);
 }
 
-.servizio-card:hover .servizio-link {
+.piscina-servizio-card:hover .piscina-servizio-link {
   transform: translateX(8px);
   color: var(--color-azzurro-dark);
 }
 
-/* Sezione Galleria */
+/* Sezione piscina-Galleria */
 .piscina-galleria {
   background: var(--color-azzurro-soft);
   padding: var(--spacing-xxxl) 0;
@@ -197,11 +197,11 @@
   background: linear-gradient(to right, transparent, var(--color-salvia), transparent);
 }
 
-.galleria-header .section-title {
+.piscina-galleria-header .section-title {
   color: var(--color-blue-dark);
 }
 
-.galleria-header .section-subtitle {
+.piscina-galleria-header .section-subtitle {
   color: var(--color-azzurro-dark);
 }
 
@@ -244,7 +244,7 @@
   left: 0;
 }
 
-.galleria-item {
+.piscina-galleria-item {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -256,7 +256,7 @@
   overflow: hidden;
 }
 
-.galleria-item::before {
+.piscina-galleria-item::before {
   content: '';
   position: absolute;
   top: 0;
@@ -268,15 +268,15 @@
   transition: var(--transition-normal);
 }
 
-.galleria-item:hover {
+.piscina-galleria-item:hover {
   transform: scale(1.03);
 }
 
-.galleria-item:hover::before {
+.piscina-galleria-item:hover::before {
   opacity: 1;
 }
 
-.galleria-overlay {
+.piscina-galleria-overlay {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -287,11 +287,11 @@
   z-index: 2;
 }
 
-.galleria-item:hover .galleria-overlay {
+.piscina-galleria-item:hover .piscina-galleria-overlay {
   transform: translateY(0);
 }
 
-.galleria-overlay-content h4 {
+.piscina-galleria-overlay-content h4 {
   color: var(--color-white);
   font-weight: 400;
   font-size: var(--font-size-base);
@@ -398,7 +398,7 @@
 
 
 /* Stili Modal Compatti */
-.servizio-modal {
+.piscina-servizio-modal {
   position: fixed;
   top: 0;
   left: 0;
@@ -574,7 +574,7 @@
     font-size: var(--font-size-xl);
   }
   
-  .servizio-card {
+  .piscina-servizio-card {
     padding: var(--spacing-lg);
   }
 
@@ -618,11 +618,11 @@
     border-bottom: 0;
   }
   
-  .galleria-item {
+  .piscina-galleria-item {
     height: 250px;
   }
 
-  .servizio-modal {
+  .piscina-servizio-modal {
     padding: 0;
     align-items: flex-end;
   }
@@ -700,7 +700,7 @@
     justify-content: center;
   }
   
-  .servizio-card {
+  .piscina-servizio-card {
     padding: var(--spacing-lg) var(--spacing-md);
   }
   
@@ -754,9 +754,9 @@
 }
 
 /* Animazioni Sottili */
-.servizio-card,
+.piscina-servizio-card,
 .info-card,
-.galleria-item {
+.piscina-galleria-item {
   animation: fadeInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
   opacity: 0;
 }

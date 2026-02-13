@@ -475,6 +475,7 @@ const OasiPage = () => {
             <h3 className="filters-title">
               {translations.gallery.viewDetails}
             </h3>
+            <div className="oasi-title-underline mb-3" style={{ margin: '0 auto' }}></div>
             <p className="filters-subtitle">
               Esplora le diverse anime della nostra oasi
             </p>
@@ -560,6 +561,7 @@ const OasiPage = () => {
             <h2 className="section-title">
               {translations.features.title}
             </h2>
+            <div className="oasi-title-underline mb-3" style={{ margin: '0 auto' }}></div>
             <p className="section-subtitle">
               {translations.features.subtitle}
             </p>

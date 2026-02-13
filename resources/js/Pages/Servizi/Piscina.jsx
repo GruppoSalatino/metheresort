@@ -277,7 +277,7 @@ const PiscinaPage = () => {
       {/* Sezione Servizi */}
       <section className="piscina-servizi py-6">
         <div className="container">
-          <div className="servizi-header text-center mb-6">
+          <div className="piscina-servizi-header text-center mb-6">
             <div className="section-label mb-3">
               <span className="label-text">{translations.servicesSection.label}</span>
             </div>
@@ -293,15 +293,15 @@ const PiscinaPage = () => {
             {serviziPiscina.map((servizio) => (
               <div className="col-md-6 col-lg-6" key={servizio.id}>
                 <div 
-                  className="servizio-card h-100 d-flex flex-column p-4"
+                  className="piscina-servizio-card h-100 d-flex flex-column p-4"
                   onClick={() => apriDettaglioServizio(servizio)}
                 >
-                  <div className="servizio-icon mb-4">
+                  <div className="piscina-servizio-icon mb-4">
                     <i className={servizio.icona + " fs-1"}></i>
                   </div>
-                  <h3 className="servizio-title fs-4 mb-3">{servizio.titolo}</h3>
-                  <p className="servizio-descrizione flex-grow-1 mb-4">{servizio.descrizione}</p>
-                  <div className="servizio-link mt-auto">
+                  <h3 className="spiscina-ervizio-title fs-4 mb-3">{servizio.titolo}</h3>
+                  <p className="piscina-servizio-descrizione flex-grow-1 mb-4">{servizio.descrizione}</p>
+                  <div className="piscina-servizio-link mt-auto">
                     <span className="d-inline-flex align-items-center">
                       {translations.servicesSection.learnMore}
                       <i className="bi bi-arrow-right ms-2"></i>
@@ -317,7 +317,7 @@ const PiscinaPage = () => {
       {/* Sezione Galleria con Filtri - MODIFICATA PER CENTRARE LE IMMAGINI */}
       <section className="piscina-galleria py-6">
         <div className="container">
-          <div className="galleria-header text-center mb-5">
+          <div className="piscina-galleria-header text-center mb-5">
             <h2 className="section-title display-4 fw-light mb-3">{translations.gallery.title}</h2>
             <p className="section-subtitle fs-5 mb-4">
               {translations.gallery.subtitle}
@@ -338,7 +338,7 @@ const PiscinaPage = () => {
           </div>
 
           {/* Grid Galleria Centrata */}
-          <div className="galleria-grid">
+          <div className="piscina-galleria-grid">
             {immaginiFiltrate.length > 0 ? (
               <div className="row justify-content-center">
                 {immaginiFiltrate.map((immagine, index) => (
@@ -347,7 +347,7 @@ const PiscinaPage = () => {
                     key={immagine.id}
                   >
                     <div 
-                      className="galleria-item position-relative overflow-hidden"
+                      className="piscina-galleria-item position-relative overflow-hidden"
                       style={{ 
                         backgroundImage: `url(${immagine.url})`,
                         backgroundSize: 'cover',
@@ -356,8 +356,8 @@ const PiscinaPage = () => {
                       }}
                       onClick={() => apriImmagineGrande(index)}
                     >
-                      <div className="galleria-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end">
-                        <div className="galleria-overlay-content w-100 p-3">
+                      <div className="piscina-galleria-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end">
+                        <div className="piscina-galleria-overlay-content w-100 p-3">
                           <h4 className="text-white mb-0 small">{immagine.alt || 'Immagine piscina'}</h4>
                         </div>
                       </div>

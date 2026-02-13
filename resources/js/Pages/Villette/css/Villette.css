@@ -224,7 +224,7 @@ body {
 }
 
 /* ============================
-   GALLERIA FOTO VILLETTA
+   GALLERIA FOTO VILLETTA - MODIFICATO
 ============================ */
 .villette-galleria-foto {
     display: grid;
@@ -233,6 +233,45 @@ body {
     padding: 40px 0;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+/* Desktop grandi - immagini più piccole (non monitor) */
+@media (min-width: 1441px) and (max-width: 1919px) {
+    .villette-galleria-foto {
+        max-width: 1300px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 35px;
+    }
+    
+    .villette-galleria-image {
+        height: 280px !important;
+    }
+}
+
+/* Schermi 4K e ultra-wide - immagini ancora più piccole */
+@media (min-width: 1920px) {
+    .villette-galleria-foto {
+        max-width: 1600px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+    
+    .villette-galleria-image {
+        height: 260px !important;
+    }
+}
+
+/* Schermi ultra-wide 21:9+ */
+@media (min-width: 2560px) {
+    .villette-galleria-foto {
+        max-width: 2000px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 28px;
+    }
+    
+    .villette-galleria-image {
+        height: 240px !important;
+    }
 }
 
 .villette-galleria-item {
@@ -311,42 +350,65 @@ body {
     opacity: 1;
 }
 
-/* LIGHTBOX MODERNO */
+/* ============================
+   LIGHTBOX MODERNO - MEDIA QUERY COMPLETO
+============================ */
 .villette-lightbox {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(41, 41, 41, 0.95);
+    background: rgba(41, 41, 41, 0.98);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 9999;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
+}
+
+.villette-lightbox-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
 }
 
 .villette-lightbox-image {
     max-width: 90%;
     max-height: 90%;
     object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
 .villette-lightbox-close {
     position: fixed;
     top: 40px;
     right: 40px;
-    background: transparent;
-    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     color: #fff;
     font-size: 1.5rem;
     cursor: pointer;
-    padding: 12px;
-    transition: opacity 0.3s ease;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    z-index: 10000;
 }
 
 .villette-lightbox-close:hover {
-    opacity: 0.7;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1) rotate(90deg);
 }
 
 .villette-lightbox-navigation {
@@ -361,11 +423,13 @@ body {
     padding: 16px 32px;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
+    border-radius: 60px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    z-index: 10000;
 }
 
 .villette-lightbox-btn {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.3);
     color: #fff;
     width: 48px;
@@ -376,19 +440,238 @@ body {
     justify-content: center;
     transition: all 0.3s ease;
     border-radius: 50%;
+    backdrop-filter: blur(5px);
 }
 
 .villette-lightbox-btn:hover {
-    border-color: rgba(255, 255, 255, 0.6);
-    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.1);
 }
 
 .villette-lightbox-counter {
     color: #fff;
-    font-size: 0.9rem;
-    letter-spacing: 0.1em;
-    min-width: 60px;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    min-width: 80px;
     text-align: center;
+    font-weight: 400;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Lightbox - Desktop standard */
+@media (min-width: 1025px) and (max-width: 1440px) {
+    .villette-lightbox-image {
+        max-width: 85%;
+        max-height: 85%;
+    }
+    
+    .villette-lightbox-close {
+        top: 30px;
+        right: 30px;
+        width: 48px;
+        height: 48px;
+        font-size: 1.3rem;
+    }
+    
+    .villette-lightbox-navigation {
+        bottom: 30px;
+        padding: 14px 28px;
+        gap: 32px;
+    }
+    
+    .villette-lightbox-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Lightbox - Tablet orizzontale */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .villette-lightbox-image {
+        max-width: 92%;
+        max-height: 85%;
+    }
+    
+    .villette-lightbox-close {
+        top: 25px;
+        right: 25px;
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+    
+    .villette-lightbox-navigation {
+        bottom: 25px;
+        padding: 12px 24px;
+        gap: 28px;
+    }
+    
+    .villette-lightbox-btn {
+        width: 42px;
+        height: 42px;
+    }
+    
+    .villette-lightbox-counter {
+        min-width: 70px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Lightbox - Tablet verticale */
+@media (min-width: 577px) and (max-width: 768px) {
+    .villette-lightbox-image {
+        max-width: 95%;
+        max-height: 80%;
+    }
+    
+    .villette-lightbox-close {
+        top: 20px;
+        right: 20px;
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+    }
+    
+    .villette-lightbox-navigation {
+        bottom: 20px;
+        padding: 10px 20px;
+        gap: 24px;
+        width: 90%;
+        justify-content: center;
+    }
+    
+    .villette-lightbox-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .villette-lightbox-counter {
+        min-width: 60px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Lightbox - Mobile */
+@media (max-width: 576px) {
+    .villette-lightbox-content {
+        padding: 10px;
+    }
+    
+    .villette-lightbox-image {
+        max-width: 100%;
+        max-height: 75%;
+    }
+    
+    .villette-lightbox-close {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+        background: rgba(0, 0, 0, 0.5);
+    }
+    
+    .villette-lightbox-navigation {
+        bottom: 15px;
+        padding: 8px 16px;
+        gap: 16px;
+        width: 95%;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.7);
+    }
+    
+    .villette-lightbox-btn {
+        width: 38px;
+        height: 38px;
+    }
+    
+    .villette-lightbox-counter {
+        min-width: 50px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Lightbox - Mobile piccolo */
+@media (max-width: 375px) {
+    .villette-lightbox-image {
+        max-height: 70%;
+    }
+    
+    .villette-lightbox-close {
+        top: 12px;
+        right: 12px;
+        width: 36px;
+        height: 36px;
+    }
+    
+    .villette-lightbox-navigation {
+        padding: 6px 12px;
+        gap: 12px;
+    }
+    
+    .villette-lightbox-btn {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* Lightbox - Schermi molto grandi */
+@media (min-width: 1920px) {
+    .villette-lightbox-image {
+        max-width: 80%;
+        max-height: 85%;
+    }
+    
+    .villette-lightbox-close {
+        top: 50px;
+        right: 50px;
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+    }
+    
+    .villette-lightbox-navigation {
+        bottom: 50px;
+        padding: 20px 40px;
+        gap: 50px;
+    }
+    
+    .villette-lightbox-btn {
+        width: 56px;
+        height: 56px;
+    }
+    
+    .villette-lightbox-counter {
+        font-size: 1.1rem;
+        min-width: 100px;
+    }
+}
+
+@media (min-width: 2560px) {
+    .villette-lightbox-image {
+        max-width: 70%;
+        max-height: 80%;
+    }
+    
+    .villette-lightbox-close {
+        top: 60px;
+        right: 60px;
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+    
+    .villette-lightbox-navigation {
+        bottom: 60px;
+        padding: 24px 48px;
+        gap: 60px;
+    }
+    
+    .villette-lightbox-btn {
+        width: 64px;
+        height: 64px;
+    }
 }
 
 /* ============================
@@ -490,7 +773,7 @@ body {
 }
 
 /* ============================
-   RESPONSIVE
+   RESPONSIVE GENERALE
 ============================ */
 @media (max-width: 1200px) {
     .section-hero {
@@ -501,8 +784,7 @@ body {
         font-size: 3.5rem;
     }
     
-    .villette-galleria-gallery {
-        grid-template-columns: repeat(2, 1fr);
+    .villette-galleria-foto {
         gap: 32px;
         padding: 32px;
     }
@@ -535,9 +817,9 @@ body {
         height: 400px;
     }
     
-    .villette-galleria-gallery {
-        grid-template-columns: 1fr;
-        max-width: 500px;
+    .villette-galleria-foto {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
     }
     
     .villette-galleria-image {
@@ -583,20 +865,11 @@ body {
         padding: 40px 24px;
     }
     
-    .lightbox-close {
-        top: 20px;
-        right: 20px;
-    }
-    
-    .lightbox-navigation {
-        bottom: 20px;
-        padding: 12px 24px;
+    .villette-galleria-foto {
+        grid-template-columns: 1fr;
+        max-width: 500px;
         gap: 24px;
-    }
-    
-    .nav-btn {
-        width: 40px;
-        height: 40px;
+        padding: 24px;
     }
 }
 
@@ -644,9 +917,9 @@ body {
         font-size: 1.2rem;
     }
     
-    .villette-galleria-gallery {
-        gap: 24px;
-        padding: 24px 16px;
+    .villette-galleria-foto {
+        gap: 20px;
+        padding: 20px 16px;
     }
     
     .villette-galleria-image {
@@ -694,7 +967,6 @@ body {
 /* ============================
    TESTIMONIALS SECTION
 ============================ */
-/* Aggiungi questi stili se non esistono già */
 .testimonials-section {
     background: #fafafa;
     padding: 100px 0;
@@ -703,7 +975,6 @@ body {
 /* ============================
    FOOTER
 ============================ */
-/* Mantieni il footer pulito */
 footer {
     background: #1a1a1a;
     color: #fff;
@@ -726,8 +997,12 @@ footer {
 ============================ */
 @media (hover: none) {
     .villetta-card:hover,
-    .villette-galleria:hover .villette-galleria-inner,
+    .villette-galleria-item:hover .villette-galleria-inner,
     .villetta-image-text .image-wrapper:hover img {
+        transform: none !important;
+    }
+    
+    .villette-lightbox-btn:hover {
         transform: none !important;
     }
 }
