@@ -242,7 +242,7 @@ const DashboardAdmin = () => {
                 per_page: 15
             });
 
-            const response = await fetch(`/admin/contacts/api?${params}`, {
+            const response = await fetch(`/admin/villa-inquiries/api?${params}`, {
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest',
@@ -276,7 +276,7 @@ const DashboardAdmin = () => {
 
     const handleInquiryStatusChange = async (id, status) => {
         try {
-            await router.put(`/admin/contacts/${id}/status`, { status });
+            await router.put(`/admin/villa-inquiries/${id}/status`, { status });
             toast.success('Stato aggiornato');
             loadVillaInquiries(inquiriesPagination.current_page);
             
@@ -301,7 +301,7 @@ const DashboardAdmin = () => {
     const handleInquiryDelete = async (id) => {
         if (window.confirm('Sei sicuro di voler eliminare questa richiesta?')) {
             try {
-                await router.delete(`/admin/contacts/${id}`);
+                await router.delete(`/admin/villa-inquiries/${id}`);
                 toast.success('Richiesta eliminata');
                 loadVillaInquiries(inquiriesPagination.current_page);
                 
@@ -326,7 +326,7 @@ const DashboardAdmin = () => {
 
     const viewInquiryDetails = async (id) => {
         try {
-            const response = await fetch(`/admin/contacts/${id}`, {
+            const response = await fetch(`/admin/villa-inquiries/${id}`, {
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest'
@@ -349,7 +349,7 @@ const DashboardAdmin = () => {
 
     const exportInquiriesCSV = () => {
         const params = new URLSearchParams(inquiryFilters);
-        window.open(`/admin/contacts/export?${params}`, '_blank');
+        window.open(`/admin/villa-inquiries/export?${params}`, '_blank');
     };
 
     const getStatusBadge = (status) => {
