@@ -51,10 +51,10 @@ const Verdeca = () => {
 
   // Immagini galleria
   const images = [
-    "/images/verdeca/01-thb.jpg",
-    "/images/verdeca/03-thb.jpg",
-    "/images/verdeca/05-thb.jpg",
-    "/images/verdeca/06-thb.jpg",
+    "/images/verdeca/01.jpg",
+    "/images/verdeca/03.jpg",
+    "/images/verdeca/05.jpg",
+    "/images/verdeca/06.jpg",
     "/images/verdeca/verdeca1.jpg",
     "/images/verdeca/verdeca2.jpg",
     "/images/verdeca/verdeca3.jpg",

@@ -671,7 +671,7 @@
 /* Large Desktop (1600px+) */
 @media (min-width: 1600px) {
   .oasi-hero {
-    height: 60vh;
+    height: 90vh;
   }
 
   .container {
@@ -690,7 +690,7 @@
 /* Desktop (1200px - 1599px) */
 @media (max-width: 1599px) {
   .oasi-hero {
-    height: 60vh;
+    height: 90vh;
   }
 
   .description-grid {

@@ -10,6 +10,9 @@ class VillaInquiry extends Model
 {
     use HasFactory, SoftDeletes;
 
+    // Aggiungi questo attributo
+    protected $emailSent = false;
+
     protected $fillable = [
         'villa_name',
         'villa_slug',
@@ -35,6 +38,33 @@ class VillaInquiry extends Model
         'metadata' => 'array'
     ];
 
+    // Helper per prevenire invii multipli
+    public function markEmailAsSent($type)
+    {
+        $metadata = $this->metadata ?? [];
+        $metadata['emails_sent'] = $metadata['emails_sent'] ?? [];
+        $metadata['emails_sent'][$type] = now()->toIso8601String();
+        $metadata['email_sent_count'] = ($metadata['email_sent_count'] ?? 0) + 1;
+        
+        $this->update(['metadata' => $metadata]);
+    }
+    
+    public function hasEmailBeenSent($type)
+    {
+        return isset($this->metadata['emails_sent'][$type]);
+    }
+    
+    // Preventiva loop controllando tempo tra invii
+    public function wasEmailSentRecently($type, $minutes = 5)
+    {
+        if (!isset($this->metadata['emails_sent'][$type])) {
+            return false;
+        }
+        
+        $sentAt = \Carbon\Carbon::parse($this->metadata['emails_sent'][$type]);
+        return $sentAt->diffInMinutes(now()) < $minutes;
+    }
+    
     // Helper per nome completo
     public function getFullNameAttribute()
     {

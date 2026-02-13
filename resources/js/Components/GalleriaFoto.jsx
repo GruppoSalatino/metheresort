@@ -9,15 +9,15 @@ const GalleriaFoto = () => {
   const [translations, setTranslations] = useState({});
   
   const images = [
-    "images/home/home-1-thb.jpg",
-    "images/home/home-2-thb.jpg",
-    "images/home/home-3-thb.jpg",
-    "images/home/home-4-thb.jpg",
-    "images/home/home-5-thb.jpg",
-    "images/home/home-6-thb.jpg",
-    "images/home/home-7-thb.jpg",
-    "images/home/home-8-thb.jpg",
-    "images/home/home-9-thb.jpg",
+    "images/home/home-1.jpg",
+    "images/home/home-2.jpg",
+    "images/home/home-3.jpg",
+    "images/home/home-4.jpg",
+    "images/home/home-5.jpg",
+    "images/home/home-6.jpg",
+    "images/home/home-7.jpg",
+    "images/home/home-8.jpg",
+    "images/home/home-9.jpg",
   ];
 
   const closeLightbox = () => {

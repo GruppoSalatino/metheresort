@@ -526,6 +526,49 @@
 }
 
 /* Responsive Design */
+@media (min-width: 1600px) {
+  .contatti-hero-title {
+    font-size: 7rem;
+  }
+  
+  .contatti-hero-subtitle {
+    font-size: 1.8rem;
+  }
+  
+  .contatti-section-title {
+    font-size: 3rem;
+  }
+  
+  .contatti-card-title {
+    font-size: 1.8rem;
+  }
+  
+  .contatti-info-details h4 {
+    font-size: 1.3rem;
+  }
+  
+  .contatti-form .form-label {
+    font-size: 1.1rem;
+  }
+  
+  .contatti-form .form-control {
+    font-size: 1.1rem;
+    padding: 0.875rem 1.25rem;
+  }
+  
+  .contatti-map-header h3 {
+    font-size: 2.2rem;
+  }
+  
+  .contatti-cta h2 {
+    font-size: 3rem;
+  }
+  
+  .contatti-cta p {
+    font-size: 1.4rem;
+  }
+}
+
 @media (max-width: 768px) {
   .contatti-hero {
     min-height: 60vh;

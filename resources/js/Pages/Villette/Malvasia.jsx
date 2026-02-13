@@ -52,15 +52,15 @@ const Malvasia = () => {
 
   // Immagini galleria
   const images = [
-    "images/malvasia/01-thb.jpg",
-    "images/malvasia/02-thb.jpg",
-    "images/malvasia/03-thb.jpg",
-    "images/malvasia/04-thb.jpg",
-    "images/malvasia/05-thb.jpg",
-    "images/malvasia/06-thb.jpg",
-    "images/malvasia/07-thb.jpg",
-    "images/malvasia/08-thb.jpg",
-    "images/malvasia/09-thb.jpg",
+    "images/malvasia/01.jpg",
+    "images/malvasia/02.jpg",
+    "images/malvasia/03.jpg",
+    "images/malvasia/04.jpg",
+    "images/malvasia/05.jpg",
+    "images/malvasia/06.jpg",
+    "images/malvasia/07.jpg",
+    "images/malvasia/08.jpg",
+    "images/malvasia/09.jpg",
   ];
 
   // Configurazione dinamica per la villetta
@@ -364,7 +364,7 @@ const Malvasia = () => {
       {/* HERO */}
       <section
         className="section-hero"
-        style={{ backgroundImage: "url('images/malvasia.jpg')" }}
+        style={{ backgroundImage: "url('images/malvasia/03.jpg')" }}
       >
         <div className="villetta-hero-overlay"></div>
         <div className="villetta-hero-content text-center">

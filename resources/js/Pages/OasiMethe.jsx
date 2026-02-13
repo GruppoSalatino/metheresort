@@ -44,54 +44,48 @@ const OasiPage = () => {
     },
     {
       id: 3,
-      category: 'giardino',
-      url: '/images/giardino/DSC_9658.jpg',
-      cols: 1
-    },
-    {
-      id: 4,
       category: 'piscina',
       url: '/images/home/home-1-thb.jpg', 
       cols: 1
     },
     {
-      id: 5,
+      id: 4,
       category: 'piscina',
       url: '/images/piscina/DSC_7995.jpg', 
       cols: 1
     },
     {
-      id: 6,
+      id: 5,
       category: 'piscina',
       url: '/images/piscina/DSC_8231.jpeg', 
       cols: 1
     },
     {
-      id: 7,
+      id: 6,
       category: 'piscina',
       url: '/images/piscina/DSC_9621.jpeg', 
       cols: 1
     },
     {
-      id: 8,
+      id: 7,
       category: 'piscina',
       url: '/images/piscina/DSC_9622.jpeg', 
       cols: 1
     },
     {
-      id: 9,
+      id: 8,
       category: 'piscina',
       url: '/images/piscina/DSC_9623.jpeg', 
       cols: 1
     },
     {
-      id: 10,
+      id: 9,
       category: 'piscina',
       url: '/images/piscina/DSC_9624.jpeg', 
       cols: 1
     },
     {
-      id: 11,
+      id: 10,
       category: 'piscina',
       url: '/images/piscina/DSC_9620.jpg', 
       cols: 1

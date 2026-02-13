@@ -51,18 +51,18 @@ const Negroamaro = () => {
 
   // Immagini galleria
   const images = [
-    "/images/negroamaro/01-thb.jpg",
-    "/images/negroamaro/02-thb.jpg",
-    "/images/negroamaro/03-thb.jpg",
-    "/images/negroamaro/04-thb.jpg",
-    "/images/negroamaro/05-thb.jpg",
-    "/images/negroamaro/06-thb.jpg",
-    "/images/negroamaro/07-thb.jpg",
-    "/images/negroamaro/08-thb.jpg",
-    "/images/negroamaro/09-thb.jpg",
-    "/images/negroamaro/10-thb.jpg",
-    "/images/negroamaro/11-thb.jpg",
-    "/images/negroamaro/12-thb.jpg",
+    "/images/negroamaro/01.jpg",
+    "/images/negroamaro/02.jpg",
+    "/images/negroamaro/03.jpg",
+    "/images/negroamaro/04.jpg",
+    "/images/negroamaro/05.jpg",
+    "/images/negroamaro/06.jpg",
+    "/images/negroamaro/07.jpg",
+    "/images/negroamaro/08.jpg",
+    "/images/negroamaro/09.jpg",
+    "/images/negroamaro/10.jpg",
+    "/images/negroamaro/11.jpg",
+    "/images/negroamaro/12.jpg",
   ];
 
   // Configurazione dinamica per la villetta
@@ -360,7 +360,7 @@ const Negroamaro = () => {
       {/* HERO */}
       <section
         className="section-hero"
-        style={{ backgroundImage: "url('/images/negroamaro.jpg')" }}
+        style={{ backgroundImage: "url('/images/negroamaro/02.jpg')" }}
       >
         <div className="villetta-hero-overlay"></div>
         <div className="villetta-hero-content text-center">

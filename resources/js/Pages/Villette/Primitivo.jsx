@@ -51,22 +51,22 @@ const Primitivo = () => {
 
   // Immagini galleria
   const images = [
-    "/images/primitivo/01-thb.jpg",
-    "/images/primitivo/02-thb.jpg",
-    "/images/primitivo/03-thb.jpg",
-    "/images/primitivo/04-thb.jpg",
-    "/images/primitivo/05-thb.jpg",
-    "/images/primitivo/06-thb.jpg",
-    "/images/primitivo/07-thb.jpg",
-    "/images/primitivo/08-thb.jpg",
-    "/images/primitivo/09-thb.jpg",
-    "/images/primitivo/10-thb.jpg",
-    "/images/primitivo/11-thb.jpg",
-    "/images/primitivo/12-thb.jpg",
-    "/images/primitivo/13-thb.jpg",
-    "/images/primitivo/14-thb.jpg",
-    "/images/primitivo/15-thb.jpg",
-    "/images/primitivo/16-thb.jpg",
+    "/images/primitivo/01.jpg",
+    "/images/primitivo/02.jpg",
+    "/images/primitivo/03.jpg",
+    "/images/primitivo/04.jpg",
+    "/images/primitivo/05.jpg",
+    "/images/primitivo/06.jpg",
+    "/images/primitivo/07.jpg",
+    "/images/primitivo/08.jpg",
+    "/images/primitivo/09.jpg",
+    "/images/primitivo/10.jpg",
+    "/images/primitivo/11.jpg",
+    "/images/primitivo/12.jpg",
+    "/images/primitivo/13.jpg",
+    "/images/primitivo/14.jpg",
+    "/images/primitivo/15.jpg",
+    "/images/primitivo/16.jpg",
   ];
 
   // Configurazione dinamica per la villetta
@@ -363,7 +363,7 @@ const Primitivo = () => {
       {/* HERO */}
       <section
         className="section-hero"
-        style={{ backgroundImage: "url('/images/primitivo/07-thb.jpg')" }}
+        style={{ backgroundImage: "url('/images/primitivo/07-thb-2.jpg')" }}
       >
         <div className="villetta-hero-overlay"></div>
         <div className="villetta-hero-content text-center">

@@ -56,7 +56,7 @@ const ResortSpa = () => {
       title: "Treatment Area",
     },
     {
-      src: "/images/spa/DSC_8166.jpeg",
+      src: "/images/spa/DSC_8166.jpg",
       alt: "welness_area",
       title: "Wellness Area",
     }

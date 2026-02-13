@@ -51,17 +51,17 @@ const Minutolo = () => {
 
   // Immagini galleria
   const images = [
-    "/images/minutolo/01-thb.jpg",
-    "/images/minutolo/02-thb.jpg",
-    "/images/minutolo/03-thb.jpg",
-    "/images/minutolo/04-thb.jpg",
-    "/images/minutolo/05-thb.jpg",
-    "/images/minutolo/06-thb.jpg",
-    "/images/minutolo/07-thb.jpg",
-    "/images/minutolo/08-thb.jpg",
-    "/images/minutolo/09-thb.jpg",
-    "/images/minutolo/10-thb.jpg",
-    "/images/minutolo/11-thb.jpg",
+    "/images/minutolo/01.jpg",
+    "/images/minutolo/02.jpg",
+    "/images/minutolo/03.jpg",
+    "/images/minutolo/04.jpg",
+    "/images/minutolo/05.jpg",
+    "/images/minutolo/06.jpg",
+    "/images/minutolo/07.jpg",
+    "/images/minutolo/08.jpg",
+    "/images/minutolo/09.jpg",
+    "/images/minutolo/10.jpg",
+    "/images/minutolo/11.jpg",
   ];
 
   // Configurazione dinamica per la villetta

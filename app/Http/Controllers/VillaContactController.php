@@ -119,14 +119,16 @@ class VillaContactController extends Controller
         return $messages[$locale] ?? $messages['it'];
     }
 
-    // Invia richiesta per villetta
+    /**
+     * Invia richiesta per villetta - VERSIONE SENZA LOOP
+    */
     public function sendVillaInquiry(Request $request, $villa = null)
     {
         // Determina lingua
         $locale = $request->input('lingua', 'it');
         $messages = $this->getResponseMessages($locale);
 
-        // Rate limiting
+        // Rate limiting - protezione da spam
         $ip = $request->ip();
         $rateLimitKey = 'villa_inquiry_' . $ip;
         
@@ -143,8 +145,6 @@ class VillaContactController extends Controller
             'villa_param' => $villa,
             'email' => $request->input('email'),
             'ip' => $ip,
-            'url' => $request->fullUrl(),
-            'method' => $request->method(),
             'locale' => $locale
         ]);
 
@@ -164,9 +164,8 @@ class VillaContactController extends Controller
 
         // Sanitizzazione del messaggio
         $cleanMessage = strip_tags($request->messaggio ?? $request->message ?? '');
-        $cleanMessage = htmlspecialchars($cleanMessage, ENT_QUOTES, 'UTF-8');
 
-        // Validazione - supporta sia campi italiani che inglesi
+        // Validazione
         $validator = Validator::make($request->all(), [
             'nome' => 'required_without:name|string|max:100',
             'name' => 'required_without:nome|string|max:100',
@@ -217,7 +216,7 @@ class VillaContactController extends Controller
             $checkout = $request->data_fine ?? $request->check_out;
             $messaggio = $request->messaggio ?? $request->message;
 
-            // Salva nel database
+            // Salva nel database - DISATTIVANDO GLI EVENTI
             $inquiryData = [
                 'villa_name' => $villaConfig['name'],
                 'villa_slug' => $villaSlug,
@@ -237,17 +236,20 @@ class VillaContactController extends Controller
                     'form_subject' => $request->input('subject', 'Richiesta informazioni'),
                     'referrer' => $request->headers->get('referer'),
                     'browser' => $this->getBrowserInfo($request->userAgent()),
-                    'raw_data_received' => $request->except(['messaggio', 'message', 'privacy'])
+                    'emails_sent' => [], // Array per tracciare email inviate
+                    'created_at' => now()->toIso8601String()
                 ]
             ];
             
-            $inquiry = VillaInquiry::create($inquiryData);
+            // CREAZIONE SENZA EVENTI - previene qualsiasi observer/listener
+            $inquiry = VillaInquiry::withoutEvents(function () use ($inquiryData) {
+                return VillaInquiry::create($inquiryData);
+            });
 
             Log::info('Inquiry salvato nel DB', [
                 'id' => $inquiry->id,
                 'villa' => $villaSlug,
-                'email' => $request->email,
-                'locale' => $locale
+                'email' => $request->email
             ]);
 
             // Variabili per tracciare stato invio email
@@ -258,66 +260,90 @@ class VillaContactController extends Controller
                 'notification_error' => null
             ];
 
-            // 1. Invia email di conferma all'utente (NELLA LINGUA DEL CLIENTE)
+            // UNICO TENTATIVO DI INVIO - senza retry automatici
+            // Se fallisce, non riprova automaticamente per evitare loop
+            
+            // 1. Email di conferma all'utente (SOLO UN TENTATIVO)
             try {
                 $confirmationMail = new VillaInquiryConfirmation($inquiry, $villaConfig, $locale);
                 
-                $result = $this->sendEmailSafely($request->email, $confirmationMail, 'conferma');
+                // Imposta timeout basso per evitare blocchi
+                $originalTimeout = ini_get('default_socket_timeout');
+                ini_set('default_socket_timeout', 15);
                 
-                if ($result['success']) {
-                    $emailStatus['confirmation_sent'] = true;
-                    Log::info('Email conferma inviata', [
-                        'to' => $request->email,
-                        'inquiry_id' => $inquiry->id,
-                        'locale' => $locale
-                    ]);
-                } else {
-                    $emailStatus['confirmation_error'] = $result['error'];
-                }
+                Mail::to($request->email)->send($confirmationMail);
+                
+                ini_set('default_socket_timeout', $originalTimeout);
+                
+                $emailStatus['confirmation_sent'] = true;
+                
+                // Registra l'invio nei metadata (SENZA ri-salvare il modello con events)
+                $this->markEmailAsSentWithoutEvents($inquiry, 'confirmation');
+                
+                Log::info('Email conferma inviata', [
+                    'to' => $request->email,
+                    'inquiry_id' => $inquiry->id
+                ]);
                 
             } catch (\Exception $e) {
+                // Ripristina timeout in caso di errore
+                if (isset($originalTimeout)) {
+                    ini_set('default_socket_timeout', $originalTimeout);
+                }
+                
                 $emailStatus['confirmation_error'] = $e->getMessage();
-                Log::error('Errore invio email conferma', [
+                
+                Log::error('Errore invio email conferma (singolo tentativo)', [
                     'error' => $e->getMessage(),
                     'to' => $request->email,
-                    'inquiry_id' => $inquiry->id,
-                    'locale' => $locale
+                    'inquiry_id' => $inquiry->id
                 ]);
             }
 
-            // 2. Invia email di notifica all'amministratore (IN ITALIANO)
+            // 2. Email di notifica all'amministratore (SOLO UN TENTATIVO)
             try {
                 $notificationMail = new VillaInquiryNotification($inquiry, $villaConfig, 'it');
                 
-                $result = $this->sendEmailSafely($villaConfig['admin_email'], $notificationMail, 'notifica');
+                // Imposta timeout basso per evitare blocchi
+                $originalTimeout = ini_get('default_socket_timeout');
+                ini_set('default_socket_timeout', 15);
                 
-                if ($result['success']) {
-                    $emailStatus['notification_sent'] = true;
-                    Log::info('Email notifica inviata', [
-                        'to' => $villaConfig['admin_email'],
-                        'inquiry_id' => $inquiry->id
-                    ]);
-                } else {
-                    $emailStatus['notification_error'] = $result['error'];
-                }
+                Mail::to($villaConfig['admin_email'])->send($notificationMail);
+                
+                ini_set('default_socket_timeout', $originalTimeout);
+                
+                $emailStatus['notification_sent'] = true;
+                
+                // Registra l'invio nei metadata (SENZA ri-salvare il modello con events)
+                $this->markEmailAsSentWithoutEvents($inquiry, 'notification');
+                
+                Log::info('Email notifica inviata', [
+                    'to' => $villaConfig['admin_email'],
+                    'inquiry_id' => $inquiry->id
+                ]);
                 
             } catch (\Exception $e) {
+                // Ripristina timeout in caso di errore
+                if (isset($originalTimeout)) {
+                    ini_set('default_socket_timeout', $originalTimeout);
+                }
+                
                 $emailStatus['notification_error'] = $e->getMessage();
-                Log::error('Errore invio email notifica', [
+                
+                Log::error('Errore invio email notifica (singolo tentativo)', [
                     'error' => $e->getMessage(),
                     'to' => $villaConfig['admin_email'],
                     'inquiry_id' => $inquiry->id
                 ]);
             }
 
-            // Determina messaggio di risposta
+            // Determina messaggio di risposta in base allo stato email
             $message = $this->getResponseMessage($emailStatus, $locale);
 
             return response()->json([
                 'success' => true,
                 'message' => $message,
-                'inquiry_id' => $inquiry->id,
-                'email_status' => $emailStatus
+                'inquiry_id' => $inquiry->id
             ], 200);
             
         } catch (\Exception $e) {
@@ -330,9 +356,34 @@ class VillaContactController extends Controller
             
             return response()->json([
                 'success' => false,
-                'message' => $messages['internal_error'],
-                'support_id' => 'ERR-' . time()
+                'message' => $messages['internal_error']
             ], 500);
+        }
+    }
+
+    /**
+     * Marca email come inviata SENZA attivare eventi
+    */
+    private function markEmailAsSentWithoutEvents($inquiry, $type)
+    {
+        try {
+            $metadata = $inquiry->metadata ?? [];
+            $metadata['emails_sent'] = $metadata['emails_sent'] ?? [];
+            $metadata['emails_sent'][$type] = now()->toIso8601String();
+            $metadata['email_sent_count'] = ($metadata['email_sent_count'] ?? 0) + 1;
+            
+            // Aggiorna direttamente senza eventi
+            VillaInquiry::withoutEvents(function () use ($inquiry, $metadata) {
+                VillaInquiry::where('id', $inquiry->id)
+                    ->update(['metadata' => $metadata]);
+            });
+            
+        } catch (\Exception $e) {
+            Log::warning('Errore nel marcare email come inviata', [
+                'inquiry_id' => $inquiry->id,
+                'type' => $type,
+                'error' => $e->getMessage()
+            ]);
         }
     }
     
@@ -536,7 +587,16 @@ class VillaContactController extends Controller
         $inquiry = VillaInquiry::withTrashed()->findOrFail($id);
         
         if ($inquiry->status === 'new') {
-            $inquiry->update(['status' => 'read']);
+            // Aggiorna direttamente senza caricare il modello
+            VillaInquiry::withoutEvents(function () use ($id) {
+                VillaInquiry::where('id', $id)->update([
+                    'status' => 'read',
+                    'updated_at' => now() // Se vuoi aggiornare il timestamp
+                ]);
+            });
+            
+            // Ricarica il modello con i dati aggiornati
+            $inquiry->refresh();
         }
         
         return response()->json([
