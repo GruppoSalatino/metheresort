@@ -347,6 +347,11 @@ const DashboardAdmin = () => {
         }
     };
 
+    const exportInquiriesCSV = () => {
+        const params = new URLSearchParams(inquiryFilters);
+        window.open(`/admin/villa-inquiries/export?${params}`, '_blank');
+    };
+
     const getStatusBadge = (status) => {
         const colors = {
             'new': 'bg-primary',
@@ -3458,6 +3463,21 @@ const DashboardAdmin = () => {
                                     <h5 className="mb-0">
                                         Richieste Villette ({inquiriesPagination.total || 0})
                                     </h5>
+                                    <div className="d-flex gap-2">
+                                        <button
+                                            className="btn btn-success btn-sm"
+                                            onClick={exportInquiriesCSV}
+                                            disabled={inquiriesLoading}
+                                        >
+                                            <i className="bi bi-download me-1"></i>
+                                            Esporta CSV
+                                        </button>
+                                        {inquiriesLoading && (
+                                            <div className="spinner-border spinner-border-sm text-primary" role="status">
+                                                <span className="visually-hidden">Caricamento...</span>
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                                 <div className="card-body p-0">
                                     {villaInquiries.length === 0 ? (
@@ -3536,11 +3556,11 @@ const DashboardAdmin = () => {
                                                                         <i className="bi bi-eye"></i>
                                                                     </button>
                                                                     <a
-                                                                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(selectedInquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta per la Villetta ${selectedInquiry.villa_name}`)}&body=${encodeURIComponent(`Ciao ${selectedInquiry.name} ${selectedInquiry.surname},\n\nGrazie per la tua richiesta di informazioni per la Villetta ${selectedInquiry.villa_name}.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
-                                                                        className="btn btn-sm btn-success"
+                                                                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(inquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta per la Villetta ${inquiry.villa_name}`)}&body=${encodeURIComponent(`Ciao ${inquiry.name} ${inquiry.surname},\n\nGrazie per la tua richiesta di informazioni per la Villetta ${inquiry.villa_name}.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
+                                                                        className="btn btn-sm btn-outline-success"
                                                                         target="_blank"
                                                                         rel="noopener noreferrer"
-                                                                        title="Rispondi"
+                                                                        title="Rispondi via Email"
                                                                     >
                                                                         <i className="bi bi-reply"></i>
                                                                     </a>
