@@ -3188,7 +3188,7 @@ const DashboardAdmin = () => {
                         </div>
                     )}
 
-                    {/* Settings Tab */}
+                                        {/* Settings Tab */}
                     {activeTab === "settings" && (
                         <div className="container-fluid px-0 px-md-2 px-lg-3">
                             <div className="row g-3 g-md-4">
@@ -3208,7 +3208,89 @@ const DashboardAdmin = () => {
                                         
                                         <div className="card-body p-3 p-md-4">
                                             <form onSubmit={handleSaveSettings}>
-                                                {/* ... mantieni il tuo codice esistente per le impostazioni ... */}
+                                                <div className="row g-3 g-md-4">
+                                                    <div className="col-12 col-md-6">
+                                                        <label className="form-label fw-medium">Nome del Sito</label>
+                                                        <input
+                                                            type="text"
+                                                            className="form-control"
+                                                            value={settings.siteName}
+                                                            onChange={(e) => handleSettingChange('siteName', e.target.value)}
+                                                            disabled={isLoading}
+                                                            placeholder="Inserisci il nome del sito"
+                                                        />
+                                                        <small className="text-muted">Questo nome apparirà nell'header della dashboard</small>
+                                                    </div>
+                                                    
+                                                    <div className="col-12 col-md-6">
+                                                        <label className="form-label fw-medium">Email Amministratore</label>
+                                                        <input
+                                                            type="email"
+                                                            className="form-control"
+                                                            value={settings.adminEmail}
+                                                            onChange={(e) => handleSettingChange('adminEmail', e.target.value)}
+                                                            disabled={isLoading}
+                                                            placeholder="admin@esempio.com"
+                                                        />
+                                                        <small className="text-muted">Email principale per le notifiche di sistema</small>
+                                                    </div>
+                                                    
+                                                    <div className="col-12 col-md-6">
+                                                        <label className="form-label fw-medium">Fuso Orario</label>
+                                                        <select
+                                                            className="form-select"
+                                                            value={settings.timezone}
+                                                            onChange={(e) => handleSettingChange('timezone', e.target.value)}
+                                                            disabled={isLoading}
+                                                        >
+                                                            <option value="Europe/Rome">Europa/Roma (UTC+1)</option>
+                                                            <option value="Europe/London">Europa/Londra (UTC+0)</option>
+                                                            <option value="Europe/Paris">Europa/Parigi (UTC+1)</option>
+                                                            <option value="America/New_York">America/New York (UTC-5)</option>
+                                                            <option value="America/Chicago">America/Chicago (UTC-6)</option>
+                                                            <option value="America/Denver">America/Denver (UTC-7)</option>
+                                                            <option value="America/Los_Angeles">America/Los Angeles (UTC-8)</option>
+                                                            <option value="Asia/Tokyo">Asia/Tokyo (UTC+9)</option>
+                                                        </select>
+                                                        <small className="text-muted">Imposta il fuso orario per le date degli eventi</small>
+                                                    </div>
+                                                    
+                                                    <div className="col-12 col-md-6">
+                                                        <label className="form-label fw-medium">Elementi per Pagina</label>
+                                                        <select
+                                                            className="form-select"
+                                                            value={settings.itemsPerPage}
+                                                            onChange={(e) => handleSettingChange('itemsPerPage', parseInt(e.target.value))}
+                                                            disabled={isLoading}
+                                                        >
+                                                            <option value="10">10 elementi</option>
+                                                            <option value="20">20 elementi</option>
+                                                            <option value="50">50 elementi</option>
+                                                            <option value="100">100 elementi</option>
+                                                        </select>
+                                                        <small className="text-muted">Numero di elementi da mostrare nelle tabelle</small>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div className="d-flex justify-content-end mt-4 pt-3 border-top">
+                                                    <button
+                                                        type="submit"
+                                                        className="btn btn-primary px-4 py-2"
+                                                        disabled={isLoading}
+                                                    >
+                                                        {isLoading ? (
+                                                            <>
+                                                                <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                                                Salvataggio...
+                                                            </>
+                                                        ) : (
+                                                            <>
+                                                                <i className="bi bi-check2-circle me-2"></i>
+                                                                Salva Impostazioni
+                                                            </>
+                                                        )}
+                                                    </button>
+                                                </div>
                                             </form>
                                         </div>
                                     </div>
