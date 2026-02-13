@@ -3537,7 +3537,7 @@ const DashboardAdmin = () => {
                                                                     </button>
                                                                     <a
                                                                         href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(inquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta per la Villetta ${inquiry.villa_name}`)}&body=${encodeURIComponent(`Ciao ${inquiry.name} ${inquiry.surname},\n\nGrazie per la tua richiesta di informazioni per la Villetta ${inquiry.villa_name}.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
-                                                                        className="btn btn-sm btn-outline-success"
+                                                                        className="btn btn-sm btn-success"
                                                                         target="_blank"
                                                                         rel="noopener noreferrer"
                                                                         title="Rispondi via Email"
