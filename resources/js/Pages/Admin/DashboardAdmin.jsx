@@ -1623,10 +1623,11 @@ const DashboardAdmin = () => {
                                         </button>
                                         <div className="d-flex gap-2">
                                             <a
-                                                href={`mailto:${selectedInquiry.email}?subject=Risposta alla tua richiesta per la Villetta ${selectedInquiry.villa_name}&body=Ciao ${selectedInquiry.name},%0D%0A%0D%0AGrazie per la tua richiesta di informazioni per la Villetta ${selectedInquiry.villa_name}.`}
+                                                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(selectedInquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta per la Villetta ${selectedInquiry.villa_name}`)}&body=${encodeURIComponent(`Ciao ${selectedInquiry.name} ${selectedInquiry.surname},\n\nGrazie per la tua richiesta di informazioni per la Villetta ${selectedInquiry.villa_name}.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
                                                 className="btn btn-primary"
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                title="Apri in Gmail"
                                             >
                                                 <i className="bi bi-reply me-2"></i>
                                                 Rispondi via Email
@@ -2870,17 +2871,471 @@ const DashboardAdmin = () => {
                                 </div>
                             </div>
 
-                            {/* Modal Eventi (mantieni il tuo codice esistente) */}
+                            {/* Modal Eventi - Creazione/Modifica */}
                             {showEventModal && (
                                 <div className="modal-overlay show" onClick={(e) => e.target === e.currentTarget && setShowEventModal(false)}>
-                                    {/* ... mantieni il tuo codice esistente per il modal eventi ... */}
+                                    <div className="modal-wrapper">
+                                        <div className="modal-dialog modal-lg modal-dialog-centered">
+                                            <div className="modal-content border-0 shadow-lg rounded-4">
+                                                <div className="modal-header position-sticky top-0 bg-white z-3 border-bottom rounded-top-4 px-4 py-3">
+                                                    <div className="d-flex align-items-center gap-3">
+                                                        <div className="icon-container bg-primary bg-opacity-10 p-3 rounded-3">
+                                                            <i className="bi bi-calendar-event text-primary fs-4"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h2 className="modal-title fs-5 fw-bold mb-0">
+                                                                {editingEvent ? 'Modifica Evento' : 'Nuovo Evento'}
+                                                            </h2>
+                                                            <p className="modal-subtitle text-muted mb-0 small">
+                                                                {editingEvent ? 'Modifica i dettagli dell\'evento esistente' : 'Crea un nuovo evento nel calendario'}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <button 
+                                                        type="button" 
+                                                        className="btn-close"
+                                                        onClick={() => setShowEventModal(false)}
+                                                        disabled={isLoading}
+                                                        aria-label="Chiudi"
+                                                    ></button>
+                                                </div>
+
+                                                <form onSubmit={handleSaveEvent}>
+                                                    <div className="modal-body px-4 py-4" style={{ maxHeight: '70vh', overflowY: 'auto' }}>
+                                                        <div className="row g-4">
+                                                            {/* Titolo */}
+                                                            <div className="col-12">
+                                                                <label className="form-label fw-medium">
+                                                                    Titolo <span className="text-danger">*</span>
+                                                                </label>
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-control form-control-lg"
+                                                                    value={eventForm.title}
+                                                                    onChange={(e) => handleEventChange('title', e.target.value)}
+                                                                    placeholder="Inserisci il titolo dell'evento"
+                                                                    disabled={isLoading}
+                                                                    required
+                                                                />
+                                                            </div>
+
+                                                            {/* Descrizione */}
+                                                            <div className="col-12">
+                                                                <label className="form-label fw-medium">
+                                                                    Descrizione <span className="text-danger">*</span>
+                                                                </label>
+                                                                <textarea
+                                                                    className="form-control"
+                                                                    rows="4"
+                                                                    value={eventForm.description}
+                                                                    onChange={(e) => handleEventChange('description', e.target.value)}
+                                                                    placeholder="Descrivi l'evento..."
+                                                                    disabled={isLoading}
+                                                                    required
+                                                                ></textarea>
+                                                            </div>
+
+                                                            {/* Data e Ora */}
+                                                            <div className="col-md-6">
+                                                                <label className="form-label fw-medium">
+                                                                    Data <span className="text-danger">*</span>
+                                                                </label>
+                                                                <input
+                                                                    type="date"
+                                                                    className="form-control"
+                                                                    value={eventForm.date}
+                                                                    onChange={(e) => handleEventChange('date', e.target.value)}
+                                                                    disabled={isLoading}
+                                                                    required
+                                                                />
+                                                            </div>
+
+                                                            <div className="col-md-6">
+                                                                <label className="form-label fw-medium">
+                                                                    Ora <span className="text-danger">*</span>
+                                                                </label>
+                                                                <input
+                                                                    type="time"
+                                                                    className="form-control"
+                                                                    value={eventForm.time}
+                                                                    onChange={(e) => handleEventChange('time', e.target.value)}
+                                                                    disabled={isLoading}
+                                                                    required
+                                                                />
+                                                            </div>
+
+                                                            {/* Location */}
+                                                            <div className="col-12">
+                                                                <label className="form-label fw-medium">
+                                                                    Location <span className="text-danger">*</span>
+                                                                </label>
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-control"
+                                                                    value={eventForm.location}
+                                                                    onChange={(e) => handleEventChange('location', e.target.value)}
+                                                                    placeholder="Inserisci la location dell'evento"
+                                                                    disabled={isLoading}
+                                                                    required
+                                                                />
+                                                            </div>
+
+                                                            {/* Tipo e Stato */}
+                                                            <div className="col-md-6">
+                                                                <label className="form-label fw-medium">Tipo Evento</label>
+                                                                <select
+                                                                    className="form-select"
+                                                                    value={eventForm.type}
+                                                                    onChange={(e) => handleEventChange('type', e.target.value)}
+                                                                    disabled={isLoading}
+                                                                >
+                                                                    <option value="concerto">Concerto</option>
+                                                                    <option value="aperitivo">Aperitivo</option>
+                                                                    <option value="cena">Cena</option>
+                                                                    <option value="osservazione_stelle">Stelle in Vigna</option>
+                                                                    <option value="festa">Festa</option>
+                                                                    <option value="decorazioni">Decorazioni</option>
+                                                                    <option value="matrimonio">Matrimonio</option>
+                                                                    <option value="altro">Altro</option>
+                                                                </select>
+                                                            </div>
+
+                                                            <div className="col-md-6">
+                                                                <label className="form-label fw-medium">Stato</label>
+                                                                <select
+                                                                    className="form-select"
+                                                                    value={eventForm.status}
+                                                                    onChange={(e) => handleEventChange('status', e.target.value)}
+                                                                    disabled={isLoading}
+                                                                >
+                                                                    <option value="bozza">Bozza</option>
+                                                                    <option value="pubblicato">Pubblicato</option>
+                                                                    <option value="cancellato">Cancellato</option>
+                                                                    <option value="in_arrivo">In Arrivo</option>
+                                                                </select>
+                                                            </div>
+
+                                                            {/* Partecipanti e Prezzo */}
+                                                            <div className="col-md-6">
+                                                                <label className="form-label fw-medium">Max Partecipanti</label>
+                                                                <input
+                                                                    type="number"
+                                                                    className="form-control"
+                                                                    value={eventForm.max_attendees}
+                                                                    onChange={(e) => handleEventChange('max_attendees', e.target.value)}
+                                                                    min="1"
+                                                                    step="1"
+                                                                    disabled={isLoading}
+                                                                />
+                                                            </div>
+
+                                                            <div className="col-md-6">
+                                                                <label className="form-label fw-medium">Prezzo (€)</label>
+                                                                <input
+                                                                    type="number"
+                                                                    className="form-control"
+                                                                    value={eventForm.price}
+                                                                    onChange={(e) => handleEventChange('price', e.target.value)}
+                                                                    min="0"
+                                                                    step="0.01"
+                                                                    disabled={isLoading}
+                                                                />
+                                                            </div>
+
+                                                            {/* Checkboxes */}
+                                                            <div className="col-12">
+                                                                <div className="d-flex gap-4">
+                                                                    <div className="form-check">
+                                                                        <input
+                                                                            type="checkbox"
+                                                                            className="form-check-input"
+                                                                            id="isFeatured"
+                                                                            checked={eventForm.is_featured}
+                                                                            onChange={(e) => handleEventChange('is_featured', e.target.checked)}
+                                                                            disabled={isLoading}
+                                                                        />
+                                                                        <label className="form-check-label" htmlFor="isFeatured">
+                                                                            <i className="bi bi-star-fill text-warning me-1"></i>
+                                                                            In Evidenza
+                                                                        </label>
+                                                                    </div>
+                                                                    
+                                                                    <div className="form-check">
+                                                                        <input
+                                                                            type="checkbox"
+                                                                            className="form-check-input"
+                                                                            id="createPoster"
+                                                                            checked={eventForm.create_poster}
+                                                                            onChange={(e) => handleEventChange('create_poster', e.target.checked)}
+                                                                            disabled={isLoading}
+                                                                        />
+                                                                        <label className="form-check-label" htmlFor="createPoster">
+                                                                            <i className="bi bi-image me-1"></i>
+                                                                            Crea Poster Automaticamente
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            {/* Upload Immagine */}
+                                                            <div className="col-12">
+                                                                <label className="form-label fw-medium">Immagine Evento</label>
+                                                                <div className="image-upload-container">
+                                                                    {imagePreview ? (
+                                                                        <div className="image-preview-wrapper position-relative">
+                                                                            <img 
+                                                                                src={imagePreview} 
+                                                                                alt="Preview"
+                                                                                className="img-fluid rounded-3 mb-2"
+                                                                                style={{ maxHeight: '200px', width: 'auto' }}
+                                                                            />
+                                                                            <button
+                                                                                type="button"
+                                                                                className="btn btn-sm btn-danger position-absolute top-0 end-0 m-2"
+                                                                                onClick={handleRemoveImage}
+                                                                                disabled={isLoading}
+                                                                            >
+                                                                                <i className="bi bi-x-lg"></i>
+                                                                            </button>
+                                                                        </div>
+                                                                    ) : (
+                                                                        <div 
+                                                                            className="upload-area border rounded-3 p-4 text-center"
+                                                                            onClick={() => document.getElementById('eventImageUpload').click()}
+                                                                            style={{ cursor: 'pointer' }}
+                                                                        >
+                                                                            <i className="bi bi-cloud-upload display-4 text-muted"></i>
+                                                                            <p className="mt-2 mb-0">Clicca per caricare un'immagine</p>
+                                                                            <small className="text-muted">JPG, PNG, GIF, WebP (max 5MB)</small>
+                                                                        </div>
+                                                                    )}
+                                                                    <input
+                                                                        type="file"
+                                                                        id="eventImageUpload"
+                                                                        accept="image/jpeg,image/png,image/gif,image/webp"
+                                                                        onChange={handleImageChange}
+                                                                        style={{ display: 'none' }}
+                                                                        disabled={isLoading}
+                                                                    />
+                                                                </div>
+                                                            </div>
+
+                                                            {/* Poster esistente */}
+                                                            {!editingEvent && !imagePreview && (
+                                                                <div className="col-12">
+                                                                    <label className="form-label fw-medium">Oppure seleziona un poster esistente</label>
+                                                                    <select
+                                                                        className="form-select"
+                                                                        value={eventForm.poster_id || ''}
+                                                                        onChange={(e) => handleEventChange('poster_id', e.target.value)}
+                                                                        disabled={isLoading}
+                                                                    >
+                                                                        <option value="">Nessun poster</option>
+                                                                        {/* Qui puoi aggiungere la lista dei poster disponibili */}
+                                                                    </select>
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="modal-footer position-sticky bottom-0 bg-white z-3 border-top rounded-bottom-4 px-4 py-3">
+                                                        <div className="d-flex justify-content-end gap-2 w-100">
+                                                            <button
+                                                                type="button"
+                                                                className="btn btn-outline-secondary px-4"
+                                                                onClick={() => setShowEventModal(false)}
+                                                                disabled={isLoading}
+                                                            >
+                                                                Annulla
+                                                            </button>
+                                                            <button
+                                                                type="submit"
+                                                                className="btn btn-primary px-4"
+                                                                disabled={isLoading}
+                                                            >
+                                                                {isLoading ? (
+                                                                    <>
+                                                                        <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                                                        {editingEvent ? 'Aggiornamento...' : 'Creazione...'}
+                                                                    </>
+                                                                ) : (
+                                                                    <>
+                                                                        <i className={`bi ${editingEvent ? 'bi-check-lg' : 'bi-plus-circle'} me-2`}></i>
+                                                                        {editingEvent ? 'Aggiorna Evento' : 'Crea Evento'}
+                                                                    </>
+                                                                )}
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             )}
 
-                            {/* Modal Cestino Evento */}
+                            {/* Modal Cestino Eventi */}
                             {showTrashModal && (
                                 <div className="modal-overlay show" onClick={(e) => e.target === e.currentTarget && setShowTrashModal(false)}>
-                                    {/* ... mantieni il tuo codice esistente per il modal cestino ... */}
+                                    <div className="modal-wrapper">
+                                        <div className="modal-dialog modal-lg modal-dialog-centered">
+                                            <div className="modal-content border-0 shadow-lg rounded-4">
+                                                <div className="modal-header position-sticky top-0 bg-white z-3 border-bottom rounded-top-4 px-4 py-3">
+                                                    <div className="d-flex align-items-center gap-3">
+                                                        <div className="icon-container bg-danger bg-opacity-10 p-3 rounded-3">
+                                                            <i className="bi bi-trash text-danger fs-4"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h2 className="modal-title fs-5 fw-bold mb-0">
+                                                                Cestino Eventi
+                                                            </h2>
+                                                            <p className="modal-subtitle text-muted mb-0 small">
+                                                                {deletedEvents.length} {deletedEvents.length === 1 ? 'evento eliminato' : 'eventi eliminati'}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <button 
+                                                        type="button" 
+                                                        className="btn-close"
+                                                        onClick={() => setShowTrashModal(false)}
+                                                        disabled={isLoading}
+                                                        aria-label="Chiudi"
+                                                    ></button>
+                                                </div>
+
+                                                <div className="modal-body p-0">
+                                                    {deletedEvents.length === 0 ? (
+                                                        <div className="text-center py-5">
+                                                            <i className="bi bi-trash display-4 text-muted mb-3"></i>
+                                                            <p className="text-muted mb-0">Il cestino è vuoto</p>
+                                                        </div>
+                                                    ) : (
+                                                        <>
+                                                            <div className="table-responsive">
+                                                                <table className="table table-hover mb-0">
+                                                                    <thead className="table-light">
+                                                                        <tr>
+                                                                            <th className="ps-4">Evento</th>
+                                                                            <th>Data</th>
+                                                                            <th>Eliminato il</th>
+                                                                            <th className="pe-4 text-end">Azioni</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        {deletedEvents.map((event) => (
+                                                                            <tr key={event.id}>
+                                                                                <td className="ps-4">
+                                                                                    <div className="d-flex align-items-center">
+                                                                                        {event.image_url || event.poster_url ? (
+                                                                                            <img 
+                                                                                                src={event.image_url || event.poster_url}
+                                                                                                alt={event.title}
+                                                                                                className="rounded me-3"
+                                                                                                style={{ width: '40px', height: '40px', objectFit: 'cover' }}
+                                                                                                onError={(e) => {
+                                                                                                    e.target.onerror = null;
+                                                                                                    e.target.style.display = 'none';
+                                                                                                    e.target.parentElement.innerHTML += `
+                                                                                                        <div class="bg-light rounded me-3 d-flex align-items-center justify-content-center" 
+                                                                                                            style="width: 40px; height: 40px;">
+                                                                                                            <i class="bi bi-calendar-event text-muted"></i>
+                                                                                                        </div>
+                                                                                                    `;
+                                                                                                }}
+                                                                                            />
+                                                                                        ) : (
+                                                                                            <div className="bg-light rounded me-3 d-flex align-items-center justify-content-center" 
+                                                                                                style={{ width: '40px', height: '40px' }}>
+                                                                                                <i className="bi bi-calendar-event text-muted"></i>
+                                                                                            </div>
+                                                                                        )}
+                                                                                        <div>
+                                                                                            <div className="fw-medium">{event.title}</div>
+                                                                                            <small className="text-muted">{event.type_label || event.type}</small>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </td>
+                                                                                <td>
+                                                                                    {event.date && (
+                                                                                        <>
+                                                                                            <div>{new Date(event.date).toLocaleDateString('it-IT')}</div>
+                                                                                            <small className="text-muted">{event.time}</small>
+                                                                                        </>
+                                                                                    )}
+                                                                                </td>
+                                                                                <td>
+                                                                                    {event.deleted_at && (
+                                                                                        <>
+                                                                                            <div>{new Date(event.deleted_at).toLocaleDateString('it-IT')}</div>
+                                                                                            <small className="text-muted">
+                                                                                                {new Date(event.deleted_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                                            </small>
+                                                                                        </>
+                                                                                    )}
+                                                                                </td>
+                                                                                <td className="pe-4 text-end">
+                                                                                    <div className="d-flex gap-2 justify-content-end">
+                                                                                        <button
+                                                                                            className="btn btn-sm btn-success"
+                                                                                            onClick={() => handleRestoreEvent(event.id)}
+                                                                                            disabled={isLoading}
+                                                                                            title="Ripristina evento"
+                                                                                        >
+                                                                                            <i className="bi bi-arrow-counterclockwise"></i>
+                                                                                            <span className="d-none d-md-inline ms-1">Ripristina</span>
+                                                                                        </button>
+                                                                                        <button
+                                                                                            className="btn btn-sm btn-outline-danger"
+                                                                                            onClick={() => handlePermanentDelete(event.id)}
+                                                                                            disabled={isLoading}
+                                                                                            title="Elimina definitivamente"
+                                                                                        >
+                                                                                            <i className="bi bi-trash"></i>
+                                                                                            <span className="d-none d-md-inline ms-1">Elimina</span>
+                                                                                        </button>
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                        ))}
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+
+                                                            <div className="card-footer bg-white border-top px-4 py-3">
+                                                                <div className="d-flex justify-content-between align-items-center">
+                                                                    <div className="text-muted small">
+                                                                        <i className="bi bi-info-circle me-1"></i>
+                                                                        Gli eventi nel cestino verranno eliminati definitivamente dopo 30 giorni
+                                                                    </div>
+                                                                    {deletedEvents.length > 0 && (
+                                                                        <button
+                                                                            className="btn btn-sm btn-outline-danger"
+                                                                            onClick={handleEmptyTrash}
+                                                                            disabled={isLoading}
+                                                                        >
+                                                                            <i className="bi bi-trash3 me-2"></i>
+                                                                            Svuota Cestino
+                                                                        </button>
+                                                                    )}
+                                                                </div>
+                                                            </div>
+                                                        </>
+                                                    )}
+                                                </div>
+
+                                                <div className="modal-footer border-top px-4 py-3">
+                                                    <button
+                                                        type="button"
+                                                        className="btn btn-secondary"
+                                                        onClick={() => setShowTrashModal(false)}
+                                                        disabled={isLoading}
+                                                    >
+                                                        Chiudi
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             )}
                         </>
@@ -3010,7 +3465,7 @@ const DashboardAdmin = () => {
                                     </h5>
                                     <div className="d-flex gap-2">
                                         <button
-                                            className="btn btn-outline-success btn-sm"
+                                            className="btn btn-success btn-sm"
                                             onClick={exportInquiriesCSV}
                                             disabled={inquiriesLoading}
                                         >
@@ -3102,7 +3557,7 @@ const DashboardAdmin = () => {
                                                                     </button>
                                                                     <a
                                                                         href={`mailto:${inquiry.email}?subject=Risposta alla tua richiesta per la Villetta ${inquiry.villa_name}`}
-                                                                        className="btn btn-sm btn-outline-success"
+                                                                        className="btn btn-sm btn-success"
                                                                         title="Rispondi"
                                                                     >
                                                                         <i className="bi bi-reply"></i>
@@ -3188,7 +3643,7 @@ const DashboardAdmin = () => {
                         </div>
                     )}
 
-                                        {/* Settings Tab */}
+                    {/* Settings Tab */}
                     {activeTab === "settings" && (
                         <div className="container-fluid px-0 px-md-2 px-lg-3">
                             <div className="row g-3 g-md-4">

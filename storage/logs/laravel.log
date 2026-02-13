@@ -58097,3 +58097,27 @@ Content-Transfer-Encoding: quoted-printable
 </body>
 </html>  
 [2026-02-13 09:54:09] production.INFO: Email notifica inviata {"to":"metheresort@gmail.com","inquiry_id":2} 
+[2026-02-13 11:36:49] production.INFO: Admin registrato e messo online {"admin_id":2,"name":"Admin","email":"metheres@admin.com","cache_key":"admin-online-2","timestamp":"2026-02-13T10:36:49.458472Z"} 
+[2026-02-13 11:36:51] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-13T10:36:51.074727Z"} 
+[2026-02-13 11:37:01] production.INFO: Evento spostato nel cestino {"event_id":"1","title":"Concerto"} 
+[2026-02-13 11:37:05] production.INFO: Evento ripristinato dal cestino {"event_id":"1","title":"Concerto"} 
+[2026-02-13 11:37:21] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-13T10:37:21.151933Z"} 
+[2026-02-13 11:37:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-13T10:37:43.763964Z"} 
+[2026-02-13 11:37:47] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-13T10:37:47.355395Z"} 
+[2026-02-13 11:37:58] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-13T10:37:58.867508Z"} 
+[2026-02-13 11:37:59] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-13T10:37:59.891843Z"} 
+[2026-02-13 11:38:28] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-13T10:38:28.877519Z"} 
+[2026-02-13 11:38:58] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-13T10:38:58.887347Z"} 
+[2026-02-13 11:38:59] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-13T10:38:59.293275Z"} 
+[2026-02-13 11:39:03] production.INFO: Creazione nuovo evento {"request":{"title":"Ciao","description":"drxtcfgvyhbjklmò,","status":"pubblicato","date":"2026-02-14","time":"20:00","location":"lizzano","type":"osservazione_stelle","max_attendees":"100","price":"20","is_featured":"0","create_poster":"0","poster_id":null,"image":{"Illuminate\\Http\\UploadedFile":"C:\\xampp\\tmp\\php1E3D.tmp"}},"files":true} 
+[2026-02-13 11:39:04] production.INFO: Evento pubblicato, impostato published_at {"published_at":"2026-02-13 11:39:04"} 
+[2026-02-13 11:39:04] production.INFO: Caricamento immagine evento {"original_name":"21-08-2025.jpeg","size":346784,"mime":"image/jpeg"} 
+[2026-02-13 11:39:04] production.INFO: Immagine salvata con successo {"file_name":"21-08-2025-698eff482c821.jpeg"} 
+[2026-02-13 11:39:04] production.INFO: Evento creato con successo {"event_id":2,"status":"pubblicato"} 
+[2026-02-13 11:39:04] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-13T10:39:04.920177Z"} 
+[2026-02-13 11:39:05] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-13T10:39:05.287355Z"} 
+[2026-02-13 11:39:05] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-13T10:39:05.932497Z"} 
+[2026-02-13 11:39:15] production.INFO: Caricamento pagina eventi pubblica {"today":"2026-02-13"} 
+[2026-02-13 11:39:15] production.INFO: Evento elaborato {"id":1,"title":"Concerto","status":"pubblicato","date":"2025-08-24","is_future":false,"has_image":true,"poster_id":null} 
+[2026-02-13 11:39:15] production.INFO: Evento elaborato {"id":2,"title":"Ciao","status":"pubblicato","date":"2026-02-14","is_future":true,"has_image":true,"poster_id":null} 
+[2026-02-13 11:39:15] production.INFO: Eventi caricati per pagina pubblica {"total":2,"pubblicati":2,"in_arrivo":0,"lista_titoli":["Concerto","Ciao"]} 
