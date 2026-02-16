@@ -146,11 +146,19 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
             return Inertia::render('Admin/Contacts/VillaInquiries');
         })->name('index');
         
+        // API Routes (ORDINE IMPORTANTE: prima le route specifiche, poi quelle con parametri)
+        Route::get('/stats', [VillaContactController::class, 'getStats'])->name('stats'); 
         Route::get('/api', [VillaContactController::class, 'getInquiries'])->name('api.index');
+        Route::get('/trash', [VillaContactController::class, 'getTrash'])->name('trash');
+        Route::post('/empty-trash', [VillaContactController::class, 'emptyTrash'])->name('empty-trash');
+        Route::get('/export', [VillaContactController::class, 'exportInquiries'])->name('export');
+        
+        // Route con parametri (devono andare DOPO le route specifiche)
         Route::get('/{id}', [VillaContactController::class, 'showInquiry'])->name('show');
         Route::put('/{id}/status', [VillaContactController::class, 'updateStatus'])->name('update.status');
-        Route::delete('/{id}', [VillaContactController::class, 'deleteInquiry'])->name('delete');
-        Route::get('/export', [VillaContactController::class, 'exportInquiries'])->name('export');
+        Route::delete('/{id}', [VillaContactController::class, 'destroy'])->name('destroy');
+        Route::post('/{id}/restore', [VillaContactController::class, 'restore'])->name('restore');
+        Route::delete('/{id}/force', [VillaContactController::class, 'forceDelete'])->name('force-delete');
     });
     
     // --- GESTIONE RICHIESTE CONTATTI GENERALI (ADMIN) ---
@@ -159,11 +167,19 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
             return Inertia::render('Admin/Contacts/ContactInquiries');
         })->name('index');
         
+        // API Routes (ORDINE IMPORTANTE: prima le route specifiche, poi quelle con parametri)
+        Route::get('/stats', [ContactController::class, 'getStats'])->name('stats');
         Route::get('/api', [ContactController::class, 'getInquiries'])->name('api.index');
+        Route::get('/trash', [ContactController::class, 'getTrash'])->name('trash');
+        Route::post('/empty-trash', [ContactController::class, 'emptyTrash'])->name('empty-trash');
+        Route::get('/export', [ContactController::class, 'exportInquiries'])->name('export');
+        
+        // Route con parametri (devono andare DOPO le route specifiche)
         Route::get('/{id}', [ContactController::class, 'showInquiry'])->name('show');
         Route::put('/{id}/status', [ContactController::class, 'updateStatus'])->name('update.status');
         Route::delete('/{id}', [ContactController::class, 'deleteInquiry'])->name('delete');
-        Route::get('/export', [ContactController::class, 'exportInquiries'])->name('export');
+        Route::post('/{id}/restore', [ContactController::class, 'restoreInquiry'])->name('restore');
+        Route::delete('/{id}/force', [ContactController::class, 'forceDeleteInquiry'])->name('force-delete');
     });
 });
 

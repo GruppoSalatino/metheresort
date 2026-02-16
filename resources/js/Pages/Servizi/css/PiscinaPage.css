@@ -1,3 +1,8 @@
+/* =====================================================
+   PISCINA PAGE - CSS COMPLETO CON LIGHTBOX
+   Design Elegante & Super Responsive
+   ===================================================== */
+
 /* Reset e Stili Base */
 .piscina-page {
   font-family: "Playfair Display", serif;
@@ -23,10 +28,12 @@
 .section-subtitle {
   color: var(--color-muted);
   font-weight: 300;
-  
 }
 
-/* Hero Section */
+/* =====================================================
+   HERO SECTION
+   ===================================================== */
+
 .piscina-hero {
   height: 100vh;
   min-height: 800px;
@@ -68,7 +75,10 @@
   margin-bottom: var(--spacing-xl);
 }
 
-/* Sezione Servizi */
+/* =====================================================
+   SEZIONE SERVIZI
+   ===================================================== */
+
 .piscina-servizi {
   background: var(--color-white);
   padding: var(--spacing-xxxl) 0;
@@ -140,10 +150,6 @@
   margin-bottom: var(--spacing-lg);
 }
 
-.piscina-servizio-card:hover {
-  transform: scale(1.1);
-}
-
 .piscina-servizio-title {
   color: var(--color-blue-dark);
   font-weight: 500;
@@ -180,7 +186,10 @@
   color: var(--color-azzurro-dark);
 }
 
-/* Sezione piscina-Galleria */
+/* =====================================================
+   SEZIONE GALLERIA
+   ===================================================== */
+
 .piscina-galleria {
   background: var(--color-azzurro-soft);
   padding: var(--spacing-xxxl) 0;
@@ -299,7 +308,35 @@
   line-height: 1.4;
 }
 
-/* Sezione Info */
+/* Icona zoom */
+.piscina-zoom-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.8rem;
+  transition: transform 0.3s ease;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.piscina-galleria-item:hover .piscina-zoom-icon {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* =====================================================
+   SEZIONE INFO (ORARI E REGOLE)
+   ===================================================== */
+
 .piscina-info {
   background: var(--color-white);
   padding: var(--spacing-xxxl) 0;
@@ -396,9 +433,12 @@
   flex-shrink: 0;
 }
 
+/* =====================================================
+   MODAL DETTAGLIO SERVIZIO
+   ===================================================== */
 
-/* Stili Modal Compatti */
-.piscina-servizio-modal {
+.piscina-servizio-modal,
+.servizio-modal {
   position: fixed;
   top: 0;
   left: 0;
@@ -463,7 +503,7 @@
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--color-border-light);
-  padding-right: 2rem; /* Spazio per il pulsante chiusura */
+  padding-right: 2rem;
 }
 
 .modal-icon {
@@ -542,8 +582,121 @@
   font-size: 0.875rem;
 }
 
+/* =====================================================
+   LIGHTBOX MODERNO - PISCINA
+   ===================================================== */
 
-/* Responsive Design */
+.piscina-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(41, 41, 41, 0.98);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(12px);
+}
+
+.piscina-lightbox-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+
+.piscina-lightbox-image {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.piscina-lightbox-close {
+  position: fixed;
+  top: 40px;
+  right: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  z-index: 10000;
+}
+
+.piscina-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1) rotate(90deg);
+}
+
+.piscina-lightbox-navigation {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 16px 32px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 60px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10000;
+}
+
+.piscina-lightbox-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  backdrop-filter: blur(5px);
+}
+
+.piscina-lightbox-btn:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.1);
+}
+
+.piscina-lightbox-counter {
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  min-width: 80px;
+  text-align: center;
+  font-weight: 400;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+   ===================================================== */
+
+/* Desktop */
 @media (max-width: 1024px) {
   .piscina-hero {
     min-height: 700px;
@@ -590,8 +743,34 @@
   .modal-description {
     font-size: var(--font-size-base);
   }
+
+  /* Lightbox Desktop */
+  .piscina-lightbox-image {
+    max-width: 85%;
+    max-height: 85%;
+  }
+  
+  .piscina-lightbox-close {
+    top: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.3rem;
+  }
+  
+  .piscina-lightbox-navigation {
+    bottom: 30px;
+    padding: 14px 28px;
+    gap: 32px;
+  }
+  
+  .piscina-lightbox-btn {
+    width: 44px;
+    height: 44px;
+  }
 }
 
+/* Tablet */
 @media (max-width: 768px) {
   .piscina-hero {
     min-height: 600px;
@@ -638,8 +817,41 @@
   .modal-description {
     font-size: 1.1rem;
   }
+
+  /* Lightbox Tablet */
+  .piscina-lightbox-image {
+    max-width: 95%;
+    max-height: 80%;
+  }
+  
+  .piscina-lightbox-close {
+    top: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+  
+  .piscina-lightbox-navigation {
+    bottom: 20px;
+    padding: 10px 20px;
+    gap: 24px;
+    width: 90%;
+    justify-content: center;
+  }
+  
+  .piscina-lightbox-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .piscina-lightbox-counter {
+    min-width: 60px;
+    font-size: 0.85rem;
+  }
 }
 
+/* Mobile Large */
 @media (max-width: 575.98px) {
   .modal-content {
     padding: 1rem;
@@ -684,8 +896,47 @@
   .modal-footer p {
     font-size: 0.8rem;
   }
+
+  /* Lightbox Mobile */
+  .piscina-lightbox-content {
+    padding: 10px;
+  }
+  
+  .piscina-lightbox-image {
+    max-width: 100%;
+    max-height: 75%;
+  }
+  
+  .piscina-lightbox-close {
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  .piscina-lightbox-navigation {
+    bottom: 15px;
+    padding: 8px 16px;
+    gap: 16px;
+    width: 95%;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7);
+  }
+  
+  .piscina-lightbox-btn {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .piscina-lightbox-counter {
+    min-width: 50px;
+    font-size: 0.8rem;
+  }
 }
 
+/* Mobile Small */
 @media (max-width: 480px) {
   .piscina-hero-title {
     font-size: var(--font-size-xxl);
@@ -732,9 +983,207 @@
     width: 36px;
     height: 36px;
   }
+
+  .piscina-galleria-item {
+    height: 200px;
+  }
+
+  /* Lightbox Mobile Small */
+  .piscina-lightbox-image {
+    max-height: 70%;
+  }
+  
+  .piscina-lightbox-close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+  
+  .piscina-lightbox-navigation {
+    padding: 6px 12px;
+    gap: 12px;
+  }
+  
+  .piscina-lightbox-btn {
+    width: 34px;
+    height: 34px;
+  }
 }
 
-/* Scrolling ottimizzato per mobile */
+/* Tablet Orizzontale e Lightbox specifici */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .piscina-lightbox-image {
+    max-width: 92%;
+    max-height: 85%;
+  }
+  
+  .piscina-lightbox-close {
+    top: 25px;
+    right: 25px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+  
+  .piscina-lightbox-navigation {
+    bottom: 25px;
+    padding: 12px 24px;
+    gap: 28px;
+  }
+  
+  .piscina-lightbox-btn {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .piscina-lightbox-counter {
+    min-width: 70px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Schermi Grandi */
+@media (min-width: 1920px) {
+  .piscina-lightbox-image {
+    max-width: 80%;
+    max-height: 85%;
+  }
+  
+  .piscina-lightbox-close {
+    top: 50px;
+    right: 50px;
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+  
+  .piscina-lightbox-navigation {
+    bottom: 50px;
+    padding: 20px 40px;
+    gap: 50px;
+  }
+  
+  .piscina-lightbox-btn {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .piscina-lightbox-counter {
+    font-size: 1.1rem;
+    min-width: 100px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .piscina-lightbox-image {
+    max-width: 70%;
+    max-height: 80%;
+  }
+  
+  .piscina-lightbox-close {
+    top: 60px;
+    right: 60px;
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+  }
+  
+  .piscina-lightbox-navigation {
+    bottom: 60px;
+    padding: 24px 48px;
+    gap: 60px;
+  }
+  
+  .piscina-lightbox-btn {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* =====================================================
+   LANDSCAPE MOBILE
+   ===================================================== */
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .piscina-hero {
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .piscina-hero-content {
+    padding: 40px 20px;
+  }
+  
+  .piscina-hero-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  
+  .piscina-hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+  
+  .piscina-servizi,
+  .piscina-galleria,
+  .piscina-info {
+    padding: 40px 0;
+  }
+  
+  .piscina-galleria-item {
+    height: 200px;
+  }
+}
+
+/* =====================================================
+   STAMPA
+   ===================================================== */
+
+@media print {
+  .piscina-hero {
+    height: auto;
+    min-height: auto;
+    background: none;
+  }
+  
+  .piscina-hero-overlay {
+    position: static;
+    color: #000;
+    background: none;
+  }
+  
+  .btn-light {
+    background: none;
+    color: #000;
+    border: 1px solid #000;
+  }
+  
+  .piscina-galleria-overlay {
+    position: static;
+    transform: none;
+    background: none;
+    color: #000;
+    padding: 10px 0;
+  }
+  
+  .piscina-galleria-item {
+    break-inside: avoid;
+  }
+  
+  .piscina-lightbox {
+    display: none;
+  }
+  
+  .servizio-modal {
+    display: none;
+  }
+}
+
+/* =====================================================
+   SCROLLING OTTIMIZZATO
+   ===================================================== */
+
 .modal-content {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
@@ -753,7 +1202,10 @@
   border-radius: 3px;
 }
 
-/* Animazioni Sottili */
+/* =====================================================
+   ANIMAZIONI
+   ===================================================== */
+
 .piscina-servizio-card,
 .info-card,
 .piscina-galleria-item {
@@ -770,4 +1222,76 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* =====================================================
+   UTILITY CLASSES
+   ===================================================== */
+
+.text-center {
+  text-align: center;
+}
+
+.position-relative {
+  position: relative;
+}
+
+.position-absolute {
+  position: absolute;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.gap-3 {
+  gap: 1rem;
+}
+
+.gap-4 {
+  gap: 1.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+.mb-5 {
+  margin-bottom: 3rem;
+}
+
+.p-4 {
+  padding: 1.5rem;
+}
+
+.p-5 {
+  padding: 3rem;
+}
+
+.transition-all {
+  transition: all 0.3s ease;
 }

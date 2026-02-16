@@ -1,3 +1,4 @@
+// src/Pages/Villette/Minutolo.jsx
 import React, { useEffect, useState } from "react";
 import { Head } from "@inertiajs/react";
 import Navbar from "../../Components/Navbar";
@@ -29,8 +30,8 @@ const Minutolo = () => {
     currentIndex: 0 
   });
   const [currentLocale, setCurrentLocale] = useState("it");
-
-  // Stato per il form di contatto
+  
+  // Stato per il form di contatto con validazione
   const [formData, setFormData] = useState({
     nome: "",
     cognome: "",
@@ -41,7 +42,10 @@ const Minutolo = () => {
     messaggio: "",
     privacy: false,
   });
-    
+  
+  // Stato per errori di validazione
+  const [formErrors, setFormErrors] = useState({});
+  
   const [formStatus, setFormStatus] = useState({
     submitting: false,
     success: false,
@@ -184,38 +188,330 @@ const Minutolo = () => {
     });
   }, []);
 
-  // Gestione input form
+  // FUNZIONE DI VALIDAZIONE COMPLETA - TUTTI I CAMPI OBBLIGATORI
+  const validateForm = () => {
+    const errors = {};
+    
+    // Validazione Nome
+    if (!formData.nome || formData.nome.trim() === '') {
+      errors.nome = translations.form_error_nome_required || "Il nome è obbligatorio";
+    } else if (formData.nome.length < 2) {
+      errors.nome = translations.form_error_nome_min || "Il nome deve contenere almeno 2 caratteri";
+    } else if (formData.nome.length > 50) {
+      errors.nome = translations.form_error_nome_max || "Il nome non può superare i 50 caratteri";
+    } else if (!/^[a-zA-ZàèéìòùÀÈÉÌÒÙ\s'-]+$/.test(formData.nome)) {
+      errors.nome = translations.form_error_nome_regex || "Il nome può contenere solo lettere, spazi e apostrofi";
+    }
+    
+    // Validazione Cognome
+    if (!formData.cognome || formData.cognome.trim() === '') {
+      errors.cognome = translations.form_error_cognome_required || "Il cognome è obbligatorio";
+    } else if (formData.cognome.length < 2) {
+      errors.cognome = translations.form_error_cognome_min || "Il cognome deve contenere almeno 2 caratteri";
+    } else if (formData.cognome.length > 50) {
+      errors.cognome = translations.form_error_cognome_max || "Il cognome non può superare i 50 caratteri";
+    } else if (!/^[a-zA-ZàèéìòùÀÈÉÌÒÙ\s'-]+$/.test(formData.cognome)) {
+      errors.cognome = translations.form_error_cognome_regex || "Il cognome può contenere solo lettere, spazi e apostrofi";
+    }
+    
+    // Validazione Email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email || formData.email.trim() === '') {
+      errors.email = translations.form_error_email_required || "L'email è obbligatoria";
+    } else if (!emailRegex.test(formData.email)) {
+      errors.email = translations.form_error_email_invalid || "Inserisci un indirizzo email valido";
+    } else if (formData.email.length > 100) {
+      errors.email = translations.form_error_email_max || "L'email non può superare i 100 caratteri";
+    }
+    
+    // Validazione Telefono - OBBLIGATORIO
+    if (!formData.telefono || formData.telefono.trim() === '') {
+      errors.telefono = translations.form_error_telefono_required || "Il telefono è obbligatorio";
+    } else {
+      // Prima sanitizza: rimuovi spazi e controlla caratteri
+      const sanitizedValue = formData.telefono.replace(/[^0-9\s\+\-\(\)]/g, '');
+      
+      if (sanitizedValue !== formData.telefono) {
+        errors.telefono = translations.form_error_telefono_invalid_char || "Il telefono può contenere solo numeri, spazi, +, -, ()";
+      } else {
+        const phoneDigits = formData.telefono.replace(/\s+/g, '').replace(/[^0-9]/g, '');
+        
+        if (phoneDigits.length < 8) {
+          errors.telefono = translations.form_error_telefono_min || "Il telefono deve contenere almeno 8 cifre";
+        } else if (phoneDigits.length > 15) {
+          errors.telefono = translations.form_error_telefono_max || "Il telefono non può superare le 15 cifre";
+        } else {
+          // Controllo formato generale
+          const phoneRegex = /^[+]?[(]?[0-9]{1,4}[)]?[-\s.]?[(]?[0-9]{1,4}[)]?[-\s.]?[0-9]{1,5}[-\s.]?[0-9]{1,5}$/;
+          if (!phoneRegex.test(formData.telefono)) {
+            errors.telefono = translations.form_error_telefono_invalid_format || "Formato numero non valido";
+          }
+        }
+      }
+    }
+    
+    // Validazione Date - OBBLIGATORIE
+    if (!formData.data_inizio) {
+      errors.data_inizio = translations.form_error_data_inizio_required || "La data di check-in è obbligatoria";
+    } else {
+      const startDate = new Date(formData.data_inizio);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      
+      if (startDate < today) {
+        errors.data_inizio = translations.form_error_data_inizio_past || "La data di check-in non può essere nel passato";
+      }
+    }
+    
+    if (!formData.data_fine) {
+      errors.data_fine = translations.form_error_data_fine_required || "La data di check-out è obbligatoria";
+    } else if (formData.data_inizio && formData.data_fine) {
+      const startDate = new Date(formData.data_inizio);
+      const endDate = new Date(formData.data_fine);
+      
+      if (endDate <= startDate) {
+        errors.data_fine = translations.form_error_data_fine_order || "La data di check-out deve essere successiva al check-in";
+      }
+    }
+    
+    // Validazione Messaggio
+    if (!formData.messaggio || formData.messaggio.trim() === '') {
+      errors.messaggio = translations.form_error_messaggio_required || "Il messaggio è obbligatorio";
+    } else if (formData.messaggio.length < 10) {
+      errors.messaggio = translations.form_error_messaggio_min || "Il messaggio deve contenere almeno 10 caratteri";
+    } else if (formData.messaggio.length > 2000) {
+      errors.messaggio = translations.form_error_messaggio_max || "Il messaggio non può superare i 2000 caratteri";
+    }
+    
+    // Validazione Privacy
+    if (!formData.privacy) {
+      errors.privacy = translations.form_error_privacy_required || "Devi accettare la privacy policy per continuare";
+    }
+    
+    return errors;
+  };
+
+  useEffect(() => {
+    // Se ci sono errori, rigenera i messaggi con le nuove traduzioni
+    if (Object.keys(formErrors).length > 0) {
+      const updatedErrors = {};
+      
+      // Per ogni campo in errore, ricalcola il messaggio
+      Object.keys(formErrors).forEach(fieldName => {
+        // Usa la stessa logica di validateForm ma solo per i campi in errore
+        switch(fieldName) {
+          case 'nome':
+            if (!formData.nome || formData.nome.trim() === '') {
+              updatedErrors.nome = translations.form_error_nome_required;
+            } else if (formData.nome.length < 2) {
+              updatedErrors.nome = translations.form_error_nome_min;
+            } else if (formData.nome.length > 50) {
+              updatedErrors.nome = translations.form_error_nome_max;
+            } else if (!/^[a-zA-ZàèéìòùÀÈÉÌÒÙ\s'-]+$/.test(formData.nome)) {
+              updatedErrors.nome = translations.form_error_nome_regex;
+            }
+            break;
+            
+          case 'cognome':
+            if (!formData.cognome || formData.cognome.trim() === '') {
+              updatedErrors.cognome = translations.form_error_cognome_required;
+            } else if (formData.cognome.length < 2) {
+              updatedErrors.cognome = translations.form_error_cognome_min;
+            } else if (formData.cognome.length > 50) {
+              updatedErrors.cognome = translations.form_error_cognome_max;
+            } else if (!/^[a-zA-ZàèéìòùÀÈÉÌÒÙ\s'-]+$/.test(formData.cognome)) {
+              updatedErrors.cognome = translations.form_error_cognome_regex;
+            }
+            break;
+            
+          case 'email':
+            if (!formData.email || formData.email.trim() === '') {
+              updatedErrors.email = translations.form_error_email_required;
+            } else {
+              const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              if (!emailRegex.test(formData.email)) {
+                updatedErrors.email = translations.form_error_email_invalid;
+              } else if (formData.email.length > 100) {
+                updatedErrors.email = translations.form_error_email_max;
+              }
+            }
+            break;
+            
+          case 'telefono':
+            if (!formData.telefono || formData.telefono.trim() === '') {
+              updatedErrors.telefono = translations.form_error_telefono_required;
+            } else {
+              const sanitizedValue = formData.telefono.replace(/[^0-9\s\+\-\(\)]/g, '');
+              if (sanitizedValue !== formData.telefono) {
+                updatedErrors.telefono = translations.form_error_telefono_invalid_char || "Il telefono può contenere solo numeri, spazi, +, -, ()";
+              } else {
+                const phoneDigits = formData.telefono.replace(/\s+/g, '').replace(/[^0-9]/g, '');
+                if (phoneDigits.length < 8) {
+                  updatedErrors.telefono = translations.form_error_telefono_min;
+                } else if (phoneDigits.length > 15) {
+                  updatedErrors.telefono = translations.form_error_telefono_max;
+                } else {
+                  const phoneRegex = /^[+]?[(]?[0-9]{1,4}[)]?[-\s.]?[(]?[0-9]{1,4}[)]?[-\s.]?[0-9]{1,5}[-\s.]?[0-9]{1,5}$/;
+                  if (!phoneRegex.test(formData.telefono)) {
+                    updatedErrors.telefono = translations.form_error_telefono_invalid_format;
+                  }
+                }
+              }
+            }
+            break;
+            
+          case 'data_inizio':
+            if (!formData.data_inizio) {
+              updatedErrors.data_inizio = translations.form_error_data_inizio_required;
+            } else {
+              const startDate = new Date(formData.data_inizio);
+              const today = new Date();
+              today.setHours(0, 0, 0, 0);
+              if (startDate < today) {
+                updatedErrors.data_inizio = translations.form_error_data_inizio_past;
+              }
+            }
+            break;
+            
+          case 'data_fine':
+            if (!formData.data_fine) {
+              updatedErrors.data_fine = translations.form_error_data_fine_required;
+            } else if (formData.data_inizio && formData.data_fine) {
+              const startDate = new Date(formData.data_inizio);
+              const endDate = new Date(formData.data_fine);
+              if (endDate <= startDate) {
+                updatedErrors.data_fine = translations.form_error_data_fine_order;
+              }
+            }
+            break;
+            
+          case 'messaggio':
+            if (!formData.messaggio || formData.messaggio.trim() === '') {
+              updatedErrors.messaggio = translations.form_error_messaggio_required;
+            } else if (formData.messaggio.length < 10) {
+              updatedErrors.messaggio = translations.form_error_messaggio_min;
+            } else if (formData.messaggio.length > 2000) {
+              updatedErrors.messaggio = translations.form_error_messaggio_max;
+            }
+            break;
+            
+          case 'privacy':
+            if (!formData.privacy) {
+              updatedErrors.privacy = translations.form_error_privacy_required;
+            }
+            break;
+            
+          default:
+            updatedErrors[fieldName] = formErrors[fieldName];
+        }
+      });
+      
+      setFormErrors(updatedErrors);
+    }
+  }, [translations]); 
+
+  // Gestione input form con validazione in tempo reale
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
+    const newValue = type === 'checkbox' ? checked : value;
+    
     setFormData(prev => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value
+      [name]: newValue
     }));
+    
+    // Rimuovi errore per il campo modificato
+    if (formErrors[name]) {
+      setFormErrors(prev => {
+        const newErrors = { ...prev };
+        delete newErrors[name];
+        return newErrors;
+      });
+    }
+    
+    // Validazione specifica per email in tempo reale
+    if (name === 'email' && value) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(value) && value.length > 0) {
+        setFormErrors(prev => ({
+          ...prev,
+          email: translations.form_error_email_invalid || "Inserisci un indirizzo email valido"
+        }));
+      }
+    }
+    
+    // Validazione telefono in tempo reale
+    if (name === 'telefono') {
+      if (!value) {
+        // Campo vuoto - errore immediato (obbligatorio)
+        setFormErrors(prev => ({
+          ...prev,
+          telefono: translations.form_error_telefono_required || "Il telefono è obbligatorio"
+        }));
+      } else {
+        // Permetti solo numeri, spazi, +, -, parentesi
+        const sanitizedValue = value.replace(/[^0-9\s\+\-\(\)]/g, '');
+        
+        // Se il valore è diverso da quello sanitizzato, significa che ci sono caratteri non validi
+        if (sanitizedValue !== value) {
+          setFormErrors(prev => ({
+            ...prev,
+            telefono: translations.form_error_telefono_invalid_char || "Il telefono può contenere solo numeri, spazi, +, -, ()"
+          }));
+        }
+      }
+    }
+    
+    // Validazione date in tempo reale
+    if (name === 'data_inizio' && formData.data_fine) {
+      const startDate = new Date(value);
+      const endDate = new Date(formData.data_fine);
+      
+      if (endDate <= startDate) {
+        setFormErrors(prev => ({
+          ...prev,
+          data_fine: translations.form_error_data_fine_order || "La data di check-out deve essere successiva al check-in"
+        }));
+      }
+    }
+    
+    if (name === 'data_fine' && formData.data_inizio) {
+      const startDate = new Date(formData.data_inizio);
+      const endDate = new Date(value);
+      
+      if (endDate <= startDate) {
+        setFormErrors(prev => ({
+          ...prev,
+          data_fine: translations.form_error_data_fine_order || "La data di check-out deve essere successiva al check-in"
+        }));
+      }
+    }
   };
 
   // Invia form
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Validazione (mantieni la tua esistente)
-    if (!formData.nome || !formData.cognome || !formData.email || !formData.messaggio || !formData.privacy) {
+    // VALIDAZIONE COMPLETA
+    const errors = validateForm();
+    
+    if (Object.keys(errors).length > 0) {
+      setFormErrors(errors);
       setFormStatus({
         submitting: false,
         success: false,
         error: true,
-        message: translations.form_error_required || "Per favore, compila tutti i campi obbligatori e accetta la privacy policy."
+        message: translations.form_error_validation || "Per favore, correggi gli errori nel form."
       });
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      setFormStatus({
-        submitting: false,
-        success: false,
-        error: true,
-        message: translations.form_error_email || "Per favore, inserisci un indirizzo email valido."
-      });
+      
+      // Scrolla al primo errore
+      const firstErrorField = Object.keys(errors)[0];
+      const errorElement = document.getElementById(firstErrorField);
+      if (errorElement) {
+        errorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        errorElement.focus();
+      }
+      
       return;
     }
 
@@ -227,14 +523,8 @@ const Minutolo = () => {
     });
 
     try {
-      // MODIFICA QUI: Ottieni il token CSRF
       const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
       
-      // Se non trovi il token nel meta tag, prova un approccio alternativo
-      if (!csrfToken) {
-        console.warn('CSRF token non trovato nel meta tag');
-      }
-
       const response = await fetch(villaConfig.endpoint, {
         method: 'POST',
         headers: {
@@ -242,20 +532,20 @@ const Minutolo = () => {
           'Accept': 'application/json',
           'Accept-Language': currentLocale,
           'X-Requested-With': 'XMLHttpRequest',
-          'X-CSRF-TOKEN': csrfToken || '' // Aggiungi questa riga
+          'X-CSRF-TOKEN': csrfToken || ''
         },
         body: JSON.stringify({
-          nome: formData.nome,
-          cognome: formData.cognome,
-          email: formData.email,
-          telefono: formData.telefono || "",
+          nome: formData.nome.trim(),
+          cognome: formData.cognome.trim(),
+          email: formData.email.trim().toLowerCase(),
+          telefono: formData.telefono ? formData.telefono.trim() : "",
           data_inizio: formData.data_inizio || "",
           data_fine: formData.data_fine || "",
-          messaggio: formData.messaggio,
+          messaggio: formData.messaggio.trim(),
           privacy: formData.privacy,
           lingua: currentLocale,
           villa_type: villaConfig.slug,
-          subject: `Richiesta informazioni Villetta ${villaConfig.name} - ${formData.nome} ${formData.cognome}`
+          subject: `Richiesta informazioni Villetta ${villaConfig.name} - ${formData.nome.trim()} ${formData.cognome.trim()}`
         })
       });
 
@@ -280,6 +570,7 @@ const Minutolo = () => {
           messaggio: "",
           privacy: false,
         });
+        setFormErrors({});
       } else {
         throw new Error(result.message || 'Errore nell\'invio della richiesta');
       }
@@ -292,6 +583,11 @@ const Minutolo = () => {
         message: error.message || translations.form_error_server || "Si è verificato un errore. Per favore, riprova più tardi o contattaci direttamente a info@metheresort.it"
       });
     }
+  };
+
+  // Helper per ottenere testo errore
+  const getErrorClass = (fieldName) => {
+    return formErrors[fieldName] ? 'is-invalid' : '';
   };
 
   return (
@@ -377,14 +673,14 @@ const Minutolo = () => {
         <div className="container">
           <div className="text-center mb-5">
             <h2 className="villette-title">
-              {translations.minutolo_caratteristiche_title}
+              {translations.minutolo_caratteristiche_title || "Caratteristiche della Villa"}
             </h2>
             <div className="villette-lines mx-auto">
               <span></span>
               <span></span>
             </div>
             <p className="villette-subtitle">
-              {translations.minutolo_caratteristiche_desc}
+              {translations.minutolo_caratteristiche_desc || "Scopri tutti i comfort e i servizi della nostra esclusiva villetta"}
             </p>
           </div>
 
@@ -405,10 +701,10 @@ const Minutolo = () => {
                   </svg>
                 </div>
                 <h4 className="card-title">
-                  {translations.minutolo_card1_title}
+                  {translations.minutolo_card1_title || "Posizione Privilegiata"}
                 </h4>
                 <p className="card-text">
-                  {translations.minutolo_card1_text}
+                  {translations.minutolo_card1_text || "Immersa nella natura, la villetta offre privacy e tranquillità, a pochi minuti dalle principali attrazioni del Salento."}
                 </p>
               </div>
             </div>
@@ -433,7 +729,7 @@ const Minutolo = () => {
                   </svg>
                 </div>
                 <h4 className="card-title mb-3">
-                  {translations.minutolo_card2_title}
+                  {translations.minutolo_card2_title || "Servizi e Comfort"}
                 </h4>
                 <div className="card-text mt-auto">
                   <ul className="list-unstyled mb-0">
@@ -547,14 +843,14 @@ const Minutolo = () => {
         <div className="container">
           <div className="text-center mb-5">
             <h2 className="villette-title">
-              {translations.minutolo_foto_title}
+              {translations.minutolo_foto_title || "Galleria Fotografica"}
             </h2>
             <div className="villette-lines mx-auto">
               <span></span>
               <span></span>
             </div>
             <p className="villette-subtitle">
-              {translations.minutolo_foto_subtitle}
+              {translations.minutolo_foto_subtitle || "Scopri tutti gli ambienti della villetta attraverso le nostre foto"}
             </p>
           </div>
 
@@ -645,7 +941,7 @@ const Minutolo = () => {
         )}
       </section>
 
-      {/* FORM DI CONTATTO PER INFORMAZIONI */}
+      {/* FORM DI CONTATTO PER INFORMAZIONI - CON VALIDAZIONE COMPLETA */}
       <section className="py-5 bg-light">
         <div className="container">
           <div className="row justify-content-center">
@@ -671,13 +967,13 @@ const Minutolo = () => {
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="villette-contact-form">
+                <form onSubmit={handleSubmit} className="villette-contact-form" noValidate>
                   <div className="row g-4">
                     {/* Nome */}
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="nome" className="form-label small text-muted mb-2">
-                          {translations.minutolo_contact_form_name || "Nome"} *
+                          {translations.minutolo_contact_form_name || "Nome"} <span className="text-danger">*</span>
                         </label>
                         <input
                           type="text"
@@ -685,11 +981,16 @@ const Minutolo = () => {
                           name="nome"
                           value={formData.nome}
                           onChange={handleInputChange}
-                          className="form-control form-control-lg border-secondary"
+                          className={`form-control form-control-lg border-secondary ${getErrorClass('nome')}`}
                           placeholder={translations.minutolo_contact_form_name_placeholder || "Il tuo nome"}
-                          required
                           disabled={formStatus.submitting}
+                          aria-describedby={formErrors.nome ? "nome-error" : undefined}
                         />
+                        {formErrors.nome && (
+                          <div id="nome-error" className="invalid-feedback d-block">
+                            {formErrors.nome}
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -697,7 +998,7 @@ const Minutolo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="cognome" className="form-label small text-muted mb-2">
-                          {translations.minutolo_contact_form_surname || "Cognome"} *
+                          {translations.minutolo_contact_form_surname || "Cognome"} <span className="text-danger">*</span>
                         </label>
                         <input
                           type="text"
@@ -705,11 +1006,16 @@ const Minutolo = () => {
                           name="cognome"
                           value={formData.cognome}
                           onChange={handleInputChange}
-                          className="form-control form-control-lg border-secondary"
+                          className={`form-control form-control-lg border-secondary ${getErrorClass('cognome')}`}
                           placeholder={translations.minutolo_contact_form_surname_placeholder || "Il tuo cognome"}
-                          required
                           disabled={formStatus.submitting}
+                          aria-describedby={formErrors.cognome ? "cognome-error" : undefined}
                         />
+                        {formErrors.cognome && (
+                          <div id="cognome-error" className="invalid-feedback d-block">
+                            {formErrors.cognome}
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -717,7 +1023,7 @@ const Minutolo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="email" className="form-label small text-muted mb-2">
-                          {translations.minutolo_contact_form_email || "Email"} *
+                          {translations.minutolo_contact_form_email || "Email"} <span className="text-danger">*</span>
                         </label>
                         <input
                           type="email"
@@ -725,11 +1031,16 @@ const Minutolo = () => {
                           name="email"
                           value={formData.email}
                           onChange={handleInputChange}
-                          className="form-control form-control-lg border-secondary"
+                          className={`form-control form-control-lg border-secondary ${getErrorClass('email')}`}
                           placeholder={translations.minutolo_contact_form_email_placeholder || "tua@email.com"}
-                          required
                           disabled={formStatus.submitting}
+                          aria-describedby={formErrors.email ? "email-error" : undefined}
                         />
+                        {formErrors.email && (
+                          <div id="email-error" className="invalid-feedback d-block">
+                            {formErrors.email}
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -737,7 +1048,7 @@ const Minutolo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="telefono" className="form-label small text-muted mb-2">
-                          {translations.minutolo_contact_form_phone || "Telefono"}
+                          {translations.minutolo_contact_form_phone || "Telefono"} <span className="text-danger">*</span>
                         </label>
                         <input
                           type="tel"
@@ -745,10 +1056,16 @@ const Minutolo = () => {
                           name="telefono"
                           value={formData.telefono}
                           onChange={handleInputChange}
-                          className="form-control form-control-lg border-secondary"
-                          placeholder={translations.contact_form_phone_placeholder || "Il tuo numero di telefono"}
+                          className={`form-control form-control-lg border-secondary ${getErrorClass('telefono')}`}
+                          placeholder={translations.minutolo_contact_form_phone_placeholder || "Il tuo numero di telefono"}
                           disabled={formStatus.submitting}
+                          aria-describedby={formErrors.telefono ? "telefono-error" : undefined}
                         />
+                        {formErrors.telefono && (
+                          <div id="telefono-error" className="invalid-feedback d-block">
+                            {formErrors.telefono}
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -756,7 +1073,7 @@ const Minutolo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="data_inizio" className="form-label small text-muted mb-2">
-                          {translations.minutolo_contact_form_checkin || "Data di check-in desiderata"}
+                          {translations.minutolo_contact_form_checkin || "Data di check-in desiderata"} <span className="text-danger">*</span>
                         </label>
                         <input
                           type="date"
@@ -764,10 +1081,16 @@ const Minutolo = () => {
                           name="data_inizio"
                           value={formData.data_inizio}
                           onChange={handleInputChange}
-                          className="form-control form-control-lg border-secondary"
+                          className={`form-control form-control-lg border-secondary ${getErrorClass('data_inizio')}`}
                           min={new Date().toISOString().split('T')[0]}
                           disabled={formStatus.submitting}
+                          aria-describedby={formErrors.data_inizio ? "data_inizio-error" : undefined}
                         />
+                        {formErrors.data_inizio && (
+                          <div id="data_inizio-error" className="invalid-feedback d-block">
+                            {formErrors.data_inizio}
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -775,7 +1098,7 @@ const Minutolo = () => {
                     <div className="col-md-6">
                       <div className="form-group">
                         <label htmlFor="data_fine" className="form-label small text-muted mb-2">
-                          {translations.minutolo_contact_form_checkout || "Data di check-out desiderata"}
+                          {translations.minutolo_contact_form_checkout || "Data di check-out desiderata"} <span className="text-danger">*</span>
                         </label>
                         <input
                           type="date"
@@ -783,31 +1106,44 @@ const Minutolo = () => {
                           name="data_fine"
                           value={formData.data_fine}
                           onChange={handleInputChange}
-                          className="form-control form-control-lg border-secondary"
+                          className={`form-control form-control-lg border-secondary ${getErrorClass('data_fine')}`}
                           min={formData.data_inizio || new Date().toISOString().split('T')[0]}
                           disabled={formStatus.submitting}
+                          aria-describedby={formErrors.data_fine ? "data_fine-error" : undefined}
                         />
+                        {formErrors.data_fine && (
+                          <div id="data_fine-error" className="invalid-feedback d-block">
+                            {formErrors.data_fine}
+                          </div>
+                        )}
                       </div>
                     </div>
-
 
                     {/* Messaggio */}
                     <div className="col-12">
                       <div className="form-group">
                         <label htmlFor="messaggio" className="form-label small text-muted mb-2">
-                          {translations.minutolo_contact_form_message || "Il tuo messaggio"} *
+                          {translations.minutolo_contact_form_message || "Il tuo messaggio"} <span className="text-danger">*</span>
                         </label>
                         <textarea
                           id="messaggio"
                           name="messaggio"
                           value={formData.messaggio}
                           onChange={handleInputChange}
-                          className="form-control form-control-lg border-secondary"
+                          className={`form-control form-control-lg border-secondary ${getErrorClass('messaggio')}`}
                           rows="5"
                           placeholder={translations.minutolo_contact_form_message_placeholder || "Desidero informazioni su disponibilità, prezzi, servizi... Specifica il numero di ospiti e eventuali esigenze particolari."}
-                          required
                           disabled={formStatus.submitting}
+                          aria-describedby={formErrors.messaggio ? "messaggio-error" : undefined}
                         ></textarea>
+                        {formErrors.messaggio && (
+                          <div id="messaggio-error" className="invalid-feedback d-block">
+                            {formErrors.messaggio}
+                          </div>
+                        )}
+                        <small className="text-muted">
+                          {formData.messaggio.length}/2000 {translations.characters || "caratteri"}
+                        </small>
                       </div>
                     </div>
 
@@ -820,14 +1156,19 @@ const Minutolo = () => {
                           name="privacy"
                           checked={formData.privacy}
                           onChange={handleInputChange}
-                          className="form-check-input"
-                          required
+                          className={`form-check-input ${getErrorClass('privacy')}`}
                           disabled={formStatus.submitting}
+                          aria-describedby={formErrors.privacy ? "privacy-error" : undefined}
                         />
                         <label htmlFor="privacy" className="form-check-label small ms-2">
                           {translations.minutolo_contact_form_privacy || 
-                            "Acconsento al trattamento dei miei dati personali per la gestione della richiesta di informazioni."} *
+                            "Acconsento al trattamento dei miei dati personali per la gestione della richiesta di informazioni."} <span className="text-danger">*</span>
                         </label>
+                        {formErrors.privacy && (
+                          <div id="privacy-error" className="invalid-feedback d-block">
+                            {formErrors.privacy}
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -849,11 +1190,14 @@ const Minutolo = () => {
                       </button>
                     </div>
 
-                    {/* Nota */}
+                    {/* Nota campi obbligatori */}
                     <div className="col-12 text-center">
                       <p className="small text-muted mt-3 mb-0">
+                        <span className="text-danger">*</span> {translations.required_fields_note || "Campi obbligatori"}
+                      </p>
+                      <p className="small text-muted mt-1 mb-0">
                         {translations.minutolo_contact_form_note || 
-                          "I campi contrassegnati con * sono obbligatori. Ti risponderemo entro 24 ore."}
+                          "Ti risponderemo entro 24 ore."}
                       </p>
                     </div>
                   </div>

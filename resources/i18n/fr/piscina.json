@@ -1,115 +1,127 @@
 {
-    "pageTitle": "Piscine Infinity - Methe Agriresort",
-    "hero": {
-        "badge": "EXPÉRIENCE PREMIUM",
-        "title": "Piscine Infinity & Bien-être",
-        "subtitle": "Découvrez la piscine à débordement la plus emblématique du Salento. Notre piscine à débordement surplombe les pentes naturelles qui entourent le resort où les rangs de vignes s'étendent à perte de vue. Ici, vous pourrez assister à de superbes couchers de soleil depuis les canapés du 'belvédère' en dégustant un verre de notre vin ou profiter d'un dîner sous les étoiles dans la salle du vignoble."
+  "meta": {
+    "title": "Piscine Infinity - Methe Resort"
+  },
+  "hero": {
+    "badge": "EXPÉRIENCE PREMIUM",
+    "title": "Infinity Pool & Wellness",
+    "subtitle": "Découvrez la piscine à débordement la plus iconique des Pouilles. Notre piscine à débordement surplombe les pentes naturelles qui entourent le resort où les rangées de vignes s'étendent à perte de vue. Ici, vous pourrez admirer de magnifiques couchers de soleil depuis les canapés du \"belvédère\", en dégustant un verre de nos vins ou profiter d'un dîner sous les étoiles dans la salle du vignoble."
+  },
+  
+  "servicesSection": {
+    "label": "SERVICES EXCLUSIFS",
+    "title": "Design et Confort Premium",
+    "subtitle": "Chaque détail est étudié pour offrir une expérience de relaxation optimale et mémorable. De la technologie avancée aux matériaux précieux, chaque élément contribue à créer un environnement unique et exclusif.",
+    "learnMore": "En savoir plus"
+  },
+  
+  "services": {
+    "service1": {
+      "title": "Infinity Pool",
+      "description": "Notre piscine à débordement offre 16 mètres de longueur professionnelle, un éclairage LED subaquatique pour une ambiance unique et une profondeur variable de 0,20 à 1,4 mètres. Chaque détail est pensé pour garantir un confort absolu grâce à des technologies avancées pour une relaxation maximale, un design exclusif avec des matériaux précieux et une architecture minimaliste, un service personnalisé avec une assistance dédiée pour chaque besoin et une sécurité garantie avec une surveillance constante et des systèmes de sécurité.",
+      "features": [
+        "16 mètres de longueur professionnelle",
+        "Éclairage LED subaquatique",
+        "Profondeur variable de 0.20 à 1.4 mètres"
+      ]
     },
-    "servicesSection": {
-        "label": "SERVICES EXCLUSIFS",
-        "title": "Design et Confort Premium",
-        "subtitle": "Chaque détail est étudié pour offrir une expérience de relaxation optimale et mémorable. De la technologie avancée aux matériaux de prestige, chaque élément contribue à créer un environnement unique et exclusif.",
-        "learnMore": "En savoir plus"
-    },
-    "services": {
-        "service1": {
-            "title": "Piscine Infinity",
-            "description": "Notre piscine infinity offre 16 mètres de longueur professionnelle, un éclairage LED sous-marin pour une atmosphère unique et une profondeur variable de 0,20 à 1,4 mètres. Chaque détail est conçu pour garantir un confort absolu grâce à des technologies avancées pour une relaxation maximale, un design exclusif avec des matériaux de prestige et une architecture minimaliste, un service personnalisé avec une assistance dédiée pour chaque besoin et une sécurité garantie avec une surveillance constante et des systèmes de sécurité.",
-            "features": [
-                "16 mètres de longueur professionnelle",
-                "Éclairage LED sous-marin",
-                "Profondeur variable de 0,20 à 1,4 mètres"
-            ]
-        },
-        "service2": {
-            "title": "Sun Deck Exclusif",
-            "description": "L'espace solarium avec service de bar dédié, transats, serviettes en microfibre et parasols en coton naturel offrent un confort maximal et font de chaque instant une expérience exclusive.",
-            "features": [
-                "20 transats premium en teck massif",
-                "Service de bar au bord de la piscine",
-                "Cabinettes privées avec douche et casiers",
-                "Wi-Fi haute vitesse dans toute la zone",
-                "Service exclusif de serviettes"
-            ]
-        }
-    },
-    "gallery": {
-        "title": "Galerie",
-        "subtitle": "Explorez les espaces de notre zone piscine à travers des images qui capturent l'essence du design minimaliste et du confort exclusif",
-        "filters": {
-            "all": "Toutes les photos",
-            "infinity": "Piscine Infinity",
-            "sundeck": "Sun Deck",
-            "night": "Éclairage Nocturne",
-            "relax": "Zones de Détente"
-        },
-        "images": {
-            "image1": {
-                "alt": "Piscine infinity avec vue panoramique"
-            },
-            "image2": {
-                "alt": "Espace solarium"
-            },
-            "image3": {
-                "alt": "Éclairage nocturne de la piscine avec lumières LED"
-            },
-            "image4": {
-                "alt": "Zone détente avec chaises longues et tables basses"
-            },
-            "image5": {
-                "alt": "Piscine à débordement avec design minimaliste"
-            }
-        },
-        "showingCount": "Affichage de {count} {count, plural, one {image} other {images}} dans la catégorie \"{category}\""
-    },
-    "schedule": {
-        "title": "Horaires d'Accès",
-        "days": {
-            "weekdays": "Lundi - Samedi"
-        },
-        "notes": {
-            "freeAccess": "Accès libre pour tous les clients du resort",
-            "extendedBar": "Service de bar prolongé jusqu'en soirée",
-            "holidayService": "Horaire des jours fériés avec service complet",
-            "reservationRecommended": "Réservation recommandée pour le créneau horaire préféré"
-        },
-        "accessInfo": "La zone piscine est accessible exclusivement aux clients du resort. L'accès peut être réservé via la réception ou l'application du resort."
-    },
-    "rules": {
-        "title": "Règles d'Utilisation",
-        "items": [
-            "Douche obligatoire avant l'accès au bassin pour garantir l'hygiène",
-            "Le port d'une tenue de bain appropriée est requis",
-            "Interdiction d'introduire de la nourriture et des boissons dans la zone du bassin",
-            "Les enfants de moins de 12 ans doivent toujours être accompagnés d'un adulte",
-            "L'utilisation de crème solaire est obligatoire pour la santé de la peau",
-            "Le calme et le respect de la détente des autres clients sont requis",
-            "L'accès est réservé exclusivement aux clients du resort",
-            "Interdiction de courir ou de plonger dans la zone piscine"
-        ],
-        "safetyInfo": "Le personnel de surveillance est autorisé à faire respecter ces règles pour garantir la sécurité et le confort de tous les clients."
-    },
-    "modal": {
-        "featuresTitle": "Caractéristiques Principales",
-        "benefitsTitle": "Avantages pour les Clients",
-        "benefits": {
-            "comfort": {
-                "title": "Confort Absolu",
-                "description": "Technologies avancées pour une relaxation maximale"
-            },
-            "design": {
-                "title": "Design Exclusif",
-                "description": "Matériaux de prestige et architecture minimaliste"
-            },
-            "service": {
-                "title": "Service Personnalisé",
-                "description": "Assistance dédiée pour chaque besoin"
-            },
-            "safety": {
-                "title": "Sécurité Garantie",
-                "description": "Surveillance constante et systèmes de sécurité"
-            }
-        },
-        "includedInfo": "Ce service est inclus dans toutes les formules de séjour du Methe Agriresort"
+    "service2": {
+      "title": "Sun Deck Exclusif",
+      "description": "L'espace solarium avec service de bar dédié, transats, serviettes en microfibre et parasols en coton naturel offrent un confort maximal et rendent chaque moment une expérience exclusive.",
+      "features": [
+        "20 transats",
+        "Service bar au bord de la piscine",
+        "Wi-Fi dans tout l'espace",
+        "Service de serviettes exclusif"
+      ]
     }
+  },
+  
+  "gallery": {
+    "title": "Galerie",
+    "subtitle": "Explorez les espaces de notre zone piscine à travers des images qui capturent l'essence du design minimal et du confort exclusif",
+    "filters": {
+      "all": "Toutes les photos",
+      "infinity": "Infinity Pool",
+      "sundeck": "Sun Deck",
+      "night": "Éclairage Nocturne",
+      "relax": "Espaces Détente"
+    },
+    "images": {
+      "image1": {
+        "alt": "Cliquez pour agrandir"
+      },
+      "image2": {
+        "alt": "Cliquez pour agrandir"
+      },
+      "image3": {
+        "alt": "Cliquez pour agrandir"
+      },
+      "image4": {
+        "alt": "Cliquez pour agrandir"
+      },
+      "image5": {
+        "alt": "Cliquez pour agrandir"
+      },
+      "image6": {
+        "alt": "Cliquez pour agrandir"
+      }
+    },
+    "showingCount": "Affichage de {count} {count, plural, one {image} other {images}} dans la catégorie \"{category}\""
+  },
+  
+  "schedule": {
+    "title": "Horaires d'Accès",
+    "days": {
+      "weekdays": "Lundi - Samedi"
+    },
+    "notes": {
+      "freeAccess": "Accès libre pour tous les hôtes du resort",
+      "extendedBar": "Service bar prolongé jusqu'en soirée",
+      "holidayService": "Horaire festif avec service complet",
+      "reservationRecommended": "Réservation recommandée pour la tranche horaire préférée"
+    },
+    "accessInfo": "La zone piscine est accessible exclusivement aux hôtes du resort. Il est possible de réserver l'accès via la réception ou l'application du resort."
+  },
+  
+  "rules": {
+    "title": "Règles d'Utilisation",
+    "items": [
+      "Douche obligatoire avant l'accès au bassin pour garantir l'hygiène",
+      "L'utilisation d'un maillot de bain approprié est requise",
+      "Interdiction d'introduire de la nourriture et des boissons dans la zone du bassin",
+      "Les enfants de moins de 12 ans doivent être toujours accompagnés d'un adulte",
+      "L'utilisation d'une protection solaire est obligatoire pour la santé de la peau",
+      "Le silence et le respect de la détente des autres hôtes sont requis",
+      "L'accès est réservé exclusivement aux hôtes du resort",
+      "Interdiction de courir ou de plonger dans la zone piscine"
+    ],
+    "safetyInfo": "Le personnel de surveillance est autorisé à faire respecter ces règles pour garantir la sécurité et le confort de tous les hôtes."
+  },
+  
+  "modal": {
+    "featuresTitle": "Caractéristiques Principales",
+    "benefitsTitle": "Avantages pour les Hôtes",
+    "benefits": {
+      "comfort": {
+        "title": "Confort Absolu",
+        "description": "Technologies avancées pour une relaxation maximale"
+      },
+      "design": {
+        "title": "Design Exclusif",
+        "description": "Matériaux précieux et architecture minimaliste"
+      },
+      "service": {
+        "title": "Service Personnalisé",
+        "description": "Assistance dédiée pour chaque besoin"
+      },
+      "safety": {
+        "title": "Sécurité Garantie",
+        "description": "Surveillance constante et systèmes de sécurité"
+      }
+    },
+    "includedInfo": "Ce service est inclus dans toutes les formules de séjour du Methe Resort"
+  },
+  
+  "image_overlay_text": "Cliquez pour agrandir"
 }

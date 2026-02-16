@@ -19,9 +19,16 @@ const PiscinaPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeService, setActiveService] = useState(null);
   const [activeFilter, setActiveFilter] = useState('tutti');
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
+  
+  // Lightbox state
+  const [lightbox, setLightbox] = useState({ 
+    open: false, 
+    src: "", 
+    currentIndex: 0,
+    images: [] 
+  });
 
   // Cambio lingua
   const loadTranslations = (locale) => {
@@ -41,41 +48,42 @@ const PiscinaPage = () => {
     return () => window.removeEventListener("languageChanged", handleLangChange);
   }, []);
 
-  // Immagini Unsplash per la galleria
+  // Immagini per la galleria
   const galleriaImmagini = [
     {
       id: 1,
       url: "/images/home/home-1-thb.jpg",
-      alt: translations.gallery.images.image1.alt,
+      alt: translations.image_overlay_text || "Clicca per ingrandire",
       categoria: "infinity"
     },
     {
       id: 2,
       url: "/images/piscina/DSC_8300.jpg",
-      alt: translations.gallery.images.image2.alt,
+      alt: translations.image_overlay_text || "Clicca per ingrandire",
       categoria: "sundeck"
     },
     {
       id: 3,
       url: "/images/piscina/DSC_7995.jpg",
-      alt: translations.gallery.images.image3.alt,
+      alt: translations.image_overlay_text || "Clicca per ingrandire",
       categoria: "notte"
     },
     {
       id: 4,
       url: "/images/piscina/DSC_9620.jpg",
-      alt: translations.gallery.images.image4.alt,
+      alt: translations.image_overlay_text || "Clicca per ingrandire",
       categoria: "relax"
     },
     {
       id: 5,
       url: "/images/piscina/DSC_8230.jpg",
+      alt: translations.image_overlay_text || "Clicca per ingrandire",
       categoria: "relax"
     },
     {
       id: 6,
       url: "/images/piscina/DSC_9621.jpeg",
-      alt: translations.gallery.images.image5.alt,
+      alt: translations.image_overlay_text || "Clicca per ingrandire",
       categoria: "infinity"
     }
   ];
@@ -121,6 +129,56 @@ const PiscinaPage = () => {
     ? galleriaImmagini 
     : galleriaImmagini.filter(img => img.categoria === activeFilter);
 
+  // Funzioni Lightbox
+  const openLightbox = (src, index) => {
+    setLightbox({ 
+      open: true, 
+      src, 
+      currentIndex: index,
+      images: immaginiFiltrate 
+    });
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLightbox = (e) => {
+    if (e) e.stopPropagation();
+    setLightbox({ open: false, src: "", currentIndex: 0, images: [] });
+    document.body.style.overflow = "auto";
+  };
+
+  const handleLightboxClick = (e) => {
+    if (e.target.classList.contains('piscina-lightbox') || 
+        e.target.classList.contains('lightbox-close')) {
+      closeLightbox(e);
+    }
+  };
+
+  const navigateLightbox = (direction) => {
+    if (!lightbox.images.length) return;
+    
+    let newIndex = lightbox.currentIndex + direction;
+    if (newIndex < 0) newIndex = lightbox.images.length - 1;
+    if (newIndex >= lightbox.images.length) newIndex = 0;
+    
+    setLightbox({ 
+      ...lightbox,
+      src: lightbox.images[newIndex].url, 
+      currentIndex: newIndex 
+    });
+  };
+
+  // ESC chiude lightbox
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === 'Escape' && lightbox.open) {
+        closeLightbox();
+      }
+    };
+    
+    document.addEventListener('keydown', handleEsc);
+    return () => document.removeEventListener('keydown', handleEsc);
+  }, [lightbox.open]);
+
   // SCROLL AUTOMATICO ALL'INIZIO
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -142,18 +200,12 @@ const PiscinaPage = () => {
     document.body.classList.remove('modal-open');
   };
 
-  const apriImmagineGrande = (index) => {
-    setCurrentImageIndex(index);
-    // Qui potresti aprire un modal per l'immagine ingrandita
-    console.log(`Apri immagine ${index}: ${immaginiFiltrate[index].alt}`);
-  };
-
   /* =========================
     SEO CONFIG – PISCINA PAGE
   ========================= */
   const baseUrl = "http://test.metheresort.it";
   const pageUrl = `${baseUrl}/piscina`;
-  const ogImage = `${baseUrl}/images/piscina/DSC_7995.jpg`; // immagine principale piscina
+  const ogImage = `${baseUrl}/images/piscina/DSC_7995.jpg`;
 
   const seoByLocale = {
     it: {
@@ -175,7 +227,6 @@ const PiscinaPage = () => {
   };
 
   const seo = seoByLocale[currentLocale] || seoByLocale.it;
-
 
   return (
     <div className="piscina-page">
@@ -314,7 +365,7 @@ const PiscinaPage = () => {
         </div>
       </section>
 
-      {/* Sezione Galleria con Filtri - MODIFICATA PER CENTRARE LE IMMAGINI */}
+      {/* Sezione Galleria con Filtri */}
       <section className="piscina-galleria py-6">
         <div className="container">
           <div className="piscina-galleria-header text-center mb-5">
@@ -354,12 +405,15 @@ const PiscinaPage = () => {
                         backgroundPosition: 'center',
                         width: '500px',
                       }}
-                      onClick={() => apriImmagineGrande(index)}
+                      onClick={() => openLightbox(immagine.url, index)}
                     >
                       <div className="piscina-galleria-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-end">
                         <div className="piscina-galleria-overlay-content w-100 p-3">
-                          <h4 className="text-white mb-0 small">{immagine.alt || 'Immagine piscina'}</h4>
+                          <h4 className="text-white mb-0 small">{immagine.alt}</h4>
                         </div>
+                      </div>
+                      <div className="piscina-zoom-icon">
+                        <i className="bi bi-zoom-in"></i>
                       </div>
                     </div>
                   </div>
@@ -374,6 +428,59 @@ const PiscinaPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Lightbox */}
+      {lightbox.open && (
+        <div 
+          className="piscina-lightbox" 
+          onClick={handleLightboxClick}
+        >
+          <button className="piscina-lightbox-close" onClick={closeLightbox}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          
+          <div className="piscina-lightbox-content">
+            <img 
+              src={lightbox.src} 
+              alt="Galleria Piscina"
+              className="piscina-lightbox-image"
+            />
+          </div>
+          
+          <div className="piscina-lightbox-navigation">
+            <button 
+              className="piscina-lightbox-btn piscina-lightbox-prev"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigateLightbox(-1);
+              }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            
+            <div className="piscina-lightbox-counter">
+              {lightbox.currentIndex + 1} / {lightbox.images.length}
+            </div>
+            
+            <button 
+              className="piscina-lightbox-btn piscina-lightbox-next"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigateLightbox(1);
+              }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Sezione Orari e Regole */}
       <section className="piscina-info py-6 bg-light">

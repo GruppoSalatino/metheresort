@@ -4,18 +4,18 @@
   },
   "hero": {
     "title": "Mariages de Rêve",
-    "subtitle": "La station balnéaire parfaite pour célébrer votre amour",
+    "subtitle": "Le resort parfait pour célébrer votre amour",
     "ctaButton": "Demander des informations"
   },
   "introduzione": {
-    "title": "Un Jour Inoubliable",
-    "paragraph1": "Notre resort de luxe offre le cadre parfait pour célébrer votre mariage. Avec des espaces privés, des jardins luxuriants et un service impeccable, nous transformons votre rêve en réalité.",
-    "paragraph2": "Chaque détail est soigneusement choisi, de la cérémonie à la réception, pour garantir une expérience unique et mémorable dans notre resort exclusif.",
+    "title": "Un jour inoubliable",
+    "paragraph1": "Notre resort de luxe offre le cadre idéal pour célébrer votre mariage. Avec des espaces privés, des jardins luxuriants et un service impeccable, nous réalisons votre rêve.",
+    "paragraph2": "Chaque détail est traité avec la plus grande attention, de la cérémonie à la réception, pour garantir une expérience unique et mémorable dans notre resort exclusif.",
     "imageAlt": "Resort de luxe pour mariages"
   },
   "galleria": {
-    "title": "Galerie",
-    "subtitle": "Immergez-vous dans l'atmosphère de notre resort",
+    "title": "Votre Galerie",
+    "subtitle": "Découvrez les plus beaux clichés de notre resort",
     "filters": {
       "cerimonia": "Cérémonie",
       "ricevimento": "Réception",
@@ -23,42 +23,42 @@
     },
     "cerimonia": {
       "foto1": {
-        "alt": "Salle de cérémonie vignoble"
+        "alt": "Cliquez pour agrandir"
       },
       "foto2": {
-        "alt": "Autel décoré"
+        "alt": "Cliquez pour agrandir"
       },
       "foto3": {
-        "alt": "Échange des alliances"
+        "alt": "Cliquez pour agrandir"
       }
     },
     "ricevimento": {
       "foto1": {
-        "alt": "Salle de réception"
+        "alt": "Cliquez pour agrandir"
       },
       "foto2": {
-        "alt": "Table dressée"
+        "alt": "Cliquez pour agrandir"
       },
       "foto3": {
-        "alt": "Gâteau de mariage"
+        "alt": "Cliquez pour agrandir"
       }
     },
     "location": {
       "foto1": {
-        "alt": "Vue sur le vignoble"
+        "alt": "Cliquez pour agrandir"
       },
       "foto2": {
-        "alt": "Vue sur le vignoble"
+        "alt": "Cliquez pour agrandir"
       },
       "foto3": {
-        "alt": "Vue sur le vignoble"
+        "alt": "Cliquez pour agrandir"
       }
     }
   },
   "contatti": {
     "title": "Planifions ensemble votre jour spécial",
     "paragraph1": "Notre équipe de wedding planners est à votre disposition pour créer une expérience personnalisée qui reflète votre histoire d'amour.",
-    "paragraph2": "Nous serions ravis de vous montrer nos lieux et de discuter de chaque détail pour faire de votre mariage un événement inoubliable.",
+    "paragraph2": "Nous serons ravis de vous montrer nos lieux de réception et de discuter de chaque détail pour faire de votre mariage un événement inoubliable.",
     "formTitle": "Demander des informations",
     "callButton": "Appeler maintenant",
     "contactInfo": {
@@ -67,7 +67,7 @@
         "value": "+39 327 375 2236"
       },
       "email": {
-        "label": "Email",
+        "label": "E-mail",
         "value": "info@metheresort.it"
       },
       "indirizzo": {
@@ -75,10 +75,11 @@
         "value": "Via Enrico Galvaligi, 74020 Lizzano (TA)"
       },
       "orariUfficio": {
-        "label": "Horaires de bureau",
-        "estivo": "Été: 08:00-20:00",
-        "invernale": "Hiver: 08:00-18:00"
+        "label": "Horaires d'ouverture",
+        "estivo": "Été : 08h00-20h00",
+        "invernale": "Hiver : 08h00-18h00"
       }
     }
-  }
+  },
+  "image_overlay_text": "Cliquez pour agrandir"
 }

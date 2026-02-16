@@ -47,7 +47,7 @@ class VillaContactController extends Controller
     {
         $messages = [
             'it' => [
-                'rate_limit' => 'Troppe richieste. Attendi 5 minuti prima di inviare una nuova richiesta.',
+                'rate_limit' => 'Troppe richieste. Attendi 1 minuti prima di inviare una nuova richiesta.',
                 'invalid_villa' => 'Villetta non valida. Le villette disponibili sono: ',
                 'validation_failed' => 'Si è verificato un errore di validazione.',
                 'success_with_confirmation' => 'Richiesta inviata con successo! Ti abbiamo inviato una email di conferma.',
@@ -139,7 +139,7 @@ class VillaContactController extends Controller
             ], 429);
         }
 
-        Cache::put($rateLimitKey, true, now()->addMinutes(5));
+        Cache::put($rateLimitKey, true, now()->addMinutes(1));
 
         Log::info('INIZIO RICHIESTA VILLETTA', [
             'villa_param' => $villa,
@@ -544,82 +544,189 @@ class VillaContactController extends Controller
                'Villetta esclusiva Methe Resort';
     }
     
-    // API per ottenere richieste (admin)
+    /**
+     * API per ottenere richieste (admin)
+    */
     public function getInquiries(Request $request)
     {
-        $inquiries = VillaInquiry::withTrashed()
-            ->latest()
-            ->when($request->filled('search'), function ($query) use ($request) {
-                return $query->search($request->search);
-            })
-            ->when($request->filled('status'), function ($query) use ($request) {
-                return $query->where('status', $request->status);
-            })
-            ->when($request->filled('villa'), function ($query) use ($request) {
-                return $query->where('villa_slug', $request->villa);
-            })
-            ->when($request->filled('date_from'), function ($query) use ($request) {
-                return $query->whereDate('created_at', '>=', $request->date_from);
-            })
-            ->when($request->filled('date_to'), function ($query) use ($request) {
-                return $query->whereDate('created_at', '<=', $request->date_to);
-            })
-            ->paginate($request->get('per_page', 15));
-        
-        return response()->json([
-            'success' => true,
-            'data' => $inquiries,
-            'stats' => [
+        try {
+            $query = VillaInquiry::query();
+            
+            // Applica filtri
+            if ($request->filled('search')) {
+                $search = $request->search;
+                $query->where(function($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('surname', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
+                    ->orWhere('villa_name', 'like', "%{$search}%")
+                    ->orWhere('message', 'like', "%{$search}%");
+                });
+            }
+            
+            if ($request->filled('status')) {
+                $query->where('status', $request->status);
+            }
+            
+            if ($request->filled('villa')) {
+                $query->where('villa_slug', $request->villa);
+            }
+            
+            if ($request->filled('date_from')) {
+                $query->whereDate('created_at', '>=', $request->date_from);
+            }
+            
+            if ($request->filled('date_to')) {
+                $query->whereDate('created_at', '<=', $request->date_to);
+            }
+            
+            if ($request->filled('checkin_from')) {
+                $query->whereDate('checkin_date', '>=', $request->checkin_from);
+            }
+            
+            if ($request->filled('checkin_to')) {
+                $query->whereDate('checkin_date', '<=', $request->checkin_to);
+            }
+            
+            // Ordina per data (più recenti prima)
+            $query->orderBy('created_at', 'desc');
+            
+            // Paginazione
+            $perPage = $request->input('per_page', 15);
+            $inquiries = $query->paginate($perPage);
+            
+            // Statistiche COMPLETE
+            $stats = [
                 'total' => VillaInquiry::count(),
-                'new' => VillaInquiry::new()->count(),
-                'read' => VillaInquiry::read()->count(),
-                'replied' => VillaInquiry::replied()->count(),
-                'by_villa' => VillaInquiry::selectRaw('villa_slug, villa_name, COUNT(*) as count')
-                    ->groupBy('villa_slug', 'villa_name')
-                    ->get()
-            ]
-        ]);
+                'new' => VillaInquiry::where('status', 'new')->count(),
+                'read' => VillaInquiry::where('status', 'read')->count(),
+                'replied' => VillaInquiry::where('status', 'replied')->count(),
+                'archived' => VillaInquiry::where('status', 'archived')->count(),
+                'trashed' => VillaInquiry::onlyTrashed()->count(),
+            ];
+            
+            return response()->json([
+                'success' => true,
+                'data' => $inquiries,
+                'stats' => $stats
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore nel recupero richieste: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nel caricamento delle richieste'
+            ], 500);
+        }
     }
     
-    // Mostra singola richiesta
+    /**
+     * Mostra singola richiesta
+    */
     public function showInquiry($id)
     {
-        $inquiry = VillaInquiry::withTrashed()->findOrFail($id);
-        
-        if ($inquiry->status === 'new') {
-            // Aggiorna direttamente senza caricare il modello
-            VillaInquiry::withoutEvents(function () use ($id) {
-                VillaInquiry::where('id', $id)->update([
-                    'status' => 'read',
-                    'updated_at' => now() // Se vuoi aggiornare il timestamp
-                ]);
-            });
+        try {
+            $inquiry = VillaInquiry::withTrashed()->findOrFail($id);
             
-            // Ricarica il modello con i dati aggiornati
-            $inquiry->refresh();
+            // Se è nuova, imposta come letta automaticamente
+            if ($inquiry->status === 'new' && !$inquiry->trashed()) {
+                VillaInquiry::withoutEvents(function () use ($id) {
+                    VillaInquiry::where('id', $id)->update([
+                        'status' => 'read',
+                        'updated_at' => now()
+                    ]);
+                });
+                
+                // Ricarica il modello con i dati aggiornati
+                $inquiry->refresh();
+            }
+            
+            // Formatta le date per il frontend
+            $inquiry->formatted_checkin = $inquiry->checkin_date ? 
+                $inquiry->checkin_date->format('d/m/Y') : null;
+            $inquiry->formatted_checkout = $inquiry->checkout_date ? 
+                $inquiry->checkout_date->format('d/m/Y') : null;
+            $inquiry->formatted_created = $inquiry->created_at->format('d/m/Y H:i');
+            $inquiry->stay_days = $inquiry->stay_days;
+            
+            return response()->json([
+                'success' => true,
+                'data' => $inquiry
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore nel recupero richiesta: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Richiesta non trovata'
+            ], 404);
         }
-        
-        return response()->json([
-            'success' => true,
-            'data' => $inquiry
-        ]);
     }
     
-    // Aggiorna status richiesta
+    /**
+     * Aggiorna status richiesta
+    */
     public function updateStatus(Request $request, $id)
     {
-        $request->validate([
-            'status' => 'required|in:new,read,replied,archived'
-        ]);
-        
-        $inquiry = VillaInquiry::findOrFail($id);
-        $inquiry->update(['status' => $request->status]);
-        
-        return response()->json([
-            'success' => true,
-            'message' => 'Status aggiornato',
-            'data' => $inquiry
-        ]);
+        try {
+            $request->validate([
+                'status' => 'required|in:new,read,replied,archived'
+            ]);
+            
+            $inquiry = VillaInquiry::findOrFail($id);
+            $inquiry->update(['status' => $request->status]);
+            
+            Log::info('Status richiesta aggiornato', [
+                'id' => $id,
+                'status' => $request->status
+            ]);
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Status aggiornato con successo'
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore aggiornamento status: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nell\'aggiornamento dello status'
+            ], 500);
+        }
+    }
+
+    // Statistcihe
+    public function getStats()
+    {
+        try {
+            $stats = [
+                'total' => VillaInquiry::count(),
+                'new' => VillaInquiry::where('status', 'new')->count(),
+                'read' => VillaInquiry::where('status', 'read')->count(),
+                'replied' => VillaInquiry::where('status', 'replied')->count(),
+                'archived' => VillaInquiry::where('status', 'archived')->count(),
+                'trashed' => VillaInquiry::onlyTrashed()->count(),
+            ];
+            
+            Log::info('Statistiche richieste caricate', $stats);
+            
+            return response()->json([
+                'success' => true,
+                'stats' => $stats
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore nel recupero statistiche: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nel caricamento delle statistiche'
+            ], 500);
+        }
     }
     
     // Elimina richiesta
@@ -699,5 +806,196 @@ class VillaContactController extends Controller
         };
         
         return response()->stream($callback, 200, $headers);
+    }
+
+    /**
+     * Soft delete - Sposta richiesta nel cestino
+    */
+    public function destroy($id)
+    {
+        try {
+            // Usa withTrashed() per trovare anche quelle già cancellate
+            $inquiry = VillaInquiry::withTrashed()->find($id);
+            
+            if (!$inquiry) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Richiesta non trovata (ID: ' . $id . ')'
+                ], 404);
+            }
+            
+            // Se è già stata cancellata, restituisci un messaggio appropriato
+            if ($inquiry->trashed()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Questa richiesta è già nel cestino'
+                ], 400);
+            }
+            
+            $inquiry->delete();
+            
+            Log::info('Richiesta spostata nel cestino', [
+                'inquiry_id' => $id,
+                'name' => $inquiry->full_name,
+                'villa' => $inquiry->villa_name
+            ]);
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Richiesta spostata nel cestino!'
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore soft delete richiesta: ' . $e->getMessage(), [
+                'id' => $id,
+                'trace' => $e->getTraceAsString()
+            ]);
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nell\'eliminazione: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Ripristina richiesta dal cestino
+    */
+    public function restore($id)
+    {
+        try {
+            $inquiry = VillaInquiry::withTrashed()->find($id);
+            
+            if (!$inquiry) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Richiesta non trovata (ID: ' . $id . ')'
+                ], 404);
+            }
+            
+            if (!$inquiry->trashed()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Questa richiesta non è nel cestino'
+                ], 400);
+            }
+            
+            $inquiry->restore();
+            
+            Log::info('Richiesta ripristinata dal cestino', [
+                'inquiry_id' => $id
+            ]);
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Richiesta ripristinata dal cestino!'
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore ripristino richiesta: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nel ripristino: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Elimina definitivamente richiesta
+    */
+    public function forceDelete($id)
+    {
+        try {
+            $inquiry = VillaInquiry::withTrashed()->find($id);
+            
+            if (!$inquiry) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Richiesta non trovata (ID: ' . $id . ')'
+                ], 404);
+            }
+            
+            // Log prima dell'eliminazione definitiva
+            Log::info('Eliminazione definitiva richiesta', [
+                'inquiry_id' => $id,
+                'name' => $inquiry->full_name,
+                'email' => $inquiry->email,
+                'villa' => $inquiry->villa_name,
+                'deleted_at' => $inquiry->deleted_at
+            ]);
+            
+            $inquiry->forceDelete();
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Richiesta eliminata definitivamente!'
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore force delete richiesta: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nell\'eliminazione definitiva: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Svuota tutto il cestino delle richieste
+     */
+    public function emptyTrash()
+    {
+        try {
+            $deletedInquiries = VillaInquiry::onlyTrashed()->get();
+            $count = $deletedInquiries->count();
+            
+            foreach ($deletedInquiries as $inquiry) {
+                $inquiry->forceDelete();
+            }
+            
+            Log::info('Cestino richieste svuotato', [
+                'elementi_eliminati' => $count
+            ]);
+            
+            return response()->json([
+                'success' => true,
+                'message' => "Cestino svuotato! {$count} richieste eliminate definitivamente."
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore svuotamento cestino: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nello svuotamento del cestino: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Ottieni richieste nel cestino
+    */
+    public function getTrash(Request $request)
+    {
+        try {
+            $trashed = VillaInquiry::onlyTrashed()
+                ->orderBy('deleted_at', 'desc')
+                ->paginate($request->get('per_page', 15));
+            
+            return response()->json([
+                'success' => true,
+                'data' => $trashed
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Errore recupero cestino: ' . $e->getMessage());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Errore nel recupero del cestino'
+            ], 500);
+        }
     }
 }

@@ -9,13 +9,13 @@
   },
   "introduzione": {
     "title": "Ein unvergesslicher Tag",
-    "paragraph1": "Unser Luxusresort bietet die perfekte Kulisse für Ihre Hochzeit. Mit private Räume, üppigen Gärten und makellosem Service verwandeln wir Ihren Traum in Wirklichkeit.",
-    "paragraph2": "Jedes Detail wird sorgfältig ausgewählt, von der Zeremonie bis zum Empfang, um ein einzigartiges und unvergessliches Erlebnis in unserem exklusiven Resort zu gewährleisten.",
-    "imageAlt": "Luxus-Hochzeitsresort"
+    "paragraph1": "Unser Luxusresort bietet die perfekte Kulisse für Ihre Hochzeitsfeier. Mit privaten Bereichen, üppigen Gärten und erstklassigem Service verwirklichen wir Ihren Traum.",
+    "paragraph2": "Jedes Detail wird mit größter Sorgfalt behandelt, von der Zeremonie bis zum Empfang, um in unserem exklusiven Resort ein einzigartiges und unvergessliches Erlebnis zu garantieren.",
+    "imageAlt": "Luxusresort für Hochzeiten"
   },
   "galleria": {
-    "title": "Galerie",
-    "subtitle": "Tauchen Sie ein in die Atmosphäre unseres Resorts",
+    "title": "Ihre Galerie",
+    "subtitle": "Entdecken Sie die schönsten Aufnahmen unseres Resorts",
     "filters": {
       "cerimonia": "Zeremonie",
       "ricevimento": "Empfang",
@@ -23,42 +23,42 @@
     },
     "cerimonia": {
       "foto1": {
-        "alt": "Weinberg-Zeremoniesaal"
+        "alt": "Zum Vergrößern klicken"
       },
       "foto2": {
-        "alt": "Geschmückter Altar"
+        "alt": "Zum Vergrößern klicken"
       },
       "foto3": {
-        "alt": "Ringtausch"
+        "alt": "Zum Vergrößern klicken"
       }
     },
     "ricevimento": {
       "foto1": {
-        "alt": "Empfangssaal"
+        "alt": "Zum Vergrößern klicken"
       },
       "foto2": {
-        "alt": "Gedeckter Tisch"
+        "alt": "Zum Vergrößern klicken"
       },
       "foto3": {
-        "alt": "Hochzeitstorte"
+        "alt": "Zum Vergrößern klicken"
       }
     },
     "location": {
       "foto1": {
-        "alt": "Weinberg-Blick"
+        "alt": "Zum Vergrößern klicken"
       },
       "foto2": {
-        "alt": "Weinberg-Blick"
+        "alt": "Zum Vergrößern klicken"
       },
       "foto3": {
-        "alt": "Weinberg-Blick"
+        "alt": "Zum Vergrößern klicken"
       }
     }
   },
   "contatti": {
-    "title": "Planen wir Ihren besonderen Tag gemeinsam",
-    "paragraph1": "Unser Team von Weddingplanern steht Ihnen zur Verfügung, um ein personalisiertes Erlebnis zu schaffen, das Ihre Liebesgeschichte widerspiegelt.",
-    "paragraph2": "Wir würden uns freuen, Ihnen unsere Locations zu zeigen und jedes Detail zu besprechen, um Ihre Hochzeit zu einem unvergesslichen Ereignis zu machen.",
+    "title": "Planen wir gemeinsam Ihren besonderen Tag",
+    "paragraph1": "Unser Team von Hochzeitsplanern steht Ihnen zur Verfügung, um ein persönliches Erlebnis zu schaffen, das Ihre Liebesgeschichte widerspiegelt.",
+    "paragraph2": "Wir zeigen Ihnen gerne unsere Locations und besprechen jedes Detail, um Ihre Hochzeit zu einem unvergesslichen Ereignis zu machen.",
     "formTitle": "Informationen anfordern",
     "callButton": "Jetzt anrufen",
     "contactInfo": {
@@ -80,5 +80,6 @@
         "invernale": "Winter: 08:00-18:00"
       }
     }
-  }
+  },
+  "image_overlay_text": "Zum Vergrößern klicken"
 }

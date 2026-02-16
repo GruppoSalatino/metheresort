@@ -10,9 +10,6 @@ class VillaInquiry extends Model
 {
     use HasFactory, SoftDeletes;
 
-    // Aggiungi questo attributo
-    protected $emailSent = false;
-
     protected $fillable = [
         'villa_name',
         'villa_slug',
@@ -35,52 +32,26 @@ class VillaInquiry extends Model
         'privacy_accepted' => 'boolean',
         'checkin_date' => 'date',
         'checkout_date' => 'date',
-        'metadata' => 'array'
+        'metadata' => 'array',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+        'deleted_at' => 'datetime'
     ];
 
-    // Helper per prevenire invii multipli
-    public function markEmailAsSent($type)
-    {
-        $metadata = $this->metadata ?? [];
-        $metadata['emails_sent'] = $metadata['emails_sent'] ?? [];
-        $metadata['emails_sent'][$type] = now()->toIso8601String();
-        $metadata['email_sent_count'] = ($metadata['email_sent_count'] ?? 0) + 1;
-        
-        $this->update(['metadata' => $metadata]);
-    }
-    
-    public function hasEmailBeenSent($type)
-    {
-        return isset($this->metadata['emails_sent'][$type]);
-    }
-    
-    // Preventiva loop controllando tempo tra invii
-    public function wasEmailSentRecently($type, $minutes = 5)
-    {
-        if (!isset($this->metadata['emails_sent'][$type])) {
-            return false;
-        }
-        
-        $sentAt = \Carbon\Carbon::parse($this->metadata['emails_sent'][$type]);
-        return $sentAt->diffInMinutes(now()) < $minutes;
-    }
-    
-    // Helper per nome completo
+    protected $appends = [
+        'full_name',
+        'stay_days',
+        'formatted_checkin',
+        'formatted_checkout',
+        'formatted_created'
+    ];
+
+    // Accessors
     public function getFullNameAttribute()
     {
-        return $this->name . ' ' . $this->surname;
+        return trim($this->name . ' ' . $this->surname);
     }
 
-    // Helper per periodo soggiorno
-    public function getStayPeriodAttribute()
-    {
-        if ($this->checkin_date && $this->checkout_date) {
-            return $this->checkin_date->format('d/m/Y') . ' - ' . $this->checkout_date->format('d/m/Y');
-        }
-        return 'Non specificato';
-    }
-
-    // Helper per giorni di soggiorno
     public function getStayDaysAttribute()
     {
         if ($this->checkin_date && $this->checkout_date) {
@@ -89,7 +60,22 @@ class VillaInquiry extends Model
         return null;
     }
 
-    // Scope per status
+    public function getFormattedCheckinAttribute()
+    {
+        return $this->checkin_date ? $this->checkin_date->format('d/m/Y') : null;
+    }
+
+    public function getFormattedCheckoutAttribute()
+    {
+        return $this->checkout_date ? $this->checkout_date->format('d/m/Y') : null;
+    }
+
+    public function getFormattedCreatedAttribute()
+    {
+        return $this->created_at ? $this->created_at->format('d/m/Y H:i') : null;
+    }
+
+    // Scopes
     public function scopeStatus($query, $status)
     {
         return $query->where('status', $status);
@@ -115,14 +101,62 @@ class VillaInquiry extends Model
         return $query->where('villa_slug', $villaSlug);
     }
 
-    // Scope per ricerca
     public function scopeSearch($query, $search)
     {
         return $query->where(function ($q) use ($search) {
             $q->where('name', 'like', "%{$search}%")
               ->orWhere('surname', 'like', "%{$search}%")
               ->orWhere('email', 'like', "%{$search}%")
+              ->orWhere('phone', 'like', "%{$search}%")
               ->orWhere('villa_name', 'like', "%{$search}%");
         });
+    }
+
+    public function scopeDateRange($query, $from, $to)
+    {
+        if ($from) {
+            $query->whereDate('created_at', '>=', $from);
+        }
+        if ($to) {
+            $query->whereDate('created_at', '<=', $to);
+        }
+        return $query;
+    }
+
+    public function scopeCheckinRange($query, $from, $to)
+    {
+        if ($from) {
+            $query->whereDate('checkin_date', '>=', $from);
+        }
+        if ($to) {
+            $query->whereDate('checkin_date', '<=', $to);
+        }
+        return $query;
+    }
+
+    // Helper per email
+    public function markEmailAsSent($type)
+    {
+        $metadata = $this->metadata ?? [];
+        $metadata['emails_sent'] = $metadata['emails_sent'] ?? [];
+        $metadata['emails_sent'][$type] = now()->toIso8601String();
+        $metadata['email_sent_count'] = ($metadata['email_sent_count'] ?? 0) + 1;
+        
+        $this->update(['metadata' => $metadata]);
+    }
+    
+    public function hasEmailBeenSent($type)
+    {
+        return isset($this->metadata['emails_sent'][$type]);
+    }
+    
+    public function wasEmailSentRecently($type, $minutes = 5)
+    {
+        if (!isset($this->metadata['emails_sent'][$type])) {
+            return false;
+        }
+        
+        $sentAt = \Carbon\Carbon::parse($this->metadata['emails_sent'][$type]);
+        return $sentAt->diffInMinutes(now()) < $minutes;
     }
 }

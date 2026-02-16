@@ -447,24 +447,44 @@ class ContactController extends Controller
     public function getInquiries(Request $request)
     {
         try {
-            $inquiries = ContactInquiry::withTrashed()
-                ->latest()
-                ->when($request->filled('search'), function ($query) use ($request) {
-                    return $query->search($request->search);
-                })
-                ->when($request->filled('status'), function ($query) use ($request) {
-                    return $query->where('status', $request->status);
-                })
-                ->when($request->filled('department'), function ($query) use ($request) {
-                    return $query->where('department', $request->department);
-                })
-                ->when($request->filled('date_from'), function ($query) use ($request) {
-                    return $query->whereDate('created_at', '>=', $request->date_from);
-                })
-                ->when($request->filled('date_to'), function ($query) use ($request) {
-                    return $query->whereDate('created_at', '<=', $request->date_to);
-                })
-                ->paginate($request->get('per_page', 15));
+            $query = ContactInquiry::query();
+            
+            // Applica filtri
+            if ($request->filled('search')) {
+                $search = $request->search;
+                $query->where(function($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                    ->orWhere('surname', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('subject', 'like', "%{$search}%");
+                });
+            }
+            
+            if ($request->filled('status')) {
+                $query->where('status', $request->status);
+            }
+            
+            if ($request->filled('department')) {
+                $query->where('department', $request->department);
+            }
+            
+            if ($request->filled('date_from')) {
+                $query->whereDate('created_at', '>=', $request->date_from);
+            }
+            
+            if ($request->filled('date_to')) {
+                $query->whereDate('created_at', '<=', $request->date_to);
+            }
+            
+            // Ordina e paginate
+            $inquiries = $query->latest()->paginate($request->get('per_page', 15));
+            
+            // Aggiungi dipartimenti formattati
+            $departments = ContactInquiry::getDepartments('it');
+            $inquiries->getCollection()->transform(function ($inquiry) use ($departments) {
+                $inquiry->department_label = $departments[$inquiry->department] ?? $inquiry->department;
+                return $inquiry;
+            });
             
             return response()->json([
                 'success' => true,
@@ -474,17 +494,8 @@ class ContactController extends Controller
                     'new' => ContactInquiry::new()->count(),
                     'read' => ContactInquiry::read()->count(),
                     'replied' => ContactInquiry::replied()->count(),
-                    'by_department' => ContactInquiry::selectRaw('department, COUNT(*) as count')
-                        ->groupBy('department')
-                        ->get()
-                        ->map(function ($item) {
-                            $departments = ContactInquiry::getDepartments('it');
-                            return [
-                                'department' => $item->department,
-                                'name' => $departments[$item->department] ?? $item->department,
-                                'count' => $item->count
-                            ];
-                        })
+                    'archived' => ContactInquiry::where('status', 'archived')->count(),
+                    'trashed' => ContactInquiry::onlyTrashed()->count()
                 ]
             ]);
         } catch (\Exception $e) {
@@ -651,6 +662,141 @@ class ContactController extends Controller
             
         } catch (\Exception $e) {
             Log::error('Errore esportazione richieste', [
+                'error' => $e->getMessage()
+            ]);
+            
+            return response()->json([
+                'success' => false,
+                'message' => $this->getMessage('error_processing', 'it')
+            ], 500);
+        }
+    }
+
+
+    // Aggiungi questo metodo per ottenere le richieste nel cestino
+    public function getTrash(Request $request)
+    {
+        try {
+            $inquiries = ContactInquiry::onlyTrashed()
+                ->latest('deleted_at')
+                ->when($request->filled('search'), function ($query) use ($request) {
+                    return $query->search($request->search);
+                })
+                ->paginate($request->get('per_page', 15));
+            
+            return response()->json([
+                'success' => true,
+                'data' => $inquiries
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Errore nel recupero cestino contatti', [
+                'error' => $e->getMessage()
+            ]);
+            
+            return response()->json([
+                'success' => false,
+                'message' => $this->getMessage('error_processing', 'it')
+            ], 500);
+        }
+    }
+
+    // Aggiungi questo metodo per ripristinare una richiesta dal cestino
+    public function restoreInquiry($id)
+    {
+        try {
+            $inquiry = ContactInquiry::withTrashed()->findOrFail($id);
+            $inquiry->restore();
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Richiesta ripristinata con successo'
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Errore ripristino richiesta', [
+                'id' => $id,
+                'error' => $e->getMessage()
+            ]);
+            
+            return response()->json([
+                'success' => false,
+                'message' => $this->getMessage('inquiry_not_found', 'it')
+            ], 404);
+        }
+    }
+
+    // Aggiungi questo metodo per eliminare definitivamente una richiesta
+    public function forceDeleteInquiry($id)
+    {
+        try {
+            $inquiry = ContactInquiry::withTrashed()->findOrFail($id);
+            $inquiry->forceDelete();
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Richiesta eliminata definitivamente'
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Errore eliminazione definitiva richiesta', [
+                'id' => $id,
+                'error' => $e->getMessage()
+            ]);
+            
+            return response()->json([
+                'success' => false,
+                'message' => $this->getMessage('inquiry_not_found', 'it')
+            ], 404);
+        }
+    }
+
+    // Aggiungi questo metodo per svuotare il cestino
+    public function emptyTrash(Request $request)
+    {
+        try {
+            $daysOld = $request->get('days_old', 30);
+            $cutoffDate = now()->subDays($daysOld);
+            
+            // Elimina definitivamente le richieste più vecchie di X giorni
+            $deletedCount = ContactInquiry::onlyTrashed()
+                ->where('deleted_at', '<=', $cutoffDate)
+                ->forceDelete();
+            
+            return response()->json([
+                'success' => true,
+                'message' => "Cestino svuotato! {$deletedCount} richieste eliminate definitivamente.",
+                'deleted_count' => $deletedCount
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Errore svuotamento cestino', [
+                'error' => $e->getMessage()
+            ]);
+            
+            return response()->json([
+                'success' => false,
+                'message' => $this->getMessage('error_processing', 'it')
+            ], 500);
+        }
+    }
+
+    // Aggiungi/modifica questo metodo per ottenere statistiche combinate
+    public function getStats()
+    {
+        try {
+            return response()->json([
+                'success' => true,
+                'stats' => [
+                    'total' => ContactInquiry::count(),
+                    'new' => ContactInquiry::new()->count(),
+                    'read' => ContactInquiry::read()->count(),
+                    'replied' => ContactInquiry::replied()->count(),
+                    'archived' => ContactInquiry::where('status', 'archived')->count(),
+                    'trashed' => ContactInquiry::onlyTrashed()->count(),
+                    'by_department' => ContactInquiry::selectRaw('department, COUNT(*) as count')
+                        ->groupBy('department')
+                        ->get()
+                ]
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Errore nel recupero statistiche contatti', [
                 'error' => $e->getMessage()
             ]);
             

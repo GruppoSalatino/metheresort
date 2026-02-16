@@ -20,8 +20,14 @@ const ResortSpa = () => {
   const [activeGallery, setActiveGallery] = useState(0);
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
+  
+  // Lightbox state - UNICO STATO
+  const [lightbox, setLightbox] = useState({ 
+    open: false, 
+    src: "", 
+    currentIndex: 0,
+    images: [] 
+  });
 
   // Cambio lingua
   const loadTranslations = (locale) => {
@@ -62,7 +68,7 @@ const ResortSpa = () => {
     }
   ];
 
-  // Dati per la galleria immagini SPA - NUOVI NOMI E DESCRIZIONI
+  // Dati per la galleria immagini SPA
   const spaGalleryImages = [
     {
       src: "/images/spa/spa-ambient_1.jpeg",
@@ -108,40 +114,64 @@ const ResortSpa = () => {
     }
   ];
 
-  // Funzioni per il lightbox
+  // Raccogli tutte le immagini per il lightbox (solo spaGalleryImages)
+  const getAllImages = () => {
+    return spaGalleryImages;
+  };
+
+  // Funzioni Lightbox - UNIFICATE
   const openLightbox = (index) => {
-    setLightboxIndex(index);
-    setLightboxOpen(true);
-    document.body.style.overflow = 'hidden';
+    const allImages = getAllImages();
+    setLightbox({ 
+      open: true, 
+      src: allImages[index].src, 
+      currentIndex: index,
+      images: allImages 
+    });
+    document.body.style.overflow = "hidden";
   };
 
-  const closeLightbox = () => {
-    setLightboxOpen(false);
-    document.body.style.overflow = 'auto';
+  const closeLightbox = (e) => {
+    if (e) e.stopPropagation();
+    setLightbox({ open: false, src: "", currentIndex: 0, images: [] });
+    document.body.style.overflow = "auto";
   };
 
-  const nextImage = () => {
-    setLightboxIndex((prev) => (prev + 1) % spaGalleryImages.length);
+  const handleLightboxClick = (e) => {
+    if (e.target.classList.contains('spa-lightbox') || 
+        e.target.classList.contains('lightbox-close')) {
+      closeLightbox(e);
+    }
   };
 
-  const prevImage = () => {
-    setLightboxIndex((prev) => (prev - 1 + spaGalleryImages.length) % spaGalleryImages.length);
+  const navigateLightbox = (direction) => {
+    if (!lightbox.images.length) return;
+    
+    let newIndex = lightbox.currentIndex + direction;
+    if (newIndex < 0) newIndex = lightbox.images.length - 1;
+    if (newIndex >= lightbox.images.length) newIndex = 0;
+    
+    setLightbox({ 
+      ...lightbox,
+      src: lightbox.images[newIndex].src, 
+      currentIndex: newIndex 
+    });
   };
 
   // Gestore per la tastiera
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (!lightboxOpen) return;
+      if (!lightbox.open) return;
       
       switch(e.key) {
         case 'Escape':
           closeLightbox();
           break;
         case 'ArrowRight':
-          nextImage();
+          navigateLightbox(1);
           break;
         case 'ArrowLeft':
-          prevImage();
+          navigateLightbox(-1);
           break;
         default:
           break;
@@ -150,14 +180,23 @@ const ResortSpa = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxOpen]);
+  }, [lightbox.open]);
+
+  // Pre-carica immagini
+  useEffect(() => {
+    const allImages = getAllImages();
+    allImages.forEach(img => {
+      const image = new Image();
+      image.src = img.src;
+    });
+  }, []);
 
   /* =========================
     SEO CONFIG – RESORT SPA PAGE
   ========================= */
   const baseUrl = "http://test.metheresort.it";
   const pageUrl = `${baseUrl}/resort-spa`;
-  const ogImage = `${baseUrl}/images/spa/DSC_4793.png`; // immagine principale spa
+  const ogImage = `${baseUrl}/images/spa/DSC_4793.jpg`;
 
   const seoByLocale = {
     it: {
@@ -178,40 +217,29 @@ const ResortSpa = () => {
     }
   };
 
-const seo = seoByLocale[currentLocale] || seoByLocale.it;
-
+  const seo = seoByLocale[currentLocale] || seoByLocale.it;
 
   return (
     <div className="spa-resort-page">
       <Head>
         <title>{seo.title}</title>
-
-        {/* Meta SEO */}
         <meta name="description" content={seo.description} />
         <link rel="canonical" href={pageUrl} />
-
-        {/* Open Graph */}
         <meta property="og:title" content={seo.title} />
         <meta property="og:description" content={seo.description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:image" content={ogImage} />
         <meta property="og:site_name" content="Methe Resort" />
-
-        {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={seo.title} />
         <meta name="twitter:description" content={seo.description} />
         <meta name="twitter:image" content={ogImage} />
-
-        {/* Hreflang */}
         <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
         <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
         <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
         <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
         <link rel="alternate" hrefLang="x-default" href={pageUrl} />
-
-        {/* Schema.org – Spa / Resort */}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -312,7 +340,6 @@ const seo = seoByLocale[currentLocale] || seoByLocale.it;
                   <h3 className="spa-treatment-title">{treatment.title}</h3>
                   <p className="spa-treatment-desc">{treatment.description}</p>
                   
-                  {/* Nuovo pulsante "Mostra" con chevron */}
                   <button 
                     className="spa-show-more-btn"
                     onClick={() => setActiveTreatment(activeTreatment === treatment.id ? null : treatment.id)}
@@ -403,7 +430,7 @@ const seo = seoByLocale[currentLocale] || seoByLocale.it;
         </div>
       </section>
 
-      {/* Galleria Immagini Spa - NUOVA SEZIONE */}
+      {/* Galleria Immagini Spa - CON LIGHTBOX NAVIGABILE */}
       <section className="spa-image-gallery py-5">
         <div className="container">
           <div className="text-center mb-5">
@@ -511,7 +538,7 @@ const seo = seoByLocale[currentLocale] || seoByLocale.it;
                       <div className="spa-gallery-content">
                         <i className="bi bi-zoom-in"></i>
                         <h4>{translations.spa_gallery_captions?.spa_overview || "Panorama della Spa"}</h4>
-                        <p>{translations.spa_gallery_descriptions?.spa_overview || "Ambientw armonioso dedicato al completo benessere"}</p>
+                        <p>{translations.spa_gallery_descriptions?.spa_overview || "Ambiente armonioso dedicato al completo benessere"}</p>
                       </div>
                     </div>
                   </div>
@@ -519,8 +546,8 @@ const seo = seoByLocale[currentLocale] || seoByLocale.it;
               </div>
             </div>
 
-            {/* Riga 3: 2 immagini grandi + 1 media */}
-            <div className="row mb-4">
+            {/* Riga 3: 2 immagini grandi */}
+            <div className="row">
               <div className="col-md-6">
                 <div className="spa-gallery-item spa-large" onClick={() => openLightbox(5)}>
                   <div className="spa-gallery-item-inner">
@@ -560,56 +587,6 @@ const seo = seoByLocale[currentLocale] || seoByLocale.it;
             </div>
           </div>
         </div>
-
-        {/* Lightbox Modal */}
-        {lightboxOpen && (
-          <div className="spa-lightbox-overlay" onClick={closeLightbox}>
-            <div className="spa-lightbox-container" onClick={(e) => e.stopPropagation()}>
-              {/* Contenitore immagine e caption */}
-              <div className="spa-lightbox-content">
-                <img 
-                  src={spaGalleryImages[lightboxIndex].src} 
-                  alt={spaGalleryImages[lightboxIndex].alt} 
-                  className="spa-lightbox-image"
-                />
-                
-                <div className="spa-lightbox-header">
-                  <div className="spa-lightbox-caption">
-                    <h3>{spaGalleryImages[lightboxIndex].title}</h3>
-                    <p>{spaGalleryImages[lightboxIndex].description}</p>
-                  </div>
-                  
-                  <button className="spa-lightbox-close" onClick={closeLightbox}>
-                    <i className="bi bi-x-lg"></i>
-                  </button>
-                </div>
-              </div>
-
-              {/* Navigation */}
-              <button className="spa-lightbox-nav spa-lightbox-prev" onClick={prevImage}>
-                <i className="bi bi-chevron-left"></i>
-              </button>
-              
-              <button className="spa-lightbox-nav spa-lightbox-next" onClick={nextImage}>
-                <i className="bi bi-chevron-right"></i>
-              </button>
-
-              {/* Mini thumbnails in basso */}
-              <div className="spa-lightbox-mini-thumbnails">
-                {spaGalleryImages.map((img, index) => (
-                  <div 
-                    key={index}
-                    className={`spa-lightbox-mini-thumb ${lightboxIndex === index ? 'active' : ''}`}
-                    onClick={() => setLightboxIndex(index)}
-                    title={img.title}
-                  >
-                    <img src={img.src} alt={img.alt} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
       </section>
 
       {/* Galleria Migliorata */}
@@ -756,7 +733,6 @@ const seo = seoByLocale[currentLocale] || seoByLocale.it;
 
             {/* Ultime due locandine – CENTRATE */}
             <div className="row justify-content-center">
-              
               {/* Locandina 4 */}
               <div className="col-lg-4 col-md-5 mb-5">
                 <div className="spa-promo-image-card position-relative overflow-hidden">
@@ -782,6 +758,60 @@ const seo = seoByLocale[currentLocale] || seoByLocale.it;
           </div>
         </div>
       </section>
+
+      {/* UNICO LIGHTBOX - Stile Malvasia */}
+      {lightbox.open && (
+        <div 
+          className="spa-lightbox" 
+          onClick={handleLightboxClick}
+        >
+          <button className="spa-lightbox-close" onClick={closeLightbox}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          
+          <div className="spa-lightbox-content">
+            <img 
+              src={lightbox.src} 
+              alt={lightbox.images[lightbox.currentIndex]?.alt || "Galleria Spa"}
+              className="spa-lightbox-image"
+            />
+          </div>
+          
+          {/* Navigazione lightbox */}
+          <div className="spa-lightbox-navigation">
+            <button 
+              className="spa-lightbox-btn spa-lightbox-prev"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigateLightbox(-1);
+              }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            
+            <div className="spa-lightbox-counter">
+              {lightbox.currentIndex + 1} / {lightbox.images.length}
+            </div>
+            
+            <button 
+              className="spa-lightbox-btn spa-lightbox-next"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigateLightbox(1);
+              }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>

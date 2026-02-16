@@ -1,4 +1,8 @@
-/* Matrimoni.css - CSS Aggiornato e Super Responsive */
+/* =====================================================
+   MATRIMONI.CSS - CSS COMPLETO CON LIGHTBOX
+   Design Elegante & Super Responsive
+   ===================================================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -16,7 +20,10 @@ body {
   overflow-x: hidden;
 }
 
-/* Hero Section - Responsive */
+/* =====================================================
+   HERO SECTION
+   ===================================================== */
+
 .matrimoni-hero-section {
   height: 100vh;
   min-height: 600px;
@@ -76,7 +83,10 @@ body {
   flex-wrap: wrap;
 }
 
-/* Bottoni */
+/* =====================================================
+   BOTTONI
+   ===================================================== */
+
 .btn {
   padding: clamp(12px, 3vw, 15px) clamp(20px, 4vw, 30px);
   font-size: clamp(0.875rem, 2vw, 1rem);
@@ -120,15 +130,20 @@ body {
 .btn-call {
   background-color: rgba(6, 6, 6, 0.936);
   backdrop-filter: blur(5px);
+  border: 1px solid #333;
 }
 
 .btn-call:hover {
   color: white;
+  background-color: #000;
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* Container responsive */
+/* =====================================================
+   CONTAINER E TESTI COMUNI
+   ===================================================== */
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -136,7 +151,6 @@ body {
   width: 100%;
 }
 
-/* Titoli e testo comune */
 .section-title {
   font-size: clamp(1.75rem, 5vw, 2.5rem);
   font-weight: 300;
@@ -163,7 +177,10 @@ body {
   margin: clamp(30px, 5vw, 40px) auto;
 }
 
-/* Sezione Introduzione - Super Responsive */
+/* =====================================================
+   INTRO SECTION
+   ===================================================== */
+
 .intro-section {
   padding: clamp(60px, 10vw, 100px) 0;
   background-color: #fff;
@@ -220,60 +237,28 @@ body {
   background-color: #333;
 }
 
-/* Sezione Galleria - Super Responsive */
+/* =====================================================
+   GALLERIA SECTION
+   ===================================================== */
+
 .galleria-section {
   padding: clamp(60px, 10vw, 100px) 0;
-  background-color: #fff;
-}
-
-.galleria-filtri {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: clamp(30px, 6vw, 50px);
-  gap: clamp(8px, 2vw, 10px);
-}
-
-.filtro-btn {
-  padding: clamp(10px, 2.5vw, 12px) clamp(20px, 4vw, 30px);
-  background-color: transparent;
-  border: 1px solid #ddd;
-  color: #666;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: clamp(0.5px, 1vw, 1px);
-  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
-  min-width: 150px;
-  flex: 1;
-  max-width: 200px;
-}
-
-.filtro-btn.active,
-.filtro-btn:hover {
-  background-color: #f8f8f8;
-  color: #333;
-  border-color: #333;
-  transform: translateY(-2px);
-}
-
-.galleria-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
-  gap: clamp(15px, 3vw, 20px);
+  background-color: #f8f9fa;
 }
 
 .galleria-item {
   position: relative;
   overflow: hidden;
-  height: clamp(250px, 40vw, 300px);
-  border-radius: 2px;
-  transition: transform 0.3s ease;
+  height: 300px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .galleria-item:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
 }
 
 .galleria-item img {
@@ -298,6 +283,7 @@ body {
   padding: clamp(15px, 3vw, 20px);
   transform: translateY(100%);
   transition: transform 0.3s ease;
+  z-index: 2;
 }
 
 .galleria-item:hover .galleria-overlay {
@@ -312,15 +298,43 @@ body {
   margin: 0;
 }
 
-/* Specifica per immagine location con object-fit contain */
-.galleria-item:nth-child(1) img[src="/images/matrimonio/location.avif"],
-.galleria-item img[alt="Vista vigneto"] {
+/* Icona zoom */
+.galleria-zoom-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.8rem;
+  transition: transform 0.3s ease;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.galleria-item:hover .galleria-zoom-icon {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Gestione speciale per immagini location */
+.galleria-item img[src*="location.avif"],
+.galleria-item img[alt*="Vista vigneto"] {
   object-fit: contain;
   background-color: #f8f8f8;
   padding: 10px;
 }
 
-/* Sezione Contatti - Super Responsive */
+/* =====================================================
+   CONTATTI SECTION
+   ===================================================== */
+
 .contatti-section {
   padding: clamp(60px, 10vw, 100px) 0;
   background-color: #f8f8f8;
@@ -361,7 +375,7 @@ body {
   background-color: white;
   padding: clamp(25px, 5vw, 40px);
   border: 1px solid #eee;
-  border-radius: 2px;
+  border-radius: 4px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
   width: 100%;
 }
@@ -401,7 +415,121 @@ body {
   margin-bottom: 0;
 }
 
-/* Media Queries per layout desktop */
+/* =====================================================
+   LIGHTBOX MODERNO
+   ===================================================== */
+
+.matrimoni-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(41, 41, 41, 0.98);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(12px);
+}
+
+.matrimoni-lightbox-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+
+.matrimoni-lightbox-image {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.matrimoni-lightbox-close {
+  position: fixed;
+  top: 40px;
+  right: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  z-index: 10000;
+}
+
+.matrimoni-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1) rotate(90deg);
+}
+
+.matrimoni-lightbox-navigation {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 16px 32px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 60px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10000;
+}
+
+.matrimoni-lightbox-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  backdrop-filter: blur(5px);
+}
+
+.matrimoni-lightbox-btn:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.1);
+}
+
+.matrimoni-lightbox-counter {
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  min-width: 80px;
+  text-align: center;
+  font-weight: 400;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* =====================================================
+   MEDIA QUERIES PRINCIPALI
+   ===================================================== */
+
+/* Desktop grandi */
 @media (min-width: 992px) {
   .intro-content {
     flex-direction: row;
@@ -456,17 +584,9 @@ body {
   .contatto-item {
     text-align: left;
   }
-  
-  .galleria-filtri {
-    flex-wrap: nowrap;
-  }
-  
-  .filtro-btn {
-    flex: none;
-  }
 }
 
-/* Media Queries per tablet */
+/* Tablet */
 @media (min-width: 768px) and (max-width: 991px) {
   .intro-content {
     flex-direction: column;
@@ -480,16 +600,12 @@ body {
     flex-direction: column;
   }
   
-  .galleria-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
   .galleria-item {
     height: clamp(200px, 35vw, 250px);
   }
 }
 
-/* Media Queries per mobile */
+/* Mobile */
 @media (max-width: 767px) {
   .btn {
     min-width: 180px;
@@ -509,22 +625,12 @@ body {
     height: clamp(250px, 60vw, 350px);
   }
   
-  .galleria-filtri {
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .filtro-btn {
-    width: 100%;
-    max-width: 250px;
-  }
-  
   .galleria-item {
     height: clamp(200px, 55vw, 250px);
   }
 }
 
-/* Media Queries per mobile piccolo */
+/* Mobile piccolo */
 @media (max-width: 480px) {
   .matrimoni-hero-title {
     letter-spacing: 1px;
@@ -555,7 +661,223 @@ body {
   }
 }
 
-/* Media Queries per landscape mobile */
+/* =====================================================
+   LIGHTBOX RESPONSIVE
+   ===================================================== */
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .matrimoni-lightbox-image {
+    max-width: 85%;
+    max-height: 85%;
+  }
+  
+  .matrimoni-lightbox-close {
+    top: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.3rem;
+  }
+  
+  .matrimoni-lightbox-navigation {
+    bottom: 30px;
+    padding: 14px 28px;
+    gap: 32px;
+  }
+  
+  .matrimoni-lightbox-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .matrimoni-lightbox-image {
+    max-width: 92%;
+    max-height: 85%;
+  }
+  
+  .matrimoni-lightbox-close {
+    top: 25px;
+    right: 25px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+  
+  .matrimoni-lightbox-navigation {
+    bottom: 25px;
+    padding: 12px 24px;
+    gap: 28px;
+  }
+  
+  .matrimoni-lightbox-btn {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .matrimoni-lightbox-counter {
+    min-width: 70px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .matrimoni-lightbox-image {
+    max-width: 95%;
+    max-height: 80%;
+  }
+  
+  .matrimoni-lightbox-close {
+    top: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+  
+  .matrimoni-lightbox-navigation {
+    bottom: 20px;
+    padding: 10px 20px;
+    gap: 24px;
+    width: 90%;
+    justify-content: center;
+  }
+  
+  .matrimoni-lightbox-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .matrimoni-lightbox-counter {
+    min-width: 60px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .matrimoni-lightbox-content {
+    padding: 10px;
+  }
+  
+  .matrimoni-lightbox-image {
+    max-width: 100%;
+    max-height: 75%;
+  }
+  
+  .matrimoni-lightbox-close {
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  .matrimoni-lightbox-navigation {
+    bottom: 15px;
+    padding: 8px 16px;
+    gap: 16px;
+    width: 95%;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7);
+  }
+  
+  .matrimoni-lightbox-btn {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .matrimoni-lightbox-counter {
+    min-width: 50px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .matrimoni-lightbox-image {
+    max-height: 70%;
+  }
+  
+  .matrimoni-lightbox-close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+  
+  .matrimoni-lightbox-navigation {
+    padding: 6px 12px;
+    gap: 12px;
+  }
+  
+  .matrimoni-lightbox-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .matrimoni-lightbox-image {
+    max-width: 80%;
+    max-height: 85%;
+  }
+  
+  .matrimoni-lightbox-close {
+    top: 50px;
+    right: 50px;
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+  
+  .matrimoni-lightbox-navigation {
+    bottom: 50px;
+    padding: 20px 40px;
+    gap: 50px;
+  }
+  
+  .matrimoni-lightbox-btn {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .matrimoni-lightbox-counter {
+    font-size: 1.1rem;
+    min-width: 100px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .matrimoni-lightbox-image {
+    max-width: 70%;
+    max-height: 80%;
+  }
+  
+  .matrimoni-lightbox-close {
+    top: 60px;
+    right: 60px;
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+  }
+  
+  .matrimoni-lightbox-navigation {
+    bottom: 60px;
+    padding: 24px 48px;
+    gap: 60px;
+  }
+  
+  .matrimoni-lightbox-btn {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* =====================================================
+   LANDSCAPE MOBILE
+   ===================================================== */
+
 @media (max-height: 600px) and (orientation: landscape) {
   .matrimoni-hero-section {
     height: auto;
@@ -583,28 +905,10 @@ body {
   }
 }
 
-/* Supporto per touch devices
-@media (hover: none) and (pointer: coarse) {
-  .galleria-item:hover .galleria-overlay {
-    transform: translateY(0);
-  }
-  
-  .galleria-overlay {
-    transform: translateY(0);
-    background: rgba(0, 0, 0, 0.7);
-  }
-  
-  .btn-light:hover {
-    transform: none;
-    box-shadow: none;
-  }
-  
-  .filtro-btn:hover {
-    transform: none;
-  }
-} */
+/* =====================================================
+   STAMPA
+   ===================================================== */
 
-/* Ottimizzazione per print */
 @media print {
   .matrimoni-hero-section {
     height: auto;
@@ -635,4 +939,105 @@ body {
   .galleria-item {
     break-inside: avoid;
   }
+  
+  .matrimoni-lightbox {
+    display: none;
+  }
+}
+
+/* =====================================================
+   UTILITY CLASSES
+   ===================================================== */
+
+.text-center {
+  text-align: center;
+}
+
+.position-relative {
+  position: relative;
+}
+
+.position-absolute {
+  position: absolute;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.gap-3 {
+  gap: 1rem;
+}
+
+.gap-4 {
+  gap: 1.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem;
+}
+
+.mb-5 {
+  margin-bottom: 3rem;
+}
+
+.p-4 {
+  padding: 1.5rem;
+}
+
+.p-5 {
+  padding: 3rem;
+}
+
+/* =====================================================
+   ANIMAZIONI
+   ===================================================== */
+
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+.translate-y-100 {
+  transform: translateY(100%);
+}
+
+.hover\:translate-y-0:hover {
+  transform: translateY(0);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease forwards;
 }

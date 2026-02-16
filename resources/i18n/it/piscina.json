@@ -1,10 +1,11 @@
 {
-  "pageTitle": "Piscina Infinity - Methe Agriresort",
-  
+  "meta": {
+    "title": "Piscina Infinity - Methe Resort"
+  },
   "hero": {
     "badge": "ESPERIENZA PREMIUM",
     "title": "Infinity Pool & Wellness",
-    "subtitle": "Scopri la piscina a sfioro più iconica del Salento. La nostra piscina a sfioro si affaccia sui declivi naturali che circondano il resort dove i filari dei vigneti si susseguono a perdita d’occhio. Qui potrete assistere a splendidi tramonti dai divanetti del “belvedere”, degustando un calice dei nostri vini o godere di una cena sotto le stelle nella sala del vigneto."
+    "subtitle": "Scopri la piscina a sfioro più iconica del Salento. La nostra piscina a sfioro si affaccia sui declivi naturali che circondano il resort dove i filari dei vigneti si susseguono a perdita d'occhio. Qui potrete assistere a splendidi tramonti dai divanetti del “belvedere”, degustando un calice dei nostri vini o godere di una cena sotto le stelle nella sala del vigneto."
   },
   
   "servicesSection": {
@@ -48,19 +49,22 @@
     },
     "images": {
       "image1": {
-        "alt": "Piscina infinity con vista panoramica"
+        "alt": "Clicca per ingrandire"
       },
       "image2": {
-        "alt": "Area solarium"
+        "alt": "Clicca per ingrandire"
       },
       "image3": {
-        "alt": "Illuminazione notturna della piscina con luci LED"
+        "alt": "Clicca per ingrandire"
       },
       "image4": {
-        "alt": "Area relax con sdraio e tavolini"
+        "alt": "Clicca per ingrandire"
       },
       "image5": {
-        "alt": "Piscina a sfioro con design minimal"
+        "alt": "Clicca per ingrandire"
+      },
+      "image6": {
+        "alt": "Clicca per ingrandire"
       }
     },
     "showingCount": "Mostrando {count} {count, plural, one {immagine} other {immagini}} nella categoria \"{category}\""
@@ -116,6 +120,8 @@
         "description": "Sorveglianza costante e sistemi di sicurezza"
       }
     },
-    "includedInfo": "Questo servizio è incluso in tutte le formule di soggiorno del Methe Agriresort"
-  }
+    "includedInfo": "Questo servizio è incluso in tutte le formule di soggiorno del Methe Resort"
+  },
+  
+  "image_overlay_text": "Clicca per ingrandire"
 }

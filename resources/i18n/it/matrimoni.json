@@ -14,8 +14,8 @@
     "imageAlt": "Resort di lusso per matrimoni"
   },
   "galleria": {
-    "title": "Galleria",
-    "subtitle": "Immergetevi nell'atmosfera del nostro resort",
+    "title": "La Vostra Galleria",
+    "subtitle": "Scoprite gli scatti più belli del nostro resort",
     "filters": {
       "cerimonia": "Cerimonia",
       "ricevimento": "Ricevimento",
@@ -23,35 +23,35 @@
     },
     "cerimonia": {
       "foto1": {
-        "alt": "Cerimonia sala vigneto"
+        "alt": "Clicca per ingrandire"
       },
       "foto2": {
-        "alt": "Altare decorato"
+        "alt": "Clicca per ingrandire"
       },
       "foto3": {
-        "alt": "Scambio degli anelli"
+        "alt": "Clicca per ingrandire"
       }
     },
     "ricevimento": {
       "foto1": {
-        "alt": "Sala ricevimenti"
+        "alt": "Clicca per ingrandire"
       },
       "foto2": {
-        "alt": "Tavolo apparecchiato"
+        "alt": "Clicca per ingrandire"
       },
       "foto3": {
-        "alt": "Torta nuziale"
+        "alt": "Clicca per ingrandire"
       }
     },
     "location": {
       "foto1": {
-        "alt": "Vista vigneto"
+        "alt": "Clicca per ingrandire"
       },
       "foto2": {
-        "alt": "Vista vigneto"
+        "alt": "Clicca per ingrandire"
       },
       "foto3": {
-        "alt": "Vista vigneto"
+        "alt": "Clicca per ingrandire"
       }
     }
   },
@@ -80,5 +80,6 @@
         "invernale": "Invernale: 08:00-18:00"
       }
     }
-  }
+  },
+  "image_overlay_text": "Clicca per ingrandire"
 }

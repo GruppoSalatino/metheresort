@@ -5,17 +5,17 @@
   "hero": {
     "title": "Dream Weddings",
     "subtitle": "The perfect resort to celebrate your love",
-    "ctaButton": "Request Information"
+    "ctaButton": "Request information"
   },
   "introduzione": {
-    "title": "An Unforgettable Day",
-    "paragraph1": "Our luxury resort offers the perfect setting for your wedding. With private spaces, lush gardens, and impeccable service, we turn your dream into reality.",
-    "paragraph2": "Every detail is carefully curated, from the ceremony to the reception, to ensure a unique and memorable experience at our exclusive resort.",
+    "title": "An unforgettable day",
+    "paragraph1": "Our luxury resort offers the perfect setting to celebrate your wedding. With private spaces, lush gardens, and impeccable service, we turn your dream into reality.",
+    "paragraph2": "Every detail is handled with the utmost care, from the ceremony to the reception, to guarantee a unique and memorable experience in our exclusive resort.",
     "imageAlt": "Luxury wedding resort"
   },
   "galleria": {
-    "title": "Gallery",
-    "subtitle": "Immerse yourself in the atmosphere of our resort",
+    "title": "Your Gallery",
+    "subtitle": "Discover the most beautiful shots of our resort",
     "filters": {
       "cerimonia": "Ceremony",
       "ricevimento": "Reception",
@@ -23,44 +23,44 @@
     },
     "cerimonia": {
       "foto1": {
-        "alt": "Vineyard ceremony hall"
+        "alt": "Click to enlarge"
       },
       "foto2": {
-        "alt": "Decorated altar"
+        "alt": "Click to enlarge"
       },
       "foto3": {
-        "alt": "Ring exchange"
+        "alt": "Click to enlarge"
       }
     },
     "ricevimento": {
       "foto1": {
-        "alt": "Reception hall"
+        "alt": "Click to enlarge"
       },
       "foto2": {
-        "alt": "Set table"
+        "alt": "Click to enlarge"
       },
       "foto3": {
-        "alt": "Wedding cake"
+        "alt": "Click to enlarge"
       }
     },
     "location": {
       "foto1": {
-        "alt": "Vineyard view"
+        "alt": "Click to enlarge"
       },
       "foto2": {
-        "alt": "Vineyard view"
+        "alt": "Click to enlarge"
       },
       "foto3": {
-        "alt": "Vineyard view"
+        "alt": "Click to enlarge"
       }
     }
   },
   "contatti": {
     "title": "Let's plan your special day together",
     "paragraph1": "Our team of wedding planners is at your disposal to create a personalized experience that reflects your love story.",
-    "paragraph2": "We would be delighted to show you our locations and discuss every detail to make your wedding an unforgettable event.",
-    "formTitle": "Request Information",
-    "callButton": "Call Now",
+    "paragraph2": "We will be happy to show you our venues and discuss every detail to make your wedding an unforgettable event.",
+    "formTitle": "Request information",
+    "callButton": "Call now",
     "contactInfo": {
       "telefono": {
         "label": "Phone",
@@ -75,10 +75,11 @@
         "value": "Via Enrico Galvaligi, 74020 Lizzano (TA)"
       },
       "orariUfficio": {
-        "label": "Office Hours",
+        "label": "Office hours",
         "estivo": "Summer: 08:00-20:00",
         "invernale": "Winter: 08:00-18:00"
       }
     }
-  }
+  },
+  "image_overlay_text": "Click to enlarge"
 }

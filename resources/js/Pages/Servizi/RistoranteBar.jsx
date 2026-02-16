@@ -23,14 +23,20 @@ const RistoranteBar = () => {
   const [selectedDish, setSelectedDish] = useState(null);
   const [showFullMenu, setShowFullMenu] = useState(false);
   const [showQRCode, setShowQRCode] = useState(false);
-  const [showImageModal, setShowImageModal] = useState(false);
-  const [selectedImage, setSelectedImage] = useState(null);
   const [translations, setTranslations] = useState(translationsMap.it);
   const [currentLocale, setCurrentLocale] = useState("it");
   const [scrolling, setScrolling] = useState(false);
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
   const [isGeneratingSanValentinoPDF, setIsGeneratingSanValentinoPDF] = useState(false);
   const [menuUrl, setMenuUrl] = useState('');
+  
+  // Lightbox state
+  const [lightbox, setLightbox] = useState({ 
+    open: false, 
+    src: "", 
+    currentIndex: 0,
+    images: [] 
+  });
   
   const ristoranteSectionRef = useRef(null);
   const barSectionRef = useRef(null);
@@ -121,6 +127,7 @@ const RistoranteBar = () => {
     ]
   };
 
+  // Immagini Ristorante
   const restaurantImages = [
     {
       src: "/images/ristorante_bar/ristorante/sala_ristorante4.jpg",
@@ -133,9 +140,10 @@ const RistoranteBar = () => {
     {
       src: "/images/ristorante_bar/ristorante/sala_ristorante5.jpg",
       alt: translations.image_alt?.garden || "Vista sul giardino"
-    }
+    },
   ];
 
+  // Immagini Bar
   const barImages = [
     {
       src: "/images/ristorante_bar/bar/item_bar1.jpg",
@@ -148,24 +156,109 @@ const RistoranteBar = () => {
     {
       src: "/images/ristorante_bar/bar/item_bar3.jpg",
       alt: translations.image_alt?.bar_terrace || "Dolci"
-    }
+    },
   ];
 
-  const handleImageClick = (imageSrc) => {
-    setSelectedImage(imageSrc);
-    setShowImageModal(true);
-    
-    // Disabilita lo scroll del body quando il modal è aperto
-    document.body.style.overflow = 'hidden';
+  // Immagine cantina
+  const wineCellarImage = {
+    src: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+    alt: translations.image_alt?.wine_cellar || "Cantina vini"
   };
 
-  const closeImageModal = () => {
-    setShowImageModal(false);
-    setSelectedImage(null);
+  // Raccogli tutte le immagini per il lightbox
+  const getAllImages = () => {
+    const allImages = [];
     
-    // Riabilita lo scroll del body
-    document.body.style.overflow = 'auto';
+    // Aggiungi immagini ristorante
+    restaurantImages.forEach(img => {
+      allImages.push({
+        src: img.src,
+        alt: img.alt,
+        category: 'ristorante'
+      });
+    });
+    
+    // Aggiungi immagini bar
+    barImages.forEach(img => {
+      allImages.push({
+        src: img.src,
+        alt: img.alt,
+        category: 'bar'
+      });
+    });
+    
+    // Aggiungi immagine cantina
+    allImages.push({
+      src: wineCellarImage.src,
+      alt: wineCellarImage.alt,
+      category: 'cantina'
+    });
+    
+    return allImages;
   };
+
+  // Funzioni Lightbox
+  const openLightbox = (src, index, imagesArray) => {
+    // Trova l'indice corretto nell'array completo di tutte le immagini
+    const allImages = getAllImages();
+    const imageIndex = allImages.findIndex(img => img.src === src);
+    
+    setLightbox({ 
+      open: true, 
+      src, 
+      currentIndex: imageIndex !== -1 ? imageIndex : index,
+      images: allImages 
+    });
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLightbox = (e) => {
+    if (e) e.stopPropagation();
+    setLightbox({ open: false, src: "", currentIndex: 0, images: [] });
+    document.body.style.overflow = "auto";
+  };
+
+  const handleLightboxClick = (e) => {
+    if (e.target.classList.contains('ristorante-lightbox') || 
+        e.target.classList.contains('lightbox-close')) {
+      closeLightbox(e);
+    }
+  };
+
+  const navigateLightbox = (direction) => {
+    if (!lightbox.images.length) return;
+    
+    let newIndex = lightbox.currentIndex + direction;
+    if (newIndex < 0) newIndex = lightbox.images.length - 1;
+    if (newIndex >= lightbox.images.length) newIndex = 0;
+    
+    setLightbox({ 
+      ...lightbox,
+      src: lightbox.images[newIndex].src, 
+      currentIndex: newIndex 
+    });
+  };
+
+  // ESC chiude lightbox
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === 'Escape' && lightbox.open) {
+        closeLightbox();
+      }
+    };
+    
+    document.addEventListener('keydown', handleEsc);
+    return () => document.removeEventListener('keydown', handleEsc);
+  }, [lightbox.open]);
+
+  // Pre-carica immagini
+  useEffect(() => {
+    const allImages = getAllImages();
+    allImages.forEach(img => {
+      const image = new Image();
+      image.src = img.src;
+    });
+  }, []);
 
   // Funzioni per lo scroll
   const scrollToRistorante = () => {
@@ -220,131 +313,104 @@ const RistoranteBar = () => {
   }, [scrolling]);
 
   // Funzione per scaricare il PDF del menu San Valentino
-  const downloadSanValentinoMenuPDF = async () => {
-    try {
-      setIsGeneratingSanValentinoPDF(true);
+  // const downloadSanValentinoMenuPDF = async () => {
+  //   try {
+  //     setIsGeneratingSanValentinoPDF(true);
       
-      const pdfUrl = '/menu-pdf/menu-sanvalentino.jpeg';
+  //     const pdfUrl = '/menu-pdf/menu-sanvalentino.jpeg';
       
-      // Se siamo su HTTPS, usa il metodo normale
-      if (window.location.protocol === 'https:') {
-        // Metodo per HTTPS
-        const link = document.createElement('a');
-        link.href = pdfUrl;
-        link.download = `menu-sanvalentino.jpeg`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      } else {
-        // Metodo per HTTP usando fetch e blob
-        try {
-          const response = await fetch(pdfUrl);
-          if (!response.ok) {
-            throw new Error(`Errore HTTP: ${response.status}`);
-          }
+  //     if (window.location.protocol === 'https:') {
+  //       const link = document.createElement('a');
+  //       link.href = pdfUrl;
+  //       link.download = `menu-sanvalentino.jpeg`;
+  //       document.body.appendChild(link);
+  //       link.click();
+  //       document.body.removeChild(link);
+  //     } else {
+  //       try {
+  //         const response = await fetch(pdfUrl);
+  //         if (!response.ok) {
+  //           throw new Error(`Errore HTTP: ${response.status}`);
+  //         }
           
-          const blob = await response.blob();
-          const blobUrl = window.URL.createObjectURL(blob);
+  //         const blob = await response.blob();
+  //         const blobUrl = window.URL.createObjectURL(blob);
           
-          const link = document.createElement('a');
-          link.href = blobUrl;
-          link.download = `menu-sanvalentino.jpeg`;
-          link.style.display = 'none';
+  //         const link = document.createElement('a');
+  //         link.href = blobUrl;
+  //         link.download = `menu-sanvalentino.jpeg`;
+  //         link.style.display = 'none';
           
-          document.body.appendChild(link);
-          link.click();
+  //         document.body.appendChild(link);
+  //         link.click();
           
-          // Pulisci dopo il download
-          setTimeout(() => {
-            document.body.removeChild(link);
-            window.URL.revokeObjectURL(blobUrl);
-          }, 100);
+  //         setTimeout(() => {
+  //           document.body.removeChild(link);
+  //           window.URL.revokeObjectURL(blobUrl);
+  //         }, 100);
           
-        } catch (fetchError) {
-          console.error('Errore fetch:', fetchError);
-          // Fallback: apre il PDF in nuova finestra
-          window.open(pdfUrl, '_blank');
+  //       } catch (fetchError) {
+  //         console.error('Errore fetch:', fetchError);
+  //         window.open(pdfUrl, '_blank');
           
-          toast.info(translations.pdf_opened_new_tab || "PDF aperto in nuova scheda. Puoi salvarlo manualmente con Ctrl+S o Cmd+S", {
-            position: "top-right",
-            autoClose: 4000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            theme: "colored",
-          });
+  //         toast.info(translations.pdf_opened_new_tab || "PDF aperto in nuova scheda. Puoi salvarlo manualmente con Ctrl+S o Cmd+S", {
+  //           position: "top-right",
+  //           autoClose: 4000,
+  //         });
           
-          setIsGeneratingSanValentinoPDF(false);
-          return; // Esci qui per evitare il toast di successo
-        }
-      }
+  //         setIsGeneratingSanValentinoPDF(false);
+  //         return;
+  //       }
+  //     }
       
-      setIsGeneratingSanValentinoPDF(false);
+  //     setIsGeneratingSanValentinoPDF(false);
       
-      toast.success(translations.sanvalentino_pdf_download_success || "Menu San Valentino scaricato con successo!", {
-        position: "top-right",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "colored",
-      });
+  //     toast.success(translations.sanvalentino_pdf_download_success || "Menu San Valentino scaricato con successo!", {
+  //       position: "top-right",
+  //       autoClose: 3000,
+  //     });
       
-    } catch (error) {
-      console.error('Errore nel download del PDF San Valentino:', error);
-      setIsGeneratingSanValentinoPDF(false);
+  //   } catch (error) {
+  //     console.error('Errore nel download del PDF San Valentino:', error);
+  //     setIsGeneratingSanValentinoPDF(false);
       
-      // Ultimo tentativo: prova con XMLHttpRequest
-      try {
-        const pdfUrl = '/menu-sanvalentino.jpeg';
+  //     try {
+  //       const pdfUrl = '/menu-sanvalentino.jpeg';
+  //       const xhr = new XMLHttpRequest();
+  //       xhr.open('GET', pdfUrl, true);
+  //       xhr.responseType = 'blob';
         
-        // Usa XMLHttpRequest come fallback
-        const xhr = new XMLHttpRequest();
-        xhr.open('GET', pdfUrl, true);
-        xhr.responseType = 'blob';
-        
-        xhr.onload = function() {
-          if (this.status === 200) {
-            const blob = this.response;
-            const blobUrl = window.URL.createObjectURL(blob);
+  //       xhr.onload = function() {
+  //         if (this.status === 200) {
+  //           const blob = this.response;
+  //           const blobUrl = window.URL.createObjectURL(blob);
             
-            const link = document.createElement('a');
-            link.href = blobUrl;
-            link.download = `menu-sanvalentino.jpeg`;
-            link.click();
+  //           const link = document.createElement('a');
+  //           link.href = blobUrl;
+  //           link.download = `menu-sanvalentino.jpeg`;
+  //           link.click();
             
-            window.URL.revokeObjectURL(blobUrl);
-          } else {
-            // Se tutto fallisce, apri in nuova finestra
-            window.open(pdfUrl, '_blank');
+  //           window.URL.revokeObjectURL(blobUrl);
+  //         } else {
+  //           window.open(pdfUrl, '_blank');
             
-            toast.info(translations.pdf_opened_new_tab || "PDF aperto in nuova scheda. Usa 'Salva con nome' dal menu del browser.", {
-              position: "top-right",
-              autoClose: 4000,
-            });
-          }
-        };
+  //           toast.info(translations.pdf_opened_new_tab || "PDF aperto in nuova scheda. Usa 'Salva con nome' dal menu del browser.", {
+  //             position: "top-right",
+  //             autoClose: 4000,
+  //           });
+  //         }
+  //       };
         
-        xhr.send();
+  //       xhr.send();
         
-      } catch (finalError) {
-        toast.error(translations.sanvalentino_pdf_download_error || "Errore nel download del menu San Valentino. Prova ad aprirlo manualmente.", {
-          position: "top-right",
-          autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "colored",
-        });
-      }
-    }
-  };
+  //     } catch (finalError) {
+  //       toast.error(translations.sanvalentino_pdf_download_error || "Errore nel download del menu San Valentino. Prova ad aprirlo manualmente.", {
+  //         position: "top-right",
+  //         autoClose: 3000,
+  //       });
+  //     }
+  //   }
+  // };
 
   // Funzione per scaricare il PDF del menu normale
   const downloadMenuPDF = async () => {
@@ -390,12 +456,6 @@ const RistoranteBar = () => {
           toast.info(translations.pdf_opened_new_tab || "PDF aperto in nuova scheda. Puoi salvarlo manualmente con Ctrl+S o Cmd+S", {
             position: "top-right",
             autoClose: 4000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            theme: "colored",
           });
           
           setIsGeneratingPDF(false);
@@ -408,12 +468,6 @@ const RistoranteBar = () => {
       toast.success(translations.pdf_download_success || "PDF scaricato con successo!", {
         position: "top-right",
         autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "colored",
       });
       
     } catch (error) {
@@ -453,12 +507,6 @@ const RistoranteBar = () => {
         toast.error(translations.pdf_download_error || "Errore nel download del PDF. Prova ad aprirlo manualmente.", {
           position: "top-right",
           autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "colored",
         });
       }
     }
@@ -472,12 +520,6 @@ const RistoranteBar = () => {
         toast.success(translations.link_copied || "Link copiato negli appunti!", {
           position: "top-right",
           autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "colored",
         });
       })
       .catch(err => {
@@ -485,12 +527,6 @@ const RistoranteBar = () => {
         toast.error(translations.copy_error || "Errore nella copia del link", {
           position: "top-right",
           autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "colored",
         });
       });
   };
@@ -500,7 +536,7 @@ const RistoranteBar = () => {
   ========================= */
   const baseUrl = "http://test.metheresort.it";
   const pageUrl = `${baseUrl}/ristorante-bar`;
-  const ogImage = `${baseUrl}/images/ristorante_bar/ristorante/hero_image.jpeg`; // immagine principale ristorante
+  const ogImage = `${baseUrl}/images/ristorante_bar/ristorante/hero_image.jpeg`;
 
   const seoByLocale = {
     it: {
@@ -527,33 +563,23 @@ const RistoranteBar = () => {
     <div className="ristorante-bar-page">
       <Head>
         <title>{seo.title}</title>
-
-        {/* Meta SEO */}
         <meta name="description" content={seo.description} />
         <link rel="canonical" href={pageUrl} />
-
-        {/* Open Graph */}
         <meta property="og:title" content={seo.title} />
         <meta property="og:description" content={seo.description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={pageUrl} />
         <meta property="og:image" content={ogImage} />
         <meta property="og:site_name" content="Methe Resort" />
-
-        {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={seo.title} />
         <meta name="twitter:description" content={seo.description} />
         <meta name="twitter:image" content={ogImage} />
-
-        {/* Hreflang */}
         <link rel="alternate" hrefLang="it" href={`${pageUrl}?lang=it`} />
         <link rel="alternate" hrefLang="en" href={`${pageUrl}?lang=en`} />
         <link rel="alternate" hrefLang="fr" href={`${pageUrl}?lang=fr`} />
         <link rel="alternate" hrefLang="de" href={`${pageUrl}?lang=de`} />
         <link rel="alternate" hrefLang="x-default" href={pageUrl} />
-
-        {/* Schema.org – Restaurant / Struttura Turistica */}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -583,6 +609,7 @@ const RistoranteBar = () => {
           })}
         </script>
       </Head>
+      
       <ToastContainer
         position="top-right"
         autoClose={3000}
@@ -609,7 +636,6 @@ const RistoranteBar = () => {
             <p className="hero-subtitle">
               {translations.ristorante_hero_subtitle || "Un viaggio sensoriale tra tradizione culinaria e innovazione, dove ogni piatto racconta una storia di passione e territorio."}
             </p>
-            {/* Hero Buttons */}
             <div className="hero-buttons mt-4">
               <button 
                 className={`btn-hero ${activeMenu === 'ristorante' ? 'active' : ''}`}
@@ -637,7 +663,6 @@ const RistoranteBar = () => {
             <div className="col-lg-6">
               <div className="restaurant-intro-content">
                 <h2 className="restaurant-section-title mb-4">
-                  {/* Riga 1: Logo + IL NOSTRO */}
                   <div className="restaurant-title-line">
                     <img
                       src="/images/loghi/MIRR_Methe_agrirestaurant_logo_nopayoff-removebg-preview.png"
@@ -649,10 +674,9 @@ const RistoranteBar = () => {
                     </span>
                   </div>
                 </h2>
-                {/* Riga 2: Titolo principale */}
-                  <div className="restaurant-title-main">
-                    {translations.ristorante_intro_title}
-                  </div>
+                <div className="restaurant-title-main">
+                  {translations.ristorante_intro_title}
+                </div>
                 <div className="restaurant-title-underline"></div>
                 <p className="restaurant-intro-text ">
                   {translations.ristorante_intro_text}
@@ -662,14 +686,13 @@ const RistoranteBar = () => {
             <div className="col-lg-6 position-relative">
               <div 
                 className="intro-image clickable-image position-relative" 
-                onClick={() => handleImageClick("/images/ristorante_bar/ristorante/sala_ristorante6.jpeg")}
+                onClick={() => openLightbox("/images/ristorante_bar/ristorante/sala_ristorante6.jpeg", 3, restaurantImages)}
               >
                 <img 
                   src="/images/ristorante_bar/ristorante/sala_ristorante6.jpeg" 
                   alt={translations.image_alt?.chef || "Chef al lavoro"} 
                   className="img-fluid"
                 />
-                {/* Logo posizionato in basso a destra SENZA aggiungere spazio */}
                 <div className="intro-logo-overlay position-absolute bottom-0 end-0 m-3">
                   <div className="intro-logo-circle bg-white rounded-circle p-2 shadow-sm border border-light">
                     <img 
@@ -763,7 +786,7 @@ const RistoranteBar = () => {
             </div>
 
             {/* Banner San Valentino */}
-            <div className="sanvalentino-banner">
+            {/* <div className="sanvalentino-banner">
               <div className="container">
                 <div className="sanvalentino-content">
                   <div className="sanvalentino-hearts">
@@ -794,7 +817,7 @@ const RistoranteBar = () => {
                   </button>
                 </div>
               </div>
-            </div>
+            </div> */}
             
             {showQRCode && (
               <div className="qr-code-container mt-4">
@@ -858,8 +881,7 @@ const RistoranteBar = () => {
                       {translations.copy_link || "Copia Link"}
                     </button>
 
-                    {/* Bottone San Valentino nel QR Code section */}
-                    <button 
+                    {/* <button 
                       className="btn-sanvalentino-inline"
                       onClick={downloadSanValentinoMenuPDF}
                       disabled={isGeneratingSanValentinoPDF}
@@ -869,7 +891,7 @@ const RistoranteBar = () => {
                         ? translations.generating_pdf || "Generando..." 
                         : translations.download_menu_sanValentino || "San Valentino"
                       }
-                    </button>
+                    </button> */}
                   </div>
                 </div>
               </div>
@@ -985,16 +1007,17 @@ const RistoranteBar = () => {
         </div>
       </section>
 
-      {/* Galleria */}
+      {/* Galleria Ristorante */}
       <section className="restaurant-gallery py-5">
         <div className="container">
+          <h2 className="section-title text-center mb-5">{translations.gallery_title || "Galleria Ristorante"}</h2>
           <div className="gallery-grid">
             <div className="row g-3">
               {restaurantImages.map((image, index) => (
                 <div key={index} className="col-md-4">
                   <div 
                     className="gallery-item"
-                    onClick={() => handleImageClick(image.src)} 
+                    onClick={() => openLightbox(image.src, index, restaurantImages)} 
                   >
                     <img src={image.src} alt={image.alt} className="img-fluid" />
                     <div className="gallery-overlay">
@@ -1028,7 +1051,7 @@ const RistoranteBar = () => {
             <div className="col-lg-6">
               <div 
                 className="intro-image clickable-image" 
-                onClick={() => handleImageClick("/images/ristorante_bar/bar/DSC_8212.jpg")}
+                onClick={() => openLightbox("/images/ristorante_bar/bar/DSC_8212.jpg", 0, barImages)}
               >
                 <img 
                   src="/images/ristorante_bar/bar/DSC_8212.jpg" 
@@ -1049,7 +1072,6 @@ const RistoranteBar = () => {
               <div className="row align-items-center">
                 <div className="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-7 col-xxl-7">
                   <h2 className="section-title-wine mb-4">
-                    
                     {translations.wine_selection_title}
                   </h2>
                   <p className="wine-description-modern">
@@ -1068,19 +1090,17 @@ const RistoranteBar = () => {
                 
                 <div className="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-5 col-xxl-5">
                   <div className="row">
-                    {/* Immagine della cantina */}
                     <div className="col-12">
                       <div 
                         className="wine-image clickable-image"
-                        onClick={() => handleImageClick("https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")}
+                        onClick={() => openLightbox(wineCellarImage.src, 0, [wineCellarImage])}
                       >
                         <img 
-                          src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" 
-                          alt={translations.image_alt?.wine_cellar} 
+                          src={wineCellarImage.src} 
+                          alt={wineCellarImage.alt} 
                           className="img-fluid"
                         />
                         
-                        {/* Logo in basso a destra */}
                         <div className="wine-logo-overlay">
                           <div className="wine-logo-circle">
                             <img 
@@ -1121,13 +1141,14 @@ const RistoranteBar = () => {
       {/* Galleria Bar */}
       <section className="bar-gallery py-5">
         <div className="container">
+          <h2 className="section-title text-center mb-5">{translations.bar_gallery_title || "Galleria Bar"}</h2>
           <div className="gallery-grid">
             <div className="row g-3">
               {barImages.map((image, index) => (
                 <div key={index} className="col-md-4">
                   <div 
                     className="gallery-item"
-                    onClick={() => handleImageClick(image.src)} 
+                    onClick={() => openLightbox(image.src, index, barImages)} 
                   >
                     <img src={image.src} alt={image.alt} className="img-fluid" />
                     <div className="gallery-overlay">
@@ -1142,28 +1163,56 @@ const RistoranteBar = () => {
         </div>
       </section>
 
-      {/* Modal per immagine ingrandita */}
-      {showImageModal && selectedImage && (
-        <div className="image-modal-overlay active" onClick={closeImageModal}>
-          <div className="image-modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="close-modal-btn" onClick={closeImageModal}>
-              <i className="bi bi-x-lg"></i>
-            </button>
+      {/* Lightbox - Versione come in Malvasia */}
+      {lightbox.open && (
+        <div 
+          className="ristorante-lightbox" 
+          onClick={handleLightboxClick}
+        >
+          <button className="ristorante-lightbox-close" onClick={closeLightbox}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          
+          <div className="ristorante-lightbox-content">
             <img 
-              src={selectedImage} 
-              alt="Immagine ingrandita" 
-              className="modal-image" 
-              onLoad={() => {
-                // Rimuovi lo stato di caricamento se necessario
-                const img = document.querySelector('.modal-image');
-                if (img) img.classList.remove('loading');
-              }}
-              onError={(e) => {
-                console.error('Errore nel caricamento dell\'immagine:', selectedImage);
-                e.target.alt = "Immagine non disponibile";
-              }}
+              src={lightbox.src} 
+              alt="Galleria Ristorante & Bar"
+              className="ristorante-lightbox-image"
             />
-            <div className="modal-counter"></div>
+          </div>
+          
+          {/* Navigazione lightbox */}
+          <div className="ristorante-lightbox-navigation">
+            <button 
+              className="ristorante-lightbox-btn ristorante-lightbox-prev"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigateLightbox(-1);
+              }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            
+            <div className="ristorante-lightbox-counter">
+              {lightbox.currentIndex + 1} / {lightbox.images.length}
+            </div>
+            
+            <button 
+              className="ristorante-lightbox-btn ristorante-lightbox-next"
+              onClick={(e) => {
+                e.stopPropagation();
+                navigateLightbox(1);
+              }}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
           </div>
         </div>
       )}

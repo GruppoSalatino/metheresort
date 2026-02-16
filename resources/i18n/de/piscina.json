@@ -1,115 +1,127 @@
 {
-    "pageTitle": "Infinity-Pool - Methe Agriresort",
-    "hero": {
-        "badge": "PREMIUM-ERLEBNIS",
-        "title": "Infinity-Pool & Wellness",
-        "subtitle": "Entdecken Sie den ikonischsten Infinity-Pool im Salento. Unser Infinity-Pool blickt auf die natürlichen Hänge, die das Resort umgeben, wo sich Rebzeilen bis zum Horizont erstrecken. Hier können Sie bei einem Glas unseres Weins prächtige Sonnenuntergänge von den Sofas der 'Belvedere' aus genießen oder im Weinkeller-Saal unter den Sternen speisen."
+  "meta": {
+    "title": "Infinity-Pool - Methe Resort"
+  },
+  "hero": {
+    "badge": "PREMIUM-ERLEBNIS",
+    "title": "Infinity Pool & Wellness",
+    "subtitle": "Entdecken Sie den ikonischsten Infinity-Pool in Apulien. Unser Infinity-Pool blickt auf die natürlichen Hänge, die das Resort umgeben, wo sich die Weinreihen bis zum Horizont erstrecken. Hier können Sie wunderschöne Sonnenuntergänge von den Sofas der \"Aussichtsplattform\" aus genießen, ein Glas unserer Weine verkosten oder ein Abendessen unter den Sternen im Weinbergsaal erleben."
+  },
+  
+  "servicesSection": {
+    "label": "EXKLUSIVE SERVICES",
+    "title": "Design und Premium-Komfort",
+    "subtitle": "Jedes Detail ist darauf ausgelegt, ein optimales und unvergessliches Entspannungserlebnis zu bieten. Von fortschrittlicher Technologie bis hin zu hochwertigen Materialien trägt jedes Element dazu bei, eine einzigartige und exklusive Umgebung zu schaffen.",
+    "learnMore": "Mehr erfahren"
+  },
+  
+  "services": {
+    "service1": {
+      "title": "Infinity Pool",
+      "description": "Unser Infinity-Pool bietet 16 Meter professionelle Länge, LED-Unterwasserbeleuchtung für eine einzigartige Atmosphäre und eine variable Tiefe von 0,20 bis 1,4 Metern. Jedes Detail ist darauf ausgelegt, absoluten Komfort zu garantieren, dank fortschrittlicher Technologien für maximale Entspannung, exklusivem Design mit hochwertigen Materialien und minimalistischer Architektur, personalisiertem Service mit dedizierter Unterstützung für jedes Bedürfnis und garantierter Sicherheit mit konstanter Überwachung und Sicherheitssystemen.",
+      "features": [
+        "16 Meter professionelle Länge",
+        "LED-Unterwasserbeleuchtung",
+        "Variable Tiefe von 0.20 bis 1.4 Metern"
+      ]
     },
-    "servicesSection": {
-        "label": "EXKLUSIVE SERVICES",
-        "title": "Premium Design und Komfort",
-        "subtitle": "Jedes Detail ist darauf ausgelegt, ein optimales und unvergessliches Entspannungserlebnis zu bieten. Von fortschrittlicher Technologie bis hin zu Premium-Materialien trägt jedes Element dazu bei, eine einzigartige und exklusive Umgebung zu schaffen.",
-        "learnMore": "Mehr erfahren"
-    },
-    "services": {
-        "service1": {
-            "title": "Infinity-Pool",
-            "description": "Unser Infinity-Pool bietet eine professionelle Länge von 16 Metern, Unterwasser-LED-Beleuchtung für eine einzigartige Atmosphäre und eine variable Tiefe von 0,20 bis 1,4 Metern. Jedes Detail ist für absoluten Komfort konzipiert, dank fortschrittlicher Technologien für maximale Entspannung, exklusivem Design mit hochwertigen Materialien und minimalistischer Architektur, personalisiertem Service mit individueller Betreuung für jeden Bedarf sowie garantierter Sicherheit durch ständige Überwachung und Sicherheitssysteme.",
-            "features": [
-                "16 Meter professionelle Länge",
-                "Unterwasser-LED-Beleuchtung",
-                "Variable Tiefe von 0,20 bis 1,4 Metern"
-            ]
-        },
-        "service2": {
-            "title": "Exklusiver Sun Deck",
-            "description": "Der Solariumbereich mit eigenem Bar-Service, Sonnenliegen, Mikrofaser-Handtüchern und Sonnenschirmen aus natürlicher Baumwolle bietet maximalen Komfort und macht jeden Moment zu einem exklusiven Erlebnis.",
-            "features": [
-                "20 Premium-Sonnenliegen aus Teakholz",
-                "Bar-Service am Pool",
-                "Private Kabinen mit Dusche und Schließfächern",
-                "High-Speed-WLAN im gesamten Bereich",
-                "Exklusiver Handtuchservice"
-            ]
-        }
-    },
-    "gallery": {
-        "title": "Galerie",
-        "subtitle": "Entdecken Sie die Räume unseres Poolbereichs durch Bilder, die die Essenz des minimalistischen Designs und des exklusiven Komforts einfangen",
-        "filters": {
-            "all": "Alle Fotos",
-            "infinity": "Infinity-Pool",
-            "sundeck": "Sun Deck",
-            "night": "Nachtbeleuchtung",
-            "relax": "Entspannungsbereiche"
-        },
-        "images": {
-            "image1": {
-                "alt": "Infinity-Pool mit Panoramablick"
-            },
-            "image2": {
-                "alt": "Solariumbereich"
-            },
-            "image3": {
-                "alt": "Nachtbeleuchtung des Pools mit LED-Lichtern"
-            },
-            "image4": {
-                "alt": "Entspannungsbereich mit Liegen und Beistelltischen"
-            },
-            "image5": {
-                "alt": "Infinity-Pool mit minimalistischem Design"
-            }
-        },
-        "showingCount": "{count, plural, one {Es wird # Bild} other {Es werden # Bilder}} in der Kategorie \"{category}\" angezeigt"
-    },
-    "schedule": {
-        "title": "Zugangszeiten",
-        "days": {
-            "weekdays": "Montag - Samstag"
-        },
-        "notes": {
-            "freeAccess": "Kostenfreier Zugang für alle Resort-Gäste",
-            "extendedBar": "Bar-Service bis in die späten Abendstunden",
-            "holidayService": "Feiertagsbetrieb mit vollem Service",
-            "reservationRecommended": "Reservierung für bevorzugte Zeitslots empfohlen"
-        },
-        "accessInfo": "Der Poolbereich ist exklusiv für Resort-Gäste zugänglich. Der Zugang kann an der Rezeption oder über die Resort-App gebucht werden."
-    },
-    "rules": {
-        "title": "Nutzungsregeln",
-        "items": [
-            "Vor dem Betreten des Pools ist eine Dusche zur Gewährleistung der Hygiene obligatorisch",
-            "Angemessene Badekleidung ist erforderlich",
-            "Das Einführen von Speisen und Getränken in den Poolbereich ist verboten",
-            "Kinder unter 12 Jahren müssen stets von einem Erwachsenen begleitet sein",
-            "Die Verwendung von Sonnenschutz ist für die Hautgesundheit obligatorisch",
-            "Es wird um Ruhe und Rücksichtnahme auf die Entspannung anderer Gäste gebeten",
-            "Der Zugang ist ausschließlich Resort-Gästen vorbehalten",
-            "Laufen oder Springen im Poolbereich ist verboten"
-        ],
-        "safetyInfo": "Das Aufsichtspersonal ist berechtigt, diese Regeln durchzusetzen, um die Sicherheit und den Komfort aller Gäste zu gewährleisten."
-    },
-    "modal": {
-        "featuresTitle": "Hauptmerkmale",
-        "benefitsTitle": "Vorteile für Gäste",
-        "benefits": {
-            "comfort": {
-                "title": "Absoluter Komfort",
-                "description": "Fortschrittliche Technologien für maximale Entspannung"
-            },
-            "design": {
-                "title": "Exklusives Design",
-                "description": "Hochwertige Materialien und minimalistisches Design"
-            },
-            "service": {
-                "title": "Persönlicher Service",
-                "description": "Individuelle Betreuung für jeden Bedarf"
-            },
-            "safety": {
-                "title": "Garantierte Sicherheit",
-                "description": "Ständige Überwachung und Sicherheitssysteme"
-            }
-        },
-        "includedInfo": "Dieser Service ist in allen Aufenthaltspaketen des Methe Agriresort enthalten"
+    "service2": {
+      "title": "Exklusive Sonnenterrasse",
+      "description": "Der Sonnenbereich mit dediziertem Barservice, Liegen, Mikrofaser-Handtüchern und Sonnenschirmen aus natürlicher Baumwolle bietet maximalen Komfort und macht jeden Moment zu einem exklusiven Erlebnis.",
+      "features": [
+        "20 Liegen",
+        "Barservice am Pool",
+        "Wi-Fi im gesamten Bereich",
+        "Exklusiver Handtuchservice"
+      ]
     }
+  },
+  
+  "gallery": {
+    "title": "Galerie",
+    "subtitle": "Erkunden Sie die Bereiche unserer Poollandschaft durch Bilder, die die Essenz von minimalistischem Design und exklusivem Komfort einfangen",
+    "filters": {
+      "all": "Alle Fotos",
+      "infinity": "Infinity Pool",
+      "sundeck": "Sonnenterrasse",
+      "night": "Nachtbeleuchtung",
+      "relax": "Entspannungsbereiche"
+    },
+    "images": {
+      "image1": {
+        "alt": "Zum Vergrößern klicken"
+      },
+      "image2": {
+        "alt": "Zum Vergrößern klicken"
+      },
+      "image3": {
+        "alt": "Zum Vergrößern klicken"
+      },
+      "image4": {
+        "alt": "Zum Vergrößern klicken"
+      },
+      "image5": {
+        "alt": "Zum Vergrößern klicken"
+      },
+      "image6": {
+        "alt": "Zum Vergrößern klicken"
+      }
+    },
+    "showingCount": "Zeige {count} {count, plural, one {Bild} other {Bilder}} in der Kategorie \"{category}\""
+  },
+  
+  "schedule": {
+    "title": "Zugangszeiten",
+    "days": {
+      "weekdays": "Montag - Samstag"
+    },
+    "notes": {
+      "freeAccess": "Freier Zugang für alle Resort-Gäste",
+      "extendedBar": "Erweiterter Barservice bis in den späten Abend",
+      "holidayService": "Feiertagsöffnungszeiten mit vollem Service",
+      "reservationRecommended": "Reservierung für die bevorzugte Zeit empfohlen"
+    },
+    "accessInfo": "Der Poolbereich ist ausschließlich Gästen des Resorts zugänglich. Der Zugang kann über die Rezeption oder die Resort-App reserviert werden."
+  },
+  
+  "rules": {
+    "title": "Nutzungsregeln",
+    "items": [
+      "Duschen vor dem Betreten des Beckens zur Gewährleistung der Hygiene obligatorisch",
+      "Geeignete Badebekleidung ist erforderlich",
+      "Mitbringen von Speisen und Getränken in den Beckenbereich verboten",
+      "Kinder unter 12 Jahren müssen stets von einem Erwachsenen begleitet werden",
+      "Verwendung von Sonnenschutz ist für die Hautgesundheit obligatorisch",
+      "Ruhe und Respekt der Entspannung anderer Gäste sind erforderlich",
+      "Der Zugang ist ausschließlich Gästen des Resorts vorbehalten",
+      "Rennen und Springen im Poolbereich verboten"
+    ],
+    "safetyInfo": "Das Aufsichtspersonal ist berechtigt, diese Regeln durchzusetzen, um die Sicherheit und den Komfort aller Gäste zu gewährleisten."
+  },
+  
+  "modal": {
+    "featuresTitle": "Hauptmerkmale",
+    "benefitsTitle": "Vorteile für Gäste",
+    "benefits": {
+      "comfort": {
+        "title": "Absoluter Komfort",
+        "description": "Fortschrittliche Technologien für maximale Entspannung"
+      },
+      "design": {
+        "title": "Exklusives Design",
+        "description": "Hochwertige Materialien und minimalistische Architektur"
+      },
+      "service": {
+        "title": "Personalisierter Service",
+        "description": "Dedizierte Unterstützung für jedes Bedürfnis"
+      },
+      "safety": {
+        "title": "Garantierte Sicherheit",
+        "description": "Konstante Überwachung und Sicherheitssysteme"
+      }
+    },
+    "includedInfo": "Dieser Service ist in allen Aufenthaltsarrangements des Methe Resort enthalten"
+  },
+  
+  "image_overlay_text": "Zum Vergrößern klicken"
 }

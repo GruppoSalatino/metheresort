@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ContactInquiry extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes; // Assicurati che SoftDeletes sia presente
 
     protected $fillable = [
         'name',
@@ -77,16 +77,29 @@ class ContactInquiry extends Model
     }
 
     // Dipartimenti disponibili
-    public static function getDepartments()
+    public static function getDepartments($locale = 'it')
     {
+        if ($locale === 'it') {
+            return [
+                'info' => 'Informazioni Generali',
+                'reservations' => 'Prenotazioni',
+                'restaurant' => 'Ristorante & Bar',
+                'spa' => 'Resort & Spa',
+                'weddings' => 'Matrimoni',
+                'events' => 'Eventi',
+                'other' => 'Altro'
+            ];
+        }
+        
+        // Puoi aggiungere traduzioni per altre lingue se necessario
         return [
-            'info' => 'Informazioni Generali',
-            'reservations' => 'Prenotazioni',
-            'restaurant' => 'Ristorante & Bar',
+            'info' => 'General Info',
+            'reservations' => 'Reservations',
+            'restaurant' => 'Restaurant & Bar',
             'spa' => 'Resort & Spa',
-            'weddings' => 'Matrimoni',
-            'events' => 'Eventi',
-            'other' => 'Altro'
+            'weddings' => 'Weddings',
+            'events' => 'Events',
+            'other' => 'Other'
         ];
     }
 

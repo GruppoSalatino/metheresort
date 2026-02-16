@@ -41,6 +41,24 @@ const DashboardAdmin = () => {
     const [editingEvent, setEditingEvent] = useState(null);
     const [events, setEvents] = useState(initialEvents);
     const [deletedEvents, setDeletedEvents] = useState([]);
+    
+    // Stati per la paginazione degli eventi
+    const [eventPagination, setEventPagination] = useState({
+        current_page: 1,
+        last_page: 1,
+        total: 0,
+        per_page: 10
+    });
+    const [paginatedEvents, setPaginatedEvents] = useState([]);
+    const [eventFilters, setEventFilters] = useState({
+        search: '',
+        status: '',
+        type: '',
+        date_from: '',
+        date_to: '',
+        location: ''
+    });
+    
     const [eventForm, setEventForm] = useState({
         title: '',
         description: '',
@@ -73,16 +91,62 @@ const DashboardAdmin = () => {
     });
     const [onlineAdmins, setOnlineAdmins] = useState([]);
     
-    // Stati per le richieste villette
+    // Stati per le richieste villette e contatti generali
+    const [inquiryType, setInquiryType] = useState('villas'); 
     const [villaInquiries, setVillaInquiries] = useState([]);
+    const [contactInquiries, setContactInquiries] = useState([]);
+    const [trashedVillaInquiries, setTrashedVillaInquiries] = useState([]);
+    const [trashedContactInquiries, setTrashedContactInquiries] = useState([]);
+    
+    // Stati per la paginazione nel cestino
+    const [trashPagination, setTrashPagination] = useState({
+        villas: {
+            current_page: 1,
+            last_page: 1,
+            total: 0,
+            per_page: 10,
+            data: []
+        },
+        contacts: {
+            current_page: 1,
+            last_page: 1,
+            total: 0,
+            per_page: 10,
+            data: []
+        }
+    });
+    
+    // Filtri per il cestino
+    const [trashFilters, setTrashFilters] = useState({
+        villas: {
+            search: '',
+            status: '',
+            villa: '',
+            date_from: '',
+            date_to: ''
+        },
+        contacts: {
+            search: '',
+            status: '',
+            department: '',
+            date_from: '',
+            date_to: ''
+        }
+    });
+
     const [inquiriesPagination, setInquiriesPagination] = useState({});
-    const [inquiriesStats, setInquiriesStats] = useState({});
+    const [inquiriesStats, setInquiriesStats] = useState({
+        villas: { total: 0, new: 0, read: 0, replied: 0, archived: 0, trashed: 0 },
+        contacts: { total: 0, new: 0, read: 0, replied: 0, archived: 0, trashed: 0 }
+    });
     const [selectedInquiry, setSelectedInquiry] = useState(null);
     const [showInquiryModal, setShowInquiryModal] = useState(false);
+    const [showInquiriesTrashModal, setShowInquiriesTrashModal] = useState(false);
     const [inquiryFilters, setInquiryFilters] = useState({
         search: '',
         status: '',
         villa: '',
+        department: '',
         date_from: '',
         date_to: ''
     });
@@ -137,12 +201,39 @@ const DashboardAdmin = () => {
         };
     }, []);
 
-    // Carica le richieste quando si cambia tab
+    // Carica le statistiche delle richieste all'avvio
+    useEffect(() => {
+        loadInquiriesStats();
+    }, []);
+
+    // Carica le richieste quando si cambia tab, tipo o filtri
     useEffect(() => {
         if (activeTab === 'inquiries') {
-            loadVillaInquiries();
+            // Carica SOLO il tipo selezionato, non entrambi
+            if (inquiryType === 'villas') {
+                loadVillaInquiries();
+                // Resetta le richieste contatti quando non sono visibili
+                setContactInquiries([]);
+            } else if (inquiryType === 'contacts') {
+                loadContactInquiries();
+                // Resetta le richieste villette quando non sono visibili
+                setVillaInquiries([]);
+            }
         }
-    }, [activeTab, inquiryFilters]);
+    }, [activeTab, inquiryType, inquiryFilters]);
+
+    // Effetto per la paginazione degli eventi quando cambiano eventi o filtri
+    useEffect(() => {
+        filterAndPaginateEvents();
+    }, [events, eventFilters, eventPagination.current_page]);
+
+    // Effetto per applicare i filtri e la paginazione nel cestino
+    useEffect(() => {
+        if (showInquiriesTrashModal) {
+            applyTrashFiltersAndPagination('villas');
+            applyTrashFiltersAndPagination('contacts');
+        }
+    }, [showInquiriesTrashModal, trashedVillaInquiries, trashedContactInquiries, trashFilters]);
 
     const fetchOnlineAdmins = async () => {
         try {            
@@ -232,15 +323,64 @@ const DashboardAdmin = () => {
         }
     }, [deletedEvents]);
 
+    // FUNZIONI PER LE STATISTICHE RICHIESTE
+    const loadInquiriesStats = async () => {
+        try {
+            console.log('Caricamento statistiche...'); // Debug
+            
+            // Carica statistiche villette
+            const villaStatsResponse = await fetch('/admin/villa-inquiries/stats', {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
+                }
+            });
+            const villaStatsData = await villaStatsResponse.json();
+            
+            // Carica statistiche contatti
+            const contactStatsResponse = await fetch('/admin/contact-inquiries/stats', {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
+                }
+            });
+            const contactStatsData = await contactStatsResponse.json();
+            
+            if (villaStatsData.success && contactStatsData.success) {
+                console.log('Statistiche ricevute:', { 
+                    villas: villaStatsData.stats, 
+                    contacts: contactStatsData.stats 
+                });
+                
+                setInquiriesStats({
+                    villas: villaStatsData.stats || { total: 0, new: 0, read: 0, replied: 0, archived: 0, trashed: 0 },
+                    contacts: contactStatsData.stats || { total: 0, new: 0, read: 0, replied: 0, archived: 0, trashed: 0 }
+                });
+            } else {
+                console.error('Errore nel caricamento stats:', { villaStatsData, contactStatsData });
+            }
+        } catch (error) {
+            console.error('Errore nel caricamento delle statistiche:', error);
+        }
+    };
+
     // FUNZIONI PER RICHIESTE VILLETTE
     const loadVillaInquiries = async (page = 1) => {
         setInquiriesLoading(true);
         try {
             const params = new URLSearchParams({
                 page,
-                ...inquiryFilters,
-                per_page: 15
+                search: inquiryFilters.search,
+                status: inquiryFilters.status,
+                villa: inquiryFilters.villa,
+                date_from: inquiryFilters.date_from,
+                date_to: inquiryFilters.date_to,
+                per_page: 10
             });
+
+            console.log('Caricamento richieste villette con params:', params.toString());
 
             const response = await fetch(`/admin/villa-inquiries/api?${params}`, {
                 headers: {
@@ -253,6 +393,8 @@ const DashboardAdmin = () => {
             const data = await response.json();
             
             if (data.success) {
+                console.log('Richieste villette ricevute:', data);
+                
                 setVillaInquiries(data.data.data);
                 setInquiriesPagination({
                     current_page: data.data.current_page,
@@ -260,13 +402,104 @@ const DashboardAdmin = () => {
                     total: data.data.total,
                     per_page: data.data.per_page
                 });
-                setInquiriesStats(data.stats);
+                
+                // Aggiorna le statistiche se presenti nella risposta
+                if (data.stats) {
+                    setInquiriesStats(prev => ({
+                        ...prev,
+                        villas: data.stats
+                    }));
+                }
+            } else {
+                console.error('Errore nel caricamento richieste villette:', data);
             }
         } catch (error) {
-            console.error('Errore nel caricamento delle richieste:', error);
-            toast.error('Errore nel caricamento delle richieste');
+            console.error('Errore nel caricamento delle richieste villette:', error);
+            toast.error('Errore nel caricamento delle richieste villette');
         } finally {
             setInquiriesLoading(false);
+        }
+    };
+
+
+    // FUNZIONI PER RICHIESTE CONTATTI GENERALI
+    const loadContactInquiries = async (page = 1) => {
+        setInquiriesLoading(true);
+        try {
+            const params = new URLSearchParams({
+                page,
+                search: inquiryFilters.search,
+                status: inquiryFilters.status,
+                department: inquiryFilters.department,
+                date_from: inquiryFilters.date_from,
+                date_to: inquiryFilters.date_to,
+                per_page: 10
+            });
+
+            console.log('Caricamento richieste contatti con params:', params.toString());
+
+            const response = await fetch(`/admin/contact-inquiries/api?${params}`, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
+                }
+            });
+
+            const data = await response.json();
+            
+            if (data.success) {
+                console.log('Richieste contatti ricevute:', data);
+                
+                setContactInquiries(data.data.data);
+                setInquiriesPagination({
+                    current_page: data.data.current_page,
+                    last_page: data.data.last_page,
+                    total: data.data.total,
+                    per_page: data.data.per_page
+                });
+                
+                // Aggiorna le statistiche se presenti nella risposta
+                if (data.stats) {
+                    setInquiriesStats(prev => ({
+                        ...prev,
+                        contacts: data.stats
+                    }));
+                }
+            } else {
+                console.error('Errore nel caricamento richieste contatti:', data);
+            }
+        } catch (error) {
+            console.error('Errore nel caricamento delle richieste contatti:', error);
+            toast.error('Errore nel caricamento delle richieste contatti');
+        } finally {
+            setInquiriesLoading(false);
+        }
+    };
+
+    // Funzione utility per formattare le date
+    const formatDate = (dateString) => {
+        if (!dateString) return null;
+        
+        try {
+            // Se è una stringa nel formato YYYY-MM-DD
+            if (typeof dateString === 'string' && dateString.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                const [year, month, day] = dateString.split('-');
+                return `${day}/${month}/${year}`;
+            }
+            
+            // Se è un oggetto Date o timestamp
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) return null;
+            
+            return date.toLocaleDateString('it-IT', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        } catch (e) {
+            console.error('Errore formattazione data:', e);
+            return null;
         }
     };
 
@@ -274,59 +507,364 @@ const DashboardAdmin = () => {
         setInquiryFilters(prev => ({ ...prev, [key]: value }));
     };
 
-    const handleInquiryStatusChange = async (id, status) => {
+    const resetInquiryFilters = () => {
+        setInquiryFilters({
+            search: '',
+            status: '',
+            villa: '',
+            department: '',
+            date_from: '',
+            date_to: ''
+        });
+    };
+
+    // FUNZIONI PER IL CESTINO
+    const handleTrashFilterChange = (type, key, value) => {
+        setTrashFilters(prev => ({
+            ...prev,
+            [type]: {
+                ...prev[type],
+                [key]: value
+            }
+        }));
+        
+        // Reset alla prima pagina quando si cambiano i filtri
+        setTrashPagination(prev => ({
+            ...prev,
+            [type]: {
+                ...prev[type],
+                current_page: 1
+            }
+        }));
+    };
+
+    const resetTrashFilters = (type) => {
+        setTrashFilters(prev => ({
+            ...prev,
+            [type]: type === 'villas' 
+                ? { search: '', status: '', villa: '', date_from: '', date_to: '' }
+                : { search: '', status: '', department: '', date_from: '', date_to: '' }
+        }));
+        
+        setTrashPagination(prev => ({
+            ...prev,
+            [type]: {
+                ...prev[type],
+                current_page: 1
+            }
+        }));
+    };
+
+    const applyTrashFiltersAndPagination = (type) => {
+        const data = type === 'villas' ? trashedVillaInquiries : trashedContactInquiries;
+        const filters = trashFilters[type];
+        
+        // Applica i filtri
+        let filtered = [...data];
+        
+        if (filters.search) {
+            const searchLower = filters.search.toLowerCase();
+            filtered = filtered.filter(item => 
+                item.name.toLowerCase().includes(searchLower) ||
+                item.surname.toLowerCase().includes(searchLower) ||
+                item.email.toLowerCase().includes(searchLower) ||
+                (type === 'villas' ? item.villa_name?.toLowerCase().includes(searchLower) : item.subject?.toLowerCase().includes(searchLower))
+            );
+        }
+        
+        if (filters.status) {
+            filtered = filtered.filter(item => item.status === filters.status);
+        }
+        
+        if (type === 'villas' && filters.villa) {
+            filtered = filtered.filter(item => item.villa_slug === filters.villa);
+        }
+        
+        if (type === 'contacts' && filters.department) {
+            filtered = filtered.filter(item => item.department === filters.department);
+        }
+        
+        // Filtri data
+        if (filters.date_from) {
+            const fromDate = new Date(filters.date_from);
+            fromDate.setHours(0, 0, 0, 0);
+            filtered = filtered.filter(item => {
+                const itemDate = new Date(item.deleted_at || item.created_at);
+                itemDate.setHours(0, 0, 0, 0);
+                return itemDate >= fromDate;
+            });
+        }
+        
+        if (filters.date_to) {
+            const toDate = new Date(filters.date_to);
+            toDate.setHours(23, 59, 59, 999);
+            filtered = filtered.filter(item => {
+                const itemDate = new Date(item.deleted_at || item.created_at);
+                return itemDate <= toDate;
+            });
+        }
+        
+        // Calcola paginazione
+        const total = filtered.length;
+        const last_page = Math.ceil(total / 10);
+        const current_page = Math.min(trashPagination[type].current_page, last_page) || 1;
+        const start = (current_page - 1) * 10;
+        const paginated = filtered.slice(start, start + 10);
+        
+        setTrashPagination(prev => ({
+            ...prev,
+            [type]: {
+                ...prev[type],
+                current_page,
+                last_page: last_page || 1,
+                total,
+                per_page: 10,
+                data: paginated
+            }
+        }));
+    };
+
+    const handleTrashPageChange = (type, page) => {
+        if (page >= 1 && page <= trashPagination[type].last_page) {
+            setTrashPagination(prev => ({
+                ...prev,
+                [type]: {
+                    ...prev[type],
+                    current_page: page
+                }
+            }));
+            applyTrashFiltersAndPagination(type);
+        }
+    };
+
+    // Carica richieste nel cestino
+    const loadTrashedInquiries = async () => {
+        setInquiriesLoading(true);
         try {
-            await router.put(`/admin/villa-inquiries/${id}/status`, { status });
-            toast.success('Stato aggiornato');
-            loadVillaInquiries(inquiriesPagination.current_page);
+            // Carica cestino villette
+            const villaResponse = await fetch('/admin/villa-inquiries/trash', {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
+                }
+            });
+            const villaData = await villaResponse.json();
             
-            const newActivity = {
-                id: Date.now(),
-                type: 'inquiry_updated',
-                title: 'Richiesta aggiornata',
-                description: `Stato richiesta #${id} aggiornato a ${status}`,
-                user: auth?.user?.name || 'Admin',
-                timestamp: new Date().toISOString(),
-                date: new Date().toLocaleDateString('it-IT'),
-                time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-                icon: 'bi-envelope',
-                isRecent: true
-            };
-            setActivities(prev => [newActivity, ...prev]);
+            if (villaData.success) {
+                setTrashedVillaInquiries(villaData.data.data || []);
+            }
+
+            // Carica cestino contatti
+            const contactResponse = await fetch('/admin/contact-inquiries/trash', {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
+                }
+            });
+            const contactData = await contactResponse.json();
+            
+            if (contactData.success) {
+                setTrashedContactInquiries(contactData.data.data || []);
+            }
+        } catch (error) {
+            console.error('Errore nel caricamento del cestino:', error);
+            toast.error('Errore nel caricamento del cestino');
+        } finally {
+            setInquiriesLoading(false);
+        }
+    };
+
+    // Quando apri il modal del cestino, carica i dati
+    useEffect(() => {
+        if (showInquiriesTrashModal) {
+            loadTrashedInquiries();
+        }
+    }, [showInquiriesTrashModal]);
+
+    const handleInquiryStatusChange = async (id, status, type) => {
+        try {
+            const endpoint = type === 'villa' 
+                ? `/admin/villa-inquiries/${id}/status`
+                : `/admin/contact-inquiries/${id}/status`;
+            
+            await router.put(endpoint, { status });
+            toast.success('Stato aggiornato');
+            
+            if (type === 'villa') {
+                loadVillaInquiries(inquiriesPagination.current_page);
+            } else {
+                loadContactInquiries(inquiriesPagination.current_page);
+            }
+            loadInquiriesStats(); // Aggiorna le statistiche
         } catch (error) {
             toast.error('Errore nell\'aggiornamento');
         }
     };
 
-    const handleInquiryDelete = async (id) => {
-        if (window.confirm('Sei sicuro di voler eliminare questa richiesta?')) {
+    const handleInquiryDelete = async (id, type) => {
+        if (window.confirm('Sei sicuro di voler spostare questa richiesta nel cestino?')) {
+            setInquiriesLoading(true);
             try {
-                await router.delete(`/admin/villa-inquiries/${id}`);
-                toast.success('Richiesta eliminata');
-                loadVillaInquiries(inquiriesPagination.current_page);
+                const endpoint = type === 'villa' 
+                    ? `/admin/villa-inquiries/${id}`
+                    : `/admin/contact-inquiries/${id}`;
                 
-                const newActivity = {
-                    id: Date.now(),
-                    type: 'inquiry_deleted',
-                    title: 'Richiesta eliminata',
-                    description: `Richiesta #${id} eliminata`,
-                    user: auth?.user?.name || 'Admin',
-                    timestamp: new Date().toISOString(),
-                    date: new Date().toLocaleDateString('it-IT'),
-                    time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
-                    icon: 'bi-trash',
-                    isRecent: true
-                };
-                setActivities(prev => [newActivity, ...prev]);
+                const response = await fetch(endpoint, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    toast.success(data.message || 'Richiesta spostata nel cestino!');
+                    
+                    if (type === 'villa') {
+                        loadVillaInquiries(inquiriesPagination.current_page);
+                    } else {
+                        loadContactInquiries(inquiriesPagination.current_page);
+                    }
+                    loadInquiriesStats();
+                } else {
+                    toast.error(data.message || 'Errore nell\'eliminazione');
+                }
             } catch (error) {
-                toast.error('Errore nell\'eliminazione');
+                console.error('Errore:', error);
+                toast.error('Errore di connessione al server');
+            } finally {
+                setInquiriesLoading(false);
             }
         }
     };
 
-    const viewInquiryDetails = async (id) => {
+    const handleRestoreInquiry = async (id, type) => {
+        if (window.confirm('Vuoi ripristinare questa richiesta dal cestino?')) {
+            setInquiriesLoading(true);
+            try {
+                const endpoint = type === 'villa'
+                    ? `/admin/villa-inquiries/${id}/restore`
+                    : `/admin/contact-inquiries/${id}/restore`;
+                
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    toast.success('Richiesta ripristinata!');
+                    loadTrashedInquiries();
+                    if (type === 'villa') {
+                        loadVillaInquiries();
+                    } else {
+                        loadContactInquiries();
+                    }
+                    loadInquiriesStats();
+                } else {
+                    toast.error(data.message || 'Errore nel ripristino');
+                }
+            } catch (error) {
+                toast.error('Errore di connessione');
+            } finally {
+                setInquiriesLoading(false);
+            }
+        }
+    };
+
+    const handlePermanentDeleteInquiry = async (id, type) => {
+        if (window.confirm('ATTENZIONE: Questa azione è IRREVERSIBILE! Vuoi eliminare definitivamente questa richiesta?')) {
+            setInquiriesLoading(true);
+            try {
+                const endpoint = type === 'villa'
+                    ? `/admin/villa-inquiries/${id}/force`
+                    : `/admin/contact-inquiries/${id}/force`;
+                
+                const response = await fetch(endpoint, {
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    toast.success('Richiesta eliminata definitivamente!');
+                    loadTrashedInquiries();
+                    loadInquiriesStats();
+                } else {
+                    toast.error(data.message || 'Errore nell\'eliminazione');
+                }
+            } catch (error) {
+                toast.error('Errore di connessione');
+            } finally {
+                setInquiriesLoading(false);
+            }
+        }
+    };
+
+    const handleEmptyTrash = async (type) => {
+        if (window.confirm(`ATTENZIONE: Stai per eliminare DEFINITIVAMENTE tutte le richieste ${type === 'villa' ? 'villette' : 'contatti'} nel cestino. Questa azione è irreversibile! Continuare?`)) {
+            setInquiriesLoading(true);
+            try {
+                const endpoint = type === 'villa'
+                    ? '/admin/villa-inquiries/empty-trash'
+                    : '/admin/contact-inquiries/empty-trash';
+                
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'same-origin'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    toast.success(data.message || 'Cestino svuotato!');
+                    if (type === 'villa') {
+                        setTrashedVillaInquiries([]);
+                    } else {
+                        setTrashedContactInquiries([]);
+                    }
+                    loadInquiriesStats();
+                } else {
+                    toast.error(data.message || 'Errore nello svuotamento');
+                }
+            } catch (error) {
+                toast.error('Errore di connessione');
+            } finally {
+                setInquiriesLoading(false);
+            }
+        }
+    };
+
+    const viewInquiryDetails = async (id, type) => {
         try {
-            const response = await fetch(`/admin/villa-inquiries/${id}`, {
+            const endpoint = type === 'villa'
+                ? `/admin/villa-inquiries/${id}`
+                : `/admin/contact-inquiries/${id}`;
+            
+            const response = await fetch(endpoint, {
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest'
@@ -335,11 +873,11 @@ const DashboardAdmin = () => {
             const data = await response.json();
             
             if (data.success) {
-                setSelectedInquiry(data.data);
+                setSelectedInquiry({ ...data.data, type });
                 setShowInquiryModal(true);
                 
                 if (data.data.status === 'new') {
-                    handleInquiryStatusChange(id, 'read');
+                    handleInquiryStatusChange(id, 'read', type);
                 }
             }
         } catch (error) {
@@ -389,6 +927,86 @@ const DashboardAdmin = () => {
         return (
             <span className={`badge ${colors[villaSlug] || 'bg-secondary'}`}>
                 {names[villaSlug] || villaSlug}
+            </span>
+        );
+    };
+
+    const getDepartmentBadge = (department) => {
+        const colors = {
+            'info': 'bg-primary',
+            'reservations': 'bg-success',
+            'restaurant': 'bg-warning text-dark',
+            'spa': 'bg-info',
+            'weddings': 'bg-danger',
+            'events': 'bg-purple',
+            'other': 'bg-secondary'
+        };
+        
+        const names = {
+            'info': 'Info Generali',
+            'reservations': 'Prenotazioni',
+            'restaurant': 'Ristorante & Bar',
+            'spa': 'Resort & Spa',
+            'weddings': 'Matrimoni',
+            'events': 'Eventi',
+            'other': 'Altro'
+        };
+        
+        return (
+            <span className={`badge ${colors[department] || 'bg-secondary'}`}>
+                {names[department] || department}
+            </span>
+        );
+    };
+
+    const getEventTypeBadge = (type) => {
+        const colors = {
+            'concerto': 'bg-success',
+            'aperitivo': 'bg-warning text-dark',
+            'cena': 'bg-info',
+            'osservazione_stelle': 'bg-primary',
+            'festa': 'bg-danger',
+            'decorazioni': 'bg-secondary',
+            'matrimonio': 'bg-purple',
+            'altro': 'bg-dark'
+        };
+        
+        const labels = {
+            'concerto': 'Concerto',
+            'aperitivo': 'Aperitivo',
+            'cena': 'Cena',
+            'osservazione_stelle': 'Stelle in Vigna',
+            'festa': 'Festa',
+            'decorazioni': 'Decorazioni',
+            'matrimonio': 'Matrimonio',
+            'altro': 'Altro'
+        };
+        
+        return (
+            <span className={`badge ${colors[type] || 'bg-secondary'}`}>
+                {labels[type] || type}
+            </span>
+        );
+    };
+
+    const getEventStatusBadge = (status) => {
+        const colors = {
+            'pubblicato': 'bg-success',
+            'bozza': 'bg-warning text-dark',
+            'cancellato': 'bg-danger',
+            'in_arrivo': 'bg-info'
+        };
+        
+        const labels = {
+            'pubblicato': 'Pubblicato',
+            'bozza': 'Bozza',
+            'cancellato': 'Cancellato',
+            'in_arrivo': 'In Arrivo'
+        };
+        
+        return (
+            <span className={`badge ${colors[status] || 'bg-secondary'}`}>
+                {labels[status] || status}
             </span>
         );
     };
@@ -508,7 +1126,111 @@ const DashboardAdmin = () => {
         
     }, [users]);
 
-    // FUNZIONI PER GESTIONE EVENTI
+    // FUNZIONI PER GESTIONE EVENTI CON PAGINAZIONE E FILTRI
+    const filterAndPaginateEvents = () => {
+        // Applica i filtri
+        let filtered = [...events];
+        
+        if (eventFilters.search) {
+            const searchLower = eventFilters.search.toLowerCase();
+            filtered = filtered.filter(event => 
+                event.title.toLowerCase().includes(searchLower) ||
+                event.description.toLowerCase().includes(searchLower) ||
+                event.location.toLowerCase().includes(searchLower)
+            );
+        }
+        
+        if (eventFilters.status) {
+            filtered = filtered.filter(event => event.status === eventFilters.status);
+        }
+        
+        if (eventFilters.type) {
+            filtered = filtered.filter(event => event.type === eventFilters.type);
+        }
+        
+        if (eventFilters.location) {
+            filtered = filtered.filter(event => 
+                event.location.toLowerCase().includes(eventFilters.location.toLowerCase())
+            );
+        }
+        
+        // GESTIONE FILTRI DATA
+        // Se è presente solo date_from (SENZA date_to), filtra per data esatta
+        if (eventFilters.date_from && !eventFilters.date_to) {
+            const targetDate = new Date(eventFilters.date_from);
+            targetDate.setHours(0, 0, 0, 0);
+            
+            filtered = filtered.filter(event => {
+                const eventDate = new Date(event.date);
+                eventDate.setHours(0, 0, 0, 0);
+                return eventDate.getTime() === targetDate.getTime();
+            });
+        }
+        // Se è presente solo date_to (SENZA date_from), filtra per data esatta
+        else if (!eventFilters.date_from && eventFilters.date_to) {
+            const targetDate = new Date(eventFilters.date_to);
+            targetDate.setHours(0, 0, 0, 0);
+            
+            filtered = filtered.filter(event => {
+                const eventDate = new Date(event.date);
+                eventDate.setHours(0, 0, 0, 0);
+                return eventDate.getTime() === targetDate.getTime();
+            });
+        }
+        // Se sono presenti entrambi i filtri data (range)
+        else if (eventFilters.date_from && eventFilters.date_to) {
+            const filterDateFrom = new Date(eventFilters.date_from);
+            filterDateFrom.setHours(0, 0, 0, 0);
+            
+            const filterDateTo = new Date(eventFilters.date_to);
+            filterDateTo.setHours(23, 59, 59, 999);
+            
+            filtered = filtered.filter(event => {
+                const eventDate = new Date(event.date);
+                eventDate.setHours(0, 0, 0, 0);
+                return eventDate >= filterDateFrom && eventDate <= filterDateTo;
+            });
+        }
+        
+        // Calcola paginazione
+        const total = filtered.length;
+        const last_page = Math.ceil(total / 10);
+        const current_page = Math.min(eventPagination.current_page, last_page) || 1;
+        const start = (current_page - 1) * 10;
+        const paginated = filtered.slice(start, start + 10);
+        
+        setPaginatedEvents(paginated);
+        setEventPagination(prev => ({
+            ...prev,
+            current_page,
+            last_page: last_page || 1,
+            total
+        }));
+    };
+
+    const handleEventPageChange = (page) => {
+        if (page >= 1 && page <= eventPagination.last_page) {
+            setEventPagination(prev => ({ ...prev, current_page: page }));
+        }
+    };
+
+    const handleEventFilterChange = (key, value) => {
+        setEventFilters(prev => ({ ...prev, [key]: value }));
+        setEventPagination(prev => ({ ...prev, current_page: 1 })); // Reset alla prima pagina
+    };
+
+    const resetEventFilters = () => {
+        setEventFilters({
+            search: '',
+            status: '',
+            type: '',
+            date_from: '',
+            date_to: '',
+            location: ''
+        });
+        setEventPagination(prev => ({ ...prev, current_page: 1 }));
+    };
+
     const handleOpenEventModal = (event = null) => {
         setImageUploading(false);
         setImagePreview(null);
@@ -930,23 +1652,6 @@ const DashboardAdmin = () => {
                 onSuccess: () => {
                     setDeletedEvents(prev => prev.filter(e => e.id !== eventId));
                     toast.success("Evento eliminato definitivamente", {
-                        position: "top-right",
-                        autoClose: 3000,
-                    });
-                }
-            });
-        }
-    };
-
-    const handleEmptyTrash = () => {
-        if (window.confirm("Sei sicuro di voler svuotare tutto il cestino? Questa azione è irreversibile!")) {
-            router.post('/admin/events/empty-trash', {}, {
-                onStart: () => setIsLoading(true),
-                onFinish: () => setIsLoading(false),
-                preserveScroll: true,
-                onSuccess: () => {
-                    setDeletedEvents([]);
-                    toast.success("Cestino svuotato completamente", {
                         position: "top-right",
                         autoClose: 3000,
                     });
@@ -1451,14 +2156,18 @@ const DashboardAdmin = () => {
                                 <div className="modal-header position-sticky top-0 bg-white z-3 border-bottom rounded-top-4 px-4 py-3">
                                     <div className="d-flex align-items-center gap-3">
                                         <div className="icon-container bg-primary bg-opacity-10 p-3 rounded-3">
-                                            <i className="bi bi-envelope text-primary fs-4"></i>
+                                            <i className={`bi ${selectedInquiry.type === 'villa' ? 'bi-house' : 'bi-envelope'} text-primary fs-4`}></i>
                                         </div>
                                         <div>
                                             <h2 className="modal-title fs-5 fw-bold mb-0">
                                                 Richiesta #{selectedInquiry.id}
+                                                {selectedInquiry.type === 'villa' ? ' - Villetta' : ' - Contatto Generale'}
                                             </h2>
                                             <p className="modal-subtitle text-muted mb-0 small">
-                                                {selectedInquiry.villa_name} • {selectedInquiry.created_at ? new Date(selectedInquiry.created_at).toLocaleDateString('it-IT') : ''}
+                                                {selectedInquiry.type === 'villa' 
+                                                    ? (selectedInquiry.villa_name || 'Villetta')
+                                                    : (selectedInquiry.department_label || 'Info Generali')
+                                                } • {selectedInquiry.created_at ? new Date(selectedInquiry.created_at).toLocaleDateString('it-IT') : ''}
                                             </p>
                                         </div>
                                     </div>
@@ -1502,27 +2211,46 @@ const DashboardAdmin = () => {
                                         <div className="col-12 col-md-6">
                                             <div className="card h-100">
                                                 <div className="card-body">
-                                                    <h6 className="fw-bold mb-3">Dettagli Prenotazione</h6>
-                                                    <div className="mb-3">
-                                                        <small className="text-muted d-block">Villetta</small>
-                                                        {getVillaBadge(selectedInquiry.villa_slug)}
-                                                    </div>
-                                                    {selectedInquiry.checkin_date && (
-                                                        <div className="mb-3">
-                                                            <small className="text-muted d-block">Check-in</small>
-                                                            <p className="fw-medium mb-0">
-                                                                {new Date(selectedInquiry.checkin_date).toLocaleDateString('it-IT')}
-                                                            </p>
-                                                        </div>
+                                                    <h6 className="fw-bold mb-3">
+                                                        {selectedInquiry.type === 'villa' ? 'Dettagli Prenotazione' : 'Dettagli Richiesta'}
+                                                    </h6>
+                                                    
+                                                    {selectedInquiry.type === 'villa' ? (
+                                                        <>
+                                                            <div className="mb-3">
+                                                                <small className="text-muted d-block">Villetta</small>
+                                                                {getVillaBadge(selectedInquiry.villa_slug)}
+                                                            </div>
+                                                            {selectedInquiry.checkin_date && (
+                                                                <div className="mb-3">
+                                                                    <small className="text-muted d-block">Check-in</small>
+                                                                    <p className="fw-medium mb-0">
+                                                                        {new Date(selectedInquiry.checkin_date).toLocaleDateString('it-IT')}
+                                                                    </p>
+                                                                </div>
+                                                            )}
+                                                            {selectedInquiry.checkout_date && (
+                                                                <div className="mb-3">
+                                                                    <small className="text-muted d-block">Check-out</small>
+                                                                    <p className="fw-medium mb-0">
+                                                                        {new Date(selectedInquiry.checkout_date).toLocaleDateString('it-IT')}
+                                                                    </p>
+                                                                </div>
+                                                            )}
+                                                        </>
+                                                    ) : (
+                                                        <>
+                                                            <div className="mb-3">
+                                                                <small className="text-muted d-block">Dipartimento</small>
+                                                                {getDepartmentBadge(selectedInquiry.department)}
+                                                            </div>
+                                                            <div className="mb-3">
+                                                                <small className="text-muted d-block">Oggetto</small>
+                                                                <p className="fw-medium mb-0">{selectedInquiry.subject}</p>
+                                                            </div>
+                                                        </>
                                                     )}
-                                                    {selectedInquiry.checkout_date && (
-                                                        <div className="mb-3">
-                                                            <small className="text-muted d-block">Check-out</small>
-                                                            <p className="fw-medium mb-0">
-                                                                {new Date(selectedInquiry.checkout_date).toLocaleDateString('it-IT')}
-                                                            </p>
-                                                        </div>
-                                                    )}
+
                                                     <div>
                                                         <small className="text-muted d-block">Stato</small>
                                                         <div className="d-flex align-items-center gap-2">
@@ -1533,22 +2261,22 @@ const DashboardAdmin = () => {
                                                                 </button>
                                                                 <ul className="dropdown-menu">
                                                                     <li>
-                                                                        <button className="dropdown-item" onClick={() => handleInquiryStatusChange(selectedInquiry.id, 'new')}>
+                                                                        <button className="dropdown-item" onClick={() => handleInquiryStatusChange(selectedInquiry.id, 'new', selectedInquiry.type)}>
                                                                             Nuova
                                                                         </button>
                                                                     </li>
                                                                     <li>
-                                                                        <button className="dropdown-item" onClick={() => handleInquiryStatusChange(selectedInquiry.id, 'read')}>
+                                                                        <button className="dropdown-item" onClick={() => handleInquiryStatusChange(selectedInquiry.id, 'read', selectedInquiry.type)}>
                                                                             Letta
                                                                         </button>
                                                                     </li>
                                                                     <li>
-                                                                        <button className="dropdown-item" onClick={() => handleInquiryStatusChange(selectedInquiry.id, 'replied')}>
+                                                                        <button className="dropdown-item" onClick={() => handleInquiryStatusChange(selectedInquiry.id, 'replied', selectedInquiry.type)}>
                                                                             Risposta Inviata
                                                                         </button>
                                                                     </li>
                                                                     <li>
-                                                                        <button className="dropdown-item" onClick={() => handleInquiryStatusChange(selectedInquiry.id, 'archived')}>
+                                                                        <button className="dropdown-item" onClick={() => handleInquiryStatusChange(selectedInquiry.id, 'archived', selectedInquiry.type)}>
                                                                             Archiviata
                                                                         </button>
                                                                     </li>
@@ -1610,28 +2338,504 @@ const DashboardAdmin = () => {
                                         <button
                                             type="button"
                                             className="btn btn-outline-danger"
-                                            onClick={() => handleInquiryDelete(selectedInquiry.id)}
+                                            onClick={() => handleInquiryDelete(selectedInquiry.id, selectedInquiry.type)}
                                             disabled={isLoading}
                                         >
                                             <i className="bi bi-trash me-2"></i>
                                             Elimina Richiesta
                                         </button>
                                         <div className="d-flex gap-2">
-                                            <a
-                                                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(selectedInquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta per la Villetta ${selectedInquiry.villa_name}`)}&body=${encodeURIComponent(`Ciao ${selectedInquiry.name} ${selectedInquiry.surname},\n\nGrazie per la tua richiesta di informazioni per la Villetta ${selectedInquiry.villa_name}.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
-                                                className="btn btn-primary"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                title="Apri in Gmail"
-                                            >
-                                                <i className="bi bi-reply me-2"></i>
-                                                Rispondi via Email
-                                            </a>
+                                            {selectedInquiry.type === 'villa' ? (
+                                                <a
+                                                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(selectedInquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta per la Villetta ${selectedInquiry.villa_name}`)}&body=${encodeURIComponent(`Ciao ${selectedInquiry.name} ${selectedInquiry.surname},\n\nGrazie per la tua richiesta di informazioni per la Villetta ${selectedInquiry.villa_name}.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
+                                                    className="btn btn-primary"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    title="Apri in Gmail"
+                                                >
+                                                    <i className="bi bi-reply me-2"></i>
+                                                    Rispondi via Email
+                                                </a>
+                                            ) : (
+                                                <a
+                                                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(selectedInquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta: ${selectedInquiry.subject}`)}&body=${encodeURIComponent(`Ciao ${selectedInquiry.name} ${selectedInquiry.surname},\n\nGrazie per averci contattato.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
+                                                    className="btn btn-primary"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    title="Apri in Gmail"
+                                                >
+                                                    <i className="bi bi-reply me-2"></i>
+                                                    Rispondi via Email
+                                                </a>
+                                            )}
                                             <button
                                                 type="button"
                                                 className="btn btn-secondary"
                                                 onClick={() => setShowInquiryModal(false)}
                                                 disabled={isLoading}
+                                            >
+                                                Chiudi
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal Cestino Richieste */}
+            {showInquiriesTrashModal && (
+                <div className="modal-overlay show" onClick={(e) => e.target === e.currentTarget && setShowInquiriesTrashModal(false)}>
+                    <div className="modal-wrapper">
+                        <div className="modal-dialog modal-xl modal-dialog-centered">
+                            <div className="modal-content border-0 shadow-lg rounded-4">
+                                <div className="modal-header position-sticky top-0 bg-white z-3 border-bottom rounded-top-4 px-4 py-3">
+                                    <div className="d-flex align-items-center gap-3">
+                                        <div className="icon-container bg-danger bg-opacity-10 p-3 rounded-3">
+                                            <i className="bi bi-trash text-danger fs-4"></i>
+                                        </div>
+                                        <div>
+                                            <h2 className="modal-title fs-5 fw-bold mb-0">
+                                                Cestino Richieste
+                                            </h2>
+                                            <p className="modal-subtitle text-muted mb-0 small">
+                                                {inquiriesStats.villas.trashed + inquiriesStats.contacts.trashed} richieste eliminate
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <button 
+                                        type="button" 
+                                        className="btn-close"
+                                        onClick={() => setShowInquiriesTrashModal(false)}
+                                        disabled={isLoading}
+                                        aria-label="Chiudi"
+                                    ></button>
+                                </div>
+
+                                <div className="modal-body p-0" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
+                                    {/* Tab Villette nel cestino */}
+                                    <div className="border-bottom">
+                                        <div className="px-4 py-3 bg-light d-flex justify-content-between align-items-center">
+                                            <h6 className="mb-0 fw-bold">
+                                                <i className="bi bi-house me-2"></i>
+                                                Richieste Villette ({trashedVillaInquiries.length})
+                                            </h6>
+                                            
+                                            {/* Filtri per villette nel cestino */}
+                                            <div className="d-flex gap-2">
+                                                <input
+                                                    type="text"
+                                                    className="form-control form-control-sm"
+                                                    placeholder="Cerca..."
+                                                    value={trashFilters.villas.search}
+                                                    onChange={(e) => handleTrashFilterChange('villas', 'search', e.target.value)}
+                                                    style={{ width: '150px' }}
+                                                />
+                                                <select
+                                                    className="form-select form-select-sm"
+                                                    value={trashFilters.villas.status}
+                                                    onChange={(e) => handleTrashFilterChange('villas', 'status', e.target.value)}
+                                                    style={{ width: '120px' }}
+                                                >
+                                                    <option value="">Tutti gli stati</option>
+                                                    <option value="new">Nuove</option>
+                                                    <option value="read">Lette</option>
+                                                    <option value="replied">Risposte</option>
+                                                    <option value="archived">Archiviate</option>
+                                                </select>
+                                                <select
+                                                    className="form-select form-select-sm"
+                                                    value={trashFilters.villas.villa}
+                                                    onChange={(e) => handleTrashFilterChange('villas', 'villa', e.target.value)}
+                                                    style={{ width: '120px' }}
+                                                >
+                                                    <option value="">Tutte</option>
+                                                    <option value="malvasia">Malvasia</option>
+                                                    <option value="negroamaro">Negroamaro</option>
+                                                    <option value="primitivo">Primitivo</option>
+                                                    <option value="minutolo">Minutolo</option>
+                                                    <option value="verdeca">Verdeca</option>
+                                                </select>
+                                                <button
+                                                    className="btn btn-sm btn-outline-secondary"
+                                                    onClick={() => resetTrashFilters('villas')}
+                                                    title="Reset filtri"
+                                                >
+                                                    <i className="bi bi-arrow-clockwise"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        {trashPagination.villas.data.length === 0 ? (
+                                            <div className="text-center py-4">
+                                                <p className="text-muted mb-0">Nessuna richiesta villetta nel cestino</p>
+                                            </div>
+                                        ) : (
+                                            <>
+                                                <div className="table-responsive">
+                                                    <table className="table table-hover mb-0">
+                                                        <thead className="table-light">
+                                                            <tr>
+                                                                <th className="ps-4">Richiedente</th>
+                                                                <th>Villetta</th>
+                                                                <th>Periodo</th>
+                                                                <th>Eliminato il</th>
+                                                                <th className="pe-4 text-end">Azioni</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {trashPagination.villas.data.map((inquiry) => (
+                                                                <tr key={inquiry.id}>
+                                                                    <td className="ps-4">
+                                                                        <div>
+                                                                            <div className="fw-medium">{inquiry.name} {inquiry.surname}</div>
+                                                                            <small className="text-muted">{inquiry.email}</small>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        {getVillaBadge(inquiry.villa_slug)}
+                                                                    </td>
+                                                                    <td>
+                                                                        {inquiry.checkin_date ? (
+                                                                            <>
+                                                                                <div>{formatDate(inquiry.checkin_date) || inquiry.checkin_date}</div>
+                                                                                {inquiry.checkout_date && (
+                                                                                    <small className="text-muted">→ {formatDate(inquiry.checkout_date) || inquiry.checkout_date}</small>
+                                                                                )}
+                                                                            </>
+                                                                        ) : (
+                                                                            <span className="text-muted">Non specificato</span>
+                                                                        )}
+                                                                    </td>
+                                                                    <td>
+                                                                        {inquiry.deleted_at && (
+                                                                            <>
+                                                                                <div>{new Date(inquiry.deleted_at).toLocaleDateString('it-IT')}</div>
+                                                                                <small className="text-muted">
+                                                                                    {new Date(inquiry.deleted_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                                </small>
+                                                                            </>
+                                                                        )}
+                                                                    </td>
+                                                                    <td className="pe-4 text-end">
+                                                                        <div className="d-flex gap-2 justify-content-end">
+                                                                            <button
+                                                                                className="btn btn-sm btn-success"
+                                                                                onClick={() => handleRestoreInquiry(inquiry.id, 'villa')}
+                                                                                disabled={inquiriesLoading}
+                                                                                title="Ripristina richiesta"
+                                                                            >
+                                                                                <i className="bi bi-arrow-counterclockwise"></i>
+                                                                                <span className="d-none d-md-inline ms-1">Ripristina</span>
+                                                                            </button>
+                                                                            <button
+                                                                                className="btn btn-sm btn-outline-danger"
+                                                                                onClick={() => handlePermanentDeleteInquiry(inquiry.id, 'villa')}
+                                                                                disabled={inquiriesLoading}
+                                                                                title="Elimina definitivamente"
+                                                                            >
+                                                                                <i className="bi bi-trash"></i>
+                                                                                <span className="d-none d-md-inline ms-1">Elimina</span>
+                                                                            </button>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                
+                                                {/* Paginazione Villette nel cestino */}
+                                                {trashPagination.villas.last_page > 1 && (
+                                                    <div className="d-flex justify-content-between align-items-center px-4 py-3 border-top">
+                                                        <small className="text-muted">
+                                                            Mostrando {trashPagination.villas.data.length} di {trashPagination.villas.total} richieste
+                                                        </small>
+                                                        <nav>
+                                                            <ul className="pagination mb-0 pagination-sm">
+                                                                <li className={`page-item ${trashPagination.villas.current_page === 1 ? 'disabled' : ''}`}>
+                                                                    <button
+                                                                        className="page-link"
+                                                                        onClick={() => handleTrashPageChange('villas', trashPagination.villas.current_page - 1)}
+                                                                        disabled={inquiriesLoading}
+                                                                    >
+                                                                        <i className="bi bi-chevron-left"></i>
+                                                                    </button>
+                                                                </li>
+                                                                {[...Array(trashPagination.villas.last_page)].map((_, i) => {
+                                                                    const page = i + 1;
+                                                                    if (
+                                                                        page === 1 ||
+                                                                        page === trashPagination.villas.last_page ||
+                                                                        (page >= trashPagination.villas.current_page - 2 && page <= trashPagination.villas.current_page + 2)
+                                                                    ) {
+                                                                        return (
+                                                                            <li key={page} className={`page-item ${trashPagination.villas.current_page === page ? 'active' : ''}`}>
+                                                                                <button
+                                                                                    className="page-link"
+                                                                                    onClick={() => handleTrashPageChange('villas', page)}
+                                                                                    disabled={inquiriesLoading}
+                                                                                >
+                                                                                    {page}
+                                                                                </button>
+                                                                            </li>
+                                                                        );
+                                                                    } else if (
+                                                                        page === trashPagination.villas.current_page - 3 ||
+                                                                        page === trashPagination.villas.current_page + 3
+                                                                    ) {
+                                                                        return (
+                                                                            <li key={page} className="page-item disabled">
+                                                                                <span className="page-link">...</span>
+                                                                            </li>
+                                                                        );
+                                                                    }
+                                                                    return null;
+                                                                })}
+                                                                <li className={`page-item ${trashPagination.villas.current_page === trashPagination.villas.last_page ? 'disabled' : ''}`}>
+                                                                    <button
+                                                                        className="page-link"
+                                                                        onClick={() => handleTrashPageChange('villas', trashPagination.villas.current_page + 1)}
+                                                                        disabled={inquiriesLoading}
+                                                                    >
+                                                                        <i className="bi bi-chevron-right"></i>
+                                                                    </button>
+                                                                </li>
+                                                            </ul>
+                                                        </nav>
+                                                    </div>
+                                                )}
+                                            </>
+                                        )}
+                                    </div>
+
+                                    {/* Tab Contatti nel cestino */}
+                                    <div>
+                                        <div className="px-4 py-3 bg-light d-flex justify-content-between align-items-center">
+                                            <h6 className="mb-0 fw-bold">
+                                                <i className="bi bi-envelope me-2"></i>
+                                                Richieste Contatti ({trashedContactInquiries.length})
+                                            </h6>
+                                            
+                                            {/* Filtri per contatti nel cestino */}
+                                            <div className="d-flex gap-2">
+                                                <input
+                                                    type="text"
+                                                    className="form-control form-control-sm"
+                                                    placeholder="Cerca..."
+                                                    value={trashFilters.contacts.search}
+                                                    onChange={(e) => handleTrashFilterChange('contacts', 'search', e.target.value)}
+                                                    style={{ width: '150px' }}
+                                                />
+                                                <select
+                                                    className="form-select form-select-sm"
+                                                    value={trashFilters.contacts.status}
+                                                    onChange={(e) => handleTrashFilterChange('contacts', 'status', e.target.value)}
+                                                    style={{ width: '120px' }}
+                                                >
+                                                    <option value="">Tutti gli stati</option>
+                                                    <option value="new">Nuove</option>
+                                                    <option value="read">Lette</option>
+                                                    <option value="replied">Risposte</option>
+                                                    <option value="archived">Archiviate</option>
+                                                </select>
+                                                <select
+                                                    className="form-select form-select-sm"
+                                                    value={trashFilters.contacts.department}
+                                                    onChange={(e) => handleTrashFilterChange('contacts', 'department', e.target.value)}
+                                                    style={{ width: '120px' }}
+                                                >
+                                                    <option value="">Tutti</option>
+                                                    <option value="info">Info Generali</option>
+                                                    <option value="reservations">Prenotazioni</option>
+                                                    <option value="restaurant">Ristorante & Bar</option>
+                                                    <option value="spa">Resort & Spa</option>
+                                                    <option value="weddings">Matrimoni</option>
+                                                    <option value="events">Eventi</option>
+                                                    <option value="other">Altro</option>
+                                                </select>
+                                                <button
+                                                    className="btn btn-sm btn-outline-secondary"
+                                                    onClick={() => resetTrashFilters('contacts')}
+                                                    title="Reset filtri"
+                                                >
+                                                    <i className="bi bi-arrow-clockwise"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        {trashPagination.contacts.data.length === 0 ? (
+                                            <div className="text-center py-4">
+                                                <p className="text-muted mb-0">Nessuna richiesta contatto nel cestino</p>
+                                            </div>
+                                        ) : (
+                                            <>
+                                                <div className="table-responsive">
+                                                    <table className="table table-hover mb-0">
+                                                        <thead className="table-light">
+                                                            <tr>
+                                                                <th className="ps-4">Richiedente</th>
+                                                                <th>Dipartimento</th>
+                                                                <th>Oggetto</th>
+                                                                <th>Eliminato il</th>
+                                                                <th className="pe-4 text-end">Azioni</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {trashPagination.contacts.data.map((inquiry) => (
+                                                                <tr key={inquiry.id}>
+                                                                    <td className="ps-4">
+                                                                        <div>
+                                                                            <div className="fw-medium">{inquiry.name} {inquiry.surname}</div>
+                                                                            <small className="text-muted">{inquiry.email}</small>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        {getDepartmentBadge(inquiry.department)}
+                                                                    </td>
+                                                                    <td>
+                                                                        <div className="fw-medium">{inquiry.subject}</div>
+                                                                        <small className="text-muted text-truncate d-block" style={{ maxWidth: '200px' }}>
+                                                                            {inquiry.message.substring(0, 50)}...
+                                                                        </small>
+                                                                    </td>
+                                                                    <td>
+                                                                        {inquiry.deleted_at && (
+                                                                            <>
+                                                                                <div>{new Date(inquiry.deleted_at).toLocaleDateString('it-IT')}</div>
+                                                                                <small className="text-muted">
+                                                                                    {new Date(inquiry.deleted_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                                </small>
+                                                                            </>
+                                                                        )}
+                                                                    </td>
+                                                                    <td className="pe-4 text-end">
+                                                                        <div className="d-flex gap-2 justify-content-end">
+                                                                            <button
+                                                                                className="btn btn-sm btn-success"
+                                                                                onClick={() => handleRestoreInquiry(inquiry.id, 'contact')}
+                                                                                disabled={inquiriesLoading}
+                                                                                title="Ripristina richiesta"
+                                                                            >
+                                                                                <i className="bi bi-arrow-counterclockwise"></i>
+                                                                                <span className="d-none d-md-inline ms-1">Ripristina</span>
+                                                                            </button>
+                                                                            <button
+                                                                                className="btn btn-sm btn-outline-danger"
+                                                                                onClick={() => handlePermanentDeleteInquiry(inquiry.id, 'contact')}
+                                                                                disabled={inquiriesLoading}
+                                                                                title="Elimina definitivamente"
+                                                                            >
+                                                                                <i className="bi bi-trash"></i>
+                                                                                <span className="d-none d-md-inline ms-1">Elimina</span>
+                                                                            </button>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                
+                                                {/* Paginazione Contatti nel cestino */}
+                                                {trashPagination.contacts.last_page > 1 && (
+                                                    <div className="d-flex justify-content-between align-items-center px-4 py-3 border-top">
+                                                        <small className="text-muted">
+                                                            Mostrando {trashPagination.contacts.data.length} di {trashPagination.contacts.total} richieste
+                                                        </small>
+                                                        <nav>
+                                                            <ul className="pagination mb-0 pagination-sm">
+                                                                <li className={`page-item ${trashPagination.contacts.current_page === 1 ? 'disabled' : ''}`}>
+                                                                    <button
+                                                                        className="page-link"
+                                                                        onClick={() => handleTrashPageChange('contacts', trashPagination.contacts.current_page - 1)}
+                                                                        disabled={inquiriesLoading}
+                                                                    >
+                                                                        <i className="bi bi-chevron-left"></i>
+                                                                    </button>
+                                                                </li>
+                                                                {[...Array(trashPagination.contacts.last_page)].map((_, i) => {
+                                                                    const page = i + 1;
+                                                                    if (
+                                                                        page === 1 ||
+                                                                        page === trashPagination.contacts.last_page ||
+                                                                        (page >= trashPagination.contacts.current_page - 2 && page <= trashPagination.contacts.current_page + 2)
+                                                                    ) {
+                                                                        return (
+                                                                            <li key={page} className={`page-item ${trashPagination.contacts.current_page === page ? 'active' : ''}`}>
+                                                                                <button
+                                                                                    className="page-link"
+                                                                                    onClick={() => handleTrashPageChange('contacts', page)}
+                                                                                    disabled={inquiriesLoading}
+                                                                                >
+                                                                                    {page}
+                                                                                </button>
+                                                                            </li>
+                                                                        );
+                                                                    } else if (
+                                                                        page === trashPagination.contacts.current_page - 3 ||
+                                                                        page === trashPagination.contacts.current_page + 3
+                                                                    ) {
+                                                                        return (
+                                                                            <li key={page} className="page-item disabled">
+                                                                                <span className="page-link">...</span>
+                                                                            </li>
+                                                                        );
+                                                                    }
+                                                                    return null;
+                                                                })}
+                                                                <li className={`page-item ${trashPagination.contacts.current_page === trashPagination.contacts.last_page ? 'disabled' : ''}`}>
+                                                                    <button
+                                                                        className="page-link"
+                                                                        onClick={() => handleTrashPageChange('contacts', trashPagination.contacts.current_page + 1)}
+                                                                        disabled={inquiriesLoading}
+                                                                    >
+                                                                        <i className="bi bi-chevron-right"></i>
+                                                                    </button>
+                                                                </li>
+                                                            </ul>
+                                                        </nav>
+                                                    </div>
+                                                )}
+                                            </>
+                                        )}
+                                    </div>
+                                </div>
+
+                                <div className="modal-footer border-top px-4 py-3">
+                                    <div className="d-flex justify-content-between align-items-center w-100">
+                                        <div className="text-muted small">
+                                            <i className="bi bi-info-circle me-1"></i>
+                                            Le richieste nel cestino verranno eliminate definitivamente dopo 30 giorni
+                                        </div>
+                                        <div className="d-flex gap-2">
+                                            {inquiriesStats.villas.trashed > 0 && (
+                                                <button
+                                                    className="btn btn-sm btn-outline-danger"
+                                                    onClick={() => handleEmptyTrash('villa')}
+                                                    disabled={inquiriesLoading}
+                                                >
+                                                    <i className="bi bi-trash3 me-2"></i>
+                                                    Svuota Cestino Villette
+                                                </button>
+                                            )}
+                                            {inquiriesStats.contacts.trashed > 0 && (
+                                                <button
+                                                    className="btn btn-sm btn-outline-danger"
+                                                    onClick={() => handleEmptyTrash('contact')}
+                                                    disabled={inquiriesLoading}
+                                                >
+                                                    <i className="bi bi-trash3 me-2"></i>
+                                                    Svuota Cestino Contatti
+                                                </button>
+                                            )}
+                                            <button
+                                                type="button"
+                                                className="btn btn-secondary"
+                                                onClick={() => setShowInquiriesTrashModal(false)}
+                                                disabled={inquiriesLoading}
                                             >
                                                 Chiudi
                                             </button>
@@ -1844,8 +3048,8 @@ const DashboardAdmin = () => {
                     >
                         <i className="bi bi-envelope"></i>
                         {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Richieste</span>}
-                        {(!sidebarCollapsed || isSidebarMobileOpen) && inquiriesStats?.new > 0 && (
-                            <span className="badge badge-danger">{inquiriesStats.new}</span>
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && (inquiriesStats.villas.new + inquiriesStats.contacts.new) > 0 && (
+                            <span className="badge badge-danger ms-2">{inquiriesStats.villas.new + inquiriesStats.contacts.new}</span>
                         )}
                     </button>
 
@@ -2639,25 +3843,112 @@ const DashboardAdmin = () => {
                                     </div>
                                 </div>
 
+                                {/* Filtri Eventi */}
+                                <div className="card-body border-bottom">
+                                    <div className="row g-3">
+                                        <div className="col-md-3">
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Cerca titolo, descrizione..."
+                                                value={eventFilters.search}
+                                                onChange={(e) => handleEventFilterChange('search', e.target.value)}
+                                            />
+                                        </div>
+                                        <div className="col-md-2">
+                                            <select
+                                                className="form-select"
+                                                value={eventFilters.status}
+                                                onChange={(e) => handleEventFilterChange('status', e.target.value)}
+                                            >
+                                                <option value="">Tutti gli stati</option>
+                                                <option value="pubblicato">Pubblicato</option>
+                                                <option value="bozza">Bozza</option>
+                                                <option value="cancellato">Cancellato</option>
+                                                <option value="in_arrivo">In Arrivo</option>
+                                            </select>
+                                        </div>
+                                        <div className="col-md-2">
+                                            <select
+                                                className="form-select"
+                                                value={eventFilters.type}
+                                                onChange={(e) => handleEventFilterChange('type', e.target.value)}
+                                            >
+                                                <option value="">Tutti i tipi</option>
+                                                <option value="concerto">Concerto</option>
+                                                <option value="aperitivo">Aperitivo</option>
+                                                <option value="cena">Cena</option>
+                                                <option value="osservazione_stelle">Stelle in Vigna</option>
+                                                <option value="festa">Festa</option>
+                                                <option value="decorazioni">Decorazioni</option>
+                                                <option value="matrimonio">Matrimonio</option>
+                                                <option value="altro">Altro</option>
+                                            </select>
+                                        </div>
+                                        <div className="col-md-2">
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Location..."
+                                                value={eventFilters.location}
+                                                onChange={(e) => handleEventFilterChange('location', e.target.value)}
+                                            />
+                                        </div>
+                                        <div className="col-md-2">
+                                            <input
+                                                type="date"
+                                                className="form-control"
+                                                value={eventFilters.date_from}
+                                                onChange={(e) => handleEventFilterChange('date_from', e.target.value)}
+                                                placeholder="Da data"
+                                            />
+                                        </div>
+                                        <div className="col-md-1">
+                                            <button
+                                                className="btn btn-outline-secondary w-100"
+                                                onClick={resetEventFilters}
+                                                title="Reset filtri"
+                                            >
+                                                <i className="bi bi-arrow-clockwise"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div className="card-body p-0">
-                                    {events.length === 0 ? (
+                                    {paginatedEvents.length === 0 ? (
                                         <div className="text-center py-5 px-3">
                                             <div className="empty-state">
                                                 <div className="empty-state-icon">
                                                     <i className="bi bi-calendar-x"></i>
                                                 </div>
-                                                <h3 className="empty-state-title">Nessun evento creato</h3>
+                                                <h3 className="empty-state-title">
+                                                    {events.length === 0 ? "Nessun evento creato" : "Nessun evento trovato con i filtri selezionati"}
+                                                </h3>
                                                 <p className="empty-state-text text-muted">
-                                                    Inizia creando il tuo primo evento per il calendario
+                                                    {events.length === 0 
+                                                        ? "Inizia creando il tuo primo evento per il calendario"
+                                                        : "Prova a modificare i filtri di ricerca"}
                                                 </p>
-                                                <button 
-                                                    className="btn btn-primary btn-lg mt-3"
-                                                    onClick={() => handleOpenEventModal()}
-                                                    disabled={isLoading}
-                                                >
-                                                    <i className="bi bi-plus-circle me-2"></i>
-                                                    Crea il tuo primo evento
-                                                </button>
+                                                {events.length === 0 ? (
+                                                    <button 
+                                                        className="btn btn-primary btn-lg mt-3"
+                                                        onClick={() => handleOpenEventModal()}
+                                                        disabled={isLoading}
+                                                    >
+                                                        <i className="bi bi-plus-circle me-2"></i>
+                                                        Crea il tuo primo evento
+                                                    </button>
+                                                ) : (
+                                                    <button 
+                                                        className="btn btn-outline-primary mt-3"
+                                                        onClick={resetEventFilters}
+                                                        disabled={isLoading}
+                                                    >
+                                                        <i className="bi bi-x-circle me-2"></i>
+                                                        Cancella filtri
+                                                    </button>
+                                                )}
                                             </div>
                                         </div>
                                     ) : (
@@ -2670,197 +3961,232 @@ const DashboardAdmin = () => {
                                                             <th>Titolo</th>
                                                             <th>Data/Ora</th>
                                                             <th>Location</th>
+                                                            <th>Tipo</th>
                                                             <th width="100">Stato</th>
                                                             <th width="120" className="pe-3">Azioni</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        {events.map((event, index) => (
-                                                            <tr key={event.id} className={event.is_featured ? 'featured-row' : ''}>
-                                                                <td className="text-muted ps-3">{index + 1}</td>
-                                                                <td>
-                                                                    <div className="d-flex align-items-center">
-                                                                        {(() => {
-                                                                            const getImageUrl = (event) => {
-                                                                                if (event.image_url) {
-                                                                                    return event.image_url;
+                                                        {paginatedEvents.map((event, index) => {
+                                                            const globalIndex = (eventPagination.current_page - 1) * 10 + index + 1;
+                                                            return (
+                                                                <tr key={event.id} className={event.is_featured ? 'featured-row' : ''}>
+                                                                    <td className="text-muted ps-3">{globalIndex}</td>
+                                                                    <td>
+                                                                        <div className="d-flex align-items-center">
+                                                                            {(() => {
+                                                                                const getImageUrl = (event) => {
+                                                                                    if (event.image_url) {
+                                                                                        return event.image_url;
+                                                                                    }
+                                                                                    if (event.poster_url) {
+                                                                                        return event.poster_url;
+                                                                                    }
+                                                                                    return null;
+                                                                                };
+                                                                                
+                                                                                const imageUrl = getImageUrl(event);
+                                                                                
+                                                                                if (imageUrl) {
+                                                                                    return (
+                                                                                        <div className="event-image-container me-3">
+                                                                                            <img 
+                                                                                                src={imageUrl}
+                                                                                                alt={event.title}
+                                                                                                className="event-image"
+                                                                                                onError={(e) => {
+                                                                                                    e.target.onerror = null;
+                                                                                                    e.target.style.display = 'none';
+                                                                                                    e.target.parentElement.innerHTML = `
+                                                                                                        <div class="event-image-placeholder">
+                                                                                                            <i class="bi bi-calendar-event"></i>
+                                                                                                        </div>
+                                                                                                    `;
+                                                                                                }}
+                                                                                            />
+                                                                                        </div>
+                                                                                    );
                                                                                 }
-                                                                                if (event.poster_url) {
-                                                                                    return event.poster_url;
-                                                                                }
-                                                                                return null;
-                                                                            };
-                                                                            
-                                                                            const imageUrl = getImageUrl(event);
-                                                                            
-                                                                            if (imageUrl) {
+                                                                                
                                                                                 return (
-                                                                                    <div className="event-image-container me-3">
-                                                                                        <img 
-                                                                                            src={imageUrl}
-                                                                                            alt={event.title}
-                                                                                            className="event-image"
-                                                                                            onError={(e) => {
-                                                                                                e.target.onerror = null;
-                                                                                                e.target.style.display = 'none';
-                                                                                                e.target.parentElement.innerHTML = `
-                                                                                                    <div class="event-image-placeholder">
-                                                                                                        <i class="bi bi-calendar-event"></i>
-                                                                                                    </div>
-                                                                                                `;
-                                                                                            }}
-                                                                                        />
+                                                                                    <div className="event-image-placeholder me-3">
+                                                                                        <i className="bi bi-calendar-event"></i>
                                                                                     </div>
                                                                                 );
-                                                                            }
+                                                                            })()}
                                                                             
-                                                                            return (
-                                                                                <div className="event-image-placeholder me-3">
-                                                                                    <i className="bi bi-calendar-event"></i>
-                                                                                </div>
-                                                                            );
-                                                                        })()}
-                                                                        
-                                                                        <div>
-                                                                            <h6 className="mb-0 fw-bold">{event.title}</h6>
-                                                                            <div className="event-meta text-muted">
-                                                                                <small>
-                                                                                    <i className="bi bi-tag me-1"></i>
-                                                                                    {event.type_label || event.type}
-                                                                                </small>
+                                                                            <div>
+                                                                                <h6 className="mb-0 fw-bold">{event.title}</h6>
                                                                                 {event.is_featured && (
-                                                                                    <span className="badge bg-danger ms-2">
+                                                                                    <span className="badge bg-danger mt-1">
                                                                                         <i className="bi bi-star-fill"></i> In evidenza
                                                                                     </span>
                                                                                 )}
                                                                             </div>
                                                                         </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div className="event-datetime">
-                                                                        <div className="fw-medium">
-                                                                            {formatEventDate(event.date)}
+                                                                    </td>
+                                                                    <td>
+                                                                        <div className="event-datetime">
+                                                                            <div className="fw-medium small">
+                                                                                {formatEventDate(event.date)}
+                                                                            </div>
+                                                                            <small className="text-muted">
+                                                                                <i className="bi bi-clock me-1"></i>
+                                                                                {formatEventTime(event.time)}
+                                                                            </small>
                                                                         </div>
-                                                                        <small className="text-muted">
-                                                                            <i className="bi bi-clock me-1"></i>
-                                                                            {formatEventTime(event.time)}
-                                                                        </small>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div className="location">
-                                                                        <small>
-                                                                            <i className="bi bi-geo-alt me-1"></i>
-                                                                            {event.location}
-                                                                        </small>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <span className={`badge ${
-                                                                        event.status === 'pubblicato' ? 'bg-success' :
-                                                                        event.status === 'bozza' ? 'bg-warning text-dark' :
-                                                                        event.status === 'cancellato' ? 'bg-danger' :
-                                                                        'bg-secondary'
-                                                                    }`}>
-                                                                        {event.status_label || 
-                                                                        (event.status === 'pubblicato' ? 'Pubblicato' :
-                                                                        event.status === 'bozza' ? 'Bozza' :
-                                                                        event.status === 'cancellato' ? 'Cancellato' : event.status)}
-                                                                    </span>
-                                                                </td>
-                                                                <td className="pe-3">
-                                                                    <div className="d-flex gap-1">
-                                                                        <button
-                                                                            className="btn btn-sm btn-outline-primary"
-                                                                            onClick={() => handleOpenEventModal(event)}
-                                                                            disabled={isLoading}
-                                                                            title="Modifica"
-                                                                        >
-                                                                            <i className="bi bi-pencil"></i>
-                                                                        </button>
-                                                                        <button
-                                                                            className="btn btn-sm btn-info"
-                                                                            onClick={() => {
-                                                                                toast.info(
-                                                                                    <div className="p-2">
-                                                                                        <h6 className="fw-bold">{event.title}</h6>
-                                                                                        <p className="mb-1">{event.description}</p>
-                                                                                        <small className="text-muted">
-                                                                                            <i className="bi bi-geo-alt me-1"></i>
-                                                                                            {event.location}
-                                                                                        </small>
-                                                                                        <br />
-                                                                                        <small className="text-muted">
-                                                                                            <i className="bi bi-calendar me-1"></i>
-                                                                                            {formatEventDate(event.date)} alle {formatEventTime(event.time)}
-                                                                                        </small>
-                                                                                        <br />
-                                                                                        <small className="text-muted">
-                                                                                            <i className="bi bi-people me-1"></i>
-                                                                                            {event.max_attendees} partecipanti max
-                                                                                        </small>
-                                                                                        {event.price > 0 && (
-                                                                                            <>
-                                                                                                <br />
-                                                                                                <small className="text-muted">
-                                                                                                    <i className="bi bi-currency-euro me-1"></i>
-                                                                                                    {Number(event.price || 0).toFixed(2)} €
-                                                                                                </small>
-                                                                                            </>
-                                                                                        )}
-                                                                                    </div>,
-                                                                                    { 
-                                                                                        position: "top-right", 
-                                                                                        autoClose: 5000,
-                                                                                    }
-                                                                                );
-                                                                            }}
-                                                                            disabled={isLoading}
-                                                                            title="Vista rapida"
-                                                                        >
-                                                                            <i className="bi bi-eye"></i>
-                                                                        </button>
-                                                                        <button
-                                                                            className="btn btn-sm btn-outline-danger"
-                                                                            onClick={() => handleDeleteEvent(event)}
-                                                                            disabled={isLoading}
-                                                                            title="Elimina"
-                                                                        >
-                                                                            <i className="bi bi-trash"></i>
-                                                                        </button>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
-                                                        ))}
+                                                                    </td>
+                                                                    <td>
+                                                                        <div className="location">
+                                                                            <small>
+                                                                                <i className="bi bi-geo-alt me-1"></i>
+                                                                                {event.location}
+                                                                            </small>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        {getEventTypeBadge(event.type)}
+                                                                    </td>
+                                                                    <td>
+                                                                        {getEventStatusBadge(event.status)}
+                                                                    </td>
+                                                                    <td className="pe-3">
+                                                                        <div className="d-flex gap-1">
+                                                                            <button
+                                                                                className="btn btn-sm btn-outline-primary"
+                                                                                onClick={() => handleOpenEventModal(event)}
+                                                                                disabled={isLoading}
+                                                                                title="Modifica"
+                                                                            >
+                                                                                <i className="bi bi-pencil"></i>
+                                                                            </button>
+                                                                            <button
+                                                                                className="btn btn-sm btn-info"
+                                                                                onClick={() => {
+                                                                                    toast.info(
+                                                                                        <div className="p-2">
+                                                                                            <h6 className="fw-bold">{event.title}</h6>
+                                                                                            <p className="mb-1">{event.description}</p>
+                                                                                            <small className="text-muted">
+                                                                                                <i className="bi bi-geo-alt me-1"></i>
+                                                                                                {event.location}
+                                                                                            </small>
+                                                                                            <br />
+                                                                                            <small className="text-muted">
+                                                                                                <i className="bi bi-calendar me-1"></i>
+                                                                                                {formatEventDate(event.date)} alle {formatEventTime(event.time)}
+                                                                                            </small>
+                                                                                            <br />
+                                                                                            <small className="text-muted">
+                                                                                                <i className="bi bi-people me-1"></i>
+                                                                                                {event.max_attendees} partecipanti max
+                                                                                            </small>
+                                                                                            {event.price > 0 && (
+                                                                                                <>
+                                                                                                    <br />
+                                                                                                    <small className="text-muted">
+                                                                                                        <i className="bi bi-currency-euro me-1"></i>
+                                                                                                        {Number(event.price || 0).toFixed(2)} €
+                                                                                                    </small>
+                                                                                                </>
+                                                                                            )}
+                                                                                        </div>,
+                                                                                        { 
+                                                                                            position: "top-right", 
+                                                                                            autoClose: 5000,
+                                                                                        }
+                                                                                    );
+                                                                                }}
+                                                                                disabled={isLoading}
+                                                                                title="Vista rapida"
+                                                                            >
+                                                                                <i className="bi bi-eye"></i>
+                                                                            </button>
+                                                                            <button
+                                                                                className="btn btn-sm btn-outline-danger"
+                                                                                onClick={() => handleDeleteEvent(event)}
+                                                                                disabled={isLoading}
+                                                                                title="Elimina"
+                                                                            >
+                                                                                <i className="bi bi-trash"></i>
+                                                                            </button>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            );
+                                                        })}
                                                     </tbody>
                                                 </table>
                                             </div>
                                             
-                                            <div className="card-footer bg-white border-0 py-3 px-4">
-                                                <div className="d-flex flex-column flex-md-row justify-content-between align-items-center">
-                                                    <div className="mb-2 mb-md-0">
-                                                        <small className="text-muted">
-                                                            <i className="bi bi-info-circle me-1"></i>
-                                                            Mostrando {events.length} eventi
-                                                        </small>
-                                                    </div>
-                                                    <div className="d-flex gap-2 flex-wrap justify-content-center">
-                                                        <span className="badge bg-light text-dark border">
-                                                            <i className="bi bi-calendar me-1"></i>
-                                                            Totale: {events.length}
-                                                        </span>
-                                                        <span className="badge bg-success">
-                                                            <i className="bi bi-check-circle me-1"></i>
-                                                            Pubblicati: {events.filter(e => e.status === 'pubblicato').length}
-                                                        </span>
-                                                        <span className="badge bg-warning text-dark">
-                                                            <i className="bi bi-pencil me-1"></i>
-                                                            Bozze: {events.filter(e => e.status === 'bozza').length}
-                                                        </span>
+                                            {/* Paginazione Eventi */}
+                                            {eventPagination.last_page > 1 && (
+                                                <div className="card-footer bg-white border-0 py-3 px-4">
+                                                    <div className="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                                                        <div className="mb-2 mb-md-0">
+                                                            <small className="text-muted">
+                                                                <i className="bi bi-info-circle me-1"></i>
+                                                                Mostrando {paginatedEvents.length} di {eventPagination.total} eventi 
+                                                                (pagina {eventPagination.current_page} di {eventPagination.last_page})
+                                                            </small>
+                                                        </div>
+                                                        <nav aria-label="Paginazione eventi">
+                                                            <ul className="pagination mb-0">
+                                                                <li className={`page-item ${eventPagination.current_page === 1 ? 'disabled' : ''}`}>
+                                                                    <button
+                                                                        className="page-link"
+                                                                        onClick={() => handleEventPageChange(eventPagination.current_page - 1)}
+                                                                        disabled={isLoading}
+                                                                    >
+                                                                        <i className="bi bi-chevron-left"></i>
+                                                                    </button>
+                                                                </li>
+                                                                
+                                                                {[...Array(eventPagination.last_page)].map((_, i) => {
+                                                                    const page = i + 1;
+                                                                    if (
+                                                                        page === 1 ||
+                                                                        page === eventPagination.last_page ||
+                                                                        (page >= eventPagination.current_page - 2 && page <= eventPagination.current_page + 2)
+                                                                    ) {
+                                                                        return (
+                                                                            <li key={page} className={`page-item ${eventPagination.current_page === page ? 'active' : ''}`}>
+                                                                                <button
+                                                                                    className="page-link"
+                                                                                    onClick={() => handleEventPageChange(page)}
+                                                                                    disabled={isLoading}
+                                                                                >
+                                                                                    {page}
+                                                                                </button>
+                                                                            </li>
+                                                                        );
+                                                                    } else if (
+                                                                        page === eventPagination.current_page - 3 ||
+                                                                        page === eventPagination.current_page + 3
+                                                                    ) {
+                                                                        return (
+                                                                            <li key={page} className="page-item disabled">
+                                                                                <span className="page-link">...</span>
+                                                                            </li>
+                                                                        );
+                                                                    }
+                                                                    return null;
+                                                                })}
+                                                                
+                                                                <li className={`page-item ${eventPagination.current_page === eventPagination.last_page ? 'disabled' : ''}`}>
+                                                                    <button
+                                                                        className="page-link"
+                                                                        onClick={() => handleEventPageChange(eventPagination.current_page + 1)}
+                                                                        disabled={isLoading}
+                                                                    >
+                                                                        <i className="bi bi-chevron-right"></i>
+                                                                    </button>
+                                                                </li>
+                                                            </ul>
+                                                        </nav>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            )}
                                         </>
                                     )}
                                 </div>
@@ -3305,7 +4631,11 @@ const DashboardAdmin = () => {
                                                                     {deletedEvents.length > 0 && (
                                                                         <button
                                                                             className="btn btn-sm btn-outline-danger"
-                                                                            onClick={handleEmptyTrash}
+                                                                            onClick={() => {
+                                                                                if (window.confirm('Sei sicuro di voler svuotare il cestino degli eventi?')) {
+                                                                                    deletedEvents.forEach(event => handlePermanentDelete(event.id));
+                                                                                }
+                                                                            }}
                                                                             disabled={isLoading}
                                                                         >
                                                                             <i className="bi bi-trash3 me-2"></i>
@@ -3336,46 +4666,142 @@ const DashboardAdmin = () => {
                         </>
                     )}
 
-                    {/* Inquiries Tab - RICHIESTE VILLETTE */}
+                    {/* Inquiries Tab - RICHIESTE VILLETTE E CONTATTI */}
                     {activeTab === "inquiries" && (
-                        <div className="villa-inquiries-tab">
-                            {/* Statistiche */}
-                            <div className="row mb-4">
-                                <div className="col-md-3 col-6 mb-3">
-                                    <div className="card bg-primary text-white">
-                                        <div className="card-body">
-                                            <h5 className="card-title">Totale Richieste</h5>
-                                            <h2 className="mb-0">{inquiriesStats.total || 0}</h2>
-                                        </div>
+                        <div className="inquiries-tab">
+                            {/* Header con cestino e filtro tipo */}
+                            <div className="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+                                <h2 className="h4 mb-0">Gestione Richieste</h2>
+                                <div className="d-flex flex-wrap gap-2">
+                                    {/* Filtro Tipo Richiesta - Radio buttons style */}
+                                    <div className="btn-group" role="group">
+                                        <button
+                                            type="button"
+                                            className={`btn ${inquiryType === 'villas' ? 'btn-primary' : 'btn-outline-primary'}`}
+                                            onClick={() => {
+                                                setInquiryType('villas');
+                                                setInquiriesPagination({}); // Reset paginazione
+                                            }}
+                                            disabled={isLoading}
+                                        >
+                                            <i className="bi bi-house me-2"></i>
+                                            Villette
+                                            <span className="badge bg-light text-dark ms-2">
+                                                {inquiriesStats.villas.total}
+                                            </span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            className={`btn ${inquiryType === 'contacts' ? 'btn-primary' : 'btn-outline-primary'}`}
+                                            onClick={() => {
+                                                setInquiryType('contacts');
+                                                setInquiriesPagination({}); // Reset paginazione
+                                            }}
+                                            disabled={isLoading}
+                                        >
+                                            <i className="bi bi-envelope me-2"></i>
+                                            Contatti
+                                            <span className="badge bg-light text-dark ms-2">
+                                                {inquiriesStats.contacts.total}
+                                            </span>
+                                        </button>
                                     </div>
-                                </div>
-                                <div className="col-md-3 col-6 mb-3">
-                                    <div className="card bg-warning text-dark">
-                                        <div className="card-body">
-                                            <h5 className="card-title">Nuove</h5>
-                                            <h2 className="mb-0">{inquiriesStats.new || 0}</h2>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-md-3 col-6 mb-3">
-                                    <div className="card bg-success text-white">
-                                        <div className="card-body">
-                                            <h5 className="card-title">Risposte</h5>
-                                            <h2 className="mb-0">{inquiriesStats.replied || 0}</h2>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-md-3 col-6 mb-3">
-                                    <div className="card bg-info text-white">
-                                        <div className="card-body">
-                                            <h5 className="card-title">Lette</h5>
-                                            <h2 className="mb-0">{inquiriesStats.read || 0}</h2>
-                                        </div>
-                                    </div>
+
+                                    <button 
+                                        className="btn btn-outline-secondary"
+                                        onClick={() => setShowInquiriesTrashModal(true)}
+                                        disabled={inquiriesLoading || (inquiriesStats.villas.trashed + inquiriesStats.contacts.trashed) === 0}
+                                        title="Cestino richieste"
+                                    >
+                                        <i className="bi bi-trash me-2"></i>
+                                        Cestino
+                                        {(inquiriesStats.villas.trashed + inquiriesStats.contacts.trashed) > 0 && (
+                                            <span className="badge bg-danger ms-2">
+                                                {inquiriesStats.villas.trashed + inquiriesStats.contacts.trashed}
+                                            </span>
+                                        )}
+                                    </button>
                                 </div>
                             </div>
 
-                            {/* Filtri */}
+                            {/* Statistiche condizionali in base al tipo selezionato */}
+                            <div className="row mb-4">
+                                {inquiryType === 'villas' ? (
+                                    // Statistiche Villette
+                                    <>
+                                        <div className="col-md-3 col-6 mb-3">
+                                            <div className="card bg-primary text-white">
+                                                <div className="card-body">
+                                                    <h5 className="card-title">Totale Villette</h5>
+                                                    <h2 className="mb-0">{inquiriesStats.villas.total}</h2>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-3 col-6 mb-3">
+                                            <div className="card bg-warning text-dark">
+                                                <div className="card-body">
+                                                    <h5 className="card-title">Nuove</h5>
+                                                    <h2 className="mb-0">{inquiriesStats.villas.new}</h2>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-3 col-6 mb-3">
+                                            <div className="card bg-success text-white">
+                                                <div className="card-body">
+                                                    <h5 className="card-title">Risposte</h5>
+                                                    <h2 className="mb-0">{inquiriesStats.villas.replied}</h2>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-3 col-6 mb-3">
+                                            <div className="card bg-info text-white">
+                                                <div className="card-body">
+                                                    <h5 className="card-title">Lette</h5>
+                                                    <h2 className="mb-0">{inquiriesStats.villas.read}</h2>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </>
+                                ) : (
+                                    // Statistiche Contatti
+                                    <>
+                                        <div className="col-md-3 col-6 mb-3">
+                                            <div className="card bg-primary text-white">
+                                                <div className="card-body">
+                                                    <h5 className="card-title">Totale Contatti</h5>
+                                                    <h2 className="mb-0">{inquiriesStats.contacts.total}</h2>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-3 col-6 mb-3">
+                                            <div className="card bg-warning text-dark">
+                                                <div className="card-body">
+                                                    <h5 className="card-title">Nuove</h5>
+                                                    <h2 className="mb-0">{inquiriesStats.contacts.new}</h2>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-3 col-6 mb-3">
+                                            <div className="card bg-success text-white">
+                                                <div className="card-body">
+                                                    <h5 className="card-title">Risposte</h5>
+                                                    <h2 className="mb-0">{inquiriesStats.contacts.replied}</h2>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="col-md-3 col-6 mb-3">
+                                            <div className="card bg-info text-white">
+                                                <div className="card-body">
+                                                    <h5 className="card-title">Lette</h5>
+                                                    <h2 className="mb-0">{inquiriesStats.contacts.read}</h2>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </>
+                                )}
+                            </div>
+
+                            {/* Filtri - dinamici in base al tipo selezionato */}
                             <div className="card mb-4">
                                 <div className="card-body">
                                     <div className="row g-3">
@@ -3401,20 +4827,44 @@ const DashboardAdmin = () => {
                                                 <option value="archived">Archiviate</option>
                                             </select>
                                         </div>
-                                        <div className="col-md-2">
-                                            <select
-                                                className="form-select"
-                                                value={inquiryFilters.villa}
-                                                onChange={(e) => handleInquiryFilterChange('villa', e.target.value)}
-                                            >
-                                                <option value="">Tutte le villette</option>
-                                                <option value="malvasia">Malvasia</option>
-                                                <option value="negroamaro">Negroamaro</option>
-                                                <option value="primitivo">Primitivo</option>
-                                                <option value="minutolo">Minutolo</option>
-                                                <option value="verdeca">Verdeca</option>
-                                            </select>
-                                        </div>
+                                        
+                                        {/* Filtri specifici per tipo */}
+                                        {inquiryType === 'villas' && (
+                                            <div className="col-md-2">
+                                                <select
+                                                    className="form-select"
+                                                    value={inquiryFilters.villa}
+                                                    onChange={(e) => handleInquiryFilterChange('villa', e.target.value)}
+                                                >
+                                                    <option value="">Tutte le villette</option>
+                                                    <option value="malvasia">Malvasia</option>
+                                                    <option value="negroamaro">Negroamaro</option>
+                                                    <option value="primitivo">Primitivo</option>
+                                                    <option value="minutolo">Minutolo</option>
+                                                    <option value="verdeca">Verdeca</option>
+                                                </select>
+                                            </div>
+                                        )}
+                                        
+                                        {inquiryType === 'contacts' && (
+                                            <div className="col-md-2">
+                                                <select
+                                                    className="form-select"
+                                                    value={inquiryFilters.department}
+                                                    onChange={(e) => handleInquiryFilterChange('department', e.target.value)}
+                                                >
+                                                    <option value="">Tutti i dipartimenti</option>
+                                                    <option value="info">Info Generali</option>
+                                                    <option value="reservations">Prenotazioni</option>
+                                                    <option value="restaurant">Ristorante & Bar</option>
+                                                    <option value="spa">Resort & Spa</option>
+                                                    <option value="weddings">Matrimoni</option>
+                                                    <option value="events">Eventi</option>
+                                                    <option value="other">Altro</option>
+                                                </select>
+                                            </div>
+                                        )}
+                                        
                                         <div className="col-md-2">
                                             <input
                                                 type="date"
@@ -3436,13 +4886,7 @@ const DashboardAdmin = () => {
                                         <div className="col-md-1">
                                             <button
                                                 className="btn btn-outline-secondary w-100"
-                                                onClick={() => setInquiryFilters({
-                                                    search: '',
-                                                    status: '',
-                                                    villa: '',
-                                                    date_from: '',
-                                                    date_to: ''
-                                                })}
+                                                onClick={resetInquiryFilters}
                                                 title="Reset filtri"
                                             >
                                                 <i className="bi bi-arrow-clockwise"></i>
@@ -3452,176 +4896,441 @@ const DashboardAdmin = () => {
                                 </div>
                             </div>
 
-                            {/* Tabella Richieste */}
-                            <div className="card">
-                                <div className="card-header d-flex justify-content-between align-items-center">
-                                    <h5 className="mb-0">
-                                        Richieste Villette ({inquiriesPagination.total || 0})
-                                    </h5>
-                                </div>
-                                <div className="card-body p-0">
-                                    {villaInquiries.length === 0 ? (
-                                        <div className="text-center py-5">
-                                            <i className="bi bi-envelope display-4 text-muted mb-3"></i>
-                                            <p className="text-muted mb-0">
-                                                {inquiryFilters.search || inquiryFilters.status || inquiryFilters.villa 
-                                                    ? "Nessuna richiesta trovata con i filtri selezionati" 
-                                                    : "Nessuna richiesta ricevuta"}
-                                            </p>
-                                        </div>
-                                    ) : (
-                                        <div className="table-responsive">
-                                            <table className="table table-hover align-middle mb-0">
-                                                <thead className="table-light">
-                                                    <tr>
-                                                        <th width="50">#</th>
-                                                        <th>Richiedente</th>
-                                                        <th>Villetta</th>
-                                                        <th>Periodo</th>
-                                                        <th>Data Richiesta</th>
-                                                        <th>Stato</th>
-                                                        <th width="120">Azioni</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {villaInquiries.map((inquiry, index) => (
-                                                        <tr key={inquiry.id} className={inquiry.status === 'new' ? 'table-warning' : ''}>
-                                                            <td className="text-muted">#{inquiry.id}</td>
-                                                            <td>
-                                                                <div>
-                                                                    <div className="fw-medium">{inquiry.name} {inquiry.surname}</div>
-                                                                    <small className="text-muted">{inquiry.email}</small>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                {getVillaBadge(inquiry.villa_slug)}
-                                                            </td>
-                                                            <td>
-                                                                {inquiry.checkin_date ? (
+                            {/* Tabella condizionale in base al tipo selezionato */}
+                            {inquiryType === 'villas' && (
+                                <div className="card">
+                                    <div className="card-header bg-light">
+                                        <h5 className="mb-0">
+                                            <i className="bi bi-house me-2"></i>
+                                            Richieste Villette ({inquiriesPagination.total || villaInquiries.length})
+                                        </h5>
+                                    </div>
+                                    <div className="card-body p-0">
+                                        {villaInquiries.length === 0 ? (
+                                            <div className="text-center py-4">
+                                                <i className="bi bi-house display-4 text-muted mb-3"></i>
+                                                <p className="text-muted mb-0">Nessuna richiesta villetta trovata</p>
+                                            </div>
+                                        ) : (
+                                            <div className="table-responsive">
+                                                <table className="table table-hover align-middle mb-0">
+                                                    <thead className="table-light">
+                                                        <tr>
+                                                            <th width="50">#</th>
+                                                            <th>Richiedente</th>
+                                                            <th>Villetta</th>
+                                                            <th>Periodo</th>
+                                                            <th>Data Richiesta</th>
+                                                            <th>Stato</th>
+                                                            <th width="180" className="text-end pe-3">Azioni</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {villaInquiries.map((inquiry, index) => (
+                                                            <tr key={`villa-${inquiry.id}`} className={inquiry.status === 'new' ? 'table-warning' : ''}>
+                                                                <td className="text-muted">#{inquiry.id}</td>
+                                                                <td>
                                                                     <div>
-                                                                        <small className="d-block">
-                                                                            {new Date(inquiry.checkin_date).toLocaleDateString('it-IT')}
-                                                                        </small>
-                                                                        {inquiry.checkout_date && (
-                                                                            <small className="text-muted">
-                                                                                → {new Date(inquiry.checkout_date).toLocaleDateString('it-IT')}
-                                                                            </small>
+                                                                        <div className="fw-medium">{inquiry.name} {inquiry.surname}</div>
+                                                                        <small className="text-muted">{inquiry.email}</small>
+                                                                        {inquiry.phone && (
+                                                                            <small className="text-muted d-block">{inquiry.phone}</small>
                                                                         )}
                                                                     </div>
-                                                                ) : (
-                                                                    <span className="text-muted">Non specificato</span>
-                                                                )}
-                                                            </td>
-                                                            <td>
-                                                                <div>
-                                                                    <small className="d-block">
-                                                                        {inquiry.created_at ? new Date(inquiry.created_at).toLocaleDateString('it-IT') : ''}
-                                                                    </small>
-                                                                    <small className="text-muted">
-                                                                        {inquiry.created_at ? new Date(inquiry.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : ''}
-                                                                    </small>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                {getStatusBadge(inquiry.status)}
-                                                            </td>
-                                                            <td>
-                                                                <div className="d-flex gap-1">
+                                                                </td>
+                                                                <td>
+                                                                    {getVillaBadge(inquiry.villa_slug)}
+                                                                </td>
+                                                                <td>
+                                                                    {inquiry.checkin_date ? (
+                                                                        <div>
+                                                                            <small className="d-block fw-medium">
+                                                                                {formatDate(inquiry.checkin_date) || inquiry.checkin_date}
+                                                                            </small>
+                                                                            {inquiry.checkout_date && (
+                                                                                <small className="text-muted d-block">
+                                                                                    <i className="bi bi-arrow-right me-1"></i>
+                                                                                    {formatDate(inquiry.checkout_date) || inquiry.checkout_date}
+                                                                                </small>
+                                                                            )}
+                                                                        </div>
+                                                                    ) : (
+                                                                        <span className="text-muted fst-italic">Non specificato</span>
+                                                                    )}
+                                                                </td>
+                                                                <td>
+                                                                    <div>
+                                                                        <small className="d-block">
+                                                                            {inquiry.created_at ? new Date(inquiry.created_at).toLocaleDateString('it-IT') : ''}
+                                                                        </small>
+                                                                        <small className="text-muted">
+                                                                            {inquiry.created_at ? new Date(inquiry.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : ''}
+                                                                        </small>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    {getStatusBadge(inquiry.status)}
+                                                                </td>
+                                                                <td className="text-end pe-3">
+                                                                    <div className="d-flex gap-1 justify-content-end">
+                                                                        <button
+                                                                            className="btn btn-sm btn-outline-primary"
+                                                                            onClick={() => viewInquiryDetails(inquiry.id, 'villa')}
+                                                                            disabled={inquiriesLoading}
+                                                                            title="Dettagli"
+                                                                        >
+                                                                            <i className="bi bi-eye"></i>
+                                                                        </button>
+                                                                        <div className="dropdown">
+                                                                            <button
+                                                                                className="btn btn-sm btn-outline-secondary dropdown-toggle"
+                                                                                type="button"
+                                                                                data-bs-toggle="dropdown"
+                                                                                disabled={inquiriesLoading}
+                                                                            >
+                                                                                <i className="bi bi-pencil"></i>
+                                                                            </button>
+                                                                            <ul className="dropdown-menu dropdown-menu-end">
+                                                                                <li>
+                                                                                    <button 
+                                                                                        className="dropdown-item" 
+                                                                                        onClick={() => handleInquiryStatusChange(inquiry.id, 'new', 'villa')}
+                                                                                    >
+                                                                                        <span className="badge bg-primary me-2">●</span>
+                                                                                        Nuova
+                                                                                    </button>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <button 
+                                                                                        className="dropdown-item" 
+                                                                                        onClick={() => handleInquiryStatusChange(inquiry.id, 'read', 'villa')}
+                                                                                    >
+                                                                                        <span className="badge bg-info me-2">●</span>
+                                                                                        Letta
+                                                                                    </button>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <button 
+                                                                                        className="dropdown-item" 
+                                                                                        onClick={() => handleInquiryStatusChange(inquiry.id, 'replied', 'villa')}
+                                                                                    >
+                                                                                        <span className="badge bg-success me-2">●</span>
+                                                                                        Risposta Inviata
+                                                                                    </button>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <button 
+                                                                                        className="dropdown-item" 
+                                                                                        onClick={() => handleInquiryStatusChange(inquiry.id, 'archived', 'villa')}
+                                                                                    >
+                                                                                        <span className="badge bg-secondary me-2">●</span>
+                                                                                        Archiviata
+                                                                                    </button>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </div>
+                                                                        <a
+                                                                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(inquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta per la Villetta ${inquiry.villa_name}`)}&body=${encodeURIComponent(`Ciao ${inquiry.name} ${inquiry.surname},\n\nGrazie per la tua richiesta di informazioni per la Villetta ${inquiry.villa_name}.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
+                                                                            className="btn btn-sm btn-success"
+                                                                            target="_blank"
+                                                                            rel="noopener noreferrer"
+                                                                            title="Rispondi via Email"
+                                                                        >
+                                                                            <i className="bi bi-reply"></i>
+                                                                        </a>
+                                                                        <button
+                                                                            className="btn btn-sm btn-outline-danger"
+                                                                            onClick={() => handleInquiryDelete(inquiry.id, 'villa')}
+                                                                            disabled={inquiriesLoading}
+                                                                            title="Sposta nel cestino"
+                                                                        >
+                                                                            <i className="bi bi-trash"></i>
+                                                                        </button>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        )}
+                                    </div>
+                                    
+                                    {/* Paginazione per villette */}
+                                    {inquiryType === 'villas' && inquiriesPagination.last_page > 1 && (
+                                        <div className="card-footer">
+                                            <nav aria-label="Paginazione villette">
+                                                <ul className="pagination justify-content-center mb-0">
+                                                    <li className={`page-item ${inquiriesPagination.current_page === 1 ? 'disabled' : ''}`}>
+                                                        <button
+                                                            className="page-link"
+                                                            onClick={() => loadVillaInquiries(inquiriesPagination.current_page - 1)}
+                                                            disabled={inquiriesLoading || inquiriesPagination.current_page === 1}
+                                                        >
+                                                            <i className="bi bi-chevron-left"></i>
+                                                        </button>
+                                                    </li>
+                                                    
+                                                    {[...Array(inquiriesPagination.last_page)].map((_, i) => {
+                                                        const page = i + 1;
+                                                        if (
+                                                            page === 1 ||
+                                                            page === inquiriesPagination.last_page ||
+                                                            (page >= inquiriesPagination.current_page - 2 && page <= inquiriesPagination.current_page + 2)
+                                                        ) {
+                                                            return (
+                                                                <li key={page} className={`page-item ${inquiriesPagination.current_page === page ? 'active' : ''}`}>
                                                                     <button
-                                                                        className="btn btn-sm btn-outline-primary"
-                                                                        onClick={() => viewInquiryDetails(inquiry.id)}
+                                                                        className="page-link"
+                                                                        onClick={() => loadVillaInquiries(page)}
                                                                         disabled={inquiriesLoading}
-                                                                        title="Dettagli"
                                                                     >
-                                                                        <i className="bi bi-eye"></i>
+                                                                        {page}
                                                                     </button>
-                                                                    <a
-                                                                        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(inquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta per la Villetta ${inquiry.villa_name}`)}&body=${encodeURIComponent(`Ciao ${inquiry.name} ${inquiry.surname},\n\nGrazie per la tua richiesta di informazioni per la Villetta ${inquiry.villa_name}.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
-                                                                        className="btn btn-sm btn-success"
-                                                                        target="_blank"
-                                                                        rel="noopener noreferrer"
-                                                                        title="Rispondi via Email"
-                                                                    >
-                                                                        <i className="bi bi-reply"></i>
-                                                                    </a>
-                                                                    <button
-                                                                        className="btn btn-sm btn-outline-danger"
-                                                                        onClick={() => handleInquiryDelete(inquiry.id)}
-                                                                        disabled={inquiriesLoading}
-                                                                        title="Elimina"
-                                                                    >
-                                                                        <i className="bi bi-trash"></i>
-                                                                    </button>
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    ))}
-                                                </tbody>
-                                            </table>
+                                                                </li>
+                                                            );
+                                                        } else if (
+                                                            page === inquiriesPagination.current_page - 3 ||
+                                                            page === inquiriesPagination.current_page + 3
+                                                        ) {
+                                                            return (
+                                                                <li key={page} className="page-item disabled">
+                                                                    <span className="page-link">...</span>
+                                                                </li>
+                                                            );
+                                                        }
+                                                        return null;
+                                                    })}
+                                                    
+                                                    <li className={`page-item ${inquiriesPagination.current_page === inquiriesPagination.last_page ? 'disabled' : ''}`}>
+                                                        <button
+                                                            className="page-link"
+                                                            onClick={() => loadVillaInquiries(inquiriesPagination.current_page + 1)}
+                                                            disabled={inquiriesLoading || inquiriesPagination.current_page === inquiriesPagination.last_page}
+                                                        >
+                                                            <i className="bi bi-chevron-right"></i>
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </nav>
                                         </div>
                                     )}
                                 </div>
-                                
-                                {/* Paginazione */}
-                                {inquiriesPagination.last_page > 1 && (
-                                    <div className="card-footer">
-                                        <nav aria-label="Paginazione richieste">
-                                            <ul className="pagination justify-content-center mb-0">
-                                                <li className={`page-item ${inquiriesPagination.current_page === 1 ? 'disabled' : ''}`}>
-                                                    <button
-                                                        className="page-link"
-                                                        onClick={() => loadVillaInquiries(inquiriesPagination.current_page - 1)}
-                                                        disabled={inquiriesLoading || inquiriesPagination.current_page === 1}
-                                                    >
-                                                        <i className="bi bi-chevron-left"></i>
-                                                    </button>
-                                                </li>
-                                                
-                                                {[...Array(inquiriesPagination.last_page)].map((_, i) => {
-                                                    const page = i + 1;
-                                                    if (
-                                                        page === 1 ||
-                                                        page === inquiriesPagination.last_page ||
-                                                        (page >= inquiriesPagination.current_page - 2 && page <= inquiriesPagination.current_page + 2)
-                                                    ) {
-                                                        return (
-                                                            <li key={page} className={`page-item ${inquiriesPagination.current_page === page ? 'active' : ''}`}>
-                                                                <button
-                                                                    className="page-link"
-                                                                    onClick={() => loadVillaInquiries(page)}
-                                                                    disabled={inquiriesLoading}
-                                                                >
-                                                                    {page}
-                                                                </button>
-                                                            </li>
-                                                        );
-                                                    } else if (
-                                                        page === inquiriesPagination.current_page - 3 ||
-                                                        page === inquiriesPagination.current_page + 3
-                                                    ) {
-                                                        return (
-                                                            <li key={page} className="page-item disabled">
-                                                                <span className="page-link">...</span>
-                                                            </li>
-                                                        );
-                                                    }
-                                                    return null;
-                                                })}
-                                                
-                                                <li className={`page-item ${inquiriesPagination.current_page === inquiriesPagination.last_page ? 'disabled' : ''}`}>
-                                                    <button
-                                                        className="page-link"
-                                                        onClick={() => loadVillaInquiries(inquiriesPagination.current_page + 1)}
-                                                        disabled={inquiriesLoading || inquiriesPagination.current_page === inquiriesPagination.last_page}
-                                                    >
-                                                        <i className="bi bi-chevron-right"></i>
-                                                    </button>
-                                                </li>
-                                            </ul>
-                                        </nav>
+                            )}
+
+                            {inquiryType === 'contacts' && (
+                                <div className="card">
+                                    <div className="card-header bg-light">
+                                        <h5 className="mb-0">
+                                            <i className="bi bi-envelope me-2"></i>
+                                            Richieste Contatti ({inquiriesPagination.total || contactInquiries.length})
+                                        </h5>
                                     </div>
-                                )}
-                            </div>
+                                    <div className="card-body p-0">
+                                        {contactInquiries.length === 0 ? (
+                                            <div className="text-center py-4">
+                                                <i className="bi bi-envelope display-4 text-muted mb-3"></i>
+                                                <p className="text-muted mb-0">Nessuna richiesta contatto trovata</p>
+                                            </div>
+                                        ) : (
+                                            <div className="table-responsive">
+                                                <table className="table table-hover align-middle mb-0">
+                                                    <thead className="table-light">
+                                                        <tr>
+                                                            <th width="50">#</th>
+                                                            <th>Richiedente</th>
+                                                            <th>Dipartimento</th>
+                                                            <th>Oggetto</th>
+                                                            <th>Data Richiesta</th>
+                                                            <th>Stato</th>
+                                                            <th width="180" className="text-end pe-3">Azioni</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {contactInquiries.map((inquiry, index) => (
+                                                            <tr key={`contact-${inquiry.id}`} className={inquiry.status === 'new' ? 'table-warning' : ''}>
+                                                                <td className="text-muted">#{inquiry.id}</td>
+                                                                <td>
+                                                                    <div>
+                                                                        <div className="fw-medium">{inquiry.name} {inquiry.surname}</div>
+                                                                        <small className="text-muted">{inquiry.email}</small>
+                                                                        {inquiry.phone && (
+                                                                            <small className="text-muted d-block">{inquiry.phone}</small>
+                                                                        )}
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    {getDepartmentBadge(inquiry.department)}
+                                                                </td>
+                                                                <td>
+                                                                    <div>
+                                                                        <div className="fw-medium text-truncate" style={{ maxWidth: '200px' }} title={inquiry.subject}>
+                                                                            {inquiry.subject}
+                                                                        </div>
+                                                                        <small className="text-muted text-truncate d-block" style={{ maxWidth: '200px' }} title={inquiry.message}>
+                                                                            {inquiry.message.substring(0, 50)}...
+                                                                        </small>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div>
+                                                                        <small className="d-block">
+                                                                            {inquiry.created_at ? new Date(inquiry.created_at).toLocaleDateString('it-IT') : ''}
+                                                                        </small>
+                                                                        <small className="text-muted">
+                                                                            {inquiry.created_at ? new Date(inquiry.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : ''}
+                                                                        </small>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    {getStatusBadge(inquiry.status)}
+                                                                </td>
+                                                                <td className="text-end pe-3">
+                                                                    <div className="d-flex gap-1 justify-content-end">
+                                                                        <button
+                                                                            className="btn btn-sm btn-outline-primary"
+                                                                            onClick={() => viewInquiryDetails(inquiry.id, 'contact')}
+                                                                            disabled={inquiriesLoading}
+                                                                            title="Dettagli"
+                                                                        >
+                                                                            <i className="bi bi-eye"></i>
+                                                                        </button>
+                                                                        <div className="dropdown">
+                                                                            <button
+                                                                                className="btn btn-sm btn-outline-secondary dropdown-toggle"
+                                                                                type="button"
+                                                                                data-bs-toggle="dropdown"
+                                                                                disabled={inquiriesLoading}
+                                                                            >
+                                                                                <i className="bi bi-pencil"></i>
+                                                                            </button>
+                                                                            <ul className="dropdown-menu dropdown-menu-end">
+                                                                                <li>
+                                                                                    <button 
+                                                                                        className="dropdown-item" 
+                                                                                        onClick={() => handleInquiryStatusChange(inquiry.id, 'new', 'contact')}
+                                                                                    >
+                                                                                        <span className="badge bg-primary me-2">●</span>
+                                                                                        Nuova
+                                                                                    </button>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <button 
+                                                                                        className="dropdown-item" 
+                                                                                        onClick={() => handleInquiryStatusChange(inquiry.id, 'read', 'contact')}
+                                                                                    >
+                                                                                        <span className="badge bg-info me-2">●</span>
+                                                                                        Letta
+                                                                                    </button>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <button 
+                                                                                        className="dropdown-item" 
+                                                                                        onClick={() => handleInquiryStatusChange(inquiry.id, 'replied', 'contact')}
+                                                                                    >
+                                                                                        <span className="badge bg-success me-2">●</span>
+                                                                                        Risposta Inviata
+                                                                                    </button>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <button 
+                                                                                        className="dropdown-item" 
+                                                                                        onClick={() => handleInquiryStatusChange(inquiry.id, 'archived', 'contact')}
+                                                                                    >
+                                                                                        <span className="badge bg-secondary me-2">●</span>
+                                                                                        Archiviata
+                                                                                    </button>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </div>
+                                                                        <a
+                                                                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(inquiry.email)}&su=${encodeURIComponent(`Risposta alla tua richiesta: ${inquiry.subject}`)}&body=${encodeURIComponent(`Ciao ${inquiry.name} ${inquiry.surname},\n\nGrazie per averci contattato.\n\n[Scrivi qui la tua risposta]\n\nCordiali saluti,\nIl team di ${settings.siteName}`)}`}
+                                                                            className="btn btn-sm btn-success"
+                                                                            target="_blank"
+                                                                            rel="noopener noreferrer"
+                                                                            title="Rispondi via Email"
+                                                                        >
+                                                                            <i className="bi bi-reply"></i>
+                                                                        </a>
+                                                                        <button
+                                                                            className="btn btn-sm btn-outline-danger"
+                                                                            onClick={() => handleInquiryDelete(inquiry.id, 'contact')}
+                                                                            disabled={inquiriesLoading}
+                                                                            title="Sposta nel cestino"
+                                                                        >
+                                                                            <i className="bi bi-trash"></i>
+                                                                        </button>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        )}
+                                    </div>
+                                    
+                                    {/* Paginazione per contatti */}
+                                    {inquiryType === 'contacts' && inquiriesPagination.last_page > 1 && (
+                                        <div className="card-footer">
+                                            <nav aria-label="Paginazione contatti">
+                                                <ul className="pagination justify-content-center mb-0">
+                                                    <li className={`page-item ${inquiriesPagination.current_page === 1 ? 'disabled' : ''}`}>
+                                                        <button
+                                                            className="page-link"
+                                                            onClick={() => loadContactInquiries(inquiriesPagination.current_page - 1)}
+                                                            disabled={inquiriesLoading || inquiriesPagination.current_page === 1}
+                                                        >
+                                                            <i className="bi bi-chevron-left"></i>
+                                                        </button>
+                                                    </li>
+                                                    
+                                                    {[...Array(inquiriesPagination.last_page)].map((_, i) => {
+                                                        const page = i + 1;
+                                                        if (
+                                                            page === 1 ||
+                                                            page === inquiriesPagination.last_page ||
+                                                            (page >= inquiriesPagination.current_page - 2 && page <= inquiriesPagination.current_page + 2)
+                                                        ) {
+                                                            return (
+                                                                <li key={page} className={`page-item ${inquiriesPagination.current_page === page ? 'active' : ''}`}>
+                                                                    <button
+                                                                        className="page-link"
+                                                                        onClick={() => loadContactInquiries(page)}
+                                                                        disabled={inquiriesLoading}
+                                                                    >
+                                                                        {page}
+                                                                    </button>
+                                                                </li>
+                                                            );
+                                                        } else if (
+                                                            page === inquiriesPagination.current_page - 3 ||
+                                                            page === inquiriesPagination.current_page + 3
+                                                        ) {
+                                                            return (
+                                                                <li key={page} className="page-item disabled">
+                                                                    <span className="page-link">...</span>
+                                                                </li>
+                                                            );
+                                                        }
+                                                        return null;
+                                                    })}
+                                                    
+                                                    <li className={`page-item ${inquiriesPagination.current_page === inquiriesPagination.last_page ? 'disabled' : ''}`}>
+                                                        <button
+                                                            className="page-link"
+                                                            onClick={() => loadContactInquiries(inquiriesPagination.current_page + 1)}
+                                                            disabled={inquiriesLoading || inquiriesPagination.current_page === inquiriesPagination.last_page}
+                                                        >
+                                                            <i className="bi bi-chevron-right"></i>
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </nav>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     )}
 

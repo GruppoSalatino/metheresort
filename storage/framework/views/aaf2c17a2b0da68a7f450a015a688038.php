@@ -1,15 +1,11 @@
 <!DOCTYPE html>
-<html lang="<?php echo e($locale ?? 'it'); ?>">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo e($translations['email_title']); ?> - Methe Resort</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Nuova Richiesta Contatto - Methe Resort</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* RESET MODERNO */
         * {
             margin: 0;
             padding: 0;
@@ -17,765 +13,385 @@
         }
         
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.5;
-            color: #1e293b;
-            background: #f1f5f9;
-            padding: 32px 20px;
-            margin: 0;
-            -webkit-font-smoothing: antialiased;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 20px;
         }
         
         .email-container {
-            max-width: 600px;
+            max-width: 650px;
             margin: 0 auto;
             background-color: #ffffff;
-            border-radius: 16px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
         }
         
-        /* HEADER MINIMALISTA */
         .email-header {
-            background: #0f2c33;
-            padding: 32px 32px 28px;
-            position: relative;
-        }
-        
-        .brand {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 24px;
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a8ca6 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid #8eb6b6;
         }
         
         .logo {
-            font-family: 'Cormorant Garamond', serif;
             font-size: 28px;
             font-weight: 700;
-            color: #d4af37;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
         }
         
-        .badge {
-            background: rgba(212, 175, 55, 0.12);
-            color: #d4af37;
-            padding: 6px 14px;
-            border-radius: 100px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-        }
-        
-        .title-section {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        
-        .title-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(212, 175, 55, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #d4af37;
-            font-size: 24px;
-        }
-        
-        .title-content h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 24px;
-            font-weight: 600;
-            color: white;
-            margin: 0 0 4px;
-            line-height: 1.2;
-        }
-        
-        .title-content p {
-            color: #94a3b8;
-            font-size: 13px;
-            margin: 0;
-        }
-        
-        /* CONTENUTO */
-        .email-content {
-            padding: 32px;
-        }
-        
-        /* INTRO */
-        .intro-card {
-            background: #f8fafc;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 32px;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            border-left: 3px solid #d4af37;
-        }
-        
-        .intro-card i {
-            color: #d4af37;
-            font-size: 18px;
-            margin-top: 2px;
-        }
-        
-        .intro-card p {
-            color: #475569;
+        .logo-subtitle {
             font-size: 14px;
-            line-height: 1.6;
-            margin: 0;
-            flex: 1;
+            opacity: 0.9;
+            font-weight: 300;
         }
         
-        /* CARD SECTIONS */
-        .card {
-            background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 24px;
-            transition: all 0.2s;
-        }
-        
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        
-        .card-header i {
-            width: 32px;
-            height: 32px;
-            background: #f1f5f9;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #0f2c33;
-            font-size: 16px;
-        }
-        
-        .card-header h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 20px;
+        .email-title {
+            font-size: 22px;
+            margin-top: 20px;
             font-weight: 600;
-            color: #0f2c33;
-            margin: 0;
         }
         
-        /* GRIGLIE */
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+        .email-content {
+            padding: 30px;
         }
         
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+        .intro-text {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.7;
         }
         
-        /* INFO ITEMS */
-        .info-item {
+        .info-section {
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid #2a8ca6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+        
+        .section-title {
+            color: #1a5f7a;
+            font-size: 18px;
+            margin-bottom: 15px;
             display: flex;
-            flex-direction: column;
-            gap: 6px;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .info-item {
+            margin-bottom: 8px;
         }
         
         .info-label {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 11px;
             font-weight: 600;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-        
-        .info-label i {
-            color: #d4af37;
-            font-size: 12px;
-            width: 14px;
+            color: #4a5568;
+            display: inline-block;
+            min-width: 120px;
         }
         
         .info-value {
-            font-size: 15px;
-            font-weight: 500;
-            color: #0f172a;
-            word-break: break-word;
+            color: #2d3748;
         }
         
-        .info-value strong {
-            font-weight: 700;
-            color: #0f2c33;
-        }
-        
-        /* SUBJECT TAG */
-        .subject-tag {
-            background: #f1f5f9;
-            padding: 6px 14px;
-            border-radius: 100px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #0f2c33;
+        .department-badge {
             display: inline-block;
-        }
-        
-        /* MESSAGE BOX */
-        .message-box {
-            background: #f8fafc;
-            border-radius: 10px;
-            padding: 20px;
-            margin-top: 8px;
-            font-size: 14px;
-            line-height: 1.7;
-            color: #334155;
-            border: 1px solid #e2e8f0;
-        }
-        
-        /* DEPARTMENT BADGE */
-        .dept-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #f1f5f9;
-            padding: 8px 18px;
-            border-radius: 100px;
-            font-size: 13px;
-            font-weight: 600;
-            color: #0f2c33;
-            margin-bottom: 8px;
-        }
-        
-        .dept-badge i {
-            color: #d4af37;
-        }
-        
-        /* CTA SECTION */
-        .cta-section {
-            background: #f8fafc;
-            border-radius: 12px;
-            padding: 24px;
-            margin: 32px 0 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-        
-        .cta-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .cta-info i {
-            color: #d4af37;
-            font-size: 20px;
-        }
-        
-        .cta-info span {
-            font-size: 13px;
-            color: #475569;
-        }
-        
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: #0f2c33;
+            background-color: #2a8ca6;
             color: white;
-            padding: 12px 28px;
-            border-radius: 100px;
-            text-decoration: none;
-            font-size: 14px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
             font-weight: 600;
-            letter-spacing: 0.3px;
-            transition: all 0.2s;
-            border: 1px solid transparent;
         }
         
-        .btn i {
-            color: #d4af37;
-            font-size: 14px;
+        .message-box {
+            background-color: #fff9f0;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            line-height: 1.7;
         }
         
-        .btn:hover {
-            background: #1a3f4a;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(15, 44, 51, 0.12);
+        .cta-container {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f0f9ff;
+            border-radius: 8px;
         }
         
-        /* META GRID */
+        .btn-admin {
+            display: inline-block;
+            background: linear-gradient(to right, #2a8ca6, #1a5f7a);
+            color: #ffffff;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(42, 140, 166, 0.2);
+        }
+        
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(42, 140, 166, 0.3);
+            background: linear-gradient(to right, #1a5f7a, #2a8ca6);
+        }
+        
+        .btn-admin i {
+            margin-right: 8px;
+        }
+        
+        .meta-info {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
         .meta-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
         }
         
         .meta-item {
-            background: #f8fafc;
-            border-radius: 10px;
-            padding: 14px 8px;
-            text-align: center;
-            border: 1px solid #e2e8f0;
-        }
-        
-        .meta-icon {
-            color: #d4af37;
-            font-size: 16px;
-            margin-bottom: 8px;
+            flex: 1;
+            min-width: 150px;
         }
         
         .meta-label {
-            font-size: 10px;
-            font-weight: 600;
-            color: #64748b;
+            font-size: 13px;
+            color: #718096;
             text-transform: uppercase;
-            letter-spacing: 0.4px;
-            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
         }
         
         .meta-value {
             font-size: 15px;
-            font-weight: 700;
-            color: #0f2c33;
-            font-family: 'Cormorant Garamond', serif;
-        }
-        
-        .status {
-            display: inline-block;
-            background: #d4af37;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 100px;
-            font-size: 11px;
+            color: #2d3748;
             font-weight: 600;
-            letter-spacing: 0.3px;
         }
         
-        /* FOOTER */
+        .priority-high {
+            color: #e53e3e;
+        }
+        
         .email-footer {
-            background: #f8fafc;
-            padding: 32px;
+            background-color: #1a202c;
+            color: #a0aec0;
+            padding: 25px;
             text-align: center;
-            border-top: 1px solid #e2e8f0;
+            font-size: 13px;
+            line-height: 1.5;
         }
         
-        .footer-logo {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 22px;
-            font-weight: 700;
-            color: #0f2c33;
-            margin-bottom: 16px;
+        .footer-links {
+            margin-top: 15px;
         }
         
-        .footer-details {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin: 16px 0;
-            font-size: 12px;
-            color: #475569;
-            flex-wrap: wrap;
+        .footer-links a {
+            color: #8eb6b6;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.2s;
         }
         
-        .footer-details i {
-            color: #d4af37;
-            margin-right: 6px;
-            width: 14px;
+        .footer-links a:hover {
+            color: #ffffff;
+            text-decoration: underline;
         }
         
         .copyright {
-            margin-top: 24px;
-            padding-top: 20px;
-            border-top: 1px solid #e2e8f0;
-            font-size: 11px;
-            color: #64748b;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #718096;
         }
         
-        .system-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: white;
-            padding: 6px 16px;
-            border-radius: 100px;
-            font-size: 11px;
-            color: #475569;
-            border: 1px solid #e2e8f0;
-            margin-top: 16px;
+        .highlight {
+            color: #2a8ca6;
+            font-weight: 600;
         }
         
-        .system-badge i {
-            color: #d4af37;
-        }
-        
-        /* RESPONSIVE */
-        @media (max-width: 500px) {
+        @media (max-width: 600px) {
+            .email-container {
+                border-radius: 0;
+            }
+            
             .email-content {
-                padding: 24px;
+                padding: 20px;
             }
             
-            .grid-2,
-            .grid-4,
-            .meta-grid {
+            .info-grid {
                 grid-template-columns: 1fr;
-                gap: 16px;
             }
             
-            .brand {
+            .meta-grid {
                 flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
+                gap: 15px;
             }
-            
-            .cta-section {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            
-            .btn {
-                justify-content: center;
-            }
-            
-            .footer-details {
-                flex-direction: column;
-                gap: 12px;
-            }
-        }
-        
-        /* UTILITY */
-        .link {
-            color: #0f2c33;
-            text-decoration: none;
-            border-bottom: 1px solid #d4af37;
-            font-weight: 500;
-        }
-        
-        .text-muted {
-            color: #94a3b8;
-            font-style: italic;
-        }
-        
-        .w-100 {
-            width: 100%;
         }
     </style>
 </head>
 <body>
     <div class="email-container">
-        <!-- Header raffinato -->
+        <!-- Intestazione -->
         <div class="email-header">
-            <div class="brand">
-                <span class="logo">METHE RESORT</span>
-                <span class="badge">
-                    <i class="fas fa-shield-alt" style="margin-right: 6px;"></i>
-                    ADMIN
-                </span>
-            </div>
-            
-            <div class="title-section">
-                <div class="title-icon">
-                    <i class="fas fa-envelope-open-text"></i>
-                </div>
-                <div class="title-content">
-                    <h1><?php echo e($translations['email_title']); ?></h1>
-                    <p>
-                        <i class="fas fa-clock" style="margin-right: 4px;"></i>
-                        <?php echo e(now()->format('d/m/Y H:i')); ?>
-
-                    </p>
-                </div>
+            <div class="logo">METHE RESORT</div>
+            <div class="logo-subtitle">Lusso e tranquillità nel cuore del Salento</div>
+            <div class="email-title">
+                <i class="fas fa-envelope-open-text" style="margin-right: 10px;"></i>
+                Nuova Richiesta Contatto
             </div>
         </div>
         
-        <!-- Corpo email -->
+        <!-- Contenuto principale -->
         <div class="email-content">
-            <!-- Intro -->
-            <div class="intro-card">
-                <i class="fas fa-quote-left"></i>
-                <p><?php echo e($translations['intro_text']); ?></p>
-            </div>
+            <p class="intro-text">
+                Ciao, hai ricevuto una nuova richiesta di contatto dal sito web.
+                Di seguito tutti i dettagli del potenziale cliente.
+            </p>
             
-            <!-- Dipartimento -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <span class="dept-badge">
-                    <i class="fas fa-building"></i>
-                    <?php echo e($translations['department_badge']); ?>: <strong style="margin-left: 4px;"><?php echo e($departmentName); ?></strong>
-                </span>
-                <span style="font-size: 12px; color: #64748b;">
-                    <i class="fas fa-fingerprint"></i> ID: #<?php echo e($inquiry->id); ?>
+            <!-- Badge dipartimento -->
+            <div style="text-align: center; margin-bottom: 25px;">
+                <span class="department-badge">
+                    <i class="fas fa-tag" style="margin-right: 5px;"></i>
+                    <?php echo e($departmentName); ?>
 
                 </span>
             </div>
             
-            <!-- Richiedente -->
-            <div class="card">
-                <div class="card-header">
-                    <i class="fas fa-user"></i>
-                    <h2><?php echo e($translations['section_applicant']); ?></h2>
+            <!-- Sezione informazioni richiedente -->
+            <div class="info-section">
+                <div class="section-title">
+                    <i class="fas fa-user-circle"></i> Informazioni Richiedente
                 </div>
-                
-                <div class="grid-2">
+                <div class="info-grid">
                     <div class="info-item">
-                        <span class="info-label">
-                            <i class="fas fa-user-circle"></i> <?php echo e($translations['label_fullname']); ?>
-
-                        </span>
-                        <span class="info-value"><strong><?php echo e($fullName); ?></strong></span>
+                        <span class="info-label">Nome e Cognome:</span>
+                        <span class="info-value"><?php echo e($fullName); ?></span>
                     </div>
-                    
                     <div class="info-item">
-                        <span class="info-label">
-                            <i class="fas fa-envelope"></i> <?php echo e($translations['label_email']); ?>
-
-                        </span>
-                        <span class="info-value">
-                            <a href="mailto:<?php echo e($inquiry->email); ?>" class="link">
-                                <?php echo e($inquiry->email); ?>
-
-                            </a>
-                        </span>
+                        <span class="info-label">Email:</span>
+                        <span class="info-value"><?php echo e($inquiry->email); ?></span>
                     </div>
-                    
                     <div class="info-item">
-                        <span class="info-label">
-                            <i class="fas fa-phone-alt"></i> <?php echo e($translations['label_phone']); ?>
-
-                        </span>
-                        <span class="info-value">
-                            <?php if($inquiry->phone): ?>
-                                <a href="tel:<?php echo e($inquiry->phone); ?>" style="color: #0f172a; text-decoration: none;">
-                                    <i class="fas fa-mobile-alt" style="color: #d4af37; margin-right: 4px;"></i>
-                                    <?php echo e($inquiry->phone); ?>
-
-                                </a>
-                            <?php else: ?>
-                                <span class="text-muted">
-                                    <i class="fas fa-minus-circle"></i> <?php echo e($translations['phone_not_provided']); ?>
-
-                                </span>
-                            <?php endif; ?>
-                        </span>
+                        <span class="info-label">Telefono:</span>
+                        <span class="info-value"><?php echo e($inquiry->phone ?? 'Non fornito'); ?></span>
                     </div>
-                    
                     <div class="info-item">
-                        <span class="info-label">
-                            <i class="fas fa-calendar"></i> <?php echo e($translations['label_date']); ?>
-
-                        </span>
-                        <span class="info-value">
-                            <i class="fas fa-clock" style="color: #d4af37; margin-right: 4px;"></i>
-                            <?php if($locale == 'en'): ?>
-                                <?php echo e($inquiry->created_at->format('M d, Y H:i')); ?>
-
-                            <?php elseif($locale == 'de'): ?>
-                                <?php echo e($inquiry->created_at->format('d.m.Y H:i')); ?>
-
-                            <?php else: ?>
-                                <?php echo e($inquiry->created_at->format('d/m/Y H:i')); ?>
-
-                            <?php endif; ?>
-                        </span>
+                        <span class="info-label">Data richiesta:</span>
+                        <span class="info-value"><?php echo e($inquiry->created_at->format('d/m/Y H:i')); ?></span>
                     </div>
                 </div>
             </div>
             
-            <!-- Dettagli richiesta -->
-            <div class="card">
-                <div class="card-header">
-                    <i class="fas fa-clipboard-list"></i>
-                    <h2><?php echo e($translations['section_details']); ?></h2>
+            <!-- Dettaglio richiesta -->
+            <div class="info-section">
+                <div class="section-title">
+                    <i class="fas fa-ticket-alt"></i> Dettaglio Richiesta
                 </div>
-                
-                <div class="grid-2">
+                <div class="info-grid">
                     <div class="info-item">
-                        <span class="info-label">
-                            <i class="fas fa-tag"></i> <?php echo e($translations['label_subject']); ?>
-
-                        </span>
-                        <span class="info-value">
-                            <span class="subject-tag">
-                                <i class="fas fa-circle" style="color: #d4af37; font-size: 8px; margin-right: 6px;"></i>
-                                <?php echo e($inquiry->subject); ?>
-
-                            </span>
-                        </span>
+                        <span class="info-label">Oggetto:</span>
+                        <span class="info-value"><strong><?php echo e($inquiry->subject); ?></strong></span>
                     </div>
-                    
                     <div class="info-item">
-                        <span class="info-label">
-                            <i class="fas fa-sitemap"></i> <?php echo e($translations['label_department']); ?>
-
-                        </span>
-                        <span class="info-value">
-                            <span style="font-weight: 600; color: #0f2c33;">
-                                <i class="fas fa-arrow-right" style="color: #d4af37; margin-right: 6px;"></i>
-                                <?php echo e($departmentName); ?>
-
-                            </span>
-                        </span>
+                        <span class="info-label">Dipartimento:</span>
+                        <span class="info-value"><?php echo e($departmentName); ?></span>
                     </div>
-                    
                     <div class="info-item">
-                        <span class="info-label">
-                            <i class="fas fa-language"></i> <?php echo e($translations['label_language']); ?>
-
-                        </span>
-                        <span class="info-value">
-                            <span style="display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; padding: 4px 14px; border-radius: 100px; font-size: 13px;">
-                                <?php switch($inquiry->language ?? $locale):
-                                    case ('en'): ?> 🇬🇧 English <?php break; ?>
-                                    <?php case ('fr'): ?> 🇫🇷 Français <?php break; ?>
-                                    <?php case ('de'): ?> 🇩🇪 Deutsch <?php break; ?>
-                                    <?php default: ?> 🇮🇹 Italiano
-                                <?php endswitch; ?>
-                            </span>
-                        </span>
-                    </div>
-                    
-                    <div class="info-item">
-                        <span class="info-label">
-                            <i class="fas fa-globe"></i> <?php echo e($translations['meta_ip']); ?>
-
-                        </span>
-                        <span class="info-value" style="font-family: monospace;">
-                            <i class="fas fa-network-wired" style="color: #64748b; margin-right: 4px;"></i>
-                            <?php echo e($inquiry->source_ip ?? 'N/D'); ?>
-
-                        </span>
+                        <span class="info-label">Lingua:</span>
+                        <span class="info-value"><?php echo e(strtoupper($inquiry->language)); ?></span>
                     </div>
                 </div>
             </div>
             
-            <!-- Messaggio -->
-            <div class="card">
-                <div class="card-header">
-                    <i class="fas fa-comment"></i>
-                    <h2><?php echo e($translations['section_message']); ?></h2>
+            <!-- Messaggio del cliente -->
+            <div class="info-section">
+                <div class="section-title">
+                    <i class="fas fa-comment-dots"></i> Messaggio del Cliente
                 </div>
-                
                 <div class="message-box">
-                    <i class="fas fa-quote-left" style="color: #d4af37; opacity: 0.5; margin-right: 6px;"></i>
                     <?php echo e(nl2br(e($inquiry->message))); ?>
 
                 </div>
             </div>
             
-            <!-- CTA Admin -->
-            <div class="cta-section">
-                <div class="cta-info">
-                    <i class="fas fa-bell-exclamation"></i>
-                    <span>
-                        <strong>Richiesta non assegnata</strong><br>
-                        <span style="font-size: 12px;"><?php echo e($translations['footer_auto_message']); ?></span>
-                    </span>
-                </div>
+            <!-- Call to Action -->
+            <div class="cta-container">
+                <p style="margin-bottom: 20px; color: #4a5568;">
+                    <i class="fas fa-info-circle" style="color: #2a8ca6; margin-right: 8px;"></i>
+                    Gestisci questa richiesta direttamente dal pannello di amministrazione
+                </p>
+                <a href="<?php echo e(config('app.url')); ?>/admin/contacts" class="btn-admin">
+                    <i class="fas fa-tachometer-alt"></i> Vai alle Richieste Contatto
+                </a>
             </div>
             
-            <!-- Meta grid migliorata -->
-            <div style="margin: 16px 0 8px;">
-                <span style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
-                    <span style="width: 4px; height: 4px; background: #d4af37; border-radius: 50%;"></span>
-                    <span style="font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">
-                        <?php echo e($translations['meta_request_id']); ?>
-
-                    </span>
-                </span>
-            </div>
-            
-            <div class="meta-grid">
-                <div class="meta-item">
-                    <div class="meta-icon">
-                        <i class="fas fa-fingerprint"></i>
+            <!-- Informazioni meta -->
+            <div class="meta-info">
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <div class="meta-label">ID Richiesta</div>
+                        <div class="meta-value">#<?php echo e($inquiry->id); ?></div>
                     </div>
-                    <div class="meta-label"><?php echo e($translations['meta_request_id']); ?></div>
-                    <div class="meta-value" style="font-size: 18px;">#<?php echo e($inquiry->id); ?></div>
-                </div>
-                
-                <div class="meta-item">
-                    <div class="meta-icon">
-                        <i class="fas fa-flag"></i>
+                    <div class="meta-item">
+                        <div class="meta-label">Stato</div>
+                        <div class="meta-value priority-high">Nuova</div>
                     </div>
-                    <div class="meta-label"><?php echo e($translations['meta_status']); ?></div>
-                    <div>
-                        <span class="status">
-                            <i class="fas fa-circle" style="font-size: 8px; margin-right: 4px;"></i>
-                            <?php echo e($translations['meta_status_new']); ?>
-
-                        </span>
+                    <div class="meta-item">
+                        <div class="meta-label">Priorità</div>
+                        <div class="meta-value" style="color: #dd6b20;">Normale</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">IP Cliente</div>
+                        <div class="meta-value"><?php echo e($inquiry->source_ip ?? 'N/D'); ?></div>
                     </div>
                 </div>
-                
-                <div class="meta-item">
-                    <div class="meta-icon">
-                        <i class="fas fa-gauge-high"></i>
-                    </div>
-                    <div class="meta-label"><?php echo e($translations['meta_priority']); ?></div>
-                    <div class="meta-value" style="color: #d4af37;">
-                        <i class="fas fa-arrow-up" style="margin-right: 2px;"></i>
-                        <?php echo e($translations['meta_priority_normal']); ?>
-
-                    </div>
-                </div>
-                
-                <div class="meta-item">
-                    <div class="meta-icon">
-                        <i class="fas fa-hourglass-half"></i>
-                    </div>
-                    <div class="meta-label">Tempo risposta</div>
-                    <div class="meta-value">24-48h</div>
-                </div>
-            </div>
-            
-            <!-- Note aggiuntive -->
-            <div style="display: flex; gap: 16px; margin-top: 24px; padding: 16px; background: #f1f5f9; border-radius: 10px;">
-                <i class="fas fa-lightbulb" style="color: #d4af37; font-size: 18px;"></i>
-                <span style="font-size: 12px; color: #475569;">
-                    <strong>Nota per l'operatore:</strong> Verificare la disponibilità e rispondere tempestivamente al cliente. La richiesta è in attesa di presa in carico.
-                </span>
             </div>
         </div>
         
-        <!-- Footer professionale -->
+        <!-- Footer -->
         <div class="email-footer">
-            <div class="footer-logo">METHE RESORT</div>
-            
-            <div class="footer-details">
-                <span><i class="fas fa-map-pin"></i> <?php echo e($translations['footer_address']); ?></span>
-                <span><i class="fas fa-phone"></i> <?php echo e($translations['footer_phone']); ?></span>
-                <span><i class="fas fa-envelope"></i> <?php echo e($translations['footer_email']); ?></span>
+            <div>
+                <strong>Methe Resort</strong> | Strada Provinciale 55, 73048 Nardò (LE)
+            </div>
+            <div style="margin-top: 8px;">
+                Tel: +39 0831 123456 | Email: info@metheresort.it
             </div>
             
-            <div style="font-size: 12px; color: #475569; margin: 8px 0;">
-                <i class="fas fa-crown" style="color: #d4af37;"></i> ADMIN NOTIFICATION SYSTEM 
-                <i class="fas fa-crown" style="color: #d4af37;"></i>
+            <div class="footer-links">
+                <a href="<?php echo e(config('app.url')); ?>">Sito Web</a> |
+                <a href="<?php echo e(config('app.url')); ?>/admin/dashboard">Admin</a> |
+                <a href="<?php echo e(config('app.url')); ?>/privacy-policy">Privacy</a>
             </div>
             
             <div class="copyright">
-                © <?php echo e(date('Y')); ?> Methe Resort. <?php echo e($translations['footer_copyright']); ?>
-
-            </div>
-            
-            <div class="system-badge">
-                <i class="fas fa-check-circle"></i>
-                Sistema di Gestione Richieste v2.0
-                <span style="width: 4px; height: 4px; background: #d4af37; border-radius: 50%; margin-left: 8px;"></span>
-                <span style="font-weight: 600;">Notifica Automatica</span>
+                © <?php echo e(date('Y')); ?> Methe Resort. Tutti i diritti riservati.<br>
+                Questo messaggio è stato generato automaticamente dal sistema di gestione richieste.
             </div>
         </div>
     </div>

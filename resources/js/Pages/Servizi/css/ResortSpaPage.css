@@ -1,3 +1,8 @@
+/* =====================================================
+   RESORT SPA PAGE - CSS COMPLETO CON LIGHTBOX
+   Design Elegante & Minimalista con Palette Brand
+   ===================================================== */
+
 .spa-resort-page {
   font-family: "Playfair Display", serif;
   color: #1a202c;
@@ -560,223 +565,6 @@
   height: 200px;
 }
 
-/* Lightbox Minimal e Compatto */
-.spa-lightbox-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(10, 25, 47, 0.95);
-  backdrop-filter: blur(10px);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: spa-fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  padding: 1rem;
-}
-
-@keyframes spa-fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.spa-lightbox-container {
-  position: relative;
-  max-width: 73vw;
-  max-height: 90vh;
-  width: 100%;
-  background: #ffffff;
-  animation: spa-scaleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  display: flex;
-  flex-direction: column;
-}
-
-@keyframes spa-scaleIn {
-  from { 
-    opacity: 0;
-    transform: scale(0.95) translateY(10px);
-  }
-  to { 
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-.spa-lightbox-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-
-.spa-lightbox-header {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
-  padding: 1.5rem 4rem 1.5rem 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-}
-
-.spa-lightbox-caption {
-  color: white;
-  max-width: 80%;
-}
-
-.spa-lightbox-caption h3 {
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin-bottom: 0.25rem;
-  color: white;
-  letter-spacing: 0.02em;
-}
-
-.spa-lightbox-caption p {
-  font-size: 0.875rem;
-  opacity: 0.85;
-  margin: 0;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 350;
-}
-
-.spa-lightbox-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  z-index: 10;
-  padding: 0;
-}
-
-.spa-lightbox-close:hover {
-  background: rgba(255, 255, 255, 0.25);
-  transform: scale(1.1);
-}
-
-.spa-lightbox-image {
-  width: 100%;
-  height: calc(90vh - 100px);
-  object-fit: contain;
-  background: #0a192f;
-}
-
-/* Pulsanti navigazione minimali */
-.spa-lightbox-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  z-index: 10;
-}
-
-.spa-lightbox-nav:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateY(-50%) scale(1.1);
-}
-
-.spa-lightbox-prev {
-  left: 1rem;
-}
-
-.spa-lightbox-next {
-  right: 1rem;
-}
-
-/* Mini thumbnails in basso */
-.spa-lightbox-mini-thumbnails {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(5px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.spa-lightbox-mini-thumbnails::-webkit-scrollbar {
-  display: none;
-}
-
-.spa-lightbox-mini-thumb {
-  width: 60px;
-  height: 60px;
-  overflow: hidden;
-  cursor: pointer;
-  opacity: 0.5;
-  transition: all 0.2s ease;
-  border: 2px solid transparent;
-  border-radius: 4px;
-  flex-shrink: 0;
-  position: relative;
-}
-
-.spa-lightbox-mini-thumb:hover {
-  opacity: 0.8;
-  transform: translateY(-2px);
-}
-
-.spa-lightbox-mini-thumb.active {
-  opacity: 1;
-  border-color: var(--color-azzurro);
-  box-shadow: 0 0 0 1px rgba(138, 155, 178, 0.3);
-}
-
-.spa-lightbox-mini-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Contatore posizione */
-.spa-lightbox-counter {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  background: rgba(0, 0, 0, 0.5);
-  color: white;
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  backdrop-filter: blur(5px);
-}
-
 /* Galleria */
 .spa-gallery {
   padding: 8rem 0;
@@ -995,6 +783,331 @@
 
 .spa-promo-image-card:hover img {
   transform: scale(1.05);
+}
+
+/* =====================================================
+   LIGHTBOX MODERNO - COME IN MALVASIA
+   ===================================================== */
+
+.spa-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(41, 41, 41, 0.98);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(12px);
+}
+
+.spa-lightbox-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+
+.spa-lightbox-image {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.spa-lightbox-close {
+  position: fixed;
+  top: 40px;
+  right: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(5px);
+  z-index: 10000;
+}
+
+.spa-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1) rotate(90deg);
+}
+
+.spa-lightbox-navigation {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 16px 32px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 60px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10000;
+}
+
+.spa-lightbox-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  backdrop-filter: blur(5px);
+}
+
+.spa-lightbox-btn:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.1);
+}
+
+.spa-lightbox-counter {
+  color: #fff;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  min-width: 80px;
+  text-align: center;
+  font-weight: 400;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Lightbox - Desktop standard */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .spa-lightbox-image {
+    max-width: 85%;
+    max-height: 85%;
+  }
+  
+  .spa-lightbox-close {
+    top: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.3rem;
+  }
+  
+  .spa-lightbox-navigation {
+    bottom: 30px;
+    padding: 14px 28px;
+    gap: 32px;
+  }
+  
+  .spa-lightbox-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Lightbox - Tablet orizzontale */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .spa-lightbox-image {
+    max-width: 92%;
+    max-height: 85%;
+  }
+  
+  .spa-lightbox-close {
+    top: 25px;
+    right: 25px;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+  
+  .spa-lightbox-navigation {
+    bottom: 25px;
+    padding: 12px 24px;
+    gap: 28px;
+  }
+  
+  .spa-lightbox-btn {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .spa-lightbox-counter {
+    min-width: 70px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Lightbox - Tablet verticale */
+@media (min-width: 577px) and (max-width: 768px) {
+  .spa-lightbox-image {
+    max-width: 95%;
+    max-height: 80%;
+  }
+  
+  .spa-lightbox-close {
+    top: 20px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+  
+  .spa-lightbox-navigation {
+    bottom: 20px;
+    padding: 10px 20px;
+    gap: 24px;
+    width: 90%;
+    justify-content: center;
+  }
+  
+  .spa-lightbox-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .spa-lightbox-counter {
+    min-width: 60px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Lightbox - Mobile */
+@media (max-width: 576px) {
+  .spa-lightbox-content {
+    padding: 10px;
+  }
+  
+  .spa-lightbox-image {
+    max-width: 100%;
+    max-height: 75%;
+  }
+  
+  .spa-lightbox-close {
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  .spa-lightbox-navigation {
+    bottom: 15px;
+    padding: 8px 16px;
+    gap: 16px;
+    width: 95%;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.7);
+  }
+  
+  .spa-lightbox-btn {
+    width: 38px;
+    height: 38px;
+  }
+  
+  .spa-lightbox-counter {
+    min-width: 50px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Lightbox - Mobile piccolo */
+@media (max-width: 375px) {
+  .spa-lightbox-image {
+    max-height: 70%;
+  }
+  
+  .spa-lightbox-close {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+  
+  .spa-lightbox-navigation {
+    padding: 6px 12px;
+    gap: 12px;
+  }
+  
+  .spa-lightbox-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Lightbox - Schermi molto grandi */
+@media (min-width: 1920px) {
+  .spa-lightbox-image {
+    max-width: 80%;
+    max-height: 85%;
+  }
+  
+  .spa-lightbox-close {
+    top: 50px;
+    right: 50px;
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+  
+  .spa-lightbox-navigation {
+    bottom: 50px;
+    padding: 20px 40px;
+    gap: 50px;
+  }
+  
+  .spa-lightbox-btn {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .spa-lightbox-counter {
+    font-size: 1.1rem;
+    min-width: 100px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .spa-lightbox-image {
+    max-width: 70%;
+    max-height: 80%;
+  }
+  
+  .spa-lightbox-close {
+    top: 60px;
+    right: 60px;
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+  }
+  
+  .spa-lightbox-navigation {
+    bottom: 60px;
+    padding: 24px 48px;
+    gap: 60px;
+  }
+  
+  .spa-lightbox-btn {
+    width: 64px;
+    height: 64px;
+  }
 }
 
 /* Responsive Design */
