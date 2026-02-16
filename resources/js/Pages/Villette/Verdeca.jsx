@@ -522,17 +522,46 @@ const Verdeca = () => {
     });
 
     try {
-      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+      // Metodo 1: Cerca il token CSRF nel meta tag
+      let csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
       
+      // Metodo 2: Se non trovato, prova a cercare in un input nascosto comune
+      if (!csrfToken) {
+        const csrfInput = document.querySelector('input[name="_token"]');
+        if (csrfInput) {
+          csrfToken = csrfInput.value;
+        }
+      }
+      
+      // Metodo 3: Se ancora non trovato, prova a leggere dai cookie
+      if (!csrfToken) {
+        const cookieValue = document.cookie
+          .split('; ')
+          .find(row => row.startsWith('XSRF-TOKEN='))
+          ?.split('=')[1];
+        
+        if (cookieValue) {
+          csrfToken = decodeURIComponent(cookieValue);
+        }
+      }
+
+      // Prepara gli headers
+      const headers = {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Accept-Language': currentLocale,
+        'X-Requested-With': 'XMLHttpRequest'
+      };
+
+      // Aggiungi il token CSRF se disponibile
+      if (csrfToken) {
+        headers['X-CSRF-TOKEN'] = csrfToken;
+      }
+
       const response = await fetch(villaConfig.endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Accept-Language': currentLocale,
-          'X-Requested-With': 'XMLHttpRequest',
-          'X-CSRF-TOKEN': csrfToken || ''
-        },
+        headers: headers,
+        credentials: 'same-origin', // Importante per inviare i cookie di sessione
         body: JSON.stringify({
           nome: formData.nome.trim(),
           cognome: formData.cognome.trim(),
@@ -575,11 +604,19 @@ const Verdeca = () => {
       }
     } catch (error) {
       console.error('Errore:', error);
+      
+      // Messaggio di errore più specifico per CSRF
+      let errorMessage = error.message || translations.form_error_server || "Si è verificato un errore. Per favore, riprova più tardi o contattaci direttamente a info@metheresort.it";
+      
+      if (error.message.includes('CSRF') || error.message.includes('token')) {
+        errorMessage = "Errore di validazione della sessione. Per favore, ricarica la pagina e riprova.";
+      }
+      
       setFormStatus({
         submitting: false,
         success: false,
         error: true,
-        message: error.message || translations.form_error_server || "Si è verificato un errore. Per favore, riprova più tardi o contattaci direttamente a info@metheresort.it"
+        message: errorMessage
       });
     }
   };
