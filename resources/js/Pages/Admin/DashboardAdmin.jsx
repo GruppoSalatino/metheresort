@@ -4974,7 +4974,7 @@ const DashboardAdmin = () => {
                                         </h5>
                                         {/* BOTTONE DI RICARICA PER VILLETTE */}
                                         <button
-                                            className="btn btn-sm btn-outline-success"
+                                            className="btn btn-sm btn-success"
                                             onClick={() => {
                                                 loadVillaInquiries(1);
                                                 loadInquiriesStats();
@@ -5208,7 +5208,7 @@ const DashboardAdmin = () => {
                                         </h5>
                                         {/* BOTTONE DI RICARICA PER CONTATTI */}
                                         <button
-                                            className="btn btn-sm btn-outline-success"
+                                            className="btn btn-sm btn-success"
                                             onClick={() => {
                                                 loadContactInquiries(1);
                                                 loadInquiriesStats();
