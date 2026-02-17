@@ -42,18 +42,31 @@ class VillaContactController extends Controller
         ],
     ];
 
-    // Traduzioni per i messaggi di risposta
+    /**
+     * Traduzioni per i messaggi di risposta con rate limiting a 7 richieste
+    */
     private function getResponseMessages($locale = 'it')
     {
         $messages = [
             'it' => [
-                'rate_limit' => 'Troppe richieste. Attendi 1 minuti prima di inviare una nuova richiesta.',
+                // Rate limiting messages
+                'rate_limit' => 'Troppe richieste. Attendi 1 minuto prima di inviare una nuova richiesta.',
+                'rate_limit_exceeded' => 'Hai superato il numero massimo di richieste (7). Per motivi di sicurezza, sei stato temporaneamente bloccato per 60 minuti.',
+                'rate_limit_blocked' => 'Sei temporaneamente bloccato per aver superato il limite di richieste. Riprova tra 60 minuti.',
+                
+                // Villa validation
                 'invalid_villa' => 'Villetta non valida. Le villette disponibili sono: ',
                 'validation_failed' => 'Si è verificato un errore di validazione.',
+                
+                // Success messages
                 'success_with_confirmation' => 'Richiesta inviata con successo! Ti abbiamo inviato una email di conferma.',
                 'success_without_confirmation' => 'Richiesta ricevuta! Ti contatteremo presto.',
                 'success_with_error' => 'Richiesta ricevuta! A causa di un problema tecnico temporaneo, non abbiamo potuto inviare la conferma email. Ti contatteremo comunque al più presto.',
+                
+                // Error messages
                 'internal_error' => 'Si è verificato un errore interno. Riprova più tardi.',
+                
+                // Validation messages
                 'privacy_required' => 'Devi accettare la privacy policy',
                 'email_required' => 'L\'email è obbligatoria',
                 'email_invalid' => 'Inserisci un\'email valida',
@@ -63,14 +76,26 @@ class VillaContactController extends Controller
                 'checkin_future' => 'La data di check-in non può essere nel passato',
                 'checkout_after_checkin' => 'La data di check-out deve essere successiva al check-in'
             ],
+            
             'en' => [
-                'rate_limit' => 'Too many requests. Please wait 5 minutes before sending a new request.',
+                // Rate limiting messages
+                'rate_limit' => 'Too many requests. Please wait 1 minute before sending a new request.',
+                'rate_limit_exceeded' => 'You have exceeded the maximum number of requests (7). For security reasons, you have been temporarily blocked for 60 minutes.',
+                'rate_limit_blocked' => 'You are temporarily blocked for exceeding the request limit. Please try again in 60 minutes.',
+                
+                // Villa validation
                 'invalid_villa' => 'Invalid villa. Available villas are: ',
                 'validation_failed' => 'A validation error occurred.',
+                
+                // Success messages
                 'success_with_confirmation' => 'Request sent successfully! We have sent you a confirmation email.',
                 'success_without_confirmation' => 'Request received! We will contact you soon.',
                 'success_with_error' => 'Request received! Due to a temporary technical issue, we could not send the confirmation email. We will still contact you as soon as possible.',
+                
+                // Error messages
                 'internal_error' => 'An internal error occurred. Please try again later.',
+                
+                // Validation messages
                 'privacy_required' => 'You must accept the privacy policy',
                 'email_required' => 'Email is required',
                 'email_invalid' => 'Please enter a valid email',
@@ -80,14 +105,26 @@ class VillaContactController extends Controller
                 'checkin_future' => 'Check-in date cannot be in the past',
                 'checkout_after_checkin' => 'Check-out date must be after check-in'
             ],
+            
             'fr' => [
-                'rate_limit' => 'Trop de demandes. Veuillez attendre 5 minutes avant d\'envoyer une nouvelle demande.',
+                // Rate limiting messages
+                'rate_limit' => 'Trop de demandes. Veuillez attendre 1 minute avant d\'envoyer une nouvelle demande.',
+                'rate_limit_exceeded' => 'Vous avez dépassé le nombre maximum de demandes (7). Pour des raisons de sécurité, vous avez été temporairement bloqué pour 60 minutes.',
+                'rate_limit_blocked' => 'Vous êtes temporairement bloqué pour avoir dépassé la limite de demandes. Veuillez réessayer dans 60 minutes.',
+                
+                // Villa validation
                 'invalid_villa' => 'Villa non valide. Les villas disponibles sont : ',
                 'validation_failed' => 'Une erreur de validation s\'est produite.',
+                
+                // Success messages
                 'success_with_confirmation' => 'Demande envoyée avec succès ! Nous vous avons envoyé un email de confirmation.',
                 'success_without_confirmation' => 'Demande reçue ! Nous vous contacterons bientôt.',
                 'success_with_error' => 'Demande reçue ! En raison d\'un problème technique temporaire, nous n\'avons pas pu envoyer l\'email de confirmation. Nous vous contacterons néanmoins dès que possible.',
+                
+                // Error messages
                 'internal_error' => 'Une erreur interne s\'est produite. Veuillez réessayer plus tard.',
+                
+                // Validation messages
                 'privacy_required' => 'Vous devez accepter la politique de confidentialité',
                 'email_required' => 'L\'email est obligatoire',
                 'email_invalid' => 'Veuillez saisir une adresse email valide',
@@ -97,14 +134,26 @@ class VillaContactController extends Controller
                 'checkin_future' => 'La date d\'arrivée ne peut pas être dans le passé',
                 'checkout_after_checkin' => 'La date de départ doit être postérieure à la date d\'arrivée'
             ],
+            
             'de' => [
-                'rate_limit' => 'Zu viele Anfragen. Bitte warten Sie 5 Minuten, bevor Sie eine neue Anfrage senden.',
+                // Rate limiting messages
+                'rate_limit' => 'Zu viele Anfragen. Bitte warten Sie 1 Minute, bevor Sie eine neue Anfrage senden.',
+                'rate_limit_exceeded' => 'Sie haben die maximale Anzahl von Anfragen (7) überschritten. Aus Sicherheitsgründen wurden Sie für 60 Minuten vorübergehend gesperrt.',
+                'rate_limit_blocked' => 'Sie wurden wegen Überschreitung des Anfragenlimits vorübergehend gesperrt. Bitte versuchen Sie es in 60 Minuten erneut.',
+                
+                // Villa validation
                 'invalid_villa' => 'Ungültige Villa. Verfügbare Villen sind: ',
                 'validation_failed' => 'Ein Validierungsfehler ist aufgetreten.',
+                
+                // Success messages
                 'success_with_confirmation' => 'Anfrage erfolgreich gesendet! Wir haben Ihnen eine Bestätigungs-E-Mail geschickt.',
                 'success_without_confirmation' => 'Anfrage erhalten! Wir werden Sie bald kontaktieren.',
                 'success_with_error' => 'Anfrage erhalten! Aufgrund eines vorübergehenden technischen Problems konnten wir die Bestätigungs-E-Mail nicht senden. Wir werden Sie trotzdem so schnell wie möglich kontaktieren.',
+                
+                // Error messages
                 'internal_error' => 'Ein interner Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.',
+                
+                // Validation messages
                 'privacy_required' => 'Sie müssen die Datenschutzerklärung akzeptieren',
                 'email_required' => 'E-Mail ist erforderlich',
                 'email_invalid' => 'Bitte geben Sie eine gültige E-Mail-Adresse ein',
@@ -120,7 +169,7 @@ class VillaContactController extends Controller
     }
 
     /**
-     * Invia richiesta per villetta - VERSIONE SENZA LOOP
+     * Invia richiesta per villetta - VERSIONE SENZA LOOP CON RATE LIMITING A 7 RICHIESTE
     */
     public function sendVillaInquiry(Request $request, $villa = null)
     {
@@ -128,24 +177,74 @@ class VillaContactController extends Controller
         $locale = $request->input('lingua', 'it');
         $messages = $this->getResponseMessages($locale);
 
-        // Rate limiting - protezione da spam
+        // Rate limiting - protezione da spam con contatore a 7 richieste
         $ip = $request->ip();
-        $rateLimitKey = 'villa_inquiry_' . $ip;
+        $rateLimitKey = 'villa_inquiry_count_' . $ip;
+        $rateLimitBlockKey = 'villa_inquiry_block_' . $ip;
         
-        if (Cache::has($rateLimitKey)) {
+        // Controlla se l'IP è già bloccato
+        if (Cache::has($rateLimitBlockKey)) {
+            $blockExpiration = Cache::get($rateLimitBlockKey . '_expires_at', 'per un periodo');
+            
+            Log::warning('Tentativo di richiesta da IP bloccato', [
+                'ip' => $ip,
+                'villa' => $villa ?? $request->input('villa_type'),
+                'email' => $request->input('email')
+            ]);
+            
             return response()->json([
                 'success' => false,
-                'message' => $messages['rate_limit']
+                'message' => $messages['rate_limit_blocked'] ?? 'Hai superato il numero massimo di tentativi. Riprova più tardi.',
+                'blocked' => true
             ], 429);
         }
+        
+        // Incrementa o inizializza il contatore
+        $currentCount = Cache::get($rateLimitKey, 0);
+        $currentCount++;
+        
+        // Se ha raggiunto 7 richieste, blocca per 60 minuti
+        if ($currentCount >= 7) {
+            // Blocca l'IP per 60 minuti
+            Cache::put($rateLimitBlockKey, true, now()->addMinutes(60));
+            Cache::put($rateLimitBlockKey . '_expires_at', now()->addMinutes(60)->format('d/m/Y H:i'), now()->addMinutes(60));
+            
+            // Elimina il contatore (opzionale)
+            Cache::forget($rateLimitKey);
+            
+            Log::warning('IP bloccato per superamento limite richieste', [
+                'ip' => $ip,
+                'tentativi' => $currentCount,
+                'blocco_scade' => now()->addMinutes(60)->format('d/m/Y H:i:s')
+            ]);
+            
+            return response()->json([
+                'success' => false,
+                'message' => $messages['rate_limit_exceeded'] ?? 'Hai superato il numero massimo di richieste consentite (7). Sei stato bloccato per 60 minuti.',
+                'blocked' => true
+            ], 429);
+        }
+        
+        // Aggiorna il contatore con scadenza di 60 minuti
+        Cache::put($rateLimitKey, $currentCount, now()->addMinutes(60));
+        
+        // Log per monitoraggio rate limiting
+        Log::info('Rate limiting contatore', [
+            'ip' => $ip,
+            'tentativi_correnti' => $currentCount,
+            'max_consentiti' => 7,
+            'rimanenti' => 7 - $currentCount,
+            'villa' => $villa ?? $request->input('villa_type'),
+            'email' => $request->input('email')
+        ]);
 
-        Cache::put($rateLimitKey, true, now()->addMinutes(1));
-
+        // Se siamo qui, il rate limiting è passato (meno di 7 tentativi)
         Log::info('INIZIO RICHIESTA VILLETTA', [
             'villa_param' => $villa,
             'email' => $request->input('email'),
             'ip' => $ip,
-            'locale' => $locale
+            'locale' => $locale,
+            'tentativi' => $currentCount . '/7'
         ]);
 
         // Determina la villetta
@@ -237,7 +336,11 @@ class VillaContactController extends Controller
                     'referrer' => $request->headers->get('referer'),
                     'browser' => $this->getBrowserInfo($request->userAgent()),
                     'emails_sent' => [], // Array per tracciare email inviate
-                    'created_at' => now()->toIso8601String()
+                    'created_at' => now()->toIso8601String(),
+                    'rate_limit' => [
+                        'attempts' => $currentCount,
+                        'remaining' => 7 - $currentCount
+                    ]
                 ]
             ];
             
@@ -249,7 +352,8 @@ class VillaContactController extends Controller
             Log::info('Inquiry salvato nel DB', [
                 'id' => $inquiry->id,
                 'villa' => $villaSlug,
-                'email' => $request->email
+                'email' => $request->email,
+                'rate_limit_attempt' => $currentCount . '/7'
             ]);
 
             // Variabili per tracciare stato invio email
@@ -343,7 +447,11 @@ class VillaContactController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => $message,
-                'inquiry_id' => $inquiry->id
+                'inquiry_id' => $inquiry->id,
+                'rate_limit' => [
+                    'attempts' => $currentCount,
+                    'remaining' => 7 - $currentCount
+                ]
             ], 200);
             
         } catch (\Exception $e) {
