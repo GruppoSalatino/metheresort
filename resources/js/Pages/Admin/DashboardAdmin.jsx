@@ -115,6 +115,9 @@ const DashboardAdmin = () => {
             data: []
         }
     });
+
+    // NUOVO STATO PER IL TIPO DI CESTINO SELEZIONATO
+    const [trashActiveTab, setTrashActiveTab] = useState('villas');
     
     // Filtri per il cestino
     const [trashFilters, setTrashFilters] = useState({
@@ -230,10 +233,9 @@ const DashboardAdmin = () => {
     // Effetto per applicare i filtri e la paginazione nel cestino
     useEffect(() => {
         if (showInquiriesTrashModal) {
-            applyTrashFiltersAndPagination('villas');
-            applyTrashFiltersAndPagination('contacts');
+            applyTrashFiltersAndPagination(trashActiveTab);
         }
-    }, [showInquiriesTrashModal, trashedVillaInquiries, trashedContactInquiries, trashFilters]);
+    }, [showInquiriesTrashModal, trashedVillaInquiries, trashedContactInquiries, trashFilters, trashActiveTab]);
 
     const fetchOnlineAdmins = async () => {
         try {            
@@ -472,6 +474,27 @@ const DashboardAdmin = () => {
         } catch (error) {
             console.error('Errore nel caricamento delle richieste contatti:', error);
             toast.error('Errore nel caricamento delle richieste contatti');
+        } finally {
+            setInquiriesLoading(false);
+        }
+    };
+
+    // NUOVA FUNZIONE PER RICARICARE ENTRAMBI I TIPI DI RICHIESTE
+    const reloadAllInquiries = async () => {
+        setInquiriesLoading(true);
+        toast.info('Aggiornamento richieste in corso...', {
+            autoClose: 2000
+        });
+        
+        try {
+            await Promise.all([
+                loadVillaInquiries(1),
+                loadContactInquiries(1),
+                loadInquiriesStats()
+            ]);
+            toast.success('Richieste aggiornate con successo!');
+        } catch (error) {
+            toast.error('Errore durante l\'aggiornamento');
         } finally {
             setInquiriesLoading(false);
         }
@@ -2180,7 +2203,7 @@ const DashboardAdmin = () => {
                                     ></button>
                                 </div>
 
-                                <div className="modal-body px-4 py-4">
+                                <div className="modal-body px-4 py-4" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
                                     <div className="row g-4">
                                         <div className="col-12 col-md-6">
                                             <div className="card h-100">
@@ -2385,7 +2408,7 @@ const DashboardAdmin = () => {
                 </div>
             )}
 
-            {/* Modal Cestino Richieste */}
+            {/* Modal Cestino Richieste - MODIFICATO CON BOTTONI PER CAMBIARE PAGINA */}
             {showInquiriesTrashModal && (
                 <div className="modal-overlay show" onClick={(e) => e.target === e.currentTarget && setShowInquiriesTrashModal(false)}>
                     <div className="modal-wrapper">
@@ -2414,394 +2437,428 @@ const DashboardAdmin = () => {
                                     ></button>
                                 </div>
 
-                                <div className="modal-body p-0" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
-                                    {/* Tab Villette nel cestino */}
-                                    <div className="border-bottom">
-                                        <div className="px-4 py-3 bg-light d-flex justify-content-between align-items-center">
-                                            <h6 className="mb-0 fw-bold">
-                                                <i className="bi bi-house me-2"></i>
-                                                Richieste Villette ({trashedVillaInquiries.length})
-                                            </h6>
-                                            
-                                            {/* Filtri per villette nel cestino */}
-                                            <div className="d-flex gap-2">
-                                                <input
-                                                    type="text"
-                                                    className="form-control form-control-sm"
-                                                    placeholder="Cerca..."
-                                                    value={trashFilters.villas.search}
-                                                    onChange={(e) => handleTrashFilterChange('villas', 'search', e.target.value)}
-                                                    style={{ width: '150px' }}
-                                                />
-                                                <select
-                                                    className="form-select form-select-sm"
-                                                    value={trashFilters.villas.status}
-                                                    onChange={(e) => handleTrashFilterChange('villas', 'status', e.target.value)}
-                                                    style={{ width: '120px' }}
-                                                >
-                                                    <option value="">Tutti gli stati</option>
-                                                    <option value="new">Nuove</option>
-                                                    <option value="read">Lette</option>
-                                                    <option value="replied">Risposte</option>
-                                                    <option value="archived">Archiviate</option>
-                                                </select>
-                                                <select
-                                                    className="form-select form-select-sm"
-                                                    value={trashFilters.villas.villa}
-                                                    onChange={(e) => handleTrashFilterChange('villas', 'villa', e.target.value)}
-                                                    style={{ width: '120px' }}
-                                                >
-                                                    <option value="">Tutte</option>
-                                                    <option value="malvasia">Malvasia</option>
-                                                    <option value="negroamaro">Negroamaro</option>
-                                                    <option value="primitivo">Primitivo</option>
-                                                    <option value="minutolo">Minutolo</option>
-                                                    <option value="verdeca">Verdeca</option>
-                                                </select>
-                                                <button
-                                                    className="btn btn-sm btn-outline-secondary"
-                                                    onClick={() => resetTrashFilters('villas')}
-                                                    title="Reset filtri"
-                                                >
-                                                    <i className="bi bi-arrow-clockwise"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                        
-                                        {trashPagination.villas.data.length === 0 ? (
-                                            <div className="text-center py-4">
-                                                <p className="text-muted mb-0">Nessuna richiesta villetta nel cestino</p>
-                                            </div>
-                                        ) : (
-                                            <>
-                                                <div className="table-responsive">
-                                                    <table className="table table-hover mb-0">
-                                                        <thead className="table-light">
-                                                            <tr>
-                                                                <th className="ps-4">Richiedente</th>
-                                                                <th>Villetta</th>
-                                                                <th>Periodo</th>
-                                                                <th>Eliminato il</th>
-                                                                <th className="pe-4 text-end">Azioni</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            {trashPagination.villas.data.map((inquiry) => (
-                                                                <tr key={inquiry.id}>
-                                                                    <td className="ps-4">
-                                                                        <div>
-                                                                            <div className="fw-medium">{inquiry.name} {inquiry.surname}</div>
-                                                                            <small className="text-muted">{inquiry.email}</small>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        {getVillaBadge(inquiry.villa_slug)}
-                                                                    </td>
-                                                                    <td>
-                                                                        {inquiry.checkin_date ? (
-                                                                            <>
-                                                                                <div>{formatDate(inquiry.checkin_date) || inquiry.checkin_date}</div>
-                                                                                {inquiry.checkout_date && (
-                                                                                    <small className="text-muted">→ {formatDate(inquiry.checkout_date) || inquiry.checkout_date}</small>
-                                                                                )}
-                                                                            </>
-                                                                        ) : (
-                                                                            <span className="text-muted">Non specificato</span>
-                                                                        )}
-                                                                    </td>
-                                                                    <td>
-                                                                        {inquiry.deleted_at && (
-                                                                            <>
-                                                                                <div>{new Date(inquiry.deleted_at).toLocaleDateString('it-IT')}</div>
-                                                                                <small className="text-muted">
-                                                                                    {new Date(inquiry.deleted_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
-                                                                                </small>
-                                                                            </>
-                                                                        )}
-                                                                    </td>
-                                                                    <td className="pe-4 text-end">
-                                                                        <div className="d-flex gap-2 justify-content-end">
-                                                                            <button
-                                                                                className="btn btn-sm btn-success"
-                                                                                onClick={() => handleRestoreInquiry(inquiry.id, 'villa')}
-                                                                                disabled={inquiriesLoading}
-                                                                                title="Ripristina richiesta"
-                                                                            >
-                                                                                <i className="bi bi-arrow-counterclockwise"></i>
-                                                                                <span className="d-none d-md-inline ms-1">Ripristina</span>
-                                                                            </button>
-                                                                            <button
-                                                                                className="btn btn-sm btn-outline-danger"
-                                                                                onClick={() => handlePermanentDeleteInquiry(inquiry.id, 'villa')}
-                                                                                disabled={inquiriesLoading}
-                                                                                title="Elimina definitivamente"
-                                                                            >
-                                                                                <i className="bi bi-trash"></i>
-                                                                                <span className="d-none d-md-inline ms-1">Elimina</span>
-                                                                            </button>
-                                                                        </div>
-                                                                    </td>
-                                                                </tr>
-                                                            ))}
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                                
-                                                {/* Paginazione Villette nel cestino */}
-                                                {trashPagination.villas.last_page > 1 && (
-                                                    <div className="d-flex justify-content-between align-items-center px-4 py-3 border-top">
-                                                        <small className="text-muted">
-                                                            Mostrando {trashPagination.villas.data.length} di {trashPagination.villas.total} richieste
-                                                        </small>
-                                                        <nav>
-                                                            <ul className="pagination mb-0 pagination-sm">
-                                                                <li className={`page-item ${trashPagination.villas.current_page === 1 ? 'disabled' : ''}`}>
-                                                                    <button
-                                                                        className="page-link"
-                                                                        onClick={() => handleTrashPageChange('villas', trashPagination.villas.current_page - 1)}
-                                                                        disabled={inquiriesLoading}
-                                                                    >
-                                                                        <i className="bi bi-chevron-left"></i>
-                                                                    </button>
-                                                                </li>
-                                                                {[...Array(trashPagination.villas.last_page)].map((_, i) => {
-                                                                    const page = i + 1;
-                                                                    if (
-                                                                        page === 1 ||
-                                                                        page === trashPagination.villas.last_page ||
-                                                                        (page >= trashPagination.villas.current_page - 2 && page <= trashPagination.villas.current_page + 2)
-                                                                    ) {
-                                                                        return (
-                                                                            <li key={page} className={`page-item ${trashPagination.villas.current_page === page ? 'active' : ''}`}>
-                                                                                <button
-                                                                                    className="page-link"
-                                                                                    onClick={() => handleTrashPageChange('villas', page)}
-                                                                                    disabled={inquiriesLoading}
-                                                                                >
-                                                                                    {page}
-                                                                                </button>
-                                                                            </li>
-                                                                        );
-                                                                    } else if (
-                                                                        page === trashPagination.villas.current_page - 3 ||
-                                                                        page === trashPagination.villas.current_page + 3
-                                                                    ) {
-                                                                        return (
-                                                                            <li key={page} className="page-item disabled">
-                                                                                <span className="page-link">...</span>
-                                                                            </li>
-                                                                        );
-                                                                    }
-                                                                    return null;
-                                                                })}
-                                                                <li className={`page-item ${trashPagination.villas.current_page === trashPagination.villas.last_page ? 'disabled' : ''}`}>
-                                                                    <button
-                                                                        className="page-link"
-                                                                        onClick={() => handleTrashPageChange('villas', trashPagination.villas.current_page + 1)}
-                                                                        disabled={inquiriesLoading}
-                                                                    >
-                                                                        <i className="bi bi-chevron-right"></i>
-                                                                    </button>
-                                                                </li>
-                                                            </ul>
-                                                        </nav>
-                                                    </div>
-                                                )}
-                                            </>
-                                        )}
+                                {/* NUOVI BOTTONI PER CAMBIARE PAGINA CESTINO */}
+                                <div className="px-4 py-3 border-bottom">
+                                    <div className="d-flex gap-2">
+                                        <button
+                                            className={`btn ${trashActiveTab === 'villas' ? 'btn-primary' : 'btn-outline-primary'}`}
+                                            onClick={() => setTrashActiveTab('villas')}
+                                        >
+                                            <i className="bi bi-house me-2"></i>
+                                            Richieste Villette
+                                            <span className="badge bg-light text-dark ms-2">
+                                                {trashedVillaInquiries.length}
+                                            </span>
+                                        </button>
+                                        <button
+                                            className={`btn ${trashActiveTab === 'contacts' ? 'btn-primary' : 'btn-outline-primary'}`}
+                                            onClick={() => setTrashActiveTab('contacts')}
+                                        >
+                                            <i className="bi bi-envelope me-2"></i>
+                                            Richieste Contatti
+                                            <span className="badge bg-light text-dark ms-2">
+                                                {trashedContactInquiries.length}
+                                            </span>
+                                        </button>
                                     </div>
+                                </div>
 
-                                    {/* Tab Contatti nel cestino */}
-                                    <div>
-                                        <div className="px-4 py-3 bg-light d-flex justify-content-between align-items-center">
-                                            <h6 className="mb-0 fw-bold">
-                                                <i className="bi bi-envelope me-2"></i>
-                                                Richieste Contatti ({trashedContactInquiries.length})
-                                            </h6>
-                                            
-                                            {/* Filtri per contatti nel cestino */}
-                                            <div className="d-flex gap-2">
-                                                <input
-                                                    type="text"
-                                                    className="form-control form-control-sm"
-                                                    placeholder="Cerca..."
-                                                    value={trashFilters.contacts.search}
-                                                    onChange={(e) => handleTrashFilterChange('contacts', 'search', e.target.value)}
-                                                    style={{ width: '150px' }}
-                                                />
-                                                <select
-                                                    className="form-select form-select-sm"
-                                                    value={trashFilters.contacts.status}
-                                                    onChange={(e) => handleTrashFilterChange('contacts', 'status', e.target.value)}
-                                                    style={{ width: '120px' }}
-                                                >
-                                                    <option value="">Tutti gli stati</option>
-                                                    <option value="new">Nuove</option>
-                                                    <option value="read">Lette</option>
-                                                    <option value="replied">Risposte</option>
-                                                    <option value="archived">Archiviate</option>
-                                                </select>
-                                                <select
-                                                    className="form-select form-select-sm"
-                                                    value={trashFilters.contacts.department}
-                                                    onChange={(e) => handleTrashFilterChange('contacts', 'department', e.target.value)}
-                                                    style={{ width: '120px' }}
-                                                >
-                                                    <option value="">Tutti</option>
-                                                    <option value="info">Info Generali</option>
-                                                    <option value="reservations">Prenotazioni</option>
-                                                    <option value="restaurant">Ristorante & Bar</option>
-                                                    <option value="spa">Resort & Spa</option>
-                                                    <option value="weddings">Matrimoni</option>
-                                                    <option value="events">Eventi</option>
-                                                    <option value="other">Altro</option>
-                                                </select>
-                                                <button
-                                                    className="btn btn-sm btn-outline-secondary"
-                                                    onClick={() => resetTrashFilters('contacts')}
-                                                    title="Reset filtri"
-                                                >
-                                                    <i className="bi bi-arrow-clockwise"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                        
-                                        {trashPagination.contacts.data.length === 0 ? (
-                                            <div className="text-center py-4">
-                                                <p className="text-muted mb-0">Nessuna richiesta contatto nel cestino</p>
-                                            </div>
-                                        ) : (
-                                            <>
-                                                <div className="table-responsive">
-                                                    <table className="table table-hover mb-0">
-                                                        <thead className="table-light">
-                                                            <tr>
-                                                                <th className="ps-4">Richiedente</th>
-                                                                <th>Dipartimento</th>
-                                                                <th>Oggetto</th>
-                                                                <th>Eliminato il</th>
-                                                                <th className="pe-4 text-end">Azioni</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            {trashPagination.contacts.data.map((inquiry) => (
-                                                                <tr key={inquiry.id}>
-                                                                    <td className="ps-4">
-                                                                        <div>
-                                                                            <div className="fw-medium">{inquiry.name} {inquiry.surname}</div>
-                                                                            <small className="text-muted">{inquiry.email}</small>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        {getDepartmentBadge(inquiry.department)}
-                                                                    </td>
-                                                                    <td>
-                                                                        <div className="fw-medium">{inquiry.subject}</div>
-                                                                        <small className="text-muted text-truncate d-block" style={{ maxWidth: '200px' }}>
-                                                                            {inquiry.message.substring(0, 50)}...
-                                                                        </small>
-                                                                    </td>
-                                                                    <td>
-                                                                        {inquiry.deleted_at && (
-                                                                            <>
-                                                                                <div>{new Date(inquiry.deleted_at).toLocaleDateString('it-IT')}</div>
-                                                                                <small className="text-muted">
-                                                                                    {new Date(inquiry.deleted_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
-                                                                                </small>
-                                                                            </>
-                                                                        )}
-                                                                    </td>
-                                                                    <td className="pe-4 text-end">
-                                                                        <div className="d-flex gap-2 justify-content-end">
-                                                                            <button
-                                                                                className="btn btn-sm btn-success"
-                                                                                onClick={() => handleRestoreInquiry(inquiry.id, 'contact')}
-                                                                                disabled={inquiriesLoading}
-                                                                                title="Ripristina richiesta"
-                                                                            >
-                                                                                <i className="bi bi-arrow-counterclockwise"></i>
-                                                                                <span className="d-none d-md-inline ms-1">Ripristina</span>
-                                                                            </button>
-                                                                            <button
-                                                                                className="btn btn-sm btn-outline-danger"
-                                                                                onClick={() => handlePermanentDeleteInquiry(inquiry.id, 'contact')}
-                                                                                disabled={inquiriesLoading}
-                                                                                title="Elimina definitivamente"
-                                                                            >
-                                                                                <i className="bi bi-trash"></i>
-                                                                                <span className="d-none d-md-inline ms-1">Elimina</span>
-                                                                            </button>
-                                                                        </div>
-                                                                    </td>
-                                                                </tr>
-                                                            ))}
-                                                        </tbody>
-                                                    </table>
-                                                </div>
+                                <div className="modal-body p-0" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
+                                    {/* Tab Villette nel cestino - Mostrato solo se trashActiveTab === 'villas' */}
+                                    {trashActiveTab === 'villas' && (
+                                        <div className="border-bottom">
+                                            <div className="px-4 py-3 bg-light d-flex justify-content-between align-items-center">
+                                                <h6 className="mb-0 fw-bold">
+                                                    <i className="bi bi-house me-2"></i>
+                                                    Richieste Villette nel cestino ({trashedVillaInquiries.length})
+                                                </h6>
                                                 
-                                                {/* Paginazione Contatti nel cestino */}
-                                                {trashPagination.contacts.last_page > 1 && (
-                                                    <div className="d-flex justify-content-between align-items-center px-4 py-3 border-top">
-                                                        <small className="text-muted">
-                                                            Mostrando {trashPagination.contacts.data.length} di {trashPagination.contacts.total} richieste
-                                                        </small>
-                                                        <nav>
-                                                            <ul className="pagination mb-0 pagination-sm">
-                                                                <li className={`page-item ${trashPagination.contacts.current_page === 1 ? 'disabled' : ''}`}>
-                                                                    <button
-                                                                        className="page-link"
-                                                                        onClick={() => handleTrashPageChange('contacts', trashPagination.contacts.current_page - 1)}
-                                                                        disabled={inquiriesLoading}
-                                                                    >
-                                                                        <i className="bi bi-chevron-left"></i>
-                                                                    </button>
-                                                                </li>
-                                                                {[...Array(trashPagination.contacts.last_page)].map((_, i) => {
-                                                                    const page = i + 1;
-                                                                    if (
-                                                                        page === 1 ||
-                                                                        page === trashPagination.contacts.last_page ||
-                                                                        (page >= trashPagination.contacts.current_page - 2 && page <= trashPagination.contacts.current_page + 2)
-                                                                    ) {
-                                                                        return (
-                                                                            <li key={page} className={`page-item ${trashPagination.contacts.current_page === page ? 'active' : ''}`}>
+                                                {/* Filtri per villette nel cestino */}
+                                                <div className="d-flex gap-2">
+                                                    <input
+                                                        type="text"
+                                                        className="form-control form-control-sm"
+                                                        placeholder="Cerca..."
+                                                        value={trashFilters.villas.search}
+                                                        onChange={(e) => handleTrashFilterChange('villas', 'search', e.target.value)}
+                                                        style={{ width: '150px' }}
+                                                    />
+                                                    <select
+                                                        className="form-select form-select-sm"
+                                                        value={trashFilters.villas.status}
+                                                        onChange={(e) => handleTrashFilterChange('villas', 'status', e.target.value)}
+                                                        style={{ width: '120px' }}
+                                                    >
+                                                        <option value="">Tutti gli stati</option>
+                                                        <option value="new">Nuove</option>
+                                                        <option value="read">Lette</option>
+                                                        <option value="replied">Risposte</option>
+                                                        <option value="archived">Archiviate</option>
+                                                    </select>
+                                                    <select
+                                                        className="form-select form-select-sm"
+                                                        value={trashFilters.villas.villa}
+                                                        onChange={(e) => handleTrashFilterChange('villas', 'villa', e.target.value)}
+                                                        style={{ width: '120px' }}
+                                                    >
+                                                        <option value="">Tutte</option>
+                                                        <option value="malvasia">Malvasia</option>
+                                                        <option value="negroamaro">Negroamaro</option>
+                                                        <option value="primitivo">Primitivo</option>
+                                                        <option value="minutolo">Minutolo</option>
+                                                        <option value="verdeca">Verdeca</option>
+                                                    </select>
+                                                    <button
+                                                        className="btn btn-sm btn-outline-secondary"
+                                                        onClick={() => resetTrashFilters('villas')}
+                                                        title="Reset filtri"
+                                                    >
+                                                        <i className="bi bi-arrow-clockwise"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            {trashPagination.villas.data.length === 0 ? (
+                                                <div className="text-center py-4">
+                                                    <p className="text-muted mb-0">Nessuna richiesta villetta nel cestino</p>
+                                                </div>
+                                            ) : (
+                                                <>
+                                                    <div className="table-responsive">
+                                                        <table className="table table-hover mb-0">
+                                                            <thead className="table-light">
+                                                                <tr>
+                                                                    <th className="ps-4">Richiedente</th>
+                                                                    <th>Villetta</th>
+                                                                    <th>Periodo</th>
+                                                                    <th>Eliminato il</th>
+                                                                    <th className="pe-4 text-end">Azioni</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                {trashPagination.villas.data.map((inquiry) => (
+                                                                    <tr key={inquiry.id}>
+                                                                        <td className="ps-4">
+                                                                            <div>
+                                                                                <div className="fw-medium">{inquiry.name} {inquiry.surname}</div>
+                                                                                <small className="text-muted">{inquiry.email}</small>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            {getVillaBadge(inquiry.villa_slug)}
+                                                                        </td>
+                                                                        <td>
+                                                                            {inquiry.checkin_date ? (
+                                                                                <>
+                                                                                    <div>{formatDate(inquiry.checkin_date) || inquiry.checkin_date}</div>
+                                                                                    {inquiry.checkout_date && (
+                                                                                        <small className="text-muted">→ {formatDate(inquiry.checkout_date) || inquiry.checkout_date}</small>
+                                                                                    )}
+                                                                                </>
+                                                                            ) : (
+                                                                                <span className="text-muted">Non specificato</span>
+                                                                            )}
+                                                                        </td>
+                                                                        <td>
+                                                                            {inquiry.deleted_at && (
+                                                                                <>
+                                                                                    <div>{new Date(inquiry.deleted_at).toLocaleDateString('it-IT')}</div>
+                                                                                    <small className="text-muted">
+                                                                                        {new Date(inquiry.deleted_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                                    </small>
+                                                                                </>
+                                                                            )}
+                                                                        </td>
+                                                                        <td className="pe-4 text-end">
+                                                                            <div className="d-flex gap-2 justify-content-end">
                                                                                 <button
-                                                                                    className="page-link"
-                                                                                    onClick={() => handleTrashPageChange('contacts', page)}
+                                                                                    className="btn btn-sm btn-success"
+                                                                                    onClick={() => handleRestoreInquiry(inquiry.id, 'villa')}
                                                                                     disabled={inquiriesLoading}
+                                                                                    title="Ripristina richiesta"
                                                                                 >
-                                                                                    {page}
+                                                                                    <i className="bi bi-arrow-counterclockwise"></i>
+                                                                                    <span className="d-none d-md-inline ms-1">Ripristina</span>
                                                                                 </button>
-                                                                            </li>
-                                                                        );
-                                                                    } else if (
-                                                                        page === trashPagination.contacts.current_page - 3 ||
-                                                                        page === trashPagination.contacts.current_page + 3
-                                                                    ) {
-                                                                        return (
-                                                                            <li key={page} className="page-item disabled">
-                                                                                <span className="page-link">...</span>
-                                                                            </li>
-                                                                        );
-                                                                    }
-                                                                    return null;
-                                                                })}
-                                                                <li className={`page-item ${trashPagination.contacts.current_page === trashPagination.contacts.last_page ? 'disabled' : ''}`}>
-                                                                    <button
-                                                                        className="page-link"
-                                                                        onClick={() => handleTrashPageChange('contacts', trashPagination.contacts.current_page + 1)}
-                                                                        disabled={inquiriesLoading}
-                                                                    >
-                                                                        <i className="bi bi-chevron-right"></i>
-                                                                    </button>
-                                                                </li>
-                                                            </ul>
-                                                        </nav>
+                                                                                <button
+                                                                                    className="btn btn-sm btn-outline-danger"
+                                                                                    onClick={() => handlePermanentDeleteInquiry(inquiry.id, 'villa')}
+                                                                                    disabled={inquiriesLoading}
+                                                                                    title="Elimina definitivamente"
+                                                                                >
+                                                                                    <i className="bi bi-trash"></i>
+                                                                                    <span className="d-none d-md-inline ms-1">Elimina</span>
+                                                                                </button>
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
                                                     </div>
-                                                )}
-                                            </>
-                                        )}
-                                    </div>
+                                                    
+                                                    {/* Paginazione Villette nel cestino */}
+                                                    {trashPagination.villas.last_page > 1 && (
+                                                        <div className="d-flex justify-content-between align-items-center px-4 py-3 border-top">
+                                                            <small className="text-muted">
+                                                                Mostrando {trashPagination.villas.data.length} di {trashPagination.villas.total} richieste
+                                                            </small>
+                                                            <nav>
+                                                                <ul className="pagination mb-0 pagination-sm">
+                                                                    <li className={`page-item ${trashPagination.villas.current_page === 1 ? 'disabled' : ''}`}>
+                                                                        <button
+                                                                            className="page-link"
+                                                                            onClick={() => handleTrashPageChange('villas', trashPagination.villas.current_page - 1)}
+                                                                            disabled={inquiriesLoading}
+                                                                        >
+                                                                            <i className="bi bi-chevron-left"></i>
+                                                                        </button>
+                                                                    </li>
+                                                                    {[...Array(trashPagination.villas.last_page)].map((_, i) => {
+                                                                        const page = i + 1;
+                                                                        if (
+                                                                            page === 1 ||
+                                                                            page === trashPagination.villas.last_page ||
+                                                                            (page >= trashPagination.villas.current_page - 2 && page <= trashPagination.villas.current_page + 2)
+                                                                        ) {
+                                                                            return (
+                                                                                <li key={page} className={`page-item ${trashPagination.villas.current_page === page ? 'active' : ''}`}>
+                                                                                    <button
+                                                                                        className="page-link"
+                                                                                        onClick={() => handleTrashPageChange('villas', page)}
+                                                                                        disabled={inquiriesLoading}
+                                                                                    >
+                                                                                        {page}
+                                                                                    </button>
+                                                                                </li>
+                                                                            );
+                                                                        } else if (
+                                                                            page === trashPagination.villas.current_page - 3 ||
+                                                                            page === trashPagination.villas.current_page + 3
+                                                                        ) {
+                                                                            return (
+                                                                                <li key={page} className="page-item disabled">
+                                                                                    <span className="page-link">...</span>
+                                                                                </li>
+                                                                            );
+                                                                        }
+                                                                        return null;
+                                                                    })}
+                                                                    <li className={`page-item ${trashPagination.villas.current_page === trashPagination.villas.last_page ? 'disabled' : ''}`}>
+                                                                        <button
+                                                                            className="page-link"
+                                                                            onClick={() => handleTrashPageChange('villas', trashPagination.villas.current_page + 1)}
+                                                                            disabled={inquiriesLoading}
+                                                                        >
+                                                                            <i className="bi bi-chevron-right"></i>
+                                                                        </button>
+                                                                    </li>
+                                                                </ul>
+                                                            </nav>
+                                                        </div>
+                                                    )}
+                                                </>
+                                            )}
+                                        </div>
+                                    )}
+
+                                    {/* Tab Contatti nel cestino - Mostrato solo se trashActiveTab === 'contacts' */}
+                                    {trashActiveTab === 'contacts' && (
+                                        <div>
+                                            <div className="px-4 py-3 bg-light d-flex justify-content-between align-items-center">
+                                                <h6 className="mb-0 fw-bold">
+                                                    <i className="bi bi-envelope me-2"></i>
+                                                    Richieste Contatti nel cestino ({trashedContactInquiries.length})
+                                                </h6>
+                                                
+                                                {/* Filtri per contatti nel cestino */}
+                                                <div className="d-flex gap-2">
+                                                    <input
+                                                        type="text"
+                                                        className="form-control form-control-sm"
+                                                        placeholder="Cerca..."
+                                                        value={trashFilters.contacts.search}
+                                                        onChange={(e) => handleTrashFilterChange('contacts', 'search', e.target.value)}
+                                                        style={{ width: '150px' }}
+                                                    />
+                                                    <select
+                                                        className="form-select form-select-sm"
+                                                        value={trashFilters.contacts.status}
+                                                        onChange={(e) => handleTrashFilterChange('contacts', 'status', e.target.value)}
+                                                        style={{ width: '120px' }}
+                                                    >
+                                                        <option value="">Tutti gli stati</option>
+                                                        <option value="new">Nuove</option>
+                                                        <option value="read">Lette</option>
+                                                        <option value="replied">Risposte</option>
+                                                        <option value="archived">Archiviate</option>
+                                                    </select>
+                                                    <select
+                                                        className="form-select form-select-sm"
+                                                        value={trashFilters.contacts.department}
+                                                        onChange={(e) => handleTrashFilterChange('contacts', 'department', e.target.value)}
+                                                        style={{ width: '120px' }}
+                                                    >
+                                                        <option value="">Tutti</option>
+                                                        <option value="info">Info Generali</option>
+                                                        <option value="reservations">Prenotazioni</option>
+                                                        <option value="restaurant">Ristorante & Bar</option>
+                                                        <option value="spa">Resort & Spa</option>
+                                                        <option value="weddings">Matrimoni</option>
+                                                        <option value="events">Eventi</option>
+                                                        <option value="other">Altro</option>
+                                                    </select>
+                                                    <button
+                                                        className="btn btn-sm btn-outline-secondary"
+                                                        onClick={() => resetTrashFilters('contacts')}
+                                                        title="Reset filtri"
+                                                    >
+                                                        <i className="bi bi-arrow-clockwise"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            {trashPagination.contacts.data.length === 0 ? (
+                                                <div className="text-center py-4">
+                                                    <p className="text-muted mb-0">Nessuna richiesta contatto nel cestino</p>
+                                                </div>
+                                            ) : (
+                                                <>
+                                                    <div className="table-responsive">
+                                                        <table className="table table-hover mb-0">
+                                                            <thead className="table-light">
+                                                                <tr>
+                                                                    <th className="ps-4">Richiedente</th>
+                                                                    <th>Dipartimento</th>
+                                                                    <th>Oggetto</th>
+                                                                    <th>Eliminato il</th>
+                                                                    <th className="pe-4 text-end">Azioni</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                {trashPagination.contacts.data.map((inquiry) => (
+                                                                    <tr key={inquiry.id}>
+                                                                        <td className="ps-4">
+                                                                            <div>
+                                                                                <div className="fw-medium">{inquiry.name} {inquiry.surname}</div>
+                                                                                <small className="text-muted">{inquiry.email}</small>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            {getDepartmentBadge(inquiry.department)}
+                                                                        </td>
+                                                                        <td>
+                                                                            <div>
+                                                                                <div className="fw-medium text-truncate" style={{ maxWidth: '200px' }} title={inquiry.subject}>
+                                                                                    {inquiry.subject}
+                                                                                </div>
+                                                                                <small className="text-muted text-truncate d-block" style={{ maxWidth: '200px' }} title={inquiry.message}>
+                                                                                    {inquiry.message.substring(0, 50)}...
+                                                                                </small>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            {inquiry.deleted_at && (
+                                                                                <>
+                                                                                    <div>{new Date(inquiry.deleted_at).toLocaleDateString('it-IT')}</div>
+                                                                                    <small className="text-muted">
+                                                                                        {new Date(inquiry.deleted_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                                    </small>
+                                                                                </>
+                                                                            )}
+                                                                        </td>
+                                                                        <td className="pe-4 text-end">
+                                                                            <div className="d-flex gap-2 justify-content-end">
+                                                                                <button
+                                                                                    className="btn btn-sm btn-success"
+                                                                                    onClick={() => handleRestoreInquiry(inquiry.id, 'contact')}
+                                                                                    disabled={inquiriesLoading}
+                                                                                    title="Ripristina richiesta"
+                                                                                >
+                                                                                    <i className="bi bi-arrow-counterclockwise"></i>
+                                                                                    <span className="d-none d-md-inline ms-1">Ripristina</span>
+                                                                                </button>
+                                                                                <button
+                                                                                    className="btn btn-sm btn-outline-danger"
+                                                                                    onClick={() => handlePermanentDeleteInquiry(inquiry.id, 'contact')}
+                                                                                    disabled={inquiriesLoading}
+                                                                                    title="Elimina definitivamente"
+                                                                                >
+                                                                                    <i className="bi bi-trash"></i>
+                                                                                    <span className="d-none d-md-inline ms-1">Elimina</span>
+                                                                                </button>
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    
+                                                    {/* Paginazione Contatti nel cestino */}
+                                                    {trashPagination.contacts.last_page > 1 && (
+                                                        <div className="d-flex justify-content-between align-items-center px-4 py-3 border-top">
+                                                            <small className="text-muted">
+                                                                Mostrando {trashPagination.contacts.data.length} di {trashPagination.contacts.total} richieste
+                                                            </small>
+                                                            <nav>
+                                                                <ul className="pagination mb-0 pagination-sm">
+                                                                    <li className={`page-item ${trashPagination.contacts.current_page === 1 ? 'disabled' : ''}`}>
+                                                                        <button
+                                                                            className="page-link"
+                                                                            onClick={() => handleTrashPageChange('contacts', trashPagination.contacts.current_page - 1)}
+                                                                            disabled={inquiriesLoading}
+                                                                        >
+                                                                            <i className="bi bi-chevron-left"></i>
+                                                                        </button>
+                                                                    </li>
+                                                                    {[...Array(trashPagination.contacts.last_page)].map((_, i) => {
+                                                                        const page = i + 1;
+                                                                        if (
+                                                                            page === 1 ||
+                                                                            page === trashPagination.contacts.last_page ||
+                                                                            (page >= trashPagination.contacts.current_page - 2 && page <= trashPagination.contacts.current_page + 2)
+                                                                        ) {
+                                                                            return (
+                                                                                <li key={page} className={`page-item ${trashPagination.contacts.current_page === page ? 'active' : ''}`}>
+                                                                                    <button
+                                                                                        className="page-link"
+                                                                                        onClick={() => handleTrashPageChange('contacts', page)}
+                                                                                        disabled={inquiriesLoading}
+                                                                                    >
+                                                                                        {page}
+                                                                                    </button>
+                                                                                </li>
+                                                                            );
+                                                                        } else if (
+                                                                            page === trashPagination.contacts.current_page - 3 ||
+                                                                            page === trashPagination.contacts.current_page + 3
+                                                                        ) {
+                                                                            return (
+                                                                                <li key={page} className="page-item disabled">
+                                                                                    <span className="page-link">...</span>
+                                                                                </li>
+                                                                            );
+                                                                        }
+                                                                        return null;
+                                                                    })}
+                                                                    <li className={`page-item ${trashPagination.contacts.current_page === trashPagination.contacts.last_page ? 'disabled' : ''}`}>
+                                                                        <button
+                                                                            className="page-link"
+                                                                            onClick={() => handleTrashPageChange('contacts', trashPagination.contacts.current_page + 1)}
+                                                                            disabled={inquiriesLoading}
+                                                                        >
+                                                                            <i className="bi bi-chevron-right"></i>
+                                                                        </button>
+                                                                    </li>
+                                                                </ul>
+                                                            </nav>
+                                                        </div>
+                                                    )}
+                                                </>
+                                            )}
+                                        </div>
+                                    )}
                                 </div>
 
                                 <div className="modal-footer border-top px-4 py-3">
@@ -2811,7 +2868,7 @@ const DashboardAdmin = () => {
                                             Le richieste nel cestino verranno eliminate definitivamente dopo 30 giorni
                                         </div>
                                         <div className="d-flex gap-2">
-                                            {inquiriesStats.villas.trashed > 0 && (
+                                            {trashActiveTab === 'villas' && inquiriesStats.villas.trashed > 0 && (
                                                 <button
                                                     className="btn btn-sm btn-outline-danger"
                                                     onClick={() => handleEmptyTrash('villa')}
@@ -2821,7 +2878,7 @@ const DashboardAdmin = () => {
                                                     Svuota Cestino Villette
                                                 </button>
                                             )}
-                                            {inquiriesStats.contacts.trashed > 0 && (
+                                            {trashActiveTab === 'contacts' && inquiriesStats.contacts.trashed > 0 && (
                                                 <button
                                                     className="btn btn-sm btn-outline-danger"
                                                     onClick={() => handleEmptyTrash('contact')}
@@ -4666,13 +4723,24 @@ const DashboardAdmin = () => {
                         </>
                     )}
 
-                    {/* Inquiries Tab - RICHIESTE VILLETTE E CONTATTI */}
+                    {/* Inquiries Tab - RICHIESTE VILLETTE E CONTATTI - MODIFICATO CON BOTTONE DI RICARICA */}
                     {activeTab === "inquiries" && (
                         <div className="inquiries-tab">
                             {/* Header con cestino e filtro tipo */}
                             <div className="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
                                 <h2 className="h4 mb-0">Gestione Richieste</h2>
                                 <div className="d-flex flex-wrap gap-2">
+                                    {/* BOTTONE DI RICARICA - NUOVO */}
+                                    <button
+                                        className="btn btn-outline-success"
+                                        onClick={reloadAllInquiries}
+                                        disabled={inquiriesLoading}
+                                        title="Aggiorna tutte le richieste"
+                                    >
+                                        <i className={`bi ${inquiriesLoading ? 'bi-arrow-repeat spin' : 'bi-arrow-repeat'} me-2`}></i>
+                                        {inquiriesLoading ? 'Aggiornamento...' : 'Aggiorna Richieste'}
+                                    </button>
+
                                     {/* Filtro Tipo Richiesta - Radio buttons style */}
                                     <div className="btn-group" role="group">
                                         <button
@@ -4899,11 +4967,24 @@ const DashboardAdmin = () => {
                             {/* Tabella condizionale in base al tipo selezionato */}
                             {inquiryType === 'villas' && (
                                 <div className="card">
-                                    <div className="card-header bg-light">
+                                    <div className="card-header bg-light d-flex justify-content-between align-items-center">
                                         <h5 className="mb-0">
                                             <i className="bi bi-house me-2"></i>
                                             Richieste Villette ({inquiriesPagination.total || villaInquiries.length})
                                         </h5>
+                                        {/* BOTTONE DI RICARICA PER VILLETTE */}
+                                        <button
+                                            className="btn btn-sm btn-outline-success"
+                                            onClick={() => {
+                                                loadVillaInquiries(1);
+                                                loadInquiriesStats();
+                                                toast.info('Aggiornamento richieste villette...');
+                                            }}
+                                            disabled={inquiriesLoading}
+                                            title="Aggiorna richieste villette"
+                                        >
+                                            <i className={`bi ${inquiriesLoading ? 'bi-arrow-repeat spin' : 'bi-arrow-repeat'}`}></i>
+                                        </button>
                                     </div>
                                     <div className="card-body p-0">
                                         {villaInquiries.length === 0 ? (
@@ -5120,11 +5201,24 @@ const DashboardAdmin = () => {
 
                             {inquiryType === 'contacts' && (
                                 <div className="card">
-                                    <div className="card-header bg-light">
+                                    <div className="card-header bg-light d-flex justify-content-between align-items-center">
                                         <h5 className="mb-0">
                                             <i className="bi bi-envelope me-2"></i>
                                             Richieste Contatti ({inquiriesPagination.total || contactInquiries.length})
                                         </h5>
+                                        {/* BOTTONE DI RICARICA PER CONTATTI */}
+                                        <button
+                                            className="btn btn-sm btn-outline-success"
+                                            onClick={() => {
+                                                loadContactInquiries(1);
+                                                loadInquiriesStats();
+                                                toast.info('Aggiornamento richieste contatti...');
+                                            }}
+                                            disabled={inquiriesLoading}
+                                            title="Aggiorna richieste contatti"
+                                        >
+                                            <i className={`bi ${inquiriesLoading ? 'bi-arrow-repeat spin' : 'bi-arrow-repeat'}`}></i>
+                                        </button>
                                     </div>
                                     <div className="card-body p-0">
                                         {contactInquiries.length === 0 ? (
