@@ -932,8 +932,8 @@ const DashboardAdmin = () => {
 
     const getVillaBadge = (villaSlug) => {
         const colors = {
-            'malvasia': 'bg-purple',
-            'negroamaro': 'bg-dark',
+            'malvasia': 'bg-primary',
+            'negroamaro': 'bg-info',
             'primitivo': 'bg-danger',
             'minutolo': 'bg-warning',
             'verdeca': 'bg-success'
@@ -4732,7 +4732,7 @@ const DashboardAdmin = () => {
                                 <div className="d-flex flex-wrap gap-2">
                                     {/* BOTTONE DI RICARICA - NUOVO */}
                                     <button
-                                        className="btn btn-outline-success"
+                                        className="btn btn-success"
                                         onClick={reloadAllInquiries}
                                         disabled={inquiriesLoading}
                                         title="Aggiorna tutte le richieste"
