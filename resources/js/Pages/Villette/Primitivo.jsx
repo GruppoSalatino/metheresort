@@ -527,17 +527,26 @@ const Primitivo = () => {
     });
 
     try {
-      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+      // Recupera il token CSRF dal meta tag (metodo più semplice e affidabile)
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
       
+      // Prepara gli headers
+      const headers = {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Accept-Language': currentLocale,
+        'X-Requested-With': 'XMLHttpRequest'
+      };
+
+      // Aggiungi il token CSRF SOLO se esiste
+      if (csrfToken) {
+        headers['X-CSRF-TOKEN'] = csrfToken;
+      }
+
       const response = await fetch(villaConfig.endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'Accept-Language': currentLocale,
-          'X-Requested-With': 'XMLHttpRequest',
-          'X-CSRF-TOKEN': csrfToken || ''
-        },
+        headers: headers,
+        credentials: 'same-origin', // Importante per inviare i cookie di sessione
         body: JSON.stringify({
           nome: formData.nome.trim(),
           cognome: formData.cognome.trim(),
@@ -580,11 +589,21 @@ const Primitivo = () => {
       }
     } catch (error) {
       console.error('Errore:', error);
+      
+      // Messaggio di errore più specifico
+      let errorMessage = translations.form_error_server || "Si è verificato un errore. Per favore, riprova più tardi.";
+      
+      if (error.message && (error.message.includes('CSRF') || error.message.includes('token') || error.message.includes('419'))) {
+        errorMessage = "Errore di sessione. Per favore, ricarica la pagina e riprova.";
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+      
       setFormStatus({
         submitting: false,
         success: false,
         error: true,
-        message: error.message || translations.form_error_server || "Si è verificato un errore. Per favore, riprova più tardi o contattaci direttamente a info@metheresort.it"
+        message: errorMessage
       });
     }
   };
