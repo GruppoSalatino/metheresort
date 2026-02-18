@@ -26,10 +26,10 @@ jobs:
       - name: 🚀 Deploy Sito via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: metheresort
+          server: ftp.metheresort.it
           username: metheresftp
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           local-dir: ./  # pubblica tutta la root del progetto
           server-dir: /public_html/
-          security: strict
+          security: loose
