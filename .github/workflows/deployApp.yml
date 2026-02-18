@@ -31,5 +31,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           local-dir: /  # pubblica tutta la root del progetto
-          server-dir: /metheresort.it/public_html
+          server-dir: metheresort.it/public_html
           security: strict
