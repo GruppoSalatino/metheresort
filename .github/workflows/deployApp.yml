@@ -34,8 +34,11 @@ jobs:
           server-dir: /
           security: loose
           exclude: |
-            **/node_modules/**
-            **/vendor/**        # <--- AGGIUNGI QUESTO
-            **/.git*
-            .env
-            tests/
+            **/.git*          
+            **/node_modules/** 
+            **/vendor/**       
+            **/.env*           
+            **/storage/*.php   
+            **/tests/**        
+            phpunit.xml
+            README.md
