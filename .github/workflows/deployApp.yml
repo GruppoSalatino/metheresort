@@ -18,17 +18,40 @@ jobs:
           npm ci
           npm run build
 
-      - name: 📦 Install Composer deps
-        uses: php-actions/composer@v6
-        with:
-          php_version: "8.2"
-
-      - name: 🚀 Deploy Sito via FTP
+      - name: 🚀 Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: "82.198.228.245"
           username: u394310809.metheresftp
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
-          local-dir: ./  # pubblica tutta la root del progetto
+          local-dir: ./
           server-dir: /
+          security: loose
+          # ESCLUDI SOLO LE CARTelle GROSSE E INUTILI
+          exclude: |
+            # Cartelle giganti (più problematiche)
+            **/node_modules/
+            **/vendor/
+            
+            # Cache e file temporanei (non necessari in produzione)
+            **/storage/framework/cache/**
+            **/storage/framework/sessions/**
+            **/storage/framework/views/**
+            **/storage/logs/**
+            **/storage/debugbar/**
+            
+            # Git e versionamento
+            **/.git*
+            .github/
+            
+            # File di ambiente (da gestire separatamente)
+            .env
+            .env.*
+            !.env.example
+            
+            # Test e sviluppo
+            tests/
+            **/tests/
+            phpunit.xml
+            **/*.test.php
