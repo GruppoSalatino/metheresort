@@ -1,35 +1,49 @@
-name: "🚀 Deploy Sito Resort to FTP"
+name: Deploy Laravel
 
 on:
   push:
-    branches: [ "dev" ]
-  workflow_dispatch:
+    branches: [ dev ]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
+    
     steps:
-      - name: 📥 Checkout repository
-        uses: actions/checkout@v4
-
-      - name: 📦 Install Node & Build
-        run: |
-          npm ci
-          npm run build
-
-      - name: 📦 Install Composer deps
-        uses: php-actions/composer@v6
+      - uses: actions/checkout@v4
+      
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          php_version: "8.2"
-
-      - name: 🚀 Deploy Sito via FTP
+          php-version: '8.1'
+          
+      - name: Install Dependencies
+        run: |
+          composer install --no-dev --optimize-autoloader
+          npm ci && npm run build
+          
+      - name: Prepare for deployment
+        run: |
+          # Crea un archivio pulito per il deploy
+          mkdir deploy
+          
+          # Copia solo i file necessari
+          cp -r app bootstrap config public resources routes lang deploy/
+          cp -r vendor deploy/
+          cp artisan composer.json composer.lock package.json deploy/
+          
+          # Crea le directory necessarie per lo storage
+          mkdir -p deploy/storage/{app,framework,logs}
+          mkdir -p deploy/storage/framework/{cache,sessions,views}
+          
+          # Imposta permessi corretti
+          find deploy -type d -exec chmod 755 {} \;
+          find deploy -type f -exec chmod 644 {} \;
+          
+      - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: "82.198.228.245"
           username: u394310809.metheresftp
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          local-dir: ./  # pubblica tutta la root del progetto
+          local-dir: ./
           server-dir: /
-          security: loose
