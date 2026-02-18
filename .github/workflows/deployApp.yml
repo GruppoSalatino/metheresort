@@ -26,7 +26,7 @@ jobs:
       - name: 🚀 Deploy Sito via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: www.metheresort.it
+          server: metheresort
           username: metheresftp
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
