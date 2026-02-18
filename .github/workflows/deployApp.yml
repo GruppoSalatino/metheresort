@@ -30,6 +30,6 @@ jobs:
           username: metheresftp
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
-          local-dir: /  # pubblica tutta la root del progetto
-          server-dir: /public_html
+          local-dir: ./  # pubblica tutta la root del progetto
+          server-dir: /public_html/
           security: strict
