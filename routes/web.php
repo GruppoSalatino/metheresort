@@ -208,4 +208,4 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
 // --- ROTTE DI FALLBACK (404) ---
 Route::fallback(function () {
     return Inertia::render('Errors/404', ['status' => 404]);
-})->where('any', '.*');
+});

@@ -33,3 +33,9 @@ jobs:
           local-dir: ./  # pubblica tutta la root del progetto
           server-dir: /
           security: loose
+          exclude: |
+            **/node_modules/**
+            **/vendor/**        # <--- AGGIUNGI QUESTO
+            **/.git*
+            .env
+            tests/

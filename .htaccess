@@ -5,9 +5,13 @@
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # Reindirizza alla cartella public senza mostrarla nell'URL
+    # IMPORTANTE: Gestisci correttamente la root
+    # Se la richiesta è ESATTAMENTE la root (/)
+    RewriteRule ^$ public/index.php [L]
+
+    # Se non è la root, reindirizza alla cartella public
     RewriteCond %{REQUEST_URI} !^/public/
-    RewriteRule ^(.*)$ public/$1 [L,QSA]
+    RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
 # Protezione file sensibili
