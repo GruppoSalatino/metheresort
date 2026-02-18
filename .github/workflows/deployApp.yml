@@ -33,12 +33,3 @@ jobs:
           local-dir: ./  # pubblica tutta la root del progetto
           server-dir: /
           security: loose
-          exclude: |
-            **/.git*          
-            **/node_modules/** 
-            **/vendor/**       
-            **/.env*           
-            **/storage/*.php   
-            **/tests/**        
-            phpunit.xml
-            README.md
