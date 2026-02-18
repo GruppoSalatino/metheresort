@@ -28,4 +28,3 @@ jobs:
           local-dir: ./
           server-dir: /
           security: loose
-
