@@ -25,7 +25,7 @@ const TermsConditions = () => {
   /* =========================
     SEO CONFIG – TERMINI E CONDIZIONI
   ========================= */
-  const baseUrl = "http://test.metheresort.it";
+  const baseUrl = "https://www.metheresort.it";
   const pageUrl = `${baseUrl}/termini-condizioni`;
   const ogImage = `${baseUrl}/images/home/home-1-thb.jpg`;
 

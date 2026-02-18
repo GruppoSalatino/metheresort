@@ -60,7 +60,7 @@ const Eventi = () => {
   /* =========================
     SEO CONFIG – EVENTI
   ========================= */
-  const baseUrl = "http://test.metheresort.it";
+  const baseUrl = "https://www.metheresort.it";
   const pageUrl = `${baseUrl}/eventi`;
   const ogImage = `${baseUrl}/images/home/home-1-thb.jpg`; // Puoi sostituire con immagine evento principale o hero
 

@@ -79,7 +79,7 @@ const ContattiPage = () => {
   /* =========================
     SEO CONFIG – CONTATTI
   ========================= */
-  const baseUrl = "http://test.metheresort.it";
+  const baseUrl = "https://www.metheresort.it";
   const pageUrl = `${baseUrl}/contatti`;
   const ogImage = `${baseUrl}/images/home/home-1-thb.jpg`;
 

@@ -203,7 +203,7 @@ const PiscinaPage = () => {
   /* =========================
     SEO CONFIG – PISCINA PAGE
   ========================= */
-  const baseUrl = "http://test.metheresort.it";
+  const baseUrl = "https://www.metheresort.it";
   const pageUrl = `${baseUrl}/piscina`;
   const ogImage = `${baseUrl}/images/piscina/DSC_7995.jpg`;
 

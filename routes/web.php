@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\AdminOnlineStatusController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\VillaContactController;
 use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
@@ -47,6 +48,10 @@ Route::get('/faq', fn () => Inertia::render('FAQ'));
 // Termini e Condizioni e Privacy Policy
 Route::get('/terms-of-service', fn () => Inertia::render('TerminiECondizioni'));
 Route::get('/privacy-policy', fn () => Inertia::render('PrivacyPolicy'))->name('privacy');
+
+// --- API PUBBLICHE ---
+// API Testimonianze Pubbliche
+Route::get('/api/testimonials', [TestimonialController::class, 'publicIndex'])->name('api.testimonials.public');
 
 // --- API CONTATTI VILLETTE ---
 Route::prefix('api/contact')->name('api.contact.')->group(function () {
@@ -132,6 +137,23 @@ Route::middleware(['admin', \App\Http\Middleware\TrackAdminActivity::class])->pr
         Route::delete('/{event}/force', [DashboardAdminController::class, 'forceDelete'])->name('forceDelete');
         Route::post('/empty-trash', [DashboardAdminController::class, 'emptyTrash'])->name('emptyTrash');
         Route::get('/fix-images', [DashboardAdminController::class, 'fixExistingImages'])->name('fix.images');
+    });
+    
+    // --- GESTIONE TESTIMONIANZE (con cestino) ---
+    Route::prefix('testimonials')->name('testimonials.')->group(function () {
+        // API Routes (ORDINE IMPORTANTE: prima le route specifiche, poi quelle con parametri)
+        Route::get('/api', [TestimonialController::class, 'api'])->name('api.index');
+        Route::get('/stats', [TestimonialController::class, 'stats'])->name('stats');
+        Route::get('/trash', [TestimonialController::class, 'trash'])->name('trash');
+        Route::post('/empty-trash', [TestimonialController::class, 'emptyTrash'])->name('empty-trash');
+        
+        // Route con parametri (devono andare DOPO le route specifiche)
+        Route::post('/', [TestimonialController::class, 'store'])->name('store');
+        Route::put('/{id}', [TestimonialController::class, 'update'])->name('update');
+        Route::delete('/{id}', [TestimonialController::class, 'destroy'])->name('destroy');
+        Route::post('/{id}/restore', [TestimonialController::class, 'restore'])->name('restore');
+        Route::delete('/{id}/force', [TestimonialController::class, 'forceDelete'])->name('force-delete');
+        Route::post('/{id}/toggle-status', [TestimonialController::class, 'toggleStatus'])->name('toggle');
     });
     
     // Impostazioni

@@ -1,0 +1,50 @@
+{
+    "testimonies_title": "Erfahrungsberichte",
+    "testimonials": {
+        "1": {
+            "name": "Claudia",
+            "country": "Italien",
+            "text": "Bezaubernder Ort, angefangen beim Empfang und der Hilfsbereitschaft der Besitzerin bis hin zur Schönheit und Raffinesse der Anlage. Zimmer mit Whirlpool im Freien und atemberaubendem Blick. Gemeinsamer Infinity-Pool mit ebenso wunderbarer Aussicht. Ich würde es jedem empfehlen. Wunderschöne Erfahrung"
+        },
+        "2": {
+            "name": "Elisabetta",
+            "country": "Italien",
+            "text": "Anlage mit jedem Komfort. Neue und geräumige Villen. Hervorragende Sauberkeit und atemberaubende Aussicht. Hervorragendes Frühstück mit ausgezeichneten lokalen Produkten und freundlichem und aufmerksamem Personal. Sehr empfehlenswert"
+        },
+        "3": {
+            "name": "Maddalena",
+            "country": "Italien",
+            "text": "Natürlich werden wir wiederkommen, es bietet die ganze Entspannung, die man sich wünscht... Das umliegende Grün ist schön und sehr gepflegt, am Morgen wacht man in völligem Komfort auf und möchte nie mehr gehen. Es herrscht eine Stille, die Frieden und vor allem viel Entspannung vermittelt."
+        },
+        "4": {
+            "name": "Alberto",
+            "country": "Italien",
+            "text": "Ein bezauberndes Resort, eingebettet in die Ruhe jahrhundertealter Olivenbäume. Die kürzlich erbauten Villen bieten allen Komfort, darunter eine herrliche Terrasse mit Whirlpool. Charmanter Poolbereich, Entspannung mit Blick auf das Tal."
+        },
+        "5": {
+            "name": "Francesca",
+            "country": "Italien",
+            "text": "Ein bezauberndes Wochenende. Obwohl die Anlage völlig in der Natur liegt, gibt es keine Belästigung durch Insekten oder andere Tiere. Gut bestücktes Frühstück. Top Sauberkeit. Freundlichkeit und Zuvorkommenheit von Simona, die uns während des gesamten Aufenthalts willkommen geheißen und verwöhnt hat. Super empfohlen!"
+        },
+        "6": {
+            "name": "Giacomo",
+            "country": "Italien",
+            "text": "Außergewöhnlich Alles perfekt, sehr saubere Villa, ausgezeichnetes und immer abwechslungsreiches Frühstück. Simona sehr nett!"
+        },
+        "7": {
+            "name": "Stella",
+            "country": "Italien",
+            "text": "Sehr schöne Anlage, bis ins kleinste Detail gepflegt, ideal für alle, die abschalten und nur Entspannung suchen. Fantastischer beheizter Whirlpool und Privatsphäre der Zimmer. Sehr aufmerksames Personal, das alle Kundenwünsche erfüllt, Kompliment bis zum nächsten Mal"
+        },
+        "8": {
+            "name": "Marcello",
+            "country": "Italien",
+            "text": "Die Anlage ist fantastisch, neu und mit allem ausgestattet. Alle Zimmer sind sehr geräumig, die Küche ist voll ausgestattet und das Badezimmer ist geräumig und sehr sauber. Der Außenbereich des Zimmers ist sehr groß und bietet die richtige Privatsphäre, wunderschöner Whirlpool. Auch die Gemeinschaftsbereiche sind sehr schön, insbesondere der Infinity-Pool mit atemberaubendem Blick"
+        },
+        "9": {
+            "name": "Alessandro",
+            "country": "Italien",
+            "text": "Das Resort ist sehr, sehr schön. Zunächst einmal ist es in wunderschön gepflegtes Grün eingebettet und die Villen mit Blick auf den Weinberg sind das Beste für alle, die Entspannung und Natur suchen. Als ob das nicht genug wäre, hat jede eine private Whirlpoolwanne und einen wunderschönen Infinity-Pool mit Blick auf den Weinberg, um einen atemberaubenden Sonnenuntergang zu genießen. Die Besitzerin war sehr nett und hat uns das Frühstück direkt nach Hause serviert. Es lohnt sich, wiederzukommen"
+        }
+    }
+}

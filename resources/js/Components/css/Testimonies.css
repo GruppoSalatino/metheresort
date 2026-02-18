@@ -388,32 +388,3 @@
         line-height: 1.55;
     }
 }
-
-/* Aggiungi questa variante se vuoi un look alternativo */
-.testimony-section.dark-variant {
-    background: linear-gradient(
-        135deg,
-        var(--color-bg-offcanvas) 0%,
-        rgba(32, 50, 65, 0.95) 100%
-    );
-}
-
-.testimony-section.dark-variant .section-header h2,
-.testimony-section.dark-variant .testimonial-header h3,
-.testimony-section.dark-variant .testimonial-header .country,
-.testimony-section.dark-variant .testimonial-text {
-    color: var(--color-primary);
-}
-
-.testimony-section.dark-variant .testimonial-card {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.15);
-}
-
-.testimony-section.dark-variant .testimonial-header .country {
-    opacity: 0.8;
-}
-
-.testimony-section.dark-variant .testimonial-text {
-    opacity: 0.9;
-}

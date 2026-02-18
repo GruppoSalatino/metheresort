@@ -85,7 +85,7 @@ const Primitivo = () => {
   /* =========================
      SEO CONFIG
   ========================= */
-  const baseUrl = "http://test.metheresort.it"; 
+  const baseUrl = "https://www.metheresort.it"; 
   const pageUrl = `${baseUrl}/villette/${villaConfig.slug}`;
   const ogImage = `${baseUrl}${villaConfig.ogImage}`;
 

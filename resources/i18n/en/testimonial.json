@@ -1,0 +1,50 @@
+{
+    "testimonies_title": "Testimonials",
+    "testimonials": {
+        "1": {
+            "name": "Claudia",
+            "country": "Italy",
+            "text": "Enchanting place, starting from the welcome and availability of the owner, ending with the beauty and refinement of the structure. Room with outdoor whirlpool tub with breathtaking view. Shared infinity pool with equally wonderful view. I would recommend it to anyone. Beautiful experience"
+        },
+        "2": {
+            "name": "Elisabetta",
+            "country": "Italy",
+            "text": "Facility with every comfort. New and spacious villas. Excellent cleanliness and breathtaking view. Superlative breakfast with excellent local products and friendly and attentive staff. Highly recommended"
+        },
+        "3": {
+            "name": "Maddalena",
+            "country": "Italy",
+            "text": "Obviously we will return, it offers all the relaxation one desires... The surrounding greenery is beautiful and well-kept, in the morning you wake up in total comfort, you never want to leave. There is a silence that transmits peace and above all much relaxation."
+        },
+        "4": {
+            "name": "Alberto",
+            "country": "Italy",
+            "text": "An enchanting resort immersed in the peace of centuries-old olive trees. The recently built villas have all the top comforts with a splendid patio with whirlpool. Charming pool area, relaxation overlooking the valley."
+        },
+        "5": {
+            "name": "Francesca",
+            "country": "Italy",
+            "text": "An enchanting weekend. Although the structure is completely immersed in nature, there is no discomfort from insects or other animals. Well-served breakfast. Top cleanliness. Availability and courtesy of Simona who welcomed and pampered us throughout our stay. Super recommended!"
+        },
+        "6": {
+            "name": "Giacomo",
+            "country": "Italy",
+            "text": "Exceptional Everything perfect, very clean villa, excellent and always varied breakfast. Simona very kind!"
+        },
+        "7": {
+            "name": "Stella",
+            "country": "Italy",
+            "text": "Very beautiful facility, cared for in every detail, ideal for those who want to disconnect and seek only relaxation. Fantastic heated jacuzzi and privacy of the rooms. Staff very attentive to satisfying all customer requests, congratulations until next time"
+        },
+        "8": {
+            "name": "Marcello",
+            "country": "Italy",
+            "text": "The facility is fantastic, new and complete with everything. All rooms are very spacious, fully equipped kitchen and spacious and very clean bathroom. The exterior of the room is very large and allows for the right privacy, beautiful jacuzzi. The common areas are also very beautiful, especially the infinity pool with breathtaking view"
+        },
+        "9": {
+            "name": "Alessandro",
+            "country": "Italy",
+            "text": "The resort is very, very beautiful. To begin with, it is immersed in well-kept greenery and the villas overlooking the vineyard are the top for those seeking relaxation and nature. As if that weren't enough, each has a private whirlpool and a beautiful edge pool overlooking the vineyard to enjoy a breathtaking sunset. The owner was very kind to serve us breakfast directly at home. Worth returning"
+        }
+    }
+}

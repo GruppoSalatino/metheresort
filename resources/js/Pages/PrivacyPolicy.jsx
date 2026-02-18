@@ -24,7 +24,7 @@ const PrivacyPolicy = () => {
   /* =========================
     SEO CONFIG – PRIVACY POLICY
   ========================= */
-  const baseUrl = "http://test.metheresort.it";
+  const baseUrl = "https://www.metheresort.it";
   const pageUrl = `${baseUrl}/privacy-policy`;
   const ogImage = `${baseUrl}/images/home/home-1-thb.jpg`;
 

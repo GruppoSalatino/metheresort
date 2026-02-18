@@ -534,7 +534,7 @@ const RistoranteBar = () => {
   /* =========================
     SEO CONFIG – RISTORANTE & BAR PAGE
   ========================= */
-  const baseUrl = "http://test.metheresort.it";
+  const baseUrl = "https://www.metheresort.it";
   const pageUrl = `${baseUrl}/ristorante-bar`;
   const ogImage = `${baseUrl}/images/ristorante_bar/ristorante/hero_image.jpeg`;
 

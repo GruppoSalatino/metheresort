@@ -1,0 +1,50 @@
+{
+    "testimonies_title": "Témoignages",
+    "testimonials": {
+        "1": {
+            "name": "Claudia",
+            "country": "Italie",
+            "text": "Endroit charmant, à commencer par l'accueil et la disponibilité de la propriétaire, pour finir par la beauté et le raffinement de la structure. Chambre avec bain à remous extérieur avec vue à couper le souffle. Piscine commune à débordement avec tout aussi vue magnifique. Je le recommanderais à n'importe qui. Belle expérience"
+        },
+        "2": {
+            "name": "Elisabetta",
+            "country": "Italie",
+            "text": "Structure avec tout le confort. Villas neuves et spacieuses. Propreté excellente et vue à couper le souffle. Petit-déjeuner succulent avec des produits locaux excellents et personnel cordial et attentif. Hautement recommandé"
+        },
+        "3": {
+            "name": "Maddalena",
+            "country": "Italie",
+            "text": "Évidemment nous y retournerons, cela offre tout le relâchement qu'une personne désire... La verdure qui l'entoure est belle et très soignée, le matin vous vous réveillez dans le confort le plus total, vous ne voudriez plus jamais partir. Il y a un silence qui transmet la paix et surtout beaucoup de détente."
+        },
+        "4": {
+            "name": "Alberto",
+            "country": "Italie",
+            "text": "Un resort enchanteur immergé dans la paix des oliviers séculaires. Les villas de construction très récente ont tout le confort haut de gamme où se distingue un splendide patio avec bain à remous. Charmante la zone de la piscine, détente qui domine la vallée."
+        },
+        "5": {
+            "name": "Francesca",
+            "country": "Italie",
+            "text": "Un week-end enchanteur. Bien que la structure soit complètement immergée dans la verdure, on n'a aucun désagrément pour les insectes ou autres animaux. Petit-déjeuner bien servi. Propreté top. Disponibilité et courtoisie de Simona qui nous a accueillis et choyés pendant tout le séjour. Super recommandé !"
+        },
+        "6": {
+            "name": "Giacomo",
+            "country": "Italie",
+            "text": "Exceptionnel Tout parfait, villa très propre, petit-déjeuner excellent et toujours varié. Simona très gentille !"
+        },
+        "7": {
+            "name": "Stella",
+            "country": "Italie",
+            "text": "Structure très belle et soignée dans les moindres détails, idéale pour ceux qui veulent déconnecter et chercher seulement la détente. Fantastique le jacuzzi chauffé et l'intimité des chambres. Personnel très attentif à satisfaire toutes les demandes des clients, félicitations à la prochaine"
+        },
+        "8": {
+            "name": "Marcello",
+            "country": "Italie",
+            "text": "La structure est fantastique, neuve et complète de tout. Toutes les chambres sont très spacieuses, cuisine complète de tout et salle de bain spacieuse et très propre. L'extérieur de la chambre très ample et permet d'avoir la juste intimité, jacuzzi magnifique. Les espaces communs sont aussi très beaux, en particulier la piscine à débordement qui jouit d'une vue à couper le souffle"
+        },
+        "9": {
+            "name": "Alessandro",
+            "country": "Italie",
+            "text": "Le resort est très très beau. Pour commencer, il est immergé dans une verdure très soignée et les villas donnant sur le vignoble sont le top pour ceux qui cherchent détente et nature. Comme si cela ne suffisait pas, chacune a un bain à remous privé et en plus une belle piscine à fil qui donne sur le vignoble pour profiter d'un coucher de soleil à couper le souffle. La propriétaire a été très gentille de nous servir le petit-déjeuner directement à la villa. À y retourner"
+        }
+    }
+}

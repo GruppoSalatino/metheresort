@@ -16,7 +16,7 @@ export default function Welcome() {
     const title = "Methe Resort";
     const description =
         "Methe Resort è un resort di lusso immerso nella natura con spa, villette private, ristorante gourmet e servizi esclusivi. Prenota la tua esperienza unica.";
-    const url = "http://test.metheresort.it"; // CAMBIA con dominio reale
+    const url = "https://www.metheresort.it"; // CAMBIA con dominio reale
     const image = `${url}/images/og-home.jpg`;
 
     return (

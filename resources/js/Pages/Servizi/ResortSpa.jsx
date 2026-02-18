@@ -194,7 +194,7 @@ const ResortSpa = () => {
   /* =========================
     SEO CONFIG – RESORT SPA PAGE
   ========================= */
-  const baseUrl = "http://test.metheresort.it";
+  const baseUrl = "https://www.metheresort.it";
   const pageUrl = `${baseUrl}/resort-spa`;
   const ogImage = `${baseUrl}/images/spa/DSC_4793.jpg`;
 

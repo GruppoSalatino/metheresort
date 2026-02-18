@@ -155,6 +155,57 @@ const DashboardAdmin = () => {
     });
     const [inquiriesLoading, setInquiriesLoading] = useState(false);
     
+    const [testimonials, setTestimonials] = useState([]);
+    const [showTestimonialModal, setShowTestimonialModal] = useState(false);
+    const [editingTestimonial, setEditingTestimonial] = useState(null);
+    const [testimonialForm, setTestimonialForm] = useState({
+        name: '',
+        country: '',
+        text: '',
+        order: 0,
+        is_active: true
+    });
+    const [testimonialsLoading, setTestimonialsLoading] = useState(false);
+    const [testimonialsPagination, setTestimonialsPagination] = useState({
+        current_page: 1,
+        last_page: 1,
+        total: 0,
+        per_page: 10
+    });
+
+    const [testimonialsFilters, setTestimonialsFilters] = useState({
+        search: '',
+        country: '',
+        status: ''
+    });
+
+    // Stati per la gestione del cestino delle testimonianze
+    const [showTestimonialsTrashModal, setShowTestimonialsTrashModal] = useState(false);
+    const [trashedTestimonials, setTrashedTestimonials] = useState([]);
+    const [trashedTestimonialsPagination, setTrashedTestimonialsPagination] = useState({
+        current_page: 1,
+        last_page: 1,
+        total: 0,
+        per_page: 10,
+        data: []
+    });
+
+    // Filtri per il cestino delle testimonianze
+    const [testimonialsTrashFilters, setTestimonialsTrashFilters] = useState({
+        search: '',
+        country: '',
+        date_from: '',
+        date_to: ''
+    });
+
+    // Statistiche testimonianze (da aggiungere nello stato esistente)
+    const [testimonialsStats, setTestimonialsStats] = useState({
+        total: 0,
+        active: 0,
+        inactive: 0,
+        trashed: 0
+    });
+
     const processedUsersRef = useRef(new Set());
 
     // Effetti per gestione responsive e localStorage
@@ -2044,6 +2095,505 @@ const DashboardAdmin = () => {
         return '20:00';
     };
 
+    // Carica le testimonianze (CORRETTA - usa testimonialsFilters)
+    const loadTestimonials = async (page = 1) => {
+        setTestimonialsLoading(true);
+        try {
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            
+            // Costruisci i parametri di ricerca con i filtri specifici delle testimonianze
+            const params = new URLSearchParams({
+                page,
+                per_page: 10
+            });
+            
+            // Aggiungi filtri se presenti (USA testimonialsFilters, NON searchTerm)
+            if (testimonialsFilters.search) {
+                params.append('search', testimonialsFilters.search);
+            }
+            if (testimonialsFilters.country) {
+                params.append('country', testimonialsFilters.country);
+            }
+            if (testimonialsFilters.status !== '') {
+                params.append('status', testimonialsFilters.status);
+            }
+            
+            console.log('Chiamata API testimonianze con params:', params.toString()); // Debug
+            
+            const response = await fetch(`/admin/testimonials/api?${params}`, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': token || ''
+                },
+                credentials: 'same-origin'
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                console.log('Dati testimonianze ricevuti:', data); // Debug
+                setTestimonials(data.data.data);
+                setTestimonialsPagination({
+                    current_page: data.data.current_page,
+                    last_page: data.data.last_page,
+                    total: data.data.total,
+                    per_page: data.data.per_page
+                });
+                
+                // Carica anche le statistiche
+                await loadTestimonialsStats();
+            } else {
+                toast.error('Errore nel caricamento delle testimonianze');
+            }
+        } catch (error) {
+            console.error('Errore:', error);
+            toast.error('Errore di connessione');
+        } finally {
+            setTestimonialsLoading(false);
+        }
+    };
+
+    // Carica statistiche testimonianze
+    const loadTestimonialsStats = async () => {
+        try {
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            
+            const response = await fetch('/admin/testimonials/stats', {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': token || ''
+                },
+                credentials: 'same-origin'
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                setTestimonialsStats(data.stats);
+            }
+        } catch (error) {
+            console.error('Errore nel caricamento statistiche testimonianze:', error);
+        }
+    };
+
+    // Carica testimonianze nel cestino
+    const loadTrashedTestimonials = async (page = 1) => {
+        setTestimonialsLoading(true);
+        try {
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            
+            const params = new URLSearchParams({
+                page,
+                search: testimonialsTrashFilters.search,
+                country: testimonialsTrashFilters.country,
+                date_from: testimonialsTrashFilters.date_from,
+                date_to: testimonialsTrashFilters.date_to,
+                per_page: 10
+            });
+            
+            console.log('Chiamata API cestino con params:', params.toString()); // Debug
+            
+            const response = await fetch(`/admin/testimonials/trash?${params}`, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': token || ''
+                },
+                credentials: 'same-origin'
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                setTrashedTestimonials(data.data.data);
+                setTrashedTestimonialsPagination({
+                    current_page: data.data.current_page,
+                    last_page: data.data.last_page,
+                    total: data.data.total,
+                    per_page: data.data.per_page,
+                    data: data.data.data
+                });
+            }
+        } catch (error) {
+            console.error('Errore nel caricamento del cestino testimonianze:', error);
+            toast.error('Errore nel caricamento del cestino');
+        } finally {
+            setTestimonialsLoading(false);
+        }
+    };
+
+    // Gestisci cambio filtri testimonianze (tab principale) - NUOVA
+    const handleTestimonialsFilterChange = (key, value) => {
+        setTestimonialsFilters(prev => ({ ...prev, [key]: value }));
+    };
+
+    // Reset filtri testimonianze (tab principale) - NUOVA
+    const resetTestimonialsFilters = () => {
+        setTestimonialsFilters({
+            search: '',
+            country: '',
+            status: ''
+        });
+        loadTestimonials(1); // Ricarica con filtri resettati
+    };
+
+    // Gestisci cambio filtri cestino
+    const handleTestimonialsTrashFilterChange = (key, value) => {
+        setTestimonialsTrashFilters(prev => ({ ...prev, [key]: value }));
+    };
+
+    // Reset filtri cestino
+    const resetTestimonialsTrashFilters = () => {
+        setTestimonialsTrashFilters({
+            search: '',
+            country: '',
+            date_from: '',
+            date_to: ''
+        });
+    };
+
+    // Cambia pagina nel cestino
+    const handleTrashTestimonialsPageChange = (page) => {
+        if (page >= 1 && page <= trashedTestimonialsPagination.last_page) {
+            loadTrashedTestimonials(page);
+        }
+    };
+
+    // Apri cestino testimonianze
+    const openTestimonialsTrash = async () => {
+        await loadTrashedTestimonials(1);
+        setShowTestimonialsTrashModal(true);
+    };
+
+    // Funzione per ripristinare testimonianza dal cestino
+    const handleRestoreTestimonial = async (id) => {
+        if (window.confirm('Vuoi ripristinare questa testimonianza dal cestino?')) {
+            setTestimonialsLoading(true);
+            try {
+                const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+                
+                const response = await fetch(`/admin/testimonials/${id}/restore`, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': token || ''
+                    },
+                    credentials: 'same-origin'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    toast.success('Testimonianza ripristinata!');
+                    loadTrashedTestimonials(trashedTestimonialsPagination.current_page);
+                    loadTestimonials(testimonialsPagination.current_page);
+                    loadTestimonialsStats();
+                } else {
+                    toast.error(data.message || 'Errore nel ripristino');
+                }
+            } catch (error) {
+                toast.error('Errore di connessione');
+            } finally {
+                setTestimonialsLoading(false);
+            }
+        }
+    };
+
+    // Funzione per eliminare definitivamente testimonianza
+    const handlePermanentDeleteTestimonial = async (id) => {
+        if (window.confirm('ATTENZIONE: Questa azione è IRREVERSIBILE! Vuoi eliminare definitivamente questa testimonianza?')) {
+            setTestimonialsLoading(true);
+            try {
+                const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+                
+                const response = await fetch(`/admin/testimonials/${id}/force`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': token || ''
+                    },
+                    credentials: 'same-origin'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    toast.success('Testimonianza eliminata definitivamente!');
+                    loadTrashedTestimonials(trashedTestimonialsPagination.current_page);
+                    loadTestimonialsStats();
+                } else {
+                    toast.error(data.message || 'Errore nell\'eliminazione');
+                }
+            } catch (error) {
+                toast.error('Errore di connessione');
+            } finally {
+                setTestimonialsLoading(false);
+            }
+        }
+    };
+
+    // Svuota cestino testimonianze
+    const handleEmptyTestimonialsTrash = async () => {
+        if (window.confirm('ATTENZIONE: Stai per eliminare DEFINITIVAMENTE tutte le testimonianze nel cestino. Questa azione è irreversibile! Continuare?')) {
+            setTestimonialsLoading(true);
+            try {
+                const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+                
+                const response = await fetch('/admin/testimonials/empty-trash', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': token || ''
+                    },
+                    credentials: 'same-origin'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    toast.success(data.message || 'Cestino svuotato!');
+                    setTrashedTestimonials([]);
+                    loadTestimonialsStats();
+                } else {
+                    toast.error(data.message || 'Errore nello svuotamento');
+                }
+            } catch (error) {
+                toast.error('Errore di connessione');
+            } finally {
+                setTestimonialsLoading(false);
+            }
+        }
+    };
+
+    // Effetto per caricare le testimonianze quando si apre il tab
+    useEffect(() => {
+        if (activeTab === "testimonials") {
+            loadTestimonials();
+            loadTestimonialsStats();
+        }
+    }, [activeTab]);
+
+    // ==================== FUNZIONI MODAL TESTIMONIANZE ====================
+
+    const handleOpenTestimonialModal = (testimonial = null) => {
+        if (testimonial) {
+            setTestimonialForm({
+                name: testimonial.name || '',
+                country: testimonial.country || '',
+                text: testimonial.text || '',
+                order: testimonial.order || 0,
+                is_active: testimonial.is_active !== undefined ? testimonial.is_active : true
+            });
+            setEditingTestimonial(testimonial);
+        } else {
+            setTestimonialForm({
+                name: '',
+                country: '',
+                text: '',
+                order: testimonials.length + 1,
+                is_active: true
+            });
+            setEditingTestimonial(null);
+        }
+        setShowTestimonialModal(true);
+    };
+
+    const handleTestimonialChange = (field, value) => {
+        setTestimonialForm(prev => ({
+            ...prev,
+            [field]: field === 'order' ? parseInt(value) || 0 : value
+        }));
+    };
+
+    const handleSaveTestimonial = async (e) => {
+        e.preventDefault();
+        
+        if (!testimonialForm.name.trim()) {
+            toast.error("Il nome è obbligatorio");
+            return;
+        }
+        
+        if (!testimonialForm.text.trim()) {
+            toast.error("Il testo della testimonianza è obbligatorio");
+            return;
+        }
+        
+        setTestimonialsLoading(true);
+        
+        try {
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            
+            const url = editingTestimonial 
+                ? `/admin/testimonials/${editingTestimonial.id}`
+                : '/admin/testimonials';
+            
+            const formData = new FormData();
+            formData.append('name', testimonialForm.name);
+            formData.append('country', testimonialForm.country || '');
+            formData.append('text', testimonialForm.text);
+            formData.append('order', testimonialForm.order || 0);
+            formData.append('is_active', testimonialForm.is_active ? '1' : '0');
+            
+            if (editingTestimonial) {
+                formData.append('_method', 'PUT');
+            }
+            
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': token || ''
+                },
+                credentials: 'same-origin',
+                body: formData
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                toast.success(editingTestimonial ? 'Testimonianza aggiornata!' : 'Testimonianza creata!');
+                setShowTestimonialModal(false);
+                loadTestimonials(testimonialsPagination.current_page);
+                
+                const newActivity = {
+                    id: Date.now(),
+                    type: editingTestimonial ? 'testimonial_updated' : 'testimonial_created',
+                    title: editingTestimonial ? 'Testimonianza aggiornata' : 'Nuova testimonianza',
+                    description: editingTestimonial 
+                        ? `Testimonianza di "${testimonialForm.name}" modificata`
+                        : `Nuova testimonianza da "${testimonialForm.name}" aggiunta`,
+                    user: auth?.user?.name || 'Admin',
+                    timestamp: new Date().toISOString(),
+                    date: new Date().toLocaleDateString('it-IT'),
+                    time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                    icon: 'bi-chat-quote',
+                    isRecent: true
+                };
+                
+                setActivities(prev => [newActivity, ...prev]);
+            } else {
+                if (data.errors) {
+                    Object.values(data.errors).forEach(error => {
+                        toast.error(Array.isArray(error) ? error[0] : error);
+                    });
+                } else {
+                    toast.error(data.message || 'Errore nel salvataggio');
+                }
+            }
+        } catch (error) {
+            console.error('Errore:', error);
+            toast.error('Errore di connessione');
+        } finally {
+            setTestimonialsLoading(false);
+        }
+    };
+
+    const handleDeleteTestimonial = async (id) => {
+        if (window.confirm('Sei sicuro di voler eliminare questa testimonianza?')) {
+            setTestimonialsLoading(true);
+            try {
+                const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+                
+                const response = await fetch(`/admin/testimonials/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Accept': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'X-CSRF-TOKEN': token || ''
+                    },
+                    credentials: 'same-origin'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    toast.success('Testimonianza eliminata!');
+                    loadTestimonials(testimonialsPagination.current_page);
+                    
+                    const testimonial = testimonials.find(t => t.id === id);
+                    const newActivity = {
+                        id: Date.now(),
+                        type: 'testimonial_deleted',
+                        title: 'Testimonianza eliminata',
+                        description: `Testimonianza di "${testimonial?.name || 'Utente'}" eliminata`,
+                        user: auth?.user?.name || 'Admin',
+                        timestamp: new Date().toISOString(),
+                        date: new Date().toLocaleDateString('it-IT'),
+                        time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                        icon: 'bi-trash',
+                        isRecent: true
+                    };
+                    
+                    setActivities(prev => [newActivity, ...prev]);
+                } else {
+                    toast.error(data.message || 'Errore nell\'eliminazione');
+                }
+            } catch (error) {
+                console.error('Errore:', error);
+                toast.error('Errore di connessione');
+            } finally {
+                setTestimonialsLoading(false);
+            }
+        }
+    };
+
+    const handleToggleTestimonialStatus = async (id, currentStatus) => {
+        setTestimonialsLoading(true);
+        try {
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            
+            const formData = new FormData();
+            formData.append('is_active', (!currentStatus) ? '1' : '0');
+            formData.append('_method', 'POST');
+            
+            const response = await fetch(`/admin/testimonials/${id}/toggle-status`, {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': token || ''
+                },
+                credentials: 'same-origin',
+                body: formData
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                toast.success(`Testimonianza ${!currentStatus ? 'attivata' : 'disattivata'}`);
+                loadTestimonials(testimonialsPagination.current_page);
+            } else {
+                toast.error(data.message || 'Errore nel cambio di stato');
+            }
+        } catch (error) {
+            console.error('Errore:', error);
+            toast.error('Errore di connessione');
+        } finally {
+            setTestimonialsLoading(false);
+        }
+    };
+
+    // Badge per lo stato delle testimonianze
+    const getTestimonialStatusBadge = (isActive) => {
+        return isActive ? (
+            <span className="badge bg-success">
+                <i className="bi bi-check-circle me-1"></i>
+                Attiva
+            </span>
+        ) : (
+            <span className="badge bg-secondary">
+                <i className="bi bi-x-circle me-1"></i>
+                Disattivata
+            </span>
+        );
+    };
+
     return (
         <div className={`dashboard-admin ${isDarkMode ? "dark-mode" : ""}`}>
             {/* Toast Container */}
@@ -2408,7 +2958,7 @@ const DashboardAdmin = () => {
                 </div>
             )}
 
-            {/* Modal Cestino Richieste - MODIFICATO CON BOTTONI PER CAMBIARE PAGINA */}
+            {/* Modal Cestino Richieste */}
             {showInquiriesTrashModal && (
                 <div className="modal-overlay show" onClick={(e) => e.target === e.currentTarget && setShowInquiriesTrashModal(false)}>
                     <div className="modal-wrapper">
@@ -3107,6 +3657,18 @@ const DashboardAdmin = () => {
                         {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Richieste</span>}
                         {(!sidebarCollapsed || isSidebarMobileOpen) && (inquiriesStats.villas.new + inquiriesStats.contacts.new) > 0 && (
                             <span className="badge badge-danger ms-2">{inquiriesStats.villas.new + inquiriesStats.contacts.new}</span>
+                        )}
+                    </button>
+
+                    <button
+                        className={`nav-item ${activeTab === "testimonials" ? "active" : ""}`}
+                        onClick={() => handleTabChange("testimonials")}
+                        disabled={isLoading}
+                    >
+                        <i className="bi bi-chat-quote"></i>
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && <span>Testimonianze</span>}
+                        {(!sidebarCollapsed || isSidebarMobileOpen) && testimonials.length > 0 && (
+                            <span className="badge badge-primary ms-2">{testimonials.length}</span>
                         )}
                     </button>
 
@@ -5428,6 +5990,756 @@ const DashboardAdmin = () => {
                         </div>
                     )}
 
+                    {/* ==================== TAB TESTIMONIANZE COMPLETO ==================== */}
+                    {activeTab === "testimonials" && (
+                        <div className="testimonials-tab">
+                            {/* Header */}
+                            <div className="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+                                <h2 className="h4 mb-0">Gestione Testimonianze</h2>
+                                <div className="d-flex gap-2">
+                                    {/* Bottone Cestino */}
+                                    <button 
+                                        className="btn btn-outline-secondary"
+                                        onClick={openTestimonialsTrash}
+                                        disabled={testimonialsLoading}
+                                        title="Cestino"
+                                    >
+                                        <i className="bi bi-trash me-2"></i>
+                                        Cestino
+                                        {testimonialsStats.trashed > 0 && (
+                                            <span className="badge bg-danger ms-2">
+                                                {testimonialsStats.trashed}
+                                            </span>
+                                        )}
+                                    </button>
+                                    
+                                    <button
+                                        className="btn btn-success"
+                                        onClick={() => loadTestimonials(testimonialsPagination.current_page)}
+                                        disabled={testimonialsLoading}
+                                        title="Aggiorna testimonianze"
+                                    >
+                                        <i className={`bi ${testimonialsLoading ? 'bi-arrow-repeat spin' : 'bi-arrow-repeat'} me-2`}></i>
+                                        {testimonialsLoading ? 'Aggiornamento...' : 'Aggiorna'}
+                                    </button>
+                                    
+                                    <button
+                                        className="btn btn-primary"
+                                        onClick={() => handleOpenTestimonialModal()}
+                                        disabled={testimonialsLoading}
+                                    >
+                                        <i className="bi bi-plus-circle me-2"></i>
+                                        Nuova Testimonianza
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Statistiche */}
+                            <div className="row mb-4">
+                                <div className="col-md-3 col-6 mb-3">
+                                    <div className="card bg-primary text-white">
+                                        <div className="card-body">
+                                            <h5 className="card-title">Totale</h5>
+                                            <h2 className="mb-0">{testimonialsStats.total}</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="col-md-3 col-6 mb-3">
+                                    <div className="card bg-success text-white">
+                                        <div className="card-body">
+                                            <h5 className="card-title">Attive</h5>
+                                            <h2 className="mb-0">{testimonialsStats.active}</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="col-md-3 col-6 mb-3">
+                                    <div className="card bg-secondary text-white">
+                                        <div className="card-body">
+                                            <h5 className="card-title">Disattivate</h5>
+                                            <h2 className="mb-0">{testimonialsStats.inactive}</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="col-md-3 col-6 mb-3">
+                                    <div className="card bg-danger text-white">
+                                        <div className="card-body">
+                                            <h5 className="card-title">Nel Cestino</h5>
+                                            <h2 className="mb-0">{testimonialsStats.trashed}</h2>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Filtri - CORRETTI con stati separati */}
+                            <div className="card mb-4">
+                                <div className="card-body">
+                                    <div className="row g-3">
+                                        <div className="col-md-4">
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Cerca nome, testo..."
+                                                value={testimonialsFilters.search}
+                                                onChange={(e) => handleTestimonialsFilterChange('search', e.target.value)}
+                                            />
+                                        </div>
+                                        <div className="col-md-3">
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                placeholder="Paese..."
+                                                value={testimonialsFilters.country}
+                                                onChange={(e) => handleTestimonialsFilterChange('country', e.target.value)}
+                                            />
+                                        </div>
+                                        <div className="col-md-2">
+                                            <select
+                                                className="form-select"
+                                                value={testimonialsFilters.status}
+                                                onChange={(e) => handleTestimonialsFilterChange('status', e.target.value)}
+                                            >
+                                                <option value="">Tutti gli stati</option>
+                                                <option value="true">Attive</option>
+                                                <option value="false">Disattivate</option>
+                                            </select>
+                                        </div>
+                                        <div className="col-md-2">
+                                            <button
+                                                className="btn btn-primary w-100"
+                                                onClick={() => loadTestimonials(1)}
+                                                disabled={testimonialsLoading}
+                                            >
+                                                <i className="bi bi-search me-2"></i>
+                                                Cerca
+                                            </button>
+                                        </div>
+                                        <div className="col-md-1">
+                                            <button
+                                                className="btn btn-outline-secondary w-100"
+                                                onClick={resetTestimonialsFilters}
+                                                title="Reset filtri"
+                                            >
+                                                <i className="bi bi-arrow-clockwise"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Tabella Testimonianze */}
+                            <div className="card">
+                                <div className="card-header bg-light d-flex justify-content-between align-items-center">
+                                    <h5 className="mb-0">
+                                        <i className="bi bi-chat-quote me-2"></i>
+                                        Testimonianze ({testimonialsPagination.total})
+                                    </h5>
+                                </div>
+                                <div className="card-body p-0">
+                                    {testimonialsLoading && testimonials.length === 0 ? (
+                                        <div className="text-center py-5">
+                                            <div className="spinner-border text-primary" role="status">
+                                                <span className="visually-hidden">Caricamento...</span>
+                                            </div>
+                                        </div>
+                                    ) : testimonials.length === 0 ? (
+                                        <div className="text-center py-5">
+                                            <i className="bi bi-chat-quote display-4 text-muted mb-3"></i>
+                                            <p className="text-muted mb-0">Nessuna testimonianza trovata</p>
+                                            <button
+                                                className="btn btn-primary mt-3"
+                                                onClick={() => handleOpenTestimonialModal()}
+                                            >
+                                                <i className="bi bi-plus-circle me-2"></i>
+                                                Aggiungi la prima testimonianza
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <>
+                                            <div className="table-responsive">
+                                                <table className="table table-hover align-middle mb-0">
+                                                    <thead className="table-light">
+                                                        <tr>
+                                                            <th width="60">#</th>
+                                                            <th width="80">Ordine</th>
+                                                            <th>Nome</th>
+                                                            <th>Paese</th>
+                                                            <th>Testimonianza</th>
+                                                            <th width="120">Stato</th>
+                                                            <th width="200" className="text-end pe-3">Azioni</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {testimonials.map((testimonial, index) => {
+                                                            const globalIndex = (testimonialsPagination.current_page - 1) * testimonialsPagination.per_page + index + 1;
+                                                            return (
+                                                                <tr key={testimonial.id}>
+                                                                    <td className="text-muted">{globalIndex}</td>
+                                                                    <td>
+                                                                        <span className="badge bg-secondary">
+                                                                            {testimonial.order || '-'}
+                                                                        </span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div className="fw-medium">{testimonial.name}</div>
+                                                                    </td>
+                                                                    <td>
+                                                                        {testimonial.country ? (
+                                                                            <span className="d-flex align-items-center">
+                                                                                <i className="bi bi-geo-alt me-1 text-muted"></i>
+                                                                                {testimonial.country}
+                                                                            </span>
+                                                                        ) : (
+                                                                            <span className="text-muted">-</span>
+                                                                        )}
+                                                                    </td>
+                                                                    <td>
+                                                                        <div className="text-truncate" style={{ maxWidth: '300px' }} title={testimonial.text}>
+                                                                            "{testimonial.text.substring(0, 80)}..."
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        {getTestimonialStatusBadge(testimonial.is_active)}
+                                                                    </td>
+                                                                    <td className="text-end pe-3">
+                                                                        <div className="d-flex gap-1 justify-content-end">
+                                                                            <button
+                                                                                className="btn btn-sm btn-outline-primary"
+                                                                                onClick={() => handleOpenTestimonialModal(testimonial)}
+                                                                                disabled={testimonialsLoading}
+                                                                                title="Modifica"
+                                                                            >
+                                                                                <i className="bi bi-pencil"></i>
+                                                                            </button>
+                                                                            <button
+                                                                                className={`btn btn-sm ${testimonial.is_active ? 'btn-warning' : 'btn-success'}`}
+                                                                                onClick={() => handleToggleTestimonialStatus(testimonial.id, testimonial.is_active)}
+                                                                                disabled={testimonialsLoading}
+                                                                                title={testimonial.is_active ? 'Disattiva' : 'Attiva'}
+                                                                            >
+                                                                                <i className={`bi ${testimonial.is_active ? 'bi-pause-circle' : 'bi-play-circle'}`}></i>
+                                                                            </button>
+                                                                            <button
+                                                                                className="btn btn-sm btn-outline-danger"
+                                                                                onClick={() => handleDeleteTestimonial(testimonial.id)}
+                                                                                disabled={testimonialsLoading}
+                                                                                title="Sposta nel cestino"
+                                                                            >
+                                                                                <i className="bi bi-trash"></i>
+                                                                            </button>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            );
+                                                        })}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+
+                                            {/* Paginazione - COMPLETA */}
+                                            {testimonialsPagination.last_page > 1 && (
+                                                <div className="card-footer border-0 py-3 px-4">
+                                                    <div className="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                                                        <div className="mb-2 mb-md-0">
+                                                            <small className="text-muted">
+                                                                <i className="bi bi-info-circle me-1"></i>
+                                                                Mostrando {testimonials.length} di {testimonialsPagination.total} testimonianze 
+                                                                (pagina {testimonialsPagination.current_page} di {testimonialsPagination.last_page})
+                                                            </small>
+                                                        </div>
+                                                        <nav aria-label="Paginazione testimonianze">
+                                                            <ul className="pagination mb-0">
+                                                                <li className={`page-item ${testimonialsPagination.current_page === 1 ? 'disabled' : ''}`}>
+                                                                    <button
+                                                                        className="page-link"
+                                                                        onClick={() => loadTestimonials(testimonialsPagination.current_page - 1)}
+                                                                        disabled={testimonialsLoading || testimonialsPagination.current_page === 1}
+                                                                    >
+                                                                        <i className="bi bi-chevron-left"></i>
+                                                                    </button>
+                                                                </li>
+                                                                
+                                                                {[...Array(testimonialsPagination.last_page)].map((_, i) => {
+                                                                    const page = i + 1;
+                                                                    if (
+                                                                        page === 1 ||
+                                                                        page === testimonialsPagination.last_page ||
+                                                                        (page >= testimonialsPagination.current_page - 2 && page <= testimonialsPagination.current_page + 2)
+                                                                    ) {
+                                                                        return (
+                                                                            <li key={page} className={`page-item ${testimonialsPagination.current_page === page ? 'active' : ''}`}>
+                                                                                <button
+                                                                                    className="page-link"
+                                                                                    onClick={() => loadTestimonials(page)}
+                                                                                    disabled={testimonialsLoading}
+                                                                                >
+                                                                                    {page}
+                                                                                </button>
+                                                                            </li>
+                                                                        );
+                                                                    } else if (
+                                                                        page === testimonialsPagination.current_page - 3 ||
+                                                                        page === testimonialsPagination.current_page + 3
+                                                                    ) {
+                                                                        return (
+                                                                            <li key={page} className="page-item disabled">
+                                                                                <span className="page-link">...</span>
+                                                                            </li>
+                                                                        );
+                                                                    }
+                                                                    return null;
+                                                                })}
+                                                                
+                                                                <li className={`page-item ${testimonialsPagination.current_page === testimonialsPagination.last_page ? 'disabled' : ''}`}>
+                                                                    <button
+                                                                        className="page-link"
+                                                                        onClick={() => loadTestimonials(testimonialsPagination.current_page + 1)}
+                                                                        disabled={testimonialsLoading || testimonialsPagination.current_page === testimonialsPagination.last_page}
+                                                                    >
+                                                                        <i className="bi bi-chevron-right"></i>
+                                                                    </button>
+                                                                </li>
+                                                            </ul>
+                                                        </nav>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Modal per creazione/modifica testimonianza */}
+                            {showTestimonialModal && (
+                                <div className="modal-overlay show" onClick={(e) => e.target === e.currentTarget && setShowTestimonialModal(false)}>
+                                    <div className="modal-wrapper">
+                                        <div className="modal-dialog modal-dialog-centered">
+                                            <div className="modal-content border-0 shadow-lg rounded-4">
+                                                <div className="modal-header position-sticky top-0 bg-white z-3 border-bottom rounded-top-4 px-4 py-3">
+                                                    <div className="d-flex align-items-center gap-3">
+                                                        <div className="icon-container bg-primary bg-opacity-10 p-3 rounded-3">
+                                                            <i className="bi bi-chat-quote text-primary fs-4"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h2 className="modal-title fs-5 fw-bold mb-0">
+                                                                {editingTestimonial ? 'Modifica Testimonianza' : 'Nuova Testimonianza'}
+                                                            </h2>
+                                                            <p className="modal-subtitle text-muted mb-0 small">
+                                                                {editingTestimonial ? 'Modifica i dettagli della testimonianza' : 'Aggiungi una nuova testimonianza'}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <button 
+                                                        type="button" 
+                                                        className="btn-close"
+                                                        onClick={() => setShowTestimonialModal(false)}
+                                                        disabled={testimonialsLoading}
+                                                    ></button>
+                                                </div>
+
+                                                <form onSubmit={handleSaveTestimonial}>
+                                                    <div className="modal-body px-4 py-4">
+                                                        <div className="row g-4">
+                                                            <div className="col-12">
+                                                                <label className="form-label fw-medium">
+                                                                    Nome <span className="text-danger">*</span>
+                                                                </label>
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-control"
+                                                                    value={testimonialForm.name}
+                                                                    onChange={(e) => handleTestimonialChange('name', e.target.value)}
+                                                                    placeholder="Inserisci il nome del testimone"
+                                                                    disabled={testimonialsLoading}
+                                                                    required
+                                                                />
+                                                            </div>
+
+                                                            <div className="col-12">
+                                                                <label className="form-label fw-medium">Paese di provenienza</label>
+                                                                <input
+                                                                    type="text"
+                                                                    className="form-control"
+                                                                    value={testimonialForm.country}
+                                                                    onChange={(e) => handleTestimonialChange('country', e.target.value)}
+                                                                    placeholder="Es. Italia, USA, Francia..."
+                                                                    disabled={testimonialsLoading}
+                                                                />
+                                                                <small className="text-muted">Opzionale</small>
+                                                            </div>
+
+                                                            <div className="col-12">
+                                                                <label className="form-label fw-medium">
+                                                                    Testimonianza <span className="text-danger">*</span>
+                                                                </label>
+                                                                <textarea
+                                                                    className="form-control"
+                                                                    rows="5"
+                                                                    value={testimonialForm.text}
+                                                                    onChange={(e) => handleTestimonialChange('text', e.target.value)}
+                                                                    placeholder="Scrivi il testo della testimonianza..."
+                                                                    disabled={testimonialsLoading}
+                                                                    required
+                                                                ></textarea>
+                                                            </div>
+
+                                                            <div className="col-md-6">
+                                                                <label className="form-label fw-medium">Ordine di visualizzazione</label>
+                                                                <input
+                                                                    type="number"
+                                                                    className="form-control"
+                                                                    value={testimonialForm.order}
+                                                                    onChange={(e) => handleTestimonialChange('order', e.target.value)}
+                                                                    min="1"
+                                                                    step="1"
+                                                                    disabled={testimonialsLoading}
+                                                                />
+                                                                <small className="text-muted">Numero più basso = visualizzato prima</small>
+                                                            </div>
+
+                                                            <div className="col-md-6">
+                                                                <label className="form-label fw-medium">Stato</label>
+                                                                <div className="form-check form-switch mt-2">
+                                                                    <input
+                                                                        type="checkbox"
+                                                                        className="form-check-input"
+                                                                        id="testimonialActive"
+                                                                        checked={testimonialForm.is_active}
+                                                                        onChange={(e) => handleTestimonialChange('is_active', e.target.checked)}
+                                                                        disabled={testimonialsLoading}
+                                                                    />
+                                                                    <label className="form-check-label" htmlFor="testimonialActive">
+                                                                        {testimonialForm.is_active ? 'Attiva' : 'Disattivata'}
+                                                                    </label>
+                                                                </div>
+                                                                <small className="text-muted d-block">
+                                                                    Le testimonianze disattivate non vengono mostrate nel sito
+                                                                </small>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="modal-footer position-sticky bottom-0 bg-white z-3 border-top rounded-bottom-4 px-4 py-3">
+                                                        <div className="d-flex justify-content-end gap-2 w-100">
+                                                            <button
+                                                                type="button"
+                                                                className="btn btn-outline-secondary px-4"
+                                                                onClick={() => setShowTestimonialModal(false)}
+                                                                disabled={testimonialsLoading}
+                                                            >
+                                                                Annulla
+                                                            </button>
+                                                            <button
+                                                                type="submit"
+                                                                className="btn btn-primary px-4"
+                                                                disabled={testimonialsLoading}
+                                                            >
+                                                                {testimonialsLoading ? (
+                                                                    <>
+                                                                        <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                                                        {editingTestimonial ? 'Aggiornamento...' : 'Salvataggio...'}
+                                                                    </>
+                                                                ) : (
+                                                                    <>
+                                                                        <i className={`bi ${editingTestimonial ? 'bi-check-lg' : 'bi-save'} me-2`}></i>
+                                                                        {editingTestimonial ? 'Aggiorna' : 'Salva'}
+                                                                    </>
+                                                                )}
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Modal Cestino Testimonianze */}
+                            {showTestimonialsTrashModal && (
+                                <div className="modal-overlay show" onClick={(e) => e.target === e.currentTarget && setShowTestimonialsTrashModal(false)}>
+                                    <div className="modal-wrapper">
+                                        <div className="modal-dialog modal-xl modal-dialog-centered">
+                                            <div className="modal-content border-0 shadow-lg rounded-4">
+                                                <div className="modal-header position-sticky top-0 bg-white z-3 border-bottom rounded-top-4 px-4 py-3">
+                                                    <div className="d-flex align-items-center gap-3">
+                                                        <div className="icon-container bg-danger bg-opacity-10 p-3 rounded-3">
+                                                            <i className="bi bi-trash text-danger fs-4"></i>
+                                                        </div>
+                                                        <div>
+                                                            <h2 className="modal-title fs-5 fw-bold mb-0">
+                                                                Cestino Testimonianze
+                                                            </h2>
+                                                            <p className="modal-subtitle text-muted mb-0 small">
+                                                                {testimonialsStats.trashed} testimonianze eliminate
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                    <button 
+                                                        type="button" 
+                                                        className="btn-close"
+                                                        onClick={() => setShowTestimonialsTrashModal(false)}
+                                                        disabled={testimonialsLoading}
+                                                        aria-label="Chiudi"
+                                                    ></button>
+                                                </div>
+
+                                                {/* Filtri Cestino */}
+                                                <div className="px-4 py-3 border-bottom">
+                                                    <div className="row g-3">
+                                                        <div className="col-md-4">
+                                                            <input
+                                                                type="text"
+                                                                className="form-control"
+                                                                placeholder="Cerca nome, testo..."
+                                                                value={testimonialsTrashFilters.search}
+                                                                onChange={(e) => handleTestimonialsTrashFilterChange('search', e.target.value)}
+                                                            />
+                                                        </div>
+                                                        <div className="col-md-3">
+                                                            <input
+                                                                type="text"
+                                                                className="form-control"
+                                                                placeholder="Paese..."
+                                                                value={testimonialsTrashFilters.country}
+                                                                onChange={(e) => handleTestimonialsTrashFilterChange('country', e.target.value)}
+                                                            />
+                                                        </div>
+                                                        <div className="col-md-2">
+                                                            <input
+                                                                type="date"
+                                                                className="form-control"
+                                                                placeholder="Da data"
+                                                                value={testimonialsTrashFilters.date_from}
+                                                                onChange={(e) => handleTestimonialsTrashFilterChange('date_from', e.target.value)}
+                                                            />
+                                                        </div>
+                                                        <div className="col-md-2">
+                                                            <input
+                                                                type="date"
+                                                                className="form-control"
+                                                                placeholder="A data"
+                                                                value={testimonialsTrashFilters.date_to}
+                                                                onChange={(e) => handleTestimonialsTrashFilterChange('date_to', e.target.value)}
+                                                            />
+                                                        </div>
+                                                        <div className="col-md-1">
+                                                            <button
+                                                                className="btn btn-outline-secondary w-100"
+                                                                onClick={() => {
+                                                                    resetTestimonialsTrashFilters();
+                                                                    loadTrashedTestimonials(1);
+                                                                }}
+                                                                title="Reset filtri"
+                                                            >
+                                                                <i className="bi bi-arrow-clockwise"></i>
+                                                            </button>
+                                                        </div>
+                                                        <div className="col-12">
+                                                            <button
+                                                                className="btn btn-primary w-100"
+                                                                onClick={() => loadTrashedTestimonials(1)}
+                                                                disabled={testimonialsLoading}
+                                                            >
+                                                                <i className="bi bi-search me-2"></i>
+                                                                Applica Filtri
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div className="modal-body p-0" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
+                                                    {testimonialsLoading ? (
+                                                        <div className="text-center py-5">
+                                                            <div className="spinner-border text-primary" role="status">
+                                                                <span className="visually-hidden">Caricamento...</span>
+                                                            </div>
+                                                        </div>
+                                                    ) : trashedTestimonials.length === 0 ? (
+                                                        <div className="text-center py-5">
+                                                            <i className="bi bi-trash display-4 text-muted mb-3"></i>
+                                                            <p className="text-muted mb-0">Il cestino è vuoto</p>
+                                                        </div>
+                                                    ) : (
+                                                        <>
+                                                            <div className="table-responsive">
+                                                                <table className="table table-hover mb-0">
+                                                                    <thead className="table-light">
+                                                                        <tr>
+                                                                            <th className="ps-4">Nome</th>
+                                                                            <th>Paese</th>
+                                                                            <th>Testimonianza</th>
+                                                                            <th>Stato</th>
+                                                                            <th>Eliminato il</th>
+                                                                            <th className="pe-4 text-end">Azioni</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        {trashedTestimonials.map((testimonial) => (
+                                                                            <tr key={testimonial.id}>
+                                                                                <td className="ps-4">
+                                                                                    <div className="fw-medium">{testimonial.name}</div>
+                                                                                </td>
+                                                                                <td>
+                                                                                    {testimonial.country || (
+                                                                                        <span className="text-muted">-</span>
+                                                                                    )}
+                                                                                </td>
+                                                                                <td>
+                                                                                    <div className="text-truncate" style={{ maxWidth: '300px' }} title={testimonial.text}>
+                                                                                        "{testimonial.text.substring(0, 60)}..."
+                                                                                    </div>
+                                                                                </td>
+                                                                                <td>
+                                                                                    {testimonial.is_active ? (
+                                                                                        <span className="badge bg-success">
+                                                                                            <i className="bi bi-check-circle me-1"></i>
+                                                                                            Attiva
+                                                                                        </span>
+                                                                                    ) : (
+                                                                                        <span className="badge bg-secondary">
+                                                                                            <i className="bi bi-x-circle me-1"></i>
+                                                                                            Disattivata
+                                                                                        </span>
+                                                                                    )}
+                                                                                </td>
+                                                                                <td>
+                                                                                    {testimonial.deleted_at && (
+                                                                                        <>
+                                                                                            <div>{new Date(testimonial.deleted_at).toLocaleDateString('it-IT')}</div>
+                                                                                            <small className="text-muted">
+                                                                                                {new Date(testimonial.deleted_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
+                                                                                            </small>
+                                                                                        </>
+                                                                                    )}
+                                                                                </td>
+                                                                                <td className="pe-4 text-end">
+                                                                                    <div className="d-flex gap-2 justify-content-end">
+                                                                                        <button
+                                                                                            className="btn btn-sm btn-success"
+                                                                                            onClick={() => handleRestoreTestimonial(testimonial.id)}
+                                                                                            disabled={testimonialsLoading}
+                                                                                            title="Ripristina"
+                                                                                        >
+                                                                                            <i className="bi bi-arrow-counterclockwise"></i>
+                                                                                            <span className="d-none d-md-inline ms-1">Ripristina</span>
+                                                                                        </button>
+                                                                                        <button
+                                                                                            className="btn btn-sm btn-outline-danger"
+                                                                                            onClick={() => handlePermanentDeleteTestimonial(testimonial.id)}
+                                                                                            disabled={testimonialsLoading}
+                                                                                            title="Elimina definitivamente"
+                                                                                        >
+                                                                                            <i className="bi bi-trash"></i>
+                                                                                            <span className="d-none d-md-inline ms-1">Elimina</span>
+                                                                                        </button>
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                        ))}
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+
+                                                            {/* Paginazione Cestino */}
+                                                            {trashedTestimonialsPagination.last_page > 1 && (
+                                                                <div className="d-flex justify-content-between align-items-center px-4 py-3 border-top">
+                                                                    <small className="text-muted">
+                                                                        Mostrando {trashedTestimonials.length} di {trashedTestimonialsPagination.total} testimonianze
+                                                                    </small>
+                                                                    <nav>
+                                                                        <ul className="pagination mb-0 pagination-sm">
+                                                                            <li className={`page-item ${trashedTestimonialsPagination.current_page === 1 ? 'disabled' : ''}`}>
+                                                                                <button
+                                                                                    className="page-link"
+                                                                                    onClick={() => handleTrashTestimonialsPageChange(trashedTestimonialsPagination.current_page - 1)}
+                                                                                    disabled={testimonialsLoading}
+                                                                                >
+                                                                                    <i className="bi bi-chevron-left"></i>
+                                                                                </button>
+                                                                            </li>
+                                                                            {[...Array(trashedTestimonialsPagination.last_page)].map((_, i) => {
+                                                                                const page = i + 1;
+                                                                                if (
+                                                                                    page === 1 ||
+                                                                                    page === trashedTestimonialsPagination.last_page ||
+                                                                                    (page >= trashedTestimonialsPagination.current_page - 2 && page <= trashedTestimonialsPagination.current_page + 2)
+                                                                                ) {
+                                                                                    return (
+                                                                                        <li key={page} className={`page-item ${trashedTestimonialsPagination.current_page === page ? 'active' : ''}`}>
+                                                                                            <button
+                                                                                                className="page-link"
+                                                                                                onClick={() => handleTrashTestimonialsPageChange(page)}
+                                                                                                disabled={testimonialsLoading}
+                                                                                            >
+                                                                                                {page}
+                                                                                            </button>
+                                                                                        </li>
+                                                                                    );
+                                                                                } else if (
+                                                                                    page === trashedTestimonialsPagination.current_page - 3 ||
+                                                                                    page === trashedTestimonialsPagination.current_page + 3
+                                                                                ) {
+                                                                                    return (
+                                                                                        <li key={page} className="page-item disabled">
+                                                                                            <span className="page-link">...</span>
+                                                                                        </li>
+                                                                                    );
+                                                                                }
+                                                                                return null;
+                                                                            })}
+                                                                            <li className={`page-item ${trashedTestimonialsPagination.current_page === trashedTestimonialsPagination.last_page ? 'disabled' : ''}`}>
+                                                                                <button
+                                                                                    className="page-link"
+                                                                                    onClick={() => handleTrashTestimonialsPageChange(trashedTestimonialsPagination.current_page + 1)}
+                                                                                    disabled={testimonialsLoading}
+                                                                                >
+                                                                                    <i className="bi bi-chevron-right"></i>
+                                                                                </button>
+                                                                            </li>
+                                                                        </ul>
+                                                                    </nav>
+                                                                </div>
+                                                            )}
+                                                        </>
+                                                    )}
+                                                </div>
+
+                                                <div className="modal-footer border-top px-4 py-3">
+                                                    <div className="d-flex justify-content-between align-items-center w-100">
+                                                        <div className="text-muted small">
+                                                            <i className="bi bi-info-circle me-1"></i>
+                                                            Le testimonianze nel cestino verranno eliminate definitivamente dopo 30 giorni
+                                                        </div>
+                                                        <div className="d-flex gap-2">
+                                                            {testimonialsStats.trashed > 0 && (
+                                                                <button
+                                                                    className="btn btn-sm btn-outline-danger"
+                                                                    onClick={handleEmptyTestimonialsTrash}
+                                                                    disabled={testimonialsLoading}
+                                                                >
+                                                                    <i className="bi bi-trash3 me-2"></i>
+                                                                    Svuota Cestino
+                                                                </button>
+                                                            )}
+                                                            <button
+                                                                type="button"
+                                                                className="btn btn-secondary"
+                                                                onClick={() => setShowTestimonialsTrashModal(false)}
+                                                                disabled={testimonialsLoading}
+                                                            >
+                                                                Chiudi
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    )}
+
                     {/* Settings Tab */}
                     {activeTab === "settings" && (
                         <div className="container-fluid px-0 px-md-2 px-lg-3">
@@ -5552,6 +6864,7 @@ const getTabName = (tab) => {
         activity: "Attività",
         events: "Eventi",
         inquiries: "Richieste",
+        testimonials: "Testimonianze",
         settings: "Impostazioni"
     };
     return names[tab] || tab;

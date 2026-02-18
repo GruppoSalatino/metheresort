@@ -34,7 +34,7 @@ const FAQPage = () => {
   /* =========================
     SEO CONFIG – FAQ
   ========================= */
-  const baseUrl = "http://test.metheresort.it";
+  const baseUrl = "https://www.metheresort.it";
   const pageUrl = `${baseUrl}/faq`;
   const ogImage = `${baseUrl}/images/home/home-1-thb.jpg`; // Puoi cambiare con un'immagine più specifica per FAQ
 

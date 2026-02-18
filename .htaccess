@@ -1,35 +1,17 @@
-<!-- # To prevent access to .env and other files
-<Files .*>
-# Apache 2.2
-<IfModule !mod_authz_core.c>
-Order deny,allow
-Deny from all
-</IfModule>
-# Apache 2.4
-<IfModule mod_authz_core.c>
-Require all denied
-</IfModule>
-</Files>
-
-<IfModule mod_alias.c>
-RedirectMatch 301 ^/$ http://test.metheresort.it/
-</IfModule> -->
-
-# Protezione file sensibili
-<Files .*>
-    <IfModule !mod_authz_core.c>
-        Order deny,allow
-        Deny from all
-    </IfModule>
-
-    <IfModule mod_authz_core.c>
-        Require all denied
-    </IfModule>
-</Files>
-
-# Redirect root → public
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Forza HTTPS (Opzionale ma consigliato)
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Reindirizza alla cartella public senza mostrarla nell'URL
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L,QSA]
 </IfModule>
+
+# Protezione file sensibili
+<FilesMatch "^\.env|composer\.json|package\.json">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

@@ -65881,3 +65881,807 @@ Content-Transfer-Encoding: quoted-printable
 [2026-02-16 14:54:16] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-16T13:54:16.434186Z"} 
 [2026-02-16 14:54:17] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-16T13:54:17.208601Z"} 
 [2026-02-16 14:54:25] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-16T13:54:25.393190Z"} 
+[2026-02-17 10:24:56] production.ERROR: Command "make:migrate" is not defined.
+
+Did you mean one of these?
+    make:cache-table
+    make:cast
+    make:channel
+    make:class
+    make:command
+    make:component
+    make:config
+    make:controller
+    make:enum
+    make:event
+    make:exception
+    make:factory
+    make:interface
+    make:job
+    make:job-middleware
+    make:listener
+    make:mail
+    make:middleware
+    make:migration
+    make:model
+    make:notification
+    make:notifications-table
+    make:observer
+    make:policy
+    make:provider
+    make:queue-batches-table
+    make:queue-failed-table
+    make:queue-table
+    make:request
+    make:resource
+    make:rule
+    make:scope
+    make:seeder
+    make:session-table
+    make:test
+    make:trait
+    make:view {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"make:migrate\" is not defined.
+
+Did you mean one of these?
+    make:cache-table
+    make:cast
+    make:channel
+    make:class
+    make:command
+    make:component
+    make:config
+    make:controller
+    make:enum
+    make:event
+    make:exception
+    make:factory
+    make:interface
+    make:job
+    make:job-middleware
+    make:listener
+    make:mail
+    make:middleware
+    make:migration
+    make:model
+    make:notification
+    make:notifications-table
+    make:observer
+    make:policy
+    make:provider
+    make:queue-batches-table
+    make:queue-failed-table
+    make:queue-table
+    make:request
+    make:resource
+    make:rule
+    make:scope
+    make:seeder
+    make:session-table
+    make:test
+    make:trait
+    make:view at C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php:759)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(298): Symfony/Component/Console/Application->find('make:migrate')
+#1 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#2 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#5 {main}
+"} 
+[2026-02-17 10:25:05] production.ERROR: Command "make:migrations" is not defined.
+
+Did you mean one of these?
+    make:cache-table
+    make:cast
+    make:channel
+    make:class
+    make:command
+    make:component
+    make:config
+    make:controller
+    make:enum
+    make:event
+    make:exception
+    make:factory
+    make:interface
+    make:job
+    make:job-middleware
+    make:listener
+    make:mail
+    make:middleware
+    make:migration
+    make:model
+    make:notification
+    make:notifications-table
+    make:observer
+    make:policy
+    make:provider
+    make:queue-batches-table
+    make:queue-failed-table
+    make:queue-table
+    make:request
+    make:resource
+    make:rule
+    make:scope
+    make:seeder
+    make:session-table
+    make:test
+    make:trait
+    make:view {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"make:migrations\" is not defined.
+
+Did you mean one of these?
+    make:cache-table
+    make:cast
+    make:channel
+    make:class
+    make:command
+    make:component
+    make:config
+    make:controller
+    make:enum
+    make:event
+    make:exception
+    make:factory
+    make:interface
+    make:job
+    make:job-middleware
+    make:listener
+    make:mail
+    make:middleware
+    make:migration
+    make:model
+    make:notification
+    make:notifications-table
+    make:observer
+    make:policy
+    make:provider
+    make:queue-batches-table
+    make:queue-failed-table
+    make:queue-table
+    make:request
+    make:resource
+    make:rule
+    make:scope
+    make:seeder
+    make:session-table
+    make:test
+    make:trait
+    make:view at C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php:759)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(298): Symfony/Component/Console/Application->find('make:migrations')
+#1 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#2 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#5 {main}
+"} 
+[2026-02-17 10:26:48] production.ERROR: SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'testimonials' already exists (Connection: mysql, SQL: create table `testimonials` (`id` bigint unsigned not null auto_increment primary key, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8 collate 'utf8_unicode_ci') {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S01): SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'testimonials' already exists (Connection: mysql, SQL: create table `testimonials` (`id` bigint unsigned not null auto_increment primary key, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8 collate 'utf8_unicode_ci') at C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Connection.php:826)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Connection.php(780): Illuminate/Database/Connection->runQueryCallback('create table `t...', Array, Object(Closure))
+#1 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Connection.php(559): Illuminate/Database/Connection->run('create table `t...', Array, Object(Closure))
+#2 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php(121): Illuminate/Database/Connection->statement('create table `t...')
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(618): Illuminate/Database/Schema/Blueprint->build()
+#4 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(472): Illuminate/Database/Schema/Builder->build(Object(Illuminate/Database/Schema/Blueprint))
+#5 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(363): Illuminate/Database/Schema/Builder->create('testimonials', Object(Closure))
+#6 C:/Methe/test.metheresort.it/database/migrations/2026_02_17_102606_create_testimonials_table.php(14): Illuminate/Support/Facades/Facade::__callStatic('create', Array)
+#7 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(514): Illuminate/Database/Migrations/Migration@anonymous->up()
+#8 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(439): Illuminate/Database/Migrations/Migrator->runMethod(Object(Illuminate/Database/MySqlConnection), Object(Illuminate/Database/Migrations/Migration@anonymous), 'up')
+#9 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(448): Illuminate/Database/Migrations/Migrator->Illuminate/Database/Migrations/{closure}()
+#10 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(250): Illuminate/Database/Migrations/Migrator->runMigration(Object(Illuminate/Database/Migrations/Migration@anonymous), 'up')
+#11 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate/Database/Migrations/Migrator->Illuminate/Database/Migrations/{closure}()
+#12 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(809): Illuminate/Console/View/Components/Task->render('2026_02_17_1026...', Object(Closure))
+#13 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(250): Illuminate/Database/Migrations/Migrator->write('Illuminate//Cons...', '2026_02_17_1026...', Object(Closure))
+#14 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(210): Illuminate/Database/Migrations/Migrator->runUp('C://Methe//test.m...', 6, false)
+#15 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(137): Illuminate/Database/Migrations/Migrator->runPending(Array, Array)
+#16 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(116): Illuminate/Database/Migrations/Migrator->run(Array, Array)
+#17 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(666): Illuminate/Database/Console/Migrations/MigrateCommand->Illuminate/Database/Console/Migrations/{closure}()
+#18 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(109): Illuminate/Database/Migrations/Migrator->usingConnection(NULL, Object(Closure))
+#19 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(88): Illuminate/Database/Console/Migrations/MigrateCommand->runMigrations()
+#20 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Database/Console/Migrations/MigrateCommand->handle()
+#21 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#22 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#23 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#24 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/Container.php(807): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#25 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#26 C:/Methe/test.metheresort.it/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#27 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#28 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(1102): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#29 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Database/Console/Migrations/MigrateCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#30 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#31 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#32 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#33 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#34 {main}
+
+[previous exception] [object] (PDOException(code: 42S01): SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'testimonials' already exists at C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Connection.php:570)
+[stacktrace]
+#0 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Connection.php(570): PDOStatement->execute()
+#1 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Connection.php(813): Illuminate/Database/Connection->Illuminate/Database/{closure}('create table `t...', Array)
+#2 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Connection.php(780): Illuminate/Database/Connection->runQueryCallback('create table `t...', Array, Object(Closure))
+#3 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Connection.php(559): Illuminate/Database/Connection->run('create table `t...', Array, Object(Closure))
+#4 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Schema/Blueprint.php(121): Illuminate/Database/Connection->statement('create table `t...')
+#5 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(618): Illuminate/Database/Schema/Blueprint->build()
+#6 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Schema/Builder.php(472): Illuminate/Database/Schema/Builder->build(Object(Illuminate/Database/Schema/Blueprint))
+#7 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php(363): Illuminate/Database/Schema/Builder->create('testimonials', Object(Closure))
+#8 C:/Methe/test.metheresort.it/database/migrations/2026_02_17_102606_create_testimonials_table.php(14): Illuminate/Support/Facades/Facade::__callStatic('create', Array)
+#9 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(514): Illuminate/Database/Migrations/Migration@anonymous->up()
+#10 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(439): Illuminate/Database/Migrations/Migrator->runMethod(Object(Illuminate/Database/MySqlConnection), Object(Illuminate/Database/Migrations/Migration@anonymous), 'up')
+#11 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(448): Illuminate/Database/Migrations/Migrator->Illuminate/Database/Migrations/{closure}()
+#12 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(250): Illuminate/Database/Migrations/Migrator->runMigration(Object(Illuminate/Database/Migrations/Migration@anonymous), 'up')
+#13 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php(41): Illuminate/Database/Migrations/Migrator->Illuminate/Database/Migrations/{closure}()
+#14 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(809): Illuminate/Console/View/Components/Task->render('2026_02_17_1026...', Object(Closure))
+#15 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(250): Illuminate/Database/Migrations/Migrator->write('Illuminate//Cons...', '2026_02_17_1026...', Object(Closure))
+#16 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(210): Illuminate/Database/Migrations/Migrator->runUp('C://Methe//test.m...', 6, false)
+#17 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(137): Illuminate/Database/Migrations/Migrator->runPending(Array, Array)
+#18 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(116): Illuminate/Database/Migrations/Migrator->run(Array, Array)
+#19 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php(666): Illuminate/Database/Console/Migrations/MigrateCommand->Illuminate/Database/Console/Migrations/{closure}()
+#20 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(109): Illuminate/Database/Migrations/Migrator->usingConnection(NULL, Object(Closure))
+#21 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php(88): Illuminate/Database/Console/Migrations/MigrateCommand->runMigrations()
+#22 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(36): Illuminate/Database/Console/Migrations/MigrateCommand->handle()
+#23 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/Util.php(43): Illuminate/Container/BoundMethod::Illuminate/Container/{closure}()
+#24 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(96): Illuminate/Container/Util::unwrapIfClosure(Object(Closure))
+#25 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php(35): Illuminate/Container/BoundMethod::callBoundMethod(Object(Illuminate/Foundation/Application), Array, Object(Closure))
+#26 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Container/Container.php(807): Illuminate/Container/BoundMethod::call(Object(Illuminate/Foundation/Application), Array, Array, NULL)
+#27 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Console/Command.php(211): Illuminate/Container/Container->call(Array)
+#28 C:/Methe/test.metheresort.it/vendor/symfony/console/Command/Command.php(341): Illuminate/Console/Command->execute(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#29 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Console/Command.php(180): Symfony/Component/Console/Command/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Illuminate/Console/OutputStyle))
+#30 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(1102): Illuminate/Console/Command->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#31 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(356): Symfony/Component/Console/Application->doRunCommand(Object(Illuminate/Database/Console/Migrations/MigrateCommand), Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#32 C:/Methe/test.metheresort.it/vendor/symfony/console/Application.php(195): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#33 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(197): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#34 C:/Methe/test.metheresort.it/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1235): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#35 C:/Methe/test.metheresort.it/artisan(13): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#36 {main}
+"} 
+[2026-02-17 10:38:45] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:38:45.317091Z"} 
+[2026-02-17 10:38:45] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:39:15] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:39:15.411259Z"} 
+[2026-02-17 10:39:45] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:39:45.316765Z"} 
+[2026-02-17 10:40:15] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:40:15.156608Z"} 
+[2026-02-17 10:40:45] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:40:45.436605Z"} 
+[2026-02-17 10:41:15] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:41:15.194135Z"} 
+[2026-02-17 10:41:45] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:41:45.739001Z"} 
+[2026-02-17 10:42:33] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:42:33.596235Z"} 
+[2026-02-17 10:42:45] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:42:45.173330Z"} 
+[2026-02-17 10:43:15] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:43:15.131573Z"} 
+[2026-02-17 10:43:49] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:43:49.125135Z"} 
+[2026-02-17 10:43:53] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:43:53.106140Z"} 
+[2026-02-17 10:43:53] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:43:55] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:43:55.695417Z"} 
+[2026-02-17 10:43:56] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:44:15] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:44:15.747229Z"} 
+[2026-02-17 10:44:16] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:44:20] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:44:20.544490Z"} 
+[2026-02-17 10:44:20] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:44:23] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:44:23.522683Z"} 
+[2026-02-17 10:44:24] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:44:34] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:44:34.747469Z"} 
+[2026-02-17 10:44:35] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:44:41] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:44:41.434385Z"} 
+[2026-02-17 10:44:41] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:44:55] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:44:55.712491Z"} 
+[2026-02-17 10:44:56] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:44:57] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:44:57.425133Z"} 
+[2026-02-17 10:44:58] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:44:58.635624Z"} 
+[2026-02-17 10:44:59] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:44:59.144667Z"} 
+[2026-02-17 10:44:59] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:44:59] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:44:59.878761Z"} 
+[2026-02-17 10:45:00] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:45:00.281741Z"} 
+[2026-02-17 10:45:00] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:45:01] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:45:01.315641Z"} 
+[2026-02-17 10:45:01] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:45:01.732735Z"} 
+[2026-02-17 10:45:30] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:45:30.152847Z"} 
+[2026-02-17 10:45:55] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:45:55.209438Z"} 
+[2026-02-17 10:45:58] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:45:58.293252Z"} 
+[2026-02-17 10:45:59] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:45:59.278214Z"} 
+[2026-02-17 10:45:59] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:45:59.658370Z"} 
+[2026-02-17 10:46:30] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:46:30.164583Z"} 
+[2026-02-17 10:46:56] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:46:56.144419Z"} 
+[2026-02-17 10:46:59] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:46:59.200353Z"} 
+[2026-02-17 10:47:00] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:47:00.199351Z"} 
+[2026-02-17 10:47:00] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:47:00.527637Z"} 
+[2026-02-17 10:47:30] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:47:30.135031Z"} 
+[2026-02-17 10:47:56] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:47:56.134242Z"} 
+[2026-02-17 10:47:59] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:47:59.199375Z"} 
+[2026-02-17 10:48:00] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:48:00.254012Z"} 
+[2026-02-17 10:48:00] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:48:00.592552Z"} 
+[2026-02-17 10:48:30] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:48:30.371265Z"} 
+[2026-02-17 10:48:56] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:48:56.108251Z"} 
+[2026-02-17 10:48:59] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:48:59.178255Z"} 
+[2026-02-17 10:49:00] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:49:00.198028Z"} 
+[2026-02-17 10:49:00] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:49:00.549732Z"} 
+[2026-02-17 10:49:30] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:49:30.149041Z"} 
+[2026-02-17 10:49:55] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:49:55.343706Z"} 
+[2026-02-17 10:49:58] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:49:58.278885Z"} 
+[2026-02-17 10:49:59] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:49:59.232999Z"} 
+[2026-02-17 10:49:59] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:49:59.611203Z"} 
+[2026-02-17 10:50:12] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:50:12.869390Z"} 
+[2026-02-17 10:50:13] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:50:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:50:14.299101Z"} 
+[2026-02-17 10:50:14] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 10:50:15] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:50:15.507712Z"} 
+[2026-02-17 10:50:44] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:50:44.140849Z"} 
+[2026-02-17 10:51:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:51:13.732496Z"} 
+[2026-02-17 10:51:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:51:14.057580Z"} 
+[2026-02-17 10:51:44] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:51:44.162072Z"} 
+[2026-02-17 10:52:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:52:13.721238Z"} 
+[2026-02-17 10:52:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:52:14.078526Z"} 
+[2026-02-17 10:52:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:52:43.720498Z"} 
+[2026-02-17 10:53:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:53:13.706656Z"} 
+[2026-02-17 10:53:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:53:14.112730Z"} 
+[2026-02-17 10:53:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:53:43.715439Z"} 
+[2026-02-17 10:54:14] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:54:14.118116Z"} 
+[2026-02-17 10:54:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:54:14.473902Z"} 
+[2026-02-17 10:54:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:54:43.733530Z"} 
+[2026-02-17 10:55:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:55:13.695833Z"} 
+[2026-02-17 10:55:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:55:14.038756Z"} 
+[2026-02-17 10:55:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:55:43.736672Z"} 
+[2026-02-17 10:56:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:56:13.698236Z"} 
+[2026-02-17 10:56:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:56:14.034290Z"} 
+[2026-02-17 10:56:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:56:43.726903Z"} 
+[2026-02-17 10:57:14] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:57:14.120974Z"} 
+[2026-02-17 10:57:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:57:14.431997Z"} 
+[2026-02-17 10:57:44] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:57:44.130496Z"} 
+[2026-02-17 10:58:14] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:58:14.148766Z"} 
+[2026-02-17 10:58:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:58:14.554150Z"} 
+[2026-02-17 10:58:44] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:58:44.130081Z"} 
+[2026-02-17 10:59:14] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T09:59:14.130016Z"} 
+[2026-02-17 10:59:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:59:14.442465Z"} 
+[2026-02-17 10:59:44] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T09:59:44.126152Z"} 
+[2026-02-17 11:00:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:00:13.744203Z"} 
+[2026-02-17 11:00:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:00:14.087975Z"} 
+[2026-02-17 11:00:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:00:43.713932Z"} 
+[2026-02-17 11:01:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:01:13.678267Z"} 
+[2026-02-17 11:01:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:01:14.004893Z"} 
+[2026-02-17 11:01:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:01:43.705910Z"} 
+[2026-02-17 11:02:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:02:13.696958Z"} 
+[2026-02-17 11:02:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:02:14.007357Z"} 
+[2026-02-17 11:02:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:02:43.688815Z"} 
+[2026-02-17 11:03:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:03:13.692718Z"} 
+[2026-02-17 11:03:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:03:14.054188Z"} 
+[2026-02-17 11:03:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:03:43.685413Z"} 
+[2026-02-17 11:04:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:04:13.695069Z"} 
+[2026-02-17 11:04:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:04:14.037707Z"} 
+[2026-02-17 11:04:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:04:43.700950Z"} 
+[2026-02-17 11:05:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:05:13.680624Z"} 
+[2026-02-17 11:05:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:05:13.998583Z"} 
+[2026-02-17 11:05:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:05:43.706819Z"} 
+[2026-02-17 11:06:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:06:13.691737Z"} 
+[2026-02-17 11:06:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:06:14.006073Z"} 
+[2026-02-17 11:06:43] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:06:43.730742Z"} 
+[2026-02-17 11:07:14] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:07:14.158540Z"} 
+[2026-02-17 11:07:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:07:14.488117Z"} 
+[2026-02-17 11:07:44] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:07:44.123524Z"} 
+[2026-02-17 11:08:14] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:08:14.141084Z"} 
+[2026-02-17 11:08:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:08:14.464952Z"} 
+[2026-02-17 11:34:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:34:36.183614Z"} 
+[2026-02-17 11:34:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:34:36.549101Z"} 
+[2026-02-17 11:35:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:35:36.211351Z"} 
+[2026-02-17 11:35:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:35:36.468737Z"} 
+[2026-02-17 11:36:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:36:36.178270Z"} 
+[2026-02-17 11:36:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:36:36.483843Z"} 
+[2026-02-17 11:37:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:37:36.138731Z"} 
+[2026-02-17 11:37:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:37:36.456319Z"} 
+[2026-02-17 11:38:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:38:36.121111Z"} 
+[2026-02-17 11:38:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:38:36.453918Z"} 
+[2026-02-17 11:39:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:39:36.160064Z"} 
+[2026-02-17 11:39:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:39:36.555615Z"} 
+[2026-02-17 11:40:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:40:36.117944Z"} 
+[2026-02-17 11:40:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:40:36.432020Z"} 
+[2026-02-17 11:41:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:41:36.121448Z"} 
+[2026-02-17 11:41:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:41:36.429207Z"} 
+[2026-02-17 11:42:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:42:36.114539Z"} 
+[2026-02-17 11:42:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:42:36.445163Z"} 
+[2026-02-17 11:43:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:43:36.117756Z"} 
+[2026-02-17 11:43:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:43:36.450243Z"} 
+[2026-02-17 11:44:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:44:36.131700Z"} 
+[2026-02-17 11:44:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:44:36.480891Z"} 
+[2026-02-17 11:45:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:45:36.196328Z"} 
+[2026-02-17 11:45:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:45:36.461901Z"} 
+[2026-02-17 11:46:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:46:36.131563Z"} 
+[2026-02-17 11:46:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:46:36.487348Z"} 
+[2026-02-17 11:47:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:47:36.168157Z"} 
+[2026-02-17 11:47:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:47:36.526102Z"} 
+[2026-02-17 11:48:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:48:36.174035Z"} 
+[2026-02-17 11:48:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:48:36.551336Z"} 
+[2026-02-17 11:49:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:49:36.134146Z"} 
+[2026-02-17 11:49:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:49:36.478225Z"} 
+[2026-02-17 11:50:16] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:50:16.302308Z"} 
+[2026-02-17 11:50:16] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:50:16.684630Z"} 
+[2026-02-17 11:50:20] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:50:20.419380Z"} 
+[2026-02-17 11:50:20] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 11:50:21] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:50:21.398063Z"} 
+[2026-02-17 11:50:50] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:50:50.398206Z"} 
+[2026-02-17 11:51:21] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:51:21.100591Z"} 
+[2026-02-17 11:51:21] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:51:21.442429Z"} 
+[2026-02-17 11:51:51] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:51:51.152855Z"} 
+[2026-02-17 11:52:21] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:52:21.146661Z"} 
+[2026-02-17 11:52:21] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:52:21.514585Z"} 
+[2026-02-17 11:52:51] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:52:51.182886Z"} 
+[2026-02-17 11:53:21] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:53:21.114613Z"} 
+[2026-02-17 11:53:21] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:53:21.448520Z"} 
+[2026-02-17 11:54:21] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:54:21.115498Z"} 
+[2026-02-17 11:54:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:54:36.216860Z"} 
+[2026-02-17 11:55:21] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:55:21.266378Z"} 
+[2026-02-17 11:55:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:55:36.215725Z"} 
+[2026-02-17 11:56:14] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:56:14.238498Z"} 
+[2026-02-17 11:56:20] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:56:20.344944Z"} 
+[2026-02-17 11:56:20] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:56:20.695862Z"} 
+[2026-02-17 11:56:51] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:56:51.130334Z"} 
+[2026-02-17 11:57:20] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:57:20.329735Z"} 
+[2026-02-17 11:57:20] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:57:20.678977Z"} 
+[2026-02-17 11:57:51] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:57:51.165795Z"} 
+[2026-02-17 11:58:21] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:58:21.159810Z"} 
+[2026-02-17 11:58:21] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:58:21.569774Z"} 
+[2026-02-17 11:59:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T10:59:36.117056Z"} 
+[2026-02-17 11:59:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T10:59:36.438978Z"} 
+[2026-02-17 12:00:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:00:36.145305Z"} 
+[2026-02-17 12:00:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:00:36.501433Z"} 
+[2026-02-17 12:00:45] production.ERROR: Errore caricamento testimonianze pubbliche: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'testimonials.deleted_at' in 'where clause' (Connection: mysql, SQL: select `id`, `name`, `country`, `text`, `order` from `testimonials` where `is_active` = 1 and `testimonials`.`deleted_at` is null order by `order` asc, `id` desc)  
+[2026-02-17 12:00:45] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:00:45.815524Z"} 
+[2026-02-17 12:00:46] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:00:47] production.ERROR: Errore caricamento testimonianze pubbliche: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'testimonials.deleted_at' in 'where clause' (Connection: mysql, SQL: select `id`, `name`, `country`, `text`, `order` from `testimonials` where `is_active` = 1 and `testimonials`.`deleted_at` is null order by `order` asc, `id` desc)  
+[2026-02-17 12:00:47] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:00:47.824974Z"} 
+[2026-02-17 12:00:48] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:00:49] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:00:49.145131Z"} 
+[2026-02-17 12:01:18] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:01:18.237706Z"} 
+[2026-02-17 12:01:25] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:01:25.576486Z"} 
+[2026-02-17 12:01:26] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:01:26.397899Z"} 
+[2026-02-17 12:01:26] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:01:27] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:01:27.424187Z"} 
+[2026-02-17 12:01:28] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:01:28.263182Z"} 
+[2026-02-17 12:01:28] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:01:28.731352Z"} 
+[2026-02-17 12:01:29] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:01:30] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:01:30.141371Z"} 
+[2026-02-17 12:01:48] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:01:48.249367Z"} 
+[2026-02-17 12:01:59] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:01:59.292405Z"} 
+[2026-02-17 12:02:03] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:03.339696Z"} 
+[2026-02-17 12:02:03] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:02:03.934401Z"} 
+[2026-02-17 12:02:04] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:02:05] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:05.869959Z"} 
+[2026-02-17 12:02:06] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:06.564311Z"} 
+[2026-02-17 12:02:07] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:02:07.193442Z"} 
+[2026-02-17 12:02:07] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:02:08] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:08.607051Z"} 
+[2026-02-17 12:02:10] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:10.415408Z"} 
+[2026-02-17 12:02:10] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:02:10.835474Z"} 
+[2026-02-17 12:02:11] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:02:12] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:12.232139Z"} 
+[2026-02-17 12:02:22] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:22.329951Z"} 
+[2026-02-17 12:02:22] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:02:22.905276Z"} 
+[2026-02-17 12:02:23] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:02:24] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:24.379003Z"} 
+[2026-02-17 12:02:26] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:26.426869Z"} 
+[2026-02-17 12:02:29] production.ERROR: Errore caricamento testimonianze pubbliche: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'testimonials.deleted_at' in 'where clause' (Connection: mysql, SQL: select `id`, `name`, `country`, `text`, `order` from `testimonials` where `is_active` = 1 and `testimonials`.`deleted_at` is null order by `order` asc, `id` desc)  
+[2026-02-17 12:02:29] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:02:29.933315Z"} 
+[2026-02-17 12:02:30] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:02:31] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:31.368304Z"} 
+[2026-02-17 12:02:32] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:32.430222Z"} 
+[2026-02-17 12:02:33] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:02:33.096465Z"} 
+[2026-02-17 12:02:33] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:02:34] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:02:34.805276Z"} 
+[2026-02-17 12:02:57] production.ERROR: Errore caricamento testimonianze pubbliche: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'testimonials.deleted_at' in 'where clause' (Connection: mysql, SQL: select `id`, `name`, `country`, `text`, `order` from `testimonials` where `is_active` = 1 and `testimonials`.`deleted_at` is null order by `order` asc, `id` desc)  
+[2026-02-17 12:03:07] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:03:07.311707Z"} 
+[2026-02-17 12:03:07] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:03:09] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:03:09.315771Z"} 
+[2026-02-17 12:03:10] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:03:10.393660Z"} 
+[2026-02-17 12:03:11] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:03:11.072688Z"} 
+[2026-02-17 12:03:11] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:03:11] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:03:11.924336Z"} 
+[2026-02-17 12:03:12] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:03:12.355882Z"} 
+[2026-02-17 12:03:12] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:03:12.845880Z"} 
+[2026-02-17 12:03:13] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:03:14] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:03:14.558302Z"} 
+[2026-02-17 12:03:42] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:03:42.119877Z"} 
+[2026-02-17 12:04:01] production.ERROR: Errore caricamento testimonianze pubbliche: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'testimonials.deleted_at' in 'where clause' (Connection: mysql, SQL: select `id`, `name`, `country`, `text`, `order` from `testimonials` where `is_active` = 1 and `testimonials`.`deleted_at` is null order by `order` asc, `id` desc)  
+[2026-02-17 12:04:02] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:04:02.601612Z"} 
+[2026-02-17 12:04:03] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:04:04] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:04:04.279127Z"} 
+[2026-02-17 12:04:06] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:04:06.502058Z"} 
+[2026-02-17 12:04:07] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:04:07.110049Z"} 
+[2026-02-17 12:04:07] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:04:08] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:04:08.444556Z"} 
+[2026-02-17 12:04:20] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:04:20.434796Z"} 
+[2026-02-17 12:04:20] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:04:20.864132Z"} 
+[2026-02-17 12:04:21] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:04:22] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:04:22.177872Z"} 
+[2026-02-17 12:04:51] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:04:51.225756Z"} 
+[2026-02-17 12:05:03] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:05:03.841227Z"} 
+[2026-02-17 12:05:07] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:05:07.373835Z"} 
+[2026-02-17 12:05:21] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:05:21.608134Z"} 
+[2026-02-17 12:05:22] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:05:22.361332Z"} 
+[2026-02-17 12:05:22] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:05:22.873153Z"} 
+[2026-02-17 12:05:23] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:05:23] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:05:23.977976Z"} 
+[2026-02-17 12:05:24] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:05:24.875923Z"} 
+[2026-02-17 12:05:30] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:05:30.797786Z"} 
+[2026-02-17 12:05:31] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:05:31.454354Z"} 
+[2026-02-17 12:05:32] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:05:32] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:05:32.688498Z"} 
+[2026-02-17 12:05:35] production.ERROR: Errore caricamento testimonianze pubbliche: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'testimonials.deleted_at' in 'where clause' (Connection: mysql, SQL: select `id`, `name`, `country`, `text`, `order` from `testimonials` where `is_active` = 1 and `testimonials`.`deleted_at` is null order by `order` asc, `id` desc)  
+[2026-02-17 12:05:35] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:05:35.680506Z"} 
+[2026-02-17 12:05:35] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:05:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:05:37.208281Z"} 
+[2026-02-17 12:05:50] production.ERROR: Errore caricamento testimonianze pubbliche: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'testimonials.deleted_at' in 'where clause' (Connection: mysql, SQL: select `id`, `name`, `country`, `text`, `order` from `testimonials` where `is_active` = 1 and `testimonials`.`deleted_at` is null order by `order` asc, `id` desc)  
+[2026-02-17 12:05:54] production.ERROR: Errore nel caricamento testimonianze: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'testimonials.deleted_at' in 'where clause' (Connection: mysql, SQL: select count(*) as aggregate from `testimonials` where `testimonials`.`deleted_at` is null)  
+[2026-02-17 12:06:05] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:06:05.623154Z"} 
+[2026-02-17 12:06:08] production.ERROR: Errore nel caricamento testimonianze: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'testimonials.deleted_at' in 'where clause' (Connection: mysql, SQL: select count(*) as aggregate from `testimonials` where `testimonials`.`deleted_at` is null)  
+[2026-02-17 12:06:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:06:36.117094Z"} 
+[2026-02-17 12:06:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:06:36.455132Z"} 
+[2026-02-17 12:07:06] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:07:06.191354Z"} 
+[2026-02-17 12:07:22] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:07:22.387664Z"} 
+[2026-02-17 12:07:22] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:07:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:07:23.336633Z"} 
+[2026-02-17 12:07:52] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:07:52.335580Z"} 
+[2026-02-17 12:08:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:08:23.207915Z"} 
+[2026-02-17 12:08:23] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:08:23.600711Z"} 
+[2026-02-17 12:08:52] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:08:52.365158Z"} 
+[2026-02-17 12:09:22] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:09:22.336057Z"} 
+[2026-02-17 12:09:22] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:09:22.699018Z"} 
+[2026-02-17 12:09:53] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:09:53.171429Z"} 
+[2026-02-17 12:10:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:10:23.153020Z"} 
+[2026-02-17 12:10:23] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:10:23.545809Z"} 
+[2026-02-17 12:10:53] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:10:53.153948Z"} 
+[2026-02-17 12:11:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:11:23.137197Z"} 
+[2026-02-17 12:11:23] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:11:23.503921Z"} 
+[2026-02-17 12:12:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:12:23.126894Z"} 
+[2026-02-17 12:12:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:12:36.205151Z"} 
+[2026-02-17 12:13:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:13:23.419589Z"} 
+[2026-02-17 12:13:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:13:36.559353Z"} 
+[2026-02-17 12:13:45] production.INFO: Richiesta spostata nel cestino {"inquiry_id":"7","name":"Vito Capurso","villa":"Malvasia"} 
+[2026-02-17 12:13:47] production.INFO: Statistiche richieste caricate {"total":6,"new":2,"read":4,"replied":0,"archived":0,"trashed":1} 
+[2026-02-17 12:13:52] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:13:52.669442Z"} 
+[2026-02-17 12:13:53] production.INFO: Evento spostato nel cestino {"event_id":"4","title":"evrebtr"} 
+[2026-02-17 12:13:58] production.INFO: Evento ripristinato dal cestino {"event_id":"4","title":"evrebtr"} 
+[2026-02-17 12:14:06] production.INFO: Richiesta ripristinata dal cestino {"inquiry_id":"7"} 
+[2026-02-17 12:14:08] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:14:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:14:23.759917Z"} 
+[2026-02-17 12:14:24] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:14:24.446148Z"} 
+[2026-02-17 12:14:25] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:14:25.025970Z"} 
+[2026-02-17 12:14:25] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:14:26] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:14:26.112891Z"} 
+[2026-02-17 12:14:45] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:14:45.906345Z"} 
+[2026-02-17 12:14:46] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:14:47] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:14:47.637054Z"} 
+[2026-02-17 12:14:48] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:14:48.287683Z"} 
+[2026-02-17 12:15:15] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:15:15.737296Z"} 
+[2026-02-17 12:15:24] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:15:24.185367Z"} 
+[2026-02-17 12:15:45] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:15:45.856666Z"} 
+[2026-02-17 12:15:46] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:15:46.893646Z"} 
+[2026-02-17 12:16:11] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:16:11.588736Z"} 
+[2026-02-17 12:16:12] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:16:13] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:16:13.728558Z"} 
+[2026-02-17 12:16:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:16:23.188082Z"} 
+[2026-02-17 12:16:24] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:16:24.278041Z"} 
+[2026-02-17 12:16:25] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:16:26] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:16:26.616190Z"} 
+[2026-02-17 12:16:54] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:16:54.653008Z"} 
+[2026-02-17 12:17:11] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:17:11.371340Z"} 
+[2026-02-17 12:17:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:17:23.516464Z"} 
+[2026-02-17 12:17:24] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:17:24.230359Z"} 
+[2026-02-17 12:17:53] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:17:53.142217Z"} 
+[2026-02-17 12:18:11] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:18:11.685514Z"} 
+[2026-02-17 12:18:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:18:23.828494Z"} 
+[2026-02-17 12:18:24] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:18:24.578887Z"} 
+[2026-02-17 12:18:25] production.ERROR: Errore eliminazione testimonianza: No query results for model [App\Models\Testimonial] 3  
+[2026-02-17 12:18:53] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:18:53.479897Z"} 
+[2026-02-17 12:19:11] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:19:11.336723Z"} 
+[2026-02-17 12:19:22] production.ERROR: Errore ripristino testimonianza: No query results for model [App\Models\Testimonial] 8  
+[2026-02-17 12:19:24] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:19:24.448077Z"} 
+[2026-02-17 12:19:25] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:19:25.208216Z"} 
+[2026-02-17 12:19:27] production.ERROR: Errore ripristino testimonianza: No query results for model [App\Models\Testimonial] 7  
+[2026-02-17 12:19:53] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:19:53.177531Z"} 
+[2026-02-17 12:20:11] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:20:11.461345Z"} 
+[2026-02-17 12:20:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:20:23.860105Z"} 
+[2026-02-17 12:20:24] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:20:24.734330Z"} 
+[2026-02-17 12:20:53] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:20:53.486685Z"} 
+[2026-02-17 12:21:11] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:21:11.386970Z"} 
+[2026-02-17 12:21:23] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:21:23.581609Z"} 
+[2026-02-17 12:21:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:21:36.583763Z"} 
+[2026-02-17 12:22:11] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:22:11.411333Z"} 
+[2026-02-17 12:22:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:22:36.623027Z"} 
+[2026-02-17 12:22:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:22:37.340937Z"} 
+[2026-02-17 12:23:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:23:36.419938Z"} 
+[2026-02-17 12:23:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:23:37.164333Z"} 
+[2026-02-17 12:23:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:23:37.951883Z"} 
+[2026-02-17 12:24:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:24:36.419189Z"} 
+[2026-02-17 12:24:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:24:37.047684Z"} 
+[2026-02-17 12:24:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:24:37.719249Z"} 
+[2026-02-17 12:25:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:25:36.474214Z"} 
+[2026-02-17 12:25:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:25:37.201089Z"} 
+[2026-02-17 12:25:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:25:37.872449Z"} 
+[2026-02-17 12:26:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:26:36.411225Z"} 
+[2026-02-17 12:26:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:26:37.113283Z"} 
+[2026-02-17 12:26:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:26:37.739362Z"} 
+[2026-02-17 12:27:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:27:36.391990Z"} 
+[2026-02-17 12:27:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:27:37.150384Z"} 
+[2026-02-17 12:27:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:27:37.663928Z"} 
+[2026-02-17 12:28:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:28:36.790061Z"} 
+[2026-02-17 12:28:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:28:37.664338Z"} 
+[2026-02-17 12:28:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:28:38.458050Z"} 
+[2026-02-17 12:29:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:29:36.420268Z"} 
+[2026-02-17 12:29:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:29:37.108867Z"} 
+[2026-02-17 12:29:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:29:37.890633Z"} 
+[2026-02-17 12:30:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:30:36.506619Z"} 
+[2026-02-17 12:30:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:30:37.279455Z"} 
+[2026-02-17 12:30:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:30:38.046813Z"} 
+[2026-02-17 12:31:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:31:36.544881Z"} 
+[2026-02-17 12:31:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:31:37.282490Z"} 
+[2026-02-17 12:31:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:31:37.896672Z"} 
+[2026-02-17 12:50:36] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:50:36.396785Z"} 
+[2026-02-17 12:50:36] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:50:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:50:37.507716Z"} 
+[2026-02-17 12:50:39] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:50:39.299436Z"} 
+[2026-02-17 12:50:50] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:50:50.940455Z"} 
+[2026-02-17 12:50:51] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:50:52] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:50:52.556483Z"} 
+[2026-02-17 12:50:54] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:50:54.550660Z"} 
+[2026-02-17 12:50:57] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-17T11:50:57.814344Z"} 
+[2026-02-17 12:50:58] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-17 12:50:58] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:50:58.899183Z"} 
+[2026-02-17 12:51:01] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:51:01.021636Z"} 
+[2026-02-17 12:51:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:51:36.402665Z"} 
+[2026-02-17 12:51:50] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:51:50.644595Z"} 
+[2026-02-17 12:51:58] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:51:58.615226Z"} 
+[2026-02-17 12:52:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:52:36.587677Z"} 
+[2026-02-17 12:52:50] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:52:50.809128Z"} 
+[2026-02-17 12:52:58] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:52:58.631717Z"} 
+[2026-02-17 12:53:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:53:36.676179Z"} 
+[2026-02-17 12:53:50] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:53:50.550741Z"} 
+[2026-02-17 12:53:58] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:53:58.534342Z"} 
+[2026-02-17 12:54:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:54:36.597133Z"} 
+[2026-02-17 12:54:50] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:54:50.524205Z"} 
+[2026-02-17 12:54:58] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:54:58.530020Z"} 
+[2026-02-17 12:55:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:55:36.514298Z"} 
+[2026-02-17 12:55:50] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:55:50.596475Z"} 
+[2026-02-17 12:55:58] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:55:58.565781Z"} 
+[2026-02-17 12:56:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:56:36.581914Z"} 
+[2026-02-17 12:57:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:57:36.541740Z"} 
+[2026-02-17 12:57:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:57:37.235278Z"} 
+[2026-02-17 12:57:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:57:37.959615Z"} 
+[2026-02-17 12:58:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:58:36.593446Z"} 
+[2026-02-17 12:58:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:58:37.340571Z"} 
+[2026-02-17 12:58:38] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:58:38.068760Z"} 
+[2026-02-17 12:59:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:59:36.547544Z"} 
+[2026-02-17 12:59:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:59:37.329806Z"} 
+[2026-02-17 12:59:38] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T11:59:37.979418Z"} 
+[2026-02-17 13:00:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:00:36.511575Z"} 
+[2026-02-17 13:00:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:00:37.244888Z"} 
+[2026-02-17 13:00:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:00:37.922464Z"} 
+[2026-02-17 13:01:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:01:36.567608Z"} 
+[2026-02-17 13:01:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:01:37.247848Z"} 
+[2026-02-17 13:01:38] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:01:38.070448Z"} 
+[2026-02-17 13:02:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:02:36.536377Z"} 
+[2026-02-17 13:02:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:02:37.204327Z"} 
+[2026-02-17 13:02:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:02:37.841242Z"} 
+[2026-02-17 13:03:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:03:36.529240Z"} 
+[2026-02-17 13:03:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:03:37.279606Z"} 
+[2026-02-17 13:03:38] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:03:38.017247Z"} 
+[2026-02-17 13:04:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:04:36.601685Z"} 
+[2026-02-17 13:04:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:04:37.285537Z"} 
+[2026-02-17 13:04:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:04:37.931313Z"} 
+[2026-02-17 13:05:36] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:05:36.521778Z"} 
+[2026-02-17 13:05:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:05:37.220192Z"} 
+[2026-02-17 13:05:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-17T12:05:37.923764Z"} 
+[2026-02-18 07:24:56] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:24:55.322916Z"} 
+[2026-02-18 07:24:56] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:25:08] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:25:08.941717Z"} 
+[2026-02-18 07:25:09] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:25:09] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:25:09.973724Z"} 
+[2026-02-18 07:25:11] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:25:11.707569Z"} 
+[2026-02-18 07:26:00] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:26:00.205538Z"} 
+[2026-02-18 07:26:00] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:26:01] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:01.923461Z"} 
+[2026-02-18 07:26:02] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:02.376613Z"} 
+[2026-02-18 07:26:02] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:26:02.782782Z"} 
+[2026-02-18 07:26:03] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:26:03] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:03.929885Z"} 
+[2026-02-18 07:26:09] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:09.904079Z"} 
+[2026-02-18 07:26:16] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:26:16.363169Z"} 
+[2026-02-18 07:26:16] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:26:17] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:17.825054Z"} 
+[2026-02-18 07:26:30] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:30.065209Z"} 
+[2026-02-18 07:26:30] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:26:30.493983Z"} 
+[2026-02-18 07:26:30] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:26:31] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:31.802385Z"} 
+[2026-02-18 07:26:49] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:49.159175Z"} 
+[2026-02-18 07:26:49] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:26:49.802953Z"} 
+[2026-02-18 07:26:50] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:26:51] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:51.367211Z"} 
+[2026-02-18 07:26:51] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:51.833673Z"} 
+[2026-02-18 07:26:52] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:26:52.318825Z"} 
+[2026-02-18 07:26:52] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:26:52] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:26:52.946431Z"} 
+[2026-02-18 07:27:04] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:27:04.384361Z"} 
+[2026-02-18 07:27:04] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:27:04.824880Z"} 
+[2026-02-18 07:27:05] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:27:05] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:27:05.566062Z"} 
+[2026-02-18 07:27:08] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:27:08.135645Z"} 
+[2026-02-18 07:27:08] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:27:09] production.INFO: Query testimonianze: {"sql":"select * from `testimonials` where `testimonials`.`deleted_at` is null","bindings":[]} 
+[2026-02-18 07:27:10] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:27:10.114377Z"} 
+[2026-02-18 07:27:17] production.INFO: Query testimonianze: {"sql":"select * from `testimonials` where (`name` like ? or `country` like ? or `text` like ?) and `testimonials`.`deleted_at` is null","bindings":["%alessio%","%alessio%","%alessio%"]} 
+[2026-02-18 07:27:22] production.INFO: Query testimonianze: {"sql":"select * from `testimonials` where (`name` like ? or `country` like ? or `text` like ?) and `testimonials`.`deleted_at` is null","bindings":["%claudia%","%claudia%","%claudia%"]} 
+[2026-02-18 07:27:26] production.INFO: Query testimonianze: {"sql":"select * from `testimonials` where (`name` like ? or `country` like ? or `text` like ?) and `country` like ? and `testimonials`.`deleted_at` is null","bindings":["%claudia%","%claudia%","%claudia%","%francia%"]} 
+[2026-02-18 07:27:31] production.INFO: Query testimonianze: {"sql":"select * from `testimonials` where `testimonials`.`deleted_at` is null","bindings":[]} 
+[2026-02-18 07:27:36] production.INFO: Query testimonianze: {"sql":"select * from `testimonials` where `testimonials`.`deleted_at` is null","bindings":[]} 
+[2026-02-18 07:27:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:27:38.051389Z"} 
+[2026-02-18 07:28:08] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:28:08.062864Z"} 
+[2026-02-18 07:28:08] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:28:08.422862Z"} 
+[2026-02-18 07:28:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:28:38.844459Z"} 
+[2026-02-18 07:29:08] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:29:08.817887Z"} 
+[2026-02-18 07:29:09] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:29:09.147787Z"} 
+[2026-02-18 07:29:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:29:38.843993Z"} 
+[2026-02-18 07:30:08] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:30:08.883549Z"} 
+[2026-02-18 07:30:09] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:30:09.205192Z"} 
+[2026-02-18 07:30:41] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:30:41.057334Z"} 
+[2026-02-18 07:31:08] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:31:08.053658Z"} 
+[2026-02-18 07:31:08] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:31:08.400561Z"} 
+[2026-02-18 07:31:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:31:38.820578Z"} 
+[2026-02-18 07:32:08] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:32:08.825594Z"} 
+[2026-02-18 07:32:09] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:32:09.129300Z"} 
+[2026-02-18 07:33:08] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:33:08.889246Z"} 
+[2026-02-18 07:33:34] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:33:34.009705Z"} 
+[2026-02-18 07:33:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:33:38.902818Z"} 
+[2026-02-18 07:34:08] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:34:08.828556Z"} 
+[2026-02-18 07:34:09] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:34:09.202755Z"} 
+[2026-02-18 07:35:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:35:37.834071Z"} 
+[2026-02-18 07:35:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:35:38.162148Z"} 
+[2026-02-18 07:36:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:36:37.866655Z"} 
+[2026-02-18 07:36:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:36:38.212813Z"} 
+[2026-02-18 07:37:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:37:37.806139Z"} 
+[2026-02-18 07:37:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:37:38.129003Z"} 
+[2026-02-18 07:38:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:38:37.812227Z"} 
+[2026-02-18 07:38:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:38:38.127652Z"} 
+[2026-02-18 07:39:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:39:37.851277Z"} 
+[2026-02-18 07:39:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:39:38.242980Z"} 
+[2026-02-18 07:40:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:40:37.913413Z"} 
+[2026-02-18 07:40:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:40:38.304679Z"} 
+[2026-02-18 07:41:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:41:37.811520Z"} 
+[2026-02-18 07:41:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:41:38.172017Z"} 
+[2026-02-18 07:42:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:42:37.819875Z"} 
+[2026-02-18 07:42:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:42:38.134582Z"} 
+[2026-02-18 07:43:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:43:37.830788Z"} 
+[2026-02-18 07:43:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:43:38.202645Z"} 
+[2026-02-18 07:44:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:44:37.798743Z"} 
+[2026-02-18 07:44:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:44:38.107819Z"} 
+[2026-02-18 07:45:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:45:37.806988Z"} 
+[2026-02-18 07:45:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:45:38.135544Z"} 
+[2026-02-18 07:46:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:46:37.834096Z"} 
+[2026-02-18 07:46:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:46:38.204552Z"} 
+[2026-02-18 07:47:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:47:37.830195Z"} 
+[2026-02-18 07:47:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:47:38.195335Z"} 
+[2026-02-18 07:48:30] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:48:30.362153Z"} 
+[2026-02-18 07:48:30] production.INFO: Statistiche richieste caricate {"total":7,"new":3,"read":4,"replied":0,"archived":0,"trashed":0} 
+[2026-02-18 07:48:31] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:48:31.921558Z"} 
+[2026-02-18 07:49:00] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:49:00.902443Z"} 
+[2026-02-18 07:49:30] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:49:30.824708Z"} 
+[2026-02-18 07:49:31] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:49:31.137720Z"} 
+[2026-02-18 07:50:00] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:50:00.818362Z"} 
+[2026-02-18 07:50:30] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:50:30.823007Z"} 
+[2026-02-18 07:50:31] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:50:31.129524Z"} 
+[2026-02-18 07:51:00] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:51:00.830912Z"} 
+[2026-02-18 07:51:30] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:51:30.823784Z"} 
+[2026-02-18 07:51:31] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:51:31.144018Z"} 
+[2026-02-18 07:52:30] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:52:30.852023Z"} 
+[2026-02-18 07:52:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:52:37.901697Z"} 
+[2026-02-18 07:53:30] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:53:30.931636Z"} 
+[2026-02-18 07:53:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:53:37.906316Z"} 
+[2026-02-18 07:54:30] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:54:30.812483Z"} 
+[2026-02-18 07:54:37] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:54:37.869872Z"} 
+[2026-02-18 07:55:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:55:37.792335Z"} 
+[2026-02-18 07:55:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:55:38.144578Z"} 
+[2026-02-18 07:56:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:56:37.832443Z"} 
+[2026-02-18 07:56:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:56:38.164661Z"} 
+[2026-02-18 07:57:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:57:37.829821Z"} 
+[2026-02-18 07:57:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:57:38.167391Z"} 
+[2026-02-18 07:58:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:58:37.822700Z"} 
+[2026-02-18 07:58:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:58:38.149864Z"} 
+[2026-02-18 07:59:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T06:59:37.827400Z"} 
+[2026-02-18 07:59:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T06:59:38.159819Z"} 
+[2026-02-18 08:00:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T07:00:37.827710Z"} 
+[2026-02-18 08:00:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T07:00:38.144563Z"} 
+[2026-02-18 08:01:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T07:01:37.826448Z"} 
+[2026-02-18 08:01:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T07:01:38.137889Z"} 
+[2026-02-18 08:02:37] production.INFO: AdminOnlineStatus: admin uscito dal pannello {"user_id":2,"user_name":"Admin","timestamp":"2026-02-18T07:02:37.823474Z"} 
+[2026-02-18 08:02:38] production.INFO: Stato admin aggiornato {"total_admins":2,"online_admins":1,"current_user_id":2,"current_user_name":"Admin","current_user_online":true,"timestamp":"2026-02-18T07:02:38.140960Z"} 

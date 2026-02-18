@@ -180,7 +180,7 @@ const MenuCompleto = () => {
   /* =========================
     SEO CONFIG – MENU COMPLETO
   ========================= */
-  const baseUrl = "http://test.metheresort.it";
+  const baseUrl = "https://www.metheresort.it";
   const pageUrl = `${baseUrl}/ristorante/menu-completo`;
   const ogImage = `${baseUrl}/images/matrimonio/matrimonio_hero.avif`; // puoi sostituire con un'immagine del menu
 

@@ -184,7 +184,7 @@ const OasiPage = () => {
   /* =========================
     SEO CONFIG – OASI METHE
   ========================= */
-  const baseUrl = "http://test.metheresort.it";
+  const baseUrl = "https://www.metheresort.it";
   const pageUrl = `${baseUrl}/oasi-methe`;
   const ogImage = `${baseUrl}/images/home/home-1-thb.jpg`;
 
