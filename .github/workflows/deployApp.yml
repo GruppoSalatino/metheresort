@@ -28,30 +28,3 @@ jobs:
           local-dir: ./
           server-dir: /
           security: loose
-          # ESCLUDI SOLO LE CARTelle GROSSE E INUTILI
-          exclude: |
-            # Cartelle giganti (più problematiche)
-            **/node_modules/
-            **/vendor/
-            
-            # Cache e file temporanei (non necessari in produzione)
-            **/storage/framework/cache/**
-            **/storage/framework/sessions/**
-            **/storage/framework/views/**
-            **/storage/logs/**
-            **/storage/debugbar/**
-            
-            # Git e versionamento
-            **/.git*
-            .github/
-            
-            # File di ambiente (da gestire separatamente)
-            .env
-            .env.*
-            !.env.example
-            
-            # Test e sviluppo
-            tests/
-            **/tests/
-            phpunit.xml
-            **/*.test.php
