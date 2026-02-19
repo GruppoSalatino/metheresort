@@ -1,0 +1,21 @@
+# Cartelle pesanti
+node_modules
+vendor
+
+# Git
+.git
+.gitignore
+.github
+
+# Sorgenti non necessari in produzione
+src
+tests
+
+# Config locali
+.vscode
+.env
+.env.local
+
+# File inutili
+README.md
+package-lock.json
